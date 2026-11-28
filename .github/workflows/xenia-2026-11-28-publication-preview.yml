@@ -1,0 +1,38 @@
+name: Xenia 28 November publication preview
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  publish-preview:
+    if: github.head_ref == 'lesson/xenia-klykova-28-11-26'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Canonical publication dry-run and apply
+        shell: bash
+        run: |
+          set -euo pipefail
+          INTENT=students/xenia_klykova/site/data/publication-intents/2026-11-28.json
+          node scripts/publish-lesson.mjs xenia_klykova 28.11.26 --intent "$INTENT" --dry-run > /tmp/xenia-plan.json
+          cat /tmp/xenia-plan.json
+          node -e 'const p=require("/tmp/xenia-plan.json");if(!p.executable||p.reviewItems.length||p.conflicts.length||p.warnings.length)process.exit(1)'
+          node scripts/publish-lesson.mjs xenia_klykova 28.11.26 --intent "$INTENT" > /tmp/xenia-apply.json
+          cat /tmp/xenia-apply.json
+          node -e 'const fs=require("node:fs");const p=require("/tmp/xenia-apply.json");if(p.rolledBack)process.exit(1);const allowed=new Set(["students/xenia_klykova/site/data/lessons/2026-11-28.lesson.json","students/xenia_klykova/site/data/ktp-state.json","students/xenia_klykova/site/lesson-registry.js"]);for(const file of p.changedFiles){if(!allowed.has(file))throw Error(file);const s=fs.readFileSync(file,"utf8");let i=0;for(let j=0;j<s.length;j+=2000){console.log("XEN_PUB_CHUNK "+JSON.stringify({file,i:i++,chunk:s.slice(j,j+2000)}))}console.log("XEN_PUB_END "+JSON.stringify({file,chunks:i,length:s.length}))}'
+      - name: Verify repository publication
+        run: |
+          node scripts/student.mjs validate xenia_klykova
+          node scripts/student.mjs audit
+          node shared/practice/validate-configs.mjs
+          node shared/practice/audit-lesson-coverage.mjs
+          node --test shared/practice/test/*.test.mjs
+          node --test pipeline/practice/test/*.test.mjs
