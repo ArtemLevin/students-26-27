@@ -41,7 +41,7 @@ jobs:
           page.on('console',m=>{if(m.type()==='error')errors.push('console '+m.text())});
           page.on('response',r=>{if(r.status()>=400)errors.push('HTTP '+r.status()+' '+r.url())});
           page.on('requestfailed',r=>{if(!r.failure()?.errorText?.includes('ERR_ABORTED'))errors.push('request '+r.url())});
-          const go=async path=>{const r=await page.goto(base+path,{waitUntil:'load'});assert.equal(r.status(),200,path);};
+          const go=async path=>{await page.goto('about:blank');const r=await page.goto(base+path,{waitUntil:'load'});assert.equal(r.status(),200,path);};
           const overflow=async label=>{const v=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(v.s<=v.w+1,label+' '+JSON.stringify(v));};
           const stats=async()=>await page.locator('#result b').allTextContents();
           const eq=async(expected,label)=>assert.deepEqual((await stats()).map(Number),expected,label);
