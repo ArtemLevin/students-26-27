@@ -465,3 +465,11 @@ test('failed postflight restores cache references together with lesson and plann
   assert.throws(()=>executeV2Publication({root:x.root,plan,postflight:()=>{throw new Error('cache rollback probe')}}),/cache rollback probe/);
   assertSnapshot(before);
 });
+
+test('unchanged historical publication preserves existing presentation cache refs',()=>{
+  const x=fixture(),files=addDashboardCacheFixture(x);
+  executeV2Publication({root:x.root,plan:buildV2PublicationPlan({root:x.root,studentId:x.studentId,intent:intent(x.studentId)})});
+  fs.writeFileSync(files.dashboard,"import {LESSONS} from './lesson-registry.js?v=historical';\n");
+  const plan=buildV2PublicationPlan({root:x.root,studentId:x.studentId,intent:intent(x.studentId)});
+  assert.deepEqual(plan.writes,[]);
+});

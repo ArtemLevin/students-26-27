@@ -222,7 +222,10 @@ export function buildV2PublicationPlan({
     practiceOutcomes:reviewedPractice
   });
   if(practiceEnabled)assertPracticePublicationReady(registryResult.record,{outcomes:metadata.outcomes});
-  const cacheProjections=dashboardCacheProjections(path.dirname(registryPath),registryResult.source);
+  // Historical no-op publications must not migrate unrelated presentation refs.
+  // A changed registry and its consumers are published in one transaction.
+  const cacheProjections=beforeRegistrySource===registryResult.source?[]:
+    dashboardCacheProjections(path.dirname(registryPath),registryResult.source);
 
   const candidateMetadataMap=metadataMapFromDir(metadataDir);
   candidateMetadataMap.set(metadata.date,metadata);

@@ -86,6 +86,7 @@ test('Statics 28.11 browser: layouts, all modes, quiz, disclosure, storage failu
         await sleep(50);
       }
       await evaluate(`(()=>{if(document.documentElement.dataset.theme!=='${dark?'dark':'light'}')document.getElementById('theme').click()})()`);
+      await sleep(160); // Let the short theme transition finish before measuring or capturing.
       const state=await evaluate(`({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,theme:document.documentElement.dataset.theme,unlabeled:[...document.querySelectorAll('button')].filter(b=>!b.textContent.trim()&&!b.getAttribute('aria-label')&&!b.querySelector('img[alt]')?.getAttribute('alt')&&!b.getAttribute('aria-labelledby')).length})`);
       assert.ok(state.scroll<=state.width+1,'Page overflow '+filename+' '+width+' '+JSON.stringify(state));
       assert.equal(state.theme,dark?'dark':'light');assert.equal(state.unlabeled,0);
@@ -94,7 +95,7 @@ test('Statics 28.11 browser: layouts, all modes, quiz, disclosure, storage failu
     fs.mkdirSync(artifacts,{recursive:true});
     async function screenshot(name){
       let options={format:'png',captureBeyondViewport:false};
-      if(name.startsWith('28.11.26-lab'))await evaluate("document.getElementById('instrument').scrollIntoView()");
+      if(name.startsWith('28.11.26-lab'))await evaluate("document.getElementById('instrument').scrollIntoView({behavior:'instant'})");
       else{const metrics=await call('Page.getLayoutMetrics');const size=metrics.cssContentSize||metrics.contentSize;options={format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width:size.width,height:Math.min(size.height,30000),scale:1}}}
       const shot=await call('Page.captureScreenshot',options);
       fs.writeFileSync(path.join(artifacts,name+'.png'),Buffer.from(shot.data,'base64'));
@@ -154,6 +155,10 @@ test('Statics 28.11 browser: layouts, all modes, quiz, disclosure, storage failu
     await evaluate("document.getElementById('show-lines').click();document.getElementById('reset').click()");
     assert.equal(await evaluate("document.getElementById('show-lines').checked"),true);
     assert.equal(await evaluate("document.getElementById('length').value"),'4');
+    assert.equal(await evaluate("document.getElementById('beam-t1').textContent"),'150');
+    await set('length',1);
+    await evaluate("document.querySelector('[data-preset=beam-offset]').click()");
+    assert.equal(await evaluate("document.getElementById('beam-t1').textContent"),'280');
     await navigate('28.11.26.html',390);
     const blocked=await call('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Storage disabled','SecurityError')}});"});
     await navigate('28.11.26.html?storage=blocked',390);
