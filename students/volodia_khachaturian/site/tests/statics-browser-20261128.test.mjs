@@ -86,14 +86,17 @@ test('Statics 28.11 browser: layouts, all modes, quiz, disclosure, storage failu
         await sleep(50);
       }
       await evaluate(`(()=>{if(document.documentElement.dataset.theme!=='${dark?'dark':'light'}')document.getElementById('theme').click()})()`);
-      const state=await evaluate(`({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,theme:document.documentElement.dataset.theme,unlabeled:[...document.querySelectorAll('button')].filter(b=>!b.textContent.trim()&&!b.getAttribute('aria-label')).length})`);
+      const state=await evaluate(`({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,theme:document.documentElement.dataset.theme,unlabeled:[...document.querySelectorAll('button')].filter(b=>!b.textContent.trim()&&!b.getAttribute('aria-label')&&!b.querySelector('img[alt]')?.getAttribute('alt')&&!b.getAttribute('aria-labelledby')).length})`);
       assert.ok(state.scroll<=state.width+1,'Page overflow '+filename+' '+width+' '+JSON.stringify(state));
       assert.equal(state.theme,dark?'dark':'light');assert.equal(state.unlabeled,0);
     }
     const artifacts=path.join(root,'volodia-statics-20261128-artifacts');
     fs.mkdirSync(artifacts,{recursive:true});
     async function screenshot(name){
-      const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+      let options={format:'png',captureBeyondViewport:false};
+      if(name.startsWith('28.11.26-lab'))await evaluate("document.getElementById('instrument').scrollIntoView()");
+      else{const metrics=await call('Page.getLayoutMetrics');const size=metrics.cssContentSize||metrics.contentSize;options={format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width:size.width,height:Math.min(size.height,30000),scale:1}}}
+      const shot=await call('Page.captureScreenshot',options);
       fs.writeFileSync(path.join(artifacts,name+'.png'),Buffer.from(shot.data,'base64'));
     }
     for(const page of ['28.11.26.html','28.11.26-lab.html?mode=arm','28.11.26-lab.html?mode=lever','28.11.26-lab.html?mode=beam']){
