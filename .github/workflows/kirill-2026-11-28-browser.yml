@@ -1,0 +1,46 @@
+name: Kirill 28 November powers lesson QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'students/kirill_zinoviev/site/28.11.26.html'
+      - 'students/kirill_zinoviev/site/index.html'
+      - 'students/kirill_zinoviev/site/tests/powers-2026-11-28.browser.mjs'
+      - '.github/workflows/kirill-2026-11-28-browser.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'students/kirill_zinoviev/site/28.11.26.html'
+      - 'students/kirill_zinoviev/site/index.html'
+      - 'students/kirill_zinoviev/site/tests/powers-2026-11-28.browser.mjs'
+      - '.github/workflows/kirill-2026-11-28-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser harness
+        run: |
+          mkdir -p /tmp/kirill-powers-playwright
+          npm install --prefix /tmp/kirill-powers-playwright --no-audit --no-fund playwright@1.56.1 axe-core@4.14.1
+          /tmp/kirill-powers-playwright/node_modules/.bin/playwright install chromium
+      - name: Verify lesson and interactions
+        env:
+          PLAYWRIGHT_MODULE: /tmp/kirill-powers-playwright/node_modules/playwright/index.mjs
+          QA_OUT: /tmp/kirill-powers-qa
+          AXE_SOURCE: /tmp/kirill-powers-playwright/node_modules/axe-core/axe.min.js
+        run: node students/kirill_zinoviev/site/tests/powers-2026-11-28.browser.mjs
+      - name: Upload review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kirill-28-nov-powers-screenshots
+          path: /tmp/kirill-powers-qa/*.png
+          if-no-files-found: ignore

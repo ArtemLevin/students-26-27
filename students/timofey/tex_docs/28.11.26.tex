@@ -1,0 +1,299 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{geometry,microtype,parskip,setspace}
+\usepackage{xcolor,tikz,tkz-euclide}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{tabularx,booktabs,enumitem,fancyhdr,titlesec}
+\geometry{left=20mm,right=20mm,top=23mm,bottom=22mm,headheight=26pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\onehalfspacing
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Планиметрия: подобие и четырёхугольники}
+\fancyhead[R]{\footnotesize Тимофей Васильченко}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height\headrulewidth\hfill}}
+\titleformat{\section}{\Large\color{darkaccent}}{\thesection.}{0.5em}{}[\vspace{3pt}{\color{accent}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{8pt}{9pt}
+\newcommand{\sub}[1]{\par\medskip\textcolor{darkaccent}{\textbf{#1}}\par\smallskip}
+\newcommand{\ans}[1]{\textcolor{darkaccent}{\textbf{Ответ:} #1}}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=8pt,topsep=5pt}
+\tkzSetUpLine[color=textgray,line width=0.8pt]
+\tkzSetUpPoint[color=textgray,fill=textgray,size=2]
+\tkzSetUpLabel[font=\small,color=textgray]
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{28mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{17mm}
+{\Huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Планиметрия: подобие, тригонометрия\par и свойства параллелограмма\par}
+\vspace{17mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\large Тимофей Васильченко\par}
+\vspace{9mm}
+{\large 28 ноября 2026 г.\par}
+\vspace{15mm}
+{\small Лёвин Артём Александрович\par эксклюзивно для Тимофея Васильченко\par}
+\vspace{17mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\end{tikzpicture}
+\vspace{4mm}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Как искать полезные треугольники}
+В задачах о четырёхугольниках выделяйте треугольники, которые образуются сторонами, диагоналями и дополнительными построениями. Их свойства позволяют связать известные и неизвестные величины.
+\begin{itemize}
+\item Две пары соответственно равных углов дают подобие треугольников.
+\item Два равных угла в одном треугольнике дают равенство противолежащих сторон.
+\item Прямой угол позволяет применить тригонометрию или теорему Пифагора.
+\item Параллельные прямые дают равные накрест лежащие углы; пересекающиеся прямые дают равные вертикальные углы.
+\end{itemize}
+\sub{Повторение. Удвоение медианы}
+Пусть $BD$ --- медиана треугольника $ABC$, то есть $AD=DC$. Продлите $BD$ за точку $D$ до точки $E$ так, чтобы $DE=BD$. Тогда диагонали $AC$ и $BE$ четырёхугольника $ABCE$ делятся точкой $D$ пополам. Следовательно, $ABCE$ --- параллелограмм.
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}\tkzDefPoint(1.7,2.2){B}\tkzDefPoint(5,0){C}\tkzDefPoint(3.3,-2.2){E}\tkzDefMidPoint(A,C)\tkzGetPoint{D}
+\tkzDrawPolygon(A,B,C,E)\tkzDrawSegment(A,C)\tkzDrawSegment[accent,line width=1.2pt](B,E)
+\tkzMarkSegments[mark=|](A,D D,C)\tkzMarkSegments[mark=||,color=accent](B,D D,E)
+\tkzDrawPoints(A,B,C,D,E)\tkzLabelPoints[left](A)\tkzLabelPoints[above](B)\tkzLabelPoints[right](C)\tkzLabelPoints[below](E)\tkzLabelPoints[above right](D)
+\end{tikzpicture}
+\end{center}
+\[AB=CE,\qquad BC=AE,\qquad BE=2BD.\]
+Приём переносит длину медианы в диагональ параллелограмма. Например, если $BD=5$, то $BE=10$.
+\clearpage
+\section{Подобие и тригонометрия}
+\sub{Признак подобия по двум углам}
+Если два угла одного треугольника соответственно равны двум углам другого, треугольники подобны. Стороны, лежащие напротив равных углов, пропорциональны.
+\sub{Прямоугольный треугольник}
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){P}\tkzDefPoint(5,0){R}\tkzDefPoint(5,2.8){Q}
+\tkzDrawPolygon(P,R,Q)\tkzMarkRightAngle[size=.27](P,R,Q)\tkzMarkAngle[size=.8,color=accent](R,P,Q)\tkzLabelAngle[pos=1.15](R,P,Q){$\alpha$}
+\tkzDrawPoints(P,R,Q)\tkzLabelPoints[left](P)\tkzLabelPoints[below right](R)\tkzLabelPoints[above right](Q)
+\end{tikzpicture}
+\end{center}
+Для острого угла $\alpha=\angle RPQ$:
+\[\sin\alpha=\frac{QR}{PQ},\qquad \cos\alpha=\frac{PR}{PQ},\qquad \tg\alpha=\frac{QR}{PR}.\]
+Теорема Пифагора: $PQ^2=PR^2+QR^2$.
+\sub{Как выбрать инструмент}
+\begin{tabularx}{\linewidth}{@{}p{.36\linewidth}X@{}}
+\toprule
+Сигнал в условии & Полезное действие\\
+\midrule
+Две пары равных углов & Составьте соответствие сторон подобных треугольников.\\
+Один и тот же острый угол & Выразите его синус, косинус или тангенс через нужные стороны в каждом треугольнике.\\
+Две известные стороны прямоугольного треугольника & Рассмотрите теорему Пифагора, если требуется третья сторона.\\
+\bottomrule
+\end{tabularx}
+\clearpage
+\section{Квадрат на гипотенузе}
+\textbf{Задача 3.3.} В прямоугольном треугольнике $ABC$ ($\angle C=90^\circ$) вершины $M,N$ квадрата $KLMN$ лежат на гипотенузе $AB$ в порядке $A,M,N,B$. Точки $K,L$ лежат на катетах $BC,AC$ соответственно. Известно $AM=a$, $BN=b$. Найдите площадь квадрата.
+\begin{center}
+\begin{tikzpicture}[scale=.65]
+\tkzDefPoint(0,0){A}\tkzDefPoint(14,0){B}\tkzDefPoint(2.8,5.6){C}\tkzDefPoint(2,0){M}\tkzDefPoint(6,0){N}\tkzDefPoint(2,4){L}\tkzDefPoint(6,4){K}
+\tkzDrawPolygon(A,B,C)\tkzDrawPolygon[accent,line width=1.1pt](K,L,M,N)
+\tkzMarkRightAngle[size=.35](A,C,B)\tkzMarkRightAngle[size=.3](A,M,L)\tkzMarkRightAngle[size=.3](K,N,B)
+\tkzMarkAngle[size=1.4,color=accent](K,B,N)\tkzLabelAngle[pos=1.95](K,B,N){$\alpha$}
+\tkzMarkAngle[size=.6,color=accent](A,L,M)\tkzLabelAngle[pos=.95](A,L,M){$\alpha$}
+\tkzLabelSegment[below](A,M){$a$}\tkzLabelSegment[below](M,N){$x$}\tkzLabelSegment[below](N,B){$b$}
+\tkzLabelSegment[right](N,K){$x$}
+\tkzDrawPoints(A,B,C,M,N,K,L)\tkzLabelPoints[left](A,L)\tkzLabelPoints[right](B,K)\tkzLabelPoints[above](C)\tkzLabelPoints[below](M,N)
+\end{tikzpicture}
+\end{center}
+Положим $LM=KN=MN=KL=x>0$. Тогда $S=x^2$. Обозначим $\angle KBN=\alpha$. Так как $\angle A+\angle B=90^\circ$, в прямоугольном треугольнике $ALM$ угол $ALM$ тоже равен $\alpha$.
+\sub{Способ 1. Подобие}
+$\triangle KBN\sim\triangle ALM$ по двум углам. Соответствие: $K\leftrightarrow A$, $B\leftrightarrow L$, $N\leftrightarrow M$.
+\[\frac{KN}{AM}=\frac{BN}{LM}=\frac{KB}{AL},\qquad \frac{x}{a}=\frac{b}{x}.\]
+Отсюда $x^2=ab$.
+\sub{Способ 2. Тангенс}
+\[\tg\alpha=\frac{KN}{BN}=\frac{x}{b},\qquad \tg\alpha=\frac{AM}{LM}=\frac{a}{x}.\]
+Приравняв выражения, получаем $x^2=ab$. Оба способа используют равенство острых углов; второй позволяет сразу составить нужное равенство.
+\[\boxed{S_{KLMN}=ab},\qquad x=\sqrt{ab}.\]
+\clearpage
+\section{Биссектрисы и параллельные стороны}
+Биссектриса делит угол на два равных угла. В параллелограмме $ABCD$ противоположные стороны параллельны и равны: $AD\parallel BC$, $AB\parallel CD$, $AD=BC$, $AB=CD$.
+\sub{Ключевой приём}
+Если биссектриса $AQ$ угла $BAD$ пересекает прямую $BC$ в точке $Q$ на отрезке $BC$, то
+\[\angle BAQ=\angle QAD=\angle BQA.\]
+Первое равенство следует из определения биссектрисы, второе --- из параллельности $AD$ и $BC$. Следовательно, $\triangle ABQ$ равнобедренный и $AB=BQ$.
+\sub{Задача 3.4. Две биссектрисы}
+В параллелограмме $ABCD$ сторона $BC$ вдвое больше $AB$. Биссектрисы углов $A$ и $B$ пересекают прямую $CD$ в точках $M$ и $N$ соответственно. Известно $MN=12$. Найдите стороны параллелограмма.
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\tkzDefPoint(0,0){A}\tkzDefPoint(1.2,1.6){B}\tkzDefPoint(5.2,1.6){C}\tkzDefPoint(4,0){D}\tkzDefPoint(3.2,1.6){Q}\tkzDefPoint(2,0){J}\tkzDefPoint(6.4,3.2){M}\tkzDefPoint(2.8,-1.6){N}
+\tkzDrawPolygon(A,B,C,D)\tkzDrawSegment[accent,line width=1pt](A,M)\tkzDrawSegment[accent,line width=1pt](B,N)\tkzDrawSegment[darkaccent,dashed](M,N)
+\tkzMarkSegments[mark=|](A,B B,Q Q,C C,M C,D D,N A,J J,D)
+\tkzDrawPoints(A,B,C,D,Q,J,M,N)\tkzLabelPoints[left](A,B,N)\tkzLabelPoints[right](C,D,M)\tkzLabelPoints[above](Q)\tkzLabelPoints[below](J)
+\end{tikzpicture}
+\end{center}
+Пусть $AB=x$, тогда $BC=AD=2x$. Обозначим $Q=AM\cap BC$, $J=BN\cap AD$. По ключевому приёму $BQ=AB=x$, аналогично $AJ=AB=x$. Поэтому $QC=JD=x$.
+\clearpage
+\section{Две биссектрисы: завершение решения}
+\sub{Шаг 1. Отрезок за точкой $C$}
+Углы $BQA$ и $CQM$ вертикальные. Кроме того, $\angle BAQ=\angle CMQ$ по параллельности $AB$ и $CD$. Значит, $\angle CQM=\angle CMQ$, откуда
+\[QC=CM=x.\]
+\sub{Шаг 2. Отрезок за точкой $D$}
+Биссектриса $BJ$ даёт $\angle ABJ=\angle JBC=\angle BJA$, поэтому $AJ=AB$. Углы $BJA$ и $DJN$ вертикальные, а $\angle ABJ=\angle DNJ$ по параллельности $AB$ и $CD$. Следовательно, $\angle DJN=\angle DNJ$ и $JD=DN=x$.
+\sub{Шаг 3. Составление уравнения}
+Точки идут в порядке $M,C,D,N$. Поэтому
+\[MN=MC+CD+DN=x+x+x=12.\]
+Отсюда $x=4$, $BC=2x=8$.
+
+\ans{$4$ и $8$.}
+\sub{Обобщение для длинной стороны}
+Если $AB=p$, $BC=q$ и $q>p$, то биссектрисы пересекают противоположные стороны в их внутренних точках. По тем же рассуждениям
+\[BQ=AJ=p,\qquad MC=DN=q-p.\]
+Следовательно,
+\[\boxed{MN=2q-p\quad(q>p).}\]
+Формула относится именно к указанной конфигурации с двумя внутренними биссектрисами и их пересечениями с прямой $CD$. При других соотношениях сторон сначала проверьте расположение точек.
+\sub{Что важно заметить}
+\begin{itemize}
+\item Биссектриса и параллельность часто образуют равнобедренный треугольник.
+\item Равные углы дают равные стороны, лежащие напротив этих углов.
+\item Для суммы отрезков на одной прямой необходимо установить их порядок.
+\end{itemize}
+\clearpage
+\section{Расстояние от центра ромба до стороны}
+Ромб --- параллелограмм с четырьмя равными сторонами. Его диагонали взаимно перпендикулярны, делятся пополам и делят углы ромба пополам. Центр $O$ --- точка пересечения диагоналей.
+
+\textbf{Задача 3.5.} Найдите расстояние от центра ромба до его стороны, если острый угол равен $30^\circ$, а сторона равна $4$.
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\tkzDefPoint(0,0){A}\tkzDefPoint(4,0){B}\tkzDefPoint(3.464101615,2){D}\tkzDefPoint(7.464101615,2){C}\tkzDefMidPoint(A,C)\tkzGetPoint{O}
+\tkzDefPoint(3.464101615,0){F}\tkzDefPoint(3.7320508075,2){H}
+\tkzDrawPolygon(A,B,C,D)\tkzDrawSegments[gray](A,C B,D)\tkzDrawSegments[accent,line width=1.1pt](D,F O,H)
+\tkzMarkRightAngle[size=.17](D,F,A)\tkzMarkRightAngle[size=.17](O,H,C)
+\tkzMarkAngle[size=1.25,color=accent](B,A,D)\tkzLabelAngle[pos=2.2,yshift=-7pt](B,A,D){$30^\circ$}
+\tkzLabelSegment[left](A,D){$4$}
+\tkzDrawPoints(A,B,C,D,O,F,H)\tkzLabelPoints[left](A)\tkzLabelPoints[below right](B)\tkzLabelPoints[right](C)\tkzLabelPoints[above left](D)\tkzLabelPoints[right](O)\tkzLabelPoints[below left](F)\tkzLabelPoints[above right](H)
+\end{tikzpicture}
+\end{center}
+Расстояние от точки до прямой измеряется длиной перпендикуляра. Центр параллелограмма равноудалён от двух противоположных сторон: он лежит посередине между параллельными прямыми. У ромба высоты к любым сторонам равны, поскольку все стороны равны, а площадь одна и та же. Поэтому расстояния от центра до всех сторон одинаковы.
+
+Проведём высоту $DF$ к $AB$ и перпендикуляр $OH$ к $CD$. В прямоугольном треугольнике $ADF$:
+\[\sin 30^\circ=\frac{DF}{AD}=\frac{DF}{4},\qquad DF=2.\]
+Расстояние от центра составляет половину высоты: $OH=DF/2=1$.
+
+\ans{$1$.}
+\sub{Общая формула}
+Для ромба со стороной $s$ и острым углом $\varphi$:
+\[h=s\sin\varphi,\qquad \boxed{r=\frac{s\sin\varphi}{2}},\qquad S=sh=2sr.\]
+Здесь $h$ --- высота ромба, $r$ --- расстояние от центра до любой его стороны.
+\clearpage
+\section*{Алгоритм: поиск геометрической связи}
+\vfill
+\begin{center}
+\begin{tikzpicture}[node distance=6mm, every node/.style={font=\small},
+ start/.style={ellipse,draw=accent,minimum width=36mm,minimum height=10mm,align=center},
+ flowstep/.style={rectangle,rounded corners=2pt,draw=accent,text width=65mm,minimum height=12mm,align=center,inner sep=5pt},
+ test/.style={diamond,aspect=1.65,draw=accent,align=center,inner sep=2pt,text width=28mm},
+ side/.style={rectangle,rounded corners=2pt,draw=accent,text width=30mm,align=center,inner sep=5pt},
+ arr/.style={-{Stealth[length=2.5mm]},draw=darkaccent,line width=.7pt}]
+\node[start] (s) {Условие задачи};
+\node[flowstep,below=of s] (a) {Постройте чертёж. Отметьте данные и искомую величину.};
+\node[flowstep,below=of a] (b) {Выделите треугольники. Отметьте прямые и равные углы.};
+\node[test,below=of b] (c) {Есть нужный прямоугольный треугольник?};
+\node[side,right=6mm of c] (d) {Тригонометрия или теорема Пифагора};
+\node[test,below=of c] (e) {Есть две пары равных углов в двух треугольниках?};
+\node[side,right=6mm of e] (f) {Подобие и пропорция};
+\node[test,below=of e] (g) {Есть два равных угла в одном треугольнике?};
+\node[side,right=6mm of g] (h) {Равнобедренный треугольник};
+\node[side,left=6mm of e] (i) {Добавьте высоту, продолжение стороны или удвоение медианы по условию};
+\node[flowstep,below=9mm of g] (j) {Составьте равенство. Найдите величину и проверьте её по условию.};
+\node[start,below=of j] (k) {Ответ};
+\draw[arr] (s)--(a);\draw[arr](a)--(b);\draw[arr](b)--(c);
+\draw[arr](c)--node[above]{да}(d);\draw[arr](c)--node[left]{нет}(e);
+\draw[arr](e)--node[above]{да}(f);\draw[arr](e)--node[left]{нет}(g);
+\draw[arr](g)--node[above]{да}(h);\draw[arr](g.west)-|node[pos=.25,below]{нет}(i.south);
+\draw[arr](i.north)|-(b.west);
+\coordinate (mergeTop) at ([xshift=6mm]d.east);
+\coordinate (mergeF) at (mergeTop |- f.east);
+\coordinate (mergeH) at (mergeTop |- h.east);
+\draw[draw=darkaccent,line width=.7pt] (d.east)--(mergeTop)--(mergeH) (f.east)--(mergeF) (h.east)--(mergeH);
+\fill[darkaccent] (mergeF) circle (1.2pt) (mergeH) circle (1.2pt);
+\draw[arr] (mergeH)|-(j.east);
+\draw[arr](j)--(k);
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\section*{Типичные ошибки и самопроверка}
+\begin{itemize}
+\item При подобии сопоставляйте стороны по противолежащим углам. В задаче 3.3 стороне $KN$ соответствует $AM$, стороне $BN$ --- $LM$.
+\item Для тангенса используйте противолежащий и прилежащий катеты относительно конкретного угла. При переходе к другому углу их роли меняются.
+\item При удвоении медианы проверяйте, что $BD=DE$ и $BE=2BD$; внимательно записывайте названия отрезков.
+\item Для биссектрисы обосновывайте каждое равенство углов: определением, параллельностью прямых или вертикальностью.
+\item Не принимайте угол за прямой по внешнему виду чертежа. Прямой угол следует из условия или доказанного свойства.
+\item Расстояние от центра ромба до стороны равно половине высоты. Диагональ или половина диагонали в общем случае имеет другую длину.
+\item Различайте сторону квадрата $x$ и площадь $x^2$.
+\end{itemize}
+\sub{Итоговая памятка}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}p{.36\linewidth}X@{}}
+\toprule
+Ситуация & Результат или действие\\
+\midrule
+Удвоение медианы & Постройте $DE=BD$; получите параллелограмм.\\
+Квадрат на гипотенузе & $S=AM\cdot BN$.\\
+Биссектриса и параллельность & Докажите равнобедренность выделенного треугольника.\\
+Две биссектрисы при $BC>AB$ & $MN=2BC-AB$.\\
+Центр ромба & $r=h/2=s\sin\varphi/2$.\\
+\bottomrule
+\end{tabularx}
+\clearpage
+\section*{Тренировочный блок}
+Выполняйте задачи с чертежом. Обосновывайте равенство углов и сторон, указывайте используемые свойства и формулы. В задачах о квадрате используйте конфигурацию из задачи 3.3; во всех условиях её расположение уточнено.
+\sub{Средний уровень}
+\begin{enumerate}
+\item В треугольнике $ABC$ проведена медиана $BD$ к стороне $AC$. На продолжении $BD$ за точкой $D$ выбрана точка $E$, причём $DE=BD$. Известно, что $AB=7$, $BC=10$, $BD=6$. Найдите $CE$, $AE$ и $BE$.
+\item Сторона ромба равна $12$, а его острый угол составляет $30^\circ$. Найдите высоту ромба и расстояние от точки пересечения диагоналей до любой его стороны.
+\item В прямоугольном треугольнике $ABC$ с гипотенузой $AB$ вписан квадрат $KLMN$: $M,N$ лежат на $AB$ в порядке $A,M,N,B$, а $L$ и $K$ --- на катетах $AC$ и $BC$. Известно, что $AM=4$, $BN=9$. Найдите сторону и площадь квадрата.
+\item В параллелограмме $ABCD$ стороны $AB=5$ и $BC=13$. Биссектриса угла $BAD$ пересекает сторону $BC$ в точке $Q$. Найдите длины отрезков $BQ$ и $QC$, обосновав их значения через свойства углов.
+\sub{Уровень выше среднего}
+\item В прямоугольном треугольнике $ABC$ квадрат $KLMN$ расположен так, что $M,N$ лежат на гипотенузе $AB$ в порядке $A,M,N,B$, $L\in AC$, $K\in BC$. Площадь квадрата равна $72$, а $AM=8$. Найдите $BN$ и сторону квадрата.
+\end{enumerate}
+\clearpage
+\section*{Тренировочный блок (продолжение)}
+\begin{enumerate}[resume]
+\item В ромбе с острым углом $60^\circ$ расстояние от центра до одной из сторон равно $3\sqrt3$. Найдите сторону ромба и его высоту.
+\item В параллелограмме $ABCD$ сторона $BC$ вдвое больше $AB$. Биссектрисы углов $A$ и $B$ пересекают прямую $CD$ в точках $M$ и $N$ соответственно. Расстояние между этими точками равно $21$. Найдите стороны и периметр параллелограмма.
+\item В прямоугольном треугольнике $ABC$ с гипотенузой $AB$ расположен квадрат $KLMN$, причём $M,N$ лежат на $AB$ в порядке $A,M,N,B$, $L\in AC$, $K\in BC$. Известно, что сторона квадрата равна $6$, а $AM=4$. Найдите $BN$ и длину гипотенузы $AB$.
+\sub{Сложный уровень}
+\item В параллелограмме $ABCD$ сторона $BC$ в три раза больше стороны $AB$. Внутренние биссектрисы углов $A$ и $B$ пересекают прямую $CD$ в точках $M$ и $N$ соответственно. Известно, что $MN=35$. Найдите стороны параллелограмма и длины отрезков $MC$ и $DN$.
+\item Площадь ромба равна $36\sqrt3$, а его острый угол составляет $60^\circ$. Найдите сторону, высоту и расстояние от центра ромба до любой из его сторон. Используйте связь между площадью, стороной и высотой.
+\end{enumerate}
+\clearpage
+\section*{Ответы}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{@{}rX@{}}
+\toprule
+№ & Ответ\\
+\midrule
+1 & $CE=7$, $AE=10$, $BE=12$\\
+2 & $h=6$, $r=3$\\
+3 & $x=6$, $S=36$\\
+4 & $BQ=5$, $QC=8$\\
+5 & $BN=9$, $x=6\sqrt2$\\
+6 & $s=12$, $h=6\sqrt3$\\
+7 & $AB=7$, $BC=14$, $P=42$\\
+8 & $BN=9$, $AB=19$\\
+9 & $AB=7$, $BC=21$, $MC=DN=14$\\
+10 & $s=6\sqrt2$, $h=3\sqrt6$, $r=\dfrac{3\sqrt6}{2}$\\
+\bottomrule
+\end{tabularx}
+\end{document}

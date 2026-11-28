@@ -1,0 +1,349 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{geometry,microtype,booktabs,tabularx,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{xcolor,fancyhdr,setspace,titlesec}
+\usepackage[hidelinks]{hyperref}
+\geometry{left=20mm,right=20mm,top=20mm,bottom=22mm,headheight=25pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=5pt,topsep=4pt}
+\titleformat{\section}{\Large\color{darkaccent}}{\thesection.}{0.5em}{}[\vspace{3pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{12pt}{8pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Степени и остатки}
+\fancyhead[R]{\small Ксения Клыкова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height\headrulewidth\hfill}}
+\newcommand{\ex}[1]{\par\medskip\textcolor{darkaccent}{\textbf{#1}}\par}
+\newcommand{\md}[1]{\pmod{#1}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{27mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{15mm}
+{\Huge Чек-лист\par}
+\vspace{9mm}
+{\LARGE\color{accent} Степени и остатки\\[2mm] Цикличность и делимость\par}
+\vspace{15mm}
+{\large Олимпиадные методы решения задач\par}
+\vfill
+{\large Ксения Клыкова\par}
+\vspace{9mm}
+{\large 28 ноября 2026 г.\par}
+\vspace{14mm}
+Лёвин Артём Александрович\\
+эксклюзивно для Ксении Клыковой
+\vfill
+\begin{tikzpicture}
+\draw[accent,line width=.8pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\end{tikzpicture}
+\vspace{6mm}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Остаток и сравнение по модулю}
+При делении целого числа $a$ на натуральное число $m\ge 2$ существуют единственные целые числа $q$ и $r$, для которых
+\[
+ a=mq+r,\qquad 0\le r<m.
+\]
+Число $r$ называют остатком, $m$ --- модулем. Например, $43=13\cdot3+4$, поэтому остаток равен $4$.
+
+Два целых числа сравнимы по модулю $m$, если их разность делится на $m$. Запись $a\equiv b\md m$ означает, что при делении на $m$ у них одинаковые остатки.
+\[
+ 4\equiv -7\md{11},\qquad 4-(-7)=11.
+\]
+Отрицательное число $-7$ здесь --- удобный представитель класса остатков. Сам остаток от деления $4$ на $11$ равен $4$.
+
+\ex{Правила работы с остатками}
+Если $a\equiv b\md m$ и $c\equiv d\md m$, то
+\[
+\begin{aligned}
+ a+c&\equiv b+d\md m,\\
+ a-c&\equiv b-d\md m,\\
+ ac&\equiv bd\md m,\\
+ a^n&\equiv b^n\md m\quad(n\ge1,\ n\in\mathbb N).
+\end{aligned}
+\]
+Следовательно, в суммах, произведениях и степенях можно заменять числа удобными сравнимыми представителями, сохраняя один и тот же модуль.
+
+\section{Делимость и противоположные числа}
+\ex{Пример 1. Доказательство делимости}
+Докажем, что $4^n+7^n$ делится на $11$ при любом положительном нечётном целом $n$.
+\[
+4\equiv-7\md{11}\quad\Longrightarrow\quad
+4^n+7^n\equiv(-7)^n+7^n\md{11}.
+\]
+При нечётном $n$ выполняется $(-7)^n=-7^n$. Поэтому
+\[
+4^n+7^n\equiv-7^n+7^n=0\md{11}.
+\]
+Остаток равен нулю, следовательно, делимость доказана. В частности, утверждение верно при $n=10^4+1$, поскольку это число нечётное.
+\clearpage
+\section{Цикличность остатков}
+Последовательность остатков степеней можно вычислять без больших чисел. Если $r_k$ --- остаток от деления $a^k$ на $m$, то $r_{k+1}$ равен остатку от деления $a r_k$ на $m$.
+\ex{Пример 2. Последняя цифра числа $3^{2026}$}
+При делении на $10$ остаток совпадает с последней цифрой числа.
+\begin{center}
+\begin{tabular}{c*{8}{c}}
+\toprule
+$k$ &1&2&3&4&5&6&7&8\\
+\midrule
+$r_k$&3&9&7&1&3&9&7&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\normalsize}]
+\foreach \x/\v in {0/3,2/9,4/7,6/1}{\node[draw=accent,rounded corners=2pt,minimum width=12mm,minimum height=8mm] (n\x) at (\x,0) {$\v$};}
+\draw[->,accent] (n0)--(n2);\draw[->,accent] (n2)--(n4);\draw[->,accent] (n4)--(n6);
+\draw[->,accent] (n6.south) -- ++(0,-.55) -| (n0.south);
+\node[below] at (3,-.55) {период $T=4$};
+\end{tikzpicture}
+\end{center}
+Вычисления первых остатков: $3\cdot3=9$, $9\cdot3=27$, $7\cdot3=21$, $1\cdot3=3$. После возвращения к остатку $3$ весь цикл повторяется: переход к следующему остатку всегда задаётся умножением на $3$ по модулю $10$.
+\[
+2026=4\cdot506+2.
+\]
+Остаток показателя при делении на период равен $2$. Берём второй элемент цикла: $9$. \textbf{Ответ: $9$.}
+
+\ex{Пример 3. Если показатель кратен периоду}
+Для числа $9$ по модулю $10$ цикл имеет вид $9,1$; период $T=2$.
+\[
+100=2\cdot50+0.
+\]
+При нулевом остатке показателя выбираем последний элемент цикла. Последняя цифра $9^{100}$ равна $1$.
+
+\ex{Последние цифры числа}
+\begin{center}
+\begin{tabularx}{\linewidth}{l X}
+\toprule
+Что требуется & Какой остаток искать\\
+\midrule
+Последняя цифра & По модулю $10$\\
+Последние две цифры & По модулю $100$, при необходимости дописать ведущий ноль\\
+Последние три цифры & По модулю $1000$, записать ровно три цифры\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\clearpage
+\section{Предпериод: когда цикл начинается позже}
+\ex{Пример 4. Остаток $6^{100}$ по модулю $20$}
+\[
+6\equiv6,\quad 6^2\equiv16,\quad 6^3\equiv16\md{20}.
+\]
+Поскольку $16\cdot6=96\equiv16\md{20}$, остаток $16$ повторяется при всех показателях $n\ge2$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node[draw=gray,minimum width=13mm,minimum height=9mm] (a) at (0,0) {$6$};
+\node[draw=accent,minimum width=13mm,minimum height=9mm] (b) at (3.4,0) {$16$};
+\draw[->,accent] (a)--(b);
+\draw[->,accent] (b.north east) to[out=35,in=145,looseness=5] (b.north west);
+\node[below=4mm of a] {предпериод: 1 элемент};
+\node[below=4mm of b,xshift=8mm] {период: 1 элемент};
+\end{tikzpicture}
+\end{center}
+Ответ: $16$. Предпериод --- начальный участок до первого элемента повторяющегося цикла.
+
+\ex{Взаимная простота и предпериод}
+Обозначим наибольший общий делитель через $\gcd(a,m)$. При $\gcd(a,m)=1$ цикл остатков начинается с первой степени. При $\gcd(a,m)>1$ предпериод возможен. Например, $3^n$ по модулю $12$ даёт $3,9,3,9,\ldots$: период равен $2$, предпериода среди положительных степеней нет, хотя $\gcd(3,12)=3$.
+
+\ex{Как правильно выбрать элемент при предпериоде}
+Пусть $r_s$ --- первый элемент цикла, $T$ --- его длина, а $n$ --- искомый показатель. Если $n<s$, берём уже вычисленный остаток $r_n$. Если $n\ge s$, представляем
+\[
+ n-s=qT+j,\qquad 0\le j<T.
+\]
+Тогда искомый остаток равен $r_{s+j}$.
+
+Например, для $2^n$ по модулю $12$ остатки имеют вид $2,4,8,4,8,\ldots$. Здесь $s=2$, $T=2$. Для $n=25$:
+\[
+25-2=2\cdot11+1,\qquad r_{25}=r_{2+1}=r_3=8.
+\]
+
+\textbf{Почему цикл обязательно возникает?} Возможных остатков всего $m$: от $0$ до $m-1$. При последовательном умножении на фиксированное основание какой-либо остаток неизбежно повторится. С этого места повторяется и вся дальнейшая последовательность.
+\clearpage
+\section*{Алгоритм: поиск остатка через цикл}
+\begin{center}
+\vspace{5mm}
+\begin{tikzpicture}[
+ node distance=8mm and 12mm,>=Stealth,
+ act/.style={draw=accent,rounded corners=2pt,text width=65mm,align=center,inner sep=5pt,font=\small},
+ term/.style={draw=accent,ellipse,align=center,inner sep=5pt,font=\small},
+ dec/.style={draw=accent,diamond,aspect=2.6,align=center,text width=37mm,inner sep=1pt,font=\small},
+ arr/.style={->,draw=darkaccent,line width=.6pt}]
+\node[term] (start) {Начало: $a^n$, модуль $m$};
+\node[act,below=of start] (init) {Найти и записать $r_1$; $k=1$};
+\node[act,below=of init] (next) {Найти $r_{k+1}$ как остаток от деления $a r_k$ на $m$};
+\node[dec,below=of next] (rep) {Остаток уже встречался?};
+\node[act,right=13mm of rep,text width=30mm] (inc) {Записать $r_{k+1}$;\\ увеличить $k$ на $1$};
+\node[act,below=of rep] (cycle) {Пусть повторился $r_s$.\\ Период $T=k+1-s$};
+\node[dec,below=of cycle] (pre) {$n<s$?};
+\node[act,below=11mm of pre,xshift=-38mm,text width=47mm] (direct) {Взять $r_n$ из начального участка};
+\node[act,below=11mm of pre,xshift=38mm,text width=47mm] (choose) {Найти остаток $j$ от деления $n-s$ на $T$; взять $r_{s+j}$};
+\node[term,below=11mm of pre,yshift=-28mm] (end) {Ответ: найденный остаток};
+\draw[arr] (start)--(init);\draw[arr] (init)--(next);\draw[arr] (next)--(rep);
+\draw[arr] (rep.east)--node[above,font=\small]{нет}(inc.west);
+\draw[arr] (inc.north) |- (next.east);
+\draw[arr] (rep)--node[right,font=\small]{да}(cycle);
+\draw[arr] (cycle)--(pre);
+\draw[arr] (pre.west) -| node[pos=.25,above,font=\small]{да}(direct.north);
+\draw[arr] (pre.east) -| node[pos=.25,above,font=\small]{нет}(choose.north);
+\draw[arr] (direct.south) |- (end.west);
+\draw[arr] (choose.south) |- (end.east);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section{Последовательное возведение в квадрат}
+Если период искать долго, удобно представить показатель суммой степеней двойки: $1,2,4,8,16,32,\ldots$. Затем последовательно возводить остатки в квадрат.
+\ex{Пример 5. Последние две цифры $3^{20}$}
+Работаем по модулю $100$. Заметим, что $20=5\cdot 2\cdot 2$.
+\[
+\begin{aligned}
+3^5&=243\equiv43\md{100},\\
+3^{10}&=(3^5)^2\equiv43^2=1849\equiv49\md{100},\\
+3^{20}&=(3^{10})^2\equiv49^2=2401\equiv1\md{100}.
+\end{aligned}
+\]
+Последние две цифры: $01$.
+\ex{Пример 6. Остаток $2^{45}$ по модулю $13$}
+Разложим показатель: $45=32+8+4+1$. Начинаем с $2^1$ и каждый раз удваиваем показатель, возводя предыдущий остаток в квадрат.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Степень & Вычисление & Остаток по модулю $13$\\
+\midrule
+$2^1$&$2$&2\\
+$2^2$&$2^2=4$&4\\
+$2^4$&$4^2=16$&3\\
+$2^8$&$3^2=9$&9\\
+$2^{16}$&$9^2=81$&3\\
+$2^{32}$&$3^2=9$&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+Используем только строки, соответствующие слагаемым показателя $45$:
+\[
+\begin{aligned}
+2^{45}&=2^{32}\cdot2^8\cdot2^4\cdot2^1\\
+ &\equiv9\cdot9\cdot3\cdot2=486\equiv5\md{13}.
+\end{aligned}
+\]
+Ответ: $5$. Для разложения показателя удобно выбирать наибольшую степень двойки, не превышающую оставшееся число, вычитать её и повторять до нуля.
+\clearpage
+\section{Одна задача --- два способа решения}
+\ex{Пример 7. Остаток $2^{15}$ по модулю $5$}
+\textbf{Способ 1. Через период.} Остатки: $2,4,3,1$; $T=4$.
+\[
+15=4\cdot3+3\quad\Longrightarrow\quad 2^{15}\equiv3\md5.
+\]
+\textbf{Способ 2. Через квадраты.} $15=8+4+2+1$.
+\[
+2^1\equiv2,\quad 2^2\equiv4,\quad 2^4\equiv1,\quad 2^8\equiv1\md5.
+\]
+\[
+2^{15}\equiv1\cdot1\cdot4\cdot2=8\equiv3\md5.
+\]
+Оба способа дают остаток $3$.
+\ex{Пример 8. Остаток $3^{2025}+4^{2025}$ по модулю $7$}
+У числа $3$ цикл остатков $3,2,6,4,5,1$; у числа $4$ --- $4,2,1$.
+\[
+2025=6\cdot337+3=3\cdot675.
+\]
+Следовательно, $3^{2025}\equiv6\md7$, $4^{2025}\equiv1\md7$.
+\[
+3^{2025}+4^{2025}\equiv6+1=7\equiv0\md7.
+\]
+Можно короче: $3\equiv-4\md7$, а $2025$ нечётно. Поэтому сумма сравнима с $-4^{2025}+4^{2025}=0$ по модулю $7$.
+
+\section{Типичные ошибки}
+\begin{itemize}
+\item Проверяйте модуль на каждом шаге: при смене делителя предыдущие остатки использовать нельзя без нового обоснования.
+\item Сокращайте показатель только после установления периода; учитывайте начало цикла.
+\item При нулевом остатке показателя и цикле с первой степени выбирайте последний элемент цикла.
+\item После сложения или умножения остатков ещё раз приведите результат к диапазону $0\le r<m$.
+\item Учитывайте чётность: $(-a)^n=-a^n$ для нечётного $n$ и $(-a)^n=a^n$ для чётного $n$.
+\end{itemize}
+\clearpage
+\section*{Тренировочный блок}
+Вычисляйте остатки последовательно, сохраняя модуль. В заданиях 8 и 9 по возможности используйте два способа.
+\ex{Базовый уровень}
+\begin{enumerate}
+\item Найдите последнюю цифру числа $9^{205}$.
+\item Найдите последнюю цифру числа $7^{2027}$.
+\item Найдите последнюю цифру числа $12^{2026}$.
+\end{enumerate}
+\ex{Средний уровень}
+\begin{enumerate}[resume]
+\item Найдите остаток от деления $4^{19}$ на $7$.
+\item Найдите последние две цифры числа $7^{18}$.
+\item Найдите остаток от деления $6^{99}$ на $20$. Укажите длину предпериода и периода, начиная с первой степени.
+\item Найдите остаток от деления $2^{27}$ на $12$. Укажите первый показатель цикла и его длину.
+\end{enumerate}
+\ex{Повышенный уровень}
+\begin{enumerate}[resume]
+\item Найдите остаток от деления $3^{37}$ на $17$, используя последовательное возведение в квадрат.
+\item Найдите остаток от деления $2^{43}+3^{43}$ на $11$.
+\item Докажите, что $5^n+12^n$ делится на $17$ при каждом положительном нечётном целом $n$.
+\end{enumerate}
+\ex{Олимпиадный уровень}
+\begin{enumerate}[resume]
+\item Найдите последние три цифры числа $7^{2026}$, не вычисляя саму степень.
+\item Найдите все положительные целые $n$, при которых $2^n+3^n+6^n$ делится на $7$. Докажите полноту ответа.
+\end{enumerate}
+\vfill
+\textcolor{darkaccent}{\textbf{Самопроверка перед ответом}}\par
+\begin{itemize}
+\item Модуль сохранён на всех этапах.
+\item Начало и длина цикла определены верно.
+\item Итоговый остаток неотрицателен и меньше модуля.
+\end{itemize}
+\clearpage
+\section*{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{c X}
+\toprule
+№ & Ответ\\
+\midrule
+1 & $9$\\
+2 & $3$\\
+3 & $4$\\
+4 & $4$\\
+5 & $49$\\
+6 & $16$; длина предпериода $1$, период $1$\\
+7 & $8$; первый показатель $s=2$, период $T=2$\\
+8 & $5$\\
+9 & $2$\\
+10 & Делится на $17$ для всех указанных $n$\\
+11 & $649$\\
+12 & $n=6k+2$ или $n=6k+4$, где $k=0,1,2,\ldots$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{12mm}
+\begin{center}\Large\color{darkaccent} Итоговая памятка\end{center}
+\begin{tabularx}{\linewidth}{p{.37\linewidth} X}
+\toprule
+Сигнал в задаче & Полезное действие\\
+\midrule
+Последние цифры & Выберите модуль $10$, $100$ или $1000$.\\
+Короткий цикл & Найдите период, затем позицию показателя в цикле.\\
+Цикл начинается позже & Учтите предпериод и используйте $n-s$.\\
+Длинный или неизвестный цикл & Разложите показатель и вычисляйте остатки квадратов.\\
+Сумма степеней & Найдите остатки слагаемых и приведите их сумму по модулю.\\
+Противоположные основания по модулю & Проверьте чётность показателя и возможность сокращения.\\
+\bottomrule
+\end{tabularx}
+\end{document}

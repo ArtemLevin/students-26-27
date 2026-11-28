@@ -5,6 +5,51 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
   {
+  "date": "2026-11-28",
+  "ktpRefs": [],
+  "href": "28.11.26.html",
+  "title": "Степени и остатки. Цикличность и делимость",
+  "navTitle": "Степени и остатки. Цикличность и делимость",
+  "navSubtitle": "Ксения Клыкова · 28 ноября 2026: сравнения по модулю, циклы и предпериоды, последние цифры, последовательное возведение в квадрат и делимость степеней.",
+  "summary": "Ксения Клыкова · 28 ноября 2026: сравнения по модулю, циклы и предпериоды, последние цифры, последовательное возведение в квадрат и делимость степеней.",
+  "topics": [
+    "Сравнения по модулю",
+    "Циклы и предпериоды",
+    "Последние цифры числа",
+    "Последовательное возведение в квадрат",
+    "Делимость степеней"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t19_remainders",
+      "evidenceAnchor": "cycles",
+      "relation": "practiced",
+      "label": "Циклы и предпериоды остатков",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_digits",
+      "evidenceAnchor": "cycles",
+      "relation": "practiced",
+      "label": "Последние цифры степеней",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_divisibility",
+      "evidenceAnchor": "divisibility",
+      "relation": "practiced",
+      "label": "Делимость степенных выражений",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "28.11.26.html",
+    "pdf": "../pdf_docs/28.11.26.pdf",
+    "tex": "../tex_docs/28.11.26.tex",
+    "lab": "28.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-26",
   "ktpRefs": [],
   "href": "26.11.26.html",

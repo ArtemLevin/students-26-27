@@ -1,0 +1,326 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,left=20mm,right=20mm,top=20mm,bottom=20mm,headheight=25pt]{geometry}
+\usepackage{microtype,xcolor,tikz,booktabs,tabularx,enumitem,fancyhdr,titlesec,setspace}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\onehalfspacing
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=5pt,topsep=3pt}
+\titleformat{\section}{\Large\color{darkaccent}}{\thesection.}{0.5em}{}[\vspace{3pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{9pt}
+\titleformat{\subsection}{\normalsize\color{darkaccent}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\setstretch{1}\small Модуль и квадратные корни}
+\fancyhead[R]{\setstretch{1}\small Екатерина Скелли}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height\headrulewidth\hfill}}
+\newcommand{\ex}[1]{\subsection*{#1}}
+\tikzset{flow/.style={draw=darkaccent,rounded corners=3pt,align=center,text width=9cm,minimum height=11mm,inner sep=5pt,font=\normalsize}, terminal/.style={ellipse,draw=darkaccent,align=center,inner sep=6pt,font=\normalsize}, decision/.style={diamond,aspect=2.8,draw=darkaccent,align=center,inner sep=2pt,font=\normalsize}, arr/.style={-{Stealth[length=2.5mm]},thick,draw=darkaccent}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{14mm}
+{\huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Модуль и квадратные корни.\\ Преобразование выражений\par}
+\vspace{15mm}
+{\large Алгебра: свойства корней и формулы сокращённого умножения\par}
+\vfill
+{\large Екатерина Скелли\par}
+\vspace{10mm}
+{\large 28 ноября 2026 г.\par}
+\vspace{16mm}
+{\small Лёвин Артём Александрович\\ эксклюзивно для Екатерины Скелли\par}
+\vspace{19mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\fill[accent] (6,0) circle (1.2pt);
+\end{tikzpicture}
+\end{center}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Модуль и знак выражения}
+Модуль числа --- его расстояние от нуля на числовой прямой. Поэтому $|u|\ge0$ для любого действительного $u$.
+\[
+|u|=\begin{cases}u,&u\ge0,\\-u,&u<0.\end{cases}
+\]
+В роли $u$ может выступать целое выражение. Чтобы раскрыть модуль, определите, при каких значениях переменной это выражение неотрицательно, и отдельно рассмотрите отрицательные значения.
+\ex{Пример 1. Положительный коэффициент при переменной}
+\[
+|4x-8|=\begin{cases}4x-8,&4x-8\ge0,\\-(4x-8),&4x-8<0\end{cases}
+=\begin{cases}4x-8,&x\ge2,\\-4x+8,&x<2.\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1cm]
+\draw[-{Stealth}] (-2.5,0)--(2.5,0) node[right]{$x$};
+\draw[accent,very thick,-{Stealth}] (0,.12)--(2.25,.12);
+\draw[darkaccent,thick,-{Stealth}] (-.04,-.12)--(-2.25,-.12);
+\fill[accent] (0,.12) circle (2pt);
+\draw[darkaccent,fill=white] (0,-.12) circle (2pt);
+\node[above=5pt] at (1.2,.12) {$4x-8\ge0$};
+\node[below=5pt] at (-1.2,-.12) {$4x-8<0$};
+\node[below=8pt] at (0,0) {$2$};
+\end{tikzpicture}
+\end{center}
+\ex{Пример 2. Отрицательный коэффициент при переменной}
+\[
+-2x-3\ge0\ \Longleftrightarrow\ -2x\ge3
+\ \Longleftrightarrow\ x\le-\frac32.
+\]
+При делении неравенства на отрицательное число знак неравенства меняется на противоположный. Следовательно,
+\[
+|-2x-3|=\begin{cases}-2x-3,&x\le-\frac32,\\2x+3,&x>-\frac32.\end{cases}
+\]
+\textbf{Самопроверка.} При $x=0$ результат равен $3$. В точке $x=-\frac32$ обе формулы дают ноль. Равенство удобно включать в ветвь $u\ge0$; на границе обе формулы совпадают.
+\clearpage
+\section{Квадрат под корнем и полный квадрат}
+Арифметический квадратный корень $\sqrt{A}$ определён при $A\ge0$ и всегда неотрицателен. Поэтому для любого действительного $u$ верно
+\[
+\sqrt{u^2}=|u|,\qquad (\sqrt{A})^2=A\quad(A\ge0).
+\]
+\ex{Пример 3. Учитываем дополнительное условие}
+\[
+\sqrt{(x-9)^2}=|x-9|=x-9\quad\text{при }x\ge9.
+\]
+\[
+\sqrt{(7-a)^2}=|7-a|=7-a\quad\text{при }a\le7.
+\]
+Знак раскрытия определяется знаком всего выражения под модулем. Сравните $x-9$ и $7-a$: направление неравенства зависит от коэффициента при переменной.
+\ex{Как распознать полный квадрат}
+\[
+(p\pm q)^2=p^2\pm2pq+q^2.
+\]
+Представьте крайние слагаемые квадратами, проверьте средний член и сверните трёхчлен. Для контроля раскройте скобки обратно.
+\[
+4a^2-4a+1=(2a)^2-2\cdot2a\cdot1+1^2=(2a-1)^2.
+\]
+\[
+4x^2-12xy+9y^2=(2x-3y)^2.
+\]
+Запись $(4a-1)^2$ для первого трёхчлена ошибочна: при раскрытии получается $16a^2-8a+1$.
+\ex{Пример 4. Сочетаем оба приёма}
+Упростим $\sqrt{4a^2-4a+1}$ при $a>1$.
+\[
+\sqrt{4a^2-4a+1}=\sqrt{(2a-1)^2}=|2a-1|.
+\]
+\[
+2a-1\ge0\ \Longleftrightarrow\ a\ge\frac12.
+\]
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=1cm]
+\draw[-{Stealth}] (-.2,0)--(2,0) node[right]{$a$};
+\foreach \x/\lab in {.5/{\frac12},1/{1}} {\draw (\x,-.06)--(\x,.06) node[below=3pt]{$\lab$};}
+\draw[accent,very thick,-{Stealth}] (.5,.25)--(1.95,.25);
+\fill[accent] (.5,.25) circle (2pt);
+\node[above,accent] at (1.15,.25) {$a\ge\frac12$};
+\draw[darkaccent,very thick,-{Stealth}] (1,-.46)--(1.95,-.46);
+\draw[darkaccent,fill=white] (1,-.46) circle (2pt);
+\node[below, darkaccent] at (1.5,-.46) {$a>1$};
+\end{tikzpicture}
+\end{center}
+Весь заданный промежуток лежит в области $a\ge\frac12$. Ответ: $2a-1$ при $a>1$.
+\clearpage
+\begin{center}
+{\Large\color{darkaccent} Алгоритм: упрощение корня из полного квадрата\par}
+\vspace{12mm}
+\begin{tikzpicture}[node distance=9mm]
+\node[terminal] (start) {Начало: $\sqrt{P}$, где $P$ --- полный квадрат};
+\node[flow,below=of start] (square) {Представьте $P$ в виде $u^2$.\\ Проверьте средний член, если это трёхчлен.};
+\node[flow,below=of square] (mod) {Запишите $\sqrt{u^2}=|u|$.};
+\node[flow,below=of mod] (sign) {Решите $u\ge0$ и $u<0$.\\ Сопоставьте с условием задачи.};
+\node[decision,below=12mm of sign] (check) {Всегда $u\ge0$?};
+\node[flow,text width=2.7cm,left=15mm of check] (pos) {Ответ: $u$};
+\node[decision,below=15mm of check] (negcheck) {Всегда $u\le0$?};
+\node[flow,text width=2.7cm,right=15mm of negcheck] (neg) {Ответ: $-u$};
+\node[flow,text width=4.8cm,below=15mm of negcheck] (both) {Ответ по случаям:\\ $u$ при $u\ge0$,\\ $-u$ при $u<0$.};
+\node[terminal,below=15mm of both] (end) {Конец};
+\draw[arr] (start)--(square);\draw[arr] (square)--(mod);\draw[arr] (mod)--(sign);\draw[arr] (sign)--(check);
+\draw[arr] (check.west)--node[above]{да}(pos.east);
+\draw[arr] (check.south)--node[right]{нет}(negcheck.north);
+\draw[arr] (negcheck.east)--node[above]{да}(neg.west);
+\draw[arr] (negcheck.south)--node[right]{нет}(both.north);
+\draw[arr] (both.south)--(end.north);
+\draw[arr] (pos.south)|-(end.west);
+\draw[arr] (neg.south)|-(end.east);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section{Свойства квадратных корней}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Свойство & Условия применимости\\
+\midrule
+$\sqrt{AB}=\sqrt A\,\sqrt B$ & $A\ge0$, $B\ge0$\\
+$\sqrt{\dfrac AB}=\dfrac{\sqrt A}{\sqrt B}$ & $A\ge0$, $B>0$\\
+$\sqrt{a^2b^2}=|a|\,|b|$ & Любые действительные $a,b$\\
+$\sqrt{\dfrac{a^2}{b^2}}=\dfrac{|a|}{|b|}$ & $b\ne0$\\
+\bottomrule
+\end{tabularx}
+\ex{Важное ограничение}
+Корень суммы или разности в общем случае нельзя распределять по слагаемым:
+\[
+\sqrt{a^2\pm b^2}\ne |a|\pm|b|\quad\text{в общем случае}.
+\]
+Например, $\sqrt{4^2-3^2}=\sqrt7$, тогда как $4-3=1$.
+Если под корнем разность квадратов, можно сначала разложить её на множители, а затем применить свойства корней при допустимых знаках множителей.
+\section{Десятичные дроби под корнем}
+Количество цифр после запятой определяет знаменатель: одна цифра --- $10$, две --- $100$, три --- $1000$.
+\[
+16,9=\frac{169}{10}=169\cdot0,1,\qquad
+1,69=\frac{169}{100}=169\cdot0,01.
+\]
+\[
+0,169=\frac{169}{1000},\qquad 0,36=\frac{36}{100}.
+\]
+\ex{Пример 5. Произведение десятичных дробей}
+\begin{align*}
+\sqrt{16,9\cdot14,4\cdot0,36}
+&=\sqrt{\frac{169\cdot144\cdot36}{10\cdot10\cdot100}}\\
+&=\frac{13\cdot12\cdot6}{100}=9,36.
+\end{align*}
+Удобно объединять знаменатели до извлечения корня. Например, $\sqrt{10^{2k}}=10^k$ при целом $k\ge0$; для нечётного числа нулей это правило в виде простого деления их количества пополам неприменимо.
+\clearpage
+\section{Общий множитель и разность квадратов}
+До вычислений проверьте, можно ли вынести общий множитель:
+\[
+AB+AC=A(B+C),\qquad AB-AC=A(B-C).
+\]
+\ex{Пример 6. Общий множитель под корнем}
+\begin{align*}
+\sqrt{2,5\cdot2,4+2,5^2}
+&=\sqrt{2,5(2,4+2,5)}=\sqrt{2,5\cdot4,9}\\
+&=\sqrt{\frac{25\cdot49}{100}}=\frac{5\cdot7}{10}=3,5.
+\end{align*}
+Общим множителем может быть и корень. Если требуется, представьте число квадратом корня:
+\[
+3-2\sqrt3=\sqrt3(\sqrt3-2),\qquad
+7\sqrt5-5=\sqrt5(7-\sqrt5).
+\]
+\ex{Пример 7. Разность квадратов и вычисления по действиям}
+Используйте $(p-q)(p+q)=p^2-q^2$. Сначала обработаем каждое произведение отдельно:
+\[
+(4\sqrt2-2\sqrt3)(6\sqrt2+3\sqrt3)-(1-\sqrt3)(\sqrt3+1).
+\]
+Первое произведение:
+\begin{align*}
+(4\sqrt2-2\sqrt3)(6\sqrt2+3\sqrt3)
+&=6(2\sqrt2-\sqrt3)(2\sqrt2+\sqrt3)\\
+&=6\bigl((2\sqrt2)^2-(\sqrt3)^2\bigr)\\
+&=6(8-3)=30.
+\end{align*}
+Второе произведение:
+\[
+(1-\sqrt3)(\sqrt3+1)=1^2-(\sqrt3)^2=-2.
+\]
+Возвращаемся к исходному выражению: $30-(-2)=32$.
+\textbf{Проверяйте скобки.} В квадрате $(2\sqrt2)^2$ возводятся в квадрат оба множителя: $2^2\cdot2=8$. При вычитании отрицательного результата обязательно сохраняйте скобки до упрощения знаков.
+\clearpage
+\section{Сумма и разность вложенных корней}
+Когда требуется найти значение выражения, состоящего из двух корней, полезно сначала вычислить его квадрат по формуле сокращённого умножения, а затем восстановить знак исходного выражения.
+\ex{Пример 8. Сумма корней}
+\[
+a=\sqrt{21+2\sqrt{38}}+\sqrt{21-2\sqrt{38}}.
+\]
+Оба подкоренных выражения положительны: $21>2\sqrt{38}$, так как $441>152$. Следовательно, $a>0$.
+\begin{align*}
+a^2&=(21+2\sqrt{38})+(21-2\sqrt{38})\\
+&\quad+2\sqrt{(21+2\sqrt{38})(21-2\sqrt{38})}\\
+&=42+2\sqrt{21^2-(2\sqrt{38})^2}\\
+&=42+2\sqrt{441-152}=42+34=76.
+\end{align*}
+Так как $a>0$, получаем $a=\sqrt{76}=2\sqrt{19}$.
+\ex{Пример 9. Разность корней}
+\[
+b=\sqrt{22+2\sqrt{85}}-\sqrt{22-2\sqrt{85}}.
+\]
+Оба корня определены ($484>340$), первый больше второго, поэтому $b>0$. При возведении в квадрат средний член имеет знак минус:
+\begin{align*}
+b^2&=44-2\sqrt{22^2-(2\sqrt{85})^2}\\
+&=44-2\sqrt{484-340}=44-24=20,\\
+b&=\sqrt{20}=2\sqrt5.
+\end{align*}
+\ex{Чек-лист самопроверки}
+\begin{itemize}
+\item Проверены знаки обоих подкоренных выражений.
+\item В квадрате суммы средний член положителен, в квадрате разности --- отрицателен.
+\item В произведении сопряжённых выражений использована разность квадратов.
+\item При восстановлении числа из его квадрата учтён исходный знак: $\sqrt{a^2}=|a|$.
+\end{itemize}
+\clearpage
+\section*{Тренировочный блок}
+Выполняйте преобразования последовательно. В заданиях с модулем укажите условия каждой ветви. При извлечении корня из полного квадрата учитывайте заданный промежуток.
+\ex{Базовый уровень}
+\begin{enumerate}
+\item Раскройте модуль $|5x-15|$ для всех действительных $x$.
+\item Раскройте модуль $|4-3x|$ для всех действительных $x$.
+\item Вычислите $\sqrt{13^2-5^2}$.
+\item Представьте в виде квадрата двучлена $9x^2-24xy+16y^2$.
+\end{enumerate}
+\ex{Средний уровень}
+\begin{enumerate}[resume]
+\item Упростите $\sqrt{9a^2-12a+4}$ при $a\le0$.
+\item Вычислите $\sqrt{6,4\cdot12,1\cdot0,25}$.
+\item Вычислите $\sqrt{3,6\cdot1,3+3,6^2}$.
+\item Вынесите общий множитель $\sqrt7$ за скобки: $7-3\sqrt7$.
+\end{enumerate}
+\ex{Повышенный уровень}
+\begin{enumerate}[resume]
+\item Упростите выражение
+\[
+(6\sqrt2-3\sqrt5)(4\sqrt2+2\sqrt5)-(2-\sqrt5)(2+\sqrt5).
+\]
+\item Найдите $t^2$ и $t$, если
+\[
+t=\sqrt{13+2\sqrt{30}}-\sqrt{13-2\sqrt{30}}.
+\]
+\end{enumerate}
+\clearpage
+\section*{Ответы}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+№ & Ответ\\
+\midrule
+1 & $5x-15$ при $x\ge3$; $15-5x$ при $x<3$\\
+2 & $4-3x$ при $x\le\frac43$; $3x-4$ при $x>\frac43$\\
+3 & $12$\\
+4 & $(3x-4y)^2$\\
+5 & $2-3a$ при $a\le0$\\
+6 & $4,4$\\
+7 & $4,2$\\
+8 & $\sqrt7(\sqrt7-3)$\\
+9 & $19$\\
+10 & $t^2=12$; $t=2\sqrt3$\\
+\bottomrule
+\end{tabularx}
+\vspace{9mm}
+\section*{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие\\
+\midrule
+Модуль & Найдите знак всего выражения внутри модуля.\\
+Квадрат под корнем & Перейдите к модулю и учтите условие.\\
+Трёхчлен под корнем & Проверьте, является ли он полным квадратом.\\
+Десятичные дроби & Переведите в дроби со знаменателями $10^k$.\\
+Общий множитель & Вынесите его до вычислений.\\
+Сопряжённые скобки & Используйте разность квадратов.\\
+Два вложенных корня & Возведите выражение в квадрат, затем учтите его знак.\\
+\bottomrule
+\end{tabularx}
+\end{document}

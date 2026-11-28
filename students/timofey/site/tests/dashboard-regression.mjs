@@ -7,5 +7,8 @@ await runDashboardTests({student:'timofey',stateKey:'timofey-competence-state-v2
 // Live Chromium verification for the current finance lesson and laboratory.
 await import('./browser-20261017.mjs');
 
+// Verify the current geometry lesson, including independent model invariants.
+await import('./lesson-20261128.browser.mjs');
+
 // Historical Heatmap deep links must select the correct lesson sections.
 await import('./july-evidence-anchors.browser.mjs');
