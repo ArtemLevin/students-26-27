@@ -1,0 +1,286 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,left=20mm,right=20mm,top=23mm,bottom=20mm,headheight=25pt]{geometry}
+\usepackage{microtype,xcolor,tikz,tkz-euclide,booktabs,tabularx,enumitem,fancyhdr,titlesec,setspace}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{force}{HTML}{994438}
+\color{textgray}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\onehalfspacing
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=9pt,topsep=4pt}
+\titleformat{\section}{\Large\color{darkaccent}}{\thesection.}{0.5em}{}[\vspace{4pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{9pt}
+\newcommand{\sub}[1]{\par\medskip\textcolor{darkaccent}{\textbf{#1}}\par\smallskip}
+\newcommand{\N}{\,\text{Н}}
+\newcommand{\m}{\,\text{м}}
+\newcommand{\kg}{\,\text{кг}}
+\newcommand{\Nm}{\,\text{Н}\cdot\text{м}}
+\newcommand{\checkitem}{\item[$\square$]}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Момент силы и равновесие}
+\fancyhead[R]{\small Володя Хачатурян}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\tikzset{vec/.style={-{Stealth[length=3mm]},thick,force},dim/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]},accent},beam/.style={line width=1.5pt,darkaccent},axispt/.style={circle,fill=darkaccent,inner sep=2pt},flow/.style={draw=accent,rounded corners=3pt,text width=10.4cm,align=center,inner sep=8pt,font=\normalsize},terminal/.style={draw=accent,ellipse,minimum width=4cm,inner sep=6pt,align=center},link/.style={-{Stealth[length=3mm]},accent,thick}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{25mm}
+{\Large\color{darkaccent} ФИЗИКА\par}
+\vspace{15mm}
+{\Huge Чек-лист\par}
+\vspace{11mm}
+{\LARGE\color{accent} Момент силы. Рычаг\\[2mm] и равновесие тел\par}
+\vspace{15mm}
+{\large Статика: теория, алгоритмы и практика\par}
+\vfill
+{\large Володя Хачатурян\par}
+\vspace{8mm}
+{\large 28 ноября 2026 г.\par}
+\vspace{17mm}
+Лёвин Артём Александрович\\
+эксклюзивно для Володи Хачатуряна\par
+\vspace{16mm}
+\begin{tikzpicture}
+\draw[accent,line width=0.8pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\fill[darkaccent] (6,0) circle (1.2pt);
+\end{tikzpicture}
+\vspace{5mm}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Плечо силы}
+Рычаг --- твёрдое тело, способное поворачиваться относительно опоры (оси вращения). Например, доска качелей, лом или коромысло весов.
+
+\textbf{Линия действия силы} --- прямая, вдоль которой направлен вектор силы. Её можно продолжить в обе стороны.
+
+\textbf{Плечо силы} $l$ --- кратчайшее расстояние от выбранной точки $O$ (оси, перпендикулярной плоскости рисунка) до линии действия силы. Чтобы найти плечо, проведите к этой прямой перпендикуляр из точки $O$.
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\tkzDefPoint(-3,-0.8){A}\tkzDefPoint(3,0.8){B}\tkzDefPoint(0,0){O}
+\tkzDefPoint(-3,0){C}\tkzDefPoint(3,0){D}
+\draw[beam] (A)--(B);
+\draw[darkaccent] (O)--(-.32,-.55)--(.32,-.55)--cycle;
+\draw[dashed,accent] (-3,-1.7)--(-3,1.35) (3,-1.7)--(3,1.35);
+\draw[accent,thick] (C)--(O)--(D);
+\draw[vec] (A)--++(0,-1.05) node[below]{$F_1$};
+\draw[vec] (B)--++(0,-1.65) node[below]{$F_2$};
+\tkzMarkRightAngle[size=.18](O,C,A)\tkzMarkRightAngle[size=.18](O,D,B)
+\tkzDrawPoints[fill=darkaccent,color=darkaccent,size=3](O)
+\tkzLabelPoints[above](O)\tkzLabelPoints[left](A,C)\tkzLabelPoints[right](B,D)
+\node[accent,above] at (-1.5,0.1) {$l_1=OC$};
+\node[accent,below] at (1.5,-.05) {$l_2=OD$};
+\end{tikzpicture}
+\end{center}
+На схеме плечо $F_1$ равно $OC$, плечо $F_2$ равно $OD$. Отрезки $OA$ и $OB$ идут вдоль наклонного рычага и в общем случае отличаются от плеч.
+\sub{Как найти плечо силы тяжести лестницы}
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,3){A}\tkzDefPoint(4,0){C}\tkzDefPoint(2,1.5){O}\tkzDefPoint(2,0){D}
+\draw[gray,thick] (0,3.3)--(0,0)--(4.5,0);
+\draw[beam] (A)--(C); \draw[dashed,accent] (2,2.4)--(2,-.8);
+\draw[vec] (O)--(2,.25) node[left]{$mg$};
+\draw[accent,thick] (D)--(C);
+\tkzMarkRightAngle[size=.2](C,D,O)
+\tkzLabelPoints[left](A)\tkzLabelPoints[right](O)\tkzLabelPoints[below](D,C)
+\node[accent,below] at (3,-.47) {$l=CD$};
+\end{tikzpicture}
+\end{center}
+Относительно точки $C$ плечом силы тяжести является горизонтальный отрезок $CD$. Если линия действия силы проходит через выбранную ось, то $l=0$.
+
+\sub{Если на коромысле есть деления}
+Считайте промежутки между отметками от опоры до груза. Например, три деления слева и шесть справа означают, что правое плечо вдвое длиннее левого. В отношении плеч длина одного деления сокращается.
+\clearpage
+\begingroup
+\setstretch{1.12}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\section{Момент силы и его знак}
+Момент силы характеризует вращательное действие силы относительно выбранной оси. Модуль момента равен произведению модуля силы на плечо:
+\[|M|=Fl,\qquad [M]=\text{Н}\cdot\text{м}.\]
+В задачах на плоское вращение удобно договориться о знаках: против часовой стрелки --- плюс, по часовой стрелке --- минус.
+\begin{center}
+\begin{tikzpicture}
+\draw[beam] (-4,0)--(4,0);\draw[darkaccent] (0,0)--(-.3,-.5)--(.3,-.5)--cycle;
+\node[axispt,label=above:$O$] at (0,0) {};
+\draw[vec] (-3.5,0)--(-3.5,-1.1) node[below]{$F_1$};
+\draw[vec] (3.5,0)--(3.5,-1.1) node[below]{$F_2$};
+\draw[link] (-1.05,.25) arc[start angle=165,end angle=245,radius=1.08];
+\draw[link] (1.05,.25) arc[start angle=15,end angle=-65,radius=1.08];
+\node at (-2,-1.05) {$M_1>0$};\node at (2,-1.05) {$M_2<0$};
+\end{tikzpicture}
+\end{center}
+Знак определяется направлением возможного поворота, которое создаёт конкретная сила. Две одинаково направленные силы могут иметь моменты противоположных знаков.
+\sub{Сила тяжести и единицы СИ}
+\[F_{\text{тяж}}=mg,\qquad m=\frac{F_{\text{тяж}}}{g},\qquad g=10\,\text{Н/кг}\quad\text{(в задачах пособия)}.\]
+Массу записывают в килограммах, силу --- в ньютонах, плечо --- в метрах. Например, $300\,\text{г}=0,3\kg$, $20\,\text{см}=0,2\m$.
+\sub{Пример. Наклонная плоскость}
+Брусок массой $0,1\kg$ находится на середине наклонной плоскости длиной $0,6\m$, составляющей угол $60^\circ$ с горизонтом. Найдём момент силы тяжести относительно нижнего конца $O$.
+\begin{center}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){O}\tkzDefPoint(0.9,0){A}\tkzDefPoint(0.9,{0.9*sqrt(3)}){B}\tkzDefPoint(1.8,{1.8*sqrt(3)}){K}
+\draw[beam] (O)--(K)--(1.8,0)--cycle;
+\draw[dashed,accent] (B)--(A);
+\draw[vec] (B)--(.9,-.45) node[below]{$mg$};
+\tkzMarkRightAngle[size=.14](O,A,B)
+\tkzMarkAngle[size=.38](A,O,B)\tkzLabelAngle[pos=.65](A,O,B){\small $60^\circ$}
+\tkzDrawPoints[fill=darkaccent,color=darkaccent,size=4](B)
+\tkzLabelPoints[below left](O)\tkzLabelPoints[below right](A)\tkzLabelPoints[left](B)
+\node[align=left,anchor=west] at (3.0,1.55) {$OB=0,3\m$\\$OA=OB\cos60^\circ$\\$OA=0,15\m$};
+\end{tikzpicture}
+\end{center}
+В треугольнике $OAB$ угол при $B$ равен $30^\circ$, поэтому $OA=OB/2=0,15\m$. Сила тяжести создаёт поворот по часовой стрелке:
+\[M=-mg\cdot OA=-0,1\cdot10\cdot0,15=-0,15\Nm.\]
+Модуль момента: $0,15\Nm$.
+\endgroup
+\clearpage
+\section{Условие равновесия рычага}
+Условие равновесия рычага с закреплённой осью: сумма моментов всех сил относительно этой оси равна нулю. Если рычаг изначально покоится, это условие обеспечивает отсутствие поворота:
+\[\sum M_O=0.\]
+Если действуют только два ненулевых момента противоположных знаков, получаем правило рычага:
+\[F_1l_1-F_2l_2=0\quad\Longrightarrow\quad F_1l_1=F_2l_2.\]
+При заданном моменте увеличение плеча позволяет уменьшить силу. Например, длинная рукоять лома облегчает подъём груза.
+\sub{Пример 1. Найти силу}
+На коротком плече $0,1\m$ действует сила $3\N$. На противоположной стороне плечо равно $0,3\m$. Рычаг в равновесии.
+\begin{center}
+\begin{tikzpicture}
+\draw[beam] (-2,0)--(6,0);\draw[darkaccent] (0,0)--(-.3,-.55)--(.3,-.55)--cycle;
+\draw[vec] (-2,0)--(-2,-1.2) node[below]{$3\N$};
+\draw[vec] (6,0)--(6,-.7) node[below]{$F_2$};
+\draw[dim] (-2,.45)--(0,.45) node[midway,above]{$0,1\m$};
+\draw[dim] (0,.45)--(6,.45) node[midway,above]{$0,3\m$};
+\node[axispt] at (0,0) {};
+\end{tikzpicture}
+\end{center}
+\[3\cdot0,1-F_2\cdot0,3=0,\qquad F_2=\frac{3\cdot0,1}{0,3}=1\N.\]
+\sub{Пример 2. Найти массу груза}
+К левому концу невесомого стержня подвешен груз $3\kg$. Опора расположена на расстоянии $0,2L$ от левого конца стержня длиной $L$. Правое плечо равно $0,8L$.
+\[3g\cdot0,2L=m_2g\cdot0,8L\quad\Longrightarrow\quad m_2=\frac{3\cdot0,2}{0,8}=0,75\kg.\]
+Сокращение $g$ и $L$ возможно, поскольку $g$ одинаково для обоих грузов и $L>0$. При расчёте отдельных моментов обязательно используйте силы в ньютонах.
+\sub{Пример 3. Найти неизвестное плечо}
+По результатам опыта $F_1=30\N$, $F_2=15\N$, $l_2=0,4\m$.
+\[30l_1=15\cdot0,4,\qquad l_1=\frac{15\cdot0,4}{30}=0,2\m.\]
+Показывайте переход от уравнения к ответу: он помогает обнаружить арифметические ошибки.
+\clearpage
+\section{Центр тяжести и равновесие балки}
+Центр тяжести --- точка, через которую проходит линия действия равнодействующей сил тяжести тела. Для однородной прямой балки постоянного сечения он расположен посередине. У неоднородной балки центр тяжести может быть смещён к более массивной части; его положение определяют по условию.
+
+Для полного статического равновесия свободного твёрдого тела необходимы два условия: равенство нулю равнодействующей сил и суммы моментов относительно любой выбранной точки.
+\[\sum\vec F=\vec 0,\qquad \sum M_O=0.\]
+\sub{Пример. Балка на двух вертикальных тросах}
+Балка длиной $L$ и массой $m$ горизонтальна. Центр тяжести находится на расстоянии $a$ от левого конца ($0<a<L$). Найдём натяжения тросов $T_1$ и $T_2$.
+\begin{center}
+\begin{tikzpicture}
+\draw[beam] (0,0)--(10,0);
+\draw[vec] (0,0)--(0,1.3) node[above]{$T_1$};
+\draw[vec] (10,0)--(10,.9) node[above]{$T_2$};
+\draw[vec] (3.5,0)--(3.5,-1.25) node[below]{$mg$};
+\node[axispt,label=left:$O$] at (0,0){};
+\fill[accent] (3.5,0) circle (2pt);
+\draw[dim] (0,-.52)--(3.5,-.52) node[midway,below]{$a$};
+\draw[dim] (3.5,-.52)--(10,-.52) node[midway,below]{$L-a$};
+\draw[dim] (0,-2)--(10,-2) node[midway,below]{$L$};
+\end{tikzpicture}
+\end{center}
+Выбираем точку $O$ на левом конце: линия действия $T_1$ проходит через неё, поэтому момент $T_1$ равен нулю. Сила тяжести создаёт отрицательный момент, $T_2$ --- положительный.
+\[ -mga+T_2L=0\quad\Longrightarrow\quad T_2=\frac{mga}{L}.\]
+Из баланса вертикальных сил $T_1+T_2=mg$ получаем:
+\[T_1=mg-T_2=\frac{mg(L-a)}{L}.\]
+Например, при $m=20\kg$, $L=4\m$, $a=1\m$ имеем $T_2=50\N$, $T_1=150\N$. Проверка: $150+50=200\N=mg$.
+
+\textbf{Вывод.} Чем ближе центр тяжести к одному концу балки, тем больше натяжение соответствующего троса. При $a=L/2$ натяжения равны.
+\clearpage
+\section*{Алгоритм: задачи на равновесие}
+\vfill
+\begin{center}
+\begin{tikzpicture}[node distance=9mm]
+\node[terminal] (start) {Начало};
+\node[flow,below=of start] (forces) {Изобразите тело, опору и все действующие силы. Переведите данные в СИ.};
+\node[flow,below=of forces] (axis) {Выберите точку отсчёта моментов. Для балки удобно выбрать точку приложения неизвестной силы, которую искать не требуется.};
+\node[flow,below=of axis] (arms) {Проведите линии действия сил и перпендикуляры к ним. Найдите плечи $l_i$.};
+\node[flow,below=of arms] (mom) {Определите направление поворота для каждой силы. Запишите моменты со знаками: $M_i=\pm F_il_i$.};
+\node[flow,below=of mom] (eq) {Составьте уравнение $\sum M_O=0$. При необходимости добавьте уравнение баланса сил.};
+\node[flow,below=of eq] (solve) {Выразите неизвестную величину, подставьте числа, проверьте размерность и равновесие.};
+\node[terminal,below=of solve] (end) {Ответ с единицами};
+\foreach \a/\b in {start/forces,forces/axis,axis/arms,arms/mom,mom/eq,eq/solve,solve/end}{\draw[link] (\a)--(\b);}
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\section*{Тренировочный блок}
+В задачах принимайте $g=10\,\text{Н/кг}$. Рычаги и коромысла считайте невесомыми, если не сказано иначе. Опоры идеальные, трение в осях отсутствует. Записывайте формулы, знаки моментов и промежуточные преобразования.
+\sub{Базовый и средний уровень}
+\begin{enumerate}
+\item К концу наклонного рычага справа от оси приложена вертикальная сила $F=12\N$, направленная вниз. Расстояние вдоль рычага от оси до точки приложения силы равно $50\,\text{см}$, а горизонтальное расстояние до линии действия силы составляет $30\,\text{см}$. Найдите плечо силы и её момент относительно оси, учитывая знак.
+\item К одной точке рычага прикладывают силу $40\N$. Её линия действия проходит через ось вращения. Чему равен момент этой силы? Объясните, почему такая сила сама по себе не вызывает углового ускорения рычага вокруг оси.
+\item К левому концу горизонтальной доски качелей прикладывают вертикальную силу $80\N$, направленную вниз. Расстояние до опоры составляет $75\,\text{см}$. Найдите момент силы относительно опоры и укажите направление возможного поворота.
+\item На концах горизонтального рычага действуют две вертикальные силы, направленные вниз. На левом плече длиной $0,2\m$ приложена сила $36\N$. Правое плечо в три раза длиннее левого. Какую силу следует приложить к правому концу для сохранения равновесия?
+\item Во время лабораторной работы на левое плечо рычага подействовали силой $24\N$, а на правое --- силой $16\N$. Обе силы направлены вертикально вниз, длина правого плеча составляет $45\,\text{см}$. Найдите длину левого плеча при равновесии. Ответ выразите в сантиметрах.
+\end{enumerate}
+\sub{Самопроверка при решении}
+\begin{itemize}
+\checkitem Плечо построено перпендикулярно линии действия силы.
+\checkitem Длины переведены в метры; массы в формулах сил переведены в килограммы.
+\checkitem Знак каждого момента соответствует направлению поворота.
+\end{itemize}
+\clearpage
+\section*{Тренировочный блок (продолжение)}
+\sub{Уровень выше среднего и сложный}
+\begin{enumerate}[start=6]
+\item На левом конце невесомого стержня подвешен груз массой $6\kg$. Опору поставили на расстоянии одной четверти длины стержня от левого конца. Какой груз по массе следует подвесить к правому концу, чтобы стержень оставался горизонтальным?
+\item Для взвешивания рыбы используют лёгкую горизонтальную рейку с одинаковыми делениями. Точка подвеса расположена на расстоянии четырёх делений от рыбы слева и шести делений от гири справа. Масса гири равна $1,2\kg$. Весы находятся в равновесии. Определите массу рыбы.
+\item Брусок массой $400\,\text{г}$ находится в середине наклонной плоскости длиной $0,8\m$, которая образует с горизонтом угол $60^\circ$. Найдите плечо силы тяжести и модуль её момента относительно нижнего конца наклонной плоскости.
+\item Прямая однородная балка длиной $3\m$ и массой $18\kg$ подвешена горизонтально за концы на двух вертикальных тросах. Найдите силу натяжения каждого троса. Балка имеет постоянное сечение. Объясните, почему натяжения тросов одинаковы.
+\item Неоднородная балка длиной $5\m$ и массой $40\kg$ удерживается в горизонтальном положении двумя вертикальными тросами, прикреплёнными к её концам. Центр тяжести находится на расстоянии $1,5\m$ от левого конца. Найдите натяжение правого и левого тросов. Проверьте выполнение обоих условий равновесия.
+\end{enumerate}
+\sub{Дополнительный контроль оформления}
+\begin{itemize}
+\checkitem Если требуется масса, ответ получен в килограммах.
+\checkitem При подсчёте делений учитываются промежутки от опоры до груза.
+\checkitem Для балки учтена сила тяжести самой балки.
+\end{itemize}
+\clearpage
+\section*{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}c X@{}}
+\toprule
+№ & Ответ \\
+\midrule
+1 & $l=0,3\m$; $M=-3,6\Nm$ (по часовой стрелке).\\
+2 & $M=0\Nm$; плечо равно нулю.\\
+3 & $M=+60\Nm$; против часовой стрелки.\\
+4 & $12\N$.\\
+5 & $30\,\text{см}$.\\
+6 & $2\kg$.\\
+7 & $1,8\kg$.\\
+8 & $l=0,2\m$; $|M|=0,8\Nm$.\\
+9 & $T_1=T_2=90\N$; центр тяжести в середине балки.\\
+10 & $T_2=120\N$, $T_1=280\N$; $\sum F_y=0$, $\sum M_O=0$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\sub{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{0.34\linewidth} X@{}}
+\toprule
+Сигнал в задаче & Полезное действие\\
+\midrule
+Наклонный рычаг & Постройте перпендикуляр; найдите плечо геометрически.\\
+Масса груза & Используйте $F_{\text{тяж}}=mg$.\\
+Две силы и опора & При противоположных моментах примените $F_1l_1=F_2l_2$.\\
+Рейка с делениями & Считайте промежутки от опоры.\\
+Балка с двумя тросами & Выберите ось через один трос и запишите баланс моментов.\\
+Неоднородная балка & Возьмите положение центра тяжести из условия.\\
+\bottomrule
+\end{tabularx}
+\end{document}
