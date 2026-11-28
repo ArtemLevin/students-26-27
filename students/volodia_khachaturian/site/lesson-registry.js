@@ -3,6 +3,59 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-11-28",
+  "ktpRefs": [],
+  "href": "28.11.26.html",
+  "title": "Момент силы и равновесие",
+  "navTitle": "Момент силы и равновесие",
+  "navSubtitle": "Плечо силы, момент, равновесие рычага и балки: теория, разобранные примеры, лаборатория и 10 задач. Володя Хачатурян, 28 ноября 2026 года.",
+  "summary": "Плечо силы, момент, равновесие рычага и балки: теория, разобранные примеры, лаборатория и 10 задач. Володя Хачатурян, 28 ноября 2026 года.",
+  "topics": [
+    "плечо силы",
+    "момент силы и его знак",
+    "равновесие рычага",
+    "центр тяжести",
+    "балка на двух тросах",
+    "условия равновесия твёрдого тела"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "mech_27",
+      "evidenceAnchor": "torque",
+      "relation": "touched",
+      "label": "Момент силы и плечо",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_26",
+      "evidenceAnchor": "lever",
+      "relation": "touched",
+      "label": "Равновесие рычага",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_33",
+      "evidenceAnchor": "beam",
+      "relation": "touched",
+      "label": "Центр тяжести балки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_34",
+      "evidenceAnchor": "beam",
+      "relation": "touched",
+      "label": "Равновесие твёрдого тела",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "28.11.26.html",
+    "pdf": "../pdf_docs/28.11.26.pdf",
+    "tex": "../tex_docs/28.11.26.tex",
+    "lab": "28.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-23",
   "ktpRefs": [],
   "href": "23.11.26.html",
