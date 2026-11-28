@@ -1552,21 +1552,127 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-08-18",
-    "ktpRefs": [],
-    "href": "18.08.26.html",
-    "title": "Занятие 18.08.26",
-    "navTitle": "Занятие 18.08",
-    "navSubtitle": "профильный ЕГЭ · математика",
-    "summary": "Интерактивный чек-лист Тимофея Васильченко: планиметрия, векторы и базовая стереометрия, 18.08.26.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "18.08.26.html",
-      "pdf": "../pdf_docs/18.08.26.pdf",
-      "tex": "../tex_docs/18.08.26.tex"
+  "date": "2026-08-18",
+  "ktpRefs": [],
+  "href": "18.08.26.html",
+  "title": "Занятие 18.08.26",
+  "navTitle": "Занятие 18.08",
+  "navSubtitle": "профильный ЕГЭ · математика",
+  "summary": "Интерактивный чек-лист Тимофея Васильченко: планиметрия, векторы и базовая стереометрия, 18.08.26.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t1_circle_angles",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Центральные и вписанные углы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t1_parallelogram",
+      "evidenceAnchor": "areas",
+      "relation": "touched",
+      "label": "Параллелограммы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t1_areas",
+      "evidenceAnchor": "areas",
+      "relation": "touched",
+      "label": "Площади треугольников · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t1_right",
+      "evidenceAnchor": "triangle",
+      "relation": "touched",
+      "label": "Прямоугольный треугольник · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t1_isosceles",
+      "evidenceAnchor": "triangle",
+      "relation": "touched",
+      "label": "Равнобедренный треугольник · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t1_medians",
+      "evidenceAnchor": "triangle",
+      "relation": "touched",
+      "label": "Медианы, биссектрисы и высоты · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t1_trapezoid",
+      "evidenceAnchor": "trap",
+      "relation": "touched",
+      "label": "Трапеция · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_coordinates",
+      "evidenceAnchor": "vectors",
+      "relation": "touched",
+      "label": "Координаты вектора · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_length",
+      "evidenceAnchor": "vectors",
+      "relation": "touched",
+      "label": "Длина вектора · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_operations",
+      "evidenceAnchor": "vectors",
+      "relation": "touched",
+      "label": "Сложение и умножение векторов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_dot",
+      "evidenceAnchor": "vectors",
+      "relation": "touched",
+      "label": "Скалярное произведение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_angle",
+      "evidenceAnchor": "vectors",
+      "relation": "touched",
+      "label": "Угол между векторами · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_linear_combo",
+      "evidenceAnchor": "vectors",
+      "relation": "touched",
+      "label": "Линейные комбинации · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t3_cylinder",
+      "evidenceAnchor": "solids",
+      "relation": "touched",
+      "label": "Цилиндр · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t3_pyramid",
+      "evidenceAnchor": "solids",
+      "relation": "touched",
+      "label": "Пирамида · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "18.08.26.html",
+    "pdf": "../pdf_docs/18.08.26.pdf",
+    "tex": "../tex_docs/18.08.26.tex"
+  }
+},
   {
     "date": "2026-08-02",
     "ktpRefs": [],
