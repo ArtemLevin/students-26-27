@@ -72,7 +72,7 @@ try{
     await ev(i=>document.querySelectorAll('[data-enlarge]')[i].click(),index);assert.equal(await ev(()=>document.getElementById('diagramDialog').open),true);
     assert.equal(await ev(()=>{const a=[...document.querySelectorAll('[id]')].map(x=>x.id);return a.length-new Set(a).size}),0);
     await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
-    assert.equal(await ev(()=>document.getElementById('diagramDialog').open),false);assert.equal(await ev(()=>document.activeElement.hasAttribute('data-enlarge')),true);
+    assert.equal(await ev(()=>document.getElementById('diagramDialog').open),false);for(let tick=0;tick<30;tick++){if(await ev(()=>document.activeElement.hasAttribute('data-enlarge')))break;await pause(20)}assert.equal(await ev(()=>document.activeElement.hasAttribute('data-enlarge')),true);
   }
   const links=await ev(()=>[...document.querySelectorAll('a[href]')].map(x=>x.getAttribute('href')));
   for(const href of links){const [file,anchor]=href.split('#');const target=path.resolve(site,file||'28.11.26.html');assert.ok(fs.existsSync(target),href);if(anchor&&file!=='28.11.26-lab.html')assert.match(fs.readFileSync(target,'utf8'),new RegExp('id="'+anchor+'"'));}
