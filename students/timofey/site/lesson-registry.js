@@ -3,6 +3,79 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
   {
+  "date": "2026-11-28",
+  "ktpRefs": [],
+  "href": "28.11.26.html",
+  "title": "Подобие связывает стороны и площади",
+  "navTitle": "Подобие связывает стороны и площади",
+  "navSubtitle": "Планиметрия: три разобранные задачи, удвоение медианы, интерактивные чертежи и десять тренировочных задач.",
+  "summary": "Планиметрия: три разобранные задачи, удвоение медианы, интерактивные чертежи и десять тренировочных задач.",
+  "topics": [
+    "Подобие треугольников",
+    "Квадрат на гипотенузе",
+    "Удвоение медианы",
+    "Биссектрисы параллелограмма",
+    "Расстояние от центра ромба до стороны"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t1_right",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Прямоугольный треугольник и тригонометрия",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_medians",
+      "evidenceAnchor": "median",
+      "relation": "touched",
+      "label": "Удвоение медианы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_similarity",
+      "evidenceAnchor": "square",
+      "relation": "touched",
+      "label": "Подобие в задаче о квадрате",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_parallelogram",
+      "evidenceAnchor": "bisectors",
+      "relation": "touched",
+      "label": "Параллелограмм и две биссектрисы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_isosceles",
+      "evidenceAnchor": "bisectors",
+      "relation": "touched",
+      "label": "Равные углы и равные стороны",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t17_bisector",
+      "evidenceAnchor": "bisectors",
+      "relation": "touched",
+      "label": "Биссектрисы в параллелограмме",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_parallelogram",
+      "evidenceAnchor": "rhombus",
+      "relation": "touched",
+      "label": "Высота ромба и расстояние от центра",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "28.11.26.html",
+    "pdf": "../pdf_docs/28.11.26.pdf",
+    "tex": "../tex_docs/28.11.26.tex",
+    "lab": "28.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-27",
   "ktpRefs": [],
   "href": "27.11.26.html",
