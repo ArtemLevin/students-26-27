@@ -75,6 +75,17 @@ jobs:
               }
             }
             assert.equal(await page.locator('#practice details').count(),10);
+            await page.locator('#poster summary').click();
+            await page.locator('#poster-open img').scrollIntoViewIfNeeded();
+            await page.waitForFunction(()=>document.querySelector('#poster-open img').naturalWidth>0);
+            await page.locator('#poster-open').click();
+            assert.ok(await page.locator('#poster-dialog').evaluate(e=>e.open));
+            await page.keyboard.press('Escape');
+            assert.ok(!(await page.locator('#poster-dialog').evaluate(e=>e.open)));
+            assert.equal(await page.evaluate(()=>document.activeElement.id),'poster-open');
+            for(const href of ['../pdf_docs/28.11.26.pdf','../tex_docs/28.11.26.tex','../images/28.11.26.png']){
+              assert.equal((await page.request.get(new URL(href,base).href)).status(),200);
+            }
             await page.locator('#practice summary').first().click();
             assert.ok(await page.locator('#practice details').first().evaluate(e=>e.open));
             for(const [x,expected] of [[0,'6 − x'],[6,'x − 6'],[12,'x − 6']]){
