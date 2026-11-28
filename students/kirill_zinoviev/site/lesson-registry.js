@@ -3,6 +3,100 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-11-28",
+  "ktpRefs": [],
+  "href": "28.11.26.html",
+  "title": "Свойства степеней с натуральным показателем",
+  "navTitle": "Свойства степеней с натуральным показателем",
+  "navSubtitle": "Свойства степеней с натуральным показателем: умножение, деление, степень степени и произведения; пошаговые разборы и 10 задач. Кирилл Зиновьев, 28.11.26.",
+  "summary": "Свойства степеней с натуральным показателем: умножение, деление, степень степени и произведения; пошаговые разборы и 10 задач. Кирилл Зиновьев, 28.11.26.",
+  "topics": [
+    "степень с натуральным показателем",
+    "умножение и деление степеней",
+    "приведение к одинаковому основанию",
+    "степень степени и произведения",
+    "скобки, знак и дробное основание",
+    "10 задач по пути А"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "powers_1",
+      "evidenceAnchor": "meaning",
+      "relation": "touched",
+      "label": "Понимать основание и показатель степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_5",
+      "evidenceAnchor": "multiply",
+      "relation": "touched",
+      "label": "Умножать степени с одинаковыми основаниями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_7",
+      "evidenceAnchor": "outer-power",
+      "relation": "touched",
+      "label": "Возводить степень в степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_8",
+      "evidenceAnchor": "outer-power",
+      "relation": "touched",
+      "label": "Возводить произведение в степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_3",
+      "evidenceAnchor": "sign",
+      "relation": "touched",
+      "label": "Сохранять отрицательное основание в скобках",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_4",
+      "evidenceAnchor": "sign",
+      "relation": "touched",
+      "label": "Определять знак по чётности показателя",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_6",
+      "evidenceAnchor": "divide",
+      "relation": "touched",
+      "label": "Делить степени с одинаковыми основаниями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_9",
+      "evidenceAnchor": "fraction-base",
+      "relation": "touched",
+      "label": "Возводить дробь в степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "fractions_5",
+      "evidenceAnchor": "fraction-base",
+      "relation": "touched",
+      "label": "Переводить смешанное число в неправильную дробь",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_11",
+      "evidenceAnchor": "combined",
+      "relation": "touched",
+      "label": "Соблюдать порядок действий со степенями",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "28.11.26.html",
+    "pdf": "../pdf_docs/28.11.26.pdf",
+    "tex": "../tex_docs/28.11.26.tex"
+  }
+},
+{
   "date": "2026-11-19",
   "ktpRefs": [],
   "href": "19.11.26.html",

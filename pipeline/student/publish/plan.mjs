@@ -92,6 +92,21 @@ function sameObject(left,right){
   return JSON.stringify(stableObject(left))===JSON.stringify(stableObject(right));
 }
 
+function dashboardCacheProjections(siteRoot,registrySource){
+  const latest=parseLessonRegistrySource(registrySource)
+    .map(lesson=>lesson.date).sort().at(-1);
+  if(!latest)return [];
+  const version=latest.replaceAll('-','');
+  const projections=[
+    ['dashboard.js',/(from\s+["']\.\/lesson-registry\.js)(?:\?v=[^"']*)?(["'])/g],
+    ['index.html',/(<script\b[^>]*\bsrc=["'](?:\.\/)?dashboard\.js)(?:\?v=[^"']*)?(["'])/g]
+  ];
+  return projections.map(([name,pattern])=>{
+    const file=path.join(siteRoot,name),snapshot=fileSnapshot(file);
+    return {file,snapshot,after:snapshot.source?.replace(pattern,`$1?v=${version}$2`)??null};
+  });
+}
+
 export function buildV2PublicationPlan({
   root=process.cwd(),
   studentId,
@@ -207,6 +222,10 @@ export function buildV2PublicationPlan({
     practiceOutcomes:reviewedPractice
   });
   if(practiceEnabled)assertPracticePublicationReady(registryResult.record,{outcomes:metadata.outcomes});
+  // Historical no-op publications must not migrate unrelated presentation refs.
+  // A changed registry and its consumers are published in one transaction.
+  const cacheProjections=beforeRegistrySource===registryResult.source?[]:
+    dashboardCacheProjections(path.dirname(registryPath),registryResult.source);
 
   const candidateMetadataMap=metadataMapFromDir(metadataDir);
   candidateMetadataMap.set(metadata.date,metadata);
@@ -241,7 +260,8 @@ export function buildV2PublicationPlan({
       path:registryPath,
       before:beforeRegistrySource,
       after:registryResult.source
-    }
+    },
+    ...cacheProjections.map(item=>({path:item.file,before:item.snapshot.source,after:item.after}))
   ];
   const writes=candidates
     .map(item=>({
@@ -277,6 +297,7 @@ export function buildV2PublicationPlan({
     {file:planPath,snapshot:planSnapshot},
     {file:statePath,snapshot:stateSnapshot},
     {file:registryPath,snapshot:registrySnapshot},
+    ...cacheProjections.map(({file,snapshot})=>({file,snapshot})),
     {file:metadataPath,snapshot:metadataSnapshot},
     ...(practiceSnapshot?[{file:practicePublicationPath,snapshot:practiceSnapshot}]:[]),
     {file:catalogPath,snapshot:catalogSnapshot},

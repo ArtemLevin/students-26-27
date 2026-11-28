@@ -5,6 +5,76 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-11-28",
+  "ktpRefs": [],
+  "href": "28.11.26.html",
+  "title": "Модуль и квадратные корни",
+  "navTitle": "Модуль и квадратные корни",
+  "navSubtitle": "Екатерина Скелли · 28 ноября 2026 · модуль, полный квадрат, свойства квадратных корней, десятичные дроби, общий множитель, вложенные корни и 10 задач.",
+  "summary": "Екатерина Скелли · 28 ноября 2026 · модуль, полный квадрат, свойства квадратных корней, десятичные дроби, общий множитель, вложенные корни и 10 задач.",
+  "topics": [
+    "модуль и знак линейного выражения",
+    "корень из полного квадрата",
+    "формулы сокращённого умножения",
+    "свойства квадратных корней",
+    "десятичные дроби под корнем",
+    "вынесение общего множителя",
+    "сумма и разность вложенных корней"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "alg_roots_01",
+      "evidenceAnchor": "square",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_roots_02",
+      "evidenceAnchor": "properties",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_roots_06",
+      "evidenceAnchor": "properties",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_roots_07",
+      "evidenceAnchor": "decimals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_05",
+      "evidenceAnchor": "module",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_06",
+      "evidenceAnchor": "module",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_08",
+      "evidenceAnchor": "square",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_10",
+      "evidenceAnchor": "square",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_powers_06",
+      "evidenceAnchor": "factors",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "28.11.26.html",
+    "pdf": "../pdf_docs/28.11.26.pdf",
+    "tex": "../tex_docs/28.11.26.tex"
+  }
+},
+{
   "date": "2026-11-20",
   "ktpRefs": [],
   "href": "20.11.26.html",
