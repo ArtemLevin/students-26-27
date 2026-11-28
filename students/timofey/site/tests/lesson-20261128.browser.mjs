@@ -10,15 +10,21 @@ const chrome=process.env.CHROME_BIN||['google-chrome','google-chrome-stable','ch
 assert.ok(chrome,'Chromium/Chrome is required for this browser regression');
 const out=process.env.QA_OUT||path.join(os.tmpdir(),'timofey-281126-qa');
 fs.mkdirSync(out,{recursive:true});
-const profile=fs.mkdtempSync(path.join(os.tmpdir(),'timofey-281126-chrome-'));
-const child=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+let profile,child;const startupErrors=[];
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const errors=[],pending=new Map();let ws,serial=0;
 try{
-  const portFile=path.join(profile,'DevToolsActivePort');
-  for(let i=0;i<150&&!fs.existsSync(portFile)&&child.exitCode===null;i++)await pause(40);
-  assert.ok(fs.existsSync(portFile),'Chrome did not start');
-  const port=Number(fs.readFileSync(portFile,'utf8').split('\n')[0]);
+  let port=0;
+  for(let attempt=0;attempt<3&&!port;attempt++){
+    profile=fs.mkdtempSync(path.join(os.tmpdir(),'timofey-281126-chrome-'));
+    child=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--disable-extensions','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});
+    child.stderr.on('data',x=>startupErrors.push(String(x)));
+    const portFile=path.join(profile,'DevToolsActivePort');
+    for(let i=0;i<500&&!fs.existsSync(portFile)&&child.exitCode===null;i++)await pause(40);
+    if(fs.existsSync(portFile))port=Number(fs.readFileSync(portFile,'utf8').split('\n')[0]);
+    else child.kill('SIGTERM');
+  }
+  assert.ok(port,'Chrome did not start: '+startupErrors.join('').slice(-2500));
   const targets=await(await fetch('http://127.0.0.1:'+port+'/json/list')).json();
   ws=new WebSocket(targets.find(x=>x.type==='page').webSocketDebuggerUrl);
   await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve,{once:true});ws.addEventListener('error',reject,{once:true})});
@@ -93,4 +99,4 @@ try{
   for(const name of ['28.11.26.html','28.11.26-lab.html']){await go(name);await ev(()=>document.getElementById('theme').click());assert.equal(await ev(()=>document.documentElement.dataset.theme),'light');}
   await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:injected.identifier});assert.deepEqual(errors,[]);
   console.log('PASS: 24 viewport/theme renders, 6 text zoom checks, '+cases+' independent geometry cases, steppers, quiz, checklist, dialog/focus, print, deep links and blocked storage.');
-}finally{ws?.close();child.kill('SIGTERM');}
+}finally{ws?.close();child?.kill('SIGTERM');}
