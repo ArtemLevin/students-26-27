@@ -1,0 +1,365 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,left=20mm,right=20mm,top=23mm,bottom=19mm,headheight=25pt,headsep=13pt]{geometry}
+\usepackage{microtype,booktabs,tabularx,enumitem,fancyhdr,setspace,xcolor,tikz,titlesec}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\onehalfspacing
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=3pt}
+\titleformat{\section}{\Large\color{darkaccent}\normalfont}{\thesection.}{.45em}{}[\vspace{2pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{12pt}{8pt}
+\newcommand{\ex}[1]{\par\medskip\textcolor{darkaccent}{\textbf{#1}}\par}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Уравнения и неравенства}
+\fancyhead[R]{\small София Кальней}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\tikzset{action/.style={draw=accent,rounded corners=3pt,text width=10.4cm,align=center,inner sep=9pt,font=\normalsize},terminal/.style={draw=darkaccent,ellipse,align=center,inner sep=6pt,font=\normalsize},arrow/.style={-{Stealth[length=2.8mm]},semithick,draw=darkaccent}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{28mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{15mm}
+{\Huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Уравнения и неравенства\\[2mm]повышенной сложности\par}
+\vspace{14mm}
+{\large Подготовка к ОГЭ по математике\par}
+\vfill
+{\large София Кальней\par}
+\vspace{8mm}
+{\large 29 ноября 2026 г.\par}
+\vspace{15mm}
+Лёвин Артём Александрович\\
+эксклюзивно для Софии Кальней
+\vspace{18mm}
+\begin{tikzpicture}
+\draw[accent,thick] (-6,0) .. controls (-4,0.8) and (-2,-0.8) .. (0,0) .. controls (2,0.7) and (4,-0.7) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.3pt);
+\end{tikzpicture}
+\vspace{5mm}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Уравнения с высокими степенями}
+Главная идея: ищите структуру выражения, позволяющую понизить степень. Раскрытие скобок в уравнениях четвёртой или восьмой степени часто создаёт лишние вычисления.
+\ex{Формулы, которые нужно узнавать}
+\[
+(a^m)^n=a^{mn},\qquad A^2-B^2=(A-B)(A+B).
+\]
+\[
+AB=0\quad\Longleftrightarrow\quad
+\left[\begin{aligned} A&=0,\\ B&=0.\end{aligned}\right.
+\]
+Сумма квадратов $A^2+B^2$ неотрицательна и равна нулю только при $A=B=0$. Если одновременное обнуление невозможно, сумма строго положительна.
+\ex{Пример 1. Два последовательных разложения}
+Решите уравнение $x^8=(4x-5)^4$.
+\begin{align*}
+x^8-(4x-5)^4&=0,\\
+(x^4)^2-\bigl((4x-5)^2\bigr)^2&=0,\\
+\bigl(x^4-(4x-5)^2\bigr)\bigl(x^4+(4x-5)^2\bigr)&=0.
+\end{align*}
+Вторая скобка строго положительна: $x^4=0$ лишь при $x=0$, а $(4x-5)^2=0$ лишь при $x=5/4$. Эти условия несовместимы.
+
+Поэтому достаточно решить $x^4-(4x-5)^2=0$. Ещё раз применяем разность квадратов:
+\[
+(x^2-4x+5)(x^2+4x-5)=0.
+\]
+\[
+\left[\begin{aligned}
+x^2-4x+5&=0,\\
+x^2+4x-5&=0.
+\end{aligned}\right.
+\]
+Первое уравнение: $D=16-20=-4$, действительных корней нет.
+Второе: $(x+5)(x-1)=0$, откуда $x=-5$ или $x=1$.
+
+\textbf{Проверка:} при $x=-5$ обе части равны $25^4$; при $x=1$ обе равны $1$.
+
+\textbf{Ответ:} $-5;\ 1$.
+\clearpage
+\section{Квадратные неравенства и знак выражения}
+Для квадратного трёхчлена $q(x)=ax^2+bx+c$, $a\ne0$, найдите дискриминант $D=b^2-4ac$. Действительные корни при $D\ge0$:
+\[
+x_{1,2}=\frac{-b\pm\sqrt D}{2a}.
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Случай & Знаки трёхчлена \\
+\midrule
+$D>0$ & При $a>0$: плюс снаружи корней, минус между ними. При $a<0$ знаки обратные.\\
+$D=0$ & Один корень; знак с обеих сторон совпадает со знаком $a$.\\
+$D<0$ & Корней нет; знак на всей числовой прямой совпадает со знаком $a$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\ex{Пример 2. Отсутствие корней}
+\[
+x^2-x+2=\left(x-\frac12\right)^2+\frac74>0
+\quad\text{при всех }x\in\mathbb R.
+\]
+Следовательно, $x^2-x+2>0$ выполняется на всей прямой, а $x^2-x+2<0$ не имеет решений.
+\section{Система и совокупность}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+ & Система (И) & Совокупность (ИЛИ)\\
+\midrule
+Запись & $\left\{\begin{aligned}x&>0\\x&<3\end{aligned}\right.$ & $\left[\begin{aligned}x&<-2\\x&>2\end{aligned}\right.$\\
+Действие & Пересечение $\cap$ & Объединение $\cup$\\
+Ответ & $(0;3)$ & $(-\infty;-2)\cup(2;+\infty)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Если решение состоит из нескольких ограниченных интервалов, каждый интервал записывайте системой, а все такие системы объединяйте совокупностью.
+\[
+t\in(-2;0)\cup(2;8)\quad\Longleftrightarrow\quad
+\left[\begin{array}{l}\left\{\begin{aligned}t&>-2,\\t&<0;\end{aligned}\right.\\[2mm]\left\{\begin{aligned}t&>2,\\t&<8.\end{aligned}\right.\end{array}\right.
+\]
+\clearpage
+\section{Рациональные неравенства: замена переменной}
+\ex{Когда полезна замена}
+Если в нескольких местах встречается одно и то же выражение, обозначьте его буквой $t$. Это позволяет избежать многочленов высокой степени. Сначала решите неравенство относительно $t$, затем вернитесь к $x$.
+\ex{Пример 3. Неравенство из занятия}
+\[
+\frac{1}{2-x^2-3x}+\frac{5}{x^2+3x+2}<1.
+\]
+В обоих знаменателях встречается $x^2+3x$. Обозначим $t=x^2+3x$. Тогда $t\ne-2,\ t\ne2$ (ОДЗ).
+\begin{align*}
+\frac1{2-t}+\frac5{t+2}-1&<0,\\
+\frac{t+2+5(2-t)-(2-t)(t+2)}{(2-t)(t+2)}&<0,\\
+\frac{t^2-4t+8}{(2-t)(t+2)}&<0.
+\end{align*}
+Числитель $t^2-4t+8=(t-2)^2+4$ строго положителен на всей прямой. Поэтому знак дроби определяется знаменателем.
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1cm]
+\draw[-{Stealth}] (-5,0)--(5,0) node[right]{$t$};
+\draw[accent,line width=1.5pt] (-4.8,0)--(-2,0) (2,0)--(4.8,0);
+\foreach \p in {-2,2}{\draw[darkaccent,fill=white,thick] (\p,0) circle (2.1pt);\node[below=4pt] at (\p,0) {$\p$};}
+\node at (-3.5,.4){$-$};\node at (0,.4){$+$};\node at (3.5,.4){$-$};
+\end{tikzpicture}
+\end{center}
+Для калибровки знака можно подставить $t=0$: дробь равна $8/4=2>0$. При переходе через каждый простой корень знаменателя знак меняется.
+
+Требуется отрицательный знак, поэтому
+\[
+t\in(-\infty;-2)\cup(2;+\infty).
+\]
+\textbf{Важно:} точки $t=-2$ и $t=2$ выколоты, поскольку в них исходные дроби не определены. Умножать неравенство на общий знаменатель без знания его знака опасно.
+\clearpage
+\section{Обратная замена: два луча}
+Продолжим пример 3. Два луча образуют совокупность:
+\[
+\left[\begin{aligned}t&<-2,\\t&>2.\end{aligned}\right.
+\quad\Longleftrightarrow\quad
+\left[\begin{aligned}x^2+3x+2&<0,\\x^2+3x-2&>0.\end{aligned}\right.
+\]
+\ex{Первая ветвь}
+$(x+2)(x+1)<0$ выполняется между корнями: $x\in(-2;-1)$.
+\ex{Вторая ветвь}
+$D=17$, корни $\alpha=\frac{-3-\sqrt{17}}2$, $\beta=\frac{-3+\sqrt{17}}2$.
+Поскольку старший коэффициент положительный, подходят внешние интервалы:
+\[
+x\in(-\infty;\alpha)\cup(\beta;+\infty).
+\]
+Для расположения точек полезно оценить $\alpha\approx-3{,}56$, $\beta\approx0{,}56$. В ответе сохраняем точные значения.
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1cm]
+\pgfmathsetmacro{\aa}{(-3-sqrt(17))/2}
+\pgfmathsetmacro{\bb}{(-3+sqrt(17))/2}
+\foreach \y/\lab in {1.8/{1},.9/{2},0/{\cup}}{\draw[-{Stealth}] (-5,\y)--(3.2,\y) node[right]{$x$};\node[left] at (-5,\y){$\lab$};}
+\draw[accent,line width=1.5pt] (-2,1.8)--(-1,1.8);
+\draw[accent,line width=1.5pt] (-4.8,.9)--(\aa,.9) (\bb,.9)--(3,.9);
+\draw[accent,line width=1.5pt] (-4.8,0)--(\aa,0) (-2,0)--(-1,0) (\bb,0)--(3,0);
+\foreach \p in {-2,-1}{\draw[darkaccent,fill=white,thick] (\p,1.8) circle (2pt);\node[above=2pt] at (\p,1.8){$\p$};\draw[darkaccent,fill=white,thick] (\p,0) circle (2pt);\node[below=2pt] at (\p,0){$\p$};}
+\foreach \p/\s in {\aa/\alpha,\bb/\beta}{\draw[darkaccent,fill=white,thick] (\p,.9) circle (2pt);\node[above=2pt] at (\p,.9){$\s$};\draw[darkaccent,fill=white,thick] (\p,0) circle (2pt);\node[below=2pt] at (\p,0){$\s$};}
+\end{tikzpicture}
+\end{center}
+Объединяем все три интервала. Их границы уже исключены условиями ОДЗ.
+\[
+\boxed{\displaystyle x\in\left(-\infty;\frac{-3-\sqrt{17}}2\right)
+\cup(-2;-1)\cup\left(\frac{-3+\sqrt{17}}2;+\infty\right).}
+\]
+\ex{Быстрая самопроверка}
+Например, $x=-3/2$ даёт $t=-9/4<-2$, поэтому подходит. При $x=0$ имеем $t=0$, поэтому точка не подходит. При $x=-1$ знаменатель второй дроби равен нулю.
+\clearpage
+\section{Обратная замена: ограниченные интервалы}
+\ex{Пример 4. Неравенство из занятия}
+\[
+\frac5{x^2-x+2}-1>\frac3{2+x-x^2}.
+\]
+Введём $t=x^2-x$, где $t\ne\pm2$. Перенесём правую часть влево:
+\begin{align*}
+\frac5{t+2}-1-\frac3{2-t}&>0,\\
+\frac{5(2-t)-(t+2)(2-t)-3(t+2)}{(t+2)(2-t)}&>0,\\
+\frac{t(t-8)}{(t+2)(2-t)}&>0.
+\end{align*}
+Нули числителя: $0,8$; нули знаменателя: $-2,2$.
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=1cm]
+\draw[-{Stealth}](-3.5,0)--(9.7,0) node[right]{$t$};
+\draw[accent,line width=1.5pt](-2,0)--(0,0) (2,0)--(8,0);
+\foreach \p in {-2,0,2,8}{\draw[darkaccent,fill=white,thick] (\p,0) circle(2.1pt);\node[below=4pt] at (\p,0){$\p$};}
+\foreach \p/\s in {-2.8/-, -1/+, 1/-, 5/+, 9/-}{\node at (\p,.4){$\s$};}
+\end{tikzpicture}
+\end{center}
+Знаки чередуются, поскольку все четыре точки соответствуют простым линейным множителям. Например, при $t=1$ дробь отрицательна. Получаем
+\[
+t\in(-2;0)\cup(2;8).
+\]
+\textbf{Обратная замена:} каждый интервал задаёт систему, а две системы образуют совокупность.
+\[
+\left[\begin{array}{l}
+\left\{\begin{aligned}x^2-x+2&>0,\\x^2-x&<0;\end{aligned}\right.\\[2mm]
+\left\{\begin{aligned}x^2-x-2&>0,\\x^2-x-8&<0.\end{aligned}\right.
+\end{array}\right.
+\]
+\clearpage
+\section{Завершение обратной замены}
+\ex{Первая система}
+$x^2-x+2>0$ выполняется при всех $x$. Второе неравенство $x(x-1)<0$ даёт $x\in(0;1)$. Их пересечение равно $(0;1)$.
+\ex{Вторая система}
+\[
+\begin{cases}
+(x+1)(x-2)>0,\\
+x^2-x-8<0.
+\end{cases}
+\]
+Первое неравенство даёт $x\in(-\infty;-1)\cup(2;+\infty)$.
+Для второго $D=33$; обозначим $a=\frac{1-\sqrt{33}}2$, $b=\frac{1+\sqrt{33}}2$.
+Тогда $x\in(a;b)$, где $a\approx-2{,}37$, $b\approx3{,}37$.
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=1cm]
+\pgfmathsetmacro{\aa}{(1-sqrt(33))/2}
+\pgfmathsetmacro{\bb}{(1+sqrt(33))/2}
+\foreach \y/\lab in {1.8/{1},.9/{2},0/{\cap}}{\draw[-{Stealth}] (-3.6,\y)--(4.2,\y) node[right]{$x$};\node[left] at (-3.6,\y){$\lab$};}
+\draw[accent,line width=1.5pt] (-3.4,1.8)--(-1,1.8) (2,1.8)--(4,1.8);
+\draw[accent,line width=1.5pt] (\aa,.9)--(\bb,.9);
+\draw[accent,line width=1.5pt] (\aa,0)--(-1,0) (2,0)--(\bb,0);
+\foreach \p in {-1,2}{\draw[darkaccent,fill=white,thick] (\p,1.8) circle (2pt);\node[above=2pt] at (\p,1.8){$\p$};}
+\foreach \p/\s in {\aa/a,\bb/b}{\draw[darkaccent,fill=white,thick] (\p,.9) circle (2pt);\node[above=2pt] at (\p,.9){$\s$};}
+\foreach \p/\s in {\aa/a,-1/-1,2/2,\bb/b}{\draw[darkaccent,fill=white,thick] (\p,0) circle (2pt);\node[below=2pt] at (\p,0){$\s$};}
+\end{tikzpicture}
+\end{center}
+Пересечение решений второй системы: $(a;-1)\cup(2;b)$.
+Объединяем с решением первой системы:
+\[
+\boxed{\displaystyle x\in\left(\frac{1-\sqrt{33}}2;-1\right)\cup(0;1)
+\cup\left(2;\frac{1+\sqrt{33}}2\right).}
+\]
+\ex{Проверьте себя}
+$x=-2$ и $x=3$ дают $t=6$; $x=1/2$ даёт $t=-1/4$. Все три числа подходят. При $x=-1$ и $x=2$ получаем $t=2$, поэтому эти точки исключены.
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+{\Large\color{darkaccent} Алгоритм: рациональное неравенство\\с заменой переменной\par}
+\vspace{12mm}
+\begin{tikzpicture}[node distance=7mm]
+\node[terminal] (s) {Начало};
+\node[action,below=of s] (a) {Найдите повторяющийся фрагмент $f(x)$;\\введите $t=f(x)$};
+\node[action,below=of a] (b) {Зафиксируйте ОДЗ. Перенесите всё влево,\\приведите к общей дроби};
+\node[action,below=of b] (c) {Найдите нули числителя и знаменателя;\\проверьте множители без действительных корней};
+\node[action,below=of c] (d) {Расставьте знаки на оси $t$,\\выберите нужные интервалы с учётом ОДЗ};
+\node[action,below=of d] (e) {Каждый ограниченный интервал запишите системой;\\несколько интервалов объедините совокупностью};
+\node[action,below=of e] (f) {Выполните обратную замену $t=f(x)$;\\решите каждое неравенство относительно $x$};
+\node[action,below=of f] (g) {Внутри систем найдите пересечения;\\между ветвями найдите объединение};
+\node[action,below=of g] (h) {Сверьте с исходной ОДЗ, запишите точный ответ};
+\node[terminal,below=of h] (end) {Конец};
+\foreach \u/\v in {s/a,a/b,b/c,c/d,d/e,e/f,f/g,g/h,h/end}{\draw[arrow](\u)--(\v);}
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section{Чек-лист самопроверки}
+\begin{itemize}[label=$\square$]
+\item Увидели разность квадратов? Разложите на множители до раскрытия скобок.
+\item Отбрасываете сумму квадратов? Докажите невозможность их одновременного обнуления.
+\item При замене выписали ограничения на $t$ и сохранили исходную ОДЗ?
+\item Общий знаменатель записан со всеми скобками, включая знак минус перед переменной?
+\item Если множитель без действительных корней, определили его постоянный знак?
+\item Нули знаменателя выколоты независимо от строгости неравенства? Нули числителя включаются только при нестрогом знаке и соблюдении ОДЗ.
+\item При переходе через корень чётной кратности знак сохраняется; через корень нечётной кратности меняется (для сокращённой дроби).
+\item После обратной замены обработали каждую ветвь? В системе нашли пересечение, в совокупности --- объединение?
+\item Приближённые значения использованы для расположения точек, точные --- для ответа?
+\end{itemize}
+\ex{Сигнал в задаче и полезное действие}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth} X@{}}
+\toprule
+Сигнал & Действие\\
+\midrule
+Высокие чётные степени & Разность квадратов, затем нулевое произведение.\\
+Повторяющийся трёхчлен & Введите новую переменную.\\
+Дроби с переменной & ОДЗ, общий знаменатель, метод интервалов.\\
+$D<0$ & Проверьте знак старшего коэффициента.\\
+Два условия одновременно & Пересечение решений.\\
+Хотя бы одно условие & Объединение решений.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\clearpage
+\section*{Тренировочный блок}
+Выполняйте преобразования последовательно. В неравенствах отмечайте критические точки на числовой прямой и сохраняйте ограничения после обратной замены.
+\ex{Средний уровень}
+\begin{enumerate}
+\item Решите неравенство $x^2-4x+5>0$.
+\item Решите неравенство $x^2+2x+3<0$.
+\item Решите уравнение $x^4=(2x-1)^2$.
+\item Решите уравнение $x^8=(3x+4)^4$.
+\item Решите уравнение $x^8=(x-2)^4$.
+\end{enumerate}
+\ex{Уровень выше среднего}
+\begin{enumerate}[resume]
+\item Решите двойное неравенство $-1<x^2-x<2$.
+\item Решите совокупность неравенств:
+\[\left[\begin{aligned}x^2-2x&<0,\\x^2-2x&>3.\end{aligned}\right.\]
+\item Решите неравенство
+\[\frac1{3-x^2-2x}+\frac5{x^2+2x+3}<1.\]
+\end{enumerate}
+\ex{Сложный уровень}
+\begin{enumerate}[resume]
+\item Решите неравенство
+\[\frac5{x^2-3x+2}-1>\frac3{2+3x-x^2}.\]
+\item Решите неравенство
+\[\frac7{x^2-2x+3}-1>\frac4{3+2x-x^2}.\]
+\end{enumerate}
+\clearpage
+\section*{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}r X@{}}
+\toprule
+№ & Ответ\\
+\midrule
+1 & $x\in\mathbb R$\\
+2 & $\emptyset$\\
+3 & $x\in\{-1-\sqrt2;\ -1+\sqrt2;\ 1\}$\\
+4 & $x\in\{-1;\ 4\}$\\
+5 & $x\in\{-2;\ 1\}$\\
+6 & $x\in(-1;2)$\\
+7 & $x\in(-\infty;-1)\cup(0;2)\cup(3;+\infty)$\\
+8 & $x\in(-\infty;-3)\cup(1;+\infty)$\\
+9 & $x\in\left(\frac{3-\sqrt{41}}2;\frac{3-\sqrt{17}}2\right)\cup(0;1)\cup(2;3)$\newline $\displaystyle\phantom{x\in{}}\cup\left(\frac{3+\sqrt{17}}2;\frac{3+\sqrt{41}}2\right)$\\
+10 & $x\in(1-2\sqrt3;-1)\cup(0;2)\cup(3;1+2\sqrt3)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{7mm}
+\ex{Главная мысль занятия}
+Сложность выражения часто определяется тем, насколько удачно выбрана форма записи. Разложение на множители и замена переменной помогают свести высокие степени к знакомым квадратным уравнениям и неравенствам. Полный ответ требует учёта ОДЗ и обработки всех ветвей обратной замены.
+\end{document}
