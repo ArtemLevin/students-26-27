@@ -1,0 +1,66 @@
+name: Kirill 29 November geometry QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'students/kirill_zinoviev/site/29.11.26*.html'
+      - 'students/kirill_zinoviev/site/tests/angles-2026-11-29.browser.mjs'
+      - 'students/kirill_zinoviev/publication-intents/2026-11-29.json'
+      - '.github/workflows/kirill-2026-11-29-browser.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'students/kirill_zinoviev/site/29.11.26*.html'
+      - 'students/kirill_zinoviev/site/tests/angles-2026-11-29.browser.mjs'
+      - '.github/workflows/kirill-2026-11-29-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publication-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Canonical publication dry-run and apply
+        run: |
+          set -euo pipefail
+          INTENT=students/kirill_zinoviev/publication-intents/2026-11-29.json
+          node scripts/publish-lesson.mjs kirill_zinoviev 29.11.26 --intent "$INTENT" --dry-run
+          node scripts/publish-lesson.mjs kirill_zinoviev 29.11.26 --intent "$INTENT"
+          node scripts/student.mjs validate kirill_zinoviev
+          node scripts/student.mjs audit
+          node shared/practice/validate-configs.mjs
+          node shared/practice/audit-lesson-coverage.mjs
+          node students/kirill_zinoviev/site/tests/dashboard-regression.mjs
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const changed=execFileSync('git',['ls-files','--modified','--others','--exclude-standard','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);
+          for(const path of changed){
+            if(!path.startsWith('students/kirill_zinoviev/site/')) throw Error('Unexpected publication write: '+path);
+            const bytes=fs.readFileSync(path).toString('base64');
+            const parts=bytes.match(/.{1,3000}/g)||[];
+            for(let i=0;i<parts.length;i++) console.log('PUBLISH_OUTPUT '+JSON.stringify({path,index:i,total:parts.length,data:parts[i]}));
+          }
+          console.log('PUBLISH_COMPLETE '+JSON.stringify(changed));
+          JS
+      - name: Install browser harness
+        run: |
+          npm install --prefix /tmp/kirill-angles-playwright --no-audit --no-fund playwright@1.56.1 axe-core@4.14.1
+          /tmp/kirill-angles-playwright/node_modules/.bin/playwright install chromium
+      - name: Verify lesson, lab and cabinet
+        env:
+          PLAYWRIGHT_MODULE: /tmp/kirill-angles-playwright/node_modules/playwright/index.mjs
+          AXE_SOURCE: /tmp/kirill-angles-playwright/node_modules/axe-core/axe.min.js
+          QA_OUT: /tmp/kirill-angles-qa
+        run: node students/kirill_zinoviev/site/tests/angles-2026-11-29.browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kirill-29-nov-angles-screenshots
+          path: /tmp/kirill-angles-qa/*.png
+          if-no-files-found: ignore
