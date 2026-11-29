@@ -3,6 +3,71 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-11-27",
+  "ktpRefs": [],
+  "href": "27.11.26.html",
+  "title": "Окружность и касательные",
+  "navTitle": "Окружность и касательные",
+  "navSubtitle": "Окружность и касательные: радиусы, диаметр, медиана, углы, концентрические окружности и подобие. Четыре разбора, десять исходных задач и лаборатория. София Кальней · 27 ноября 2026.",
+  "summary": "Окружность и касательные: радиусы, диаметр, медиана, углы, концентрические окружности и подобие. Четыре разбора, десять исходных задач и лаборатория. София Кальней · 27 ноября 2026.",
+  "topics": [
+    "Окружность и касательные",
+    "Медиана к гипотенузе",
+    "Концентрические окружности",
+    "Подобие и дополнительные построения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_16_2_1",
+      "evidenceAnchor": "tangent-angles",
+      "relation": "touched",
+      "label": "Углы между касательными",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_1_1",
+      "evidenceAnchor": "diameter",
+      "relation": "touched",
+      "label": "Вписанный угол на диаметре",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_2",
+      "evidenceAnchor": "diameter",
+      "relation": "touched",
+      "label": "Медиана к гипотенузе",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_2_3",
+      "evidenceAnchor": "ring",
+      "relation": "touched",
+      "label": "Длины радиусов и касающейся хорды",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_2_2",
+      "evidenceAnchor": "similarity",
+      "relation": "touched",
+      "label": "Подобие и метрическое соотношение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_4_3",
+      "evidenceAnchor": "division",
+      "relation": "touched",
+      "label": "Дополнительные построения в окружности",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "27.11.26.html",
+    "pdf": "../pdf_docs/27.11.26.pdf",
+    "tex": "../tex_docs/27.11.26.tex",
+    "lab": "27.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-22",
   "ktpRefs": [],
   "href": "22.11.26.html",

@@ -1,0 +1,32 @@
+name: Sofia 27 November geometry
+on:
+  pull_request:
+    paths:
+      - 'students/sofya_kalney/site/27.11.26*.html'
+      - 'students/sofya_kalney/site/tests/27.11.26.browser.mjs'
+      - '.github/workflows/sofya-20261127-geometry.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'students/sofya_kalney/site/27.11.26*.html'
+      - 'students/sofya_kalney/site/tests/27.11.26.browser.mjs'
+      - '.github/workflows/sofya-20261127-geometry.yml'
+jobs:
+  browser:
+    name: Tangents, circle and median browser QA
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SOFYA_REVIEW_ARTIFACTS: sofya-20261127-review-artifacts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node students/sofya_kalney/site/tests/27.11.26.browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sofya-20261127-browser-review
+          path: sofya-20261127-review-artifacts/*.png
+          if-no-files-found: warn
