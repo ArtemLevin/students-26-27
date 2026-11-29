@@ -39,6 +39,38 @@ jobs:
               assert.deepEqual(r.transaction.changedFiles,[]);
               console.log("RECOVERY_REPLAY "+JSON.stringify(r));
             '
+            # Rehearse a batch from its real before bytes in this disposable CI checkout.
+            # Keep the new engine and all reviewed HTML/dependencies from the PR tree.
+            node --input-type=module - "$manifest" > "$RUNNER_TEMP/batch-paths" <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const m=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+          if(Array.isArray(m.lessons)){
+            const base='students/'+m.studentId;
+            const c=JSON.parse(fs.readFileSync(base+'/student-contract.json','utf8'));
+            const targets=[c.lessons.registry,...m.lessons.map(l=>path.posix.join(c.lessons.metadataDir,l.lessonDate+'.lesson.json'))];
+            for(const target of targets)console.log(path.posix.join(base,target));
+          }
+          JS
+            if test -s "$RUNNER_TEMP/batch-paths"; then
+              mapfile -t batch_paths < "$RUNNER_TEMP/batch-paths"
+              for target in "${batch_paths[@]}"; do
+                git diff --name-only HEAD^1 HEAD -- "$target" | grep -Fxq -- "$target"
+              done
+              git restore --source=HEAD^1 --worktree -- "${batch_paths[@]}"
+              node scripts/recover-learning-coverage.mjs "$manifest" --apply > "$RUNNER_TEMP/batch-apply.json"
+              node --input-type=module -e '
+                import fs from "node:fs";
+                import assert from "node:assert/strict";
+                const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/batch-apply.json","utf8"));
+                assert.equal(r.replay,false);
+                assert.equal(r.sealed,true);
+                assert.equal(r.reviewItems.length,0);
+                assert.equal(r.transaction.changedFiles.length,r.lessonCount+1);
+                console.log("BATCH_APPLY "+JSON.stringify(r));
+              '
+              test -z "$(git status --porcelain)"
+            fi
           done < "$RUNNER_TEMP/sealed-manifests"
           test -z "$(git status --porcelain)"
       - name: Scoped audit
