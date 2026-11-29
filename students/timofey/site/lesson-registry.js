@@ -2080,132 +2080,350 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-07-08",
-    "ktpRefs": [],
-    "href": "lessons/08-07-26.html",
-    "title": "Занятие 08.07.26",
-    "navTitle": "Занятие 08.07",
-    "navSubtitle": "профильный ЕГЭ",
-    "summary": "",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "lessons/08-07-26.html",
-      "pdf": "../pdf_docs/08.07.26.pdf",
-      "tex": "../tex_docs/08.07.26.tex"
+  "date": "2026-07-08",
+  "ktpRefs": [],
+  "href": "lessons/08-07-26.html",
+  "title": "Занятие 08.07.26",
+  "navTitle": "Занятие 08.07",
+  "navSubtitle": "профильный ЕГЭ",
+  "summary": "",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t15_intervals",
+      "evidenceAnchor": "ideaBox",
+      "relation": "touched",
+      "label": "Метод интервалов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_answer",
+      "evidenceAnchor": "legend",
+      "relation": "touched",
+      "label": "Запись множества решений · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "lessons/08-07-26.html",
+    "pdf": "../pdf_docs/08.07.26.pdf",
+    "tex": "../tex_docs/08.07.26.tex"
+  }
+},
   {
-    "date": "2026-06-27",
-    "ktpRefs": [],
-    "href": "lessons/27-06-26.html",
-    "title": "Занятие 27.06.26",
-    "navTitle": "Занятие 27.06",
-    "navSubtitle": "профильный ЕГЭ",
-    "summary": "",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "lessons/27-06-26.html",
-      "pdf": "../pdf_docs/27.06.26.pdf",
-      "tex": "../tex_docs/27.06.26.tex"
+  "date": "2026-06-27",
+  "ktpRefs": [],
+  "href": "lessons/27-06-26.html",
+  "title": "Занятие 27.06.26",
+  "navTitle": "Занятие 27.06",
+  "navSubtitle": "профильный ЕГЭ",
+  "summary": "",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t7_double_angle",
+      "evidenceAnchor": "evidence-section-1",
+      "relation": "touched",
+      "label": "Формулы двойного угла · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_reduction",
+      "evidenceAnchor": "evidence-section-1",
+      "relation": "touched",
+      "label": "Формулы приведения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_trig_var",
+      "evidenceAnchor": "evidence-section-2",
+      "relation": "touched",
+      "label": "Буквенные тригонометрические преобразования · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_trig_homogeneous",
+      "evidenceAnchor": "evidence-section-3",
+      "relation": "touched",
+      "label": "Однородные уравнения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_trig_log",
+      "evidenceAnchor": "evidence-examples",
+      "relation": "touched",
+      "label": "Тригонометрия и логарифмы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_trig_domain",
+      "evidenceAnchor": "evidence-section-4",
+      "relation": "touched",
+      "label": "Исследование ОДЗ · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_selection",
+      "evidenceAnchor": "evidence-examples",
+      "relation": "touched",
+      "label": "Отбор корней · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "lessons/27-06-26.html",
+    "pdf": "../pdf_docs/27.06.26.pdf",
+    "tex": "../tex_docs/27.06.26.tex"
+  }
+},
   {
-    "date": "2026-06-25",
-    "ktpRefs": [],
-    "href": "lessons/25-06-26.html",
-    "title": "Занятие 25.06.26",
-    "navTitle": "Занятие 25.06",
-    "navSubtitle": "профильный ЕГЭ",
-    "summary": "",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "lessons/25-06-26.html",
-      "pdf": "../pdf_docs/25.06.26.pdf",
-      "tex": "../tex_docs/25.06.26.tex"
+  "date": "2026-06-25",
+  "ktpRefs": [],
+  "href": "lessons/25-06-26.html",
+  "title": "Занятие 25.06.26",
+  "navTitle": "Занятие 25.06",
+  "navSubtitle": "профильный ЕГЭ",
+  "summary": "",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t13_trig_radical",
+      "evidenceAnchor": "evidence-examples",
+      "relation": "touched",
+      "label": "Тригонометрия и иррациональности · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_equivalence",
+      "evidenceAnchor": "evidence-section-1",
+      "relation": "touched",
+      "label": "Равносильность преобразований · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_radical_var",
+      "evidenceAnchor": "evidence-section-2",
+      "relation": "touched",
+      "label": "Буквенные иррациональные выражения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_selection",
+      "evidenceAnchor": "evidence-examples",
+      "relation": "touched",
+      "label": "Отбор корней · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "lessons/25-06-26.html",
+    "pdf": "../pdf_docs/25.06.26.pdf",
+    "tex": "../tex_docs/25.06.26.tex"
+  }
+},
   {
-    "date": "2026-06-20",
-    "ktpRefs": [],
-    "href": "lessons/20-06-26.html",
-    "title": "Занятие 20.06.26",
-    "navTitle": "Занятие 20.06",
-    "navSubtitle": "профильный ЕГЭ",
-    "summary": "",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "lessons/20-06-26.html",
-      "pdf": "../pdf_docs/20.06.26.pdf",
-      "tex": "../tex_docs/20.06.26.tex"
+  "date": "2026-06-20",
+  "ktpRefs": [],
+  "href": "lessons/20-06-26.html",
+  "title": "Занятие 20.06.26",
+  "navTitle": "Занятие 20.06",
+  "navSubtitle": "профильный ЕГЭ",
+  "summary": "",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t7_algebra",
+      "evidenceAnchor": "evidence-section-1",
+      "relation": "touched",
+      "label": "Алгебраические выражения и дроби · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_universal_sub",
+      "evidenceAnchor": "evidence-section-2",
+      "relation": "touched",
+      "label": "Универсальная тригонометрическая подстановка · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_trig_domain",
+      "evidenceAnchor": "evidence-section-3",
+      "relation": "touched",
+      "label": "Исследование ОДЗ · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_sum_difference",
+      "evidenceAnchor": "evidence-section-3",
+      "relation": "touched",
+      "label": "Формулы суммы и разности · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_trig_factor",
+      "evidenceAnchor": "evidence-examples",
+      "relation": "touched",
+      "label": "Разложение на множители · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "lessons/20-06-26.html",
+    "pdf": "../pdf_docs/20.06.26.pdf",
+    "tex": "../tex_docs/20.06.26.tex"
+  }
+},
   {
-    "date": "2026-06-14",
-    "ktpRefs": [],
-    "href": "lessons/14-06-26.html",
-    "title": "Занятие 14.06.26",
-    "navTitle": "Занятие 14.06",
-    "navSubtitle": "профильный ЕГЭ",
-    "summary": "",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "lessons/14-06-26.html",
-      "pdf": "../pdf_docs/14.06.26.pdf",
-      "tex": "../tex_docs/14.06.26.tex"
+  "date": "2026-06-14",
+  "ktpRefs": [],
+  "href": "lessons/14-06-26.html",
+  "title": "Занятие 14.06.26",
+  "navTitle": "Занятие 14.06",
+  "navSubtitle": "профильный ЕГЭ",
+  "summary": "",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t7_reduction",
+      "evidenceAnchor": "evidence-section-1",
+      "relation": "touched",
+      "label": "Формулы приведения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_aux_angle",
+      "evidenceAnchor": "evidence-section-2",
+      "relation": "touched",
+      "label": "Вспомогательный угол · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t6_trig_special",
+      "evidenceAnchor": "evidence-examples",
+      "relation": "touched",
+      "label": "Простейшие тригонометрические серии · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "lessons/14-06-26.html",
+    "pdf": "../pdf_docs/14.06.26.pdf",
+    "tex": "../tex_docs/14.06.26.tex"
+  }
+},
   {
-    "date": "2026-06-09",
-    "ktpRefs": [],
-    "href": "lessons/09-06-26.html",
-    "title": "Занятие 09.06.26",
-    "navTitle": "Занятие 09.06",
-    "navSubtitle": "профильный ЕГЭ",
-    "summary": "",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "lessons/09-06-26.html",
-      "pdf": "../pdf_docs/09.06.26.pdf",
-      "tex": "../tex_docs/09.06.26.tex"
+  "date": "2026-06-09",
+  "ktpRefs": [],
+  "href": "lessons/09-06-26.html",
+  "title": "Занятие 09.06.26",
+  "navTitle": "Занятие 09.06",
+  "navSubtitle": "профильный ЕГЭ",
+  "summary": "",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t7_trig_var",
+      "evidenceAnchor": "evidence-section-3",
+      "relation": "touched",
+      "label": "Буквенные тригонометрические преобразования · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_trig_factor",
+      "evidenceAnchor": "evidence-examples",
+      "relation": "touched",
+      "label": "Разложение на множители · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "lessons/09-06-26.html",
+    "pdf": "../pdf_docs/09.06.26.pdf",
+    "tex": "../tex_docs/09.06.26.tex"
+  }
+},
   {
-    "date": "2026-06-05",
-    "ktpRefs": [],
-    "href": "lessons/05-06-26.html",
-    "title": "Занятие 05.06.26",
-    "navTitle": "Занятие 05.06",
-    "navSubtitle": "профильный ЕГЭ",
-    "summary": "",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "lessons/05-06-26.html",
-      "tex": "../tex_docs/05.06.26.tex"
+  "date": "2026-06-05",
+  "ktpRefs": [],
+  "href": "lessons/05-06-26.html",
+  "title": "Занятие 05.06.26",
+  "navTitle": "Занятие 05.06",
+  "navSubtitle": "профильный ЕГЭ",
+  "summary": "",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t13_trig_factor",
+      "evidenceAnchor": "evidence-examples",
+      "relation": "touched",
+      "label": "Разложение на множители · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_double_angle",
+      "evidenceAnchor": "evidence-section-2",
+      "relation": "touched",
+      "label": "Формулы двойного угла · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_equivalence",
+      "evidenceAnchor": "evidence-section-4",
+      "relation": "touched",
+      "label": "Равносильность преобразований · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "lessons/05-06-26.html",
+    "tex": "../tex_docs/05.06.26.tex"
+  }
+},
   {
-    "date": "2026-06-02",
-    "ktpRefs": [],
-    "href": "lessons/02-06-26.html",
-    "title": "Занятие 02.06.26",
-    "navTitle": "Занятие 02.06",
-    "navSubtitle": "профильный ЕГЭ",
-    "summary": "",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "lessons/02-06-26.html",
-      "pdf": "../pdf_docs/02.06.26.pdf",
-      "tex": "../tex_docs/02.06.26.tex"
+  "date": "2026-06-02",
+  "ktpRefs": [],
+  "href": "lessons/02-06-26.html",
+  "title": "Занятие 02.06.26",
+  "navTitle": "Занятие 02.06",
+  "navSubtitle": "профильный ЕГЭ",
+  "summary": "",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t7_reduction",
+      "evidenceAnchor": "evidence-section-2",
+      "relation": "touched",
+      "label": "Формулы приведения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_double_angle",
+      "evidenceAnchor": "evidence-section-3",
+      "relation": "touched",
+      "label": "Формулы двойного угла · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_trig_quad",
+      "evidenceAnchor": "evidence-examples",
+      "relation": "touched",
+      "label": "Сведение к квадратному · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_equivalence",
+      "evidenceAnchor": "evidence-section-5",
+      "relation": "touched",
+      "label": "Равносильность преобразований · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "lessons/02-06-26.html",
+    "pdf": "../pdf_docs/02.06.26.pdf",
+    "tex": "../tex_docs/02.06.26.tex"
+  }
+},
   {
     "date": "2026-05-30",
     "ktpRefs": [],
@@ -2222,37 +2440,109 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-05-27",
-    "ktpRefs": [],
-    "href": "lessons/27-05-26.html",
-    "title": "Общие формулы решений и аркфункции",
-    "navTitle": "Аркфункции",
-    "navSubtitle": "общие формулы решений",
-    "summary": "",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "lessons/27-05-26.html",
-      "pdf": "../pdf_docs/27.05.26.pdf",
-      "tex": "../tex_docs/27.05.26.tex"
+  "date": "2026-05-27",
+  "ktpRefs": [],
+  "href": "lessons/27-05-26.html",
+  "title": "Общие формулы решений и аркфункции",
+  "navTitle": "Аркфункции",
+  "navSubtitle": "общие формулы решений",
+  "summary": "",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t6_trig_special",
+      "evidenceAnchor": "evidence-section-2",
+      "relation": "touched",
+      "label": "Простейшие тригонометрические серии · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t6_trigonometric",
+      "evidenceAnchor": "evidence-examples",
+      "relation": "touched",
+      "label": "Тригонометрические уравнения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_trig_quad",
+      "evidenceAnchor": "evidence-examples",
+      "relation": "touched",
+      "label": "Сведение к квадратному · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_selection",
+      "evidenceAnchor": "evidence-examples",
+      "relation": "touched",
+      "label": "Отбор корней · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_double_angle",
+      "evidenceAnchor": "evidence-examples",
+      "relation": "touched",
+      "label": "Формулы двойного угла · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
-  {
-    "date": "2026-05-20",
-    "ktpRefs": [],
-    "href": "lessons/20-05-26.html",
-    "title": "Первые тригонометрические уравнения",
-    "navTitle": "Тригонометрические уравнения",
-    "navSubtitle": "единичная окружность",
-    "summary": "",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "lessons/20-05-26.html",
-      "pdf": "../pdf_docs/20.05.26.pdf",
-      "tex": "../tex_docs/20.05.26.tex"
-    }
+  ],
+  "materials": {
+    "html": "lessons/27-05-26.html",
+    "pdf": "../pdf_docs/27.05.26.pdf",
+    "tex": "../tex_docs/27.05.26.tex"
   }
+},
+  {
+  "date": "2026-05-20",
+  "ktpRefs": [],
+  "href": "lessons/20-05-26.html",
+  "title": "Первые тригонометрические уравнения",
+  "navTitle": "Тригонометрические уравнения",
+  "navSubtitle": "единичная окружность",
+  "summary": "",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t6_trig_special",
+      "evidenceAnchor": "evidence-section-2",
+      "relation": "touched",
+      "label": "Простейшие тригонометрические серии · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_trig_values",
+      "evidenceAnchor": "evidence-section-3",
+      "relation": "touched",
+      "label": "Значения тригонометрических выражений · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_sum_difference",
+      "evidenceAnchor": "evidence-section-4",
+      "relation": "touched",
+      "label": "Формулы суммы и разности · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_double_angle",
+      "evidenceAnchor": "evidence-section-5",
+      "relation": "touched",
+      "label": "Формулы двойного угла · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_trig_factor",
+      "evidenceAnchor": "evidence-examples",
+      "relation": "touched",
+      "label": "Разложение на множители · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "lessons/20-05-26.html",
+    "pdf": "../pdf_docs/20.05.26.pdf",
+    "tex": "../tex_docs/20.05.26.tex"
+  }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}
