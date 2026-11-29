@@ -37,7 +37,7 @@ try{
  const targets=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
  socket=new WebSocket(targets.find(x=>x.type==='page').webSocketDebuggerUrl);
  await new Promise((ok,no)=>{socket.onopen=ok;socket.onerror=no});
- socket.onmessage=event=>{const m=JSON.parse(event.data);if(m.id&&pending.has(m.id)){const f=pending.get(m.id);pending.delete(m.id);f(m);}};
+ socket.onmessage=event=>{const m=JSON.parse(event.data);if(m.method==='Runtime.exceptionThrown'){failures.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);}if(m.id&&pending.has(m.id)){const f=pending.get(m.id);pending.delete(m.id);f(m);}};
  const call=(method,params={})=>new Promise((resolve,reject)=>{
   const id=++seq,timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout: '+method));},15000);
   pending.set(id,m=>{clearTimeout(timer);m.error?reject(Error(m.error.message)):resolve(m.result);});
@@ -46,6 +46,7 @@ try{
  const run=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
  async function until(expression){
   for(let i=0;i<200;i++){try{const value=await run(expression);if(value)return value;}catch{}await pause(75);}
+  console.error('EVIDENCE_DIAGNOSTIC',JSON.stringify(await run('({url:location.href,title:document.title,body:document.body?.innerText.slice(0,600),panels:[...document.querySelectorAll("[id^=panel-]")].map(e=>({id:e.id,tag:e.tagName,hidden:e.hidden,visible:e.getClientRects().length})),parts:window.__NIKOL_PAGE_PARTS?.length})')),'exceptions',JSON.stringify(failures.slice(-10)));
   throw Error('Timed out waiting for '+expression);
  }
  await call('Runtime.enable');await call('Page.enable');await call('Network.enable');
