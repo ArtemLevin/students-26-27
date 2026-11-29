@@ -140,8 +140,8 @@ try{
   assert.equal(await run("document.querySelector('#lessonTitle').textContent.includes('Комплексное повторение')"),true,'latest 29 November lesson on home');
   assert.equal(await run("document.querySelector('#lessonJournal a[href=\"18.10.26.html\"]')!==null"),true,'previous lesson remains in journal');
   assert.equal(await run("document.querySelector('#lessonJournal a[href=\"21.10.26.html\"]')!==null"),true,'previous logarithm lesson remains in journal');
-  assert.equal(await run("document.querySelector('.lesson-actions a[href=\"../pdf_docs/22.11.26.pdf\"]')!==null"),true,'home links to latest 29 November lesson PDF');
-  assert.equal(await run("document.querySelector('.lesson-actions a[href=\"22.11.26-lab.html\"]')!==null"),true,'home links to latest lab');
+  assert.equal(await run("document.querySelector('.lesson-actions a[href=\"../pdf_docs/29.11.26.pdf\"]')!==null"),true,'home links to latest 29 November lesson PDF');
+  assert.equal(await run("document.querySelector('.lesson-actions a[href=\"29.11.26-lab.html\"]')!==null"),true,'home links to latest lab');
   assert.equal(await run("document.querySelector('#lessonJournal').textContent.includes('04.10.2026')"),true,'history retained');
   assert.equal(await run("document.querySelector('#lessonJournal').textContent.includes('09.10.2026')"),true,'previous lesson retained');
   assert.equal(await run("document.querySelector('#lessonJournal a[href=\"13.11.26-lab.html\"]')!==null"),true,"13 Nov lab in journal");
