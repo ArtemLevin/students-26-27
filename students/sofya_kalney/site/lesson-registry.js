@@ -1438,43 +1438,78 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-08-28",
-    "ktpRefs": [],
-    "href": "28.08.26.html",
-    "title": "Медианы треугольника: площади и подобие",
-    "navTitle": "Медианы: площади и подобие",
-    "navSubtitle": "2:1, удвоение и сложные задачи",
-    "summary": "Точка пересечения медиан и отношение 2:1, равновеликие части, удвоение медианы с выходом на параллелограмм, формула Герона, подобие и площадь треугольника, построенного на медианах.",
-    "topics": [
-      "медианы",
-      "отношение 2:1",
-      "площади",
-      "удвоение медианы",
-      "подобие"
-    ],
-    "outcomes": [
-      {
-        "label": "Отношение 2:1 и площади",
-        "level": 3,
-        "tone": "good"
-      },
-      {
-        "label": "Удвоение медианы",
-        "level": 3,
-        "tone": "good"
-      },
-      {
-        "label": "Подобие и отношения площадей",
-        "level": 2,
-        "tone": "process"
-      }
-    ],
-    "materials": {
-      "html": "28.08.26.html",
-      "pdf": "../pdf_docs/28.08.26.pdf",
-      "tex": "../tex_docs/28.08.26.tex"
+  "date": "2026-08-28",
+  "ktpRefs": [],
+  "href": "28.08.26.html",
+  "title": "Медианы треугольника: площади и подобие",
+  "navTitle": "Медианы: площади и подобие",
+  "navSubtitle": "2:1, удвоение и сложные задачи",
+  "summary": "Точка пересечения медиан и отношение 2:1, равновеликие части, удвоение медианы с выходом на параллелограмм, формула Герона, подобие и площадь треугольника, построенного на медианах.",
+  "topics": [
+    "медианы",
+    "отношение 2:1",
+    "площади",
+    "удвоение медианы",
+    "подобие"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_15_2_3",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Треугольники общего вида: длины и отношения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_15_2_4",
+      "evidenceAnchor": "areas",
+      "relation": "touched",
+      "label": "Треугольники общего вида: площадь · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_25_1_4",
+      "evidenceAnchor": "mediantriangle",
+      "relation": "touched",
+      "label": "Треугольники: отношения площадей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_25_1_5",
+      "evidenceAnchor": "combined",
+      "relation": "touched",
+      "label": "Треугольники: комбинированное решение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_23_2_3",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Треугольники: цепочка вычислений · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "label": "Отношение 2:1 и площади",
+      "level": 3,
+      "tone": "good"
+    },
+    {
+      "label": "Удвоение медианы",
+      "level": 3,
+      "tone": "good"
+    },
+    {
+      "label": "Подобие и отношения площадей",
+      "level": 2,
+      "tone": "process"
     }
-  },
+  ],
+  "materials": {
+    "html": "28.08.26.html",
+    "pdf": "../pdf_docs/28.08.26.pdf",
+    "tex": "../tex_docs/28.08.26.tex"
+  }
+},
   {
     "date": "2026-08-26",
     "ktpRefs": [],
@@ -1517,185 +1552,579 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-08-21",
-    "ktpRefs": [],
-    "href": "21.08.26.html",
-    "title": "Медиана в треугольнике",
-    "navTitle": "Медиана в треугольнике",
-    "navSubtitle": "Аполлоний, Герон и площадь",
-    "summary": "Свойства медианы, равные площади, медиана к гипотенузе, продление медианы, теорема Аполлония, формула Герона и задачи на площадь.",
-    "topics": [
-      "медиана",
-      "теорема Аполлония",
-      "формула Герона",
-      "площадь"
-    ],
-    "outcomes": [
-      {
-        "label": "Свойства медианы в конфигурации",
-        "level": 3,
-        "tone": "good"
-      },
-      {
-        "label": "Медиана к гипотенузе",
-        "level": 3,
-        "tone": "good"
-      },
-      {
-        "label": "Выбор формулы площади",
-        "level": 2,
-        "tone": "process"
-      }
-    ],
-    "materials": {
-      "html": "21.08.26.html",
-      "pdf": "../pdf_docs/21.08.26.pdf",
-      "tex": "../tex_docs/21.08.26.tex"
+  "date": "2026-08-21",
+  "ktpRefs": [],
+  "href": "21.08.26.html",
+  "title": "Медиана в треугольнике",
+  "navTitle": "Медиана в треугольнике",
+  "navSubtitle": "Аполлоний, Герон и площадь",
+  "summary": "Свойства медианы, равные площади, медиана к гипотенузе, продление медианы, теорема Аполлония, формула Герона и задачи на площадь.",
+  "topics": [
+    "медиана",
+    "теорема Аполлония",
+    "формула Герона",
+    "площадь"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_15_2_2",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Треугольники общего вида: элементы треугольника · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_15_2_4",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Треугольники общего вида: площадь · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_15_4_2",
+      "evidenceAnchor": "right",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: элементы треугольника · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_25_1_2",
+      "evidenceAnchor": "apollonius",
+      "relation": "touched",
+      "label": "Треугольники: метрические соотношения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_25_1_5",
+      "evidenceAnchor": "area",
+      "relation": "touched",
+      "label": "Треугольники: комбинированное решение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "label": "Свойства медианы в конфигурации",
+      "level": 3,
+      "tone": "good"
+    },
+    {
+      "label": "Медиана к гипотенузе",
+      "level": 3,
+      "tone": "good"
+    },
+    {
+      "label": "Выбор формулы площади",
+      "level": 2,
+      "tone": "process"
     }
-  },
-  {
-    "date": "2026-08-19",
-    "ktpRefs": [],
-    "href": "19.08.26.html",
-    "title": "Прямоугольный треугольник",
-    "navTitle": "Прямоугольный треугольник",
-    "navSubtitle": "медиана, высота и площадь",
-    "summary": "Интерактивный урок Софии Кальней: прямоугольный треугольник, медиана к гипотенузе, высота, площадь, теорема Пифагора и тригонометрия.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "19.08.26.html",
-      "pdf": "../pdf_docs/19.08.26.pdf",
-      "tex": "../tex_docs/19.08.26.tex"
-    }
-  },
-  {
-    "date": "2026-08-14",
-    "ktpRefs": [],
-    "href": "14.08.26.html",
-    "title": "Занятие 14.08.26",
-    "navTitle": "Занятие 14.08",
-    "navSubtitle": "математика ОГЭ",
-    "summary": "Интерактивный урок Софии Кальней: графики функций с модулем, кусочная запись, множество значений, несколько модулей, ОДЗ, гиперболы и выколотые точки.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "14.08.26.html",
-      "pdf": "../pdf_docs/14.08.26.pdf",
-      "tex": "../tex_docs/14.08.26.tex"
-    }
-  },
-  {
-    "date": "2026-08-12",
-    "ktpRefs": [],
-    "href": "12.08.26.html",
-    "title": "Занятие 12.08.26",
-    "navTitle": "Занятие 12.08",
-    "navSubtitle": "математика ОГЭ",
-    "summary": "Интерактивный урок Софии Кальней: комплексное повторение алгебры — уравнения, неравенства, системы, текстовые задачи и графики.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "12.08.26.html",
-      "pdf": "../pdf_docs/12.08.26.pdf",
-      "tex": "../tex_docs/12.08.26.tex"
-    }
-  },
-  {
-    "date": "2026-08-07",
-    "ktpRefs": [],
-    "href": "07.08.26.html",
-    "title": "Графики функций с модулем",
-    "navTitle": "Графики с модулем",
-    "navSubtitle": "кусочная запись и ОДЗ",
-    "summary": "Интерактивное занятие Софии Кальней по графикам функций с модулем: кусочная запись, сдвиги, ОДЗ, выколотые точки и параметр y=kx.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "07.08.26.html",
-      "pdf": "../pdf_docs/07.08.26.pdf",
-      "tex": "../tex_docs/07.08.26.tex"
-    }
-  },
-  {
-    "date": "2026-07-31",
-    "ktpRefs": [],
-    "href": "31.07.26.html",
-    "title": "Занятие 31.07.26",
-    "navTitle": "Занятие 31.07",
-    "navSubtitle": "математика ОГЭ",
-    "summary": "Интерактивное пособие для Софии Кальней: парабола, ключевые точки, ограничения и выколы.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "31.07.26.html",
-      "pdf": "../pdf_docs/31.07.26.pdf",
-      "tex": "../tex_docs/31.07.26.tex"
-    }
-  },
-  {
-    "date": "2026-07-29",
-    "ktpRefs": [],
-    "href": "29.07.26.html",
-    "title": "Занятие 29.07.26",
-    "navTitle": "Занятие 29.07",
-    "navSubtitle": "математика ОГЭ",
-    "summary": "Интерактивное повторение ключевых тем ОГЭ: графики прямых, уравнение с корнем и метод интервалов.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "29.07.26.html",
-      "pdf": "../pdf_docs/29.07.26.pdf",
-      "tex": "../tex_docs/29.07.26.tex"
-    }
-  },
-  {
-    "date": "2026-07-16",
-    "ktpRefs": [],
-    "href": "16-07-26.html",
-    "title": "Занятие 16.07.26",
-    "navTitle": "Занятие 16.07",
-    "navSubtitle": "математика ОГЭ",
-    "summary": "Интерактивное пособие Софии Кальней: график линейной функции.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "16-07-26.html",
-      "pdf": "../pdf_docs/16.07.26.pdf",
-      "tex": "../tex_docs/16.07.26.tex"
-    }
-  },
-  {
-    "date": "2026-07-13",
-    "ktpRefs": [],
-    "href": "13-07-26.html",
-    "title": "Занятие 13.07.26",
-    "navTitle": "Занятие 13.07",
-    "navSubtitle": "математика ОГЭ",
-    "summary": "Интерактивное пособие ОГЭ: растворы, смеси, сплавы, сушка и процентные изменения.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "13-07-26.html",
-      "tex": "../tex_docs/13.07.26.tex"
-    }
-  },
-  {
-    "date": "2026-07-09",
-    "ktpRefs": [],
-    "href": "09-07-26.html",
-    "title": "Занятие 09.07.26",
-    "navTitle": "Занятие 09.07",
-    "navSubtitle": "математика ОГЭ",
-    "summary": "",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "09-07-26.html",
-      "pdf": "../pdf_docs/09.07.26.pdf",
-      "tex": "../tex_docs/09.07.26.tex"
-    }
+  ],
+  "materials": {
+    "html": "21.08.26.html",
+    "pdf": "../pdf_docs/21.08.26.pdf",
+    "tex": "../tex_docs/21.08.26.tex"
   }
+},
+  {
+  "date": "2026-08-19",
+  "ktpRefs": [],
+  "href": "19.08.26.html",
+  "title": "Прямоугольный треугольник",
+  "navTitle": "Прямоугольный треугольник",
+  "navSubtitle": "медиана, высота и площадь",
+  "summary": "Интерактивный урок Софии Кальней: прямоугольный треугольник, медиана к гипотенузе, высота, площадь, теорема Пифагора и тригонометрия.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_15_4_2",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: элементы треугольника · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_15_4_3",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: длины и отношения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_16_1_1",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Центральные и вписанные углы: углы и дуги · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_15_4_4",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: площадь · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_23_2_3",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Треугольники: цепочка вычислений · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_23_2_4",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Треугольники: контроль ответа · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "19.08.26.html",
+    "pdf": "../pdf_docs/19.08.26.pdf",
+    "tex": "../tex_docs/19.08.26.tex"
+  }
+},
+  {
+  "date": "2026-08-14",
+  "ktpRefs": [],
+  "href": "14.08.26.html",
+  "title": "Занятие 14.08.26",
+  "navTitle": "Занятие 14.08",
+  "navSubtitle": "математика ОГЭ",
+  "summary": "Интерактивный урок Софии Кальней: графики функций с модулем, кусочная запись, множество значений, несколько модулей, ОДЗ, гиперболы и выколотые точки.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_22_3_1",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: построение основы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_3_4",
+      "evidenceAnchor": "range",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: свойства · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_3_3",
+      "evidenceAnchor": "multi",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: особые точки · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_3_5",
+      "evidenceAnchor": "multi",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: пересечение с прямой · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_2_2",
+      "evidenceAnchor": "rational",
+      "relation": "touched",
+      "label": "Гиперболы: область определения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_2_3",
+      "evidenceAnchor": "rational",
+      "relation": "touched",
+      "label": "Гиперболы: особые точки · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_2_4",
+      "evidenceAnchor": "rational",
+      "relation": "touched",
+      "label": "Гиперболы: свойства · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "14.08.26.html",
+    "pdf": "../pdf_docs/14.08.26.pdf",
+    "tex": "../tex_docs/14.08.26.tex"
+  }
+},
+  {
+  "date": "2026-08-12",
+  "ktpRefs": [],
+  "href": "12.08.26.html",
+  "title": "Занятие 12.08.26",
+  "navTitle": "Занятие 12.08",
+  "navSubtitle": "математика ОГЭ",
+  "summary": "Интерактивный урок Софии Кальней: комплексное повторение алгебры — уравнения, неравенства, системы, текстовые задачи и графики.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_20_1_3",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Уравнения: равносильные преобразования · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_20_2_2",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Неравенства: ОДЗ · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_20_2_4",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Неравенства: решение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_20_3_1",
+      "evidenceAnchor": "systems",
+      "relation": "touched",
+      "label": "Системы уравнений: выбор метода · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_13_3_4",
+      "evidenceAnchor": "systems",
+      "relation": "touched",
+      "label": "Системы неравенств: запись ответа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_21_3_2",
+      "evidenceAnchor": "text",
+      "relation": "touched",
+      "label": "Движение по воде: таблица модели · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_21_3_3",
+      "evidenceAnchor": "text",
+      "relation": "touched",
+      "label": "Движение по воде: составление уравнения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_21_1_4",
+      "evidenceAnchor": "text",
+      "relation": "touched",
+      "label": "Проценты, сплавы и смеси: проверка смысла · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_3_1",
+      "evidenceAnchor": "graphs",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: построение основы · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "12.08.26.html",
+    "pdf": "../pdf_docs/12.08.26.pdf",
+    "tex": "../tex_docs/12.08.26.tex"
+  }
+},
+  {
+  "date": "2026-08-07",
+  "ktpRefs": [],
+  "href": "07.08.26.html",
+  "title": "Графики функций с модулем",
+  "navTitle": "Графики с модулем",
+  "navSubtitle": "кусочная запись и ОДЗ",
+  "summary": "Интерактивное занятие Софии Кальней по графикам функций с модулем: кусочная запись, сдвиги, ОДЗ, выколотые точки и параметр y=kx.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_11_4_1",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Функции с модулем: характерные точки · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_11_4_2",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Функции с модулем: преобразование графика · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_3_1",
+      "evidenceAnchor": "module",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: построение основы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_2_2",
+      "evidenceAnchor": "fraction",
+      "relation": "touched",
+      "label": "Гиперболы: область определения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_2_3",
+      "evidenceAnchor": "fraction",
+      "relation": "touched",
+      "label": "Гиперболы: особые точки · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_2_5",
+      "evidenceAnchor": "parameter",
+      "relation": "touched",
+      "label": "Гиперболы: пересечение с прямой · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "07.08.26.html",
+    "pdf": "../pdf_docs/07.08.26.pdf",
+    "tex": "../tex_docs/07.08.26.tex"
+  }
+},
+  {
+  "date": "2026-07-31",
+  "ktpRefs": [],
+  "href": "31.07.26.html",
+  "title": "Занятие 31.07.26",
+  "navTitle": "Занятие 31.07",
+  "navSubtitle": "математика ОГЭ",
+  "summary": "Интерактивное пособие для Софии Кальней: парабола, ключевые точки, ограничения и выколы.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_11_2_1",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Параболы: характерные точки · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_1_1",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Параболы: построение основы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_1_2",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Параболы: область определения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_1_3",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Параболы: особые точки · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "31.07.26.html",
+    "pdf": "../pdf_docs/31.07.26.pdf",
+    "tex": "../tex_docs/31.07.26.tex"
+  }
+},
+  {
+  "date": "2026-07-29",
+  "ktpRefs": [],
+  "href": "29.07.26.html",
+  "title": "Занятие 29.07.26",
+  "navTitle": "Занятие 29.07",
+  "navSubtitle": "математика ОГЭ",
+  "summary": "Интерактивное повторение ключевых тем ОГЭ: графики прямых, уравнение с корнем и метод интервалов.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_11_1_2",
+      "evidenceAnchor": "panel-lines",
+      "relation": "touched",
+      "label": "Линейные функции: преобразование графика · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_20_1_2",
+      "evidenceAnchor": "panel-root",
+      "relation": "touched",
+      "label": "Уравнения: ОДЗ · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_20_1_4",
+      "evidenceAnchor": "panel-root",
+      "relation": "touched",
+      "label": "Уравнения: решение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_20_1_5",
+      "evidenceAnchor": "panel-root",
+      "relation": "touched",
+      "label": "Уравнения: проверка и запись · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_20_2_2",
+      "evidenceAnchor": "panel-intervals",
+      "relation": "touched",
+      "label": "Неравенства: ОДЗ · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_20_2_4",
+      "evidenceAnchor": "panel-intervals",
+      "relation": "touched",
+      "label": "Неравенства: решение · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "29.07.26.html",
+    "pdf": "../pdf_docs/29.07.26.pdf",
+    "tex": "../tex_docs/29.07.26.tex"
+  }
+},
+  {
+  "date": "2026-07-16",
+  "ktpRefs": [],
+  "href": "16-07-26.html",
+  "title": "Занятие 16.07.26",
+  "navTitle": "Занятие 16.07",
+  "navSubtitle": "математика ОГЭ",
+  "summary": "Интерактивное пособие Софии Кальней: график линейной функции.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_11_1_1",
+      "evidenceAnchor": "build",
+      "relation": "touched",
+      "label": "Линейные функции: характерные точки · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_11_1_2",
+      "evidenceAnchor": "position",
+      "relation": "touched",
+      "label": "Линейные функции: преобразование графика · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_9_1_3",
+      "evidenceAnchor": "position",
+      "relation": "touched",
+      "label": "Линейные уравнения: вычисление корней · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "16-07-26.html",
+    "pdf": "../pdf_docs/16.07.26.pdf",
+    "tex": "../tex_docs/16.07.26.tex"
+  }
+},
+  {
+  "date": "2026-07-13",
+  "ktpRefs": [],
+  "href": "13-07-26.html",
+  "title": "Занятие 13.07.26",
+  "navTitle": "Занятие 13.07",
+  "navSubtitle": "математика ОГЭ",
+  "summary": "Интерактивное пособие ОГЭ: растворы, смеси, сплавы, сушка и процентные изменения.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_21_1_1",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Проценты, сплавы и смеси: выбор неизвестной · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_21_1_2",
+      "evidenceAnchor": "basics",
+      "relation": "touched",
+      "label": "Проценты, сплавы и смеси: таблица модели · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_21_1_3",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Проценты, сплавы и смеси: составление уравнения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_21_1_4",
+      "evidenceAnchor": "basics",
+      "relation": "touched",
+      "label": "Проценты, сплавы и смеси: проверка смысла · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "13-07-26.html",
+    "tex": "../tex_docs/13.07.26.tex"
+  }
+},
+  {
+  "date": "2026-07-09",
+  "ktpRefs": [],
+  "href": "09-07-26.html",
+  "title": "Занятие 09.07.26",
+  "navTitle": "Занятие 09.07",
+  "navSubtitle": "математика ОГЭ",
+  "summary": "",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_21_2_2",
+      "evidenceAnchor": "evidence-avg",
+      "relation": "touched",
+      "label": "Движение по прямой: таблица модели · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_21_2_3",
+      "evidenceAnchor": "evidence-trains",
+      "relation": "touched",
+      "label": "Движение по прямой: составление уравнения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_21_2_4",
+      "evidenceAnchor": "evidence-avg",
+      "relation": "touched",
+      "label": "Движение по прямой: проверка смысла · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_21_4_3",
+      "evidenceAnchor": "evidence-work",
+      "relation": "touched",
+      "label": "Совместная работа: составление уравнения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_21_4_4",
+      "evidenceAnchor": "evidence-work",
+      "relation": "touched",
+      "label": "Совместная работа: проверка смысла · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "09-07-26.html",
+    "pdf": "../pdf_docs/09.07.26.pdf",
+    "tex": "../tex_docs/09.07.26.tex"
+  }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}
