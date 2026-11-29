@@ -45,12 +45,23 @@ export function gitBlobHash(bytes){
   return crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 }
 function validateManifest(m){
-  exact(m,['version','studentId','lessonDate','reviewId','expectedBefore','outcomes'],['expectedAfter']);
+  exact(m,['version','studentId','lessonDate','reviewId','expectedBefore','outcomes'],['expectedAfter','expectedDependencies']);
   if(m.version!==1||!isCalendarDate(m.lessonDate)||!nonblank(m.reviewId)||
     typeof m.studentId!=='string'||!/^[a-z0-9]+(?:_[a-z0-9]+)*$/.test(m.studentId))fail('invalid manifest identity');
   if(EXCLUDED_IDS.includes(m.studentId))fail('excluded cabinet: '+m.studentId);
   hashes(m.expectedBefore,hashKeys);
   if(m.expectedAfter!==undefined)hashes(m.expectedAfter,writeKeys);
+  if(m.expectedDependencies!==undefined){
+    const dependencies=m.expectedDependencies;
+    if(!dependencies||typeof dependencies!=='object'||Array.isArray(dependencies)||
+      Object.keys(dependencies).length===0)fail('expectedDependencies must be a nonempty path/hash map');
+    for(const [name,hash] of Object.entries(dependencies)){
+      if(!name.startsWith('students/'+m.studentId+'/site/')||
+        name.split('/').some(part=>!part||part==='.'||part==='..')||
+        /[\\%?#:]/.test(name)||!name.endsWith('.js')||
+        typeof hash!=='string'||!hashPattern.test(hash))fail('invalid reviewed dependency: '+name);
+    }
+  }
   if(!Array.isArray(m.outcomes)||!m.outcomes.length)fail('outcomes required');
   for(const o of m.outcomes){
     exact(o,outcomeKeys);
@@ -95,6 +106,37 @@ function verifiedAnchor(html,anchor){
     [...m[0].matchAll(/\s+id\s*=\s*(["'])(.*?)\1/gi)].map(a=>a[2]));
   if(matches.filter(id=>id===anchor).length!==1)fail('anchor must identify exactly one actual element: '+anchor);
 }
+// Opt-in for lessons whose actual explanations are provided by directly loaded
+// local scripts. Bind all such scripts, including the renderer, to reviewed bytes.
+// This deliberately supports only plain relative, quoted .js script references;
+// indirect imports and remote scripts require separate review/design.
+function readDependencies(root,input,expected){
+  if(expected===undefined)return [];
+  const site=path.join(input.base,'site');
+  const html=input.bytes.html.toString('utf8').replace(/<!--[\s\S]*?-->/g,'');
+  const scripts=new Set();
+  for(const match of html.matchAll(/<script\b([^>]*)>[\s\S]*?<\/script\s*>/gi)){
+    const attrs=match[1];
+    if(!/\s+src\s*=/i.test(attrs))continue;
+    const source=attrs.match(/\s+src\s*=\s*(["'])(.*?)\1/i)?.[2];
+    if(!source||!/^(?:[a-zA-Z0-9_.-]+\/)*[a-zA-Z0-9_.-]+\.js$/.test(source)||
+      source.startsWith('/')||source.split('/').some(p=>p===''))fail('unsupported external script source');
+    const file=path.resolve(path.dirname(input.files.html),source);
+    if(!file.startsWith(site+path.sep))fail('script dependency escapes cabinet site');
+    scripts.add(rel(root,file));
+  }
+  const names=Object.keys(expected).sort();
+  if(JSON.stringify([...scripts].sort())!==JSON.stringify(names))fail('reviewed dependency set must match all direct script sources');
+  return names.map(name=>{
+    const file=path.resolve(root,name);
+    if(!fs.existsSync(file)||!fs.lstatSync(file).isFile()||fs.realpathSync(file)!==file)
+      fail('non-regular or redirected dependency: '+name);
+    const bytes=fs.readFileSync(file);
+    if(gitBlobHash(bytes)!==expected[name])fail('reviewed dependency hash changed: '+name);
+    return {path:name,exists:true,sha256:sha256(bytes)};
+  });
+}
+
 function immutablePreconditions(root,input){
   const {contract,metadataDir,resolve,files,bytes}=input;
   const paths=[
@@ -121,7 +163,7 @@ export function buildRecoveryPlan({root=ROOT,manifest}={}){
   for(const k of ['contract','catalog','html'])if(before[k]!==m.expectedBefore[k])fail('reviewed input hash changed: '+k);
   const replay=m.expectedAfter!==undefined&&writeKeys.every(k=>before[k]===m.expectedAfter[k]);
   if(!replay)for(const k of writeKeys)if(before[k]!==m.expectedBefore[k])fail('before hash conflict: '+k);
-  const protectedInputs=immutablePreconditions(root,input);
+  const protectedInputs=immutablePreconditions(root,input).concat(readDependencies(root,input,m.expectedDependencies));
   const preconditions=protectedInputs.concat(writeKeys.map(k=>({path:rel(root,files[k]),exists:true,sha256:sha256(bytes[k])})));
   verifyTransactionPreconditions({root,preconditions});
   validateStudentPackage({root,studentId:id});
@@ -194,6 +236,7 @@ export function buildRecoveryPlan({root=ROOT,manifest}={}){
   verifyTransactionPreconditions({root,preconditions});
   const report={studentId:id,lessonDate:m.lessonDate,reviewId:m.reviewId,
     expectedBefore:m.expectedBefore,expectedAfter:after,replay,
+    ...(m.expectedDependencies===undefined?{}:{expectedDependencies:m.expectedDependencies}),
     sealed:m.expectedAfter!==undefined,applicable:selected.length,reviewItems,
     decisions:m.outcomes,changes:writes.map(w=>w.path),
     beforeCoverage:coverage(lessons,catalog.ids,id),

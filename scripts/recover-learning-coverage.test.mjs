@@ -120,3 +120,60 @@ test('already recorded competency cannot be duplicated by a fresh manifest',t=>{
   manifest.outcomes[0].source='students/sample/site/lesson.html#old';
   assert.throws(()=>buildRecoveryPlan({...f,manifest}),/explicit reconciliation/);
 });
+
+function externalFixture(t){
+  const f=fixture(t);
+  const dir=path.dirname(f.files.html);
+  const data=path.join(dir,'lesson-data.js'),renderer=path.join(dir,'lesson.js');
+  fs.writeFileSync(data,'window.data = {title:"reviewed content"};\n');
+  fs.writeFileSync(renderer,'document.getElementById("new").textContent=window.data.title;\n');
+  fs.appendFileSync(f.files.html,'<script defer src="lesson-data.js"></script><script defer src="lesson.js"></script>');
+  f.manifest.expectedBefore.html=gitBlobHash(fs.readFileSync(f.files.html));
+  f.manifest.expectedDependencies=Object.fromEntries([data,renderer].map(file=>[
+    path.relative(f.root,file).split(path.sep).join('/'),gitBlobHash(fs.readFileSync(file))
+  ]));
+  return {...f,data,renderer};
+}
+test('external evidence dependencies are read-only and bound to the exact reviewed bytes',t=>{
+  const f=externalFixture(t),before=f.snapshot();
+  const p=buildRecoveryPlan(f);
+  assert.deepEqual(p.report.expectedDependencies,f.manifest.expectedDependencies);
+  for(const name of Object.keys(f.manifest.expectedDependencies))
+    assert.ok(p.protectedInputs.some(x=>x.path===name&&x.sha256.length===64));
+  assert.deepEqual(f.snapshot(),before);
+  const sealed=f.seal();
+  const dataBefore=fs.readFileSync(f.data,'utf8'),rendererBefore=fs.readFileSync(f.renderer,'utf8');
+  assert.equal(applyRecovery({...f,manifest:sealed}).transaction.changedFiles.length,2);
+  assert.equal(fs.readFileSync(f.data,'utf8'),dataBefore);
+  assert.equal(fs.readFileSync(f.renderer,'utf8'),rendererBefore);
+  assert.equal(applyRecovery({...f,manifest:sealed}).replay,true);
+  fs.appendFileSync(f.data,'// changed after review\n');
+  assert.throws(()=>applyRecovery({...f,manifest:sealed}),/reviewed dependency hash changed/);
+});
+test('incomplete, unrelated, escaping and redirected dependency declarations fail closed',t=>{
+  const f=externalFixture(t),manifest=structuredClone(f.manifest);
+  delete manifest.expectedDependencies['students/sample/site/lesson.js'];
+  assert.throws(()=>buildRecoveryPlan({...f,manifest}),/dependency set/);
+  const extra=structuredClone(f.manifest);
+  extra.expectedDependencies['students/sample/site/unrelated.js']='0'.repeat(40);
+  assert.throws(()=>buildRecoveryPlan({...f,manifest:extra}),/dependency set/);
+  const escape=structuredClone(f.manifest);
+  escape.expectedDependencies['students/sample/site/../other.js']='0'.repeat(40);
+  assert.throws(()=>buildRecoveryPlan({...f,manifest:escape}),/invalid reviewed dependency/);
+  fs.appendFileSync(f.files.html,'<script src="../../other.js"></script>');
+  const outside=structuredClone(f.manifest);
+  outside.expectedBefore.html=gitBlobHash(fs.readFileSync(f.files.html));
+  assert.throws(()=>buildRecoveryPlan({...f,manifest:outside}),/escapes cabinet site/);
+  fs.writeFileSync(f.files.html,fs.readFileSync(f.files.html,'utf8').replace('<script src="../../other.js"></script>',''));
+  const actual=f.data+'.real';
+  fs.renameSync(f.data,actual);
+  fs.symlinkSync(actual,f.data);
+  assert.throws(()=>buildRecoveryPlan(f),/redirected dependency/);
+});
+test('changed external source blocks a sealed migration before any write',t=>{
+  const f=externalFixture(t),sealed=f.seal();
+  fs.appendFileSync(f.renderer,'// changed\n');
+  const before=f.snapshot();
+  assert.throws(()=>applyRecovery({...f,manifest:sealed}),/reviewed dependency hash changed/);
+  assert.deepEqual(f.snapshot(),before);
+});

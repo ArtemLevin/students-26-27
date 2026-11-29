@@ -6,6 +6,7 @@ This is a dedicated migration of reviewed teaching coverage for an already regis
 
 1. Examine the actual lesson and catalog. Record each competency, existing HTML anchor, relation, confidence, decision, basis, exact source and reason for leaving practice unassigned. Include a review ID. Keep the eight approved exclusions.
 2. Record Git blob IDs for the exact contract, catalog, HTML, metadata and registry bytes in `expectedBefore`. Obtain these from GitHub or `git hash-object --no-filters <path>`; an altered checkout is intentionally rejected. The transaction additionally checks SHA-256 snapshots.
+   For lessons rendered from reviewed external local scripts, opt in with `expectedDependencies`: a nonempty object mapping repository-relative script paths (for example `students/timofey/site/assets/lesson-data.js` and `students/timofey/site/assets/lesson.js`) to their exact Git blob IDs. It must include every directly referenced script; only quoted relative .js paths contained in the cabinet site are supported. These dependencies are checked before preview, apply and exact replay, and included in protected SHA-256 preconditions and postflight. They are never written by recovery. This is intentionally opt-in to preserve compatibility with previously sealed manifests; indirect imports and remote sources require additional design. Static evidence anchors and real browser navigation still need separate verification.
 3. Preview (default is read-only):
 
    ```sh
