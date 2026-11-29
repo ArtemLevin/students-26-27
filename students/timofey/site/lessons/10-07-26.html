@@ -79,11 +79,11 @@
   </header>
 
   <nav class="topic-tabs" aria-label="Темы страницы">
-    <button class="topic-tab active" data-topic="algorithm">Алгоритм</button>
-    <button class="topic-tab" data-topic="multiplicity">Кратность корней</button>
-    <button class="topic-tab" data-topic="signs">Четыре знака</button>
-    <button class="topic-tab" data-topic="rational">Рациональная дробь</button>
-    <button class="topic-tab" data-topic="special">Особые случаи</button>
+    <button class="topic-tab active" data-topic="algorithm" id="evidence-algorithm">Алгоритм</button>
+    <button class="topic-tab" data-topic="multiplicity" id="evidence-multiplicity">Кратность корней</button>
+    <button class="topic-tab" data-topic="signs" id="evidence-signs">Четыре знака</button>
+    <button class="topic-tab" data-topic="rational" id="evidence-rational">Рациональная дробь</button>
+    <button class="topic-tab" data-topic="special" id="evidence-special">Особые случаи</button>
     <a class="topic-link" href="#trainingBlock">10 упражнений</a>
   </nav>
 
@@ -391,6 +391,15 @@ $('#detailSelect').onchange=e=>document.documentElement.dataset.detail=e.target.
 const savedTheme=localStorage.getItem('timofey-interval-theme')||'dark';document.documentElement.dataset.theme=savedTheme;$('#themeBtn').textContent=savedTheme==='dark'?'Светлая тема':'Тёмная тема';$('#themeBtn').onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('timofey-interval-theme',next);$('#themeBtn').textContent=next==='dark'?'Светлая тема':'Тёмная тема';drawAll()};
 renderTraining();
 renderTopic();
+// Heatmap links activate the referenced topic and reveal the reviewed explanation.
+function openEvidenceHash(){
+  const target=document.getElementById(location.hash.slice(1));
+  if(!target||!target.id.startsWith('evidence-')||!target.matches('.topic-tab[data-topic]'))return;
+  target.click();
+  $('#showAll').click();
+  requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+}
+window.addEventListener('hashchange',openEvidenceHash);openEvidenceHash();
 </script>
 </body>
 </html>
