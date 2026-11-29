@@ -291,5 +291,22 @@
   if(!safeGet('sessionStorage','annuity-first-hint'))setTimeout(function(){var b=document.querySelector('[data-hint="visual"]');if(b){showHint(b);safeSet('sessionStorage','annuity-first-hint','1')}},3000);
 })();
 </script>
+<script>
+/* Heatmap evidence links: use the existing tab handler, without altering teaching content. */
+(() => {
+  const reviewed = new Set(["theory"]);
+  function openEvidence() {
+    const id = location.hash.slice(1);
+    if (!reviewed.has(id)) return;
+    const target = document.getElementById(id);
+    const tab = [...document.querySelectorAll('button[data-tab]')].find(b => b.dataset.tab === id);
+    if (!target || !tab) return;
+    if (!target.getClientRects().length || target.hidden) tab.click();
+    requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
+  }
+  window.addEventListener('hashchange', openEvidence);
+  openEvidence();
+})();
+</script>
 </body>
 </html>

@@ -82,5 +82,22 @@ const modal=document.getElementById("modal"),openBtn=document.getElementById("op
 function generate(activate=true){const S=[5,8,10,12,15][Math.floor(Math.random()*5)],rate=[.04,.05,.06,.08,.1][Math.floor(Math.random()*5)],a=[.8,.75,.7][Math.floor(Math.random()*3)],b=[.5,.45,.4][Math.floor(Math.random()*3)],debts=[S,S*a,S*b,0],m={label:`Сгенерированная модель: S=${S} млн руб., ставка ${Math.round(rate*100)}%`,rate,debts,unit:"млн"},rows=schedule(m),sum=rows.reduce((q,r)=>q+r.pay,0),over=(sum-S)/S*100;lastGenerated=m;document.getElementById("genTask").innerHTML=`Кредит <b>${S} млн руб.</b> выдан на три месяца под <b>${Math.round(rate*100)}% в месяц</b>. После первого платежа долг равен <b>${fmt(S*a)} млн руб.</b>, после второго — <b>${fmt(S*b)} млн руб.</b>, после третьего кредит погашен. Найдите три платежа и процент переплаты.`;document.getElementById("genAnswer").innerHTML=`Платежи: <b>${rows.map(r=>fmt(r.pay)).join("; ")} млн руб.</b>. Общая сумма: <b>${fmt(sum)} млн руб.</b>. Процент переплаты: <b>${fmt(over)}%</b>.`;document.getElementById("genAnswer").classList.remove("show");if(activate){model=m;generatedActive=true;info.textContent=m.label;resetView()}}document.getElementById("newTask").onclick=()=>generate(true);document.getElementById("showGenAnswer").onclick=()=>document.getElementById("genAnswer").classList.toggle("show");generate(false);drawAll();
 })();
 </script>
+<script>
+/* Heatmap evidence links: use the existing tab handler, without altering teaching content. */
+(() => {
+  const reviewed = new Set(["idea","table","rate","payments"]);
+  function openEvidence() {
+    const id = location.hash.slice(1);
+    if (!reviewed.has(id)) return;
+    const target = document.getElementById(id);
+    const tab = [...document.querySelectorAll('button[data-tab]')].find(b => b.dataset.tab === id);
+    if (!target || !tab) return;
+    if (!target.getClientRects().length || target.hidden) tab.click();
+    requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
+  }
+  window.addEventListener('hashchange', openEvidence);
+  openEvidence();
+})();
+</script>
 </body>
 </html>

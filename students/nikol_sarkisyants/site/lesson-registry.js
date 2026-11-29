@@ -1373,21 +1373,71 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-08-07",
-    "ktpRefs": [],
-    "href": "07.08.26.html",
-    "title": "Смешанные схемы кредитования",
-    "navTitle": "Смешанные схемы кредитования",
-    "navSubtitle": "финансовые задачи",
-    "summary": "Интерактивное пособие по смешанным схемам кредитования для Николь Саркисьянц",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "07.08.26.html",
-      "pdf": "../pdf_docs/07.08.26.pdf",
-      "tex": "../tex_docs/07.08.26.tex"
+  "date": "2026-08-07",
+  "ktpRefs": [],
+  "href": "07.08.26.html",
+  "title": "Смешанные схемы кредитования",
+  "navTitle": "Смешанные схемы кредитования",
+  "navSubtitle": "финансовые задачи",
+  "summary": "Интерактивное пособие по смешанным схемам кредитования для Николь Саркисьянц",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t16_credits",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Кредиты · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_debt_table",
+      "evidenceAnchor": "table",
+      "relation": "touched",
+      "label": "Таблица изменения долга · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_payment_sum",
+      "evidenceAnchor": "table",
+      "relation": "touched",
+      "label": "Сумма выплат и переплата · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_variable",
+      "evidenceAnchor": "payments",
+      "relation": "touched",
+      "label": "Неравные платежи · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_model_equation",
+      "evidenceAnchor": "payments",
+      "relation": "touched",
+      "label": "Уравнение финансовой модели · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_optimal",
+      "evidenceAnchor": "rate",
+      "relation": "touched",
+      "label": "Оптимальный выбор · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_fractions",
+      "evidenceAnchor": "rate",
+      "relation": "touched",
+      "label": "Дроби, проценты, рациональные числа · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "07.08.26.html",
+    "pdf": "../pdf_docs/07.08.26.pdf",
+    "tex": "../tex_docs/07.08.26.tex"
+  }
+},
   {
     "date": "2026-08-04",
     "ktpRefs": [],
@@ -1421,53 +1471,196 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-07-28",
-    "ktpRefs": [],
-    "href": "28-07-26.html",
-    "title": "Кредиты: аннуитетная и дифференцированная схемы",
-    "navTitle": "Аннуитет и дифференцированный кредит",
-    "navSubtitle": "сравнение схем",
-    "summary": "Интерактивный разбор аннуитетной и дифференцированной схем кредитования для подготовки к ЕГЭ.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "28-07-26.html",
-      "pdf": "../pdf_docs/28.07.26.pdf",
-      "tex": "../tex_docs/28.07.26.tex"
+  "date": "2026-07-28",
+  "ktpRefs": [],
+  "href": "28-07-26.html",
+  "title": "Кредиты: аннуитетная и дифференцированная схемы",
+  "navTitle": "Аннуитет и дифференцированный кредит",
+  "navSubtitle": "сравнение схем",
+  "summary": "Интерактивный разбор аннуитетной и дифференцированной схем кредитования для подготовки к ЕГЭ.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t16_credits",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Кредиты · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_annuity",
+      "evidenceAnchor": "annuity",
+      "relation": "touched",
+      "label": "Аннуитетные платежи · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_diff",
+      "evidenceAnchor": "diff",
+      "relation": "touched",
+      "label": "Дифференцированные платежи · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_equal_reduction",
+      "evidenceAnchor": "diff",
+      "relation": "touched",
+      "label": "Равные уменьшения долга · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_model_equation",
+      "evidenceAnchor": "annuity",
+      "relation": "touched",
+      "label": "Уравнение финансовой модели · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_payment_sum",
+      "evidenceAnchor": "proof",
+      "relation": "touched",
+      "label": "Сумма выплат и переплата · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "28-07-26.html",
+    "pdf": "../pdf_docs/28.07.26.pdf",
+    "tex": "../tex_docs/28.07.26.tex"
+  }
+},
   {
-    "date": "2026-07-25",
-    "ktpRefs": [],
-    "href": "25-07-26.html",
-    "title": "Кредиты. Аннуитетная схема",
-    "navTitle": "Аннуитетный кредит",
-    "navSubtitle": "финансовая модель",
-    "summary": "Интерактивное учебное пособие по аннуитетной схеме кредитования: теория, пошаговый разбор, динамическая модель, похожая задача и самопроверка.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "25-07-26.html",
-      "pdf": "../pdf_docs/25.07.26.pdf",
-      "tex": "../tex_docs/25.07.26.tex"
+  "date": "2026-07-25",
+  "ktpRefs": [],
+  "href": "25-07-26.html",
+  "title": "Кредиты. Аннуитетная схема",
+  "navTitle": "Аннуитетный кредит",
+  "navSubtitle": "финансовая модель",
+  "summary": "Интерактивное учебное пособие по аннуитетной схеме кредитования: теория, пошаговый разбор, динамическая модель, похожая задача и самопроверка.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t16_credits",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Кредиты · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_annuity",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Аннуитетные платежи · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_debt_table",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Таблица изменения долга · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_model_equation",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Уравнение финансовой модели · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_payment_sum",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Сумма выплат и переплата · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "25-07-26.html",
+    "pdf": "../pdf_docs/25.07.26.pdf",
+    "tex": "../tex_docs/25.07.26.tex"
+  }
+},
   {
-    "date": "2026-07-21",
-    "ktpRefs": [],
-    "href": "21-07-26.html",
-    "title": "Комплексное повторение ЕГЭ",
-    "navTitle": "Комплексное повторение ЕГЭ",
-    "navSubtitle": "смешанный блок",
-    "summary": "Интерактивное пособие Николь Саркисьянц по комплексному повторению тестовой части ЕГЭ.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "21-07-26.html",
-      "pdf": "../pdf_docs/21.07.26.pdf",
-      "tex": "../tex_docs/21.07.26.tex"
+  "date": "2026-07-21",
+  "ktpRefs": [],
+  "href": "21-07-26.html",
+  "title": "Комплексное повторение ЕГЭ",
+  "navTitle": "Комплексное повторение ЕГЭ",
+  "navSubtitle": "смешанный блок",
+  "summary": "Интерактивное пособие Николь Саркисьянц по комплексному повторению тестовой части ЕГЭ.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t16_deposits",
+      "evidenceAnchor": "finance",
+      "relation": "touched",
+      "label": "Вклады · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t1_isosceles",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Равнобедренный треугольник · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_dot",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Скалярное произведение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_angle",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Угол между векторами · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t6_exponential",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Показательные уравнения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t6_log_properties",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Логарифмические преобразования · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_line",
+      "evidenceAnchor": "texts",
+      "relation": "touched",
+      "label": "Движение по прямой · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_radical_num",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Числовые иррациональные выражения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_nth_root",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Корень степени n · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "21-07-26.html",
+    "pdf": "../pdf_docs/21.07.26.pdf",
+    "tex": "../tex_docs/21.07.26.tex"
+  }
+},
   {
     "date": "2026-07-18",
     "ktpRefs": [],
@@ -1501,21 +1694,57 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-07-11",
-    "ktpRefs": [],
-    "href": "11-07-26.html",
-    "title": "Смешанные уравнения и неравенства",
-    "navTitle": "Смешанные уравнения и неравенства",
-    "navSubtitle": "алгебра",
-    "summary": "",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "11-07-26.html",
-      "pdf": "../pdf_docs/11.07.26.pdf",
-      "tex": "../tex_docs/11.07.26.tex"
+  "date": "2026-07-11",
+  "ktpRefs": [],
+  "href": "11-07-26.html",
+  "title": "Смешанные уравнения и неравенства",
+  "navTitle": "Смешанные уравнения и неравенства",
+  "navSubtitle": "алгебра",
+  "summary": "",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t15_answer",
+      "evidenceAnchor": "start",
+      "relation": "touched",
+      "label": "Запись множества решений · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_intervals",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Метод интервалов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_rational",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Рациональные неравенства · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_trig_exp",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Тригонометрия и показательные · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_equivalence",
+      "evidenceAnchor": "replace",
+      "relation": "touched",
+      "label": "Равносильные переходы · исторический охват",
+      "practiceDisposition": "none"
     }
+  ],
+  "materials": {
+    "html": "11-07-26.html",
+    "pdf": "../pdf_docs/11.07.26.pdf",
+    "tex": "../tex_docs/11.07.26.tex"
   }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}
