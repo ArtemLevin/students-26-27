@@ -2035,21 +2035,50 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-07-10",
-    "ktpRefs": [],
-    "href": "lessons/10-07-26.html",
-    "title": "Занятие 10.07.26",
-    "navTitle": "Занятие 10.07",
-    "navSubtitle": "профильный ЕГЭ",
-    "summary": "Интерактивное пособие по методу интервалов, кратности корней и рациональным неравенствам для Тимофея Васильченко.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "lessons/10-07-26.html",
-      "pdf": "../pdf_docs/10.07.26.pdf",
-      "tex": "../tex_docs/10.07.26.tex"
+  "date": "2026-07-10",
+  "ktpRefs": [],
+  "href": "lessons/10-07-26.html",
+  "title": "Занятие 10.07.26",
+  "navTitle": "Занятие 10.07",
+  "navSubtitle": "профильный ЕГЭ",
+  "summary": "Интерактивное пособие по методу интервалов, кратности корней и рациональным неравенствам для Тимофея Васильченко.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t15_intervals",
+      "evidenceAnchor": "evidence-multiplicity",
+      "relation": "touched",
+      "label": "Метод интервалов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_rational",
+      "evidenceAnchor": "evidence-rational",
+      "relation": "touched",
+      "label": "Рациональные неравенства · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_equivalence",
+      "evidenceAnchor": "evidence-special",
+      "relation": "touched",
+      "label": "Равносильные переходы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_answer",
+      "evidenceAnchor": "evidence-signs",
+      "relation": "touched",
+      "label": "Запись множества решений · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "lessons/10-07-26.html",
+    "pdf": "../pdf_docs/10.07.26.pdf",
+    "tex": "../tex_docs/10.07.26.tex"
+  }
+},
   {
     "date": "2026-07-08",
     "ktpRefs": [],
