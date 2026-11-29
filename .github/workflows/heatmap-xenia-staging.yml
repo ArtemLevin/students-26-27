@@ -37,12 +37,12 @@ jobs:
           for(const write of p.writes)assert.equal(fs.readFileSync(write.path,'utf8'),write.content);
           fs.writeFileSync(process.env.RUNNER_TEMP+'/expected-paths',p.writes.map(w=>w.path).sort().join('\n')+'\n');
           const after=audit(),prior=before.students.find(s=>s.id===m.studentId),row=after.students.find(s=>s.id===m.studentId);
-          assert.deepEqual(prior.lessons.filter(l=>!l.coveredIds.length).map(l=>l.date).sort(),[...m.lessons.map(l=>l.lessonDate),'2026-08-31'].sort());
-          assert.deepEqual(row.lessons.filter(l=>!l.coveredIds.length).map(l=>l.date),['2026-08-31']);
+          assert.equal(JSON.stringify(Array.from(prior.lessons.filter(l=>!l.coveredIds.length),l=>l.date).sort()),JSON.stringify([...m.lessons.map(l=>l.lessonDate),'2026-08-31'].sort()));
+          assert.equal(JSON.stringify(Array.from(row.lessons.filter(l=>!l.coveredIds.length),l=>l.date)),JSON.stringify(['2026-08-31']));
           assert.equal(after.totals.empty,before.totals.empty-10);
           for(const key of ['unknownIds','badAnchors','missingHtml'])assert.equal(after.totals[key],0);
-          assert.deepEqual(after.totals.parityFailures,[]);
-          assert.deepEqual(after.totals.masteryUnresolved,[]);
+          assert.equal(after.totals.parityFailures.length,0);
+          assert.equal(after.totals.masteryUnresolved.length,0);
           console.log('XENIA_SEALED '+JSON.stringify(sealed));
           console.log('XENIA_AUDIT '+JSON.stringify({before:before.totals,after:after.totals,xenia:{covered:row.covered,catalog:row.catalogSize,empty:1}}));
           JS
