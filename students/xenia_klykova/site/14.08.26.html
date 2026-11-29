@@ -120,5 +120,9 @@ function bindPan(canvas){let down=false,moved=false,last=[0,0];canvas.addEventLi
 const vizModal=document.getElementById('vizModal'),imageModal=document.getElementById('imageModal');let opener=null;function openModal(m,from){opener=from||document.activeElement;m.classList.add('show');document.body.style.overflow='hidden';m.querySelector('.close')?.focus()}function closeModal(m){m.classList.remove('show');document.body.style.overflow='';if(opener&&opener.focus)opener.focus()}function openVizModal(){openModal(vizModal,mainCanvas);requestAnimationFrame(drawAll)}vizModal.querySelector('.close').addEventListener('click',()=>closeModal(vizModal));imageModal.querySelector('.close').addEventListener('click',()=>closeModal(imageModal));[vizModal,imageModal].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m)}));document.querySelectorAll('.zoom-image').forEach(img=>img.addEventListener('click',()=>{const mi=document.getElementById('modalImage');mi.src=img.src;mi.alt=img.alt;openModal(imageModal,img)}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeHints();if(vizModal.classList.contains('show'))closeModal(vizModal);if(imageModal.classList.contains('show'))closeModal(imageModal)}});window.addEventListener('resize',drawAll);drawAll();
 })();
 </script>
+
+<script id="historical-evidence-navigation">
+(()=>{function openEvidence(){const id=location.hash.slice(1);if(!id)return;const panel=document.getElementById(id);if(!panel||!panel.classList.contains('panel'))return;const tab=[...document.querySelectorAll('.tab[data-tab]')].find(t=>t.dataset.tab===id);if(tab&&tab.getAttribute('aria-selected')!=='true')tab.click();}window.addEventListener('hashchange',openEvidence);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openEvidence,{once:true});else openEvidence();})();
+</script>
 </body>
 </html>
