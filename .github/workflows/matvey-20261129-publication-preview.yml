@@ -1,0 +1,32 @@
+name: Matvey 29 November publication preview
+on:
+  push:
+    branches: [lesson/matvey-2026-11-29-preview]
+permissions:
+  contents: read
+jobs:
+  publish-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Review canonical dry run
+        run: |
+          node scripts/publish-lesson.mjs matvey_gorbachev 29.11.26 --intent students/matvey_gorbachev/29.11.26-publication-intent.json --dry-run > /tmp/plan.json
+          cat /tmp/plan.json
+          node -e "const p=require('/tmp/plan.json');if(!p.executable||p.conflicts.length||p.reviewItems.length||p.warnings.length)process.exit(1)"
+      - name: Execute canonical publication on disposable checkout
+        run: |
+          node scripts/publish-lesson.mjs matvey_gorbachev 29.11.26 --intent students/matvey_gorbachev/29.11.26-publication-intent.json
+          node scripts/student.mjs validate matvey_gorbachev
+          node scripts/student.mjs audit
+          git add -N students/matvey_gorbachev
+          git diff --stat
+          git diff -- students/matvey_gorbachev > /tmp/publication.patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canonical-publication-patch
+          path: /tmp/publication.patch
