@@ -1955,21 +1955,85 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-07-15",
-    "ktpRefs": [],
-    "href": "lessons/15-07-26.html",
-    "title": "Занятие 15.07.26",
-    "navTitle": "Занятие 15.07",
-    "navSubtitle": "профильный ЕГЭ",
-    "summary": "Интерактивное пособие ЕГЭ по показательным неравенствам для Тимофея Васильченко.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "lessons/15-07-26.html",
-      "pdf": "../pdf_docs/15.07.26.pdf",
-      "tex": "../tex_docs/15.07.26.tex"
+  "date": "2026-07-15",
+  "ktpRefs": [],
+  "href": "lessons/15-07-26.html",
+  "title": "Занятие 15.07.26",
+  "navTitle": "Занятие 15.07",
+  "navSubtitle": "профильный ЕГЭ",
+  "summary": "Интерактивное пособие ЕГЭ по показательным неравенствам для Тимофея Васильченко.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t15_exp",
+      "evidenceAnchor": "evidence-strategy",
+      "relation": "touched",
+      "label": "Показательные неравенства · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_exp_rational",
+      "evidenceAnchor": "evidence-example",
+      "relation": "touched",
+      "label": "Рациональные относительно экспоненты · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_intervals",
+      "evidenceAnchor": "evidence-example",
+      "relation": "touched",
+      "label": "Метод интервалов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_equivalence",
+      "evidenceAnchor": "evidence-strategy",
+      "relation": "touched",
+      "label": "Равносильные переходы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_answer",
+      "evidenceAnchor": "evidence-example",
+      "relation": "touched",
+      "label": "Запись множества решений · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "evidence-base",
+      "relation": "touched",
+      "label": "Действия со степенями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_rational_power",
+      "evidenceAnchor": "evidence-base",
+      "relation": "touched",
+      "label": "Степень с рациональным показателем · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_log_definition",
+      "evidenceAnchor": "evidence-substitution",
+      "relation": "touched",
+      "label": "Определение и свойства логарифма · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_rational",
+      "evidenceAnchor": "evidence-base",
+      "relation": "touched",
+      "label": "Рациональные неравенства · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "lessons/15-07-26.html",
+    "pdf": "../pdf_docs/15.07.26.pdf",
+    "tex": "../tex_docs/15.07.26.tex"
+  }
+},
   {
     "date": "2026-07-10",
     "ktpRefs": [],
