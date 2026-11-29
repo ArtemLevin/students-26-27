@@ -5,6 +5,80 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-11-29",
+  "ktpRefs": [],
+  "href": "29.11.26.html",
+  "title": "Экстремумы функций и исследование производной",
+  "navTitle": "Экстремумы функций и исследование производной",
+  "navSubtitle": "Показательные и тригонометрические функции: правило произведения, знаки производной, экстремумы и значения на отрезке. 10 примеров и 10 заданий.",
+  "summary": "Показательные и тригонометрические функции: правило произведения, знаки производной, экстремумы и значения на отрезке. 10 примеров и 10 заданий.",
+  "topics": [
+    "Точки экстремума и значения функций",
+    "Производная произведения и экспоненты",
+    "Наибольшее и наименьшее значение на отрезке",
+    "Тригонометрические корни производной",
+    "Оценка знака производной"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "calculus_02",
+      "evidenceAnchor": "product",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calculus_03",
+      "evidenceAnchor": "product",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calculus_04",
+      "evidenceAnchor": "product",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calculus_06",
+      "evidenceAnchor": "product",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calculus_07",
+      "evidenceAnchor": "trig",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calculus_08",
+      "evidenceAnchor": "product",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calculus_10",
+      "evidenceAnchor": "extrema",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calculus_11",
+      "evidenceAnchor": "bounds",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calculus_12",
+      "evidenceAnchor": "extrema",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calculus_13",
+      "evidenceAnchor": "ends",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "29.11.26.html",
+    "pdf": "../pdf_docs/29.11.26.pdf",
+    "tex": "../tex_docs/29.11.26.tex",
+    "lab": "29.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-26",
   "ktpRefs": [],
   "href": "26.11.26.html",
