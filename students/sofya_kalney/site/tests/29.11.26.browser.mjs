@@ -68,7 +68,7 @@ try{
  await click('.tasks details summary');assert.equal(await run("document.querySelector('.tasks details').open"),true);
  await click('#poster-open');assert.equal(await run("document.querySelector('#poster-dialog').open"),true);
  await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
- await waitFor("!document.querySelector('#poster-dialog').open");assert.equal(await run('document.activeElement.id'),'poster-open');
+ await waitFor("!document.querySelector('#poster-dialog').open && document.activeElement.id==='poster-open'");
  await run("dispatchEvent(new Event('beforeprint'))");assert.equal(await run("document.querySelectorAll('details:not([open])').length"),0);await run("dispatchEvent(new Event('afterprint'))");
  await navigate('29.11.26-lab.html#rays');
  assert.match(await run("document.querySelector('#result').textContent"),/^Подходит/);
