@@ -1,5 +1,62 @@
 export const LESSONS=[
   {
+  "date": "2026-11-29",
+  "ktpRefs": [
+    "ktp-007"
+  ],
+  "href": "29.11.26.html",
+  "title": "Производительность и совместная работа",
+  "navTitle": "Производительность и совместная работа",
+  "navSubtitle": "Табличный метод, раздельная и совместная работа, последовательное откачивание и заполнение, выбор неизвестной, перераспределение рабочих между бригадами.",
+  "summary": "Табличный метод, раздельная и совместная работа, последовательное откачивание и заполнение, выбор неизвестной, перераспределение рабочих между бригадами.",
+  "topics": [
+    "производительность, время и результат",
+    "табличная модель раздельной работы",
+    "совместная работа труб и насосов",
+    "последовательное откачивание и заполнение",
+    "выбор неизвестной и ограничения",
+    "перераспределение рабочих между бригадами"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "text_11",
+      "evidenceAnchor": "theory",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_20",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_12",
+      "evidenceAnchor": "pipes",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_10",
+      "evidenceAnchor": "joint",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_17",
+      "evidenceAnchor": "sequential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_21",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "29.11.26.html",
+    "pdf": "../pdf_docs/29.11.26.pdf",
+    "tex": "../tex_docs/29.11.26.tex",
+    "lab": "29.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-22",
   "ktpRefs": [
     "ktp-045",

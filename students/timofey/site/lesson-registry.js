@@ -1747,21 +1747,57 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-08-02",
-    "ktpRefs": [],
-    "href": "02.08.26.html",
-    "title": "Занятие 02.08.26",
-    "navTitle": "Занятие 02.08",
-    "navSubtitle": "профильный ЕГЭ · математика",
-    "summary": "Интерактивное пособие по банковским вкладам, сложным процентам и промежуточным операциям для Тимофея Васильченко.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "02.08.26.html",
-      "pdf": "../pdf_docs/02.08.26.pdf",
-      "tex": "../tex_docs/02.08.26.tex"
+  "date": "2026-08-02",
+  "ktpRefs": [],
+  "href": "02.08.26.html",
+  "title": "Занятие 02.08.26",
+  "navTitle": "Занятие 02.08",
+  "navSubtitle": "профильный ЕГЭ · математика",
+  "summary": "Интерактивное пособие по банковским вкладам, сложным процентам и промежуточным операциям для Тимофея Васильченко.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t16_deposits",
+      "evidenceAnchor": "foundation",
+      "relation": "touched",
+      "label": "Вклады · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_deposit_contrib",
+      "evidenceAnchor": "operations",
+      "relation": "touched",
+      "label": "Вклад с регулярными взносами · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_model_equation",
+      "evidenceAnchor": "operations",
+      "relation": "touched",
+      "label": "Уравнение финансовой модели · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_optimal",
+      "evidenceAnchor": "comparison",
+      "relation": "touched",
+      "label": "Оптимальный выбор · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_fractions",
+      "evidenceAnchor": "comparison",
+      "relation": "touched",
+      "label": "Дроби, проценты, рациональные числа · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "02.08.26.html",
+    "pdf": "../pdf_docs/02.08.26.pdf",
+    "tex": "../tex_docs/02.08.26.tex"
+  }
+},
   {
     "date": "2026-07-28",
     "ktpRefs": [],
