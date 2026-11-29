@@ -234,7 +234,7 @@ test('stale later source, duplicate lessons, partial state and wrong final seal 
   const second=buildRecoveryPlan({root:f.root,manifest:f.manifest.lessons[1]});
   fs.writeFileSync(f.secondMetadata,second.writes.find(w=>w.path.endsWith('.lesson.json')).content);
   const partial=f.snapshot();
-  assert.throws(()=>applyBatchRecovery({...f,manifest:sealed}),/before hash conflict|parity/);
+  assert.throws(()=>applyBatchRecovery({...f,manifest:sealed}),/lesson registry 2026-07-22: does not match canonical lesson metadata projection/);
   assert.deepEqual(f.snapshot(),partial);
 });
 test('changed later HTML prevents all writes, even after sealing',t=>{
