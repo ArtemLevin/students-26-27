@@ -1799,21 +1799,50 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-07-28",
-    "ktpRefs": [],
-    "href": "lessons/28-07-26.html",
-    "title": "Занятие 28.07.26",
-    "navTitle": "Занятие 28.07",
-    "navSubtitle": "профильный ЕГЭ",
-    "summary": "Интерактивное пособие по вкладам, сложным процентам и промежуточным операциям для подготовки к ЕГЭ.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "lessons/28-07-26.html",
-      "pdf": "../pdf_docs/28.07.26.pdf",
-      "tex": "../tex_docs/28.07.26.tex"
+  "date": "2026-07-28",
+  "ktpRefs": [],
+  "href": "lessons/28-07-26.html",
+  "title": "Занятие 28.07.26",
+  "navTitle": "Занятие 28.07",
+  "navSubtitle": "профильный ЕГЭ",
+  "summary": "Интерактивное пособие по вкладам, сложным процентам и промежуточным операциям для подготовки к ЕГЭ.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t16_deposits",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Вклады · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_model_equation",
+      "evidenceAnchor": "case",
+      "relation": "touched",
+      "label": "Уравнение финансовой модели · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t6_exponential",
+      "evidenceAnchor": "growth",
+      "relation": "touched",
+      "label": "Показательные уравнения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_fractions",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Дроби, проценты, рациональные числа · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "lessons/28-07-26.html",
+    "pdf": "../pdf_docs/28.07.26.pdf",
+    "tex": "../tex_docs/28.07.26.tex"
+  }
+},
   {
   "date": "2026-07-21",
   "ktpRefs": [],
