@@ -508,9 +508,12 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'29 Nov lesson overflow '+width);
   await page.locator('#practice details summary').first().click();
   assert.ok(await page.locator('#practice details').first().evaluate(el=>el.open));
+  const theme29=await page.locator('html').getAttribute('data-theme');
+  assert.ok(['light','dark'].includes(theme29),'29 Nov initial theme');
   await page.locator('#theme').click();
-  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  assert.equal(await page.locator('html').getAttribute('data-theme'),theme29==='dark'?'light':'dark','29 Nov theme toggle');
   await page.locator('#theme').click();
+  assert.equal(await page.locator('html').getAttribute('data-theme'),theme29,'29 Nov theme restore');
   for(const mode of ['product','ends','bounds']){
     await page.goto(origin+'29.11.26-lab.html#'+mode,{waitUntil:'networkidle'});
     assert.equal(await page.locator('#scenario').inputValue(),mode);
