@@ -259,6 +259,105 @@ export function applyRecovery({root=ROOT,manifest,faultInjector=null}={}){
   return {...plan.report,transaction:result};
 }
 
+
+// One cabinet, one original registry, distinct lessons. Each lesson is first
+// independently validated against the same physical before state. The final
+// registry is composed in memory and committed once with every metadata file.
+function validateBatch(m){
+  exact(m,['version','studentId','reviewId','lessons'],['expectedAfter']);
+  if(m.version!==1||!nonblank(m.reviewId)||!Array.isArray(m.lessons)||m.lessons.length<2)
+    fail('batch requires at least two lessons and a review ID');
+  const dates=new Set();
+  for(const item of m.lessons){
+    validateManifest(item);
+    if(item.studentId!==m.studentId||item.expectedAfter!==undefined||
+      item.expectedBefore.registry!==m.lessons[0].expectedBefore.registry||
+      dates.has(item.lessonDate))fail('batch requires unique lessons in one cabinet and one original registry, without individual seals');
+    dates.add(item.lessonDate);
+  }
+  if(m.expectedAfter!==undefined){
+    exact(m.expectedAfter,['registry','metadata']);
+    hashes({registry:m.expectedAfter.registry},['registry']);
+    hashes(m.expectedAfter.metadata,[...dates]);
+  }
+  return m;
+}
+export function buildBatchRecoveryPlan({root=ROOT,manifest}={}){
+  root=fs.realpathSync(root);
+  const m=validateBatch(manifest);
+  const initial=readInputs(root,m.studentId,m.lessons[0].lessonDate);
+  const replay=m.expectedAfter!==undefined&&initial.before.registry===m.expectedAfter.registry;
+  const plans=m.lessons.map(item=>buildRecoveryPlan({root,manifest:replay?
+    {...item,expectedAfter:{registry:m.expectedAfter.registry,metadata:m.expectedAfter.metadata[item.lessonDate]}}:item}));
+  if(plans.some(p=>p.report.replay!==replay))fail('mixed batch state');
+  const preconditionsByPath=new Map();
+  for(const p of plans)for(const item of p.preconditions){
+    const previous=preconditionsByPath.get(item.path);
+    if(previous&&JSON.stringify(previous)!==JSON.stringify(item))fail('inconsistent batch input snapshot: '+item.path);
+    preconditionsByPath.set(item.path,item);
+  }
+  const registryPath=rel(root,initial.files.registry),writes=[];
+  let registrySource=initial.bytes.registry.toString('utf8');
+  const metadataHashes={};
+  if(!replay){
+    for(const p of plans){
+      const registryWrite=p.writes.find(w=>w.path===registryPath);
+      const metadataWrites=p.writes.filter(w=>w.path!==registryPath);
+      if(!registryWrite||metadataWrites.length!==1)fail('unexpected individual write set');
+      const record=parseLessonRegistrySource(registryWrite.content).find(l=>l.date===p.lessonDate);
+      if(!record)fail('missing batch registry record');
+      registrySource=replaceLessonRegistrySource(registrySource,record);
+      writes.push(metadataWrites[0]);
+      metadataHashes[p.lessonDate]=gitBlobHash(metadataWrites[0].content);
+    }
+    writes.push({kind:'update',path:registryPath,content:registrySource});
+  }else{
+    for(const p of plans)metadataHashes[p.lessonDate]=p.report.expectedAfter.metadata;
+  }
+  const after={registry:gitBlobHash(registrySource),metadata:metadataHashes};
+  if(m.expectedAfter!==undefined&&(after.registry!==m.expectedAfter.registry||
+      Object.keys(metadataHashes).some(date=>metadataHashes[date]!==m.expectedAfter.metadata[date])))
+    fail('reviewed batch after hash mismatch');
+  const writePaths=new Set(writes.map(w=>w.path));
+  if(writePaths.size!==writes.length)fail('duplicate batch write path');
+  const preconditions=[...preconditionsByPath.values()];
+  const protectedInputs=preconditions.filter(p=>!writePaths.has(p.path));
+  const overlay=new Map(writes.map(w=>[path.resolve(root,w.path),w.content]));
+  const fsView=Object.create(fs);
+  fsView.readFileSync=(file,encoding)=>{
+    const value=overlay.get(path.resolve(file));
+    return value===undefined?fs.readFileSync(file,encoding):encoding?value:Buffer.from(value,'utf8');
+  };
+  validateStudentPackage({root,studentId:m.studentId,fsView});
+  verifyTransactionPreconditions({root,preconditions});
+  const catalog=loadCompetencyCatalog(initial.files.catalog);
+  const reviewItems=plans.flatMap(p=>p.reviewItems);
+  const report={studentId:m.studentId,reviewId:m.reviewId,lessonCount:plans.length,
+    expectedBeforeRegistry:m.lessons[0].expectedBefore.registry,expectedAfter:after,
+    replay,sealed:m.expectedAfter!==undefined,applicable:plans.reduce((n,p)=>n+p.report.applicable,0),
+    reviewItems,lessons:plans.map(p=>({lessonDate:p.lessonDate,decisions:p.report.decisions,
+      expectedBefore:p.report.expectedBefore,expectedDependencies:p.report.expectedDependencies})),
+    changes:writes.map(w=>w.path),beforeCoverage:plans[0].report.beforeCoverage,
+    afterCoverage:coverage(parseLessonRegistrySource(registrySource),catalog.ids,m.studentId)};
+  return {version:1,studentId:m.studentId,executable:report.sealed&&reviewItems.length===0,
+    reviewItems,conflicts:[],preconditions,protectedInputs,writes,report};
+}
+export function applyBatchRecovery({root=ROOT,manifest,faultInjector=null}={}){
+  root=fs.realpathSync(root);
+  const plan=buildBatchRecoveryPlan({root,manifest});
+  if(!plan.executable)fail('batch apply requires reviewed expectedAfter hashes and no pending review items');
+  const transaction=executeAtomicPlan({root,plan,faultInjector,planLabel:'historical batch recovery',
+    postflight:()=>{
+      for(const w of plan.writes)if(fs.readFileSync(path.join(root,w.path),'utf8')!==w.content)fail('written batch content mismatch');
+      verifyTransactionPreconditions({root,preconditions:plan.protectedInputs});
+      const verified=buildBatchRecoveryPlan({root,manifest});
+      if(!verified.report.replay||verified.writes.length)fail('batch postflight must be a no-op replay');
+      return validateStudentPackage({root,studentId:plan.studentId});
+    }
+  });
+  return {...plan.report,transaction};
+}
+
 export function run(argv=process.argv.slice(2)){
   if(argv.length===1&&argv[0]==='--help'){
     console.log('Usage: node scripts/recover-learning-coverage.mjs <manifest.json> [--dry-run|--apply]');
@@ -267,7 +366,9 @@ export function run(argv=process.argv.slice(2)){
   if(!argv[0]||argv.length>2||argv[0].startsWith('-')||
     (argv[1]&&!['--dry-run','--apply'].includes(argv[1])))fail('expected manifest and optional --dry-run or --apply');
   const manifest=JSON.parse(fs.readFileSync(argv[0],'utf8'));
-  const result=argv[1]==='--apply'?applyRecovery({manifest}):buildRecoveryPlan({manifest}).report;
+  const batch=Object.hasOwn(manifest,'lessons');
+  const result=argv[1]==='--apply'?(batch?applyBatchRecovery({manifest}):applyRecovery({manifest})):
+    (batch?buildBatchRecoveryPlan({manifest}):buildRecoveryPlan({manifest})).report;
   console.log(json(result));
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
