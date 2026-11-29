@@ -1,0 +1,240 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=23mm,headheight=16pt]{geometry}
+\usepackage{microtype,parskip,setspace,fancyhdr,enumitem,booktabs,tabularx,xcolor,tikz,tkz-euclide}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[enumerate]{leftmargin=*,itemsep=6pt,topsep=3pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{darkaccent}Параллельные прямые и секущая}
+\fancyhead[R]{\small Кирилл Зиновьев}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\topic}[1]{\section*{\color{darkaccent}#1}}
+\newcommand{\ang}[1]{\angle #1}
+% Единая нумерация: по часовой стрелке, начиная с верхнего левого угла.
+\newcommand{\diagram}[1]{%
+\begin{tikzpicture}[scale=#1,every node/.style={font=\normalsize}]
+\tkzDefPoint(-3,1.2){A}\tkzDefPoint(3,1.2){C}
+\tkzDefPoint(-3,-1.2){F}\tkzDefPoint(3,-1.2){G}
+\tkzDefPoint(-1.35,-2.4){H}\tkzDefPoint(1.35,2.4){D}
+\tkzInterLL(A,C)(H,D)\tkzGetPoint{B}
+\tkzInterLL(F,G)(H,D)\tkzGetPoint{E}
+\tkzDrawSegments[color=accent,line width=0.9pt](A,C F,G)
+\tkzDrawSegment[color=textgray,line width=0.9pt](H,D)
+\node[right] at (C) {$a$}; \node[right] at (G) {$b$}; \node[above right] at (D) {$c$};
+\foreach \p/\n/\dx/\dy in {B/1/-.60/.36,B/2/.65/.36,B/3/.60/-.36,B/4/-.65/-.36,E/5/-.60/.36,E/6/.65/.36,E/7/.60/-.36,E/8/-.65/-.36}{\node at ([shift={(\dx,\dy)}]\p) {$\n$};}
+\end{tikzpicture}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{27mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{16mm}
+{\Huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Параллельные прямые и секущая\\[3pt] Виды углов и их вычисление\par}
+\vspace{16mm}
+{\large Геометрия, 7 класс\par}
+\vfill
+{\large Кирилл Зиновьев\par}
+\vspace{8mm}
+{29 ноября 2026 г.\par}
+\vspace{16mm}
+{\small Лёвин Артём Александрович\\ эксклюзивно для Кирилла Зиновьева\par}
+\vspace{15mm}
+\begin{tikzpicture}\draw[accent,line width=.9pt] (0,0) .. controls (2,0.8) and (4,-.8) .. (6,0) .. controls (8,.8) and (10,-.8) .. (12,0);\end{tikzpicture}
+\vspace{4mm}
+\end{titlepage}
+\setcounter{page}{1}
+\topic{1. Две прямые и секущая}
+\textbf{Параллельные прямые} --- прямые одной плоскости, которые не пересекаются. Запись: $a\parallel b$.
+
+\textbf{Секущая} --- прямая, пересекающая две данные прямые в разных точках. На рисунке $c$ --- секущая. В точках пересечения образуются восемь углов.
+\begin{center}
+\diagram{1.15}
+\end{center}
+Номера $1,\ldots,8$ обозначают углы, а не их градусные меры. На всех рисунках пособия используется одна и та же нумерация.
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Расположение} & \textbf{Номера углов}\\
+\midrule
+Внутренние & $3,4,5,6$ --- внутри полосы между прямыми $a$ и $b$.\\
+Внешние & $1,2,7,8$ --- вне этой полосы.\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Проверьте себя:} сначала найдите две исходные прямые и секущую; затем определите, внутри или снаружи полосы находится каждый угол. Параллельность должна быть дана или доказана, а не определена на глаз.
+\clearpage
+\topic{2. Смежные и вертикальные углы}
+Эти свойства действуют при пересечении любых двух прямых, независимо от параллельности других прямых.
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\tkzDefPoint(-2.2,0){A}\tkzDefPoint(2.2,0){C}\tkzDefPoint(0,0){B}\tkzDefPoint(.85,1.5){D}\tkzDefPoint(-.85,-1.5){E}
+\tkzDrawSegments[line width=.9pt,color=accent](A,C D,E)
+\tkzDrawPoint[size=3,color=darkaccent](B)
+\tkzLabelPoints[left](A,E)\tkzLabelPoints[right](C,D)\tkzLabelPoints[below right](B)
+\node at (-.58,.38) {$1$};\node at (.68,.38) {$2$};\node at (.58,-.38) {$3$};\node at (-.68,-.38) {$4$};
+\end{tikzpicture}
+\end{center}
+\textbf{Смежные углы} имеют общую сторону, а две другие стороны являются противоположными лучами. Их сумма равна $180^\circ$:
+\[\ang{1}+\ang{2}=180^\circ,\qquad \ang{1}+\ang{4}=180^\circ.\]
+\textbf{Вертикальные углы} образованы двумя пересекающимися прямыми и расположены напротив друг друга. Они равны:
+\[\ang{1}=\ang{3},\qquad \ang{2}=\ang{4}.\]
+\textbf{Почему вертикальные углы равны?} Углы 1 и 3 смежны с одним и тем же углом 2. Поэтому оба равны $180^\circ-\ang{2}$.
+
+\textbf{Пример.} Пусть $\ang{1}=120^\circ$. Тогда
+\[\begin{aligned}
+\ang{2}&=180^\circ-120^\circ=60^\circ,\\
+\ang{3}&=\ang{1}=120^\circ,\\
+\ang{4}&=\ang{2}=60^\circ.
+\end{aligned}\]
+Проверка: $120^\circ+60^\circ+120^\circ+60^\circ=360^\circ$.
+\clearpage
+\topic{3. Углы при параллельных прямых}
+\begin{center}\diagram{.95}\end{center}
+При условии $a\parallel b$ действуют следующие три свойства.
+
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{38mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Вид углов} & \textbf{Как узнать} & \textbf{Пары и свойство}\\
+\midrule
+Соответственные & Одинаковое положение у двух точек пересечения; по одну сторону секущей. & $\ang{1}=\ang{5}$; $\ang{2}=\ang{6}$; $\ang{3}=\ang{7}$; $\ang{4}=\ang{8}$.\\
+Накрест лежащие (внутренние) & Внутри полосы, по разные стороны секущей. & $\ang{3}=\ang{5}$; $\ang{4}=\ang{6}$.\\
+Односторонние (внутренние) & Внутри полосы, по одну сторону секущей. & $\ang{3}+\ang{6}=180^\circ$; $\ang{4}+\ang{5}=180^\circ$.\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Как запомнить:} накрест лежащие углы удобно искать по форме буквы Z (или её зеркального отражения); односторонние --- внутри полосы с одной стороны секущей. Соответственные занимают одинаковое положение у разных вершин.
+\clearpage
+\topic{4. Как найти все восемь углов}
+\textbf{Пример.} Дано $a\parallel b$, $\ang{1}=120^\circ$. Найдите остальные углы.
+
+\begin{center}\diagram{.92}\end{center}
+\begin{enumerate}
+\item У первой вершины: $\ang{3}=120^\circ$ (вертикальные),
+$\ang{2}=180^\circ-120^\circ=60^\circ$ (смежные), $\ang{4}=60^\circ$ (вертикальные с углом 2).
+\item Переходим к другой вершине: $\ang{5}=\ang{1}=120^\circ$ (соответственные).
+\item У второй вершины: $\ang{7}=120^\circ$ (вертикальные), $\ang{6}=180^\circ-120^\circ=60^\circ$ (смежные), $\ang{8}=60^\circ$ (вертикальные).
+\end{enumerate}
+\textbf{Итог:}
+\[\ang{1}=\ang{3}=\ang{5}=\ang{7}=120^\circ,\]
+\[\ang{2}=\ang{4}=\ang{6}=\ang{8}=60^\circ.\]
+В общем случае, если один из углов равен $\alpha$, четыре угла (включая данный) имеют меру $\alpha$, другие четыре --- $180^\circ-\alpha$. При перпендикулярной секущей все восемь углов равны $90^\circ$.
+
+\textbf{Быстрый способ:} если нужно найти лишь один угол, сразу определите его связь с данным. Например, $\ang{6}=180^\circ-\ang{3}$ (односторонние), а $\ang{5}=\ang{3}$ (накрест лежащие).
+
+\textbf{Если углы заданы выражениями.} Сначала запишите связь между углами, затем решите уравнение. Например, если односторонние углы равны $(x+30)^\circ$ и $(2x)^\circ$, то
+\[x+30+2x=180\quad\Longrightarrow\quad x=50.\]
+Углы равны $80^\circ$ и $100^\circ$. Проверяйте, что обе меры положительны и меньше $180^\circ$.
+\clearpage
+\topic{Алгоритм: вычисление углов}
+\vspace{12mm}
+\begin{center}
+\begin{tikzpicture}[node distance=9mm, >=Stealth,
+ act/.style={draw=accent,rounded corners=3pt,align=center,text width=64mm,minimum height=12mm,inner sep=5pt},
+ term/.style={ellipse,draw=accent,align=center,minimum width=36mm,minimum height=10mm},
+ dec/.style={diamond,draw=accent,aspect=2.3,align=center,text width=35mm,inner sep=2pt},
+ arr/.style={->,line width=.7pt,draw=darkaccent}]
+\node[term] (s) {Начало};
+\node[act,below=of s] (a) {Отметьте данный угол и нужную вершину};
+\node[dec,below=of a] (q) {Одна вершина?};
+\node[act,below left=13mm and 1mm of q,text width=51mm] (l) {Вертикальные: равны.\\Смежные: сумма $180^\circ$};
+\node[dec,below right=11mm and 1mm of q,text width=30mm] (p) {$a\parallel b$ известно?};
+\node[act,below=of p,text width=51mm] (r) {Соответственные и накрест лежащие равны; односторонние в сумме $180^\circ$};
+\node[act,below=of l,text width=51mm] (n) {Вычислите угол; при необходимости продолжите от найденного};
+\node[term,below=of r,text width=48mm,inner sep=3pt] (no) {Нужны дополнительные данные};
+\node[term,below=of n] (e) {Ответ и проверка};
+\draw[arr] (s)--(a);\draw[arr](a)--(q);
+\draw[arr] (q.west) -| node[pos=.18,above]{да} (l.north);
+\draw[arr] (q.east) -| node[pos=.18,above]{нет} (p.north);
+\draw[arr] (l)--(n);\draw[arr] (p)--node[right]{да}(r);
+\draw[arr] (r.west) -- ++(-5mm,0) |- (n.east);
+\draw[arr] (p.east) -- ++(18mm,0) node[above,pos=.5]{нет} |- (no.east);
+\draw[arr] (n)--(e);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{5. Типичные ошибки и самопроверка}
+\begin{itemize}
+\item \textbf{Путать смежные и вертикальные.} Смежные имеют общую сторону, вертикальные расположены напротив. Первые дают в сумме $180^\circ$, вторые равны.
+\item \textbf{Путать соответственные и вертикальные.} У соответственных углов разные вершины, у вертикальных --- одна.
+\item \textbf{Считать односторонние углы равными.} Они в сумме дают $180^\circ$; равны лишь в частном случае, когда оба прямые.
+\item \textbf{Не учитывать параллельность.} Равенство соответственных и накрест лежащих, а также сумма односторонних $180^\circ$ требуют параллельных прямых.
+\item \textbf{Определять величину по внешнему виду.} Чертёж помогает найти связи, но не заменяет вычисления и обоснования.
+\end{itemize}
+\textbf{Мини-памятка:}
+\begin{center}\diagram{.9}\end{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Вид} & \textbf{Что записать в решении}\\
+\midrule
+Вертикальные & $\ang{1}=\ang{3}$\\
+Смежные & $\ang{1}+\ang{2}=180^\circ$\\
+Соответственные & $\ang{1}=\ang{5}$\\
+Накрест лежащие & $\ang{3}=\ang{5}$\\
+Односторонние & $\ang{3}+\ang{6}=180^\circ$\\
+\bottomrule
+\end{tabularx}
+\clearpage
+\topic{Тренировочный блок}
+В заданиях используйте рисунок: $a\parallel b$, $c$ --- секущая. Обосновывайте вычисления названием пары углов. Рисунок условный, не измеряйте углы транспортиром.
+\begin{center}\diagram{.8}\end{center}
+\textbf{Базовый уровень}
+\begin{enumerate}
+\item Назовите секущую, все внутренние и все внешние углы.
+\item Для угла 5 назовите вертикальный угол и оба смежных с ним угла.
+\item Определите вид каждой пары: $(2,6)$, $(3,5)$, $(4,5)$, $(1,3)$, $(1,2)$.
+\item Для угла 4 назовите соответственный, накрест лежащий и односторонний углы.
+\end{enumerate}
+\textbf{Средний уровень}
+\begin{enumerate}[resume]
+\item $\ang{1}=134^\circ$. Найдите углы 2, 3 и 4.
+\item $\ang{6}=73^\circ$. Найдите углы 2, 4 и 3.
+\item $\ang{7}=108^\circ$. Найдите все остальные семь углов.
+\end{enumerate}
+\textbf{Повышенный уровень}
+\begin{enumerate}[resume]
+\item Накрест лежащие углы 3 и 5 заданы выражениями $(3x+12)^\circ$ и $(5x-34)^\circ$. Найдите $x$ и оба угла.
+\item Односторонние углы 4 и 5 равны $(2x+15)^\circ$ и $(3x-10)^\circ$. Найдите $x$ и оба угла.
+\item Один из восьми углов в три раза больше другого. Найдите градусные меры всех восьми углов. Укажите оба возможных распределения по номерам.
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}rX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ}\\
+\midrule
+1 & Секущая $c$; внутренние: 3, 4, 5, 6; внешние: 1, 2, 7, 8.\\
+2 & Вертикальный: 7; смежные: 6 и 8.\\
+3 & Соответственные; накрест лежащие; односторонние; вертикальные; смежные (в указанном порядке).\\
+4 & Соответственный: 8; накрест лежащий: 6; односторонний: 5.\\
+5 & $\ang{2}=46^\circ$, $\ang{3}=134^\circ$, $\ang{4}=46^\circ$.\\
+6 & $\ang{2}=73^\circ$, $\ang{4}=73^\circ$, $\ang{3}=107^\circ$.\\
+7 & $\ang{1}=\ang{3}=\ang{5}=108^\circ$; $\ang{2}=\ang{4}=\ang{6}=\ang{8}=72^\circ$.\\
+8 & $x=23$; $\ang{3}=\ang{5}=81^\circ$.\\
+9 & $x=35$; $\ang{4}=85^\circ$, $\ang{5}=95^\circ$.\\
+10 & $45^\circ$ и $135^\circ$. Нечётные номера --- $45^\circ$, чётные --- $135^\circ$, либо наоборот.\\
+\bottomrule
+\end{tabularx}
+\vspace{8mm}
+\textbf{Итоговая проверка навыка}
+
+$\square$ Различаю пять видов пар углов.\\
+$\square$ Нахожу внутренние и внешние углы.\\
+$\square$ По одному известному углу вычисляю остальные.\\
+$\square$ Обосновываю каждое равенство или сумму углов.
+\end{document}
