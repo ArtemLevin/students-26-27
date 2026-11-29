@@ -5,6 +5,142 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
   {
+  "date": "2026-11-29",
+  "ktpRefs": [],
+  "href": "29.11.26.html",
+  "title": "Комплексное повторение",
+  "navTitle": "Комплексное повторение",
+  "navSubtitle": "Метод позиций, полная вероятность, степени и логарифмы, прикладные задачи, движение и графики. Занятие 29.11.2026.",
+  "summary": "Метод позиций, полная вероятность, степени и логарифмы, прикладные задачи, движение и графики. Занятие 29.11.2026.",
+  "topics": [
+    "Вероятность: метод позиций и чётность суммы",
+    "Дерево вероятностей и полная вероятность",
+    "Показательные уравнения и логарифмические преобразования",
+    "Время выше заданной высоты",
+    "Текстовые задачи на движение",
+    "Линейная функция: угловой коэффициент",
+    "Логарифмическая функция: метод одной узловой точки"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege04_01",
+      "evidenceAnchor": "positions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege04_06",
+      "evidenceAnchor": "positions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_12",
+      "evidenceAnchor": "positions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_08",
+      "evidenceAnchor": "positions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_01",
+      "evidenceAnchor": "tree",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_03",
+      "evidenceAnchor": "tree",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_04",
+      "evidenceAnchor": "tree",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_15",
+      "evidenceAnchor": "tree",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege07_07",
+      "evidenceAnchor": "powers",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege08_03",
+      "evidenceAnchor": "powers",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege08_10",
+      "evidenceAnchor": "powers",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege08_11",
+      "evidenceAnchor": "powers",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege07_02",
+      "evidenceAnchor": "height",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege10_06",
+      "evidenceAnchor": "height",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege10_12",
+      "evidenceAnchor": "height",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege10_03",
+      "evidenceAnchor": "motion",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_01",
+      "evidenceAnchor": "motion",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_17",
+      "evidenceAnchor": "motion",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege12_07",
+      "evidenceAnchor": "linear",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege12_08",
+      "evidenceAnchor": "linear",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege12_13",
+      "evidenceAnchor": "loggraph",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege07_08",
+      "evidenceAnchor": "loggraph",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "29.11.26.html",
+    "pdf": "../pdf_docs/29.11.26.pdf",
+    "tex": "../tex_docs/29.11.26.tex",
+    "lab": "29.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-22",
   "ktpRefs": [],
   "href": "22.11.26.html",

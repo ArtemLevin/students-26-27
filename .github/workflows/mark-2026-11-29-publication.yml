@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   publication:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -26,7 +26,8 @@ jobs:
           node -e 'const p=require("/tmp/mark-plan.json");if(!p.executable||p.reviewItems.length||p.conflicts.length||Object.keys(p.ktpChanges).length||Object.keys(p.masteryChanges).length)process.exit(1)'
           node scripts/publish-lesson.mjs mark_gukin 29.11.26 --intent "$INTENT" > /tmp/mark-applied.json
           cat /tmp/mark-applied.json
-          node --input-type=module -e 'import fs from "node:fs";const p=JSON.parse(fs.readFileSync("/tmp/mark-plan.json"));for(const path of p.changedFiles){const data=fs.readFileSync(path).toString("base64");for(let i=0;i<data.length;i+=3000)console.log("MARK_FILE "+path+" "+i+" "+data.slice(i,i+3000))}'
+          git diff --exit-code -- students/mark_gukin/site
+          test -z "$(git ls-files --others --exclude-standard -- students/mark_gukin/site)"
       - name: Validate platform and practice
         run: |
           node scripts/student.mjs validate mark_gukin
@@ -38,7 +39,7 @@ jobs:
       - name: Install browser harness
         run: |
           npm install --prefix /tmp/mark-browser --no-audit --no-fund playwright@1.56.1
-          /tmp/mark-browser/node_modules/.bin/playwright install chromium
+          /tmp/mark-browser/node_modules/.bin/playwright install --with-deps chromium
       - name: Browser QA
         env:
           PLAYWRIGHT_MODULE: /tmp/mark-browser/node_modules/playwright/index.mjs
