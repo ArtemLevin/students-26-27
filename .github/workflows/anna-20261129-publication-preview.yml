@@ -108,7 +108,7 @@ jobs:
            }
            async function layout(){
             const a=await run(`({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,missing:[...document.querySelectorAll('input')].filter(e=>!e.labels?.length&&!e.getAttribute('aria-label')).length,buttons:[...document.querySelectorAll('button')].filter(e=>!e.textContent.trim()&&!e.getAttribute('aria-label')&&!e.querySelector('img[alt]')).length,images:[...document.images].filter(e=>!e.alt).length})`);
-            assert.ok(a.scroll<=a.width+1,JSON.stringify(a));assert.equal(a.missing,0);assert.equal(a.buttons,0);assert.equal(a.images,0);assertQuiet();
+            if(a.scroll>a.width+1){const badNodes=await run(`Array.from(document.querySelectorAll('body *')).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),r:e.getBoundingClientRect().right,w:e.getBoundingClientRect().width})).filter(e=>e.r>document.documentElement.clientWidth+1).slice(0,20)`);console.log('OVERFLOW',JSON.stringify(badNodes));}assert.ok(a.scroll<=a.width+1,JSON.stringify(a));assert.equal(a.missing,0);assert.equal(a.buttons,0);assert.equal(a.images,0);assertQuiet();
            }
           
           
