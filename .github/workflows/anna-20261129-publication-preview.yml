@@ -1,0 +1,34 @@
+name: Anna 29 November publication preview
+on:
+  pull_request:
+    paths:
+      - 'students/anna_bannova/site/29.11.26*.html'
+      - 'students/anna_bannova/29.11.26-publication-intent.json'
+      - '.github/workflows/anna-20261129-publication-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Canonical dry run and publication in temporary checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/publish-lesson.mjs anna_bannova 29.11.26 --intent students/anna_bannova/29.11.26-publication-intent.json --dry-run
+          node scripts/publish-lesson.mjs anna_bannova 29.11.26 --intent students/anna_bannova/29.11.26-publication-intent.json
+          node scripts/student.mjs validate anna_bannova
+          git status --short
+          git diff --stat
+          mkdir -p "$RUNNER_TEMP/anna-publication"
+          git add -N students/anna_bannova
+          git diff --binary > "$RUNNER_TEMP/anna-publication/publication.patch"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anna-20261129-canonical-publication
+          path: ${{ runner.temp }}/anna-publication/publication.patch
