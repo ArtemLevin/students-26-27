@@ -13,7 +13,12 @@ const chrome=['google-chrome','google-chrome-stable','chromium','chromium-browse
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf','.tex':'text/plain'};
 
-test('Gravity 24.10 browser: 7 sizes, dark/light, live modes, links and home integration',{skip:!chrome?'Chromium is unavailable in the test environment':false,timeout:180000},async()=>{
+// Managed Work previews use the connected browser; a locally installed binary
+// cannot start its own browser process there. CI still runs this entire test.
+const browserUnavailable=process.env.SITES_MANAGED_LINUX_CONTAINER==='1'
+  ?'Managed Work requires connected-browser QA; local Chromium launch is unavailable'
+  :!chrome?'Chromium is unavailable in the test environment':false;
+test('Gravity 24.10 browser: 7 sizes, dark/light, live modes, links and home integration',{skip:browserUnavailable,timeout:180000},async()=>{
   const errors=[],failedRequests=[];
   const registryPath=path.join(root,'students','volodia_khachaturian','site','lesson-registry.js');
   const {getLatestLesson}=await import(pathToFileURL(registryPath).href);

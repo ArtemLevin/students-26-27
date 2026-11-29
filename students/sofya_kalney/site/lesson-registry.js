@@ -3,6 +3,157 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-11-29",
+  "ktpRefs": [],
+  "href": "29.11.26.html",
+  "title": "Уравнения и неравенства повышенной сложности",
+  "navTitle": "Уравнения и неравенства повышенной сложности",
+  "navSubtitle": "Уравнения высоких степеней, метод интервалов, замена переменной, системы и совокупности. Разборы, 10 задач и цифровая лаборатория. София Кальней · 29 ноября 2026.",
+  "summary": "Уравнения высоких степеней, метод интервалов, замена переменной, системы и совокупности. Разборы, 10 задач и цифровая лаборатория. София Кальней · 29 ноября 2026.",
+  "topics": [
+    "Уравнения высоких степеней",
+    "Квадратные и рациональные неравенства",
+    "Замена переменной и метод интервалов",
+    "Система и совокупность"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_20_1_1",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Выбор метода для уравнения восьмой степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_1_3",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Равносильное разложение уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_1",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced",
+      "label": "Выбор замены переменной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_2",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced",
+      "label": "ОДЗ рациональных неравенств",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_3",
+      "evidenceAnchor": "bounded",
+      "relation": "practiced",
+      "label": "Преобразование рационального неравенства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_4",
+      "evidenceAnchor": "bounded",
+      "relation": "practiced",
+      "label": "Метод интервалов и обратная замена",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_5",
+      "evidenceAnchor": "bounded",
+      "relation": "touched",
+      "label": "Полная запись решения неравенства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_2_3",
+      "evidenceAnchor": "quadratic",
+      "relation": "touched",
+      "label": "Знак квадратного трёхчлена",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_3_4",
+      "evidenceAnchor": "sets",
+      "relation": "practiced",
+      "label": "Пересечение решений системы",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "29.11.26.html",
+    "pdf": "../pdf_docs/29.11.26.pdf",
+    "tex": "../tex_docs/29.11.26.tex",
+    "lab": "29.11.26-lab.html"
+  }
+},
+{
+  "date": "2026-11-27",
+  "ktpRefs": [],
+  "href": "27.11.26.html",
+  "title": "Окружность и касательные",
+  "navTitle": "Окружность и касательные",
+  "navSubtitle": "Окружность и касательные: радиусы, диаметр, медиана, углы, концентрические окружности и подобие. Четыре разбора, десять исходных задач и лаборатория. София Кальней · 27 ноября 2026.",
+  "summary": "Окружность и касательные: радиусы, диаметр, медиана, углы, концентрические окружности и подобие. Четыре разбора, десять исходных задач и лаборатория. София Кальней · 27 ноября 2026.",
+  "topics": [
+    "Окружность и касательные",
+    "Медиана к гипотенузе",
+    "Концентрические окружности",
+    "Подобие и дополнительные построения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_16_2_1",
+      "evidenceAnchor": "tangent-angles",
+      "relation": "touched",
+      "label": "Углы между касательными",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_1_1",
+      "evidenceAnchor": "diameter",
+      "relation": "touched",
+      "label": "Вписанный угол на диаметре",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_2",
+      "evidenceAnchor": "diameter",
+      "relation": "touched",
+      "label": "Медиана к гипотенузе",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_2_3",
+      "evidenceAnchor": "ring",
+      "relation": "touched",
+      "label": "Длины радиусов и касающейся хорды",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_2_2",
+      "evidenceAnchor": "similarity",
+      "relation": "touched",
+      "label": "Подобие и метрическое соотношение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_4_3",
+      "evidenceAnchor": "division",
+      "relation": "touched",
+      "label": "Дополнительные построения в окружности",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "27.11.26.html",
+    "pdf": "../pdf_docs/27.11.26.pdf",
+    "tex": "../tex_docs/27.11.26.tex",
+    "lab": "27.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-22",
   "ktpRefs": [],
   "href": "22.11.26.html",

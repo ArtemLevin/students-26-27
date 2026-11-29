@@ -3,6 +3,115 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-11-29",
+  "ktpRefs": [],
+  "href": "29.11.26.html",
+  "title": "Параллельные прямые и секущая",
+  "navTitle": "Параллельные прямые и секущая",
+  "navSubtitle": "Параллельные прямые и секущая: пять видов пар углов, вычисление восьми углов, уравнения, 10 задач и цифровая лаборатория.",
+  "summary": "Параллельные прямые и секущая: пять видов пар углов, вычисление восьми углов, уравнения, 10 задач и цифровая лаборатория.",
+  "topics": [
+    "параллельные прямые и секущая",
+    "смежные и вертикальные углы",
+    "соответственные, накрест лежащие и односторонние углы",
+    "вычисление углов",
+    "уравнения для углов",
+    "10 задач по пути А"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "parallel_1",
+      "evidenceAnchor": "configuration",
+      "relation": "touched",
+      "label": "Распознавать секущую двух прямых",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_base_7",
+      "evidenceAnchor": "vertex",
+      "relation": "touched",
+      "label": "Распознавать смежные углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_base_8",
+      "evidenceAnchor": "vertex",
+      "relation": "touched",
+      "label": "Использовать сумму смежных углов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_base_9",
+      "evidenceAnchor": "vertex",
+      "relation": "touched",
+      "label": "Распознавать вертикальные углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_base_10",
+      "evidenceAnchor": "vertex",
+      "relation": "touched",
+      "label": "Использовать равенство вертикальных углов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "parallel_2",
+      "evidenceAnchor": "pairs",
+      "relation": "touched",
+      "label": "Различать соответственные углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "parallel_3",
+      "evidenceAnchor": "pairs",
+      "relation": "touched",
+      "label": "Различать накрест лежащие углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "parallel_4",
+      "evidenceAnchor": "pairs",
+      "relation": "touched",
+      "label": "Различать односторонние углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "parallel_8",
+      "evidenceAnchor": "pairs",
+      "relation": "touched",
+      "label": "Использовать свойства углов при параллельных прямых",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "parallel_9",
+      "evidenceAnchor": "calculate",
+      "relation": "touched",
+      "label": "Вычислять неизвестные углы в конфигурации с секущей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "parallel_12",
+      "evidenceAnchor": "calculate",
+      "relation": "touched",
+      "label": "Строить цепочку угловых равенств",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_reason_13",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Отделять измерение по рисунку от строгого вывода",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "29.11.26.html",
+    "pdf": "../pdf_docs/29.11.26.pdf",
+    "tex": "../tex_docs/29.11.26.tex",
+    "lab": "29.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-28",
   "ktpRefs": [],
   "href": "28.11.26.html",

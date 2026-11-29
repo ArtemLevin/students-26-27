@@ -10,6 +10,13 @@ import {
 } from '../transaction.mjs';
 import {validateStudentPackage} from '../../contract.mjs';
 
+function addDashboardCacheFixture(x){
+  const dashboard=path.join(x.site,'dashboard.js'),index=path.join(x.site,'index.html');
+  fs.writeFileSync(dashboard,"import {LESSONS} from './lesson-registry.js?v=20260930';\n");
+  fs.writeFileSync(index,'<script type="module" src="dashboard.js?v=20260930"></script>\n');
+  return {dashboard,index};
+}
+
 function writeJson(file,value){
   fs.mkdirSync(path.dirname(file),{recursive:true});
   fs.writeFileSync(file,JSON.stringify(value,null,2)+'\n');
@@ -428,4 +435,41 @@ test('non-executable plan is rejected without touching files',()=>{
     /plan is not executable/
   );
   assertSnapshot(before);
+});
+
+test('v2 publication updates both dashboard cache references atomically and remains idempotent',()=>{
+  const x=fixture(),files=addDashboardCacheFixture(x);
+  const plan=buildV2PublicationPlan({root:x.root,studentId:x.studentId,intent:intent(x.studentId)});
+  assert.equal(fs.readFileSync(files.dashboard,'utf8').includes('20261007'),false,'dry-run must not write');
+  for(const file of Object.values(files))assert.ok(plan.writes.some(w=>path.resolve(x.root,w.path)===file));
+  executeV2Publication({root:x.root,plan});
+  assert.match(fs.readFileSync(files.dashboard,'utf8'),/lesson-registry\.js\?v=20261007/);
+  assert.match(fs.readFileSync(files.index,'utf8'),/dashboard\.js\?v=20261007/);
+  const rerun=buildV2PublicationPlan({root:x.root,studentId:x.studentId,intent:intent(x.studentId)});
+  assert.deepEqual(rerun.writes,[]);
+});
+
+test('dashboard edits after planning reject stale publication before any writes',()=>{
+  const x=fixture(),files=addDashboardCacheFixture(x);
+  const plan=buildV2PublicationPlan({root:x.root,studentId:x.studentId,intent:intent(x.studentId)});
+  fs.appendFileSync(files.index,'<!-- concurrent edit -->\n');
+  const before=snapshot([x.metadataPath,x.statePath,x.masteryPath,x.registryPath,...Object.values(files)]);
+  assert.throws(()=>executeV2Publication({root:x.root,plan}),StalePublicationPlanError);
+  assertSnapshot(before);
+});
+
+test('failed postflight restores cache references together with lesson and planning state',()=>{
+  const x=fixture(),files=addDashboardCacheFixture(x);
+  const before=snapshot([x.metadataPath,x.statePath,x.masteryPath,x.registryPath,...Object.values(files)]);
+  const plan=buildV2PublicationPlan({root:x.root,studentId:x.studentId,intent:intent(x.studentId)});
+  assert.throws(()=>executeV2Publication({root:x.root,plan,postflight:()=>{throw new Error('cache rollback probe')}}),/cache rollback probe/);
+  assertSnapshot(before);
+});
+
+test('unchanged historical publication preserves existing presentation cache refs',()=>{
+  const x=fixture(),files=addDashboardCacheFixture(x);
+  executeV2Publication({root:x.root,plan:buildV2PublicationPlan({root:x.root,studentId:x.studentId,intent:intent(x.studentId)})});
+  fs.writeFileSync(files.dashboard,"import {LESSONS} from './lesson-registry.js?v=historical';\n");
+  const plan=buildV2PublicationPlan({root:x.root,studentId:x.studentId,intent:intent(x.studentId)});
+  assert.deepEqual(plan.writes,[]);
 });
