@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {buildRecoveryPlan,applyRecovery,gitBlobHash} from './recover-learning-coverage.mjs';
+import {buildRecoveryPlan,applyRecovery,buildBatchRecoveryPlan,applyBatchRecovery,gitBlobHash} from './recover-learning-coverage.mjs';
 import {parseLessonRegistrySource} from '../pipeline/student/publication-contract.mjs';
 
 function fixture(t){
@@ -119,4 +119,128 @@ test('already recorded competency cannot be duplicated by a fresh manifest',t=>{
   manifest.outcomes[0].evidenceAnchor='old';
   manifest.outcomes[0].source='students/sample/site/lesson.html#old';
   assert.throws(()=>buildRecoveryPlan({...f,manifest}),/explicit reconciliation/);
+});
+
+function externalFixture(t){
+  const f=fixture(t);
+  const dir=path.dirname(f.files.html);
+  const data=path.join(dir,'lesson-data.js'),renderer=path.join(dir,'lesson.js');
+  fs.writeFileSync(data,'window.data = {title:"reviewed content"};\n');
+  fs.writeFileSync(renderer,'document.getElementById("new").textContent=window.data.title;\n');
+  fs.appendFileSync(f.files.html,'<script defer src="lesson-data.js"></script><script defer src="lesson.js"></script>');
+  f.manifest.expectedBefore.html=gitBlobHash(fs.readFileSync(f.files.html));
+  f.manifest.expectedDependencies=Object.fromEntries([data,renderer].map(file=>[
+    path.relative(f.root,file).split(path.sep).join('/'),gitBlobHash(fs.readFileSync(file))
+  ]));
+  return {...f,data,renderer};
+}
+test('external evidence dependencies are read-only and bound to the exact reviewed bytes',t=>{
+  const f=externalFixture(t),before=f.snapshot();
+  const p=buildRecoveryPlan(f);
+  assert.deepEqual(p.report.expectedDependencies,f.manifest.expectedDependencies);
+  for(const name of Object.keys(f.manifest.expectedDependencies))
+    assert.ok(p.protectedInputs.some(x=>x.path===name&&x.sha256.length===64));
+  assert.deepEqual(f.snapshot(),before);
+  const sealed=f.seal();
+  const dataBefore=fs.readFileSync(f.data,'utf8'),rendererBefore=fs.readFileSync(f.renderer,'utf8');
+  assert.equal(applyRecovery({...f,manifest:sealed}).transaction.changedFiles.length,2);
+  assert.equal(fs.readFileSync(f.data,'utf8'),dataBefore);
+  assert.equal(fs.readFileSync(f.renderer,'utf8'),rendererBefore);
+  assert.equal(applyRecovery({...f,manifest:sealed}).replay,true);
+  fs.appendFileSync(f.data,'// changed after review\n');
+  assert.throws(()=>applyRecovery({...f,manifest:sealed}),/reviewed dependency hash changed/);
+});
+test('incomplete, unrelated, escaping and redirected dependency declarations fail closed',t=>{
+  const f=externalFixture(t),manifest=structuredClone(f.manifest);
+  delete manifest.expectedDependencies['students/sample/site/lesson.js'];
+  assert.throws(()=>buildRecoveryPlan({...f,manifest}),/dependency set/);
+  const extra=structuredClone(f.manifest);
+  extra.expectedDependencies['students/sample/site/unrelated.js']='0'.repeat(40);
+  assert.throws(()=>buildRecoveryPlan({...f,manifest:extra}),/dependency set/);
+  const escape=structuredClone(f.manifest);
+  escape.expectedDependencies['students/sample/site/../other.js']='0'.repeat(40);
+  assert.throws(()=>buildRecoveryPlan({...f,manifest:escape}),/invalid reviewed dependency/);
+  fs.appendFileSync(f.files.html,'<script src="../../other.js"></script>');
+  const outside=structuredClone(f.manifest);
+  outside.expectedBefore.html=gitBlobHash(fs.readFileSync(f.files.html));
+  assert.throws(()=>buildRecoveryPlan({...f,manifest:outside}),/escapes cabinet site/);
+  fs.writeFileSync(f.files.html,fs.readFileSync(f.files.html,'utf8').replace('<script src="../../other.js"></script>',''));
+  const actual=f.data+'.real';
+  fs.renameSync(f.data,actual);
+  fs.symlinkSync(actual,f.data);
+  assert.throws(()=>buildRecoveryPlan(f),/redirected dependency/);
+});
+test('changed external source blocks a sealed migration before any write',t=>{
+  const f=externalFixture(t),sealed=f.seal();
+  fs.appendFileSync(f.renderer,'// changed\n');
+  const before=f.snapshot();
+  assert.throws(()=>applyRecovery({...f,manifest:sealed}),/reviewed dependency hash changed/);
+  assert.deepEqual(f.snapshot(),before);
+});
+
+function batchFixture(t){
+  const f=fixture(t),date='2026-07-22';
+  const metadata=path.join(path.dirname(f.files.metadata),date+'.lesson.json');
+  const html=path.join(path.dirname(f.files.html),'second.html');
+  fs.writeFileSync(html,'<main><section id="new">Second explanation</section></main>');
+  const second={...f.metadata,date,title:'Second lesson',outcomes:[],legacyOutcomes:[],materials:{html:'second.html'}};
+  fs.writeFileSync(metadata,JSON.stringify(second,null,2)+'\n');
+  const record={...f.registry[0],date,href:'second.html',title:second.title,outcomes:[],materials:second.materials};
+  fs.writeFileSync(f.files.registry,'export const LESSONS='+JSON.stringify([...f.registry,record],null,2)+';\n');
+  f.manifest.expectedBefore.registry=gitBlobHash(fs.readFileSync(f.files.registry));
+  f.authority.push(html,metadata);
+  const item=structuredClone(f.manifest);
+  item.lessonDate=date;
+  item.expectedBefore.html=gitBlobHash(fs.readFileSync(html));
+  item.expectedBefore.metadata=gitBlobHash(fs.readFileSync(metadata));
+  item.outcomes[0].source='students/sample/site/second.html#new';
+  const manifest={version:1,studentId:'sample',reviewId:'batch-test',lessons:[f.manifest,item]};
+  const seal=()=>({...manifest,expectedAfter:buildBatchRecoveryPlan({root:f.root,manifest}).report.expectedAfter});
+  return {...f,manifest,seal,secondHtml:html,secondMetadata:metadata};
+}
+test('batch preview composes one registry and two metadata writes; sealed apply and replay are atomic',t=>{
+  const f=batchFixture(t),before=f.snapshot();
+  const p=buildBatchRecoveryPlan(f);
+  assert.equal(p.executable,false);
+  assert.equal(p.report.lessonCount,2);
+  assert.equal(p.report.applicable,2);
+  assert.equal(p.report.beforeCoverage.covered,1);
+  assert.equal(p.report.afterCoverage.covered,2);
+  assert.equal(p.writes.length,3);
+  assert.deepEqual(f.snapshot(),before);
+  assert.throws(()=>applyBatchRecovery(f),/expectedAfter/);
+  const manifest=f.seal();
+  const r=applyBatchRecovery({...f,manifest});
+  assert.equal(r.transaction.changedFiles.length,3);
+  const after=f.snapshot();
+  assert.equal(applyBatchRecovery({...f,manifest}).replay,true);
+  assert.deepEqual(applyBatchRecovery({...f,manifest}).transaction.changedFiles,[]);
+  assert.deepEqual(f.snapshot(),after);
+  const registry=parseLessonRegistrySource(fs.readFileSync(f.files.registry,'utf8'));
+  assert.ok(registry.every(l=>l.outcomes.some(o=>o.competencyId==='new'&&o.practiceDisposition==='none')));
+  assert.equal(JSON.parse(fs.readFileSync(f.secondMetadata,'utf8')).outcomes[0].masteryClaim,null);
+});
+test('fault after second batch write rolls back every modified file',t=>{
+  const f=batchFixture(t),manifest=f.seal(),before=f.snapshot();
+  assert.throws(()=>applyBatchRecovery({...f,manifest,faultInjector:({index})=>{if(index===1)throw Error('batch fault')}}),/rolled back/);
+  assert.deepEqual(f.snapshot(),before);
+});
+test('stale later source, duplicate lessons, partial state and wrong final seal reject before writing',t=>{
+  const f=batchFixture(t),sealed=f.seal();
+  const wrong=structuredClone(sealed);wrong.expectedAfter.registry='0'.repeat(40);
+  assert.throws(()=>applyBatchRecovery({...f,manifest:wrong}),/batch after hash mismatch/);
+  const duplicate=structuredClone(f.manifest);duplicate.lessons[1]=duplicate.lessons[0];
+  assert.throws(()=>buildBatchRecoveryPlan({...f,manifest:duplicate}),/unique lessons/);
+  const second=buildRecoveryPlan({root:f.root,manifest:f.manifest.lessons[1]});
+  fs.writeFileSync(f.secondMetadata,second.writes.find(w=>w.path.endsWith('.lesson.json')).content);
+  const partial=f.snapshot();
+  assert.throws(()=>applyBatchRecovery({...f,manifest:sealed}),/lesson registry 2026-07-22: does not match canonical lesson metadata projection/);
+  assert.deepEqual(f.snapshot(),partial);
+});
+test('changed later HTML prevents all writes, even after sealing',t=>{
+  const f=batchFixture(t),manifest=f.seal();
+  fs.appendFileSync(f.secondHtml,'<!-- changed -->');
+  const before=f.snapshot();
+  assert.throws(()=>applyBatchRecovery({...f,manifest}),/reviewed input hash changed: html/);
+  assert.deepEqual(f.snapshot(),before);
 });
