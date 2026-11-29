@@ -3,6 +3,92 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-11-29",
+  "ktpRefs": [],
+  "href": "29.11.26.html",
+  "title": "Уравнения и неравенства повышенной сложности",
+  "navTitle": "Уравнения и неравенства повышенной сложности",
+  "navSubtitle": "Уравнения высоких степеней, метод интервалов, замена переменной, системы и совокупности. Разборы, 10 задач и цифровая лаборатория. София Кальней · 29 ноября 2026.",
+  "summary": "Уравнения высоких степеней, метод интервалов, замена переменной, системы и совокупности. Разборы, 10 задач и цифровая лаборатория. София Кальней · 29 ноября 2026.",
+  "topics": [
+    "Уравнения высоких степеней",
+    "Квадратные и рациональные неравенства",
+    "Замена переменной и метод интервалов",
+    "Система и совокупность"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_20_1_1",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Выбор метода для уравнения восьмой степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_1_3",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Равносильное разложение уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_1",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced",
+      "label": "Выбор замены переменной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_2",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced",
+      "label": "ОДЗ рациональных неравенств",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_3",
+      "evidenceAnchor": "bounded",
+      "relation": "practiced",
+      "label": "Преобразование рационального неравенства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_4",
+      "evidenceAnchor": "bounded",
+      "relation": "practiced",
+      "label": "Метод интервалов и обратная замена",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_5",
+      "evidenceAnchor": "bounded",
+      "relation": "touched",
+      "label": "Полная запись решения неравенства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_2_3",
+      "evidenceAnchor": "quadratic",
+      "relation": "touched",
+      "label": "Знак квадратного трёхчлена",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_3_4",
+      "evidenceAnchor": "sets",
+      "relation": "practiced",
+      "label": "Пересечение решений системы",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "29.11.26.html",
+    "pdf": "../pdf_docs/29.11.26.pdf",
+    "tex": "../tex_docs/29.11.26.tex",
+    "lab": "29.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-27",
   "ktpRefs": [],
   "href": "27.11.26.html",
