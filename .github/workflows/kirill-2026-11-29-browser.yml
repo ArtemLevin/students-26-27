@@ -29,25 +29,17 @@ jobs:
         run: |
           set -euo pipefail
           INTENT=students/kirill_zinoviev/publication-intents/2026-11-29.json
-          node scripts/publish-lesson.mjs kirill_zinoviev 29.11.26 --intent "$INTENT" --dry-run
+          node scripts/publish-lesson.mjs kirill_zinoviev 29.11.26 --intent "$INTENT" --dry-run > /tmp/kirill-publication-plan.json
+          cat /tmp/kirill-publication-plan.json
+          node -e 'const p=require("/tmp/kirill-publication-plan.json");if(!p.executable||p.reviewItems.length||p.conflicts.length||p.warnings.length||p.changedFiles.length)process.exit(1)'
           node scripts/publish-lesson.mjs kirill_zinoviev 29.11.26 --intent "$INTENT"
           node scripts/student.mjs validate kirill_zinoviev
           node scripts/student.mjs audit
           node shared/practice/validate-configs.mjs
           node shared/practice/audit-lesson-coverage.mjs
           node students/kirill_zinoviev/site/tests/dashboard-regression.mjs
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          import {execFileSync} from 'node:child_process';
-          const changed=execFileSync('git',['ls-files','--modified','--others','--exclude-standard','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);
-          for(const path of changed){
-            if(!path.startsWith('students/kirill_zinoviev/site/')) throw Error('Unexpected publication write: '+path);
-            const bytes=fs.readFileSync(path).toString('base64');
-            const parts=bytes.match(/.{1,3000}/g)||[];
-            for(let i=0;i<parts.length;i++) console.log('PUBLISH_OUTPUT '+JSON.stringify({path,index:i,total:parts.length,data:parts[i]}));
-          }
-          console.log('PUBLISH_COMPLETE '+JSON.stringify(changed));
-          JS
+          git diff --exit-code -- students/kirill_zinoviev/site
+          test -z "$(git ls-files --others --exclude-standard -- students/kirill_zinoviev/site)"
       - name: Install browser harness
         run: |
           npm install --prefix /tmp/kirill-angles-playwright --no-audit --no-fund playwright@1.56.1 axe-core@4.14.1
