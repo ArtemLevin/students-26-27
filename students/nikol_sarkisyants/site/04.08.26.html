@@ -31,9 +31,14 @@
   if(!html.startsWith('<!doctype html>')||!html.includes('Дифференцированная схема кредитования')) throw new Error('Учебная страница собрана некорректно');
   const evidenceScript="\u003cscript>\n(() => {\n  const reviewed = new Set([\"panel-essence\",\"panel-model\",\"panel-formulas\"]);\n  function openEvidence() {\n    const id = location.hash.slice(1);\n    if (!reviewed.has(id)) return;\n    const target = document.getElementById(id);\n    const tab = [...document.querySelectorAll('button[data-tab]')].find(b => b.getAttribute('aria-controls') === id);\n    if (!target || !tab) return;\n    if (!target.getClientRects().length || target.hidden) tab.click();\n    requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));\n  }\n  window.addEventListener('hashchange', openEvidence);\n  openEvidence();\n})();\n\u003c/script>";
   const page=html.replace('</body>',()=>evidenceScript+'</body>');
+  // During parser-driven document.write(), the bootstrap DOM can survive.
+  // Remove declarations before real panels with the same IDs enter the DOM.
+  document.querySelectorAll('span[data-evidence-rendered]').forEach(marker=>marker.remove());
+  document.getElementById('boot')?.remove();
   document.open();document.write(page);document.close();
 }catch(e){
-  const boot=document.getElementById('boot');
+  const boot=document.getElementById('boot') || document.body.appendChild(document.createElement('main'));
+  boot.id='boot';boot.className='boot';
   boot.innerHTML='<h1>Не удалось открыть пособие</h1><p>Ошибка загрузки: '+String(e&&e.message||e)+'</p>';
 }})();
 </script>
