@@ -58,7 +58,7 @@ try{
  let checked=0;
  for(const [date,ids] of Object.entries(selections)){
    const url=origin+'/students/nikol_sarkisyants/site/'+date+'.html';
-   const verify=id=>'(()=>{const e=document.getElementById('+JSON.stringify(id)+');return !!e&&!e.hidden&&e.getClientRects().length>0&&document.querySelectorAll("[id="+JSON.stringify(id)+"]").length===1})()';
+   const verify=id=>'(()=>{const e=document.getElementById('+JSON.stringify(id)+');return !!e&&!e.hidden&&e.getClientRects().length>0&&document.querySelectorAll('+JSON.stringify('[id="'+id+'"]')+').length===1})()';
    for(const id of ids){
      await call('Page.navigate',{url:'about:blank'});
      await until('location.href==="about:blank"');
