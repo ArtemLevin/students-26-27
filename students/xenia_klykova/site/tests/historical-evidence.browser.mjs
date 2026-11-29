@@ -55,7 +55,7 @@ try{
 
 
 
- const selections={"15-07-26":["translation","dependence","powers"],"20-07-26":["line","parabola","hyperbola","intersection"],"31.07.26":["profit","revenue","powers","linear"],"03.08.26":["relative","circle","water","average","long"],"07.08.26":["work","time","mix"],"10.08.26":["work","trains","formula","mix","turn"],"14.08.26":["theory","angle","actions"]};
+ const selections={"15-07-26":["translation","dependence","powers"],"20-07-26":["line","parabola","hyperbola","intersection"],"31.07.26":["profit","revenue","powers","linear"],"03.08.26":["relative","circle","water","average","long"],"07.08.26":["work","time","mix"],"10.08.26":["work","trains","formula","mix","turn"],"14.08.26":["theory","angle","actions"],"21.08.26":["idea","alg","models"],"24.08.26":["idea","method","models","logic"],"17.09.26":["prob","cups"]};
  let checked=0;
  for(const [date,ids] of Object.entries(selections)){
    const url=origin+'/students/xenia_klykova/site/'+date+'.html';
@@ -80,8 +80,8 @@ try{
    await until(verify(active));
    console.log('PASS Xenia evidence tabs',date,ids.length);
  }
- assert.equal(checked,27);
- console.log('PASS: all 27 Xenia evidence tabs');
+ assert.equal(checked,36);
+ console.log('PASS: all 36 Xenia evidence tabs');
 }finally{
  socket?.close();chromeProcess.kill('SIGTERM');server.closeAllConnections();await new Promise(ok=>server.close(ok));
  for(let i=0;i<50&&chromeProcess.exitCode===null&&chromeProcess.signalCode===null;i++)await pause(100);
