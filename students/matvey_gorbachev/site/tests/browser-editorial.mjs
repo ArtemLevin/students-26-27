@@ -50,7 +50,7 @@ try{
   assert.equal(await page.locator('#competencyMap').getAttribute('role'),'group','interactive map should expose child buttons to assistive technology');
   assert.equal(await page.locator('#competencyMap .radial-cell').first().getAttribute('role'),'button','map cell accessibility semantics');
   assert.ok(basic.focus,'focus control missing '+width);
-  assert.ok(basic.lesson==='Исследование функции с помощью производной','latest lesson wrong '+width);
+  assert.ok(basic.lesson==='Экстремумы функций и исследование производной','latest lesson wrong '+width);
   if(width===1440){
     const cell=page.locator('#competencyMap .radial-cell').first();
     await cell.focus();
@@ -74,6 +74,8 @@ try{
     assert.equal(await page.locator('#dialogHistory a[href="25.10.26.html#extrema"]').count(),1,'derivative evidence must link to the correct section');
     assert.ok(derivHistory.includes('26.11.26'),'26 November derivative evidence missing');
     assert.equal(await page.locator('#dialogHistory a[href="26.11.26.html#extrema"]').count(),1,'26 November evidence link');
+    assert.ok(derivHistory.includes('29.11.26'),'29 November derivative evidence missing');
+    assert.equal(await page.locator('#dialogHistory a[href="29.11.26.html#extrema"]').count(),1,'29 November evidence link');
     await page.locator('#dialogClose').click();
     const repeatFilter=page.locator('.filter[data-filter="repeat"]');
     await repeatFilter.click();
@@ -115,7 +117,7 @@ try{
       titles:visible.filter(t=>t.querySelector('.archive-tile-title').scrollHeight>t.querySelector('.archive-tile-title').clientHeight+2).length};
   });
   assert.ok(archive.width<=archive.viewport+2,'archive overflow '+width+': '+JSON.stringify(archive));
-  assert.equal(archive.counts,17,'archive lesson count '+width);
+  assert.equal(archive.counts,18,'archive lesson count '+width);
   assert.equal(archive.months,3,'archive month groups '+width);
   assert.ok(Math.max(...archive.heights)-Math.min(...archive.heights)<=2,'unequal tiles '+width+': '+JSON.stringify(archive.heights));
   assert.equal(archive.clipped,0,'clipped archive card '+width);
@@ -124,7 +126,7 @@ try{
   await page.locator('#archiveSearch').fill('вклады');
   assert.equal(await page.locator('.archive-tile:visible').count(),2,'archive search failed '+width);
   await page.locator('#archiveSearch').fill('');
-  assert.equal(await page.locator('.archive-tile:visible').count(),17,'archive reset failed '+width);
+  assert.equal(await page.locator('.archive-tile:visible').count(),18,'archive reset failed '+width);
   await page.screenshot({path:path.join(artifactDir,'archive-'+width+'.png'),fullPage:true});
   await page.goto(origin+'18.10.26.html',{waitUntil:'networkidle'});
   await page.locator('.poster img').scrollIntoViewIfNeeded();
@@ -495,6 +497,46 @@ try{
     await page.locator('#reset').click();
     assert.equal(await page.locator('#range').textContent(),before,'reset '+mode);
     if(width===1440||width===390)await page.screenshot({path:path.join(artifactDir,'lab-26-'+mode+'-'+width+'.png'),fullPage:true});
+  }
+  // 29 November: native MathML, practice and all three lab scenarios.
+  await page.goto(origin+'29.11.26.html',{waitUntil:'networkidle'});
+  assert.equal(await page.locator('h1').textContent(),'Экстремумы функций и исследование производной');
+  assert.equal(await page.locator('#practice > ol > li').count(),10);
+  assert.equal(await page.locator('#practice details').count(),10);
+  assert.ok(await page.locator('math').count()>30);
+  assert.ok(await page.locator('math').evaluateAll(nodes=>nodes.every(n=>n.namespaceURI==='http://www.w3.org/1998/Math/MathML')));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'29 Nov lesson overflow '+width);
+  await page.locator('#practice details summary').first().click();
+  assert.ok(await page.locator('#practice details').first().evaluate(el=>el.open));
+  const theme29=await page.locator('html').getAttribute('data-theme');
+  assert.ok(['light','dark'].includes(theme29),'29 Nov initial theme');
+  await page.locator('#theme').click();
+  assert.equal(await page.locator('html').getAttribute('data-theme'),theme29==='dark'?'light':'dark','29 Nov theme toggle');
+  await page.locator('#theme').click();
+  assert.equal(await page.locator('html').getAttribute('data-theme'),theme29,'29 Nov theme restore');
+  for(const mode of ['product','ends','bounds']){
+    await page.goto(origin+'29.11.26-lab.html#'+mode,{waitUntil:'networkidle'});
+    assert.equal(await page.locator('#scenario').inputValue(),mode);
+    assert.equal(await page.locator('#graph path').count(),2);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'29 Nov lab overflow '+mode+' '+width);
+    for(const value of ['0','500','1000']){
+      await page.locator('#position').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));},value);
+      assert.ok(!/NaN|Infinity/.test(await page.locator('#yVal').textContent()));
+      assert.ok(!/NaN|Infinity/.test(await page.locator('#dVal').textContent()));
+    }
+    if(mode==='ends'){
+      await page.getByRole('button',{name:'5',exact:true}).click();
+      assert.equal((await page.locator('#yVal').textContent()).replace('−','-'),'-2');
+      assert.equal(await page.locator('#dVal').textContent(),'0');
+    }
+    if(mode==='bounds'){
+      await page.getByRole('button',{name:'Правый конец',exact:true}).click();
+      assert.equal((await page.locator('#yVal').textContent()).replace('−','-'),'-10');
+      assert.ok((await page.locator('#trend').textContent()).includes('отрицательна'));
+    }
+    await page.locator('#reset').click();
+    assert.equal((await page.locator('#xVal').textContent()).replace('−','-'),mode==='product'?'0':mode==='ends'?'4':'-1,5708');
+    if(width===1440||width===390)await page.screenshot({path:path.join(artifactDir,'lab-29-'+mode+'-'+width+'.png'),fullPage:true});
   }
   assert.deepEqual(failures,[],'Matvey browser console/network failures '+width+': '+failures.join('; '));
   console.log('PASS',width+'x'+height,JSON.stringify({map:basic.map,tiles:archive.counts,heights:archive.heights,theme:width===390?'dark':'light'}));
