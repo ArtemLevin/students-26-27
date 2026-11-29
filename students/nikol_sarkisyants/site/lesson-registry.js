@@ -1228,54 +1228,110 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-08-25",
-    "ktpRefs": [],
-    "href": "25.08.26.html",
-    "title": "Планиметрия: стратегия решения геометрических задач",
-    "navTitle": "Планиметрия: стратегия решения",
-    "navSubtitle": "высоты · площади · окружность · подобие",
-    "summary": "На занятии выстроена единая стратегия планиметрии: искать фигуру, которой принадлежит искомая величина, выделять прямоугольные треугольники и общие элементы, сравнивать методы Пифагора, тригонометрии и площадей, а также распознавать окружность и подобие.",
-    "topics": [
-      "планиметрия",
-      "высоты",
-      "площади",
-      "окружность",
-      "подобие",
-      "Пифагор и тригонометрия"
-    ],
-    "outcomes": [
-      {
-        "label": "Стратегия планиметрии",
-        "level": 2,
-        "tone": "process"
-      },
-      {
-        "label": "Прямоугольные треугольники",
-        "level": 2,
-        "tone": "process"
-      },
-      {
-        "label": "Метод площадей",
-        "level": 2,
-        "tone": "process"
-      },
-      {
-        "label": "Окружность и вписанные углы",
-        "level": 2,
-        "tone": "process"
-      },
-      {
-        "label": "Подобие треугольников",
-        "level": 2,
-        "tone": "process"
-      }
-    ],
-    "materials": {
-      "html": "25.08.26.html",
-      "pdf": "../pdf_docs/25.08.26.pdf",
-      "tex": "../tex_docs/25.08.26.tex"
+  "date": "2026-08-25",
+  "ktpRefs": [],
+  "href": "25.08.26.html",
+  "title": "Планиметрия: стратегия решения геометрических задач",
+  "navTitle": "Планиметрия: стратегия решения",
+  "navSubtitle": "высоты · площади · окружность · подобие",
+  "summary": "На занятии выстроена единая стратегия планиметрии: искать фигуру, которой принадлежит искомая величина, выделять прямоугольные треугольники и общие элементы, сравнивать методы Пифагора, тригонометрии и площадей, а также распознавать окружность и подобие.",
+  "topics": [
+    "планиметрия",
+    "высоты",
+    "площади",
+    "окружность",
+    "подобие",
+    "Пифагор и тригонометрия"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t1_right",
+      "evidenceAnchor": "right",
+      "relation": "touched",
+      "label": "Прямоугольный треугольник · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t1_isosceles",
+      "evidenceAnchor": "right",
+      "relation": "touched",
+      "label": "Равнобедренный треугольник · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t1_medians",
+      "evidenceAnchor": "right",
+      "relation": "touched",
+      "label": "Медианы, биссектрисы и высоты · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t1_areas",
+      "evidenceAnchor": "areas",
+      "relation": "touched",
+      "label": "Площади треугольников · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t17_area_ratios",
+      "evidenceAnchor": "areas",
+      "relation": "touched",
+      "label": "Отношения площадей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t1_circle_angles",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Центральные и вписанные углы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t1_similarity",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Подобие треугольников · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t17_similarity",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Подобие и отношения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "label": "Стратегия планиметрии",
+      "level": 2,
+      "tone": "process"
+    },
+    {
+      "label": "Прямоугольные треугольники",
+      "level": 2,
+      "tone": "process"
+    },
+    {
+      "label": "Метод площадей",
+      "level": 2,
+      "tone": "process"
+    },
+    {
+      "label": "Окружность и вписанные углы",
+      "level": 2,
+      "tone": "process"
+    },
+    {
+      "label": "Подобие треугольников",
+      "level": 2,
+      "tone": "process"
     }
-  },
+  ],
+  "materials": {
+    "html": "25.08.26.html",
+    "pdf": "../pdf_docs/25.08.26.pdf",
+    "tex": "../tex_docs/25.08.26.tex"
+  }
+},
   {
     "date": "2026-08-23",
     "ktpRefs": [],
@@ -1327,51 +1383,201 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-08-18",
-    "ktpRefs": [],
-    "href": "18.08.26.html",
-    "title": "Тригонометрические уравнения и смешанные неравенства",
-    "navTitle": "Тригонометрические уравнения",
-    "navSubtitle": "смешанные неравенства",
-    "summary": "Интерактивное занятие Николь Саркисьянц: тригонометрические уравнения и смешанные неравенства",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "18.08.26.html"
+  "date": "2026-08-18",
+  "ktpRefs": [],
+  "href": "18.08.26.html",
+  "title": "Тригонометрические уравнения и смешанные неравенства",
+  "navTitle": "Тригонометрические уравнения",
+  "navSubtitle": "смешанные неравенства",
+  "summary": "Интерактивное занятие Николь Саркисьянц: тригонометрические уравнения и смешанные неравенства",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t7_trig_var",
+      "evidenceAnchor": "strategy",
+      "relation": "touched",
+      "label": "Буквенные тригонометрические преобразования · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_equivalence",
+      "evidenceAnchor": "strategy",
+      "relation": "touched",
+      "label": "Равносильность преобразований · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t6_exponential",
+      "evidenceAnchor": "factor",
+      "relation": "touched",
+      "label": "Показательные уравнения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_intervals",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Метод интервалов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_answer",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Запись множества решений · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "18.08.26.html"
+  }
+},
   {
-    "date": "2026-08-15",
-    "ktpRefs": [],
-    "href": "15.08.26.html",
-    "title": "Векторы и скалярное произведение",
-    "navTitle": "Векторы",
-    "navSubtitle": "скалярное произведение",
-    "summary": "Векторы и скалярное произведение — интерактивное пособие для Николь Саркисьянц",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "15.08.26.html",
-      "pdf": "../pdf_docs/15.08.26.pdf",
-      "tex": "../tex_docs/15.08.26.tex"
+  "date": "2026-08-15",
+  "ktpRefs": [],
+  "href": "15.08.26.html",
+  "title": "Векторы и скалярное произведение",
+  "navTitle": "Векторы",
+  "navSubtitle": "скалярное произведение",
+  "summary": "Векторы и скалярное произведение — интерактивное пособие для Николь Саркисьянц",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t2_coordinates",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Координаты вектора · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_operations",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Сложение и умножение векторов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_linear_combo",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Линейные комбинации · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_length",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Длина вектора · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_dot",
+      "evidenceAnchor": "dot",
+      "relation": "touched",
+      "label": "Скалярное произведение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_angle",
+      "evidenceAnchor": "dot",
+      "relation": "touched",
+      "label": "Угол между векторами · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_geometry",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Векторы в геометрической конфигурации · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t1_coordinates",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Координатная планиметрия · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "15.08.26.html",
+    "pdf": "../pdf_docs/15.08.26.pdf",
+    "tex": "../tex_docs/15.08.26.tex"
+  }
+},
   {
-    "date": "2026-08-11",
-    "ktpRefs": [],
-    "href": "11.08.26.html",
-    "title": "Тригонометрия, теорема Безу и логарифмические неравенства",
-    "navTitle": "Тригонометрия, Безу и логарифмы",
-    "navSubtitle": "уравнения и неравенства",
-    "summary": "Интерактивное пособие для Николь Саркисьянц: тригонометрические уравнения, теорема Безу, отбор корней и логарифмические неравенства",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "11.08.26.html",
-      "pdf": "../pdf_docs/11.08.26.pdf",
-      "tex": "../tex_docs/11.08.26.tex"
+  "date": "2026-08-11",
+  "ktpRefs": [],
+  "href": "11.08.26.html",
+  "title": "Тригонометрия, теорема Безу и логарифмические неравенства",
+  "navTitle": "Тригонометрия, Безу и логарифмы",
+  "navSubtitle": "уравнения и неравенства",
+  "summary": "Интерактивное пособие для Николь Саркисьянц: тригонометрические уравнения, теорема Безу, отбор корней и логарифмические неравенства",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t7_trig_var",
+      "evidenceAnchor": "trig",
+      "relation": "touched",
+      "label": "Буквенные тригонометрические преобразования · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_trig_other",
+      "evidenceAnchor": "trig",
+      "relation": "touched",
+      "label": "Другие тригонометрические · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t6_factor",
+      "evidenceAnchor": "bezu",
+      "relation": "touched",
+      "label": "Уравнения, сводимые к произведению · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_equivalence",
+      "evidenceAnchor": "trig",
+      "relation": "touched",
+      "label": "Равносильность преобразований · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_selection",
+      "evidenceAnchor": "select",
+      "relation": "touched",
+      "label": "Отбор корней · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_log_other",
+      "evidenceAnchor": "logs",
+      "relation": "touched",
+      "label": "Другие логарифмические · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_intervals",
+      "evidenceAnchor": "logs",
+      "relation": "touched",
+      "label": "Метод интервалов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_equivalence",
+      "evidenceAnchor": "logs",
+      "relation": "touched",
+      "label": "Равносильные переходы · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "11.08.26.html",
+    "pdf": "../pdf_docs/11.08.26.pdf",
+    "tex": "../tex_docs/11.08.26.tex"
+  }
+},
   {
   "date": "2026-08-07",
   "ktpRefs": [],
@@ -1439,37 +1645,172 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-08-04",
-    "ktpRefs": [],
-    "href": "04.08.26.html",
-    "title": "Дифференцированная схема кредитования",
-    "navTitle": "Дифференцированный кредит",
-    "navSubtitle": "финансовая модель",
-    "summary": "",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "04.08.26.html",
-      "pdf": "../pdf_docs/04.08.26.pdf",
-      "tex": "../tex_docs/04.08.26.tex"
+  "date": "2026-08-04",
+  "ktpRefs": [],
+  "href": "04.08.26.html",
+  "title": "Дифференцированная схема кредитования",
+  "navTitle": "Дифференцированный кредит",
+  "navSubtitle": "финансовая модель",
+  "summary": "",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t16_credits",
+      "evidenceAnchor": "panel-essence",
+      "relation": "touched",
+      "label": "Кредиты · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_diff",
+      "evidenceAnchor": "panel-formulas",
+      "relation": "touched",
+      "label": "Дифференцированные платежи · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_equal_reduction",
+      "evidenceAnchor": "panel-model",
+      "relation": "touched",
+      "label": "Равные уменьшения долга · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_debt_table",
+      "evidenceAnchor": "panel-model",
+      "relation": "touched",
+      "label": "Таблица изменения долга · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_payment_sum",
+      "evidenceAnchor": "panel-formulas",
+      "relation": "touched",
+      "label": "Сумма выплат и переплата · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_progression",
+      "evidenceAnchor": "panel-formulas",
+      "relation": "touched",
+      "label": "Прогрессии · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "04.08.26.html",
+    "pdf": "../pdf_docs/04.08.26.pdf",
+    "tex": "../tex_docs/04.08.26.tex"
+  }
+},
   {
-    "date": "2026-08-01",
-    "ktpRefs": [],
-    "href": "01.08.26.html",
-    "title": "Комплексное повторение: формулы и связи",
-    "navTitle": "Комплексное повторение",
-    "navSubtitle": "формулы и связи",
-    "summary": "Интерактивное комплексное повторение ЕГЭ для Николь Саркисьянц",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "01.08.26.html",
-      "pdf": "../pdf_docs/01.08.26.pdf",
-      "tex": "../tex_docs/01.08.26.tex"
+  "date": "2026-08-01",
+  "ktpRefs": [],
+  "href": "01.08.26.html",
+  "title": "Комплексное повторение: формулы и связи",
+  "navTitle": "Комплексное повторение",
+  "navSubtitle": "формулы и связи",
+  "summary": "Интерактивное комплексное повторение ЕГЭ для Николь Саркисьянц",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t1_isosceles",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Равнобедренный треугольник · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_operations",
+      "evidenceAnchor": "vectors",
+      "relation": "touched",
+      "label": "Сложение и умножение векторов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_length",
+      "evidenceAnchor": "vectors",
+      "relation": "touched",
+      "label": "Длина вектора · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t4_classic",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Равновозможные исходы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t5_sum",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Сложение вероятностей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t5_complement",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Противоположное событие · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Действия со степенями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_nth_root",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Корень степени n · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_log_definition",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Определение и свойства логарифма · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_work",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Совместная работа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t11_exp_log",
+      "evidenceAnchor": "functions",
+      "relation": "touched",
+      "label": "Показательные и логарифмические функции · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t13_trig_exp",
+      "evidenceAnchor": "functions",
+      "relation": "touched",
+      "label": "Тригонометрия и показательные · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_double_angle",
+      "evidenceAnchor": "functions",
+      "relation": "touched",
+      "label": "Формулы двойного угла · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "01.08.26.html",
+    "pdf": "../pdf_docs/01.08.26.pdf",
+    "tex": "../tex_docs/01.08.26.tex"
+  }
+},
   {
   "date": "2026-07-28",
   "ktpRefs": [],
@@ -1662,37 +2003,116 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-07-18",
-    "ktpRefs": [],
-    "href": "18-07-26.html",
-    "title": "Сравнение вкладов и поиск ставки",
-    "navTitle": "Вклады и ставка",
-    "navSubtitle": "финансовые задачи",
-    "summary": "Интерактивное пособие ЕГЭ: сравнение вкладов, операции и поиск процентной ставки.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "18-07-26.html",
-      "pdf": "../pdf_docs/18.07.26.pdf",
-      "tex": "../tex_docs/18.07.26.tex"
+  "date": "2026-07-18",
+  "ktpRefs": [],
+  "href": "18-07-26.html",
+  "title": "Сравнение вкладов и поиск ставки",
+  "navTitle": "Вклады и ставка",
+  "navSubtitle": "финансовые задачи",
+  "summary": "Интерактивное пособие ЕГЭ: сравнение вкладов, операции и поиск процентной ставки.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t16_deposits",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Вклады · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_model_equation",
+      "evidenceAnchor": "rate",
+      "relation": "touched",
+      "label": "Уравнение финансовой модели · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_deposit_contrib",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Вклад с регулярными взносами · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_optimal",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Оптимальный выбор · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_fractions",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Дроби, проценты, рациональные числа · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "18-07-26.html",
+    "pdf": "../pdf_docs/18.07.26.pdf",
+    "tex": "../tex_docs/18.07.26.tex"
+  }
+},
   {
-    "date": "2026-07-14",
-    "ktpRefs": [],
-    "href": "14-07-26.html",
-    "title": "Вклады и сложные проценты",
-    "navTitle": "Вклады и сложные проценты",
-    "navSubtitle": "рекуррентная модель",
-    "summary": "Интерактивное пособие ЕГЭ: вклады, сложные проценты, пополнения и снятия.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "14-07-26.html",
-      "pdf": "../pdf_docs/14.07.26.pdf",
-      "tex": "../tex_docs/14.07.26.tex"
+  "date": "2026-07-14",
+  "ktpRefs": [],
+  "href": "14-07-26.html",
+  "title": "Вклады и сложные проценты",
+  "navTitle": "Вклады и сложные проценты",
+  "navSubtitle": "рекуррентная модель",
+  "summary": "Интерактивное пособие ЕГЭ: вклады, сложные проценты, пополнения и снятия.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t16_deposits",
+      "evidenceAnchor": "compound",
+      "relation": "touched",
+      "label": "Вклады · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_deposit_contrib",
+      "evidenceAnchor": "operations",
+      "relation": "touched",
+      "label": "Вклад с регулярными взносами · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_model_equation",
+      "evidenceAnchor": "compound",
+      "relation": "touched",
+      "label": "Уравнение финансовой модели · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_optimal",
+      "evidenceAnchor": "compound",
+      "relation": "touched",
+      "label": "Оптимальный выбор · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_log_definition",
+      "evidenceAnchor": "compound",
+      "relation": "touched",
+      "label": "Определение и свойства логарифма · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_fractions",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Дроби, проценты, рациональные числа · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "14-07-26.html",
+    "pdf": "../pdf_docs/14.07.26.pdf",
+    "tex": "../tex_docs/14.07.26.tex"
+  }
+},
   {
   "date": "2026-07-11",
   "ktpRefs": [],
