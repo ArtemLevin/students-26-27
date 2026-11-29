@@ -1,0 +1,328 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[margin=20mm,top=22mm,bottom=22mm,headheight=25pt]{geometry}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype,parskip,setspace,xcolor,fancyhdr,titlesec,enumitem,booktabs,tabularx}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\pgfplotsset{compat=1.18}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Комплексное повторение}
+\fancyhead[R]{\small Марк Гукин}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height\headrulewidth\hfill}}
+\titleformat{\section}{\Large\color{darkaccent}}{\thesection.}{0.5em}{}[\vspace{2pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{10pt}
+\newcommand{\subhead}[1]{\par\medskip\textcolor{darkaccent}{\textbf{#1}}\par\smallskip}
+\newcommand{\checkitem}[1]{\par\noindent$\square$\enspace #1\par}
+\tikzset{flow/.style={draw=accent,rounded corners=2pt,text width=10.4cm,align=center,inner sep=9pt,font=\normalsize},terminal/.style={draw=accent,ellipse,align=center,inner sep=9pt},arr/.style={-{Stealth[length=2.4mm]},draw=darkaccent,thick}}
+\pgfplotsset{lessonaxis/.style={axis lines=middle,grid=both,major grid style={gray!30},minor grid style={gray!15},xlabel={$x$},ylabel={$y$},tick label style={font=\small},samples=240,clip=false,axis equal image}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{16mm}
+{\Huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Комплексное повторение:\\[3pt] вероятности, уравнения,\\[3pt] текстовые задачи и графики\par}
+\vspace{15mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\large Марк Гукин\par}
+\vspace{8mm}
+{\large 29 ноября 2026 г.\par}
+\vspace{15mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Марка Гукина\par}
+\vspace{17mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,1) and (4,-1) .. (6,0) .. controls (8,1) and (10,-1) .. (12,0);
+\end{tikzpicture}
+\vspace{5mm}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Вероятность: метод позиций}
+Для равновозможных исходов вероятность события $A$ равна
+\[P(A)=\frac{N_A}{N_0},\]
+где $N_A$ --- число благоприятных исходов, $N_0$ --- число всех исходов.
+При независимых бросках честной шестигранной кости на каждой позиции есть шесть вариантов. Три из них чётные ($2,4,6$), три нечётные ($1,3,5$).
+
+\subhead{Пример. Сумма очков трёх костей чётная}
+Чётность суммы определяется количеством нечётных слагаемых: сумма чётная, если их число чётно. Обозначим чётный результат буквой Ч, нечётный --- Н.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Случай & Схема позиций & Число исходов\\
+\midrule
+Все чётные & Ч Ч Ч & $3^3=27$\\
+Два нечётных & Ч Н Н & $3^3=27$\\
+ & Н Ч Н & $3^3=27$\\
+ & Н Н Ч & $3^3=27$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Все четыре схемы несовместны, поэтому их количества складываются:
+\[N_A=4\cdot27=108,\qquad N_0=6^3=216,\qquad P(A)=0,5.\]
+\subhead{Четыре кости: нечётная сумма}
+Допустимы ровно одна или три нечётные позиции. Для каждого случая существует четыре расположения. В каждом расположении $3^4=81$ исход. Для $n$ костей число схем с ровно $r$ нечётными позициями равно $\binom{n}{r}=\dfrac{n!}{r!(n-r)!}$.
+\[P=\frac{(4+4)\cdot81}{6^4}=\frac{648}{1296}=0,5.\]
+\subhead{Самопроверка}
+\checkitem{Учитываю порядок результатов: броски различимы.}
+\checkitem{Перечисляю все допустимые схемы чётности без повторов.}
+\checkitem{Умножаю количества вариантов внутри схемы, складываю между схемами.}
+\clearpage
+\section{Дерево вероятностей и полный перебор ветвей}
+Если событие может произойти в нескольких несовместных случаях, найдите вероятность каждого пути и сложите результаты.
+Для двух взаимоисключающих случаев $D$ и $\overline D$:
+\[P(B)=P(D)P(B\mid D)+P(\overline D)P(B\mid\overline D).\]
+Здесь $P(B\mid D)$ --- вероятность события $B$ при условии, что произошло $D$.
+
+\subhead{Пример. Контроль качества}
+Доля дефектных деталей равна $0,03$. Контроль бракует дефектную деталь с вероятностью $0,98$, исправную --- с вероятностью $0,02$. Найдём вероятность браковки случайной детали.
+\begin{center}
+\begin{tikzpicture}[font=\small, every node/.style={align=center}]
+\node (r) at (0,0) {Деталь};
+\node (g) at (-3.5,-1.7) {Исправная};
+\node (d) at (3.5,-1.7) {Дефектная};
+\node (gg) at (-5.25,-3.6) {Годна};
+\node[darkaccent] (gb) at (-1.75,-3.6) {Брак};
+\node (dg) at (1.75,-3.6) {Годна};
+\node[darkaccent] (db) at (5.25,-3.6) {Брак};
+\draw[arr] (r)--node[above left] {$0,97$}(g);
+\draw[arr] (r)--node[above right] {$0,03$}(d);
+\draw[arr,gray] (g)--node[left] {$0,98$}(gg);
+\draw[arr] (g)--node[right] {$0,02$}(gb);
+\draw[arr,gray] (d)--node[left] {$0,02$}(dg);
+\draw[arr] (d)--node[right] {$0,98$}(db);
+\end{tikzpicture}
+\end{center}
+Искомое событие --- любой путь, заканчивающийся браковкой:
+\[P(B)=0,97\cdot0,02+0,03\cdot0,98\]
+\[=0,0194+0,0294=\boxed{0,0488}.\]
+\subhead{Типичные ошибки}
+\checkitem{На каждой развилке сумма вероятностей равна единице.}
+\checkitem{По пути перемножаю вероятности; между нужными путями складываю.}
+\checkitem{Различаю $0,1$ и $0,01$: это соответственно 10\% и 1\%.}
+\checkitem{Вычисляю вручную и проверяю положение десятичной запятой.}
+\clearpage
+\section{Показательные уравнения и логарифмы}
+\subhead{Степени: приведение к общему основанию}
+При $a>0$, $a\ne1$:
+\[ (a^m)^n=a^{mn},\qquad \sqrt[n]{a^m}=a^{m/n}\ (n\ge2),\qquad a^{u}=a^{v}\iff u=v.\]
+Пример. Приведение к основанию 2:
+\[4^{3-x}=\sqrt{8}\iff 2^{6-2x}=2^{3/2}\iff 6-2x=\frac32\iff x=\frac94.\]
+После приведения к одному основанию остаётся линейное уравнение.
+
+\subhead{Логарифмы: произведение, степень, смена основания}
+При $a,b>0$, $a,b\ne1$ и $u,v>0$:
+\[\log_a(uv)=\log_a u+\log_a v,\quad \log_a(u^r)=r\log_a u,\]
+\[\log_a a=1,\qquad \log_a 1=0,\qquad \log_a b=\frac{1}{\log_b a}.\]
+\subhead{Пример. Вычислите $\log_a(b^6\sqrt a)$, если $\log_b a=-2$}
+Раскрываем логарифм произведения и выносим показатели:
+\begin{align*}
+\log_a(b^6\sqrt a)&=6\log_a b+\frac12\log_a a\\
+&=\frac{6}{\log_b a}+\frac12=\frac{6}{-2}+\frac12=-\frac52.
+\end{align*}
+\subhead{Самопроверка}
+\checkitem{Проверяю допустимость оснований и аргументов логарифмов.}
+\checkitem{При перестановке основания и аргумента беру обратное число.}
+\checkitem{Корень переписываю как степень с дробным показателем.}
+\checkitem{Свойство суммы логарифмов применяю к произведению аргументов.}
+\clearpage
+\section{Прикладные задачи: время выше заданной высоты}
+Пусть высота тела задана формулой $h(t)$, где $t$ --- время в секундах. Чтобы определить, сколько времени тело находится выше уровня $H$, решите уравнение $h(t)=H$ и установите, на каком промежутке выполняется $h(t)>H$.
+\subhead{Пример. $h(t)=-10t^2+16t+1,7$, $H=4,5$ м}
+\[ -10t^2+16t-2,8=0\iff 10t^2-16t+2,8=0.\]
+\[D=(-16)^2-4\cdot10\cdot2,8=144,\quad t_{1,2}=\frac{16\pm12}{20}.\]
+\[t_1=0,2\text{ с},\qquad t_2=1,4\text{ с},\qquad \Delta t=t_2-t_1=1,2\text{ с}.\]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=left,xmin=0,xmax=1.8,ymin=0,ymax=9,width=11.4cm,height=5.8cm,xlabel={$t$, с},ylabel={$h$, м},xtick={0,0.2,0.8,1.4,1.6},xticklabels={$0$,$0{,}2$,$0{,}8$,$1{,}4$,$1{,}6$},ytick={0,4.5,8},yticklabels={$0$,$4{,}5$,$8$},grid=major,samples=240,clip=true]
+\addplot[accent,very thick,domain=0:1.7] {-10*x^2+16*x+1.7};
+\addplot[gray,dashed,domain=0:1.8] {4.5};
+\addplot[darkaccent,very thick] coordinates {(0.2,0.25)(1.4,0.25)};
+\draw[dashed,gray] (axis cs:.2,0)--(axis cs:.2,4.5);
+\draw[dashed,gray] (axis cs:1.4,0)--(axis cs:1.4,4.5);
+\addplot[only marks,mark=*,darkaccent] coordinates {(.2,4.5)(1.4,4.5)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Поскольку ветви параболы направлены вниз, высота превышает $4,5$ м между найденными моментами. Оба момента принадлежат физическому времени полёта.
+\subhead{Контроль знаков}
+В формуле $t_{1,2}=(-b\pm\sqrt D)/(2a)$ учитывайте знак $a$. Можно заранее умножить всё квадратное уравнение на $-1$. В ответе указывайте длительность, если вопрос сформулирован «сколько времени».
+\clearpage
+\section{Текстовые задачи на движение}
+Основная связь:
+\[S=vt,\qquad t=\frac Sv,\qquad v=\frac St.\]
+Перед составлением уравнения приведите величины к согласованным единицам: при скорости в км/ч время должно быть в часах. Например, $15$ минут $=15/60=1/4$ часа.
+\subhead{Пример. Автомобилист и мотоциклист}
+Оба проезжают по 400 км. Скорость мотоциклиста на 16 км/ч больше, чем скорость автомобилиста. Мотоциклист приезжает на 1 час 15 минут раньше при одновременном выезде. Обозначим его скорость через $x$.
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{Xccc}
+\toprule
+Участник & $v$, км/ч & $S$, км & $t$, ч\\
+\midrule
+Автомобилист & $x-16$ & 400 & $\dfrac{400}{x-16}$\\
+Мотоциклист & $x$ & 400 & $\dfrac{400}{x}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Ограничение: $x>16$. Автомобилист едет дольше. Составляем уравнение:
+\[\frac{400}{x-16}-\frac{400}{x}=1+\frac{15}{60}=\frac54.\]
+Сократим коэффициенты, разделив обе части на 5:
+\[\boxed{\frac{80}{x-16}-\frac{80}{x}=\frac14},\quad x>16.\]
+В этой задаче отдельно отрабатываем составление таблицы и уравнения. Если потребуется найти скорость, продолжите решение и отберите допустимый корень.
+\subhead{Самопроверка}
+\checkitem{Неизвестная величина обозначена с единицей измерения.}
+\checkitem{Все скорости положительны, знаменатели отличны от нуля.}
+\checkitem{Время получено делением расстояния на скорость.}
+\checkitem{Из большего времени вычитаю меньшее.}
+\checkitem{Минуты переведены в часы делением на 60.}
+\clearpage
+\section{Линейная функция: угловой коэффициент}
+График функции $y=kx+b$ --- прямая. Число $b$ равно ординате точки пересечения с осью $Oy$. Для любых двух различных точек $A(x_1;y_1)$ и $B(x_2;y_2)$ графика ($x_1\ne x_2$):
+\[k=\frac{y_2-y_1}{x_2-x_1},\qquad b=y_1-kx_1.\]
+Если $\alpha$ --- угол наклона прямой к положительному направлению оси $Ox$, то $k=\tg\alpha$. При возрастании $k>0$, при убывании $k<0$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[lessonaxis,xmin=-2,xmax=4,ymin=-4,ymax=5,width=9.5cm,height=10cm,xtick={-2,-1,0,1,2,3,4},ytick={-4,-3,-2,-1,0,1,2,3,4,5},clip=true]
+\addplot[accent,very thick,domain=-2:4] {7/4*x-5/4};
+\addplot[darkaccent,dashed,thick] coordinates {(-1,-3)(3,-3)(3,4)};
+\addplot[only marks,mark=*,darkaccent] coordinates {(-1,-3)(3,4)(0,-1.25)};
+\node[below left] at (axis cs:-1,-3) {$A$};
+\node[below right] at (axis cs:3,-3) {$C$};
+\node[left] at (axis cs:3,4) {$B$};
+\node[below right] at (axis cs:0,-1.25) {$Q$};
+\node[below] at (axis cs:1,-3) {$4$};
+\node[right] at (axis cs:3,.5) {$7$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\[k=\frac{BC}{AC}=\frac74,\qquad b=-3-\frac74\cdot(-1)=-\frac54.\]
+Следовательно, $\displaystyle y=\frac74x-\frac54$. Точка $Q(0;-5/4)$ позволяет проверить $b$. Для убывающей прямой учитывайте отрицательное вертикальное приращение, даже если длины катетов положительны.
+\clearpage
+\section{Логарифмическая функция: метод одной точки}
+Пусть $f(x)=k\log_a x$, где $a>0$, $a\ne1$, $x>0$. Для восстановления ненулевой функции достаточно одной точки $(u;v)$, где $u>0$, $u\ne1$ и $v\ne0$.
+\[\frac{f(x)}{f(u)}=\frac{k\log_a x}{k\log_a u}=\log_u x.\]
+Отсюда следует удобная формула:
+\[\boxed{f(x)=v\log_u x}.\]
+Точка $(1;0)$ не даёт информации о коэффициенте, поскольку $\log_a1=0$ при любом допустимом $a$.
+\subhead{Пример. По графику известно $f(2)=3$. Найдите $x$, если $f(x)=-9$}
+\[f(x)=3\log_2 x,\quad -9=3\log_2 x\quad\Rightarrow\quad x=2^{-3}=\frac18.\]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[lessonaxis,xmin=0,xmax=5,ymin=-4,ymax=7,width=10cm,height=8cm,xtick={1,2,3,4,5},ytick={-3,0,3,6},clip=true]
+\addplot[accent,very thick,domain=.35:5] {3*ln(x)/ln(2)};
+\addplot[only marks,mark=*,darkaccent] coordinates {(1,0)(2,3)(4,6)};
+\node[below right] at (axis cs:1,0) {$(1;0)$};
+\node[above left] at (axis cs:2,3) {$(2;3)$};
+\node[above left] at (axis cs:4,6) {$(4;6)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{Важно.} Пара $k=3$, $a=2$ задаёт нужную функцию, но возможны и другие пары: например, $6\log_4 x=3\log_2 x$. Достаточно восстановить выражение функции в удобной форме.
+\clearpage
+\section*{Алгоритм: восстановление логарифмической функции}
+\vfill
+\begin{center}
+\begin{tikzpicture}[node distance=10mm]
+\node[terminal] (s) {Дано: $f(x)=k\log_a x$, $k\ne0$};
+\node[flow,below=of s] (p) {Считайте с графика точку $(u;v)$};
+\node[diamond,draw=accent,aspect=2.4,align=center,inner sep=2pt,below=of p] (q) {$u>0$, $u\ne1$,\\$v\ne0$?};
+\node[flow,below=of q] (r) {Запишите $f(u)=v$ и $f(x)=k\log_a x$};
+\node[flow,below=of r] (d) {Разделите: $\dfrac{f(x)}{v}=\dfrac{\log_a x}{\log_a u}=\log_u x$};
+\node[flow,below=of d] (f) {Восстановите функцию: $f(x)=v\log_u x$};
+\node[flow,below=of f] (t) {Если нужно найти $x$ по значению $y$, решите\\$v\log_u x=y\ \Rightarrow\ x=u^{y/v}$};
+\node[terminal,below=of t] (e) {Проверьте $x>0$ и ответ};
+\draw[arr] (s)--(p);\draw[arr] (p)--(q);\draw[arr] (q)--node[right]{да}(r);
+\draw[arr] (q.east)-- ++(4.0,0) |- node[pos=.25,right]{нет} (p.east);
+\draw[arr] (r)--(d);\draw[arr] (d)--(f);\draw[arr] (f)--(t);\draw[arr] (t)--(e);
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\section*{Тренировочный блок}
+Выполняйте вычисления вручную. В задачах на вероятность показывайте все нужные случаи, в текстовой задаче составьте таблицу. Всего 10 упражнений.
+\subhead{Базовый и средний уровень}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=8pt]
+\item Решите уравнение $\displaystyle 9^{2-x}=\sqrt{27}.$
+\item Вычислите $\log_a(b^6\sqrt a)$, если $\log_b a=-3$.
+\item Три честные шестигранные кости бросают независимо. Найдите вероятность того, что сумма выпавших очков нечётная.
+\item Вероятность дефекта детали равна $0,04$. Контроль бракует дефектную деталь с вероятностью $0,95$, исправную --- с вероятностью $0,01$. Найдите вероятность браковки случайной детали.
+\item По графику определите $k$ и $b$ и запишите формулу $y=kx+b$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[lessonaxis,xmin=-3,xmax=4,ymin=-4,ymax=5,width=8cm,height=8cm,xtick={-3,-2,-1,0,1,2,3,4},ytick={-4,-3,-2,-1,0,1,2,3,4,5},clip=true]
+\addplot[accent,thick,domain=-3:4] {-1.5*x+1};
+\addplot[only marks,mark=*,darkaccent] coordinates {(-2,4)(2,-2)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\clearpage
+\section*{Тренировочный блок (продолжение)}
+\subhead{Уровень выше среднего}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,start=6,itemsep=10pt]
+\item Пять честных шестигранных костей бросают независимо. Найдите вероятность нечётной суммы очков. Подсчитайте количество благоприятных исходов методом позиций.
+\item Первая линия выпускает 40\% изделий, вторая --- 60\%. Доли бракованных изделий на этих линиях равны соответственно 0,03 и 0,01. Найдите вероятность того, что случайно выбранное изделие окажется бракованным.
+\item Два водителя одновременно отправились по одному маршруту длиной 240 км. Скорость первого на 12 км/ч больше скорости второго. Первый прибыл на 40 минут раньше. Обозначьте скорость первого через $x$, составьте таблицу и уравнение, укажите ограничение для $x$. Решать уравнение не требуется.
+\item Высота мяча над землёй задаётся формулой $h(t)=-5t^2+20t+1$ (метры, $t$ в секундах с момента броска). Сколько секунд за время полёта мяч находится выше 16 м?
+\item На рисунке дан график функции $f(x)=k\log_a x$, $a>0$, $a\ne1$. Найдите $x$, при котором $f(x)=-6$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[lessonaxis,xmin=0,xmax=5,ymin=-3,ymax=4,width=8cm,height=6.7cm,xtick={1,2,3,4,5},ytick={-3,-2,-1,0,1,2,3,4},clip=true]
+\addplot[accent,very thick,domain=.19:5] {2*ln(x)/ln(3)};
+\addplot[only marks,mark=*,darkaccent] coordinates {(1,0)(3,2)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\clearpage
+\section*{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{rX}
+\toprule
+№ & Ответ\\
+\midrule
+1 & $x=\dfrac54$\\
+2 & $-\dfrac32$\\
+3 & $0,5$\\
+4 & $0,0476$\\
+5 & $k=-\dfrac32$, $b=1$; $y=-\dfrac32x+1$\\
+6 & $0,5$; 3888 благоприятных исходов\\
+7 & $0,018$\\
+8 & $v_1=x$, $v_2=x-12$; $S_1=S_2=240$; $t_1=240/x$, $t_2=240/(x-12)$.\newline $\dfrac{240}{x-12}-\dfrac{240}{x}=\dfrac23$, $x>12$\\
+9 & 2 с\\
+10 & $x=\dfrac1{27}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\subhead{Итоговый маршрут самопроверки}
+\begin{tabularx}{\linewidth}{@{}p{4.7cm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие\\
+\midrule
+Кости, чётность & Перечислить схемы и подсчитать исходы.\\
+Контроль качества & Перемножить вероятности по путям, сложить подходящие.\\
+Степени и логарифмы & Привести к общему основанию, проверить ограничения.\\
+Время выше уровня & Найти границы интервала, проверить физический смысл.\\
+Движение & Таблица $v,t,S$, разность времён, единицы.\\
+Прямая & Найти $k=\Delta y/\Delta x$, затем $b$.\\
+Логарифмический график & Выбрать информативную точку и разделить логарифмы.\\
+\bottomrule
+\end{tabularx}
+\end{document}
