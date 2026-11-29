@@ -54,7 +54,7 @@ try{
 
 
 
- const selections={"07.08.26":["idea","table","rate","payments"],"28-07-26":["model","annuity","diff","proof"],"25-07-26":["theory"],"21-07-26":["finance","geometry","probability","algebra","texts","roots"],"11-07-26":["start","intervals","powers","replace"]};
+ const selections={"07.08.26":["idea","table","rate","payments"],"28-07-26":["model","annuity","diff","proof"],"25-07-26":["theory"],"21-07-26":["finance","geometry","probability","algebra","texts","roots"],"11-07-26":["start","intervals","powers","replace"],"18.08.26":["strategy","factor","intervals"],"15.08.26":["base","dot","method","median"],"11.08.26":["trig","bezu","select","logs"],"01.08.26":["geometry","vectors","probability","powers","work","functions"],"25.08.26":["right","areas","circle"],"18-07-26":["model","compare","rate","percent"],"14-07-26":["model","compound","operations","compare"],"04.08.26":["panel-essence","panel-model","panel-formulas"]};
  let checked=0;
  for(const [date,ids] of Object.entries(selections)){
    const url=origin+'/students/nikol_sarkisyants/site/'+date+'.html';
@@ -79,8 +79,8 @@ try{
    await until(verify(active));
    console.log('PASS Nikol evidence tabs',date,ids.length);
  }
- assert.equal(checked,19);
- console.log('PASS: all 19 Nikol evidence tabs');
+ assert.equal(checked,50);
+ console.log('PASS: all 50 Nikol evidence tabs');
 }finally{
  socket?.close();chromeProcess.kill('SIGTERM');server.closeAllConnections();await new Promise(ok=>server.close(ok));
  for(let i=0;i<50&&chromeProcess.exitCode===null&&chromeProcess.signalCode===null;i++)await pause(100);

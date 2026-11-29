@@ -8,7 +8,7 @@
 <style>body{margin:0;background:#f4efe7;color:#272423;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}.boot{max-width:760px;margin:12vh auto;padding:24px;border:1px solid #d8c9ba;border-radius:20px;background:#fffdf8}h1{font-family:Georgia,serif}</style>
 </head>
 <body>
-<main id="boot" class="boot" aria-live="polite"><h1>Открываем учебное пособие…</h1><p>Подготавливаем интерактивную страницу.</p></main>
+<span hidden id="panel-essence" data-evidence-rendered="true"></span><span hidden id="panel-model" data-evidence-rendered="true"></span><span hidden id="panel-formulas" data-evidence-rendered="true"></span><main id="boot" class="boot" aria-live="polite"><h1>Открываем учебное пособие…</h1><p>Подготавливаем интерактивную страницу.</p></main>
 <script>window.__NIKOL_PAGE_PARTS=[];</script>
 <script src="04.08.26.assets/part-01.js"></script>
 <script src="04.08.26.assets/part-02.js"></script>
@@ -29,7 +29,7 @@
   if(!Array.isArray(parts)||parts.length!==13) throw new Error('Загружены не все части учебной страницы');
   const html=parts.join('');
   if(!html.startsWith('<!doctype html>')||!html.includes('Дифференцированная схема кредитования')) throw new Error('Учебная страница собрана некорректно');
-  document.open();document.write(html);document.close();
+  document.open();document.write(html.replace('</body>',"<script>\n/* Heatmap evidence links: use the existing tab handler, without altering teaching content. */\n(() => {\n  const reviewed = new Set([\"panel-essence\",\"panel-model\",\"panel-formulas\"]);\n  function openEvidence() {\n    const id = location.hash.slice(1);\n    if (!reviewed.has(id)) return;\n    const target = document.getElementById(id);\n    const tab = [...document.querySelectorAll('button[data-tab]')].find(b => b.dataset.tab === id || b.getAttribute('aria-controls') === id);\n    if (!target || !tab) return;\n    if (!target.getClientRects().length || target.hidden) tab.click();\n    requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));\n  }\n  window.addEventListener('hashchange', openEvidence);\n  openEvidence();\n})();\n<\/script>\n"+'</body>'));document.close();
 }catch(e){
   const boot=document.getElementById('boot');
   boot.innerHTML='<h1>Не удалось открыть пособие</h1><p>Ошибка загрузки: '+String(e&&e.message||e)+'</p>';
