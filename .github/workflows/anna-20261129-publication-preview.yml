@@ -69,7 +69,7 @@ jobs:
            const ids=[...text.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
            assert.equal(new Set(ids).size,ids.length,source+': duplicate IDs');
           }
-          const chrome=['chromium','google-chrome','google-chrome-stable','chromium-browser'].map(x=>spawnSync('which',[x],{encoding:'utf8'})).filter(x=>x.status===0).map(x=>x.stdout.trim()).find(x=>spawnSync(x,['--version'],{encoding:'utf8'}).status===0);
+          const chrome=['google-chrome','google-chrome-stable','chromium','chromium-browser'].map(x=>spawnSync('which',[x],{encoding:'utf8'})).filter(x=>x.status===0).map(x=>x.stdout.trim()).find(x=>spawnSync(x,['--version'],{encoding:'utf8'}).status===0);
           assert.ok(chrome,'Chromium required; browser QA may not silently skip');
           const server=http.createServer((req,res)=>{
            const url=new URL(req.url,'http://localhost'),file=path.resolve(root,'.'+decodeURIComponent(url.pathname));
@@ -82,12 +82,12 @@ jobs:
           const profile=fs.mkdtempSync(path.join(os.tmpdir(),'anna-20261129-'));
           const artifactDir=process.env.ANNA_REVIEW_ARTIFACTS||path.join(os.tmpdir(),'anna-20261129-review');
           fs.mkdirSync(artifactDir,{recursive:true});
-          const cp=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--remote-debugging-port=0','--user-data-dir='+profile],{stdio:'ignore'});
+          const cp=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--remote-debugging-port=9222','--remote-debugging-address=127.0.0.1','--no-first-run','--no-default-browser-check','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','inherit']});
           const pause=ms=>new Promise(r=>setTimeout(r,ms));let ws,seq=0;
           const pending=new Map(),errors=[],bad=[];
           try{
            let port;
-           for(let i=0;i<150;i++){const p=path.join(profile,'DevToolsActivePort');if(fs.existsSync(p)){port=Number(fs.readFileSync(p,'utf8').split('\n')[0]);break}assert.equal(cp.exitCode,null,'Chromium exited');await pause(100)}
+           for(let i=0;i<300;i++){try{const r=await fetch('http://127.0.0.1:9222/json/version');if(r.ok){port=9222;break}}catch{}assert.equal(cp.exitCode,null,'Chromium exited');await pause(100)}
            assert.ok(port,'DevTools port');
            const targets=await(await fetch('http://127.0.0.1:'+port+'/json/list')).json();
            ws=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);
