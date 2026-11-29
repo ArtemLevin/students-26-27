@@ -1896,21 +1896,64 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-07-17",
-    "ktpRefs": [],
-    "href": "lessons/17-07-26.html",
-    "title": "Занятие 17.07.26",
-    "navTitle": "Занятие 17.07",
-    "navSubtitle": "профильный ЕГЭ",
-    "summary": "Показательные неравенства повышенной сложности: модуль, группировка и разность степеней.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "lessons/17-07-26.html",
-      "pdf": "../pdf_docs/17.07.26.pdf",
-      "tex": "../tex_docs/17.07.26.tex"
+  "date": "2026-07-17",
+  "ktpRefs": [],
+  "href": "lessons/17-07-26.html",
+  "title": "Занятие 17.07.26",
+  "navTitle": "Занятие 17.07",
+  "navSubtitle": "профильный ЕГЭ",
+  "summary": "Показательные неравенства повышенной сложности: модуль, группировка и разность степеней.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t15_exp",
+      "evidenceAnchor": "evidence-base",
+      "relation": "touched",
+      "label": "Показательные неравенства · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_mod_mixed",
+      "evidenceAnchor": "evidence-base",
+      "relation": "touched",
+      "label": "Модуль и смешанные типы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_intervals",
+      "evidenceAnchor": "evidence-group",
+      "relation": "touched",
+      "label": "Метод интервалов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_equivalence",
+      "evidenceAnchor": "evidence-rules",
+      "relation": "touched",
+      "label": "Равносильные переходы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t15_answer",
+      "evidenceAnchor": "evidence-base",
+      "relation": "touched",
+      "label": "Запись множества решений · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "evidence-group",
+      "relation": "touched",
+      "label": "Действия со степенями · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "lessons/17-07-26.html",
+    "pdf": "../pdf_docs/17.07.26.pdf",
+    "tex": "../tex_docs/17.07.26.tex"
+  }
+},
   {
     "date": "2026-07-15",
     "ktpRefs": [],
