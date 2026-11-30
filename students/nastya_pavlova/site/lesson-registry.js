@@ -5,6 +5,142 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-11-30",
+  "ktpRefs": [],
+  "href": "30.11.26.html",
+  "title": "Противоположные события и дерево вероятностей",
+  "navTitle": "Противоположные события и дерево вероятностей",
+  "navSubtitle": "Противоположные события, сложение несовместных и умножение условных вероятностей, дерево вероятностей, маршруты и повторные испытания. Десять упражнений по пособию.",
+  "summary": "Противоположные события, сложение несовместных и умножение условных вероятностей, дерево вероятностей, маршруты и повторные испытания. Десять упражнений по пособию.",
+  "topics": [
+    "Случайное распределение по группам",
+    "Сложение и умножение вероятностей",
+    "Противоположные события и дополнение",
+    "Дерево вероятностей и условные переходы",
+    "Погода и повторный анализ"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "prob_01",
+      "evidenceAnchor": "groups",
+      "relation": "practiced",
+      "label": "Классическая вероятность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "prob_02",
+      "evidenceAnchor": "groups",
+      "relation": "practiced",
+      "label": "Равновозможные исходы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "prob_03",
+      "evidenceAnchor": "groups",
+      "relation": "practiced",
+      "label": "Подсчёт благоприятных исходов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "prob_09",
+      "evidenceAnchor": "groups",
+      "relation": "practiced",
+      "label": "Жеребьёвка",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "prob_04",
+      "evidenceAnchor": "complement",
+      "relation": "practiced",
+      "label": "Противоположное событие",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_01",
+      "evidenceAnchor": "rules",
+      "relation": "practiced",
+      "label": "Правило сложения несовместных событий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_02",
+      "evidenceAnchor": "rules",
+      "relation": "practiced",
+      "label": "Правило умножения независимых событий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_03",
+      "evidenceAnchor": "rules",
+      "relation": "practiced",
+      "label": "Вероятность пересечения независимых событий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_04",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Вероятность объединения событий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_05",
+      "evidenceAnchor": "complement",
+      "relation": "practiced",
+      "label": "Событие «хотя бы одно» через дополнение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_06",
+      "evidenceAnchor": "sequential",
+      "relation": "practiced",
+      "label": "Два последовательных испытания",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_07",
+      "evidenceAnchor": "independent",
+      "relation": "practiced",
+      "label": "Три и более независимых испытания",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_09",
+      "evidenceAnchor": "tree",
+      "relation": "practiced",
+      "label": "Дерево вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_10",
+      "evidenceAnchor": "tree",
+      "relation": "practiced",
+      "label": "Условная вероятность по дереву",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_13",
+      "evidenceAnchor": "complement",
+      "relation": "practiced",
+      "label": "Вероятность по таблице сопряжённости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_14",
+      "evidenceAnchor": "sequential",
+      "relation": "practiced",
+      "label": "Комбинации нескольких условий",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "30.11.26.html",
+    "pdf": "../pdf_docs/30.11.26.pdf",
+    "tex": "../tex_docs/30.11.26.tex",
+    "lab": "30.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-26",
   "ktpRefs": [],
   "href": "26.11.26.html",
