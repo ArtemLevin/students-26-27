@@ -810,20 +810,49 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-09-30",
-    "ktpRefs": [],
-    "href": "30.09.26.html",
-    "title": "Степени. Вычисления",
-    "navTitle": "Степени. Вычисления",
-    "summary": "Интерактивное занятие Марка Гукина по степеням: свойства степеней, приведение оснований, корни и вычисления.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "30.09.26.html",
-      "pdf": "../pdf_docs/30.09.26.pdf",
-      "tex": "../tex_docs/30.09.26.tex"
+  "date": "2026-09-30",
+  "ktpRefs": [],
+  "href": "30.09.26.html",
+  "title": "Степени. Вычисления",
+  "navTitle": "Степени. Вычисления",
+  "summary": "Интерактивное занятие Марка Гукина по степеням: свойства степеней, приведение оснований, корни и вычисления.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ege08_02",
+      "evidenceAnchor": "formulas",
+      "relation": "touched",
+      "label": "Степень с целым показателем · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege08_03",
+      "evidenceAnchor": "cascade",
+      "relation": "touched",
+      "label": "Степень с рациональным показателем · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege08_04",
+      "evidenceAnchor": "formulas",
+      "relation": "touched",
+      "label": "Свойства степеней · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege08_06",
+      "evidenceAnchor": "cascade",
+      "relation": "touched",
+      "label": "Преобразование выражений с корнями · исторический охват",
+      "practiceDisposition": "none"
     }
+  ],
+  "materials": {
+    "html": "30.09.26.html",
+    "pdf": "../pdf_docs/30.09.26.pdf",
+    "tex": "../tex_docs/30.09.26.tex"
   }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}

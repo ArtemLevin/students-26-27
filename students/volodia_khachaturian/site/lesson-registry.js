@@ -2282,42 +2282,70 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-08-22",
-    "ktpRefs": [],
-    "href": "22.08.26.html",
-    "title": "Механическое движение и основные понятия механики",
-    "navTitle": "Механическое движение",
-    "navSubtitle": "система отсчёта, путь и перемещение",
-    "summary": "Система отсчёта, материальная точка, траектория, путь, перемещение, движение по окружности и геометрия в физических задачах.",
-    "topics": [
-      "система отсчёта",
-      "траектория",
-      "путь и перемещение",
-      "движение по окружности"
-    ],
-    "outcomes": [
-      {
-        "label": "Различение пути и перемещения",
-        "level": 3,
-        "tone": "good"
-      },
-      {
-        "label": "Выбор системы отсчёта",
-        "level": 3,
-        "tone": "good"
-      },
-      {
-        "label": "Геометрия в задачах механики",
-        "level": 2,
-        "tone": "process"
-      }
-    ],
-    "materials": {
-      "html": "22.08.26.html",
-      "pdf": "../pdf_docs/22.08.26.pdf",
-      "tex": "../tex_docs/22.08.26.tex"
+  "date": "2026-08-22",
+  "ktpRefs": [],
+  "href": "22.08.26.html",
+  "title": "Механическое движение и основные понятия механики",
+  "navTitle": "Механическое движение",
+  "navSubtitle": "система отсчёта, путь и перемещение",
+  "summary": "Система отсчёта, материальная точка, траектория, путь, перемещение, движение по окружности и геометрия в физических задачах.",
+  "topics": [
+    "система отсчёта",
+    "траектория",
+    "путь и перемещение",
+    "движение по окружности"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "kin_01",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Материальная точка и модель тела · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "kin_02",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Система отсчёта · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "kin_03",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Относительность механического движения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "kin_04",
+      "evidenceAnchor": "algo",
+      "relation": "touched",
+      "label": "Траектория, путь и перемещение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "label": "Различение пути и перемещения",
+      "level": 3,
+      "tone": "good"
+    },
+    {
+      "label": "Выбор системы отсчёта",
+      "level": 3,
+      "tone": "good"
+    },
+    {
+      "label": "Геометрия в задачах механики",
+      "level": 2,
+      "tone": "process"
     }
+  ],
+  "materials": {
+    "html": "22.08.26.html",
+    "pdf": "../pdf_docs/22.08.26.pdf",
+    "tex": "../tex_docs/22.08.26.tex"
   }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}
