@@ -1,0 +1,37 @@
+name: Denis Ermolaev 30 November publication QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'students/denis_ermolaev/site/**'
+      - 'students/denis_ermolaev/publication-intents/2026-11-30.json'
+      - '.github/workflows/denis-2026-11-30-publication.yml'
+permissions:
+  contents: read
+jobs:
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Canonical dry-run and transaction
+        run: |
+          set -euo pipefail
+          INTENT=students/denis_ermolaev/publication-intents/2026-11-30.json
+          node scripts/publish-lesson.mjs denis_ermolaev 30.11.26 --intent "$INTENT" --dry-run > /tmp/denis-plan.json
+          cat /tmp/denis-plan.json
+          node -e 'const p=require("/tmp/denis-plan.json");if(!p.executable||p.reviewItems.length||p.conflicts.length||Object.keys(p.ktpChanges||{}).length||Object.keys(p.masteryChanges||{}).length)process.exit(1)'
+          node scripts/publish-lesson.mjs denis_ermolaev 30.11.26 --intent "$INTENT" > /tmp/denis-applied.json
+          cat /tmp/denis-applied.json
+          node --input-type=module -e 'import fs from "node:fs";import {execFileSync} from "node:child_process";const args=["--","students/denis_ermolaev/site"];const files=[...execFileSync("git",["diff","--name-only",...args],{encoding:"utf8"}).trim().split("\n"),...execFileSync("git",["ls-files","--others","--exclude-standard",...args],{encoding:"utf8"}).trim().split("\n")].filter(Boolean);for(const path of new Set(files))console.log("DENIS_PUBLISH_OUTPUT "+JSON.stringify({path,content:fs.readFileSync(path,"utf8")}));console.log("DENIS_PUBLISH_COUNT "+new Set(files).size)'
+      - name: Validate student and platform
+        run: |
+          node scripts/student.mjs validate denis_ermolaev
+          node scripts/student.mjs audit
+          node shared/practice/validate-configs.mjs
+          node shared/practice/audit-lesson-coverage.mjs
+          node --test shared/practice/test/*.test.mjs
+          node --test pipeline/practice/test/*.test.mjs
