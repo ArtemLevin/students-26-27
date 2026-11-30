@@ -1,0 +1,47 @@
+name: Nastya 30 November canonical publication
+on:
+  push:
+    branches:
+      - lesson/nastya-pavlova-2026-11-30
+    paths:
+      - '.github/workflows/nastya-2026-11-30-publication.yml'
+permissions:
+  contents: read
+jobs:
+  publish-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Canonical dry run and transaction
+        shell: bash
+        run: |
+          set -euo pipefail
+          INTENT=students/nastya_pavlova/publication-intents/2026-11-30.json
+          node scripts/publish-lesson.mjs nastya_pavlova 30.11.26 --intent "$INTENT" --dry-run > /tmp/nastya-plan.json
+          cat /tmp/nastya-plan.json
+          node -e 'const p=require("/tmp/nastya-plan.json");if(!p.executable||p.reviewItems.length||p.conflicts.length||Object.keys(p.ktpChanges).length||Object.keys(p.masteryChanges).length)process.exit(1)'
+          node scripts/publish-lesson.mjs nastya_pavlova 30.11.26 --intent "$INTENT" > /tmp/nastya-applied.json
+          cat /tmp/nastya-applied.json
+          node scripts/student.mjs validate nastya_pavlova
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import {execFileSync} from "node:child_process";
+            const files=[...new Set([...execFileSync("git",["diff","--name-only"],{encoding:"utf8"}).trim().split("\n"),...execFileSync("git",["ls-files","--others","--exclude-standard"],{encoding:"utf8"}).trim().split("\n")])].filter(Boolean);
+            for(const path of files){
+              if(!path.startsWith("students/nastya_pavlova/site/"))throw Error("unexpected publication path: "+path);
+              const data=fs.readFileSync(path).toString("base64");
+              for(let i=0;i<data.length;i+=3000)console.log("PUBLISH_CHUNK "+JSON.stringify({path,index:i/3000,data:data.slice(i,i+3000)}));
+            }
+            console.log("PUBLISH_FILES "+JSON.stringify(files));
+          '
+      - name: Validate practice and publication contracts
+        run: |
+          node scripts/student.mjs audit
+          node shared/practice/validate-configs.mjs
+          node shared/practice/audit-lesson-coverage.mjs
+          node --test shared/practice/test/*.test.mjs
+          node --test pipeline/practice/test/*.test.mjs
