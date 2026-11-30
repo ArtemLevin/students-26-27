@@ -87,7 +87,43 @@ try{
     if(coveredCount){
      const result=await run("(()=>{const r=document.querySelector('atlas-learning-coverage').shadowRoot;const b=r.querySelector('button[data-skill]');b.click();return {pressed:b.getAttribute('aria-pressed'),heading:r.querySelector('[data-coverage-detail] h3')?.textContent,entries:r.querySelectorAll('[data-coverage-detail] li').length}})()");
      assert.equal(result.pressed,'true');assert.ok(result.heading);assert.ok(result.entries>0);
+     const opened=await run("(()=>{const r=document.querySelector('atlas-learning-coverage').shadowRoot,b=r.querySelector('button[aria-pressed=true]'),p=r.querySelector('[data-coverage-detail]');return {id:b.dataset.skill,inline:p.parentElement===b.closest('.group')&&p===b.closest('.group').lastElementChild,expanded:b.getAttribute('aria-expanded'),controls:b.getAttribute('aria-controls'),panelId:p.id,links:[...p.querySelectorAll('a')].map(a=>a.href),count:r.querySelectorAll('[data-coverage-detail]').length}})()");
+     assert.equal(opened.inline,true);assert.equal(opened.expanded,'true');assert.equal(opened.controls,opened.panelId);assert.equal(opened.count,1);
+     const expectedLinks=model.byId.get(opened.id).entries.flatMap(entry=>{
+       if(typeof entry.href!=='string'||!entry.href||entry.href.startsWith('/')||entry.href.split('/').includes('..'))return [];
+       const site=new URL('students/'+page.split('/')[1]+'/site/',origin+'/'),url=new URL(entry.href,site);
+       if(url.origin!==site.origin||!url.pathname.startsWith(site.pathname)||!url.pathname.endsWith('.html'))return [];
+       if(entry.anchor)url.hash=entry.anchor;return [url.href];
+     });
+     assert.deepEqual(opened.links,expectedLinks,'Evidence links must retain exact source routes and fragments');
+     await run("(()=>{const r=document.querySelector('atlas-learning-coverage').shadowRoot;r.querySelector('button[aria-pressed=true]').click()})()");
+     assert.equal(await run("document.querySelector('atlas-learning-coverage').shadowRoot.querySelectorAll('[data-coverage-detail],button[aria-expanded=true]').length"),0);
+     await until("!document.querySelector('atlas-learning-coverage').shadowRoot.querySelector('.details')");
     }
+    const inline=await run("(()=>{const r=document.querySelector('atlas-learning-coverage').shadowRoot,s=r.querySelector('select');s.value='all';s.dispatchEvent(new Event('change'));const groups=[...r.querySelectorAll('.group')],a=groups[0].querySelector('[data-skill]'),b=groups[0].querySelectorAll('[data-skill]')[1],c=groups.at(-1).querySelector('[data-skill]');const valid=x=>{const p=r.querySelector('[data-coverage-detail]');return !!p&&p.parentElement===x.closest('.group')&&p===x.closest('.group').lastElementChild&&r.querySelectorAll('.details').length===1&&r.querySelectorAll('button[aria-pressed=true]').length===1&&r.querySelectorAll('button[aria-expanded=true]').length===1&&x.getAttribute('aria-controls')===p.id};a.click();const first=valid(a);b?.click();const within=!b||valid(b);c.click();const across=groups.length===1||valid(c);return {first,within,across,selected:c.dataset.skill}})()");
+    assert.equal(inline.first,true);assert.equal(inline.within,true);assert.equal(inline.across,true);
+    // Filter/search repaint retains only a still-visible selection; Escape and explicit close return focus.
+    const retain=await run("(()=>{const r=document.querySelector('atlas-learning-coverage').shadowRoot,s=r.querySelector('select');s.dispatchEvent(new Event('change'));const b=r.querySelector('button[aria-expanded=true]'),p=r.querySelector('[data-coverage-detail]');return {id:b?.dataset.skill,inline:!!p&&p.parentElement===b?.closest('.group')}})()");
+    assert.deepEqual(retain,{id:inline.selected,inline:true});
+    await run("document.querySelector('atlas-learning-coverage').shadowRoot.querySelector('.detail-close').focus()");
+    await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+    await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+    assert.equal(await run("document.querySelector('atlas-learning-coverage').shadowRoot.activeElement?.dataset.skill"),inline.selected);
+    await until("!document.querySelector('atlas-learning-coverage').shadowRoot.querySelector('.details')");
+    const closeFocus=await run("(()=>{const r=document.querySelector('atlas-learning-coverage').shadowRoot,b=r.querySelector('button[data-skill]');b.click();r.querySelector('.detail-close').click();return r.activeElement===b&&b.getAttribute('aria-expanded')==='false'})()");
+    assert.equal(closeFocus,true);
+    await until("!document.querySelector('atlas-learning-coverage').shadowRoot.querySelector('.details')");
+    const hidden=await run("(()=>{const r=document.querySelector('atlas-learning-coverage').shadowRoot,q=r.querySelector('input'),b=r.querySelector('button[data-skill]');b.click();q.value='zzzz-no-such-skill';q.dispatchEvent(new Event('input'));return {panels:r.querySelectorAll('.details').length,pressed:r.querySelectorAll('button[aria-pressed=true]').length}})()");
+    assert.deepEqual(hidden,{panels:0,pressed:0});
+    const mobileInline=await (async()=>{
+      await call('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:true});
+      // Reduced motion removes animation delays, without changing row placement.
+      await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+      try{
+        return await run("(()=>{const r=document.querySelector('atlas-learning-coverage').shadowRoot,q=r.querySelector('input');q.value='';q.dispatchEvent(new Event('input'));const b=r.querySelector('button[data-skill]');b.click();const p=r.querySelector('[data-coverage-detail]'),row=b.closest('.group'),box=p.getBoundingClientRect(),bounds=row.getBoundingClientRect(),style=getComputedStyle(p),ok=p.parentElement===row&&box.left>=bounds.left-1&&box.right<=bounds.right+1&&p.scrollWidth<=p.clientWidth+1&&style.gridColumnStart==='1';b.click();return {ok,closed:!r.querySelector('.details')}})()");
+      }finally{await call('Emulation.setEmulatedMedia',{features:[]});}
+    })();
+    assert.deepEqual(mobileInline,{ok:true,closed:true});
     const empty=await run("(()=>{const r=document.querySelector('atlas-learning-coverage').shadowRoot;const q=r.querySelector('input');q.value='zzzz-no-such-skill';q.dispatchEvent(new Event('input'));return r.querySelectorAll('button[data-skill]').length})()");
     assert.equal(empty,0);
    }
