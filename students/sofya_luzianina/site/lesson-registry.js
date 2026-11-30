@@ -1,5 +1,84 @@
 export const LESSONS=[
 {
+  "date": "2026-11-30",
+  "ktpRefs": [
+    "ktp-006",
+    "ktp-007",
+    "ktp-008",
+    "ktp-009"
+  ],
+  "href": "30.11.26.html",
+  "title": "Динамика: движение по окружности и связанные тела",
+  "navTitle": "Динамика: движение по окружности и связанные тела",
+  "navSubtitle": "София Лузянина: движение по мостам, вертикальная окружность, натяжение нити, вес и невесомость, связанные тела с трением и наклонной тягой; 10 задач высокого уровня и три интерактивные 3D-лаборатории.",
+  "summary": "София Лузянина: движение по мостам, вертикальная окружность, натяжение нити, вес и невесомость, связанные тела с трением и наклонной тягой; 10 задач высокого уровня и три интерактивные 3D-лаборатории.",
+  "topics": [
+    "Второй закон Ньютона и проекции сил",
+    "Динамика движения по выпуклому и вогнутому мостам",
+    "Вертикальное вращение и натяжение нити",
+    "Критический период и центростремительное ускорение",
+    "Динамика связанных тел с трением и наклонной тягой"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "kinematics_15",
+      "evidenceAnchor": "rotation",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "kinematics_16",
+      "evidenceAnchor": "period",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "kinematics_17",
+      "evidenceAnchor": "bridges",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "dynamics_03",
+      "evidenceAnchor": "newton",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "dynamics_05",
+      "evidenceAnchor": "pull",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "dynamics_08",
+      "evidenceAnchor": "bridges",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "dynamics_09",
+      "evidenceAnchor": "bridges",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "dynamics_11",
+      "evidenceAnchor": "blocks",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "dynamics_13",
+      "evidenceAnchor": "blocks",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "dynamics_14",
+      "evidenceAnchor": "rotation",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "30.11.26.html",
+    "pdf": "../pdf_docs/30.11.26.pdf",
+    "tex": "../tex_docs/30.11.26.tex",
+    "lab": "30.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-27",
   "ktpRefs": [
     "ktp-007",
