@@ -1088,132 +1088,497 @@ export const LESSONS=[
   }
 },
 {
-    "date": "2026-10-05",
-    "ktpRefs": [],
-    "href": "05.10.26.html",
-    "title": "Задачи на производительность",
-    "navTitle": "Задачи на производительность",
-    "summary": "Занятие Анастасии Павловой: совместная работа, производительность и время, трубы, бригады и попарные условия",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "05.10.26.html",
-      "pdf": "../pdf_docs/05.10.26.pdf",
-      "tex": "../tex_docs/05.10.26.tex",
-      "lab": "05.10.26-lab.html"
+  "date": "2026-10-05",
+  "ktpRefs": [],
+  "href": "05.10.26.html",
+  "title": "Задачи на производительность",
+  "navTitle": "Задачи на производительность",
+  "summary": "Занятие Анастасии Павловой: совместная работа, производительность и время, трубы, бригады и попарные условия",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "text_10",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Производительность и время работы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_09",
+      "evidenceAnchor": "directions",
+      "relation": "touched",
+      "label": "Совместная работа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_11",
+      "evidenceAnchor": "directions",
+      "relation": "touched",
+      "label": "Трубы и резервуары · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_12",
+      "evidenceAnchor": "teams",
+      "relation": "touched",
+      "label": "Работа с изменением производительности · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_21",
+      "evidenceAnchor": "pairs",
+      "relation": "touched",
+      "label": "Составление системы по условию · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_20",
+      "evidenceAnchor": "teams",
+      "relation": "touched",
+      "label": "Составление уравнения по условию · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_22",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Проверка ответа по смыслу задачи · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "05.10.26.html",
+    "pdf": "../pdf_docs/05.10.26.pdf",
+    "tex": "../tex_docs/05.10.26.tex",
+    "lab": "05.10.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-28",
-    "ktpRefs": [],
-    "href": "28.09.26.html",
-    "title": "Круг, вода и средняя скорость",
-    "navTitle": "Круг, вода и средняя скорость",
-    "summary": "Занятие Анастасии Павловой: движение по круговой трассе, движение по воде и средняя скорость",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "28.09.26.html",
-      "pdf": "../pdf_docs/28.09.26.pdf",
-      "tex": "../tex_docs/28.09.26.tex",
-      "lab": "28.09.26-lab.html"
+  "date": "2026-09-28",
+  "ktpRefs": [],
+  "href": "28.09.26.html",
+  "title": "Круг, вода и средняя скорость",
+  "navTitle": "Круг, вода и средняя скорость",
+  "summary": "Занятие Анастасии Павловой: движение по круговой трассе, движение по воде и средняя скорость",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "text_05",
+      "evidenceAnchor": "track",
+      "relation": "touched",
+      "label": "Движение по окружности · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_06",
+      "evidenceAnchor": "water",
+      "relation": "touched",
+      "label": "Движение по реке: собственная скорость и течение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_07",
+      "evidenceAnchor": "average",
+      "relation": "touched",
+      "label": "Средняя скорость на всём пути · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_01",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Равномерное движение: S = vt · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "app_03",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Перевод единиц измерения · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "28.09.26.html",
+    "pdf": "../pdf_docs/28.09.26.pdf",
+    "tex": "../tex_docs/28.09.26.tex",
+    "lab": "28.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-24",
-    "ktpRefs": [],
-    "href": "24.09.26.html",
-    "title": "Движение: от текста к уравнению",
-    "navTitle": "Движение: от текста к уравнению",
-    "summary": "Интерактивное занятие Анастасии Павловой: текстовые задачи на движение, таблица v–t–S, встречное движение, догонка, неодновременный старт и разворот",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "24.09.26.html",
-      "pdf": "../pdf_docs/24.09.26.pdf",
-      "tex": "../tex_docs/24.09.26.tex",
-      "lab": "24.09.26-lab.html"
+  "date": "2026-09-24",
+  "ktpRefs": [],
+  "href": "24.09.26.html",
+  "title": "Движение: от текста к уравнению",
+  "navTitle": "Движение: от текста к уравнению",
+  "summary": "Интерактивное занятие Анастасии Павловой: текстовые задачи на движение, таблица v–t–S, встречное движение, догонка, неодновременный старт и разворот",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "text_01",
+      "evidenceAnchor": "foundation",
+      "relation": "touched",
+      "label": "Равномерное движение: S = vt · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_02",
+      "evidenceAnchor": "meeting",
+      "relation": "touched",
+      "label": "Встречное движение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_03",
+      "evidenceAnchor": "catchup",
+      "relation": "touched",
+      "label": "Движение вдогонку · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_20",
+      "evidenceAnchor": "delay",
+      "relation": "touched",
+      "label": "Составление уравнения по условию · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_22",
+      "evidenceAnchor": "turnaround",
+      "relation": "touched",
+      "label": "Проверка ответа по смыслу задачи · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "24.09.26.html",
+    "pdf": "../pdf_docs/24.09.26.pdf",
+    "tex": "../tex_docs/24.09.26.tex",
+    "lab": "24.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-21",
-    "ktpRefs": [],
-    "href": "21.09.26.html",
-    "title": "Векторы на координатной плоскости",
-    "navTitle": "Векторы на координатной плоскости",
-    "summary": "Интерактивное занятие Анастасии Павловой: координаты и длина вектора, действия с векторами, скалярное произведение и косинус угла",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "21.09.26.html",
-      "pdf": "../pdf_docs/21.09.26.pdf",
-      "tex": "../tex_docs/21.09.26.tex",
-      "lab": "21.09.26-lab.html"
+  "date": "2026-09-21",
+  "ktpRefs": [],
+  "href": "21.09.26.html",
+  "title": "Векторы на координатной плоскости",
+  "navTitle": "Векторы на координатной плоскости",
+  "summary": "Интерактивное занятие Анастасии Павловой: координаты и длина вектора, действия с векторами, скалярное произведение и косинус угла",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "vec_01",
+      "evidenceAnchor": "coordinates",
+      "relation": "touched",
+      "label": "Координаты вектора · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_02",
+      "evidenceAnchor": "length",
+      "relation": "touched",
+      "label": "Длина вектора · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_03",
+      "evidenceAnchor": "length",
+      "relation": "touched",
+      "label": "Сложение векторов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_04",
+      "evidenceAnchor": "length",
+      "relation": "touched",
+      "label": "Вычитание векторов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_05",
+      "evidenceAnchor": "length",
+      "relation": "touched",
+      "label": "Умножение вектора на число · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_07",
+      "evidenceAnchor": "dot",
+      "relation": "touched",
+      "label": "Скалярное произведение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_08",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Косинус угла между векторами · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_09",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Перпендикулярность векторов · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "21.09.26.html",
+    "pdf": "../pdf_docs/21.09.26.pdf",
+    "tex": "../tex_docs/21.09.26.tex",
+    "lab": "21.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-17",
-    "ktpRefs": [],
-    "href": "17.09.26.html",
-    "title": "Графики функций: узловые точки и пересечения",
-    "navTitle": "Графики функций: узловые точки и пересечения",
-    "summary": "Интерактивное занятие Анастасии Павловой: узловые точки, восстановление формул функций и точки пересечения графиков",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "17.09.26.html",
-      "pdf": "../pdf_docs/17.09.26.pdf",
-      "tex": "../tex_docs/17.09.26.tex",
-      "lab": "17.09.26-lab.html"
+  "date": "2026-09-17",
+  "ktpRefs": [],
+  "href": "17.09.26.html",
+  "title": "Графики функций: узловые точки и пересечения",
+  "navTitle": "Графики функций: узловые точки и пересечения",
+  "summary": "Интерактивное занятие Анастасии Павловой: узловые точки, восстановление формул функций и точки пересечения графиков",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "func_01",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Линейная функция · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "func_02",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Квадратичная функция · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "func_05",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Функция y = √x · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "func_11",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Область определения функции · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "func_17",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Пересечение графиков и число решений · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "func_18",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Восстановление формулы по характерным точкам · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_20",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Система двух уравнений · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "17.09.26.html",
+    "pdf": "../pdf_docs/17.09.26.pdf",
+    "tex": "../tex_docs/17.09.26.tex",
+    "lab": "17.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-14",
-    "ktpRefs": [],
-    "href": "14.09.26.html",
-    "title": "Графики показательных функций",
-    "navTitle": "Графики показательных функций",
-    "summary": "Интерактивное занятие Анастасии Павловой: графики показательных функций, узловые точки и восстановление формулы",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "14.09.26.html",
-      "pdf": "../pdf_docs/14.09.26.pdf",
-      "tex": "../tex_docs/14.09.26.tex",
-      "lab": "14.09.26-lab.html"
+  "date": "2026-09-14",
+  "ktpRefs": [],
+  "href": "14.09.26.html",
+  "title": "Графики показательных функций",
+  "navTitle": "Графики показательных функций",
+  "summary": "Интерактивное занятие Анастасии Павловой: графики показательных функций, узловые точки и восстановление формулы",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "func_06",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Показательная функция · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "func_18",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Восстановление формулы по характерным точкам · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_02",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Нулевая степень · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "func_15",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Сдвиги графика · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_10",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Показательное уравнение приведением к одному основанию · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_10",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Корень как степень с дробным показателем · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "14.09.26.html",
+    "pdf": "../pdf_docs/14.09.26.pdf",
+    "tex": "../tex_docs/14.09.26.tex",
+    "lab": "14.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-10",
-    "ktpRefs": [],
-    "href": "10.09.26.html",
-    "title": "Прикладные задачи со степенями",
-    "navTitle": "Прикладные задачи со степенями",
-    "summary": "Анастасия Павлова — прикладные задачи со степенями, занятие 10.09.26",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "10.09.26.html",
-      "pdf": "../pdf_docs/10.09.26.pdf",
-      "tex": "../tex_docs/10.09.26.tex",
-      "lab": "10.09.26-lab.html"
+  "date": "2026-09-10",
+  "ktpRefs": [],
+  "href": "10.09.26.html",
+  "title": "Прикладные задачи со степенями",
+  "navTitle": "Прикладные задачи со степенями",
+  "summary": "Анастасия Павлова — прикладные задачи со степенями, занятие 10.09.26",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "app_02",
+      "evidenceAnchor": "model-pv",
+      "relation": "touched",
+      "label": "Выражение неизвестной величины из формулы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "app_12",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Физическая формула и ограничения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_11",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Дробный показатель степени · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_10",
+      "evidenceAnchor": "decay",
+      "relation": "touched",
+      "label": "Показательное уравнение приведением к одному основанию · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ineq_09",
+      "evidenceAnchor": "decay",
+      "relation": "touched",
+      "label": "Показательное неравенство при основании от 0 до 1 · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "app_15",
+      "evidenceAnchor": "decay",
+      "relation": "touched",
+      "label": "Проверка допустимости полученного значения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_07",
+      "evidenceAnchor": "parameter",
+      "relation": "touched",
+      "label": "Степень степени · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "10.09.26.html",
+    "pdf": "../pdf_docs/10.09.26.pdf",
+    "tex": "../tex_docs/10.09.26.tex",
+    "lab": "10.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-07",
-    "ktpRefs": [],
-    "href": "07.09.26.html",
-    "title": "Показательные уравнения",
-    "navTitle": "Показательные уравнения",
-    "summary": "Анастасия Павлова — показательные уравнения, занятие 07.09.26",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "07.09.26.html",
-      "pdf": "../pdf_docs/07.09.26.pdf",
-      "tex": "../tex_docs/07.09.26.tex"
+  "date": "2026-09-07",
+  "ktpRefs": [],
+  "href": "07.09.26.html",
+  "title": "Показательные уравнения",
+  "navTitle": "Показательные уравнения",
+  "summary": "Анастасия Павлова — показательные уравнения, занятие 07.09.26",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "eq_10",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Показательное уравнение приведением к одному основанию · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_09",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Простейшее показательное уравнение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_12",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Разложение числа и приведение к общему основанию · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_10",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Корень как степень с дробным показателем · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_07",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Степень степени · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_03",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Умножение степеней с одинаковым основанием · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "07.09.26.html",
+    "pdf": "../pdf_docs/07.09.26.pdf",
+    "tex": "../tex_docs/07.09.26.tex"
+  }
+},
   {
     "date": "2026-09-03",
     "ktpRefs": [],
