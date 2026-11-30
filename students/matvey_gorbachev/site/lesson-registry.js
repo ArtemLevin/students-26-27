@@ -900,84 +900,432 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-09-27",
-    "ktpRefs": [],
-    "href": "27.09.26.html",
-    "title": "Из текста — в математическую модель",
-    "navTitle": "Из текста — в математическую модель",
-    "summary": "Интерактивный конспект Матвея Горбачева: прикладные задачи, формулы, единицы измерения, квадратные уравнения и отбор корней.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "27.09.26.html",
-      "pdf": "../pdf_docs/27.09.26.pdf",
-      "tex": "../tex_docs/27.09.26.tex",
-      "lab": "27.09.26-lab.html"
+  "date": "2026-09-27",
+  "ktpRefs": [],
+  "href": "27.09.26.html",
+  "title": "Из текста — в математическую модель",
+  "navTitle": "Из текста — в математическую модель",
+  "summary": "Интерактивный конспект Матвея Горбачева: прикладные задачи, формулы, единицы измерения, квадратные уравнения и отбор корней.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "text_13",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Задачи на физические формулы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_15",
+      "evidenceAnchor": "route",
+      "relation": "touched",
+      "label": "Составление уравнения по тексту · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "equations_07",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Квадратные уравнения по дискриминанту · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_17",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Интерпретация ответа в условиях задачи · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_10",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Задачи на проценты · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "equations_11",
+      "evidenceAnchor": "dependence",
+      "relation": "touched",
+      "label": "Дробно-рациональные уравнения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "functions_05",
+      "evidenceAnchor": "dependence",
+      "relation": "touched",
+      "label": "Возрастание и убывание функции · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
-  {
-    "date": "2026-09-24",
-    "ktpRefs": [],
-    "href": "24.09.26.html",
-    "title": "Вектор как точное смещение",
-    "navTitle": "Вектор как точное смещение",
-    "summary": "Интерактивный конспект Матвея Горбачева: векторы на координатной плоскости, длина, операции, скалярное произведение и угол между векторами.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "24.09.26.html",
-      "pdf": "../pdf_docs/24.09.26.pdf",
-      "tex": "../tex_docs/24.09.26.tex",
-      "lab": "24.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-20",
-    "ktpRefs": [],
-    "href": "20.09.26.html",
-    "title": "Графики функций и узловые точки",
-    "navTitle": "Графики функций и узловые точки",
-    "summary": "Интерактивный конспект Матвея Горбачева: графики функций и метод узловых точек.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "20.09.26.html",
-      "pdf": "../pdf_docs/20.09.26.pdf",
-      "tex": "../tex_docs/20.09.26.tex",
-      "lab": "20.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-17",
-    "ktpRefs": [],
-    "href": "17.09.26.html",
-    "title": "Показательные уравнения и прикладные задачи",
-    "navTitle": "Показательные уравнения и прикладные задачи",
-    "summary": "Интерактивный конспект Матвея Горбачева: показательные уравнения и задачи прикладного характера.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "17.09.26.html",
-      "pdf": "../pdf_docs/17.09.26.pdf",
-      "tex": "../tex_docs/17.09.26.tex",
-      "lab": "17.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-13",
-    "ktpRefs": [],
-    "href": "13.09.26.html",
-    "title": "Алгебраическая база и степени",
-    "navTitle": "Алгебраическая база и степени",
-    "summary": "Интерактивный конспект Матвея Горбачёва: алгебраическая база, степени, корни, неравенства и исследовательский симулятор свойств степеней.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "13.09.26.html",
-      "pdf": "../pdf_docs/13.09.26.pdf",
-      "tex": "../tex_docs/13.09.26.tex"
-    }
+  ],
+  "materials": {
+    "html": "27.09.26.html",
+    "pdf": "../pdf_docs/27.09.26.pdf",
+    "tex": "../tex_docs/27.09.26.tex",
+    "lab": "27.09.26-lab.html"
   }
+},
+  {
+  "date": "2026-09-24",
+  "ktpRefs": [],
+  "href": "24.09.26.html",
+  "title": "Вектор как точное смещение",
+  "navTitle": "Вектор как точное смещение",
+  "summary": "Интерактивный конспект Матвея Горбачева: векторы на координатной плоскости, длина, операции, скалярное произведение и угол между векторами.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "vectors_06",
+      "evidenceAnchor": "coordinates",
+      "relation": "touched",
+      "label": "Вектор и его координаты · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vectors_07",
+      "evidenceAnchor": "operations",
+      "relation": "touched",
+      "label": "Длина вектора · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vectors_08",
+      "evidenceAnchor": "operations",
+      "relation": "touched",
+      "label": "Сложение и вычитание векторов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vectors_09",
+      "evidenceAnchor": "direction",
+      "relation": "touched",
+      "label": "Умножение вектора на число · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vectors_10",
+      "evidenceAnchor": "dot",
+      "relation": "touched",
+      "label": "Скалярное произведение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vectors_11",
+      "evidenceAnchor": "dot",
+      "relation": "touched",
+      "label": "Угол между векторами · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vectors_12",
+      "evidenceAnchor": "direction",
+      "relation": "touched",
+      "label": "Коллинеарность векторов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vectors_13",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Координатный метод в планиметрии · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "24.09.26.html",
+    "pdf": "../pdf_docs/24.09.26.pdf",
+    "tex": "../tex_docs/24.09.26.tex",
+    "lab": "24.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-20",
+  "ktpRefs": [],
+  "href": "20.09.26.html",
+  "title": "Графики функций и узловые точки",
+  "navTitle": "Графики функций и узловые точки",
+  "summary": "Интерактивный конспект Матвея Горбачева: графики функций и метод узловых точек.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "functions_13",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Показательная функция · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "functions_08",
+      "evidenceAnchor": "variants",
+      "relation": "touched",
+      "label": "Линейная функция и коэффициенты · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "equations_14",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Показательные уравнения с общим основанием · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "powers_06",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Нулевая степень · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "powers_07",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Отрицательная степень · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "equations_20",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Отбор корней и проверка · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "20.09.26.html",
+    "pdf": "../pdf_docs/20.09.26.pdf",
+    "tex": "../tex_docs/20.09.26.tex",
+    "lab": "20.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-17",
+  "ktpRefs": [],
+  "href": "17.09.26.html",
+  "title": "Показательные уравнения и прикладные задачи",
+  "navTitle": "Показательные уравнения и прикладные задачи",
+  "summary": "Интерактивный конспект Матвея Горбачева: показательные уравнения и задачи прикладного характера.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "equations_14",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Показательные уравнения с общим основанием · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "powers_07",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Отрицательная степень · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "powers_14",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Приведение степеней к общему основанию · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "powers_08",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Дробная степень · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "equations_20",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Отбор корней и проверка · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_13",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Задачи на физические формулы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "inequalities_12",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Показательные неравенства · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_17",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Интерпретация ответа в условиях задачи · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "17.09.26.html",
+    "pdf": "../pdf_docs/17.09.26.pdf",
+    "tex": "../tex_docs/17.09.26.tex",
+    "lab": "17.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-13",
+  "ktpRefs": [],
+  "href": "13.09.26.html",
+  "title": "Алгебраическая база и степени",
+  "navTitle": "Алгебраическая база и степени",
+  "summary": "Интерактивный конспект Матвея Горбачёва: алгебраическая база, степени, корни, неравенства и исследовательский симулятор свойств степеней.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "algebra_01",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Вынесение общего множителя · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "algebra_05",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Квадрат суммы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "algebra_06",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Квадрат разности · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "algebra_07",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Разность квадратов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "algebra_08",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Куб суммы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "algebra_09",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Куб разности · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "algebra_14",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Разложение квадратного трёхчлена по корням · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "algebra_15",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Теорема Виета · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "equations_05",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Уравнение, сводящееся к произведению · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "inequalities_02",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Квадратные неравенства · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "powers_01",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Произведение степеней с одинаковым основанием · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "powers_02",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Частное степеней с одинаковым основанием · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "powers_03",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Степень степени · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "powers_06",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Нулевая степень · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "powers_07",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Отрицательная степень · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "powers_09",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Корень как дробная степень · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "powers_14",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Приведение степеней к общему основанию · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "powers_16",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Десятичные показатели степени · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "powers_17",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Показатели, содержащие корни · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "powers_12",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Корень в знаменателе · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "13.09.26.html",
+    "pdf": "../pdf_docs/13.09.26.pdf",
+    "tex": "../tex_docs/13.09.26.tex"
+  }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}
