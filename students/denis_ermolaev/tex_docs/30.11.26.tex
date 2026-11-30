@@ -1,0 +1,321 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[margin=20mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{microtype,xcolor,tikz,tkz-euclide,booktabs,tabularx,enumitem,fancyhdr,setspace,parskip}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Тригонометрия: практикум}
+\fancyhead[R]{\small Денис Ермолаев}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\headheight}{25pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent!65}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=3pt}
+\setlist[enumerate]{label=\arabic*),leftmargin=*,itemsep=5pt,topsep=3pt}
+\newcommand{\topic}[1]{\par\vspace{5pt}{\Large\color{darkaccent}#1}\par\vspace{5pt}{\color{accent!70}\hrule height .45pt}\vspace{7pt}}
+\newcommand{\ex}[1]{\par\smallskip\textcolor{darkaccent}{\textbf{#1}}\par}
+\newcommand{\checkline}[1]{\par\noindent$\square$\enspace #1\par}
+\begin{document}
+\color{textgray}
+\onehalfspacing
+\begin{titlepage}
+\centering
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{15mm}
+{\Huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Тригонометрия\par Преобразования и вычисления\par}
+\vspace{14mm}
+{\large Практикум по профильной математике\par}
+\vfill
+{\large Денис Ермолаев\par}
+\vspace{8mm}
+{\large 30 ноября 2026 г.\par}
+\vspace{15mm}
+{Лёвин Артём Александрович\par эксклюзивно для Дениса Ермолаева\par}
+\vspace{15mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,0.8) and (4,-.8) .. (6,0) .. controls (8,.8) and (10,-.8) .. (12,0);
+\fill[darkaccent] (6,0) circle (1.3pt);
+\end{tikzpicture}
+\vspace{5mm}
+\end{titlepage}
+\setcounter{page}{1}
+\topic{1. Основное тригонометрическое тождество}
+Главная идея практикума: привести аргументы функций к общему углу и выразить неизвестные функции через известные. Начинайте с анализа структуры выражения.
+\[
+\sin^2\alpha+\cos^2\alpha=1,\qquad
+\tg\alpha=\frac{\sin\alpha}{\cos\alpha},\qquad
+\ctg\alpha=\frac{\cos\alpha}{\sin\alpha}.
+\]
+Тангенс определён при $\cos\alpha\ne0$, котангенс --- при $\sin\alpha\ne0$. При извлечении квадратного корня знак выбирается по четверти.
+\begin{center}
+\begin{tikzpicture}[scale=1.35,>=Stealth]
+\tkzDefPoint(0,0){O}\tkzDefPoint(1,0){A}
+\tkzDrawCircle[color=darkaccent,line width=.65pt](O,A)
+\draw[->,gray] (-1.35,0)--(1.48,0) node[right] {$x=\cos\alpha$};
+\draw[->,gray] (0,-1.3)--(0,1.4) node[above] {$y=\sin\alpha$};
+\node[align=center] at (.55,.53) {I\\$+,+$};
+\node[align=center] at (-.55,.53) {II\\$-,+$};
+\node[align=center] at (-.55,-.53) {III\\$-,-$};
+\node[align=center] at (.55,-.53) {IV\\$+,-$};
+\node[below right] at (1,0) {\scriptsize $0$};
+\node[above left] at (0,1) {\scriptsize $\pi/2$};
+\node[below left] at (-1,0) {\scriptsize $\pi$};
+\node[below left] at (0,-1) {\scriptsize $3\pi/2$};
+\end{tikzpicture}
+
+{\small Знаки координат $(\cos\alpha,\sin\alpha)$ в четырёх четвертях.}
+\end{center}
+\ex{Пример 1. Восстановление косинуса}
+Пусть $\sin\alpha=-\frac{24}{25}$ и $\frac{3\pi}{2}<\alpha<2\pi$.
+\begin{align*}
+\cos^2\alpha&=1-\left(-\frac{24}{25}\right)^2
+=\frac{25^2-24^2}{25^2}\\
+&=\frac{(25-24)(25+24)}{25^2}=\frac{49}{625}.
+\end{align*}
+В IV четверти косинус положителен, поэтому
+\[\cos\alpha=\frac7{25}=0,28.\]
+\checkline{При подстановке отрицательного числа поставьте скобки.}
+\checkline{Выберите знак корня по условию и четверти.}
+\clearpage
+\topic{2. Формулы суммы и разности}
+Запомните пары формул и различие знаков в них:
+\begin{align*}
+\sin(\alpha\pm\beta)&=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta,\\
+\cos(\alpha\pm\beta)&=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta,\\
+\tg(\alpha\pm\beta)&=\frac{\tg\alpha\pm\tg\beta}{1\mp\tg\alpha\tg\beta}.
+\end{align*}
+Последняя запись применима, если оба тангенса справа определены и знаменатель отличен от нуля. Для углов, кратных $\pi/2$, удобно использовать формулы приведения. При добавлении $\pi/4$ полезна формула суммы, поскольку $\tg(\pi/4)=1$.
+\ex{Пример 2. Тангенс суммы}
+Найдите $\tg(\alpha+\frac\pi4)$, если $\sin\alpha=-\frac{15}{17}$, $\frac{3\pi}{2}<\alpha<2\pi$.
+\begin{align*}
+\cos\alpha&=\sqrt{1-\frac{225}{289}}=\frac8{17},\\
+\tg\alpha&=\frac{-15/17}{8/17}=-\frac{15}{8},\\
+\tg\left(\alpha+\frac\pi4\right)&=\frac{\tg\alpha+1}{1-\tg\alpha}
+=\frac{-15/8+1}{1+15/8}=-\frac7{23}.
+\end{align*}
+Знаменатель $1+15/8=23/8\ne0$, поэтому преобразование допустимо.
+\ex{Опорные табличные значения}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{c c c c c c}
+\toprule
+Угол & $0$ & $\pi/6$ & $\pi/4$ & $\pi/3$ & $\pi/2$\\
+\midrule
+$\sin$ & $0$ & $1/2$ & $\sqrt2/2$ & $\sqrt3/2$ & $1$\\
+$\cos$ & $1$ & $\sqrt3/2$ & $\sqrt2/2$ & $1/2$ & $0$\\
+$\tg$ & $0$ & $\sqrt3/3$ & $1$ & $\sqrt3$ & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+\checkline{При сумме углов проверьте, какой знак стоит в формуле.}
+\clearpage
+\topic{3. Формулы приведения}
+Для аргумента вида $k\pi/2\pm\alpha$ сначала определите знак исходной функции (временно считая $0<\alpha<\pi/2$). При чётном $k$ название функции сохраняется; при нечётном меняется: синус на косинус, косинус на синус. Полученное тождество справедливо для всех допустимых $\alpha$.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{c c c}
+\toprule
+Аргумент & Синус & Косинус\\
+\midrule
+$-\alpha$ & $-\sin\alpha$ & $\cos\alpha$\\
+$\pi/2-\alpha$ & $\cos\alpha$ & $\sin\alpha$\\
+$\pi/2+\alpha$ & $\cos\alpha$ & $-\sin\alpha$\\
+$\pi-\alpha$ & $\sin\alpha$ & $-\cos\alpha$\\
+$\pi+\alpha$ & $-\sin\alpha$ & $-\cos\alpha$\\
+$3\pi/2+\alpha$ & $-\cos\alpha$ & $\sin\alpha$\\
+$2\pi-\alpha$ & $-\sin\alpha$ & $\cos\alpha$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Период синуса и косинуса равен $2\pi$ ($360^\circ$), поэтому целые обороты можно отбросить.
+\ex{Пример 3. Сведение к основному тождеству}
+\[\frac{23}{\sin^2 56^\circ+\sin^2 146^\circ}
+=\frac{23}{\sin^2 56^\circ+\cos^2 56^\circ}=23,\]
+так как $146^\circ=90^\circ+56^\circ$. Знаменатель равен 1.
+\ex{Пример 4. Знак под квадратом}
+\[\cos^2(180^\circ-17^\circ)=(-\cos17^\circ)^2=\cos^2 17^\circ.\]
+Знак исчезает при возведении в квадрат: $(-u)^2=u^2$. Поэтому
+\[\frac{42}{\sin^2 17^\circ+\sin^2 107^\circ+\cos^2 163^\circ+\sin^2 197^\circ}
+=\frac{42}{2(\sin^2 17^\circ+\cos^2 17^\circ)}=21.\]
+\clearpage
+\topic{4. Приведение дробей к одному углу}
+Разбирайте каждую тригонометрическую функцию отдельно, затем подставляйте результаты в исходную дробь. Так легче обнаружить ошибку в знаке.
+\ex{Пример 5. Сокращение общего множителя}
+Вычислите
+\[\frac{2\sin(\alpha-3\pi)-\cos(-\pi/2+\alpha)}{5\sin(\alpha-\pi)}.\]
+Область допустимых значений: $\sin(\alpha-\pi)\ne0$, то есть $\sin\alpha\ne0$ ($\alpha\ne\pi k$, $k\in\mathbb Z$).
+
+Выполним приведение по частям:
+\begin{align*}
+\sin(\alpha-3\pi)&=\sin(\alpha-\pi)=-\sin\alpha,\\
+\cos(-\pi/2+\alpha)&=\cos(\pi/2-\alpha)=\sin\alpha,\\
+\sin(\alpha-\pi)&=-\sin\alpha.
+\end{align*}
+Подставляем, приводим подобные и сокращаем общий множитель:
+\[\frac{-2\sin\alpha-\sin\alpha}{-5\sin\alpha}
+=\frac{-3\sin\alpha}{-5\sin\alpha}=\frac35=0,6.\]
+\ex{Самопроверка при работе с дробями}
+\checkline{Запишите ограничение исходного знаменателя.}
+\checkline{Учитывайте знак каждой функции до возведения в степень.}
+\checkline{Сокращайте общий множитель числителя и знаменателя целиком.}
+\checkline{Сохраняйте числовые коэффициенты после сокращения.}
+\checkline{Сохраняйте исходные ограничения после упрощения.}
+\topic{5. Формулы двойного угла}
+\begin{align*}
+\sin 2\alpha&=2\sin\alpha\cos\alpha,\\
+\cos 2\alpha&=\cos^2\alpha-\sin^2\alpha\\
+&=2\cos^2\alpha-1=1-2\sin^2\alpha.
+\end{align*}
+Все три формы косинуса двойного угла равносильны. Выбирайте форму, содержащую известную функцию.
+\clearpage
+\topic{6. Сворачивание формул двойного угла}
+Если аргументы одинаковы и видна структура формулы двойного угла, можно получить одну функцию с удвоенным аргументом.
+\ex{Пример 6. Разность квадратов}
+\begin{align*}
+&\sqrt{50}\cos^2\frac{3\pi}{8}-\sqrt{50}\sin^2\frac{3\pi}{8}\\
+&=\sqrt{50}\left(\cos^2\frac{3\pi}{8}-\sin^2\frac{3\pi}{8}\right)\\
+&=\sqrt{50}\cos\frac{3\pi}{4}
+=\sqrt{50}\left(-\frac{\sqrt2}{2}\right)=-5.
+\end{align*}
+Здесь $\cos(3\pi/4)=\cos(\pi-\pi/4)=-\sqrt2/2$.
+\ex{Пример 7. Как получить недостающий коэффициент 2}
+При любом числе $c$ справедливо
+\[c\sin x\cos x=\frac c2\,(2\sin x\cos x)=\frac c2\sin 2x.\]
+Рассмотрим выражение с урока, обозначив $x=7\pi/8$:
+\begin{align*}
+&\sqrt{32}\cos^2 x-\sqrt{32}\sin^2 x-\sqrt{72}\sin x\cos x\\
+&=\sqrt8\bigl(2(\cos^2x-\sin^2x)-3\sin x\cos x\bigr)\\
+&=\sqrt8\left(2\cos 2x-\frac32\sin 2x\right)\\
+&=\sqrt8\left(2\cdot\frac{\sqrt2}{2}-\frac32\cdot\left(-\frac{\sqrt2}{2}\right)\right)=7.
+\end{align*}
+Значения получены из $2x=7\pi/4=2\pi-\pi/4$.
+\checkline{Вынесите общий числовой множитель, если это упрощает структуру.}
+\checkline{При сворачивании формулы удвойте аргумент.}
+\checkline{Если коэффициент отличается от 2, умножьте и разделите на 2.}
+\clearpage
+\topic{7. Разворачивание формул: от большого угла к меньшему}
+Если аргументы отличаются в два или четыре раза, последовательно раскрывайте функции с большими углами.
+\ex{Пример 8. Одно применение формулы}
+Найдите $\frac{2\sin4\alpha}{5\cos2\alpha}$, если $\sin2\alpha=-0,7$.
+Поскольку $\cos^2 2\alpha=1-0,49=0,51>0$, знаменатель отличен от нуля.
+\[\frac{2\sin4\alpha}{5\cos2\alpha}
+=\frac{2\cdot2\sin2\alpha\cos2\alpha}{5\cos2\alpha}
+=\frac45\sin2\alpha=\frac45\cdot(-0,7)=-0,56.\]
+\ex{Пример 9. Каскад формул двойного угла}
+Найдите $\frac{5\sin8\alpha}{4\cos2\alpha}$, если $\sin2\alpha=-0,6$.
+\begin{align*}
+\frac{5\sin8\alpha}{4\cos2\alpha}
+&=\frac{10\sin4\alpha\cos4\alpha}{4\cos2\alpha}\\
+&=\frac{20\sin2\alpha\cos2\alpha\cos4\alpha}{4\cos2\alpha}\\
+&=5\sin2\alpha\cos4\alpha\\
+&=5\sin2\alpha(1-2\sin^2 2\alpha).
+\end{align*}
+Сокращение допустимо: $\cos^2 2\alpha=1-0,36=0,64>0$.
+\[5\cdot(-0,6)\cdot(1-2\cdot0,36)=-0,84.\]
+\ex{Как избежать типичных ошибок}
+\begin{itemize}
+\item $\sin4\alpha=2\sin2\alpha\cos2\alpha$; оба аргумента справа равны $2\alpha$.
+\item $\cos4\alpha=1-2\sin^2 2\alpha$; следите за степенью и аргументом.
+\item После сокращения тригонометрических множителей пересчитайте оставшиеся числовые коэффициенты.
+\end{itemize}
+\clearpage
+\topic{Алгоритм: выбор преобразования}
+\vfill
+\begin{center}
+\begin{tikzpicture}[>=Stealth, node distance=8mm, every node/.style={font=\small},
+act/.style={draw=accent!75,rounded corners=2pt,text width=5.1cm,align=center,inner sep=6pt},
+side/.style={act,text width=3.7cm},
+term/.style={draw=darkaccent,ellipse,align=center,inner sep=6pt},
+choice/.style={draw=darkaccent,diamond,aspect=2.35,align=center,text width=3.0cm,inner sep=1pt},
+arr/.style={->,draw=darkaccent,line width=.65pt}]
+\node[term] (start) {Начало};
+\node[act,below=of start] (domain) {Записать ОДЗ.\\Отметить данные};
+\node[choice,below=of domain] (same) {Аргументы\\совпадают?};
+\node[side,right=10mm of same] (change) {Приведение, сумма\\или двойной угол};
+\node[act,below=of same] (reduce) {Упростить: тождество,\\сокращение, сворачивание};
+\node[choice,below=of reduce] (known) {Достаточно\\данных?};
+\node[side,right=10mm of known] (express) {Выразить функцию\\через известную};
+\node[act,below=of known] (value) {Подставить значения.\\Проверить знак, ОДЗ и счёт};
+\node[term,below=of value] (end) {Ответ};
+\draw[arr] (start)--(domain);\draw[arr] (domain)--(same);
+\draw[arr] (same)--node[left]{да}(reduce);
+\draw[arr] (same)--node[above]{нет}(change);
+\draw[arr] (change.north) |- ([yshift=4mm]same.north) -- (same.north);
+\draw[arr] (reduce)--(known);
+\draw[arr] (known)--node[left]{да}(value);
+\draw[arr] (known)--node[above]{нет}(express);
+\draw[arr] (express.north) |- ([yshift=4mm]known.north) -- (known.north);
+\draw[arr] (value)--(end);
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\topic{Тренировочный блок}
+Выполните 10 заданий. Записывайте преобразования по шагам и проверяйте знаменатели. Все углы без значка градуса заданы в радианах.
+\ex{Базовый уровень}
+\begin{enumerate}
+\item Найдите $\cos\alpha$, если $\sin\alpha=-\frac{12}{13}$, $\alpha\in(3\pi/2;2\pi)$.
+\item Найдите $\tg\alpha$, если $\cos\alpha=-\frac8{17}$, $\alpha\in(\pi;3\pi/2)$.
+\item Вычислите $\displaystyle\frac{19}{\sin^2 31^\circ+\sin^2 121^\circ}$.
+\item Вычислите $\displaystyle\frac{36}{\sin^2 23^\circ+\sin^2 113^\circ+\cos^2 157^\circ+\sin^2 203^\circ}$.
+\end{enumerate}
+\ex{Уровень выше среднего}
+\begin{enumerate}[start=5]
+\item Упростите $\displaystyle\frac{3\sin(\alpha-5\pi)-2\cos(\pi/2-\alpha)}{4\sin(\alpha+\pi)}$. Укажите ОДЗ.
+\item Найдите $\tg(\alpha+\pi/4)$, если $\sin\alpha=-\frac8{17}$, $\alpha\in(3\pi/2;2\pi)$.
+\item Вычислите $\sqrt{98}\left(\cos^2\frac{5\pi}{8}-\sin^2\frac{5\pi}{8}\right)$.
+\item Вычислите $\sqrt{18}\cos^2\frac\pi8-\sqrt{18}\sin^2\frac\pi8-\sqrt8\sin\frac\pi8\cos\frac\pi8$.
+\item Найдите $\displaystyle\frac{3\sin4\alpha}{5\cos2\alpha}$, если $\sin2\alpha=-0,5$.
+\end{enumerate}
+\ex{Повышенный уровень}
+\begin{enumerate}[start=10]
+\item Найдите $\displaystyle\frac{7\sin8\alpha}{4\cos2\alpha}$, если $\sin2\alpha=-0,8$.
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{c X}
+\toprule
+№ & Ответ\\
+\midrule
+1 & $5/13$\\
+2 & $15/8$\\
+3 & $19$\\
+4 & $18$\\
+5 & $5/4$ при $\alpha\ne\pi k$, $k\in\mathbb Z$\\
+6 & $7/23$\\
+7 & $-7$\\
+8 & $2$\\
+9 & $-0,6$\\
+10 & $1,568$ ($196/125$)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\topic{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{.37\linewidth} X@{}}
+\toprule
+Сигнал в задаче & Полезное действие\\
+\midrule
+Известна одна функция & Основное тождество и знак по четверти.\\
+Сдвиг на $k\pi/2$ & Формулы приведения.\\
+Сдвиг на $\pi/4$ & Формула суммы или разности.\\
+Разность квадратов & Свернуть в косинус двойного угла.\\
+Произведение $\sin x\cos x$ & Выделить коэффициент 2 и свернуть в синус.\\
+Аргументы $2\alpha,4\alpha,8\alpha$ & Раскрывать больший угол последовательно.\\
+Дробь & Проверить ОДЗ и числовые множители.\\
+\bottomrule
+\end{tabularx}
+\end{document}
