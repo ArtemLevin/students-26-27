@@ -247,67 +247,358 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-09-29",
-    "ktpRefs": [],
-    "href": "29.09.26.html",
-    "title": "Шины, проценты и интервалы",
-    "navTitle": "Шины, проценты и интервалы",
-    "summary": "София Хоменко: маркировка автомобильных шин, диаметр колеса, проценты, пробег и повторение метода интервалов для ОГЭ.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "29.09.26.html",
-      "pdf": "../pdf_docs/29.09.26.pdf",
-      "tex": "../tex_docs/29.09.26.tex"
+  "date": "2026-09-29",
+  "ktpRefs": [],
+  "href": "29.09.26.html",
+  "title": "Шины, проценты и интервалы",
+  "navTitle": "Шины, проценты и интервалы",
+  "summary": "София Хоменко: маркировка автомобильных шин, диаметр колеса, проценты, пробег и повторение метода интервалов для ОГЭ.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_01_10",
+      "evidenceAnchor": "marking",
+      "relation": "touched",
+      "label": "Работать со схемой шин и маркировкой · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_02_09",
+      "evidenceAnchor": "diameter",
+      "relation": "touched",
+      "label": "Читать размеры автомобильной шины · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_04_04",
+      "evidenceAnchor": "marking",
+      "relation": "touched",
+      "label": "Вычислить долю от величины · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_04_11",
+      "evidenceAnchor": "marking",
+      "relation": "touched",
+      "label": "Перевести единицы перед подстановкой · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_04_03",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Вычислить процент изменения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_04_08",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Использовать формулу длины окружности · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_13_07",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Найти граничные точки квадратного неравенства · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_13_08",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Решить квадратное неравенство методом интервалов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_13_10",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Учесть включение и исключение корней · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
-  {
-    "date": "2026-09-22",
-    "ktpRefs": [],
-    "href": "22.09.26.html",
-    "title": "Алгебра и метод интервалов",
-    "navTitle": "Алгебра и метод интервалов",
-    "summary": "София Хоменко: алгебраическое повторение, системы и метод интервалов для ОГЭ.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "22.09.26.html",
-      "pdf": "../pdf_docs/22.09.26.pdf",
-      "tex": "../tex_docs/22.09.26.tex"
-    }
-  },
-  {
-    "date": "2026-09-15",
-    "ktpRefs": [],
-    "href": "15.09.26.html",
-    "title": "Тригонометрия и алгебраический минимум",
-    "navTitle": "Тригонометрия и алгебраический минимум",
-    "summary": "София Хоменко: тригонометрия, формулы приведения и алгебраический минимум для ОГЭ.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "15.09.26.html",
-      "pdf": "../pdf_docs/15.09.26.pdf",
-      "tex": "../tex_docs/15.09.26.tex",
-      "lab": "15.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-08",
-    "ktpRefs": [],
-    "href": "08.09.26.html",
-    "title": "Дроби, числовая прямая и сравнение чисел",
-    "navTitle": "Дроби, числовая прямая и сравнение чисел",
-    "summary": "Интерактивное занятие Софии Хоменко: дроби, числовая прямая и сравнение чисел. 08.09.26.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "08.09.26.html",
-      "pdf": "../pdf_docs/08.09.26.pdf",
-      "tex": "../tex_docs/08.09.26.tex",
-      "lab": "08.09.26-lab.html"
-    }
+  ],
+  "materials": {
+    "html": "29.09.26.html",
+    "pdf": "../pdf_docs/29.09.26.pdf",
+    "tex": "../tex_docs/29.09.26.tex"
   }
+},
+  {
+  "date": "2026-09-22",
+  "ktpRefs": [],
+  "href": "22.09.26.html",
+  "title": "Алгебра и метод интервалов",
+  "navTitle": "Алгебра и метод интервалов",
+  "summary": "София Хоменко: алгебраическое повторение, системы и метод интервалов для ОГЭ.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_09_07",
+      "evidenceAnchor": "foundation",
+      "relation": "touched",
+      "label": "Решить квадратное уравнение по дискриминанту · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_09_05",
+      "evidenceAnchor": "foundation",
+      "relation": "touched",
+      "label": "Решить уравнение вида произведение равно нулю · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_13_02",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Изменить знак неравенства при делении на отрицательное · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_13_04",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Записать ответ линейного неравенства промежутком · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_13_06",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Найти пересечение промежутков · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_20_08",
+      "evidenceAnchor": "systems",
+      "relation": "touched",
+      "label": "Решить систему двух уравнений подстановкой · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_08_09",
+      "evidenceAnchor": "rational",
+      "relation": "touched",
+      "label": "Сократить алгебраическую дробь · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_09_11",
+      "evidenceAnchor": "rational",
+      "relation": "touched",
+      "label": "Установить ОДЗ рационального уравнения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_09_10",
+      "evidenceAnchor": "rational",
+      "relation": "touched",
+      "label": "Решить рациональное уравнение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_12_01",
+      "evidenceAnchor": "formula",
+      "relation": "touched",
+      "label": "Подставить значения в алгебраическую формулу · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_12_02",
+      "evidenceAnchor": "formula",
+      "relation": "touched",
+      "label": "Выразить неизвестную величину из формулы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_13_08",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Решить квадратное неравенство методом интервалов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_13_09",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Определить знаки на интервалах · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "22.09.26.html",
+    "pdf": "../pdf_docs/22.09.26.pdf",
+    "tex": "../tex_docs/22.09.26.tex"
+  }
+},
+  {
+  "date": "2026-09-15",
+  "ktpRefs": [],
+  "href": "15.09.26.html",
+  "title": "Тригонометрия и алгебраический минимум",
+  "navTitle": "Тригонометрия и алгебраический минимум",
+  "summary": "София Хоменко: тригонометрия, формулы приведения и алгебраический минимум для ОГЭ.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_15_05",
+      "evidenceAnchor": "triangle",
+      "relation": "touched",
+      "label": "Использовать синус острого угла · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_15_06",
+      "evidenceAnchor": "triangle",
+      "relation": "touched",
+      "label": "Использовать косинус острого угла · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_15_07",
+      "evidenceAnchor": "triangle",
+      "relation": "touched",
+      "label": "Использовать тангенс острого угла · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_15_03",
+      "evidenceAnchor": "triangle",
+      "relation": "touched",
+      "label": "Применить теорему Пифагора · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_15_02",
+      "evidenceAnchor": "triangle",
+      "relation": "touched",
+      "label": "Распознавать равнобедренный треугольник и его свойства · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_09_07",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Решить квадратное уравнение по дискриминанту · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_08_04",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Вынести общий множитель · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_08_08",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Применить разность квадратов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_08_07",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Применить квадрат разности · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_08_10",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Найти область допустимых значений дроби · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "15.09.26.html",
+    "pdf": "../pdf_docs/15.09.26.pdf",
+    "tex": "../tex_docs/15.09.26.tex",
+    "lab": "15.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-08",
+  "ktpRefs": [],
+  "href": "08.09.26.html",
+  "title": "Дроби, числовая прямая и сравнение чисел",
+  "navTitle": "Дроби, числовая прямая и сравнение чисел",
+  "summary": "Интерактивное занятие Софии Хоменко: дроби, числовая прямая и сравнение чисел. 08.09.26.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_06_02",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Сложение и вычитание обыкновенных дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_06_03",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Умножение и деление обыкновенных дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_06_04",
+      "evidenceAnchor": "decimals",
+      "relation": "touched",
+      "label": "Действия с десятичными дробями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_06_05",
+      "evidenceAnchor": "decimals",
+      "relation": "touched",
+      "label": "Переход между дробью, десятичной записью и процентами · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_07_08",
+      "evidenceAnchor": "line",
+      "relation": "touched",
+      "label": "Использовать модуль как расстояние до нуля · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_07_10",
+      "evidenceAnchor": "line",
+      "relation": "touched",
+      "label": "Прочитать координаты отмеченных точек · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_07_05",
+      "evidenceAnchor": "compare",
+      "relation": "touched",
+      "label": "Оценить квадратный корень между целыми · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_07_07",
+      "evidenceAnchor": "compare",
+      "relation": "touched",
+      "label": "Сравнить число и квадратный корень · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_07_11",
+      "evidenceAnchor": "compare",
+      "relation": "touched",
+      "label": "Расположить числа в порядке возрастания · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "08.09.26.html",
+    "pdf": "../pdf_docs/08.09.26.pdf",
+    "tex": "../tex_docs/08.09.26.tex",
+    "lab": "08.09.26-lab.html"
+  }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}

@@ -580,65 +580,349 @@ export const LESSONS=[
     "materials": {"html":"03.10.26.html","pdf":"../pdf_docs/03.10.26.pdf","tex":"../tex_docs/03.10.26.tex"}
   },
   {
-    "date": "2026-09-27",
-    "ktpRefs": [],
-    "href": "27.09.26.html",
-    "title": "Сначала множители",
-    "navTitle": "Сначала множители",
-    "summary": "Екатерина Скелли · алгебраические дроби · разложение на множители и сокращение · 27.09.2026",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "27.09.26.html",
-      "pdf": "../pdf_docs/27.09.26.pdf",
-      "tex": "../tex_docs/27.09.26.tex"
+  "date": "2026-09-27",
+  "ktpRefs": [],
+  "href": "27.09.26.html",
+  "title": "Сначала множители",
+  "navTitle": "Сначала множители",
+  "summary": "Екатерина Скелли · алгебраические дроби · разложение на множители и сокращение · 27.09.2026",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "alg_fractions_01",
+      "evidenceAnchor": "cancel",
+      "relation": "touched",
+      "label": "ОДЗ алгебраической дроби · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "alg_fractions_03",
+      "evidenceAnchor": "cancel",
+      "relation": "touched",
+      "label": "Сокращение алгебраических дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "alg_fractions_07",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Умножение алгебраических дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "alg_fractions_10",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Преобразование рационального выражения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "alg_fractions_11",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Цепочка преобразований с несколькими действиями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "alg_fractions_12",
+      "evidenceAnchor": "cancel",
+      "relation": "touched",
+      "label": "Контроль ОДЗ после сокращения · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
-  {
-    "date": "2026-09-26",
-    "ktpRefs": [],
-    "href": "26.09.26.html",
-    "title": "Увидеть конструкцию",
-    "navTitle": "Увидеть конструкцию",
-    "summary": "Екатерина Скелли · МЦКО · геометрия и статистика · 26.09.2026",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "26.09.26.html",
-      "pdf": "../pdf_docs/26.09.26.pdf",
-      "lab": "26.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-19",
-    "ktpRefs": [],
-    "href": "19.09.26.html",
-    "title": "Геометрия, статистика и вероятность",
-    "navTitle": "Геометрия, статистика и вероятность",
-    "summary": "Екатерина Скелли · геометрия треугольника, статистика и вероятность · 19.09.2026",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "19.09.26.html",
-      "pdf": "../pdf_docs/19.09.26.pdf",
-      "lab": "19.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-13",
-    "ktpRefs": [],
-    "href": "13.09.26.html",
-    "title": "Углы, треугольники и признаки равенства",
-    "navTitle": "Углы, треугольники и признаки равенства",
-    "summary": "Екатерина · углы, треугольники и признаки равенства · подготовка к МЦКО · 13.09.2026",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "13.09.26.html",
-      "pdf": "../pdf_docs/13.09.26.pdf",
-      "lab": "13.09.26-lab.html"
-    }
+  ],
+  "materials": {
+    "html": "27.09.26.html",
+    "pdf": "../pdf_docs/27.09.26.pdf",
+    "tex": "../tex_docs/27.09.26.tex"
   }
+},
+  {
+  "date": "2026-09-26",
+  "ktpRefs": [],
+  "href": "26.09.26.html",
+  "title": "Увидеть конструкцию",
+  "navTitle": "Увидеть конструкцию",
+  "summary": "Екатерина Скелли · МЦКО · геометрия и статистика · 26.09.2026",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "foundation_08",
+      "evidenceAnchor": "triangles",
+      "relation": "touched",
+      "label": "Свойства равнобедренного треугольника · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_02",
+      "evidenceAnchor": "angles",
+      "relation": "touched",
+      "label": "Смежные углы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_03",
+      "evidenceAnchor": "angles",
+      "relation": "touched",
+      "label": "Накрест лежащие углы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_04",
+      "evidenceAnchor": "angles",
+      "relation": "touched",
+      "label": "Соответственные углы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_05",
+      "evidenceAnchor": "angles",
+      "relation": "touched",
+      "label": "Односторонние углы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "geo_circle_01",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Центральный угол · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "geo_circle_02",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Вписанный угол · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "geo_circle_03",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Связь вписанного и центрального углов · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "26.09.26.html",
+    "pdf": "../pdf_docs/26.09.26.pdf",
+    "lab": "26.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-19",
+  "ktpRefs": [],
+  "href": "19.09.26.html",
+  "title": "Геометрия, статистика и вероятность",
+  "navTitle": "Геометрия, статистика и вероятность",
+  "summary": "Екатерина Скелли · геометрия треугольника, статистика и вероятность · 19.09.2026",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "foundation_06",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Сумма углов треугольника · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_07",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Внешний угол треугольника · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_08",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Свойства равнобедренного треугольника · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "geo_pythagoras_01",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Формулировка теоремы Пифагора · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_09",
+      "evidenceAnchor": "methods",
+      "relation": "touched",
+      "label": "Первый признак равенства треугольников · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_10",
+      "evidenceAnchor": "methods",
+      "relation": "touched",
+      "label": "Второй признак равенства треугольников · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_11",
+      "evidenceAnchor": "methods",
+      "relation": "touched",
+      "label": "Третий признак равенства треугольников · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "stat_data_01",
+      "evidenceAnchor": "stats",
+      "relation": "touched",
+      "label": "Чтение таблицы данных · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "stat_data_03",
+      "evidenceAnchor": "stats",
+      "relation": "touched",
+      "label": "Чтение круговой диаграммы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "prob_basic_03",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Пространство элементарных событий · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "prob_basic_05",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Благоприятные исходы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "prob_basic_06",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Равновозможные исходы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "prob_basic_07",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Классическая формула вероятности · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "prob_events_02",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Вероятность противоположного события · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "19.09.26.html",
+    "pdf": "../pdf_docs/19.09.26.pdf",
+    "lab": "19.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-13",
+  "ktpRefs": [],
+  "href": "13.09.26.html",
+  "title": "Углы, треугольники и признаки равенства",
+  "navTitle": "Углы, треугольники и признаки равенства",
+  "summary": "Екатерина · углы, треугольники и признаки равенства · подготовка к МЦКО · 13.09.2026",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "foundation_01",
+      "evidenceAnchor": "angles",
+      "relation": "touched",
+      "label": "Вертикальные углы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_02",
+      "evidenceAnchor": "angles",
+      "relation": "touched",
+      "label": "Смежные углы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_03",
+      "evidenceAnchor": "angles",
+      "relation": "touched",
+      "label": "Накрест лежащие углы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_04",
+      "evidenceAnchor": "angles",
+      "relation": "touched",
+      "label": "Соответственные углы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_05",
+      "evidenceAnchor": "angles",
+      "relation": "touched",
+      "label": "Односторонние углы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_06",
+      "evidenceAnchor": "triangles",
+      "relation": "touched",
+      "label": "Сумма углов треугольника · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_08",
+      "evidenceAnchor": "triangles",
+      "relation": "touched",
+      "label": "Свойства равнобедренного треугольника · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_09",
+      "evidenceAnchor": "criteria",
+      "relation": "touched",
+      "label": "Первый признак равенства треугольников · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_10",
+      "evidenceAnchor": "criteria",
+      "relation": "touched",
+      "label": "Второй признак равенства треугольников · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_11",
+      "evidenceAnchor": "proofs",
+      "relation": "touched",
+      "label": "Третий признак равенства треугольников · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_12",
+      "evidenceAnchor": "proofs",
+      "relation": "touched",
+      "label": "Соответствие элементов равных треугольников · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "geo_quads_03",
+      "evidenceAnchor": "proofs",
+      "relation": "touched",
+      "label": "Свойства сторон параллелограмма · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "13.09.26.html",
+    "pdf": "../pdf_docs/13.09.26.pdf",
+    "lab": "13.09.26-lab.html"
+  }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}

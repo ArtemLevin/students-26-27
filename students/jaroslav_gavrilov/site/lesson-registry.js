@@ -937,67 +937,232 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-09-28",
-    "ktpRefs": [],
-    "href": "28.09.26.html",
-    "title": "Тригонометри&shy;ческие функции",
-    "navTitle": "Тригонометри&shy;ческие функции",
-    "summary": "Интерактивный конспект Ярослава Гаврилова: периодичность тригонометрических функций, области значений, графики, неравенства и отбор корней.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "28.09.26.html",
-      "pdf": "../pdf_docs/28.09.26.pdf",
-      "tex": "../tex_docs/28.09.26.tex"
+  "date": "2026-09-28",
+  "ktpRefs": [],
+  "href": "28.09.26.html",
+  "title": "Тригонометри&shy;ческие функции",
+  "navTitle": "Тригонометри&shy;ческие функции",
+  "summary": "Интерактивный конспект Ярослава Гаврилова: периодичность тригонометрических функций, области значений, графики, неравенства и отбор корней.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ege12_06",
+      "evidenceAnchor": "period",
+      "relation": "touched",
+      "label": "Периодичность функции · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege12_01",
+      "evidenceAnchor": "range",
+      "relation": "touched",
+      "label": "Область определения функции · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege12_02",
+      "evidenceAnchor": "range",
+      "relation": "touched",
+      "label": "Множество значений функции · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege12_14",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Тригонометрические графики · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege12_15",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Преобразования графиков y=f(x)+a · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege12_17",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Растяжения и отражения графиков · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_14",
+      "evidenceAnchor": "selection",
+      "relation": "touched",
+      "label": "Отбор корней на отрезке · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
-  {
-    "date": "2026-09-24",
-    "ktpRefs": [],
-    "href": "24.09.26.html",
-    "title": "Увидеть структуру уравнения",
-    "navTitle": "Увидеть структуру уравнения",
-    "summary": "Интерактивный конспект Ярослава Гаврилова: тригонометрические уравнения, вынесение общего множителя, группировка, однородные уравнения первой степени и отбор корней.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "24.09.26.html",
-      "pdf": "../pdf_docs/24.09.26.pdf",
-      "tex": "../tex_docs/24.09.26.tex",
-      "lab": "24.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-21",
-    "ktpRefs": [],
-    "href": "21.09.26.html",
-    "title": "Формулы как инструмент решения",
-    "navTitle": "Формулы как инструмент решения",
-    "summary": "Интерактивный конспект Ярослава Гаврилова: тригонометрические формулы и приведение уравнений к одной функции и одному аргументу.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "21.09.26.html",
-      "pdf": "../pdf_docs/21.09.26.pdf",
-      "tex": "../tex_docs/21.09.26.tex"
-    }
-  },
-  {
-    "date": "2026-09-19",
-    "ktpRefs": [],
-    "href": "19.09.26.html",
-    "title": "Тригонометрические уравнения",
-    "navTitle": "Тригонометрические уравнения",
-    "summary": "Тригонометрические уравнения: персональный материал Ярослава Гаврилова, 19.09.2026.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "19.09.26.html",
-      "pdf": "../pdf_docs/19.09.26.pdf",
-      "tex": "../tex_docs/19.09.26.tex",
-      "lab": "19.09.26-lab.html"
-    }
+  ],
+  "materials": {
+    "html": "28.09.26.html",
+    "pdf": "../pdf_docs/28.09.26.pdf",
+    "tex": "../tex_docs/28.09.26.tex"
   }
+},
+  {
+  "date": "2026-09-24",
+  "ktpRefs": [],
+  "href": "24.09.26.html",
+  "title": "Увидеть структуру уравнения",
+  "navTitle": "Увидеть структуру уравнения",
+  "summary": "Интерактивный конспект Ярослава Гаврилова: тригонометрические уравнения, вынесение общего множителя, группировка, однородные уравнения первой степени и отбор корней.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ege14_04",
+      "evidenceAnchor": "factor",
+      "relation": "touched",
+      "label": "Формулы двойного аргумента в уравнении · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_02",
+      "evidenceAnchor": "group",
+      "relation": "touched",
+      "label": "Решение тригонометрического уравнения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_17",
+      "evidenceAnchor": "factor",
+      "relation": "touched",
+      "label": "Проверка потери корней при преобразованиях · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_06",
+      "evidenceAnchor": "homogeneous",
+      "relation": "touched",
+      "label": "Однородное тригонометрическое уравнение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege07_11",
+      "evidenceAnchor": "homogeneous",
+      "relation": "touched",
+      "label": "Простейшее тригонометрическое уравнение tg x = a · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_14",
+      "evidenceAnchor": "selection",
+      "relation": "touched",
+      "label": "Отбор корней на отрезке · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "24.09.26.html",
+    "pdf": "../pdf_docs/24.09.26.pdf",
+    "tex": "../tex_docs/24.09.26.tex",
+    "lab": "24.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-21",
+  "ktpRefs": [],
+  "href": "21.09.26.html",
+  "title": "Формулы как инструмент решения",
+  "navTitle": "Формулы как инструмент решения",
+  "summary": "Интерактивный конспект Ярослава Гаврилова: тригонометрические формулы и приведение уравнений к одной функции и одному аргументу.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ege08_13",
+      "evidenceAnchor": "identity",
+      "relation": "touched",
+      "label": "Основное тригонометрическое тождество · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege08_14",
+      "evidenceAnchor": "sum",
+      "relation": "touched",
+      "label": "Формулы приведения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege08_15",
+      "evidenceAnchor": "double",
+      "relation": "touched",
+      "label": "Формулы двойного угла · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_04",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Формулы двойного аргумента в уравнении · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_07",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Замена переменной в тригонометрическом уравнении · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "21.09.26.html",
+    "pdf": "../pdf_docs/21.09.26.pdf",
+    "tex": "../tex_docs/21.09.26.tex"
+  }
+},
+  {
+  "date": "2026-09-19",
+  "ktpRefs": [],
+  "href": "19.09.26.html",
+  "title": "Тригонометрические уравнения",
+  "navTitle": "Тригонометрические уравнения",
+  "summary": "Тригонометрические уравнения: персональный материал Ярослава Гаврилова, 19.09.2026.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ege08_12",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Тригонометрические значения табличных углов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege07_09",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Простейшее тригонометрическое уравнение sin x = a · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege07_10",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Простейшее тригонометрическое уравнение cos x = a · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_13",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Запись общей серии решений · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege12_02",
+      "evidenceAnchor": "inverse",
+      "relation": "touched",
+      "label": "Множество значений функции · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "19.09.26.html",
+    "pdf": "../pdf_docs/19.09.26.pdf",
+    "tex": "../tex_docs/19.09.26.tex",
+    "lab": "19.09.26-lab.html"
+  }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}

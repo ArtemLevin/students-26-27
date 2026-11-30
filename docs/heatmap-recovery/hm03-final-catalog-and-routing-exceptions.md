@@ -1,0 +1,7 @@
+# HM-03 final audit — scoped exceptions
+
+- `volodia_khachaturian` 2026-11-23: `23.11.26.html` (blob 8c7dddddc0016e2a07c7e0517d6f4991491a3fbd) teaches algebra (linear and quadratic equations, identities, fractions, systems, intervals), while the cabinet contract and catalog cover physics. The separate mathematics cabinet does not yet list this date. Preserve the source and record without physics proxy skills; a separate reviewed transfer must reconcile HTML/PDF/TeX, registry, metadata, assets, and practice links. No mastery claim.
+- `ekaterina` 2026-09-19: descriptive mean, median, mode and triangle-inequality topics lack direct catalog IDs. Covered separately: frequency table, diagram, geometry foundations and probability. No proxy IDs.
+- `jaroslav_gavrilov` 2026-09-28: trigonometric inequalities are explained, but there is no dedicated matching skill in the current inequality catalog. Existing function and root-selection skills mapped. No proxy IDs.
+- `sofya_khomenko` 2026-09-15: obtuse-angle reduction formulas are present, but the catalog focuses on acute-angle ratios and OGE geometry. Direct triangle/algebra links only.
+- `volodia_khachaturian` 2026-08-22: static theory and algorithm suffice for all four links; the local simulation script 22.08.26.js (blob 0515fb6e60cd7743b0c20557e621485e3cf728ba) also contains worked examples, but no link relies on dynamic-only evidence. Legacy outcomes retained.
