@@ -99,5 +99,9 @@ document.querySelectorAll('.answer-toggle').forEach(btn=>btn.addEventListener('c
 document.querySelectorAll('.quiz').forEach(q=>q.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{q.querySelectorAll('button').forEach(x=>x.classList.remove('good','bad'));const ok=btn.dataset.choice===q.dataset.correct;btn.classList.add(ok?'good':'bad');q.querySelector('.feedback').textContent=ok?'Верно.':'Проверьте правило ещё раз.'})));
 const checks=[...document.querySelectorAll('.check input')],progress=document.getElementById('progress'),progressText=document.getElementById('progressText');function updateProgress(){const n=checks.filter(x=>x.checked).length;progress.style.width=(n/checks.length*100)+'%';progressText.textContent=`Отмечено ${n} из ${checks.length} пунктов.`}checks.forEach(x=>x.addEventListener('change',updateProgress));updateProgress();
 </script>
+
+<script id="historical-evidence-navigation">
+(()=>{function openEvidence(){const id=location.hash.slice(1);const panel=document.getElementById(id);if(!panel)return;const tab=[...document.querySelectorAll('button[data-tab]')].find(t=>t.dataset.tab===id);if(tab&&(!panel.getClientRects().length||panel.hidden))tab.click();}window.addEventListener('hashchange',openEvidence);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openEvidence,{once:true});else openEvidence();})();
+</script>
 </body>
 </html>

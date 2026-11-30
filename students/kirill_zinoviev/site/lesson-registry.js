@@ -1925,42 +1925,91 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-08-29",
-    "ktpRefs": [],
-    "href": "29.08.26.html",
-    "title": "Повторение курса 6 класса: НОД, НОК, дроби и координатная прямая",
-    "navTitle": "Повторение 6 класса",
-    "navSubtitle": "порядок действий · НОД/НОК · дроби · координатная прямая",
-    "summary": "Комплексное повторение перед входной диагностикой: порядок действий, разложение на простые множители, различие НОД и НОК, общий знаменатель, знаки рациональных чисел, модуль, расстояние и координата середины.",
-    "topics": [
-      "порядок действий",
-      "НОД и НОК",
-      "общий знаменатель",
-      "модуль и расстояние"
-    ],
-    "outcomes": [
-      {
-        "label": "Порядок действий и работа со знаками",
-        "level": 2,
-        "tone": "process"
-      },
-      {
-        "label": "Сравнение дробей через общий знаменатель",
-        "level": 2,
-        "tone": "process"
-      },
-      {
-        "label": "Модуль, расстояние и середина на координатной прямой",
-        "level": 2,
-        "tone": "process"
-      }
-    ],
-    "materials": {
-      "html": "29.08.26.html",
-      "pdf": "../pdf_docs/29.08.26.pdf",
-      "tex": "../tex_docs/29.08.26.tex"
+  "date": "2026-08-29",
+  "ktpRefs": [],
+  "href": "29.08.26.html",
+  "title": "Повторение курса 6 класса: НОД, НОК, дроби и координатная прямая",
+  "navTitle": "Повторение 6 класса",
+  "navSubtitle": "порядок действий · НОД/НОК · дроби · координатная прямая",
+  "summary": "Комплексное повторение перед входной диагностикой: порядок действий, разложение на простые множители, различие НОД и НОК, общий знаменатель, знаки рациональных чисел, модуль, расстояние и координата середины.",
+  "topics": [
+    "порядок действий",
+    "НОД и НОК",
+    "общий знаменатель",
+    "модуль и расстояние"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "powers_11",
+      "evidenceAnchor": "start",
+      "relation": "touched",
+      "label": "Соблюдать порядок действий в выражениях со степенями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "fractions_9",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Находить общий знаменатель двух дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_2",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Сравнивать рациональные числа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_10",
+      "evidenceAnchor": "signs",
+      "relation": "touched",
+      "label": "Работать с двойными знаками и скобками · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_6",
+      "evidenceAnchor": "signs",
+      "relation": "touched",
+      "label": "Складывать числа разных знаков · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_3",
+      "evidenceAnchor": "axis",
+      "relation": "touched",
+      "label": "Находить модуль числа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "geo_base_3",
+      "evidenceAnchor": "axis",
+      "relation": "touched",
+      "label": "Находить середину отрезка · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "label": "Порядок действий и работа со знаками",
+      "level": 2,
+      "tone": "process"
+    },
+    {
+      "label": "Сравнение дробей через общий знаменатель",
+      "level": 2,
+      "tone": "process"
+    },
+    {
+      "label": "Модуль, расстояние и середина на координатной прямой",
+      "level": 2,
+      "tone": "process"
     }
-  },
+  ],
+  "materials": {
+    "html": "29.08.26.html",
+    "pdf": "../pdf_docs/29.08.26.pdf",
+    "tex": "../tex_docs/29.08.26.tex"
+  }
+},
   {
     "date": "2026-08-26",
     "ktpRefs": [],
@@ -2002,106 +2051,348 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-08-22",
-    "ktpRefs": [],
-    "href": "22.08.26.html",
-    "title": "Составление математических моделей",
-    "navTitle": "Математические модели",
-    "navSubtitle": "доли, проценты и формулы",
-    "summary": "Перевод текста на язык букв и формул, восстановление целого по известной части, последовательные процентные изменения и проверка полученной модели.",
-    "topics": [
-      "текст → формула",
-      "доля и целое",
-      "процентные множители",
-      "проверка модели"
-    ],
-    "outcomes": [
-      {
-        "label": "Перевод условия в математическую модель",
-        "level": 3,
-        "tone": "good"
-      },
-      {
-        "label": "Доли и восстановление целого",
-        "level": 3,
-        "tone": "good"
-      },
-      {
-        "label": "Проверка смысла результата",
-        "level": 2,
-        "tone": "process"
-      }
-    ],
-    "materials": {
-      "html": "22.08.26.html",
-      "pdf": "../pdf_docs/22.08.26.pdf",
-      "tex": "../tex_docs/22.08.26.tex"
+  "date": "2026-08-22",
+  "ktpRefs": [],
+  "href": "22.08.26.html",
+  "title": "Составление математических моделей",
+  "navTitle": "Математические модели",
+  "navSubtitle": "доли, проценты и формулы",
+  "summary": "Перевод текста на язык букв и формул, восстановление целого по известной части, последовательные процентные изменения и проверка полученной модели.",
+  "topics": [
+    "текст → формула",
+    "доля и целое",
+    "процентные множители",
+    "проверка модели"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "fractions_14",
+      "evidenceAnchor": "fraction",
+      "relation": "touched",
+      "label": "Умножать дроби · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "fractions_16",
+      "evidenceAnchor": "whole",
+      "relation": "touched",
+      "label": "Делить на дробь через обратную дробь · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "percent_14",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Решать задачи на увеличение и уменьшение на несколько процентов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "models_12",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Решать задачи на проценты · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "expr_2",
+      "evidenceAnchor": "sum",
+      "relation": "touched",
+      "label": "Находить значение выражения подстановкой · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "models_4",
+      "evidenceAnchor": "sum",
+      "relation": "touched",
+      "label": "Следить за единицами измерения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "label": "Перевод условия в математическую модель",
+      "level": 3,
+      "tone": "good"
+    },
+    {
+      "label": "Доли и восстановление целого",
+      "level": 3,
+      "tone": "good"
+    },
+    {
+      "label": "Проверка смысла результата",
+      "level": 2,
+      "tone": "process"
     }
-  },
-  {
-    "date": "2026-08-19",
-    "ktpRefs": [],
-    "href": "19.08.26.html",
-    "title": "Производительность и совместная работа",
-    "navTitle": "Совместная работа",
-    "navSubtitle": "производительность · время · результат",
-    "summary": "Кирилл Зиновьев: интерактивное занятие по задачам на производительность и совместную работу",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "19.08.26.html",
-      "pdf": "../pdf_docs/19.08.26.pdf",
-      "tex": "../tex_docs/19.08.26.tex"
-    }
-  },
-  {
-    "date": "2026-08-15",
-    "ktpRefs": [],
-    "href": "15.08.26.html",
-    "title": "Текстовые задачи на движение",
-    "navTitle": "Движение",
-    "navSubtitle": "v–t–S, встреча и догонка",
-    "summary": "Кирилл Зиновьев: интерактивное занятие по текстовым задачам на движение",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "15.08.26.html",
-      "pdf": "../pdf_docs/15.08.26.pdf",
-      "tex": "../tex_docs/15.08.26.tex"
-    }
-  },
-  {
-    "date": "2026-08-12",
-    "ktpRefs": [],
-    "href": "12.08.26.html",
-    "title": "Проценты",
-    "navTitle": "Проценты",
-    "navSubtitle": "доля, база, увеличение и скидка",
-    "summary": "Интерактивное занятие Кирилла Зиновьева по процентам: доля величины, поиск процента и числа, увеличение, скидка, состав и сравнение долей",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "12.08.26.html",
-      "pdf": "../pdf_docs/12.08.26.pdf",
-      "tex": "../tex_docs/12.08.26.tex"
-    }
-  },
-  {
-    "date": "2026-08-08",
-    "ktpRefs": [],
-    "href": "08.08.26.html",
-    "title": "Повторение вычислений",
-    "navTitle": "Вычисления",
-    "navSubtitle": "дроби, знаки и порядок действий",
-    "summary": "Интерактивное занятие Кирилла Зиновьева по повторению вычислений за 7 класс",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "08.08.26.html",
-      "pdf": "../pdf_docs/08.08.26.pdf",
-      "tex": "../tex_docs/08.08.26.tex"
-    }
+  ],
+  "materials": {
+    "html": "22.08.26.html",
+    "pdf": "../pdf_docs/22.08.26.pdf",
+    "tex": "../tex_docs/22.08.26.tex"
   }
+},
+  {
+  "date": "2026-08-19",
+  "ktpRefs": [],
+  "href": "19.08.26.html",
+  "title": "Производительность и совместная работа",
+  "navTitle": "Совместная работа",
+  "navSubtitle": "производительность · время · результат",
+  "summary": "Кирилл Зиновьев: интерактивное занятие по задачам на производительность и совместную работу",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "models_9",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Использовать связь работа–производительность–время · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "models_10",
+      "evidenceAnchor": "types",
+      "relation": "touched",
+      "label": "Решать задачи на совместную работу · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "models_2",
+      "evidenceAnchor": "types",
+      "relation": "touched",
+      "label": "Выражать остальные величины через переменную · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "models_3",
+      "evidenceAnchor": "types",
+      "relation": "touched",
+      "label": "Переводить текстовое условие в уравнение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "equations_2",
+      "evidenceAnchor": "types",
+      "relation": "touched",
+      "label": "Проверять число подстановкой в уравнение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "models_5",
+      "evidenceAnchor": "types",
+      "relation": "touched",
+      "label": "Записывать ответ с единицами · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "19.08.26.html",
+    "pdf": "../pdf_docs/19.08.26.pdf",
+    "tex": "../tex_docs/19.08.26.tex"
+  }
+},
+  {
+  "date": "2026-08-15",
+  "ktpRefs": [],
+  "href": "15.08.26.html",
+  "title": "Текстовые задачи на движение",
+  "navTitle": "Движение",
+  "navSubtitle": "v–t–S, встреча и догонка",
+  "summary": "Кирилл Зиновьев: интерактивное занятие по текстовым задачам на движение",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "models_6",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Использовать связь скорость–время–расстояние · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "models_7",
+      "evidenceAnchor": "meet",
+      "relation": "touched",
+      "label": "Решать задачи на встречное движение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "models_8",
+      "evidenceAnchor": "rel",
+      "relation": "touched",
+      "label": "Решать задачи на движение в одном направлении · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "models_1",
+      "evidenceAnchor": "alg",
+      "relation": "touched",
+      "label": "Выбирать неизвестную величину и вводить переменную · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "models_3",
+      "evidenceAnchor": "alg",
+      "relation": "touched",
+      "label": "Переводить текстовое условие в уравнение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "models_4",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Следить за единицами измерения · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "15.08.26.html",
+    "pdf": "../pdf_docs/15.08.26.pdf",
+    "tex": "../tex_docs/15.08.26.tex"
+  }
+},
+  {
+  "date": "2026-08-12",
+  "ktpRefs": [],
+  "href": "12.08.26.html",
+  "title": "Проценты",
+  "navTitle": "Проценты",
+  "navSubtitle": "доля, база, увеличение и скидка",
+  "summary": "Интерактивное занятие Кирилла Зиновьева по процентам: доля величины, поиск процента и числа, увеличение, скидка, состав и сравнение долей",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "percent_8",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Переводить 1% в дробь и десятичную запись · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "percent_9",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Переводить проценты в десятичную дробь · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "percent_11",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Находить процент от числа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "percent_12",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Находить число по его проценту · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "percent_14",
+      "evidenceAnchor": "change",
+      "relation": "touched",
+      "label": "Решать задачи на увеличение и уменьшение на несколько процентов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "models_12",
+      "evidenceAnchor": "composition",
+      "relation": "touched",
+      "label": "Решать задачи на проценты · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "12.08.26.html",
+    "pdf": "../pdf_docs/12.08.26.pdf",
+    "tex": "../tex_docs/12.08.26.tex"
+  }
+},
+  {
+  "date": "2026-08-08",
+  "ktpRefs": [],
+  "href": "08.08.26.html",
+  "title": "Повторение вычислений",
+  "navTitle": "Вычисления",
+  "navSubtitle": "дроби, знаки и порядок действий",
+  "summary": "Интерактивное занятие Кирилла Зиновьева по повторению вычислений за 7 класс",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "calc_3",
+      "evidenceAnchor": "start",
+      "relation": "touched",
+      "label": "Выполнять действия в скобках первым шагом · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_6",
+      "evidenceAnchor": "start",
+      "relation": "touched",
+      "label": "Выполнять действия одной ступени слева направо · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_9",
+      "evidenceAnchor": "decimals",
+      "relation": "touched",
+      "label": "Выравнивать разряды десятичных дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_11",
+      "evidenceAnchor": "decimals",
+      "relation": "touched",
+      "label": "Ставить запятую при умножении десятичных дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "fractions_8",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Сокращать дробь общим делителем · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "fractions_11",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Складывать дроби с разными знаменателями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "fractions_5",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Переводить смешанное число в неправильную дробь · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "fractions_15",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Сокращать множители до умножения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_6",
+      "evidenceAnchor": "signs",
+      "relation": "touched",
+      "label": "Складывать числа разных знаков · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_8",
+      "evidenceAnchor": "signs",
+      "relation": "touched",
+      "label": "Определять знак произведения · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "08.08.26.html",
+    "pdf": "../pdf_docs/08.08.26.pdf",
+    "tex": "../tex_docs/08.08.26.tex"
+  }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}
