@@ -1,0 +1,87 @@
+name: Vereschagin 30 November publication QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'students/jaroslav_vereschagin/site/**'
+      - '.github/workflows/vereschagin-2026-11-30-publication.yml'
+permissions:
+  contents: read
+jobs:
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Canonical dry-run and transaction
+        run: |
+          set -euo pipefail
+          INTENT=students/jaroslav_vereschagin/site/data/publication-intents/2026-11-30.json
+          node scripts/publish-lesson.mjs jaroslav_vereschagin 30.11.26 --intent "$INTENT" --dry-run > /tmp/plan.json
+          node -e 'const p=require("/tmp/plan.json");if(!p.executable||p.reviewItems.length||p.conflicts.length||p.warnings.length||Object.keys(p.masteryChanges||{}).length)process.exit(1);console.log("DRY_RUN_PASS",p.changedFiles)'
+          node scripts/publish-lesson.mjs jaroslav_vereschagin 30.11.26 --intent "$INTENT" > /tmp/applied.json
+          cat /tmp/applied.json
+          node scripts/student.mjs validate jaroslav_vereschagin
+          node scripts/student.mjs audit
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const p=JSON.parse(fs.readFileSync('/tmp/applied.json','utf8'));
+          for(const file of p.changedFiles){
+            if(!file.startsWith('students/jaroslav_vereschagin/site/'))throw Error('Unexpected write: '+file);
+            const content=fs.readFileSync(file,'utf8');
+            if(file.endsWith('lesson-registry.js')){
+              console.log('PUBLICATION_REGISTRY_DIFF '+JSON.stringify(execFileSync('git',['diff','--',file],{encoding:'utf8'})));
+            } else console.log('PUBLICATION_FILE '+JSON.stringify({path:file,content}));
+          }
+          JS
+      - name: Install browser harness
+        run: |
+          npm install --prefix /tmp/vereschagin-browser --no-audit --no-fund playwright@1.56.1
+          /tmp/vereschagin-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Lesson and laboratory browser regression
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import path from 'node:path';
+          import {pathToFileURL} from 'node:url';
+          import {chromium} from '/tmp/vereschagin-browser/node_modules/playwright/index.mjs';
+          const site=path.resolve('students/jaroslav_vereschagin/site');
+          const browser=await chromium.launch();
+          const page=await browser.newPage();
+          const errors=[];
+          page.on('pageerror',e=>errors.push(String(e)));
+          for(const [width,height] of [[375,812],[390,844],[768,1024],[1024,768],[1366,768],[1440,900],[1920,1080]]){
+            await page.setViewportSize({width,height});
+            for(const file of ['30.11.26.html','30.11.26-lab.html']){
+              await page.goto(pathToFileURL(path.join(site,file)).href);
+              for(const theme of ['light','dark']){
+                if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('#theme').click();
+                assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
+                const sizes=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+                assert.ok(sizes.scroll<=sizes.w+2,JSON.stringify({file,width,theme,sizes}));
+              }
+              if(file.endsWith('-lab.html')){
+                assert.equal(await page.locator('#result').textContent(),'21%');
+                await page.locator('#mode').selectOption('water');
+                await page.waitForFunction(()=>document.querySelector('#result').textContent==='10%');
+                await page.locator('#mode').selectOption('target');
+                await page.waitForFunction(()=>document.querySelector('#result').textContent==='13,6%');
+                await page.locator('#b').fill('3.2');
+                assert.equal(await page.locator('#result').textContent(),'20%');
+                await page.locator('#reset').click();
+                assert.equal(await page.locator('#result').textContent(),'13,6%');
+              }else{
+                assert.equal(await page.locator('.practice li').count(),10);
+                await page.locator('.practice summary').first().click();
+                assert.equal(await page.locator('.practice details').first().getAttribute('open'),'');
+              }
+            }
+          }
+          assert.deepEqual(errors,[]);
+          await browser.close();
+          console.log('VERESCHAGIN_BROWSER_PASS');
+          JS
