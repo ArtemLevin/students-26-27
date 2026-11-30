@@ -127,7 +127,13 @@ try{
   assert.ok(workLab.initial.includes('2 ч'));assert.ok(workLab.changed.includes('3 ч'));assert.equal(workLab.reset,workLab.initial);assert.ok(workLab.sequence.includes('Условие выполнено'));assert.ok(workLab.wrong.includes('пока не выполнено'));assert.equal(workLab.seqReset,workLab.sequence);assert.ok(workLab.pairs.includes('160 мин'));assert.ok(workLab.invalid.includes('невозможен'));assert.equal(workLab.pairReset,workLab.pairs);
   await visit('index.html',1440,false);
   const newWorkEvidence=await evalJS(`(()=>{const ids=['ege11_01','ege11_02','ege11_03','ege11_07','ege11_08','ege11_09','ege11_17','ege11_18','ege11_19','ege11_20'];const all=window.COMPETENCY_MAP_DATA.groups.flatMap(g=>g.items);const linked=ids.every(id=>all.find(x=>x.id===id)?.relatedMaterials?.some(m=>m.href.startsWith('26.11.26.html#')));return {linked,latest:document.getElementById('latestLessonCta').getAttribute('href'),studied:document.querySelectorAll('[data-status="studied"]').length}})()`);
-  assert.equal(newWorkEvidence.linked,true);assert.equal(newWorkEvidence.latest,'26.11.26.html');assert.ok(newWorkEvidence.studied>0);
+  assert.equal(newWorkEvidence.linked,true);assert.equal(newWorkEvidence.latest,[...EXPECTED_LESSONS].sort((a,b)=>b.date.localeCompare(a.date))[0].href);assert.ok(newWorkEvidence.studied>0);
+  // 30.11.26: preserve historical evidence and confirm all new evidence anchors are projected.
+  const mixtureLesson=EXPECTED_LESSONS.find(x=>x.date==='2026-11-30');
+  assert.ok(mixtureLesson,'November 30 lesson is registered');
+  assert.equal(EXPECTED_LESSONS.filter(x=>x.date==='2026-11-30').length,1);
+  const mixtureEvidence=await evalJS(`(()=>{const outcomes=${JSON.stringify(mixtureLesson.outcomes)};const all=window.COMPETENCY_MAP_DATA.groups.flatMap(g=>g.items);return outcomes.every(o=>all.find(x=>x.id===o.competencyId)?.relatedMaterials?.some(m=>m.href==='30.11.26.html#'+o.evidenceAnchor))})()`);
+  assert.equal(mixtureEvidence,true,'all November 30 evidence links are present on the map');
   for(const width of [375,390,768,1024,1440]){
     for(const page of ['15.10.26.html','15.10.26-lab.html']){
       for(const dark of [false,true]){

@@ -5,6 +5,70 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-11-30",
+  "ktpRefs": [
+    "ktp-029"
+  ],
+  "href": "30.11.26.html",
+  "title": "Растворы, сплавы и смеси",
+  "navTitle": "Растворы, сплавы и смеси",
+  "navSubtitle": "30 ноября 2026 года: массовая доля, таблица смеси, разбавление, сплавы, высушивание, два сценария смешивания и 10 тренировочных задач.",
+  "summary": "30 ноября 2026 года: массовая доля, таблица смеси, разбавление, сплавы, высушивание, два сценария смешивания и 10 тренировочных задач.",
+  "topics": [
+    "Массовая доля и концентрация",
+    "Табличный метод и баланс массы",
+    "Смешивание и разбавление",
+    "Равные массы",
+    "Сплавы и неизвестные массы",
+    "Высушивание и сухое вещество",
+    "Два сценария смешивания",
+    "10 тренировочных задач"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege10_04",
+      "evidenceAnchor": "concentration",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_11",
+      "evidenceAnchor": "alloys",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_12",
+      "evidenceAnchor": "mix",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_17",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_18",
+      "evidenceAnchor": "scenarios",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_19",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege11_20",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "30.11.26.html",
+    "pdf": "../pdf_docs/30.11.26.pdf",
+    "tex": "../tex_docs/30.11.26.tex",
+    "lab": "30.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-26",
   "ktpRefs": [
     "ktp-022",
