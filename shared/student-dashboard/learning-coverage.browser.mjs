@@ -127,6 +127,38 @@ try{
     const empty=await run("(()=>{const r=document.querySelector('atlas-learning-coverage').shadowRoot;const q=r.querySelector('input');q.value='zzzz-no-such-skill';q.dispatchEvent(new Event('input'));return r.querySelectorAll('button[data-skill]').length})()");
     assert.equal(empty,0);
    }
+   if(page==='students/denis_ermolaev/site/index.html'){
+    await until("document.getElementById('map')?.dataset.mapView==='coverage'");
+    const radial=await run("(()=>({cells:document.querySelectorAll('#radialMap .radial-cell').length,items:document.querySelectorAll('#catalogList .atlas-item').length,covered:[...document.querySelectorAll('#radialMap [data-coverage]')].map(e=>[e.dataset.id,e.dataset.coverage]),fresh:document.querySelectorAll('#radialMap [data-new=true]').length,center:+document.querySelector('.radial-center-primary').textContent}))()");
+    assert.equal(radial.cells,catalog.ids.size);assert.equal(radial.items,catalog.ids.size);
+    assert.deepEqual(Object.fromEntries(radial.covered),Object.fromEntries([...model.byId].map(([id,e])=>[id,e.relation])));
+    assert.equal(radial.fresh,model.newIds.size);assert.equal(radial.center,model.byId.size);
+    for(const [id,evidence] of model.byId){
+      const detail=await run("(()=>{const id="+JSON.stringify(id)+",p=[...document.querySelectorAll('#radialMap .radial-cell')].find(e=>e.dataset.id===id);p.dispatchEvent(new MouseEvent('click',{bubbles:true}));return {id:document.getElementById('detailId').textContent,links:[...document.querySelectorAll('#detailEvidence a')].map(a=>a.href),status:document.getElementById('detailLevel').textContent,fill:getComputedStyle(p).fill}})()");
+      assert.equal(detail.id,id);
+      const expected=evidence.entries.filter(e=>/^[\w.-]+\.html$/.test(e.href)).map(e=>new URL(e.href+(e.anchor?'#'+encodeURIComponent(e.anchor):''),url).href);
+      assert.deepEqual(detail.links,expected);
+      const palette={historical:'rgb(156, 145, 180)',touched:'rgb(214, 189, 127)',practiced:'rgb(108, 155, 137)',assessed:'rgb(76, 129, 152)'};
+      assert.equal(detail.fill,palette[evidence.relation]);
+      for(const href of expected){const res=await fetch(href);assert.ok(res.ok,href);const anchor=new URL(href).hash.slice(1);if(anchor)assert.match(await res.text(),new RegExp('id=["\\\']'+anchor+'["\\\']'));}
+    }
+    await run("document.querySelector('#filters [data-filter=new]').click()");
+    assert.equal(await run("document.querySelectorAll('#radialMap .radial-cell:not(.is-dim)').length"),model.newIds.size);
+    await run("document.querySelector('#mapModes [data-map-mode=mastery]').click()");
+    assert.equal(await run("document.getElementById('map').dataset.mapView"),'mastery');
+    assert.equal(await run("document.querySelectorAll('#radialMap [data-coverage]').length"),0);
+    assert.equal(await run("document.querySelectorAll('#radialMap .radial-cell[data-state=unknown]').length"),catalog.ids.size);
+    assert.equal(await run("+document.querySelector('.radial-center-primary').textContent"),0);
+    await run("document.querySelector('#mapModes [data-map-mode=coverage]').click()");
+    assert.equal(await run("document.querySelectorAll('#radialMap [data-coverage]').length"),model.byId.size);
+    await call('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:true});
+    const layout=await run("(()=>{const map=document.getElementById('radialMap'),modes=document.getElementById('mapModes'),r=map.getBoundingClientRect();return {width:r.width,within:r.left>=-1&&r.right<=window.innerWidth+1,modes:modes.scrollWidth<=modes.clientWidth+1}})()");
+    assert.ok(layout.width>0);assert.equal(layout.within,true);assert.equal(layout.modes,true);
+    await run("document.getElementById('themeToggle').click()");
+    assert.equal(await run("document.querySelectorAll('#radialMap [data-coverage]').length"),model.byId.size);
+    await run("document.getElementById('themeToggle').click()");
+    console.log('DENIS_RADIAL_COVERAGE_PASS',model.byId.size,catalog.ids.size);
+   }
    console.log('PASS',page,model.byId.size+'/'+catalog.ids.size);
   }catch(error){failures.push(page+': '+error.message);console.error('FAIL',failures.at(-1));}
  }
