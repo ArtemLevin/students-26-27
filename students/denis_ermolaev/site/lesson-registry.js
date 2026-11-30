@@ -73,6 +73,148 @@ export const LESSONS=[
   }
 },
 {
+  "date": "2026-11-16",
+  "ktpRefs": [],
+  "href": "16.11.26.html",
+  "title": "Формулы тригонометрии.",
+  "navTitle": "Формулы тригонометрии.",
+  "navSubtitle": "Денис Ермолаев. Основные формулы тригонометрии, окружность и знаки, формулы суммы, двойного угла и приведения, десять задач. 16 ноября 2026.",
+  "summary": "Денис Ермолаев. Основные формулы тригонометрии, окружность и знаки, формулы суммы, двойного угла и приведения, десять задач. 16 ноября 2026.",
+  "topics": [
+    "Основное тригонометрическое тождество; тангенс и котангенс",
+    "Единичная окружность, четверти и знаки тригонометрических функций",
+    "Формулы суммы и разности синуса и косинуса",
+    "Формулы двойного угла и обратные преобразования",
+    "Формулы приведения, кофункции и направление поворота"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "trig_02",
+      "evidenceAnchor": "circle",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_03",
+      "evidenceAnchor": "circle",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_04",
+      "evidenceAnchor": "sum",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_05",
+      "evidenceAnchor": "identity",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_06",
+      "evidenceAnchor": "identity",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_07",
+      "evidenceAnchor": "reduction",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_08",
+      "evidenceAnchor": "sum",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_09",
+      "evidenceAnchor": "sum",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_10",
+      "evidenceAnchor": "sum",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_11",
+      "evidenceAnchor": "double",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_16",
+      "evidenceAnchor": "identity",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "func_07",
+      "evidenceAnchor": "circle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calc_03",
+      "evidenceAnchor": "identity",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "16.11.26.html",
+    "pdf": "../pdf_docs/16.11.26.pdf",
+    "tex": "../tex_docs/16.11.26.tex"
+  }
+},
+{
+  "date": "2026-11-02",
+  "ktpRefs": [],
+  "href": "02.11.26.html",
+  "title": "Графики логарифмических функций.",
+  "navTitle": "Графики логарифмических функций.",
+  "navSubtitle": "Метод узловых точек и графики логарифмических функций. Денис Ермолаев, 2 ноября 2026.",
+  "summary": "Метод узловых точек и графики логарифмических функций. Денис Ермолаев, 2 ноября 2026.",
+  "topics": [
+    "Логарифмическая функция и её область определения",
+    "Чтение графика по узловым точкам",
+    "Горизонтальный и вертикальный сдвиги логарифмического графика",
+    "Восстановление параметров логарифмической функции по точкам",
+    "Вычисление f(x), решение уравнений f(x)=c и неидентифицируемость параметров"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "func_14",
+      "evidenceAnchor": "nodes",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "func_17",
+      "evidenceAnchor": "variants",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_10",
+      "evidenceAnchor": "interpretation",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "expr_16",
+      "evidenceAnchor": "definition",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "func_01",
+      "evidenceAnchor": "variants",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_14",
+      "evidenceAnchor": "nodes",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "02.11.26.html",
+    "pdf": "../pdf_docs/02.11.26.pdf",
+    "tex": "../tex_docs/02.11.26.tex",
+    "lab": "02.11.26-lab.html"
+  }
+},
+{
   "date": "2026-10-26",
   "ktpRefs": [],
   "href": "26.10.26.html",
