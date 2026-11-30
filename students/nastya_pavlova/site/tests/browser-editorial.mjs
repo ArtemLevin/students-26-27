@@ -72,7 +72,9 @@ try{
    await sleep(90);
   }
   for(let i=0;i<70;i++){
-   const expression=name==='26.11.26.html'?"document.querySelectorAll('#training .task').length===10":
+   const expression=name==='30.11.26.html'?"document.querySelectorAll('#practice .tasks > li').length===10":
+     name.startsWith('30.11.26-lab.html')?"document.querySelector('#direct')?.textContent.length>0":
+     name==='26.11.26.html'?"document.querySelectorAll('#training .task').length===10":
      name==='26.11.26-lab.html'?"document.querySelector('#coinResult')?.textContent.length>0":
      name==='23.11.26.html'?"!!document.querySelector('#title')":
      name==='23.11.26-lab.html'?"document.querySelector('#lineResult')?.textContent.length>0":
@@ -260,6 +262,36 @@ try{
   fs.writeFileSync(path.join(output,'26-11-lab-'+w+'.png'),Buffer.from(screenshot.data,'base64'));
  }
  console.log('November 26 probability QA PASS: seven viewports, two themes, saved progress, quiz, all laboratory scenarios and resets.');
+
+ // November 30: exact TeX tasks, links, complement, conditional paths, theme and reset.
+ for(const [w,h] of [[1920,1080],[1440,900],[1366,768],[1024,768],[768,1024],[390,844],[375,812]]){
+  await navigate('30.11.26.html',w,h);
+  const structure=await evaluate(`(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return {tasks:document.querySelectorAll('[data-check]').length,math:document.querySelectorAll('math').length,duplicates:ids.length-new Set(ids).size,anchors:[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).length,pdf:!!document.querySelector('a[href="../pdf_docs/30.11.26.pdf"]'),tex:!!document.querySelector('a[href="../tex_docs/30.11.26.tex"]'),lab:!!document.querySelector('a[href="30.11.26-lab.html"]')}})()`);
+  assert.equal(structure.tasks,10);assert.ok(structure.math>=20);assert.equal(structure.duplicates,0);assert.equal(structure.anchors,0);assert.ok(structure.pdf&&structure.tex&&structure.lab);
+  const results=await evaluate(`(()=>{const answers=['1/7','0,9409','0.984375','0,784','0,069','1/4','0,967','0,29','0,625','0,032'];const check=(i,value)=>{document.querySelector('#q'+i).value=value;document.querySelector('[data-check="'+i+'"]').click();return document.querySelector('#f'+i).textContent};return {wrong:check(0,'0'),invalid:check(0,'1/0'),correct:answers.map((a,i)=>check(i,a))}})()`);
+  assert.equal(results.wrong,'Проверьте вычисление');assert.equal(results.invalid,'Введите число или дробь');assert.ok(results.correct.every(s=>s==='Верно'));
+  await evaluate("if(document.documentElement.dataset.theme!=='light')document.querySelector('#theme').click()");
+  assert.ok(await evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2"));
+  let screenshot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+  fs.writeFileSync(path.join(output,'30-11-lesson-light-'+w+'.png'),Buffer.from(screenshot.data,'base64'));
+  await evaluate("document.querySelector('#theme').click()");
+  assert.equal(await evaluate("document.documentElement.dataset.theme"),'dark');
+  assert.ok(await evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2"));
+  await navigate('30.11.26-lab.html?mode=weather',w,h);
+  assert.equal(await evaluate("document.querySelector('#mode').value"),'weather');
+  assert.equal(await evaluate("document.querySelector('#direct').textContent"),'0,68');
+  const tested=await evaluate(`(()=>{const modes=['factory','complement','weather','repeat'],value=()=>Number(document.querySelector('#direct').textContent.replace(',','.')),set=x=>{const el=document.querySelector('#p0');el.value=String(x);el.dispatchEvent(new Event('input',{bubbles:true}))};return modes.map(mode=>{const select=document.querySelector('#mode');select.value=mode;select.dispatchEvent(new Event('change',{bubbles:true}));const initial=value();set(0);const zero=value();set(1);const one=value();document.querySelector('#reset').click();return {initial,zero,one,reset:value(),sum:document.querySelector('#total').textContent,deepLink:location.search,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+2}})})()`);
+  const expected=[[.974,.97,.98],[.9984,0,1],[.68,1,1],[.009975,.005,1]];
+  tested.forEach((v,i)=>{for(const [j,key] of ['initial','zero','one'].entries())assert.ok(Math.abs(v[key]-expected[i][j])<1e-8,JSON.stringify(v));assert.ok(Math.abs(v.reset-v.initial)<1e-8);assert.equal(v.sum,'Проверка суммы всех путей: 1');assert.equal(v.overflow,false)});
+  await evaluate("if(document.documentElement.dataset.theme!=='light')document.querySelector('#theme').click()");
+  assert.ok(await evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2"));
+  await evaluate("document.querySelector('#theme').click()");
+  assert.equal(await evaluate("document.documentElement.dataset.theme"),'dark');
+  assert.ok(await evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2"));
+  screenshot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+  fs.writeFileSync(path.join(output,'30-11-lab-dark-'+w+'.png'),Buffer.from(screenshot.data,'base64'));
+ }
+ console.log('November 30 QA PASS: seven viewports, two themes, ten source tasks, four laboratory modes, boundaries and resets.');
  await navigate('19.10.26-lab.html',390,844);
  const scenarios=await evaluate("(()=>{const get=()=>document.querySelector('#finalSum').textContent;document.querySelector('[data-preset=base]').click();const base=get();document.querySelector('[data-preset=deposits]').click();const deposits=get();document.querySelector('[data-preset=withdrawal]').click();const withdrawal=get();document.querySelector('[data-preset=variable]').click();const variable=get();return {base,deposits,withdrawal,variable}})()");
  assert.deepEqual(scenarios,{base:'133,1',deposits:'179,3',withdrawal:'128,205',variable:'145,95'},'Deposit model scenario parity');
