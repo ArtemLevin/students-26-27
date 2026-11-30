@@ -1,0 +1,133 @@
+name: HM-03 isolated live Pages smoke
+on:
+  push:
+    branches: ['heatmap/hm-03-live-smoke']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ArtemLevin/students-26-27
+      PAGES_ORIGIN: https://artemlevin.github.io/students-26-27
+      RELEASE_SHA: 8437da3ee941dc5ed43e77c95b0320492483d88f
+    steps:
+      - name: Wait for the exact Pages deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 60); do
+            result=$(gh run view 46392661964 --json status,conclusion,headSha)
+            echo "$result"
+            test "$(jq -r .headSha <<< "$result")" = "$RELEASE_SHA"
+            if [ "$(jq -r .status <<< "$result")" = completed ]; then
+              test "$(jq -r .conclusion <<< "$result")" = success
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          ref: 8437da3ee941dc5ed43e77c95b0320492483d88f
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /students/ekaterina/site/13.09.26.html
+            /students/ekaterina/site/data/lessons/2026-09-13.lesson.json
+            /students/ekaterina/site/data/lessons/2026-09-19.lesson.json
+            /students/ekaterina/site/data/lessons/2026-09-26.lesson.json
+            /students/ekaterina/site/data/lessons/2026-09-27.lesson.json
+            /students/ekaterina/site/lesson-registry.js
+            /students/jaroslav_gavrilov/site/data/lessons/2026-09-19.lesson.json
+            /students/jaroslav_gavrilov/site/data/lessons/2026-09-21.lesson.json
+            /students/jaroslav_gavrilov/site/data/lessons/2026-09-24.lesson.json
+            /students/jaroslav_gavrilov/site/data/lessons/2026-09-28.lesson.json
+            /students/jaroslav_gavrilov/site/lesson-registry.js
+            /students/mark_gukin/site/data/lessons/2026-09-30.lesson.json
+            /students/mark_gukin/site/lesson-registry.js
+            /students/sofya_khomenko/site/08.09.26.html
+            /students/sofya_khomenko/site/15.09.26.html
+            /students/sofya_khomenko/site/data/lessons/2026-09-08.lesson.json
+            /students/sofya_khomenko/site/data/lessons/2026-09-15.lesson.json
+            /students/sofya_khomenko/site/data/lessons/2026-09-22.lesson.json
+            /students/sofya_khomenko/site/data/lessons/2026-09-29.lesson.json
+            /students/sofya_khomenko/site/lesson-registry.js
+            /students/volodia_khachaturian/site/22.08.26.html
+            /students/volodia_khachaturian/site/data/lessons/2026-08-22.lesson.json
+            /students/volodia_khachaturian/site/lesson-registry.js
+            /students/ekaterina/site/index.html
+            /students/ekaterina/site/tests/historical-evidence.browser.mjs
+            /students/jaroslav_gavrilov/site/index.html
+            /students/jaroslav_gavrilov/site/tests/historical-evidence.browser.mjs
+            /students/mark_gukin/site/index.html
+            /students/mark_gukin/site/tests/historical-evidence.browser.mjs
+            /students/sofya_khomenko/site/index.html
+            /students/sofya_khomenko/site/tests/historical-evidence.browser.mjs
+            /students/volodia_khachaturian/site/index.html
+            /students/volodia_khachaturian/site/tests/historical-evidence.browser.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare live canonical files with release bytes
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const paths=["students/ekaterina/site/13.09.26.html","students/ekaterina/site/data/lessons/2026-09-13.lesson.json","students/ekaterina/site/data/lessons/2026-09-19.lesson.json","students/ekaterina/site/data/lessons/2026-09-26.lesson.json","students/ekaterina/site/data/lessons/2026-09-27.lesson.json","students/ekaterina/site/lesson-registry.js","students/jaroslav_gavrilov/site/data/lessons/2026-09-19.lesson.json","students/jaroslav_gavrilov/site/data/lessons/2026-09-21.lesson.json","students/jaroslav_gavrilov/site/data/lessons/2026-09-24.lesson.json","students/jaroslav_gavrilov/site/data/lessons/2026-09-28.lesson.json","students/jaroslav_gavrilov/site/lesson-registry.js","students/mark_gukin/site/data/lessons/2026-09-30.lesson.json","students/mark_gukin/site/lesson-registry.js","students/sofya_khomenko/site/08.09.26.html","students/sofya_khomenko/site/15.09.26.html","students/sofya_khomenko/site/data/lessons/2026-09-08.lesson.json","students/sofya_khomenko/site/data/lessons/2026-09-15.lesson.json","students/sofya_khomenko/site/data/lessons/2026-09-22.lesson.json","students/sofya_khomenko/site/data/lessons/2026-09-29.lesson.json","students/sofya_khomenko/site/lesson-registry.js","students/volodia_khachaturian/site/22.08.26.html","students/volodia_khachaturian/site/data/lessons/2026-08-22.lesson.json","students/volodia_khachaturian/site/lesson-registry.js"];
+          const sha=process.env.RELEASE_SHA;
+          const base=process.env.PAGES_ORIGIN;
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const pause=ms=>new Promise(r=>setTimeout(r,ms));
+          for(const path of paths){
+            const expected=hash(fs.readFileSync(path));
+            let success=false;
+            for(let attempt=0;attempt<12;attempt++){
+              try{
+                const res=await fetch(base+'/'+path+'?hm03='+sha+'&attempt='+attempt,{cache:'no-store',signal:AbortSignal.timeout(20000)});
+                const actual=hash(Buffer.from(await res.arrayBuffer()));
+                if(res.ok&&actual===expected){success=true;break;}
+                console.log('RETRY',path,res.status,actual);
+              }catch(e){console.log('RETRY',path,e.message);}
+              await pause(5000);
+            }
+            assert.ok(success,'Live file differs from release: '+path);
+            console.log('LIVE_SHA256_PASS',path,expected);
+          }
+          console.log('LIVE_FILES_PASS',paths.length);
+          JS
+      - name: Live dashboards and historical Evidence navigation
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const cabinets=["ekaterina","jaroslav_gavrilov","mark_gukin","sofya_khomenko","volodia_khachaturian"];
+          const expected={ekaterina:[63,235],jaroslav_gavrilov:[61,356],mark_gukin:[60,356],sofya_khomenko:[53,343],volodia_khachaturian:[64,381]};
+          for(const id of cabinets){
+            const file='students/'+id+'/site/tests/historical-evidence.browser.mjs';
+            let source=fs.readFileSync(file,'utf8');
+            const local="const origin='http://127.0.0.1:'+server.address().port;";
+            const blocked="await call('Network.setBlockedURLs',{urls:['https://*']});";
+            assert.ok(source.includes(local)&&source.includes(blocked)&&source.includes('const selections='));
+            source=source.replace(local,"const origin=process.env.PAGES_ORIGIN;");
+            source=source.replace(blocked,"await call('Network.setCacheDisabled',{cacheDisabled:true});");
+            const [covered,total]=expected[id];
+            const dashboard="await call('Page.navigate',{url:origin+'/students/"+id+"/site/index.html'});\n"+
+              "await until('document.readyState!==\"loading\"');\n"+
+              "await until("+JSON.stringify("(()=>{const h=document.querySelector('atlas-learning-coverage');return h?.dataset.status==='ready'||(document.getElementById('map')?.dataset.mapView==='coverage'&&document.getElementById('coverageSummary')?.textContent.includes('За весь курс:'))})()")+");\n"+
+              "const liveCounts=await run("+JSON.stringify("(()=>{const h=document.querySelector('atlas-learning-coverage');return h?{covered:+h.dataset.covered,total:+h.dataset.total}:{covered:document.querySelectorAll('#radialMap [data-coverage]').length,total:null}})()")+");\n"+
+              "assert.equal(liveCounts.covered,"+covered+");if(liveCounts.total!==null)assert.equal(liveCounts.total,"+total+");console.log('LIVE_DASHBOARD_PASS "+id+"',JSON.stringify(liveCounts));\n";
+            source=source.replace('const selections=',dashboard+'const selections=');
+            fs.writeFileSync(file,source);
+          }
+          JS
+          for id in ekaterina jaroslav_gavrilov mark_gukin sofya_khomenko volodia_khachaturian; do
+            node "students/$id/site/tests/historical-evidence.browser.mjs"
+          done
+          echo LIVE_BROWSER_PASS
