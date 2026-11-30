@@ -1,0 +1,56 @@
+name: Matvey Gorbachev batch 01 rehearsal (temporary)
+on:
+  pull_request:
+    paths:
+      - 'docs/heatmap-recovery/matvey-gorbachev-batch01.preview.json'
+      - '.github/workflows/heatmap-matvey-gorbachev-staging.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preview, atomic apply, exact replay
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {buildBatchRecoveryPlan,applyBatchRecovery} from './scripts/recover-learning-coverage.mjs';
+          import {audit} from './scripts/audit-learning-coverage.mjs';
+          const m=JSON.parse(fs.readFileSync('docs/heatmap-recovery/matvey-gorbachev-batch01.preview.json','utf8'));
+          const before=audit();
+          const p=buildBatchRecoveryPlan({manifest:m});
+          assert.deepEqual(p.reviewItems,[]);
+          assert.equal(p.writes.length,6);
+          console.log('MATVEY_PREVIEW '+JSON.stringify(p.report));
+          const sealed={...m,expectedAfter:p.report.expectedAfter};
+          const result=applyBatchRecovery({manifest:sealed});
+          assert.equal(result.replay,false);
+          assert.equal(result.transaction.changedFiles.length,6);
+          const again=applyBatchRecovery({manifest:sealed});
+          assert.equal(again.replay,true);
+          assert.deepEqual(again.transaction.changedFiles,[]);
+          for(const write of p.writes)assert.equal(fs.readFileSync(write.path,'utf8'),write.content);
+          fs.writeFileSync(process.env.RUNNER_TEMP+'/expected-paths',p.writes.map(w=>w.path).sort().join('\n')+'\n');
+          const after=audit(),prior=before.students.find(s=>s.id===m.studentId),row=after.students.find(s=>s.id===m.studentId);
+          assert.equal(JSON.stringify(Array.from(prior.lessons.filter(l=>!l.coveredIds.length),l=>l.date).sort()),JSON.stringify(m.lessons.map(l=>l.lessonDate).sort()));
+          assert.equal(JSON.stringify(Array.from(row.lessons.filter(l=>!l.coveredIds.length),l=>l.date)),JSON.stringify([]));
+          assert.equal(after.totals.empty,before.totals.empty-5);
+          for(const key of ['unknownIds','badAnchors','missingHtml'])assert.equal(after.totals[key],0);
+          assert.equal(after.totals.parityFailures.length,0);
+          assert.equal(after.totals.masteryUnresolved.length,0);
+          console.log('MATVEY_SEALED '+JSON.stringify(sealed));
+          console.log('MATVEY_AUDIT '+JSON.stringify({before:before.totals,after:after.totals,matvey:{covered:row.covered,catalog:row.catalogSize,empty:0}}));
+          JS
+          git diff --name-only | sort | diff - "$RUNNER_TEMP/expected-paths"
+          test -z "$(git ls-files --others --exclude-standard)"
+      - name: Full coverage and evidence navigation
+        run: |
+          node scripts/student.mjs validate
+          node scripts/sync-learning-coverage.mjs --check
+          node shared/student-dashboard/learning-coverage.browser.mjs
+          node students/matvey_gorbachev/site/tests/historical-evidence.browser.mjs
