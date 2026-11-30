@@ -350,10 +350,19 @@ try{
   assert.ok((await call('Page.printToPDF',{printBackground:true})).data.length>1500);
   await visit('index.html',1440,900,false);
   const lastLesson=await evaluate('document.querySelector(".start-card strong").textContent');
-  assert.equal(lastLesson,'Движение протяжённых тел и эскалатора');
+  const {LESSONS: currentRegistry}=await import('../lesson-registry.js');
+  const currentLesson=[...currentRegistry].sort((a,b)=>b.date.localeCompare(a.date))[0];
+  assert.equal(lastLesson,currentLesson.title);
+  const solutionLesson=currentRegistry.find(l=>l.date==='2026-11-30');
+  assert.ok(solutionLesson,'30 November solution lesson must remain registered');
+  for(const [id,anchor] of [['oge_21_1_1','unknown'],['oge_21_1_2','mix'],['oge_21_1_3','unknown'],['oge_21_1_4','water']]){
+    const evidence=await evaluate(`(()=>{const cell=document.querySelector('.radial-cell[data-id="${id}"]');if(!cell)return null;cell.dispatchEvent(new MouseEvent('click',{bubbles:true}));const links=[...document.querySelectorAll('#dialogHistory a')].map(a=>a.getAttribute('href'));document.getElementById('dialogClose').click();return links})()`);
+    assert.ok(evidence?.includes('30.11.26.html#'+anchor),'Canonical lesson evidence missing: '+id);
+  }
   await visit('archive.html',390,844,false);
   assert.equal(await evaluate('[...document.querySelectorAll(".archive-tile-title")].filter(x=>x.textContent.trim()==="Движение протяжённых тел и эскалатора").length'),1);
-  console.log('26 November motion lesson: responsive, light/dark, 10 answers, quiz, material links, all lab modes, reset and latest lesson passed');
+  assert.equal(await evaluate('[...document.querySelectorAll(".archive-tile-title")].filter(x=>x.textContent.trim()==="Растворы и смеси: концентрация и табличный метод").length'),1);
+  console.log('26 November motion lesson and 30 November canonical registry/map regression passed');
 
   console.log('Jaroslav QA passed: dashboard, archive, 23 October and 09 November lessons with their interactive laboratories');
 

@@ -1,5 +1,5 @@
 // Интерактивная логика персонального учебного навигатора Ярослава.
-(function () {
+(async function () {
   'use strict';
 
   const DATA = window.JAROSLAV_OGE_PROGRAM;
@@ -115,6 +115,33 @@
     const evidenceLevel = itemEvidence(item).length ? 2 : 0;
     return [item.id, Math.max(clampLevel(item.baseLevel), evidenceLevel)];
   }));
+  // Coverage is distinct from diagnostic mastery. Read canonical lesson evidence
+  // after freezing the historical baseline so guided practice never raises levels.
+  try {
+    const { LESSONS } = await import('./lesson-registry.js');
+    for (const lesson of LESSONS) {
+      const [y, m, d] = lesson.date.split('-');
+      const date = d + '.' + m + '.' + y.slice(-2);
+      for (const outcome of lesson.outcomes || []) {
+        const id = outcome.competencyId;
+        if (!itemById.has(id) || !outcome.evidenceAnchor || !outcome.relation) continue;
+        const entries = lessonEvidence.get(id) || [];
+        const existing = entries.find(entry => entry.date === date);
+        const evidence = {
+          date, title: lesson.title, href: lesson.href + '#' + outcome.evidenceAnchor,
+          note: outcome.relation === 'assessed' ? 'Диагностика на занятии.' :
+            outcome.relation === 'practiced' ? 'Практика на занятии; уровень определяется отдельно.' :
+              'Тема обсуждалась; уровень определяется отдельно.'
+        };
+        if (existing) Object.assign(existing, {href:evidence.href});
+        else entries.push(evidence);
+        entries.sort((a,b) => a.date.split('.').reverse().join('').localeCompare(b.date.split('.').reverse().join(''))).reverse();
+        lessonEvidence.set(id, entries);
+      }
+    }
+  } catch (_) {
+    // Historical offline evidence is still available.
+  }
   const baselineRepeat = new Set((DATA.baselineRepeatTopics || []).filter((id) => itemById.has(id)));
 
   function readSavedLevels() {
@@ -155,7 +182,7 @@
 
   function statusOf(item) {
     if (repeatTopics.has(item.id)) return 'repeat';
-    if (clampLevel(levels[item.id]) > 0) return 'covered';
+    if (clampLevel(levels[item.id]) > 0 || itemEvidence(item).length > 0) return 'covered';
     return 'upcoming';
   }
 
@@ -373,7 +400,7 @@
         details.open = true;
       }
 
-      const touched = group.items.filter((item) => clampLevel(levels[item.id]) > 0 || repeatTopics.has(item.id)).length;
+      const touched = group.items.filter((item) => statusOf(item) !== 'upcoming').length;
       const repeats = group.items.filter((item) => repeatTopics.has(item.id)).length;
       const summary = document.createElement('summary');
       const name = document.createElement('span');
@@ -392,9 +419,9 @@
   }
 
   function getSummary() {
-    const covered = allItems.filter((item) => clampLevel(levels[item.id]) > 0).length;
+    const covered = allItems.filter((item) => statusOf(item) === 'covered').length;
     const repeat = allItems.filter((item) => repeatTopics.has(item.id)).length;
-    const touched = allItems.filter((item) => clampLevel(levels[item.id]) > 0 || repeatTopics.has(item.id)).length;
+    const touched = allItems.filter((item) => statusOf(item) !== 'upcoming').length;
     const coverage = allItems.length ? Math.round(touched / allItems.length * 100) : 0;
     const visible = allItems.filter(itemMatches).length;
     return { covered, repeat, touched, coverage, visible, total: allItems.length };
