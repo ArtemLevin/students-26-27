@@ -1733,54 +1733,82 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-09-17",
-    "ktpRefs": [],
-    "href": "17.09.26.html",
-    "title": "Теория вероятностей и статистика: выбор без возвращения, центр и разброс данных",
-    "navTitle": "Вероятность и статистика",
-    "navSubtitle": "без возвращения · среднее · медиана · дисперсия",
-    "summary": "Выбор без возвращения через последовательные условные вероятности; различие правил «и» и «или»; среднее, медиана и мода; размах, дисперсия и стандартное отклонение как характеристики разброса.",
-    "topics": [
-      "выбор без возвращения",
-      "условная вероятность",
-      "среднее и медиана",
-      "мода",
-      "дисперсия",
-      "стандартное отклонение"
-    ],
-    "outcomes": [
-      {
-        "label": "Выбор без возвращения и последовательные вероятности",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Выбор характеристики центра данных",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Размах, дисперсия и стандартное отклонение",
-        "level": 2,
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Интерпретация разброса и выбросов",
-        "level": 2,
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "17.09.26.html",
-      "pdf": "../pdf_docs/17.09.26.pdf",
-      "tex": "../tex_docs/17.09.26.tex",
-      "lab": "17.09.26-lab.html?mode=markers"
+  "date": "2026-09-17",
+  "ktpRefs": [],
+  "href": "17.09.26.html",
+  "title": "Теория вероятностей и статистика: выбор без возвращения, центр и разброс данных",
+  "navTitle": "Вероятность и статистика",
+  "navSubtitle": "без возвращения · среднее · медиана · дисперсия",
+  "summary": "Выбор без возвращения через последовательные условные вероятности; различие правил «и» и «или»; среднее, медиана и мода; размах, дисперсия и стандартное отклонение как характеристики разброса.",
+  "topics": [
+    "выбор без возвращения",
+    "условная вероятность",
+    "среднее и медиана",
+    "мода",
+    "дисперсия",
+    "стандартное отклонение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t5_without_replacement",
+      "evidenceAnchor": "prob",
+      "relation": "touched",
+      "label": "Выбор без возвращения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t5_conditional",
+      "evidenceAnchor": "prob",
+      "relation": "touched",
+      "label": "Условная вероятность · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t5_product",
+      "evidenceAnchor": "prob",
+      "relation": "touched",
+      "label": "Умножение вероятностей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t5_sum",
+      "evidenceAnchor": "cups",
+      "relation": "touched",
+      "label": "Сложение вероятностей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "label": "Выбор без возвращения и последовательные вероятности",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Выбор характеристики центра данных",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Размах, дисперсия и стандартное отклонение",
+      "level": 2,
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Интерпретация разброса и выбросов",
+      "level": 2,
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "17.09.26.html",
+    "pdf": "../pdf_docs/17.09.26.pdf",
+    "tex": "../tex_docs/17.09.26.tex",
+    "lab": "17.09.26-lab.html?mode=markers"
+  }
+},
   {
     "date": "2026-09-16",
     "ktpRefs": [],
@@ -2248,196 +2276,560 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-08-24",
-    "ktpRefs": [],
-    "href": "24.08.26.html",
-    "title": "Теория вероятностей: метод позиций",
-    "navTitle": "Метод позиций",
-    "navSubtitle": "быстрый подсчёт исходов",
-    "summary": "Классическая вероятность, перевод условия на математический язык, метод позиций, повторные испытания, очереди и выбор, правила «И» и «ИЛИ», гибридный подсчёт без громоздких таблиц.",
-    "topics": [
-      "метод позиций",
-      "классическая вероятность",
-      "повторные испытания",
-      "«И» и «ИЛИ»"
-    ],
-    "outcomes": [
-      {
-        "label": "Классическая вероятность",
-        "level": 4,
-        "tone": "good"
-      },
-      {
-        "label": "Метод позиций",
-        "level": 4,
-        "tone": "good"
-      },
-      {
-        "label": "Контроль порядка и выбора",
-        "level": 3,
-        "tone": "good"
-      },
-      {
-        "label": "«И» и «ИЛИ»",
-        "level": 2,
-        "tone": "process"
-      }
-    ],
-    "materials": {
-      "html": "24.08.26.html",
-      "pdf": "../pdf_docs/24.08.26.pdf",
-      "tex": "../tex_docs/24.08.26.tex"
+  "date": "2026-08-24",
+  "ktpRefs": [],
+  "href": "24.08.26.html",
+  "title": "Теория вероятностей: метод позиций",
+  "navTitle": "Метод позиций",
+  "navSubtitle": "быстрый подсчёт исходов",
+  "summary": "Классическая вероятность, перевод условия на математический язык, метод позиций, повторные испытания, очереди и выбор, правила «И» и «ИЛИ», гибридный подсчёт без громоздких таблиц.",
+  "topics": [
+    "метод позиций",
+    "классическая вероятность",
+    "повторные испытания",
+    "«И» и «ИЛИ»"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t4_classic",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Равновозможные исходы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t5_combinatorics",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Комбинаторика в вероятности · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t4_coins",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Монеты и игральные кости · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t4_order",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Случайный порядок · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t4_selection",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Случайный выбор объекта · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t5_sum",
+      "evidenceAnchor": "logic",
+      "relation": "touched",
+      "label": "Сложение вероятностей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t5_product",
+      "evidenceAnchor": "logic",
+      "relation": "touched",
+      "label": "Умножение вероятностей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t5_conditional",
+      "evidenceAnchor": "logic",
+      "relation": "touched",
+      "label": "Условная вероятность · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "label": "Классическая вероятность",
+      "level": 4,
+      "tone": "good"
+    },
+    {
+      "label": "Метод позиций",
+      "level": 4,
+      "tone": "good"
+    },
+    {
+      "label": "Контроль порядка и выбора",
+      "level": 3,
+      "tone": "good"
+    },
+    {
+      "label": "«И» и «ИЛИ»",
+      "level": 2,
+      "tone": "process"
     }
-  },
-  {
-    "date": "2026-08-21",
-    "ktpRefs": [],
-    "href": "21.08.26.html",
-    "title": "Классическая вероятность: табличный метод",
-    "navTitle": "Классическая вероятность",
-    "navSubtitle": "табличный перебор исходов",
-    "summary": "Равновозможные исходы, дубли и очередность, организованный перебор в таблице, задачи на выбор, порядок и серии испытаний без формул комбинаторики.",
-    "topics": [
-      "равновозможные исходы",
-      "табличный перебор",
-      "выбор и порядок",
-      "серии испытаний"
-    ],
-    "outcomes": [
-      {
-        "label": "Построение пространства исходов",
-        "level": 3,
-        "tone": "good"
-      },
-      {
-        "label": "Контроль дублей и порядка",
-        "level": 3,
-        "tone": "good"
-      },
-      {
-        "label": "Проверка m и n",
-        "level": 2,
-        "tone": "process"
-      }
-    ],
-    "materials": {
-      "html": "21.08.26.html",
-      "pdf": "../pdf_docs/21.08.26.pdf",
-      "tex": "../tex_docs/21.08.26.tex"
-    }
-  },
-  {
-    "date": "2026-08-14",
-    "ktpRefs": [],
-    "href": "14.08.26.html",
-    "title": "Векторы на координатной плоскости",
-    "navTitle": "Векторы",
-    "navSubtitle": "координаты, длина и скалярное произведение",
-    "summary": "Интерактивное занятие Ксении Клыковой по векторам на координатной плоскости: координаты, длина, скалярное произведение, угол и действия с векторами.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "14.08.26.html",
-      "pdf": "../pdf_docs/14.08.26.pdf",
-      "tex": "../tex_docs/14.08.26.tex"
-    }
-  },
-  {
-    "date": "2026-08-10",
-    "ktpRefs": [],
-    "href": "10.08.26.html",
-    "title": "Повторение текстовых задач",
-    "navTitle": "Текстовые задачи",
-    "navSubtitle": "движение, работа, сплавы",
-    "summary": "Интерактивное пособие Ксении Клыковой по повторению текстовых задач ЕГЭ.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "10.08.26.html",
-      "pdf": "../pdf_docs/10.08.26.pdf",
-      "tex": "../tex_docs/10.08.26.tex"
-    }
-  },
-  {
-    "date": "2026-08-07",
-    "ktpRefs": [],
-    "href": "07.08.26.html",
-    "title": "Производительность и растворы",
-    "navTitle": "Производительность и растворы",
-    "navSubtitle": "таблицы и баланс вещества",
-    "summary": "Интерактивное пособие Ксении Клыковой по текстовым задачам на производительность и растворы.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "07.08.26.html",
-      "pdf": "../pdf_docs/07.08.26.pdf",
-      "tex": "../tex_docs/07.08.26.tex"
-    }
-  },
-  {
-    "date": "2026-08-03",
-    "ktpRefs": [],
-    "href": "03.08.26.html",
-    "title": "Текстовые задачи на движение",
-    "navTitle": "Движение",
-    "navSubtitle": "S–v–t, встреча и догонка",
-    "summary": "Интерактивное пособие Ксении Клыковой по текстовым задачам на движение.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "03.08.26.html",
-      "pdf": "../pdf_docs/03.08.26.pdf",
-      "tex": "../tex_docs/03.08.26.tex"
-    }
-  },
-  {
-    "date": "2026-07-31",
-    "ktpRefs": [],
-    "href": "31.07.26.html",
-    "title": "Прикладные модели, степени и линейная функция",
-    "navTitle": "Модели и функции",
-    "navSubtitle": "графики и самопроверка",
-    "summary": "Интерактивное пособие для Ксении Клыковой: прикладные модели, степени и линейная функция.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "31.07.26.html",
-      "pdf": "../pdf_docs/31.07.26.pdf",
-      "tex": "../tex_docs/31.07.26.tex"
-    }
-  },
-  {
-    "date": "2026-07-20",
-    "ktpRefs": [],
-    "href": "20-07-26.html",
-    "title": "Занятие 20.07.26",
-    "navTitle": "Занятие 20.07",
-    "navSubtitle": "профильная математика",
-    "summary": "Ксения Клыкова: полный интерактивный конспект по графикам функций, методу узловых точек и пересечениям графиков.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "20-07-26.html",
-      "pdf": "../pdf_docs/20.07.26.pdf",
-      "tex": "../tex_docs/20.07.26.tex"
-    }
-  },
-  {
-    "date": "2026-07-15",
-    "ktpRefs": [],
-    "href": "15-07-26.html",
-    "title": "Занятие 15.07.26",
-    "navTitle": "Занятие 15.07",
-    "navSubtitle": "профильная математика",
-    "summary": "Ксения Клыкова: прикладные формулы, зависимости, степени и проверка ответа.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "15-07-26.html",
-      "pdf": "../pdf_docs/15.07.26.pdf",
-      "tex": "../tex_docs/15.07.26.tex"
-    }
+  ],
+  "materials": {
+    "html": "24.08.26.html",
+    "pdf": "../pdf_docs/24.08.26.pdf",
+    "tex": "../tex_docs/24.08.26.tex"
   }
+},
+  {
+  "date": "2026-08-21",
+  "ktpRefs": [],
+  "href": "21.08.26.html",
+  "title": "Классическая вероятность: табличный метод",
+  "navTitle": "Классическая вероятность",
+  "navSubtitle": "табличный перебор исходов",
+  "summary": "Равновозможные исходы, дубли и очередность, организованный перебор в таблице, задачи на выбор, порядок и серии испытаний без формул комбинаторики.",
+  "topics": [
+    "равновозможные исходы",
+    "табличный перебор",
+    "выбор и порядок",
+    "серии испытаний"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t4_classic",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Равновозможные исходы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t4_enumeration",
+      "evidenceAnchor": "alg",
+      "relation": "touched",
+      "label": "Организованный перебор · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t4_order",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Случайный порядок · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t4_selection",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Случайный выбор объекта · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "label": "Построение пространства исходов",
+      "level": 3,
+      "tone": "good"
+    },
+    {
+      "label": "Контроль дублей и порядка",
+      "level": 3,
+      "tone": "good"
+    },
+    {
+      "label": "Проверка m и n",
+      "level": 2,
+      "tone": "process"
+    }
+  ],
+  "materials": {
+    "html": "21.08.26.html",
+    "pdf": "../pdf_docs/21.08.26.pdf",
+    "tex": "../tex_docs/21.08.26.tex"
+  }
+},
+  {
+  "date": "2026-08-14",
+  "ktpRefs": [],
+  "href": "14.08.26.html",
+  "title": "Векторы на координатной плоскости",
+  "navTitle": "Векторы",
+  "navSubtitle": "координаты, длина и скалярное произведение",
+  "summary": "Интерактивное занятие Ксении Клыковой по векторам на координатной плоскости: координаты, длина, скалярное произведение, угол и действия с векторами.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t2_coordinates",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Координаты вектора · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_length",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Длина вектора · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_dot",
+      "evidenceAnchor": "angle",
+      "relation": "touched",
+      "label": "Скалярное произведение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_angle",
+      "evidenceAnchor": "angle",
+      "relation": "touched",
+      "label": "Угол между векторами · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_operations",
+      "evidenceAnchor": "actions",
+      "relation": "touched",
+      "label": "Сложение и умножение векторов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t2_linear_combo",
+      "evidenceAnchor": "actions",
+      "relation": "touched",
+      "label": "Линейные комбинации · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "14.08.26.html",
+    "pdf": "../pdf_docs/14.08.26.pdf",
+    "tex": "../tex_docs/14.08.26.tex"
+  }
+},
+  {
+  "date": "2026-08-10",
+  "ktpRefs": [],
+  "href": "10.08.26.html",
+  "title": "Повторение текстовых задач",
+  "navTitle": "Текстовые задачи",
+  "navSubtitle": "движение, работа, сплавы",
+  "summary": "Интерактивное пособие Ксении Клыковой по повторению текстовых задач ЕГЭ.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t10_work",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Совместная работа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_trains",
+      "evidenceAnchor": "trains",
+      "relation": "touched",
+      "label": "Поезда и протяжённые объекты · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t9_power",
+      "evidenceAnchor": "formula",
+      "relation": "touched",
+      "label": "Квадратные и степенные модели · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_alloys",
+      "evidenceAnchor": "mix",
+      "relation": "touched",
+      "label": "Сплавы и массовые доли · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_percent",
+      "evidenceAnchor": "mix",
+      "relation": "touched",
+      "label": "Проценты, сплавы и смеси · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_line",
+      "evidenceAnchor": "turn",
+      "relation": "touched",
+      "label": "Движение по прямой · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_validation",
+      "evidenceAnchor": "turn",
+      "relation": "touched",
+      "label": "Проверка ответа · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "10.08.26.html",
+    "pdf": "../pdf_docs/10.08.26.pdf",
+    "tex": "../tex_docs/10.08.26.tex"
+  }
+},
+  {
+  "date": "2026-08-07",
+  "ktpRefs": [],
+  "href": "07.08.26.html",
+  "title": "Производительность и растворы",
+  "navTitle": "Производительность и растворы",
+  "navSubtitle": "таблицы и баланс вещества",
+  "summary": "Интерактивное пособие Ксении Клыковой по текстовым задачам на производительность и растворы.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t10_work",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Совместная работа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_pipes",
+      "evidenceAnchor": "time",
+      "relation": "touched",
+      "label": "Трубы и бассейны · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_percent",
+      "evidenceAnchor": "mix",
+      "relation": "touched",
+      "label": "Проценты, сплавы и смеси · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_validation",
+      "evidenceAnchor": "mix",
+      "relation": "touched",
+      "label": "Проверка ответа · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "07.08.26.html",
+    "pdf": "../pdf_docs/07.08.26.pdf",
+    "tex": "../tex_docs/07.08.26.tex"
+  }
+},
+  {
+  "date": "2026-08-03",
+  "ktpRefs": [],
+  "href": "03.08.26.html",
+  "title": "Текстовые задачи на движение",
+  "navTitle": "Движение",
+  "navSubtitle": "S–v–t, встреча и догонка",
+  "summary": "Интерактивное пособие Ксении Клыковой по текстовым задачам на движение.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t10_line",
+      "evidenceAnchor": "relative",
+      "relation": "touched",
+      "label": "Движение по прямой · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_circle",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Движение по окружности · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_water",
+      "evidenceAnchor": "water",
+      "relation": "touched",
+      "label": "Движение по воде · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_average_speed",
+      "evidenceAnchor": "average",
+      "relation": "touched",
+      "label": "Средняя скорость · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_trains",
+      "evidenceAnchor": "long",
+      "relation": "touched",
+      "label": "Поезда и протяжённые объекты · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_validation",
+      "evidenceAnchor": "relative",
+      "relation": "touched",
+      "label": "Проверка ответа · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "03.08.26.html",
+    "pdf": "../pdf_docs/03.08.26.pdf",
+    "tex": "../tex_docs/03.08.26.tex"
+  }
+},
+  {
+  "date": "2026-07-31",
+  "ktpRefs": [],
+  "href": "31.07.26.html",
+  "title": "Прикладные модели, степени и линейная функция",
+  "navTitle": "Модели и функции",
+  "navSubtitle": "графики и самопроверка",
+  "summary": "Интерактивное пособие для Ксении Клыковой: прикладные модели, степени и линейная функция.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t9_linear",
+      "evidenceAnchor": "profit",
+      "relation": "touched",
+      "label": "Линейные модели · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t9_formula_transform",
+      "evidenceAnchor": "profit",
+      "relation": "touched",
+      "label": "Выражение величины из формулы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t9_power",
+      "evidenceAnchor": "revenue",
+      "relation": "touched",
+      "label": "Квадратные и степенные модели · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Действия со степенями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t11_linear",
+      "evidenceAnchor": "linear",
+      "relation": "touched",
+      "label": "Линейные функции · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "31.07.26.html",
+    "pdf": "../pdf_docs/31.07.26.pdf",
+    "tex": "../tex_docs/31.07.26.tex"
+  }
+},
+  {
+  "date": "2026-07-20",
+  "ktpRefs": [],
+  "href": "20-07-26.html",
+  "title": "Занятие 20.07.26",
+  "navTitle": "Занятие 20.07",
+  "navSubtitle": "профильная математика",
+  "summary": "Ксения Клыкова: полный интерактивный конспект по графикам функций, методу узловых точек и пересечениям графиков.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t11_linear",
+      "evidenceAnchor": "line",
+      "relation": "touched",
+      "label": "Линейные функции · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t11_parabola",
+      "evidenceAnchor": "parabola",
+      "relation": "touched",
+      "label": "Параболы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t11_hyperbola",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched",
+      "label": "Гиперболы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t11_domain",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched",
+      "label": "Область определения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t11_intersections",
+      "evidenceAnchor": "intersection",
+      "relation": "touched",
+      "label": "Число точек пересечения · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "20-07-26.html",
+    "pdf": "../pdf_docs/20.07.26.pdf",
+    "tex": "../tex_docs/20.07.26.tex"
+  }
+},
+  {
+  "date": "2026-07-15",
+  "ktpRefs": [],
+  "href": "15-07-26.html",
+  "title": "Занятие 15.07.26",
+  "navTitle": "Занятие 15.07",
+  "navSubtitle": "профильная математика",
+  "summary": "Ксения Клыкова: прикладные формулы, зависимости, степени и проверка ответа.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "t9_formula_transform",
+      "evidenceAnchor": "translation",
+      "relation": "touched",
+      "label": "Выражение величины из формулы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t9_rational",
+      "evidenceAnchor": "dependence",
+      "relation": "touched",
+      "label": "Рациональные модели · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t9_units",
+      "evidenceAnchor": "dependence",
+      "relation": "touched",
+      "label": "Согласование единиц · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Действия со степенями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_integer_power",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Степень с целым показателем · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_nth_root",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Корень степени n · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "15-07-26.html",
+    "pdf": "../pdf_docs/15.07.26.pdf",
+    "tex": "../tex_docs/15.07.26.tex"
+  }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}
