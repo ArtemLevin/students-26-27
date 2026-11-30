@@ -889,131 +889,468 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-09-28",
-    "ktpRefs": [],
-    "href": "28.09.26.html",
-    "title": "Автомобильные шины",
-    "navTitle": "Автомобильные шины",
-    "summary": "Интерактивное занятие Ярослава Верещагина: маркировка автомобильных шин, размеры колеса, проценты и прикладные задачи ОГЭ",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "28.09.26.html",
-      "pdf": "../pdf_docs/28.09.26.pdf",
-      "tex": "../tex_docs/28.09.26.tex"
+  "date": "2026-09-28",
+  "ktpRefs": [],
+  "href": "28.09.26.html",
+  "title": "Автомобильные шины",
+  "navTitle": "Автомобильные шины",
+  "summary": "Интерактивное занятие Ярослава Верещагина: маркировка автомобильных шин, размеры колеса, проценты и прикладные задачи ОГЭ",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_1_3_1",
+      "evidenceAnchor": "marking",
+      "relation": "touched",
+      "label": "Связь, шины и печи: чтение исходных данных · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_2_3_2",
+      "evidenceAnchor": "formulas",
+      "relation": "touched",
+      "label": "Связь, шины и печи: пропорция и процент · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_3_3_1",
+      "evidenceAnchor": "formulas",
+      "relation": "touched",
+      "label": "Связь, шины и печи: формула зависимости · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_3_3_2",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Связь, шины и печи: процентное изменение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_3_3_3",
+      "evidenceAnchor": "formulas",
+      "relation": "touched",
+      "label": "Связь, шины и печи: перевод единиц · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_1_3_2",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Связь, шины и печи: поиск требуемого значения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_5_3_4",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Связь, шины и печи: проверка решения · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
-  {
-    "date": "2026-09-24",
-    "ktpRefs": [],
-    "href": "24.09.26.html",
-    "title": "Парабола, гипербола и модуль",
-    "navTitle": "Парабола, гипербола и модуль",
-    "summary": "Ярослав Верещагин: парабола, гипербола и модуль — учебная страница по графикам функций для ОГЭ",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "24.09.26.html",
-      "pdf": "../pdf_docs/24.09.26.pdf",
-      "tex": "../tex_docs/24.09.26.tex",
-      "lab": "24.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-21",
-    "ktpRefs": [],
-    "href": "21.09.26.html",
-    "title": "График прямой",
-    "navTitle": "График прямой",
-    "summary": "Ярослав Верещагин: линейная функция y = kx + b, коэффициенты, восстановление формулы по графику и пересечение прямых",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "21.09.26.html",
-      "pdf": "../pdf_docs/21.09.26.pdf",
-      "tex": "../tex_docs/21.09.26.tex",
-      "lab": "21.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-17",
-    "ktpRefs": [],
-    "href": "17.09.26.html",
-    "title": "Линейные неравенства, системы и задачи по формулам",
-    "navTitle": "Линейные неравенства, системы и задачи по формулам",
-    "summary": "Интерактивное занятие Ярослава Верещагина: линейные неравенства, системы и задачи по формулам",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "17.09.26.html",
-      "pdf": "../pdf_docs/17.09.26.pdf",
-      "tex": "../tex_docs/17.09.26.tex",
-      "lab": "17.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-14",
-    "ktpRefs": [],
-    "href": "14.09.26.html",
-    "title": "Степени, корни, уравнения и системы",
-    "navTitle": "Степени, корни, уравнения и системы",
-    "summary": "Интерактивное занятие Ярослава Верещагина: степени, квадратные корни, уравнения и системы",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "14.09.26.html",
-      "pdf": "../pdf_docs/14.09.26.pdf",
-      "tex": "../tex_docs/14.09.26.tex",
-      "lab": "14.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-10",
-    "ktpRefs": [],
-    "href": "10.09.26.html",
-    "title": "Степени, квадратные корни, ФСУ и модуль",
-    "navTitle": "Степени, квадратные корни, ФСУ и модуль",
-    "summary": "Интерактивное занятие Ярослава Верещагина: степени, квадратные корни, формулы сокращённого умножения и модуль",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "10.09.26.html",
-      "pdf": "../pdf_docs/10.09.26.pdf",
-      "tex": "../tex_docs/10.09.26.tex",
-      "lab": "10.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-07",
-    "ktpRefs": [],
-    "href": "07.09.26.html",
-    "title": "Квадратные корни и преобразование выражений",
-    "navTitle": "Квадратные корни и преобразование выражений",
-    "summary": "Интерактивное занятие Ярослава Верещагина: квадратные корни, преобразование выражений и сравнение чисел",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "07.09.26.html",
-      "pdf": "../pdf_docs/07.09.26.pdf",
-      "tex": "../tex_docs/07.09.26.tex"
-    }
-  },
-  {
-    "date": "2026-09-03",
-    "ktpRefs": [],
-    "href": "03.09.26.html",
-    "title": "Дроби, числовая прямая и оценка чисел",
-    "navTitle": "Дроби, числовая прямая и оценка чисел",
-    "summary": "Интерактивное занятие Ярослава Верещагина по дробям, числовой прямой и оценке чисел",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "03.09.26.html",
-      "pdf": "../pdf_docs/03.09.26.pdf",
-      "tex": "../tex_docs/03.09.26.tex",
-      "lab": "03.09.26-lab.html"
-    }
+  ],
+  "materials": {
+    "html": "28.09.26.html",
+    "pdf": "../pdf_docs/28.09.26.pdf",
+    "tex": "../tex_docs/28.09.26.tex"
   }
+},
+  {
+  "date": "2026-09-24",
+  "ktpRefs": [],
+  "href": "24.09.26.html",
+  "title": "Парабола, гипербола и модуль",
+  "navTitle": "Парабола, гипербола и модуль",
+  "summary": "Ярослав Верещагин: парабола, гипербола и модуль — учебная страница по графикам функций для ОГЭ",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_11_2_1",
+      "evidenceAnchor": "parabola",
+      "relation": "touched",
+      "label": "Параболы: характерные точки · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_11_3_1",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched",
+      "label": "Гиперболы: характерные точки · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_11_3_2",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched",
+      "label": "Гиперболы: преобразование графика · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_11_4_1",
+      "evidenceAnchor": "modulus",
+      "relation": "touched",
+      "label": "Функции с модулем: характерные точки · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_11_4_2",
+      "evidenceAnchor": "modulus",
+      "relation": "touched",
+      "label": "Функции с модулем: преобразование графика · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "24.09.26.html",
+    "pdf": "../pdf_docs/24.09.26.pdf",
+    "tex": "../tex_docs/24.09.26.tex",
+    "lab": "24.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-21",
+  "ktpRefs": [],
+  "href": "21.09.26.html",
+  "title": "График прямой",
+  "navTitle": "График прямой",
+  "summary": "Ярослав Верещагин: линейная функция y = kx + b, коэффициенты, восстановление формулы по графику и пересечение прямых",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_11_1_1",
+      "evidenceAnchor": "points",
+      "relation": "touched",
+      "label": "Линейные функции: характерные точки · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_11_1_2",
+      "evidenceAnchor": "families",
+      "relation": "touched",
+      "label": "Линейные функции: преобразование графика · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_9_1_2",
+      "evidenceAnchor": "intersection",
+      "relation": "touched",
+      "label": "Линейные уравнения: выбор метода · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "21.09.26.html",
+    "pdf": "../pdf_docs/21.09.26.pdf",
+    "tex": "../tex_docs/21.09.26.tex",
+    "lab": "21.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-17",
+  "ktpRefs": [],
+  "href": "17.09.26.html",
+  "title": "Линейные неравенства, системы и задачи по формулам",
+  "navTitle": "Линейные неравенства, системы и задачи по формулам",
+  "summary": "Интерактивное занятие Ярослава Верещагина: линейные неравенства, системы и задачи по формулам",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_13_1_1",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Линейные неравенства: равносильные преобразования · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_13_1_2",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Линейные неравенства: граничные точки · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_13_1_3",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Линейные неравенства: числовая прямая · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_13_1_4",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Линейные неравенства: запись ответа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_13_3_3",
+      "evidenceAnchor": "systems",
+      "relation": "touched",
+      "label": "Системы неравенств: числовая прямая · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_13_3_4",
+      "evidenceAnchor": "systems",
+      "relation": "touched",
+      "label": "Системы неравенств: запись ответа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_12_1_3",
+      "evidenceAnchor": "formulas",
+      "relation": "touched",
+      "label": "Вычисление по формуле: подстановка · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_12_1_4",
+      "evidenceAnchor": "formulas",
+      "relation": "touched",
+      "label": "Вычисление по формуле: решение уравнения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_6_1_1",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Обыкновенные дроби: базовые действия · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "17.09.26.html",
+    "pdf": "../pdf_docs/17.09.26.pdf",
+    "tex": "../tex_docs/17.09.26.tex",
+    "lab": "17.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-14",
+  "ktpRefs": [],
+  "href": "14.09.26.html",
+  "title": "Степени, корни, уравнения и системы",
+  "navTitle": "Степени, корни, уравнения и системы",
+  "summary": "Интерактивное занятие Ярослава Верещагина: степени, квадратные корни, уравнения и системы",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_8_1_2",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Степени с целым показателем: тождественное преобразование · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_8_2_2",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Квадратные корни: тождественное преобразование · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_9_1_1",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Линейные уравнения: раскрытие скобок и перенос · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_9_2_2",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Квадратные уравнения: выбор метода · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_9_2_3",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Квадратные уравнения: вычисление корней · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_20_3_1",
+      "evidenceAnchor": "systems",
+      "relation": "touched",
+      "label": "Системы уравнений: выбор метода · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_20_3_4",
+      "evidenceAnchor": "systems",
+      "relation": "touched",
+      "label": "Системы уравнений: решение · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "14.09.26.html",
+    "pdf": "../pdf_docs/14.09.26.pdf",
+    "tex": "../tex_docs/14.09.26.tex",
+    "lab": "14.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-10",
+  "ktpRefs": [],
+  "href": "10.09.26.html",
+  "title": "Степени, квадратные корни, ФСУ и модуль",
+  "navTitle": "Степени, квадратные корни, ФСУ и модуль",
+  "summary": "Интерактивное занятие Ярослава Верещагина: степени, квадратные корни, формулы сокращённого умножения и модуль",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_8_1_1",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Степени с целым показателем: применение определения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_8_1_2",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Степени с целым показателем: тождественное преобразование · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_8_2_2",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Квадратные корни: тождественное преобразование · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_8_2_3",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Квадратные корни: вычисление значения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "square",
+      "relation": "touched",
+      "label": "Алгебраические выражения: тождественное преобразование · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_8_3_1",
+      "evidenceAnchor": "modulus",
+      "relation": "touched",
+      "label": "Алгебраические выражения: применение определения · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "10.09.26.html",
+    "pdf": "../pdf_docs/10.09.26.pdf",
+    "tex": "../tex_docs/10.09.26.tex",
+    "lab": "10.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-07",
+  "ktpRefs": [],
+  "href": "07.09.26.html",
+  "title": "Квадратные корни и преобразование выражений",
+  "navTitle": "Квадратные корни и преобразование выражений",
+  "summary": "Интерактивное занятие Ярослава Верещагина: квадратные корни, преобразование выражений и сравнение чисел",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_8_2_1",
+      "evidenceAnchor": "start",
+      "relation": "touched",
+      "label": "Квадратные корни: применение определения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_8_2_2",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Квадратные корни: тождественное преобразование · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_8_2_3",
+      "evidenceAnchor": "transform",
+      "relation": "touched",
+      "label": "Квадратные корни: вычисление значения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "transform",
+      "relation": "touched",
+      "label": "Алгебраические выражения: тождественное преобразование · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_7_2_1",
+      "evidenceAnchor": "compare",
+      "relation": "touched",
+      "label": "Сравнение чисел: точное сравнение · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "07.09.26.html",
+    "pdf": "../pdf_docs/07.09.26.pdf",
+    "tex": "../tex_docs/07.09.26.tex"
+  }
+},
+  {
+  "date": "2026-09-03",
+  "ktpRefs": [],
+  "href": "03.09.26.html",
+  "title": "Дроби, числовая прямая и оценка чисел",
+  "navTitle": "Дроби, числовая прямая и оценка чисел",
+  "summary": "Интерактивное занятие Ярослава Верещагина по дробям, числовой прямой и оценке чисел",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "oge_6_1_1",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Обыкновенные дроби: базовые действия · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_6_1_3",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Обыкновенные дроби: сокращение и оценка · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_6_2_1",
+      "evidenceAnchor": "decimals",
+      "relation": "touched",
+      "label": "Десятичные дроби: базовые действия · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_7_2_1",
+      "evidenceAnchor": "compare",
+      "relation": "touched",
+      "label": "Сравнение чисел: точное сравнение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_7_3_2",
+      "evidenceAnchor": "compare",
+      "relation": "touched",
+      "label": "Числа на прямой: графическая интерпретация · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "03.09.26.html",
+    "pdf": "../pdf_docs/03.09.26.pdf",
+    "tex": "../tex_docs/03.09.26.tex",
+    "lab": "03.09.26-lab.html"
+  }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}
