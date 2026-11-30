@@ -26,7 +26,8 @@ jobs:
           node -e 'const p=require("/tmp/denis-plan.json");if(!p.executable||p.reviewItems.length||p.conflicts.length||Object.keys(p.ktpChanges||{}).length||Object.keys(p.masteryChanges||{}).length)process.exit(1)'
           node scripts/publish-lesson.mjs denis_ermolaev 30.11.26 --intent "$INTENT" > /tmp/denis-applied.json
           cat /tmp/denis-applied.json
-          node --input-type=module -e 'import fs from "node:fs";import {execFileSync} from "node:child_process";const args=["--","students/denis_ermolaev/site"];const files=[...execFileSync("git",["diff","--name-only",...args],{encoding:"utf8"}).trim().split("\n"),...execFileSync("git",["ls-files","--others","--exclude-standard",...args],{encoding:"utf8"}).trim().split("\n")].filter(Boolean);for(const path of new Set(files))console.log("DENIS_PUBLISH_OUTPUT "+JSON.stringify({path,content:fs.readFileSync(path,"utf8")}));console.log("DENIS_PUBLISH_COUNT "+new Set(files).size)'
+          git diff --exit-code -- students/denis_ermolaev/site
+          test -z "$(git ls-files --others --exclude-standard -- students/denis_ermolaev/site)"
       - name: Validate student and platform
         run: |
           node scripts/student.mjs validate denis_ermolaev
@@ -35,3 +36,58 @@ jobs:
           node shared/practice/audit-lesson-coverage.mjs
           node --test shared/practice/test/*.test.mjs
           node --test pipeline/practice/test/*.test.mjs
+      - name: Install browser harness
+        run: |
+          npm install --prefix /tmp/denis-browser --no-audit --no-fund playwright@1.56.1
+          /tmp/denis-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Lesson and laboratory browser regression
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {pathToFileURL} from 'node:url';
+          import {chromium} from '/tmp/denis-browser/node_modules/playwright/index.mjs';
+          const site=path.resolve('students/denis_ermolaev/site');
+          for(const material of ['../pdf_docs/30.11.26.pdf','../tex_docs/30.11.26.tex','../images/30.11.26.png'])assert.ok(fs.existsSync(path.resolve(site,material)),material);
+          const browser=await chromium.launch({headless:true});
+          const page=await browser.newPage();
+          const errors=[];
+          page.on('pageerror',e=>errors.push(String(e)));
+          page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+          for(const [width,height] of [[375,812],[390,844],[768,1024],[1024,768],[1366,768],[1440,900],[1920,1080]]){
+            await page.setViewportSize({width,height});
+            for(const file of ['30.11.26.html','30.11.26-lab.html']){
+              await page.goto(pathToFileURL(path.join(site,file)).href);
+              for(const theme of ['light','dark']){
+                if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('#theme').click();
+                assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
+                const sizes=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+                assert.ok(sizes.scroll<=sizes.w+2,JSON.stringify({file,width,theme,sizes}));
+              }
+              if(file.endsWith('-lab.html')){
+                for(const deg of [0,45,90,135,180,225,270,315,360]){
+                  await page.locator('[data-angle="'+deg+'"]').click();
+                  assert.equal(await page.locator('#identity').textContent(),'1');
+                  assert.equal(await page.locator('#sin2').textContent(),await page.locator('#sinProd').textContent());
+                  assert.equal(await page.locator('#cos2').textContent(),await page.locator('#cosDiff').textContent());
+                  assert.equal(await page.locator('#cos2').textContent(),await page.locator('#cosSquare').textContent());
+                  assert.equal(await page.locator('#cos2').textContent(),await page.locator('#sinSquare').textContent());
+                  if(deg===90||deg===270)assert.equal(await page.locator('#tan').textContent(),'не определён');
+                  if(deg===0||deg===180||deg===360)assert.equal(await page.locator('#cot').textContent(),'не определён');
+                }
+                await page.locator('#angle').focus();
+                await page.keyboard.press('ArrowLeft');
+                assert.equal(await page.locator('#angleValue').textContent(),'359°');
+              }else{
+                assert.equal(await page.locator('.practice > li').count(),10);
+                await page.locator('details > summary').click();
+                assert.equal(await page.locator('details tbody tr').count(),10);
+                assert.ok(await page.locator('math').count()>=100);
+              }
+            }
+          }
+          assert.deepEqual(errors,[]);
+          await browser.close();
+          console.log('DENIS_BROWSER_PASS: 7 viewport sizes, 2 themes, lesson and laboratory, 9 boundary/anchor cases, keyboard slider and MathML');
+          JS

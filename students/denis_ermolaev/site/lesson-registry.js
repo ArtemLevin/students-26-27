@@ -1,5 +1,78 @@
 export const LESSONS=[
 {
+  "date": "2026-11-30",
+  "ktpRefs": [],
+  "href": "30.11.26.html",
+  "title": "Тригонометрия: преобразования и вычисления",
+  "navTitle": "Тригонометрия: преобразования и вычисления",
+  "navSubtitle": "Тригонометрические преобразования: основное тождество, знаки функций, формулы суммы и разности, приведения и двойного угла, сокращение дробей и последовательное сведение аргументов. 10 упражнений.",
+  "summary": "Тригонометрические преобразования: основное тождество, знаки функций, формулы суммы и разности, приведения и двойного угла, сокращение дробей и последовательное сведение аргументов. 10 упражнений.",
+  "topics": [
+    "Основное тригонометрическое тождество и знаки функций",
+    "Формулы суммы и разности",
+    "Формулы приведения",
+    "Формулы двойного угла и каскад преобразований"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "trig_02",
+      "evidenceAnchor": "identity",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_03",
+      "evidenceAnchor": "identity",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_05",
+      "evidenceAnchor": "identity",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_06",
+      "evidenceAnchor": "sum",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_08",
+      "evidenceAnchor": "sum",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_09",
+      "evidenceAnchor": "sum",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_10",
+      "evidenceAnchor": "sum",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_07",
+      "evidenceAnchor": "reduction",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_11",
+      "evidenceAnchor": "double",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_16",
+      "evidenceAnchor": "cascade",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "30.11.26.html",
+    "pdf": "../pdf_docs/30.11.26.pdf",
+    "tex": "../tex_docs/30.11.26.tex",
+    "lab": "30.11.26-lab.html"
+  }
+},
+{
   "date": "2026-10-26",
   "ktpRefs": [],
   "href": "26.10.26.html",
