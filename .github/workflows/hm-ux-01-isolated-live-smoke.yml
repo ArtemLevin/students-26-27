@@ -1,0 +1,81 @@
+name: HM-UX-01 isolated live Pages smoke
+on:
+  push:
+    branches: ['heatmap/hm-ux-01-live-smoke']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ArtemLevin/students-26-27
+      RELEASE_SHA: 64814c66ed0a9c44fc85bcc3369546b3185b9a6d
+      PAGES_ORIGIN: https://artemlevin.github.io/students-26-27
+    steps:
+      - name: Confirm exact Pages deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 60); do
+            result=$(gh run view 46395099641 --json status,conclusion,headSha)
+            echo "$result"
+            test "$(jq -r .headSha <<< "$result")" = "$RELEASE_SHA"
+            if [ "$(jq -r .status <<< "$result")" = completed ]; then
+              test "$(jq -r .conclusion <<< "$result")" = success
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          ref: 64814c66ed0a9c44fc85bcc3369546b3185b9a6d
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify published component and data-model module bytes
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const pause=ms=>new Promise(r=>setTimeout(r,ms));
+          for(const path of ['shared/student-dashboard/learning-coverage-ui.js','shared/student-dashboard/learning-coverage.js']){
+            const expected=hash(fs.readFileSync(path));
+            let success=false;
+            for(let attempt=0;attempt<12;attempt++){
+              try{
+                const res=await fetch(process.env.PAGES_ORIGIN+'/'+path+'?release='+process.env.RELEASE_SHA+'&attempt='+attempt,{cache:'no-store',signal:AbortSignal.timeout(20000)});
+                const actual=hash(Buffer.from(await res.arrayBuffer()));
+                if(res.ok&&actual===expected){success=true;break;}
+                console.log('RETRY',path,res.status,actual);
+              }catch(e){console.log('RETRY',path,e.message);}
+              await pause(5000);
+            }
+            assert.ok(success,'Live bytes differ from release: '+path);
+            console.log('LIVE_SHA256_PASS',path,expected);
+          }
+          JS
+      - name: Replay full coverage browser regression against public Pages
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const path='shared/student-dashboard/learning-coverage.browser.mjs';
+          let source=fs.readFileSync(path,'utf8');
+          const local="const origin='http://127.0.0.1:'+server.address().port;";
+          const blocked="await call('Network.setBlockedURLs',{urls:['https://*']});";
+          assert.ok(source.includes(local)&&source.includes(blocked));
+          source=source.replace(local,"const origin=process.env.PAGES_ORIGIN;");
+          source=source.replace(blocked,"await call('Network.setCacheDisabled',{cacheDisabled:true});");
+          fs.writeFileSync(path,source);
+          JS
+          node shared/student-dashboard/learning-coverage.browser.mjs
+          echo LIVE_HM_UX_01_PASS
