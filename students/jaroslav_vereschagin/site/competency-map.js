@@ -400,7 +400,7 @@
         details.open = true;
       }
 
-      const touched = group.items.filter((item) => clampLevel(levels[item.id]) > 0 || repeatTopics.has(item.id)).length;
+      const touched = group.items.filter((item) => statusOf(item) !== 'upcoming').length;
       const repeats = group.items.filter((item) => repeatTopics.has(item.id)).length;
       const summary = document.createElement('summary');
       const name = document.createElement('span');
@@ -419,9 +419,9 @@
   }
 
   function getSummary() {
-    const covered = allItems.filter((item) => clampLevel(levels[item.id]) > 0).length;
+    const covered = allItems.filter((item) => statusOf(item) === 'covered').length;
     const repeat = allItems.filter((item) => repeatTopics.has(item.id)).length;
-    const touched = allItems.filter((item) => clampLevel(levels[item.id]) > 0 || repeatTopics.has(item.id)).length;
+    const touched = allItems.filter((item) => statusOf(item) !== 'upcoming').length;
     const coverage = allItems.length ? Math.round(touched / allItems.length * 100) : 0;
     const visible = allItems.filter(itemMatches).length;
     return { covered, repeat, touched, coverage, visible, total: allItems.length };
