@@ -1438,115 +1438,514 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-09-29",
-    "ktpRefs": [],
-    "href": "29.09.26.html",
-    "title": "НОД, алгоритм Евклида и НОК",
-    "navTitle": "НОД, алгоритм Евклида и НОК",
-    "summary": "Интерактивное занятие Нади Клименко: НОД, алгоритм Евклида, взаимно простые числа, сокращение дробей и связь НОД с НОК.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "29.09.26.html",
-      "pdf": "../pdf_docs/29.09.26.pdf",
-      "tex": "../tex_docs/29.09.26.tex",
-      "lab": "29.09.26-lab.html"
+  "date": "2026-09-29",
+  "ktpRefs": [],
+  "href": "29.09.26.html",
+  "title": "НОД, алгоритм Евклида и НОК",
+  "navTitle": "НОД, алгоритм Евклида и НОК",
+  "summary": "Интерактивное занятие Нади Клименко: НОД, алгоритм Евклида, взаимно простые числа, сокращение дробей и связь НОД с НОК.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "div_10",
+      "evidenceAnchor": "euclid",
+      "relation": "touched",
+      "label": "Наибольший общий делитель двух чисел · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_14",
+      "evidenceAnchor": "euclid",
+      "relation": "touched",
+      "label": "Деление с остатком и остаточные рассуждения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_08",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Сокращение дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_11",
+      "evidenceAnchor": "lcm",
+      "relation": "touched",
+      "label": "Наименьшее общее кратное двух чисел · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "model_15",
+      "evidenceAnchor": "applications",
+      "relation": "touched",
+      "label": "Оценка реалистичности ответа · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
-  {
-    "date": "2026-09-26",
-    "ktpRefs": [],
-    "href": "26.09.26.html",
-    "title": "НОД, НОК и движение",
-    "navTitle": "НОД, НОК и движение",
-    "summary": "Интерактивное занятие Нади Клименко: простые уравнения, НОД и НОК, связь НОД и НОК, степени простых множителей и встречное движение.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "26.09.26.html",
-      "pdf": "../pdf_docs/26.09.26.pdf",
-      "tex": "../tex_docs/26.09.26.tex"
-    }
-  },
-  {
-    "date": "2026-09-22",
-    "ktpRefs": [],
-    "href": "22.09.26.html",
-    "title": "Уравнения, проценты, НОД и НОК",
-    "navTitle": "Уравнения, проценты, НОД и НОК",
-    "summary": "Интерактивное занятие Нади Клименко: уравнения, проценты, НОД и НОК.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "22.09.26.html",
-      "pdf": "../pdf_docs/22.09.26.pdf",
-      "tex": "../tex_docs/22.09.26.tex"
-    }
-  },
-  {
-    "date": "2026-09-19",
-    "ktpRefs": [],
-    "href": "19.09.26.html",
-    "title": "НОД, взаимно простые числа и факториал",
-    "navTitle": "НОД, взаимно простые числа и факториал",
-    "summary": "Интерактивное занятие Нади Клименко: взаимно простые числа, НОД, одинаковые группы и факториал.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "19.09.26.html",
-      "pdf": "../pdf_docs/19.09.26.pdf",
-      "tex": "../tex_docs/19.09.26.tex",
-      "lab": "19.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-15",
-    "ktpRefs": [],
-    "href": "15.09.26.html",
-    "title": "Проценты, средняя скорость и НОД",
-    "navTitle": "Проценты, средняя скорость и НОД",
-    "summary": "Интерактивное занятие Нади Клименко: проценты, средняя скорость, быстрые вычисления и наибольший общий делитель.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "15.09.26.html",
-      "pdf": "../pdf_docs/15.09.26.pdf",
-      "tex": "../tex_docs/15.09.26.tex",
-      "lab": "15.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-12",
-    "ktpRefs": [],
-    "href": "12.09.26.html",
-    "title": "Средняя скорость, математические модели и проценты",
-    "navTitle": "Средняя скорость, математические модели и проценты",
-    "summary": "Интерактивное занятие Нади Клименко: средняя скорость, математические модели и проценты.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "12.09.26.html",
-      "pdf": "../pdf_docs/12.09.26.pdf",
-      "tex": "../tex_docs/12.09.26.tex",
-      "lab": "12.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-08",
-    "ktpRefs": [],
-    "href": "08.09.26.html",
-    "title": "Среднее арифметическое и математическое моделирование",
-    "navTitle": "Среднее арифметическое и математическое моделирование",
-    "summary": "Интерактивное занятие Нади Клименко: среднее арифметическое и математическое моделирование, 08.09.26.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "08.09.26.html",
-      "pdf": "../pdf_docs/08.09.26.pdf",
-      "tex": "../tex_docs/08.09.26.tex",
-      "lab": "08.09.26-lab.html"
-    }
+  ],
+  "materials": {
+    "html": "29.09.26.html",
+    "pdf": "../pdf_docs/29.09.26.pdf",
+    "tex": "../tex_docs/29.09.26.tex",
+    "lab": "29.09.26-lab.html"
   }
+},
+  {
+  "date": "2026-09-26",
+  "ktpRefs": [],
+  "href": "26.09.26.html",
+  "title": "НОД, НОК и движение",
+  "navTitle": "НОД, НОК и движение",
+  "summary": "Интерактивное занятие Нади Клименко: простые уравнения, НОД и НОК, связь НОД и НОК, степени простых множителей и встречное движение.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "alg_11",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Нахождение неизвестного компонента действия · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "alg_13",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Решение линейного уравнения арифметическими действиями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_08",
+      "evidenceAnchor": "factorization",
+      "relation": "touched",
+      "label": "Простые и составные числа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_09",
+      "evidenceAnchor": "factorization",
+      "relation": "touched",
+      "label": "Разложение числа на простые множители · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_10",
+      "evidenceAnchor": "gcd-lcm",
+      "relation": "touched",
+      "label": "Наибольший общий делитель двух чисел · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_11",
+      "evidenceAnchor": "identity",
+      "relation": "touched",
+      "label": "Наименьшее общее кратное двух чисел · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "model_07",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Задачи на встречное движение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "alg_12",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Составление простого уравнения по тексту · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "alg_14",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Проверка найденного решения уравнения · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "26.09.26.html",
+    "pdf": "../pdf_docs/26.09.26.pdf",
+    "tex": "../tex_docs/26.09.26.tex"
+  }
+},
+  {
+  "date": "2026-09-22",
+  "ktpRefs": [],
+  "href": "22.09.26.html",
+  "title": "Уравнения, проценты, НОД и НОК",
+  "navTitle": "Уравнения, проценты, НОД и НОК",
+  "summary": "Интерактивное занятие Нади Клименко: уравнения, проценты, НОД и НОК.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "alg_11",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Нахождение неизвестного компонента действия · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "alg_13",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Решение линейного уравнения арифметическими действиями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "alg_14",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Проверка найденного решения уравнения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ratio_11",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Нахождение процента от величины · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ratio_12",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Нахождение величины по её проценту · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ratio_13",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Выражение отношения величин в процентах · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_10",
+      "evidenceAnchor": "gcd-lcm",
+      "relation": "touched",
+      "label": "Наибольший общий делитель двух чисел · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_11",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Наименьшее общее кратное двух чисел · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "22.09.26.html",
+    "pdf": "../pdf_docs/22.09.26.pdf",
+    "tex": "../tex_docs/22.09.26.tex"
+  }
+},
+  {
+  "date": "2026-09-19",
+  "ktpRefs": [],
+  "href": "19.09.26.html",
+  "title": "НОД, взаимно простые числа и факториал",
+  "navTitle": "НОД, взаимно простые числа и факториал",
+  "summary": "Интерактивное занятие Нади Клименко: взаимно простые числа, НОД, одинаковые группы и факториал.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "div_01",
+      "evidenceAnchor": "coprime",
+      "relation": "touched",
+      "label": "Понятие делителя числа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_09",
+      "evidenceAnchor": "gcd",
+      "relation": "touched",
+      "label": "Разложение числа на простые множители · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_10",
+      "evidenceAnchor": "gcd",
+      "relation": "touched",
+      "label": "Наибольший общий делитель двух чисел · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "model_15",
+      "evidenceAnchor": "groups",
+      "relation": "touched",
+      "label": "Оценка реалистичности ответа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "logic_05",
+      "evidenceAnchor": "factorial",
+      "relation": "touched",
+      "label": "Правило произведения в простых подсчётах · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "logic_06",
+      "evidenceAnchor": "factorial",
+      "relation": "touched",
+      "label": "Задачи на размещение объектов по условиям · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "19.09.26.html",
+    "pdf": "../pdf_docs/19.09.26.pdf",
+    "tex": "../tex_docs/19.09.26.tex",
+    "lab": "19.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-15",
+  "ktpRefs": [],
+  "href": "15.09.26.html",
+  "title": "Проценты, средняя скорость и НОД",
+  "navTitle": "Проценты, средняя скорость и НОД",
+  "summary": "Интерактивное занятие Нади Клименко: проценты, средняя скорость, быстрые вычисления и наибольший общий делитель.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ratio_11",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Нахождение процента от величины · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ratio_12",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Нахождение величины по её проценту · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ratio_13",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Выражение отношения величин в процентах · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "model_14",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Задачи на проценты в несколько действий · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "model_06",
+      "evidenceAnchor": "speed",
+      "relation": "touched",
+      "label": "Модель «скорость — время — расстояние» · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "dec_11",
+      "evidenceAnchor": "speed",
+      "relation": "touched",
+      "label": "Единицы массы, времени и скорости · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_05",
+      "evidenceAnchor": "calc",
+      "relation": "touched",
+      "label": "Переход от смешанного числа к неправильной дроби · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_14",
+      "evidenceAnchor": "calc",
+      "relation": "touched",
+      "label": "Деление обыкновенных дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_09",
+      "evidenceAnchor": "gcd",
+      "relation": "touched",
+      "label": "Разложение числа на простые множители · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_10",
+      "evidenceAnchor": "gcd",
+      "relation": "touched",
+      "label": "Наибольший общий делитель двух чисел · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_05",
+      "evidenceAnchor": "gcd",
+      "relation": "touched",
+      "label": "Признак делимости на 3 и 9 · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "15.09.26.html",
+    "pdf": "../pdf_docs/15.09.26.pdf",
+    "tex": "../tex_docs/15.09.26.tex",
+    "lab": "15.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-12",
+  "ktpRefs": [],
+  "href": "12.09.26.html",
+  "title": "Средняя скорость, математические модели и проценты",
+  "navTitle": "Средняя скорость, математические модели и проценты",
+  "summary": "Интерактивное занятие Нади Клименко: средняя скорость, математические модели и проценты.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "model_06",
+      "evidenceAnchor": "speed",
+      "relation": "touched",
+      "label": "Модель «скорость — время — расстояние» · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "dec_11",
+      "evidenceAnchor": "speed",
+      "relation": "touched",
+      "label": "Единицы массы, времени и скорости · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "model_15",
+      "evidenceAnchor": "speed",
+      "relation": "touched",
+      "label": "Оценка реалистичности ответа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "alg_12",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Составление простого уравнения по тексту · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "alg_05",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Сбор числовых и буквенных частей выражения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ratio_10",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Понятие процента · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ratio_11",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Нахождение процента от величины · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ratio_12",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Нахождение величины по её проценту · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ratio_13",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Выражение отношения величин в процентах · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "model_14",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Задачи на проценты в несколько действий · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "12.09.26.html",
+    "pdf": "../pdf_docs/12.09.26.pdf",
+    "tex": "../tex_docs/12.09.26.tex",
+    "lab": "12.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-08",
+  "ktpRefs": [],
+  "href": "08.09.26.html",
+  "title": "Среднее арифметическое и математическое моделирование",
+  "navTitle": "Среднее арифметическое и математическое моделирование",
+  "summary": "Интерактивное занятие Нади Клименко: среднее арифметическое и математическое моделирование, 08.09.26.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "data_01",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Понятие среднего арифметического · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "data_02",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Восстановление суммы по среднему арифметическому · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "data_03",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Среднее арифметическое объединённых групп · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "data_04",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Среднее трёх последовательных чисел · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "data_05",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Сравнение среднего с исходными значениями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "alg_12",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Составление простого уравнения по тексту · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "alg_14",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Проверка найденного решения уравнения · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "08.09.26.html",
+    "pdf": "../pdf_docs/08.09.26.pdf",
+    "tex": "../tex_docs/08.09.26.tex",
+    "lab": "08.09.26-lab.html"
+  }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}
