@@ -878,112 +878,553 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-09-29",
-    "ktpRefs": [],
-    "href": "29.09.26.html",
-    "title": "Общий знаменатель",
-    "navTitle": "Общий знаменатель",
-    "summary": "Интерактивное занятие Ксении Васильченко: сокращение дробей, приведение к общему знаменателю и перевод обыкновенной дроби в конечную десятичную.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "29.09.26.html",
-      "pdf": "../pdf_docs/29.09.26.pdf",
-      "tex": "../tex_docs/29.09.26.tex"
+  "date": "2026-09-29",
+  "ktpRefs": [],
+  "href": "29.09.26.html",
+  "title": "Общий знаменатель",
+  "navTitle": "Общий знаменатель",
+  "summary": "Интерактивное занятие Ксении Васильченко: сокращение дробей, приведение к общему знаменателю и перевод обыкновенной дроби в конечную десятичную.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "frac_base_09",
+      "evidenceAnchor": "reduce",
+      "relation": "touched",
+      "label": "Основное свойство дроби · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_base_11",
+      "evidenceAnchor": "reduce",
+      "relation": "touched",
+      "label": "Сокращение дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_base_12",
+      "evidenceAnchor": "denominator",
+      "relation": "touched",
+      "label": "Приведение дроби к новому знаменателю · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_base_17",
+      "evidenceAnchor": "denominator",
+      "relation": "touched",
+      "label": "Проверка возможности приведения к заданному знаменателю · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_21",
+      "evidenceAnchor": "common",
+      "relation": "touched",
+      "label": "Наименьшее общее кратное (НОК) · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_ops_04",
+      "evidenceAnchor": "common",
+      "relation": "touched",
+      "label": "Вычитание дробей с разными знаменателями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "dec_19",
+      "evidenceAnchor": "decimal",
+      "relation": "touched",
+      "label": "Перевод обыкновенной дроби в конечную десятичную · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
-  {
-    "date": "2026-09-24",
-    "ktpRefs": [],
-    "href": "24.09.26.html",
-    "title": "НОД и НОК",
-    "navTitle": "НОД и НОК",
-    "summary": "Интерактивное занятие Ксении Васильченко: НОД и НОК, разложение на простые множители и выбор метода в текстовых задачах.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "24.09.26.html",
-      "pdf": "../pdf_docs/24.09.26.pdf",
-      "tex": "../tex_docs/24.09.26.tex"
-    }
-  },
-  {
-    "date": "2026-09-22",
-    "ktpRefs": [],
-    "href": "22.09.26.html",
-    "title": "НОД в задачах и составные уравнения",
-    "navTitle": "НОД в задачах и составные уравнения",
-    "summary": "Занятие Ксении Васильченко: вычисления с дробями, смысл НОД в текстовых задачах и составные уравнения.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "22.09.26.html",
-      "pdf": "../pdf_docs/22.09.26.pdf",
-      "tex": "../tex_docs/22.09.26.tex"
-    }
-  },
-  {
-    "date": "2026-09-17",
-    "ktpRefs": [],
-    "href": "17.09.26.html",
-    "title": "Признаки делимости, простые множители и НОД",
-    "navTitle": "Признаки делимости, простые множители и НОД",
-    "summary": "Интерактивное занятие Ксении Васильченко: признаки делимости, простые множители и наибольший общий делитель.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "17.09.26.html",
-      "pdf": "../pdf_docs/17.09.26.pdf",
-      "tex": "../tex_docs/17.09.26.tex",
-      "lab": "17.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-15",
-    "ktpRefs": [],
-    "href": "15.09.26.html",
-    "title": "Дроби, среднее арифметическое, уравнения и средняя скорость",
-    "navTitle": "Дроби, среднее арифметическое, уравнения и средняя скорость",
-    "summary": "Интерактивное занятие Ксении Васильченко: дроби, среднее арифметическое, простейшие уравнения и средняя скорость.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "15.09.26.html",
-      "pdf": "../pdf_docs/15.09.26.pdf",
-      "tex": "../tex_docs/15.09.26.tex",
-      "lab": "15.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-10",
-    "ktpRefs": [],
-    "href": "10.09.26.html",
-    "title": "Десятичные и обыкновенные дроби",
-    "navTitle": "Десятичные и обыкновенные дроби",
-    "summary": "Интерактивное занятие Ксении Васильченко: десятичные и обыкновенные дроби, действия, смешанные числа, сокращение и разложение на простые множители.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "10.09.26.html",
-      "pdf": "../pdf_docs/10.09.26.pdf",
-      "tex": "../tex_docs/10.09.26.tex"
-    }
-  },
-  {
-    "date": "2026-09-08",
-    "ktpRefs": [],
-    "href": "08.09.26.html",
-    "title": "Десятичные дроби, среднее арифметическое и простейшие уравнения",
-    "navTitle": "Десятичные дроби, среднее арифметическое и простейшие уравнения",
-    "summary": "Интерактивное занятие Ксении Васильченко: десятичные дроби, среднее арифметическое и простейшие уравнения.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "08.09.26.html",
-      "pdf": "../pdf_docs/08.09.26.pdf",
-      "tex": "../tex_docs/08.09.26.tex"
-    }
+  ],
+  "materials": {
+    "html": "29.09.26.html",
+    "pdf": "../pdf_docs/29.09.26.pdf",
+    "tex": "../tex_docs/29.09.26.tex"
   }
+},
+  {
+  "date": "2026-09-24",
+  "ktpRefs": [],
+  "href": "24.09.26.html",
+  "title": "НОД и НОК",
+  "navTitle": "НОД и НОК",
+  "summary": "Интерактивное занятие Ксении Васильченко: НОД и НОК, разложение на простые множители и выбор метода в текстовых задачах.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "div_01",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Понятие делителя числа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_02",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Понятие кратного числа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_20",
+      "evidenceAnchor": "compute",
+      "relation": "touched",
+      "label": "Наибольший общий делитель (НОД) · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_21",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Наименьшее общее кратное (НОК) · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "word_21",
+      "evidenceAnchor": "choose",
+      "relation": "touched",
+      "label": "Выбор НОД или НОК по смыслу задачи · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "word_20",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "НОД в задачах на одинаковые группы и наборы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_08",
+      "evidenceAnchor": "warmup",
+      "relation": "touched",
+      "label": "Нахождение неизвестного делителя · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "24.09.26.html",
+    "pdf": "../pdf_docs/24.09.26.pdf",
+    "tex": "../tex_docs/24.09.26.tex"
+  }
+},
+  {
+  "date": "2026-09-22",
+  "ktpRefs": [],
+  "href": "22.09.26.html",
+  "title": "НОД в задачах и составные уравнения",
+  "navTitle": "НОД в задачах и составные уравнения",
+  "summary": "Занятие Ксении Васильченко: вычисления с дробями, смысл НОД в текстовых задачах и составные уравнения.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "frac_ops_03",
+      "evidenceAnchor": "warmup",
+      "relation": "touched",
+      "label": "Сложение дробей с разными знаменателями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_base_06",
+      "evidenceAnchor": "warmup",
+      "relation": "touched",
+      "label": "Переход из смешанного числа в неправильную дробь · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_ops_11",
+      "evidenceAnchor": "warmup",
+      "relation": "touched",
+      "label": "Деление обыкновенных дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_20",
+      "evidenceAnchor": "gcd",
+      "relation": "touched",
+      "label": "Наибольший общий делитель (НОД) · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "word_20",
+      "evidenceAnchor": "meaning",
+      "relation": "touched",
+      "label": "НОД в задачах на одинаковые группы и наборы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_07",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Нахождение неизвестного делимого · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_17",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Составное уравнение с выражением в числителе или знаменателе · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_09",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Проверка найденного неизвестного подстановкой · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "22.09.26.html",
+    "pdf": "../pdf_docs/22.09.26.pdf",
+    "tex": "../tex_docs/22.09.26.tex"
+  }
+},
+  {
+  "date": "2026-09-17",
+  "ktpRefs": [],
+  "href": "17.09.26.html",
+  "title": "Признаки делимости, простые множители и НОД",
+  "navTitle": "Признаки делимости, простые множители и НОД",
+  "summary": "Интерактивное занятие Ксении Васильченко: признаки делимости, простые множители и наибольший общий делитель.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "div_07",
+      "evidenceAnchor": "divisibility",
+      "relation": "touched",
+      "label": "Признак делимости на 2 · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_10",
+      "evidenceAnchor": "divisibility",
+      "relation": "touched",
+      "label": "Признак делимости на 3 · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_17",
+      "evidenceAnchor": "divisibility",
+      "relation": "touched",
+      "label": "Признак делимости на 4 · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_08",
+      "evidenceAnchor": "divisibility",
+      "relation": "touched",
+      "label": "Признак делимости на 5 · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_18",
+      "evidenceAnchor": "divisibility",
+      "relation": "touched",
+      "label": "Признак делимости на 6 · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_06",
+      "evidenceAnchor": "factors",
+      "relation": "touched",
+      "label": "Простые и составные числа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_19",
+      "evidenceAnchor": "factors",
+      "relation": "touched",
+      "label": "Разложение на простые множители · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_20",
+      "evidenceAnchor": "gcd",
+      "relation": "touched",
+      "label": "Наибольший общий делитель (НОД) · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_ops_12",
+      "evidenceAnchor": "warmup",
+      "relation": "touched",
+      "label": "Действия со смешанными числами через неправильные дроби · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "17.09.26.html",
+    "pdf": "../pdf_docs/17.09.26.pdf",
+    "tex": "../tex_docs/17.09.26.tex",
+    "lab": "17.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-15",
+  "ktpRefs": [],
+  "href": "15.09.26.html",
+  "title": "Дроби, среднее арифметическое, уравнения и средняя скорость",
+  "navTitle": "Дроби, среднее арифметическое, уравнения и средняя скорость",
+  "summary": "Интерактивное занятие Ксении Васильченко: дроби, среднее арифметическое, простейшие уравнения и средняя скорость.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "dec_10",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Вычитание десятичных дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_ops_04",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Вычитание дробей с разными знаменателями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_ops_11",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Деление обыкновенных дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "arith_21",
+      "evidenceAnchor": "mean",
+      "relation": "touched",
+      "label": "Среднее арифметическое нескольких чисел · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_03",
+      "evidenceAnchor": "mean",
+      "relation": "touched",
+      "label": "Нахождение неизвестного слагаемого · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_17",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Составное уравнение с выражением в числителе или знаменателе · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_11",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Составление буквенного выражения по условию · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "word_19",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Средняя скорость на всём пути · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "units_03",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Единицы времени и переход между ними · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "15.09.26.html",
+    "pdf": "../pdf_docs/15.09.26.pdf",
+    "tex": "../tex_docs/15.09.26.tex",
+    "lab": "15.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-10",
+  "ktpRefs": [],
+  "href": "10.09.26.html",
+  "title": "Десятичные и обыкновенные дроби",
+  "navTitle": "Десятичные и обыкновенные дроби",
+  "summary": "Интерактивное занятие Ксении Васильченко: десятичные и обыкновенные дроби, действия, смешанные числа, сокращение и разложение на простые множители.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "dec_09",
+      "evidenceAnchor": "decimals",
+      "relation": "touched",
+      "label": "Сложение десятичных дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "dec_12",
+      "evidenceAnchor": "decimals",
+      "relation": "touched",
+      "label": "Умножение десятичных дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_base_02",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Числитель и знаменатель дроби · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_base_03",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Правильная дробь · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_base_04",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Неправильная дробь · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_ops_03",
+      "evidenceAnchor": "mixed",
+      "relation": "touched",
+      "label": "Сложение дробей с разными знаменателями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_base_06",
+      "evidenceAnchor": "mixed",
+      "relation": "touched",
+      "label": "Переход из смешанного числа в неправильную дробь · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_base_07",
+      "evidenceAnchor": "mixed",
+      "relation": "touched",
+      "label": "Выделение целой части из неправильной дроби · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "frac_base_11",
+      "evidenceAnchor": "reduce",
+      "relation": "touched",
+      "label": "Сокращение дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_19",
+      "evidenceAnchor": "reduce",
+      "relation": "touched",
+      "label": "Разложение на простые множители · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "10.09.26.html",
+    "pdf": "../pdf_docs/10.09.26.pdf",
+    "tex": "../tex_docs/10.09.26.tex"
+  }
+},
+  {
+  "date": "2026-09-08",
+  "ktpRefs": [],
+  "href": "08.09.26.html",
+  "title": "Десятичные дроби, среднее арифметическое и простейшие уравнения",
+  "navTitle": "Десятичные дроби, среднее арифметическое и простейшие уравнения",
+  "summary": "Интерактивное занятие Ксении Васильченко: десятичные дроби, среднее арифметическое и простейшие уравнения.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "arith_02",
+      "evidenceAnchor": "start",
+      "relation": "touched",
+      "label": "Вычитание многозначных натуральных чисел · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "arith_19",
+      "evidenceAnchor": "start",
+      "relation": "touched",
+      "label": "Порядок действий со скобками · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "dec_01",
+      "evidenceAnchor": "decimal",
+      "relation": "touched",
+      "label": "Разряды десятичной дроби · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "dec_08",
+      "evidenceAnchor": "decimal",
+      "relation": "touched",
+      "label": "Приписывание и удаление нулей справа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "dec_07",
+      "evidenceAnchor": "decimal",
+      "relation": "touched",
+      "label": "Сравнение десятичных дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "dec_09",
+      "evidenceAnchor": "addsub",
+      "relation": "touched",
+      "label": "Сложение десятичных дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "dec_10",
+      "evidenceAnchor": "addsub",
+      "relation": "touched",
+      "label": "Вычитание десятичных дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "dec_12",
+      "evidenceAnchor": "muldiv",
+      "relation": "touched",
+      "label": "Умножение десятичных дробей · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "dec_13",
+      "evidenceAnchor": "muldiv",
+      "relation": "touched",
+      "label": "Деление десятичной дроби на натуральное число · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "arith_21",
+      "evidenceAnchor": "mean",
+      "relation": "touched",
+      "label": "Среднее арифметическое нескольких чисел · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_06",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Нахождение неизвестного множителя · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_09",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Проверка найденного неизвестного подстановкой · исторический охват",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "08.09.26.html",
+    "pdf": "../pdf_docs/08.09.26.pdf",
+    "tex": "../tex_docs/08.09.26.tex"
+  }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}
