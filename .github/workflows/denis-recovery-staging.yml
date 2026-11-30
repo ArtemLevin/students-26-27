@@ -1,0 +1,62 @@
+name: Denis two-lesson publication rehearsal
+on:
+  push:
+    branches: ['heatmap/denis-2026-11-30-recovery-staging']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native dry-run and atomic publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          student=denis_ermolaev
+          root=students/$student
+          for date in 2026-11-02 2026-11-16; do
+            intent="$root/site/data/publication-intents/$date.json"
+            node scripts/publish-lesson.mjs "$student" "$date" --intent "$intent" --dry-run > "$RUNNER_TEMP/plan.json"
+            node --input-type=module -e '
+              import fs from "node:fs";import assert from "node:assert/strict";
+              const p=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/plan.json"));
+              assert.equal(p.executable,true);assert.deepEqual(p.reviewItems,[]);assert.deepEqual(p.conflicts,[]);
+              console.log("DENIS_PLAN "+JSON.stringify(p));
+            '
+            node scripts/publish-lesson.mjs "$student" "$date" --intent "$intent" > "$RUNNER_TEMP/apply.json"
+            cat "$RUNNER_TEMP/apply.json"
+          done
+          node scripts/student.mjs validate "$student"
+          node scripts/student.mjs audit
+          node --test "$root"/site/tests/*.test.mjs
+          node scripts/audit-learning-coverage.mjs --json > "$RUNNER_TEMP/audit.json"
+          node --input-type=module -e '
+            import fs from "node:fs";import assert from "node:assert/strict";
+            const a=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/audit.json"));
+            const s=a.students.find(x=>x.id==="denis_ermolaev");
+            assert.equal(s.lessons.length,5);assert.ok(s.lessons.every(l=>l.coveredIds.length));
+            assert.equal(s.covered,28);assert.equal(a.totals.unknownIds,0);assert.equal(a.totals.badAnchors,0);
+            assert.deepEqual(a.totals.parityFailures,[]);
+            console.log("DENIS_AUDIT "+JSON.stringify({lessons:s.lessons.length,covered:s.covered,catalog:s.catalogSize,dates:s.lessons.map(l=>({date:l.date,covered:l.coveredIds.length}))}));
+          '
+          git diff --name-only
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const root='students/denis_ermolaev/site/';
+          const expected=[root+'data/lessons/2026-11-02.lesson.json',root+'data/lessons/2026-11-16.lesson.json',root+'lesson-registry.js'].sort();
+          const tracked=execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
+          const untracked=execFileSync('git',['ls-files','--others','--exclude-standard'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
+          assert.deepEqual([...tracked,...untracked].sort(),expected);
+          for(const path of expected){
+            const content=fs.readFileSync(path,'utf8');
+            const sha=execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim();
+            console.log('DENIS_OUTPUT '+JSON.stringify({path,sha,content}));
+          }
+          JS
+      - name: Browser coverage regression
+        run: node shared/student-dashboard/learning-coverage.browser.mjs
