@@ -1,3 +1,4 @@
+import {cumulativeCoverage,COVERAGE_LABELS} from '../../../shared/student-dashboard/learning-coverage.js';
 (() => {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
@@ -10,7 +11,7 @@
     'Навык устойчив в смешанных и отсроченных заданиях.'
   ];
   const $ = id => document.getElementById(id);
-  const state = {items:[], groups:[], levels:{}, selected:null, filter:'all', query:'', lessons:[], contract:null, isReady:false, evidenceRequest:0};
+  const state = {items:[], groups:[], levels:{}, selected:null, filter:'all', query:'', lessons:[], contract:null, isReady:false, evidenceRequest:0,mode:'coverage',coverage:null};
   const els = {svg:$('radialMap'), catalog:$('catalogList'), status:$('dataStatus'), filters:$('filters')};
   const safePath = p => typeof p==='string' && /^site\/[a-zA-Z0-9/_\-.]+$/.test(p) && !p.split('/').includes('..');
   const siteUrl = p => new URL('../'+p, location.href).href;
@@ -62,7 +63,11 @@
   const level=id => state.levels[id]===undefined?null:state.levels[id].level;
   const levelName=value => value===null?'Нет подтверждённой оценки':labels[value];
   const chosen = item => state.selected===item.id;
-  const visible = item => (state.filter==='all' || (state.filter==='unknown'?level(item.id)===null:String(level(item.id))===state.filter)) && (!state.query || (item.title+' '+item.group.name+' '+item.id).toLocaleLowerCase('ru').includes(state.query));
+  const relation=id=>state.coverage?.byId.get(id)?.relation||'none';
+  const displayState=id=>state.mode==='coverage'?relation(id):level(id)===null?'unknown':String(level(id));
+  const displayLabel=id=>state.mode==='coverage'?(COVERAGE_LABELS[relation(id)]||'Пока нет отметки'):levelName(level(id));
+  const matchesFilter=id=>state.filter==='all'||(state.mode==='coverage'&&state.filter==='covered'?relation(id)!=='none':state.mode==='coverage'&&state.filter==='new'?state.coverage.newIds.has(id):displayState(id)===state.filter);
+  const visible = item => matchesFilter(item.id) && (!state.query || (item.title+' '+item.group.name+' '+item.id).toLocaleLowerCase('ru').includes(state.query));
   function polar(radius,angle){
     const rad=(angle-90)*Math.PI/180;
     return {x:420+radius*Math.cos(rad),y:420+radius*Math.sin(rad)};
@@ -89,9 +94,11 @@
         g.items.forEach((item,i)=>{
           const row=i%ringCount,col=Math.floor(i/ringCount),rIn=110+row*220/ringCount,rOut=110+(row+1)*220/ringCount-2;
           const d=arc(rIn,rOut,sectorStart+col*step+.15,sectorStart+(col+1)*step-.15);
-          const attributes={d,class:'radial-cell',tabindex:'0',role:'button','data-id':item.id,'data-level':level(item.id)===null?'unknown':level(item.id),'aria-label':item.title+'; '+g.name+'; '+levelName(level(item.id))};
+          const attributes={d,class:'radial-cell',tabindex:'0',role:'button','data-id':item.id,'data-level':level(item.id)===null?'unknown':level(item.id),'data-state':displayState(item.id),'aria-label':item.title+'; '+g.name+'; '+displayLabel(item.id)};
           const path=svgNode('path',attributes,svg);
-          svgNode('title',{},path).textContent=item.title+' — '+levelName(level(item.id));
+          svgNode('title',{},path).textContent=item.title+' — '+displayLabel(item.id);
+          if(state.mode==='coverage'&&relation(item.id)!=='none')path.dataset.coverage=relation(item.id);
+          if(state.mode==='coverage'&&state.coverage.newIds.has(item.id))path.dataset.new='true';
         });
         if(span>12){
           const mid=polar(367,start+span/2);
@@ -101,9 +108,11 @@
       });
     }
     svgNode('circle',{cx:420,cy:420,r:106,class:'radial-center'},svg);
-    svgNode('text',{x:420,y:406,class:'radial-center-primary'},svg).textContent=state.items.length||'—';
-    svgNode('text',{x:420,y:434,class:'radial-center-small'},svg).textContent='НАВЫКОВ';
-    svgNode('text',{x:420,y:454,class:'radial-center-caption'},svg).textContent=Object.keys(state.levels).filter(id=>state.items.some(x=>x.id===id)).length+' имеют оценку';
+    const count=state.mode==='coverage'?state.coverage.byId.size:state.items.filter(item=>level(item.id)!==null).length;
+    svgNode('text',{x:420,y:406,class:'radial-center-primary'},svg).textContent=count;
+    svgNode('text',{x:420,y:434,class:'radial-center-small'},svg).textContent='ИЗ '+state.items.length;
+    svgNode('text',{x:420,y:454,class:'radial-center-caption'},svg).textContent=state.mode==='coverage'?'изучались за курс':'имеют оценку';
+    $('map').dataset.mapView=state.mode;
     refreshMapState();
   }
   function refreshMapState(){
@@ -140,15 +149,15 @@
       details.open=i===0;
       const summary=append(details,'summary');
       append(summary,'span',String(i+1).padStart(2,'0')+' / '+g.name);
-      append(summary,'small',g.items.length+' навыков');
+      append(summary,'small',(state.mode==='coverage'?g.items.filter(item=>relation(item.id)!=='none').length+' / '+g.items.length+' изучались':g.items.filter(item=>level(item.id)!==null).length+' / '+g.items.length+' оценено'));
       const box=append(details,'div',undefined,'atlas-items');
       g.items.forEach(item=>{
         const button=append(box,'button',undefined,'atlas-item');
-        button.type='button';button.dataset.id=item.id;button.dataset.level=level(item.id)===null?'unknown':String(level(item.id));
+        button.type='button';button.dataset.id=item.id;button.dataset.level=level(item.id)===null?'unknown':String(level(item.id));button.dataset.state=displayState(item.id);
         button.setAttribute('aria-pressed','false');
         append(button,'i').setAttribute('aria-hidden','true');
         append(button,'span',item.title);
-        append(button,'strong',level(item.id)===null?'—':level(item.id)+'/4');
+        append(button,'strong',state.mode==='coverage'?displayLabel(item.id):level(item.id)===null?'—':level(item.id)+'/4');
       });
     });
     refreshMapState();
@@ -157,9 +166,27 @@
     msg($('detailGroup'),item.group.name);
     msg($('detailTitle'),item.title);
     msg($('detailSummary'),item.description || item.diagnostic || 'Описание проверки навыка будет добавлено в каталог программы.');
-    msg($('detailLevel'),level(item.id)===null?'Без оценки':level(item.id)+' / 4 · '+levelName(level(item.id)));
+    msg($('detailLevel'),state.mode==='coverage'?displayLabel(item.id):level(item.id)===null?'Без оценки':level(item.id)+' / 4 · '+levelName(level(item.id)));
+    msg($('detailStatusLabel'),state.mode==='coverage'?'История изучения':'Уровень освоения');
     msg($('detailId'),item.id);
     const ev=$('detailEvidence');ev.replaceChildren();
+    if(state.mode==='coverage'){
+      state.evidenceRequest++;
+      const history=state.coverage.byId.get(item.id);
+      append(ev,'strong','История изучения');
+      append(ev,'p',history?'Подтверждённые связи с опубликованными занятиями. Уровень освоения оценивается отдельно.':'Связанных занятий пока нет.');
+      if(history){
+        const list=append(ev,'ul',undefined,'coverage-evidence-list');
+        for(const entry of history.entries){
+          const li=append(list,'li');
+          const label=entry.date.split('-').reverse().join('.')+' · '+COVERAGE_LABELS[entry.relation]+' · '+(entry.title||'Занятие');
+          if(typeof entry.href==='string'&&/^[\w.-]+\.html$/.test(entry.href)){
+            const link=append(li,'a',label);link.href=entry.href+(entry.anchor?'#'+encodeURIComponent(entry.anchor):'');
+          }else append(li,'span',label);
+        }
+      }
+      return;
+    }
     const value=level(item.id),record=state.levels[item.id];
     append(ev,'strong',value===null?'Подтверждение освоения':'Что означает уровень');
     append(ev,'p',value===null?'Оценка навыка пока отсутствует. Этот статус не равен уровню 0.':descriptions[value]);
@@ -202,7 +229,31 @@
     const btn=[...els.catalog.querySelectorAll('.atlas-item')].find(x=>x.dataset.id===id);
     if(btn && !btn.closest('details').open)btn.closest('details').open=true;
   }
+  function renderMode(){
+    const coverage=state.mode==='coverage';
+    $('mapModes').querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mapMode===state.mode)));
+    $('coverageLegend').hidden=!coverage;$('masteryLegend').hidden=coverage;
+    const entries=coverage?[['all','Все'],['covered','Изучались'],['new','Новое на последнем уроке'],...Object.entries(COVERAGE_LABELS),['none','Пока нет отметки']]:[['all','Все'],['unknown','Без оценки'],...labels.map((label,i)=>[String(i),label])];
+    els.filters.replaceChildren();
+    els.filters.setAttribute('aria-label',coverage?'Фильтр по истории изучения':'Фильтр по уровню освоения');
+    for(const [key,label] of entries){
+      const button=append(els.filters,'button',label);
+      button.type='button';button.dataset.filter=key;button.setAttribute('aria-pressed',String(key===state.filter));
+    }
+    const count=state.coverage.byId.size,total=state.items.length;
+    msg($('coverageSummary'),'За весь курс: '+count+' из '+total+' компетенций · '+state.coverage.recent.length+' занятий · '+state.coverage.newIds.size+' новых на последнем уроке');
+    msg(els.status,coverage?'Цвет отражает историю изучения по опубликованным занятиям.':'Цвет отражает только подтверждённые оценки освоения 0–4; серый означает отсутствие оценки.');
+    renderCatalog();renderMap();
+    const item=state.items.find(i=>i.id===state.selected);
+    if(item)showDetail(item);
+    else {msg($('detailStatusLabel'),coverage?'История изучения':'Уровень освоения');msg($('detailLevel'),'—');}
+  }
   function attachEvents(){
+    $('mapModes').addEventListener('click',event=>{
+      const button=event.target.closest('button[data-map-mode]');
+      if(!button||!state.isReady||state.mode===button.dataset.mapMode)return;
+      state.mode=button.dataset.mapMode;state.filter='all';renderMode();
+    });
     els.filters.addEventListener('click',event=>{
       const b=event.target.closest('button[data-filter]');
       if(!b)return;
@@ -273,7 +324,8 @@
       const contract=await response.json();
       if(contract.version!==2||contract.studentId!=='denis_ermolaev')throw Error('Некорректный Student Platform v2 contract');
       state.contract=contract;msg($('programLabel'),contract.program||'Математика');
-      const [catalog,masteryModule]=await Promise.all([catalogData(contract.competencies.catalog),moduleData(contract.competencies.mastery)]);
+      const [catalog,masteryModule,registry]=await Promise.all([catalogData(contract.competencies.catalog),moduleData(contract.competencies.mastery),moduleData(contract.lessons.registry)]);
+      if(!Array.isArray(registry.LESSONS))throw Error('Некорректный реестр занятий');
       state.levels=normalizeMastery(masteryModule);
       const seen=new Set();
       state.groups=catalog.groups.map((g,i)=>{
@@ -286,13 +338,9 @@
         });
         return group;
       }).filter(g=>g.items.length);
+      state.coverage=cumulativeCoverage(registry.LESSONS,{knownIds:seen,includeLegacy:true});
       state.isReady=true;
-      const availableLevels=new Set(state.items.map(item=>level(item.id)===null?'unknown':String(level(item.id))));
-      els.filters.querySelectorAll('button[data-filter]').forEach(button=>{
-        if(button.dataset.filter!=='all')button.hidden=!availableLevels.has(button.dataset.filter);
-      });
-      renderCatalog();renderMap();
-      msg(els.status,state.items.length?'Выберите компетенцию. Уровни показаны из канонического mastery state.':'Структура кабинета готова. Каталог компетенций ещё не заполнен; учебные оценки отсутствуют.');
+      renderMode();
       renderLessonData(contract);renderRoute(contract);
     }catch(error){
       msg(els.status,'Данные карты недоступны: '+error.message+'. Уровни не отображаются, чтобы не подменять отсутствие данных оценкой 0.');
