@@ -757,52 +757,167 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-09-29",
-    "ktpRefs": [],
-    "href": "29.09.26.html",
-    "title": "Уравнения с модулем",
-    "navTitle": "Уравнения с модулем",
-    "summary": "Уравнения с модулем: знак подмодульного выражения, равносильный переход и метод интервалов. Учебная страница Анны Трапезниковой.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "29.09.26.html",
-      "pdf": "../pdf_docs/29.09.26.pdf",
-      "tex": "../tex_docs/29.09.26.tex",
-      "lab": "29.09.26-lab.html"
+  "date": "2026-09-29",
+  "ktpRefs": [],
+  "href": "29.09.26.html",
+  "title": "Уравнения с модулем",
+  "navTitle": "Уравнения с модулем",
+  "summary": "Уравнения с модулем: знак подмодульного выражения, равносильный переход и метод интервалов. Учебная страница Анны Трапезниковой.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "real_numbers_15",
+      "evidenceAnchor": "core",
+      "relation": "touched",
+      "label": "Использовать свойства модуля действительного числа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "real_numbers_16",
+      "evidenceAnchor": "single",
+      "relation": "touched",
+      "label": "Решать простейшие уравнения и неравенства с модулем · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "29.09.26.html",
+    "pdf": "../pdf_docs/29.09.26.pdf",
+    "tex": "../tex_docs/29.09.26.tex",
+    "lab": "29.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-27",
-    "ktpRefs": [],
-    "href": "27.09.26.html",
-    "title": "Рациональные неравенства",
-    "navTitle": "Рациональные неравенства",
-    "summary": "Рациональные неравенства: метод интервалов, кратность корней и нормализация. Учебная страница Анны Трапезниковой.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "27.09.26.html",
-      "pdf": "../pdf_docs/27.09.26.pdf",
-      "tex": "../tex_docs/27.09.26.tex"
+  "date": "2026-09-27",
+  "ktpRefs": [],
+  "href": "27.09.26.html",
+  "title": "Рациональные неравенства",
+  "navTitle": "Рациональные неравенства",
+  "summary": "Рациональные неравенства: метод интервалов, кратность корней и нормализация. Учебная страница Анны Трапезниковой.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "polynomials_14",
+      "evidenceAnchor": "normalize",
+      "relation": "touched",
+      "label": "Приводить рациональные выражения к общему знаменателю · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "polynomials_13",
+      "evidenceAnchor": "normalize",
+      "relation": "touched",
+      "label": "Сокращать рациональные выражения с учётом ОДЗ · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_equations_11",
+      "evidenceAnchor": "normalize",
+      "relation": "touched",
+      "label": "Применять метод интервалов к рациональной функции · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_equations_12",
+      "evidenceAnchor": "normalize",
+      "relation": "touched",
+      "label": "Отмечать нули числителя и знаменателя на числовой прямой · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_equations_13",
+      "evidenceAnchor": "core",
+      "relation": "touched",
+      "label": "Учитывать кратность корня при смене знака · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_equations_14",
+      "evidenceAnchor": "core",
+      "relation": "touched",
+      "label": "Включать граничные точки и исключать точки ОДЗ · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "27.09.26.html",
+    "pdf": "../pdf_docs/27.09.26.pdf",
+    "tex": "../tex_docs/27.09.26.tex"
+  }
+},
   {
-    "date": "2026-09-08",
-    "ktpRefs": [],
-    "href": "08.09.26.html",
-    "title": "Область определения функции и метод интервалов",
-    "navTitle": "Область определения функции и метод интервалов",
-    "summary": "Интерактивное занятие Анны Трапезниковой: область определения функции и метод интервалов",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "08.09.26.html",
-      "pdf": "../pdf_docs/08.09.26.pdf",
-      "tex": "../tex_docs/08.09.26.tex",
-      "lab": "08.09.26-lab.html"
+  "date": "2026-09-08",
+  "ktpRefs": [],
+  "href": "08.09.26.html",
+  "title": "Область определения функции и метод интервалов",
+  "navTitle": "Область определения функции и метод интервалов",
+  "summary": "Интерактивное занятие Анны Трапезниковой: область определения функции и метод интервалов",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "functions_02",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Находить область определения функции · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "sets_logic_04",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Находить пересечение множеств · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_equations_09",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Решать квадратное неравенство · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_equations_10",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Применять метод интервалов к многочлену · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_equations_11",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Применять метод интервалов к рациональной функции · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_equations_12",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Отмечать нули числителя и знаменателя на числовой прямой · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_equations_13",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Учитывать кратность корня при смене знака · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_equations_14",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Включать граничные точки и исключать точки ОДЗ · исторический охват",
+      "practiceDisposition": "none"
     }
-  },
+  ],
+  "materials": {
+    "html": "08.09.26.html",
+    "pdf": "../pdf_docs/08.09.26.pdf",
+    "tex": "../tex_docs/08.09.26.tex",
+    "lab": "08.09.26-lab.html"
+  }
+},
   {
     "date": "2026-09-06",
     "ktpRefs": [],
@@ -820,21 +935,99 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-09-01",
-    "ktpRefs": [],
-    "href": "01.09.26.html",
-    "title": "Числа и периодические дроби",
-    "navTitle": "Числа и периодические дроби",
-    "summary": "Интерактивное занятие Анны Трапезниковой по рациональным и иррациональным числам и периодическим дробям",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "01.09.26.html",
-      "pdf": "../pdf_docs/01.09.26.pdf",
-      "tex": "../tex_docs/01.09.26.tex",
-      "lab": "01.09.26-lab.html"
+  "date": "2026-09-01",
+  "ktpRefs": [],
+  "href": "01.09.26.html",
+  "title": "Числа и периодические дроби",
+  "navTitle": "Числа и периодические дроби",
+  "summary": "Интерактивное занятие Анны Трапезниковой по рациональным и иррациональным числам и периодическим дробям",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "real_numbers_02",
+      "evidenceAnchor": "decimals",
+      "relation": "touched",
+      "label": "Различать конечные и бесконечные периодические десятичные дроби · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "real_numbers_03",
+      "evidenceAnchor": "decimals",
+      "relation": "touched",
+      "label": "Переводить обыкновенную дробь в конечную или периодическую десятичную · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "real_numbers_04",
+      "evidenceAnchor": "periodic",
+      "relation": "touched",
+      "label": "Обращать чистую периодическую дробь в обыкновенную · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "real_numbers_05",
+      "evidenceAnchor": "periodic",
+      "relation": "touched",
+      "label": "Обращать смешанную периодическую дробь в обыкновенную · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "real_numbers_06",
+      "evidenceAnchor": "periodic",
+      "relation": "touched",
+      "label": "Применять правило девяток и нулей для периодической дроби · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "real_numbers_07",
+      "evidenceAnchor": "decimals",
+      "relation": "touched",
+      "label": "Распознавать рациональное число по десятичной записи · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "real_numbers_08",
+      "evidenceAnchor": "sets",
+      "relation": "touched",
+      "label": "Распознавать иррациональное число по десятичной записи · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "real_numbers_09",
+      "evidenceAnchor": "sets",
+      "relation": "touched",
+      "label": "Определять рациональность квадратного корня из целого числа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "real_numbers_10",
+      "evidenceAnchor": "radicals",
+      "relation": "touched",
+      "label": "Упрощать выражение с корнями перед классификацией числа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "real_numbers_11",
+      "evidenceAnchor": "sets",
+      "relation": "touched",
+      "label": "Указывать наименьшее числовое множество для данного числа · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "real_numbers_12",
+      "evidenceAnchor": "sets",
+      "relation": "touched",
+      "label": "Использовать включения N ⊂ Z ⊂ Q ⊂ R · исторический охват",
+      "practiceDisposition": "none"
     }
+  ],
+  "materials": {
+    "html": "01.09.26.html",
+    "pdf": "../pdf_docs/01.09.26.pdf",
+    "tex": "../tex_docs/01.09.26.tex",
+    "lab": "01.09.26-lab.html"
   }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}
