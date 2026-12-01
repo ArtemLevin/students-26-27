@@ -13,10 +13,10 @@ const page=read('17.11.26.html');
 const intent=JSON.parse(read('data/lesson-publication-intents/2026-11-17.json'));
 const metadata=JSON.parse(read('data/lessons/2026-11-17.lesson.json'));
 
-test('17 Nov lesson is first in the canonical journal and its files exist',()=>{
-  assert.equal(LESSONS[0].date,'2026-11-17');
+test('17 Nov lesson remains unique in the newest-first canonical journal and its files exist',()=>{
+  assert.deepEqual(LESSONS.map(x=>x.date),LESSONS.map(x=>x.date).sort().reverse());
   assert.equal(LESSONS.filter(x=>x.date==='2026-11-17').length,1);
-  const entry=LESSONS[0];
+  const entry=LESSONS.find(x=>x.date==='2026-11-17');
   assert.equal(entry.href,'17.11.26.html');
   assert.deepEqual(entry.materials,metadata.materials);
   for(const rel of Object.values(entry.materials)){
@@ -38,7 +38,7 @@ test('17 Nov publication evidence only names real anchors and does not claim mas
     assert.ok(['touched','practiced'].includes(outcome.relation));
   }
   assert.equal(metadata.outcomes.length,intent.outcomes.length);
-  assert.equal(LESSONS[0].outcomes.length,intent.outcomes.length);
+  assert.equal(LESSONS.find(x=>x.date==='2026-11-17').outcomes.length,intent.outcomes.length);
 });
 
 test('Path A has precisely 10 checkable tasks and 10 matching answers',()=>{
