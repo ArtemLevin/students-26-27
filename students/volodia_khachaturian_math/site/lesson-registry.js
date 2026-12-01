@@ -1,5 +1,135 @@
 export const LESSONS=[
   {
+  "date": "2026-11-30",
+  "ktpRefs": [],
+  "href": "30.11.26.html",
+  "title": "Уравнения и неравенства. Метод интервалов",
+  "navTitle": "Уравнения и неравенства. Метод интервалов",
+  "navSubtitle": "Алгебра, 30 ноября 2026: уравнения, системы, формулы сокращённого умножения, алгебраические дроби, нормализация и метод интервалов; 20 заданий с ответами.",
+  "summary": "Алгебра, 30 ноября 2026: уравнения, системы, формулы сокращённого умножения, алгебраические дроби, нормализация и метод интервалов; 20 заданий с ответами.",
+  "topics": [
+    "Линейные и квадратные уравнения",
+    "Системы уравнений и неравенств",
+    "Формулы сокращённого умножения и алгебраические дроби",
+    "Нормализация квадратных неравенств",
+    "Метод интервалов и особые случаи дискриминанта",
+    "Произведение нескольких множителей"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_9_1_1",
+      "evidenceAnchor": "linear",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_1_3",
+      "evidenceAnchor": "linear",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_2_2",
+      "evidenceAnchor": "factoring",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_2_3",
+      "evidenceAnchor": "quadratic",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "identities",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_1_2",
+      "evidenceAnchor": "linear",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_13_1_1",
+      "evidenceAnchor": "inequalities",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_1_2",
+      "evidenceAnchor": "inequalities",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_1_3",
+      "evidenceAnchor": "inequalities",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_1_4",
+      "evidenceAnchor": "inequalities",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_3_1",
+      "evidenceAnchor": "system-ineq",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_3_3",
+      "evidenceAnchor": "system-ineq",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_3_4",
+      "evidenceAnchor": "system-ineq",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_3_1",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_3_4",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_2_1",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_2_2",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_2_3",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_2_4",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_2_1",
+      "evidenceAnchor": "products",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_20_2_4",
+      "evidenceAnchor": "products",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "30.11.26.html",
+    "pdf": "../pdf_docs/30.11.26.pdf",
+    "tex": "../tex_docs/30.11.26.tex",
+    "lab": "30.11.26-lab.html"
+  }
+},
+{
     "date": "2026-11-17",
     "ktpRefs": [],
     "href": "17.11.26.html",
