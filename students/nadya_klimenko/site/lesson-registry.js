@@ -5,6 +5,65 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
   {
+  "date": "2026-12-01",
+  "ktpRefs": [],
+  "href": "01.12.26.html",
+  "title": "Длина окружности и площадь круга",
+  "navTitle": "Длина окружности и площадь круга",
+  "navSubtitle": "Окружность и круг, радиус и диаметр, длина окружности, обороты колеса, площадь круга и расход материала. 10 упражнений.",
+  "summary": "Окружность и круг, радиус и диаметр, длина окружности, обороты колеса, площадь круга и расход материала. 10 упражнений.",
+  "topics": [
+    "Окружность, круг, радиус и диаметр",
+    "Длина окружности и обратные задачи",
+    "Движение колеса без проскальзывания",
+    "Изменение длины окружности",
+    "Площадь круга и расход материала"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "geo3_08",
+      "evidenceAnchor": "circle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "geo3_09",
+      "evidenceAnchor": "radius",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "geo3_10",
+      "evidenceAnchor": "diameter",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "geo3_11",
+      "evidenceAnchor": "circle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "geo3_03",
+      "evidenceAnchor": "units",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ratio_08",
+      "evidenceAnchor": "change",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_07",
+      "evidenceAnchor": "area",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "01.12.26.html",
+    "pdf": "../pdf_docs/01.12.26.pdf",
+    "tex": "../tex_docs/01.12.26.tex",
+    "lab": "01.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-25",
   "ktpRefs": [],
   "href": "25.11.26.html",
