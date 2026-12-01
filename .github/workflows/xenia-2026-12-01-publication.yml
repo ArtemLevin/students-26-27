@@ -1,0 +1,114 @@
+name: Xenia Vasilchenko 1 December publication QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'students/xenia_vasilchenko/site/**'
+      - 'students/xenia_vasilchenko/publication-intents/2026-12-01.json'
+      - '.github/workflows/xenia-2026-12-01-publication.yml'
+permissions:
+  contents: read
+jobs:
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Canonical dry-run and transaction
+        run: |
+          set -euo pipefail
+          INTENT=students/xenia_vasilchenko/publication-intents/2026-12-01.json
+          node scripts/publish-lesson.mjs xenia_vasilchenko 01.12.26 --intent "$INTENT" --dry-run > /tmp/xenia-plan.json
+          cat /tmp/xenia-plan.json
+          node -e 'const p=require("/tmp/xenia-plan.json");if(!p.executable||p.reviewItems.length||p.conflicts.length||p.warnings.length||Object.keys(p.ktpChanges||{}).length||Object.keys(p.masteryChanges||{}).length)process.exit(1)'
+          node scripts/publish-lesson.mjs xenia_vasilchenko 01.12.26 --intent "$INTENT" > /tmp/xenia-applied.json
+          cat /tmp/xenia-applied.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const p=JSON.parse(fs.readFileSync('/tmp/xenia-applied.json','utf8'));
+          for(const file of p.changedFiles){
+            if(!file.startsWith('students/xenia_vasilchenko/site/'))throw Error('Unexpected write: '+file);
+            console.log('PUBLICATION_FILE '+JSON.stringify({path:file,content:fs.readFileSync(file,'utf8')}));
+          }
+          JS
+          git diff --exit-code -- students/xenia_vasilchenko/site
+          test -z "$(git ls-files --others --exclude-standard -- students/xenia_vasilchenko/site)"
+      - name: Validate student and platform
+        run: |
+          node scripts/student.mjs validate xenia_vasilchenko
+          node scripts/student.mjs audit
+          node shared/practice/validate-configs.mjs
+          node shared/practice/audit-lesson-coverage.mjs
+          node --test shared/practice/test/*.test.mjs
+          node --test pipeline/practice/test/*.test.mjs
+      - name: Browser harness
+        run: |
+          npm install --prefix /tmp/xenia-browser --no-audit --no-fund playwright@1.56.1
+          /tmp/xenia-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Lesson and laboratory browser regression
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {pathToFileURL} from 'node:url';
+          import {chromium} from '/tmp/xenia-browser/node_modules/playwright/index.mjs';
+          const site=path.resolve('students/xenia_vasilchenko/site');
+          for(const material of ['../pdf_docs/01.12.26.pdf','../tex_docs/01.12.26.tex','../images/01.12.26.png'])assert.ok(fs.statSync(path.resolve(site,material)).size>0,material);
+          const browser=await chromium.launch();
+          const page=await browser.newPage();
+          const errors=[];
+          page.on('pageerror',e=>errors.push(String(e)));
+          page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+          for(const [width,height] of [[375,812],[390,844],[768,1024],[1024,768],[1366,768],[1440,900],[1920,1080]]){
+            await page.setViewportSize({width,height});
+            for(const file of ['01.12.26.html','01.12.26-lab.html']){
+              await page.goto(pathToFileURL(path.join(site,file)).href);
+              for(const theme of ['light','dark']){
+                if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('#theme').click();
+                assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
+                const sizes=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+                assert.ok(sizes.scroll<=sizes.w+2,JSON.stringify({file,width,theme,sizes}));
+              }
+              if(file.endsWith('-lab.html')){
+                await page.locator('#axisModes [data-mode=triangle]').click();
+                await page.locator('#angle').fill('45');
+                assert.equal(await page.locator('#angleOut').evaluate(el=>el.value),'45°');
+                await page.locator('#axisReset').click();
+                assert.equal(await page.locator('#angleOut').evaluate(el=>el.value),'90°');
+                await page.locator('#rotation').fill('90');
+                assert.equal(await page.locator('#rotationOut').evaluate(el=>el.value),'90°');
+                await page.locator('#vertexCenter').click();
+                assert.equal(await page.locator('#rotationOut').evaluate(el=>el.value),'180°');
+                await page.locator('#shapeButtons button').filter({hasText:'Квадрат'}).click();
+                await page.locator('#revealShape').click();
+                assert.equal(await page.locator('#axisCount').textContent(),'4');
+                await page.locator('#quizReset').click();
+                await page.locator('#quizChoices button').nth(1).click();
+                assert.match(await page.locator('#quizFeedback').textContent(),/Верно/);
+                await page.locator('#buildTab').click();
+                await page.locator('#coordX').fill('3');
+                await page.locator('#coordY').fill('2');
+                await page.locator('#addCoord').click();
+                await page.locator('#checkBuild').click();
+                assert.match(await page.locator('#buildFeedback').textContent(),/Верно/);
+              }else{
+                assert.equal(await page.locator('.practice > li').count(),10);
+                const cb=page.locator('input[data-task="1"]');
+                await cb.check();
+                assert.match(await page.locator('#progressText').textContent(),/Выполнено [1-9]/);
+                await cb.uncheck();
+                await page.locator('#training details summary').click();
+                assert.equal(await page.locator('#training tbody tr').count(),10);
+                await page.locator('#poster summary').click();
+                await page.locator('#poster img').scrollIntoViewIfNeeded();
+                await page.waitForFunction(()=>document.querySelector('#poster img').naturalWidth>0);
+              }
+            }
+          }
+          assert.deepEqual(errors,[]);
+          await browser.close();
+          JS
