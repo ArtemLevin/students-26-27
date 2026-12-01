@@ -1,0 +1,370 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,geometry,microtype,tikz,booktabs,tabularx,enumitem,fancyhdr,setspace,xcolor,titlesec,hyperref}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\geometry{left=20mm,right=20mm,top=21mm,bottom=22mm,headheight=25pt,headsep=4mm}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\hypersetup{hidelinks,pdftitle={Чек-лист: уравнения и метод интервалов},pdfauthor={Лёвин Артём Александрович}}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small Уравнения и метод интервалов}\fancyhead[R]{\small Володя Хачатурян}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\titleformat{\section}{\Large\color{darkaccent}\normalfont}{\thesection.}{0.5em}{}[\vspace{2pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{1.1ex}{1.1ex}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\onehalfspacing
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=3pt}
+\newcommand{\idea}[1]{\par\medskip\textcolor{darkaccent}{\textbf{#1}}\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ans}[1]{\textcolor{darkaccent}{\textbf{Ответ:}}\; $#1$.}
+\newcommand{\axisbase}{\draw[-{Stealth[length=2.3mm]},thin] (-5.8,0)--(5.8,0) node[right]{$x$};}
+\newcommand{\closed}[2]{\fill[accent] (#1,0) circle (2.5pt);\node[below=4pt] at (#1,0){$#2$};}
+\newcommand{\opened}[2]{\draw[accent,fill=white,line width=.9pt] (#1,0) circle (2.5pt);\node[below=4pt] at (#1,0){$#2$};}
+\newcommand{\sel}[2]{\draw[accent,line width=1.6pt] (#1,0)--(#2,0);}
+\begin{document}
+\begin{titlepage}
+\centering\color{textgray}
+\vspace*{29mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{15mm}
+{\Huge Чек-лист\par}
+\vspace{9mm}
+{\LARGE\color{accent} Уравнения и неравенства\\[2mm] Метод интервалов\par}
+\vspace{14mm}
+{\large Алгебра: повторение и закрепление\par}
+\vfill
+{\large Володя Хачатурян\par}
+\vspace{8mm}
+30 ноября 2026 г.\par
+\vspace{17mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Володи Хачатуряна\par}
+\vspace{17mm}
+\begin{tikzpicture}
+\draw[accent,line width=.85pt] (0,0) .. controls (2.1,0.8) and (3.9,-0.75) .. (6,0) .. controls (8.2,0.75) and (10,-0.75) .. (12,0);
+\fill[darkaccent] (6,0) circle (1.1pt);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Уравнения: алгебраическая разминка}
+Цель решения уравнения — найти все значения переменной, при которых равенство выполняется. При преобразованиях сохраняйте множество решений.
+\idea{Линейное уравнение и уравнение с дробью}
+\[
+5-x=12\ \Rightarrow\ -x=7\ \Rightarrow\ x=-7.
+\]
+\[
+\frac5x=10,\quad x\ne0;\qquad 5=10x\ \Rightarrow\ x=\frac12.
+\]
+При умножении на знаменатель сначала запишите ОДЗ (область допустимых значений), затем проверьте найденный корень.
+\idea{Неполные квадратные уравнения}
+Квадрат действительного числа всегда неотрицателен. Поэтому
+\[
+ x^2-5=0\ \Rightarrow\ x=\pm\sqrt5,\qquad x^2+5=0\ \Rightarrow\ x^2=-5.
+\]
+Во втором уравнении действительных корней нет: множество решений $\varnothing$.
+Если обе части равны нулю после переноса, а слева есть общий множитель, используйте правило нулевого произведения:
+\[
+ x^2-6x=0\ \Leftrightarrow\ x(x-6)=0\ \Leftrightarrow\ x=0\ \text{или}\ x=6.
+\]
+\idea{Полное квадратное уравнение}
+Для $ax^2+bx+c=0$, где $a\ne0$, вычислите дискриминант:
+\[
+D=b^2-4ac,\qquad x_{1,2}=\frac{-b\pm\sqrt D}{2a}\quad(D\ge0).
+\]
+Если $D>0$, корней два; если $D=0$, корень один; если $D<0$, действительных корней нет.
+\[
+ x^2-x-6=0,\qquad D=(-1)^2-4\cdot1\cdot(-6)=25,
+\]
+\[
+ x_1=\frac{1-5}{2}=-2,\qquad x_2=\frac{1+5}{2}=3.
+\]
+\idea{Самопроверка}
+Коэффициент $b$ берите вместе со знаком; в формуле корней стоит $-b$. При вынесении $x$ за скобки не делите на $x$: так можно потерять корень $0$.
+\clearpage
+\section{Линейные неравенства и системы}
+При прибавлении одного и того же выражения к обеим частям знак неравенства сохраняется. При делении или умножении на отрицательное число знак меняется на противоположный.
+\[
+-4x+5\ge0\ \Leftrightarrow\ -4x\ge-5\ \Leftrightarrow\ x\le\frac54.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm]
+\axisbase\sel{-5.5}{1}\closed{1}{\frac54}
+\end{tikzpicture}\\[-1mm]
+$x\in(-\infty;\frac54]$.
+\end{center}
+Строгие знаки $<$, $>$ соответствуют выколотым точкам; нестрогие $\le$, $\ge$ включают границу, если выражение в ней определено. У бесконечности всегда круглая скобка.
+\idea{Система неравенств: пересечение}
+\[
+\begin{cases}4x-5\ge0,\\-2x+10\ge0\end{cases}
+\ \Leftrightarrow\ \begin{cases}x\ge\frac54,\\x\le5.\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm]
+\begin{scope}[yshift=1.9cm]\axisbase\sel{-2}{5.5}\closed{-2}{\frac54}\end{scope}
+\begin{scope}[yshift=.95cm]\axisbase\sel{-5.5}{2}\closed{2}{5}\end{scope}
+\axisbase\sel{-2}{2}\closed{-2}{\frac54}\closed{2}{5}
+\end{tikzpicture}\\
+$x\in[\frac54;5]$.
+\end{center}
+В системе должны одновременно выполняться все неравенства. Выберите общую часть отмеченных множеств.
+\idea{Система уравнений: метод подстановки}
+\[
+\begin{cases}x+y=10,\\2x-3y=15\end{cases}
+\quad\Rightarrow\quad x=10-y.
+\]
+\[
+2(10-y)-3y=15\ \Rightarrow\ 20-5y=15\ \Rightarrow\ y=1,
+\qquad x=9.
+\]
+Проверка: $9+1=10$, $2\cdot9-3\cdot1=15$. Ответ: $(9;1)$.
+\clearpage
+\section{Формулы и алгебраические дроби}
+\idea{Формулы сокращённого умножения}
+\[
+ a^2-b^2=(a-b)(a+b),\qquad (a\pm b)^2=a^2\pm2ab+b^2.
+\]
+\[
+4x^2-9y^2=(2x-3y)(2x+3y),
+\]
+\[
+(x-4y)^2=x^2-8xy+16y^2.
+\]
+Квадрат коэффициента и удвоенное произведение обязательны. Разность квадратов помогает находить корни и сокращать дроби.
+\idea{Вычитание дробей: приём «улыбочки»}
+\[
+ \frac AB-\frac CD=\frac{AD-CB}{BD},\qquad B\ne0,\ D\ne0.
+\]
+Пример с урока:
+\[
+\frac{x-1}{x+1}-\frac{x+1}{x-1},\qquad x\ne-1,\quad x\ne1.
+\]
+\[
+\begin{aligned}
+&=\frac{(x-1)^2-(x+1)^2}{(x+1)(x-1)}\\
+&=\frac{x^2-2x+1-(x^2+2x+1)}{x^2-1}\\
+&=\frac{x^2-2x+1-x^2-2x-1}{x^2-1}\\
+&=\frac{-4x}{x^2-1}.
+\end{aligned}
+\]
+ОДЗ сохраняется: $x\in\R\setminus\{-1;1\}$. Вычитаемый числитель заключайте в скобки, а при их раскрытии меняйте знак каждого слагаемого.
+\idea{Что полезно помнить}
+\begin{itemize}
+\item Если знаменатели уже имеют общие множители, выбирайте удобный общий знаменатель: их произведение может быть избыточным.
+\item Сокращать разрешается общие ненулевые множители. Слагаемые сокращать нельзя.
+\item Знаменатель часто удобнее оставить в разложенном виде, особенно перед поиском корней и анализом знаков.
+\end{itemize}
+\clearpage
+\section{Квадратные неравенства: метод интервалов}
+\idea{Нормализация}
+Перенесите все слагаемые в левую часть и приведите подобные. Справа должен остаться ноль: $f(x)>0$, $f(x)<0$, $f(x)\ge0$ или $f(x)\le0$.
+\idea{Четыре шага: корни, ось, знаки, ответ}
+\begin{enumerate}
+\item Найдите корни вспомогательного уравнения $f(x)=0$.
+\item Отметьте их на числовой оси в порядке возрастания.
+\item Проведите калибровку: выберите число внутри интервала, подставьте его в $f(x)$ и определите знак. Для простых корней знак меняется при переходе через корень.
+\item Выберите интервалы с требуемым знаком и проверьте, нужно ли включить корни.
+\end{enumerate}
+\idea{Пример 1. Два различных корня}
+\[
+x^2-x-6\ge0,\qquad x^2-x-6=(x+2)(x-3).
+\]
+Корни $-2$ и $3$. Для среднего интервала удобно взять $x=0$:
+\[
+f(0)=0^2-0-6=-6<0.
+\]
+\begin{center}
+\begin{tikzpicture}
+\axisbase\sel{-5.5}{-2}\sel{3}{5.5}\closed{-2}{-2}\closed{3}{3}
+\node[above=5pt] at (-4,0){$+$};\node[above=5pt] at (.5,0){$-$};\node[above=5pt] at (4.4,0){$+$};
+\end{tikzpicture}
+\end{center}
+Нужны плюсы и нули, поэтому \ans{x\in(-\infty;-2]\cup[3;+\infty)}
+\idea{Пример 2. Отрицательный старший коэффициент}
+\[
+-x^2+5x+6\ge0\quad\Leftrightarrow\quad -(x+1)(x-6)\ge0.
+\]
+Корни $-1$ и $6$; $f(0)=6>0$. Знаки слева направо: $-,+,-$.
+\begin{center}
+\begin{tikzpicture}
+\axisbase\sel{-2}{3}\closed{-2}{-1}\closed{3}{6}
+\node[above=5pt] at (-4,0){$-$};\node[above=5pt] at (.5,0){$+$};\node[above=5pt] at (4.4,0){$-$};
+\end{tikzpicture}
+\end{center}
+\ans{x\in[-1;6]} Не определяйте знаки по привычному шаблону без калибровки.
+\clearpage
+\section{Особые случаи: дискриминант и знаки}
+\idea{Пример 3. Корней нет, но неравенство может иметь решения}
+\[
+4x^2+x+1>0,\qquad D=1-16=-15<0.
+\]
+На оси нет корней. Многочлен непрерывен, поэтому знак одинаков на всей числовой прямой. При $x=0$ получаем $f(0)=1>0$.
+\begin{center}
+\begin{tikzpicture}\axisbase\sel{-5.5}{5.5}\node[above=6pt] at (0,0){$+$};\end{tikzpicture}
+\end{center}
+Для $4x^2+x+1>0$ ответ $\R$. Для $4x^2+x+1<0$ ответ $\varnothing$.
+\idea{Пример 4. Сначала нормализация}
+\[
+7x^2+3\le2x\quad\Leftrightarrow\quad 7x^2-2x+3\le0.
+\]
+\[
+D=(-2)^2-4\cdot7\cdot3=-80<0,\qquad f(0)=3>0.
+\]
+На всей оси знак плюс. Требуются отрицательные или нулевые значения; решений нет.
+\idea{Граничный случай: двойной корень}
+Если $D=0$, квадратный трёхчлен имеет вид $a(x-x_0)^2$. Знак при переходе через $x_0$ сохраняется. Например,
+\[
+(x-2)^2\le0\quad\Leftrightarrow\quad x=2.
+\]
+\begin{center}
+\begin{tikzpicture}\axisbase\closed{0}{2}\node[above=5pt] at (-3,0){$+$};\node[above=5pt] at (3,0){$+$};\end{tikzpicture}
+\end{center}
+Для $(x-2)^2>0$ ответ $(-\infty;2)\cup(2;+\infty)$.
+\par\medskip
+\noindent\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Случай & Что делать на оси\\\midrule
+$D>0$ & Два простых корня; знак меняется при каждом переходе.\\
+$D=0$ & Один двойной корень; знак с обеих сторон одинаков.\\
+$D<0$ & Корней нет; один знак на всей оси.\\\bottomrule
+\end{tabularx}
+\clearpage
+\section{Произведение нескольких множителей}
+Раскрывать все скобки обычно не требуется. Если произведение равно нулю, хотя бы один множитель равен нулю.
+\idea{Пример 5. Четыре линейных множителя}
+\[
+(2-3x)(3x+2)(5+3x)(2x-3)>0.
+\]
+Приравняем каждый множитель к нулю:
+\[
+\begin{array}{ll}
+2-3x=0\ \Rightarrow\ x=\frac23, &3x+2=0\ \Rightarrow\ x=-\frac23,\\[2pt]
+5+3x=0\ \Rightarrow\ x=-\frac53, &2x-3=0\ \Rightarrow\ x=\frac32.
+\end{array}
+\]
+Расположим корни по возрастанию:
+\[
+-\frac53<-\frac23<\frac23<\frac32.
+\]
+Все корни простые. Неравенство строгое, поэтому точки выколоты. Калибруем средний интервал с помощью нуля:
+\[
+ f(0)=2\cdot2\cdot5\cdot(-3)=-60<0.
+\]
+\begin{center}
+\begin{tikzpicture}
+\axisbase\sel{-3.6}{-1.6}\sel{1.6}{3.6}
+\opened{-3.6}{-\frac53}\opened{-1.6}{-\frac23}\opened{1.6}{\frac23}\opened{3.6}{\frac32}
+\foreach \p/\s in {-4.7/-, -2.6/+,0/-,2.6/+,4.7/-}{\node[above=6pt] at (\p,0){$\s$};}
+\end{tikzpicture}
+\end{center}
+\ans{x\in(-\frac53;-\frac23)\cup(\frac23;\frac32)}
+\idea{Когда знаки можно чередовать?}
+При переходе через простой корень один линейный множитель меняет знак. Если одинаковый множитель встречается дважды, его квадрат знак не меняет. В общем случае при нечётной кратности корня знак меняется, при чётной — сохраняется. Если сомневаетесь, проверяйте каждый интервал отдельно.
+\idea{Контроль перед записью ответа}
+\begin{itemize}
+\item Все ли множители учтены? Упорядочены ли корни?
+\item Пробное число точно лежит внутри нужного интервала? Ноль удобен, если он не является корнем.
+\item При строгом знаке исключены ли все корни? При нестрогом — включены ли допустимые нули?
+\end{itemize}
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+{\Large\color{darkaccent} Алгоритм: метод интервалов}\par
+\vspace{12mm}
+\begin{tikzpicture}[node distance=8mm,>=Stealth, every node/.style={font=\small},action/.style={draw=accent,rounded corners=2pt,align=center,text width=9.6cm,minimum height=11mm,inner sep=5pt},end/.style={ellipse,draw=darkaccent,minimum height=9mm,minimum width=30mm},decision/.style={diamond,aspect=3,draw=accent,align=center,inner sep=1pt,text width=4.5cm},arr/.style={-{Stealth[length=2.5mm]},thin,draw=darkaccent}]
+\node[end] (start) {Начало};
+\node[action,below=of start] (norm) {Нормализуйте неравенство: справа ноль.\\Определите требуемый знак.};
+\node[action,below=of norm] (roots) {Решите вспомогательное уравнение $f(x)=0$.\\Для произведения рассмотрите каждый множитель.};
+\node[decision,below=of roots] (if) {Есть действительные корни?};
+\node[action,text width=5.1cm,below left=12mm and -11mm of if] (yes) {Отметьте корни по возрастанию.\\Разбейте ось на интервалы.};
+\node[action,text width=5.1cm,below right=12mm and -11mm of if] (no) {Оставьте всю числовую ось\\единым интервалом.};
+\node[action,below=36mm of if] (sign) {Определите знаки подстановкой пробных точек.\\При нечётной кратности корня знак меняется,\\при чётной сохраняется.};
+\node[action,below=of sign] (choose) {Выберите интервалы с требуемым знаком.\\При $\le$ или $\ge$ включите нули; при $<$ или $>$ исключите.};
+\node[action,below=of choose] (answer) {Запишите ответ: интервалы, отдельные точки,\\$\R$ или $\varnothing$. Проверьте границы.};
+\node[end,below=of answer] (finish) {Конец};
+\draw[arr] (start)--(norm);\draw[arr] (norm)--(roots);\draw[arr] (roots)--(if);
+\draw[arr] (if.west) -| node[pos=.25,above]{да} (yes.north);
+\draw[arr] (if.east) -| node[pos=.25,above]{нет} (no.north);
+\draw[arr] (yes.south) -- ++(0,-.35) -| (sign.north west);
+\draw[arr] (no.south) -- ++(0,-.35) -| (sign.north east);
+\draw[arr] (sign)--(choose);\draw[arr] (choose)--(answer);\draw[arr] (answer)--(finish);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section*{Тренировочный блок}
+Выполняйте преобразования последовательно. Для дробей указывайте ОДЗ; для неравенств отмечайте границы и записывайте множество решений. Всего 20 заданий.
+\idea{I. Базовые алгебраические навыки}
+\begin{enumerate}[label=\arabic*) ,itemsep=8pt]
+\item Решите уравнение $8-x=15$.
+\item Решите уравнение $\dfrac{12}{x}=8$.
+\item Решите уравнение $x^2-7=0$.
+\item Решите уравнение $x^2+9=0$ в действительных числах.
+\item Решите уравнение $x^2-9x=0$.
+\item Решите уравнение $x^2-2x-15=0$.
+\item Решите неравенство $-6x+7\ge0$.
+\item Решите систему неравенств $\begin{cases}3x-4\ge0,\\-2x+12>0.\end{cases}$
+\item Решите систему уравнений $\begin{cases}x+y=8,\\3x-2y=9.\end{cases}$
+\item Разложите на множители $25x^2-16y^2$.
+\item Раскройте скобки $(x-5y)^2$.
+\item Упростите выражение $\dfrac{x-2}{x+2}-\dfrac{x+2}{x-2}$; укажите ОДЗ.
+\end{enumerate}
+\clearpage
+\section*{Тренировочный блок (продолжение)}
+\idea{II. Квадратные неравенства}
+В заданиях 13--20 используйте метод интервалов: найдите нули, отметьте их на оси, выполните калибровку и выберите нужные интервалы. Если корней нет, проверьте знак на всей оси.
+\begin{enumerate}[label=\arabic*) ,start=13,itemsep=15pt]
+\item Решите неравенство
+\[x^2-3x-4\ge0.\]
+\item Решите неравенство
+\[-x^2+4x+5>0.\]
+\item Решите неравенство
+\[3x^2+2x+2>0.\]
+\item Решите неравенство
+\[5x^2+4\le x.\]
+\item Решите неравенство
+\[x^2-8x+16>0.\]
+\end{enumerate}
+\idea{III. Произведения множителей}
+\begin{enumerate}[label=\arabic*) ,start=18,itemsep=15pt]
+\item Решите неравенство
+\[(3x-2)(4-x)<0.\]
+\item Решите неравенство
+\[(x+4)(2x-1)(x-3)\ge0.\]
+\item Решите неравенство
+\[(3-2x)(2x+1)(x+3)(x-4)>0.\]
+\end{enumerate}
+\clearpage
+\section*{Ответы}
+\renewcommand{\arraystretch}{1.22}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}r X@{}}
+\toprule
+№ & Ответ\\\midrule
+1 & $x=-7$\\
+2 & $x=\frac32$\\
+3 & $x=\pm\sqrt7$\\
+4 & $\varnothing$\\
+5 & $x=0$ или $x=9$\\
+6 & $x=-3$ или $x=5$\\
+7 & $x\in(-\infty;\frac76]$\\
+8 & $x\in[\frac43;6)$\\
+9 & $(5;3)$\\
+10 & $(5x-4y)(5x+4y)$\\
+11 & $x^2-10xy+25y^2$\\
+12 & $\dfrac{-8x}{x^2-4}$, при $x\ne\pm2$\\
+13 & $x\in(-\infty;-1]\cup[4;+\infty)$\\
+14 & $x\in(-1;5)$\\
+15 & $x\in\R$\\
+16 & $\varnothing$\\
+17 & $x\in(-\infty;4)\cup(4;+\infty)$\\
+18 & $x\in(-\infty;\frac23)\cup(4;+\infty)$\\
+19 & $x\in[-4;\frac12]\cup[3;+\infty)$\\
+20 & $x\in(-3;-\frac12)\cup(\frac32;4)$\\\bottomrule
+\end{tabularx}
+\end{center}
+\idea{Итоговая памятка}
+Корни $\longrightarrow$ ось $\longrightarrow$ знаки $\longrightarrow$ ответ. Перед первым шагом нормализуйте неравенство. Отсутствие действительных корней уравнения само по себе ничего не говорит о существовании решений неравенства.
+\end{document}
