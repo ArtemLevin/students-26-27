@@ -5,6 +5,64 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-01",
+  "ktpRefs": [],
+  "href": "01.12.26.html",
+  "title": "Осевая и центральная симметрия",
+  "navTitle": "Осевая и центральная симметрия",
+  "navSubtitle": "1 декабря: осевая и центральная симметрия, построение образов точек и фигур, оси и центры симметрии. Десять заданий и цифровая лаборатория.",
+  "summary": "1 декабря: осевая и центральная симметрия, построение образов точек и фигур, оси и центры симметрии. Десять заданий и цифровая лаборатория.",
+  "topics": [
+    "Осевая симметрия и серединный перпендикуляр",
+    "Центральная симметрия и поворот на 180°",
+    "Построение образов отрезков и треугольников",
+    "Оси и центры симметрии фигур"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "angles_02",
+      "evidenceAnchor": "axis",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "angles_09",
+      "evidenceAnchor": "axis",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "geom_03",
+      "evidenceAnchor": "central",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "geom_07",
+      "evidenceAnchor": "figures",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "geom_09",
+      "evidenceAnchor": "figures",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "geom_10",
+      "evidenceAnchor": "figures",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "geom_16",
+      "evidenceAnchor": "figures",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "01.12.26.html",
+    "pdf": "../pdf_docs/01.12.26.pdf",
+    "tex": "../tex_docs/01.12.26.tex",
+    "lab": "01.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-19",
   "ktpRefs": [],
   "href": "19.11.26.html",
