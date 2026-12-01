@@ -5,6 +5,61 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-01",
+  "ktpRefs": [],
+  "href": "01.12.26.html",
+  "title": "Решение иррациональных уравнений",
+  "navTitle": "Решение иррациональных уравнений",
+  "navSubtitle": "ОДЗ, равносильные переходы, уединение и повторное квадратирование, отбор корней и 10 тренировочных уравнений.",
+  "summary": "ОДЗ, равносильные переходы, уединение и повторное квадратирование, отбор корней и 10 тренировочных уравнений.",
+  "topics": [
+    "ОДЗ квадратных корней",
+    "равносильные переходы",
+    "уединение радикала",
+    "равенство и сокращение радикалов",
+    "повторное квадратирование",
+    "отбор и проверка корней"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "irrational_01",
+      "evidenceAnchor": "domain",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "irrational_02",
+      "evidenceAnchor": "isolate",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "irrational_03",
+      "evidenceAnchor": "sign",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "irrational_04",
+      "evidenceAnchor": "two",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "irrational_08",
+      "evidenceAnchor": "repeat",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "irrational_09",
+      "evidenceAnchor": "domain",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "01.12.26.html",
+    "pdf": "../pdf_docs/01.12.26.pdf",
+    "tex": "../tex_docs/01.12.26.tex",
+    "lab": "01.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-25",
   "ktpRefs": [],
   "href": "25.11.26.html",
