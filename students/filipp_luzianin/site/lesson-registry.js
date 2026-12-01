@@ -1,5 +1,97 @@
 export const LESSONS=[
 {
+  "date": "2026-12-01",
+  "ktpRefs": [
+    "ktp-001"
+  ],
+  "href": "01.12.26.html",
+  "title": "Динамика: силы и второй закон Ньютона",
+  "navTitle": "Динамика: силы и второй закон Ньютона",
+  "navSubtitle": "Динамика: второй закон Ньютона, проекции сил, трение скольжения, связанные тела и движение вдоль вертикальной стены.",
+  "summary": "Динамика: второй закон Ньютона, проекции сил, трение скольжения, связанные тела и движение вдоль вертикальной стены.",
+  "topics": [
+    "Динамика",
+    "Второй закон Ньютона",
+    "Проекции сил",
+    "Трение скольжения",
+    "Связанные бруски",
+    "Скольжение вдоль вертикальной стены"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "phy9-dyn-01-03",
+      "evidenceAnchor": "newton",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-01-04",
+      "evidenceAnchor": "horizontal",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-01-05",
+      "evidenceAnchor": "horizontal",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-01-07",
+      "evidenceAnchor": "projection",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-02-01",
+      "evidenceAnchor": "newton",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-02-02",
+      "evidenceAnchor": "horizontal",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-02-05",
+      "evidenceAnchor": "friction",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-02-06",
+      "evidenceAnchor": "friction",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-02-07",
+      "evidenceAnchor": "coupled",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-03-01",
+      "evidenceAnchor": "horizontal",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-03-03",
+      "evidenceAnchor": "wall",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "phy9-dyn-03-04",
+      "evidenceAnchor": "check",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-03-05",
+      "evidenceAnchor": "horizontal",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "01.12.26.html",
+    "pdf": "../pdf_docs/01.12.26.pdf",
+    "tex": "../tex_docs/01.12.26.tex",
+    "lab": "01.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-25",
   "ktpRefs": [
     "ktp-001"
