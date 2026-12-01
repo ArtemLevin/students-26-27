@@ -76,13 +76,13 @@ jobs:
               if(file.endsWith('-lab.html')){
                 await page.locator('#axisModes [data-mode=triangle]').click();
                 await page.locator('#angle').fill('45');
-                assert.equal(await page.locator('#angleOut').inputValue(),'45°');
+                assert.equal(await page.locator('#angleOut').evaluate(el=>el.value),'45°');
                 await page.locator('#axisReset').click();
-                assert.equal(await page.locator('#angleOut').inputValue(),'90°');
+                assert.equal(await page.locator('#angleOut').evaluate(el=>el.value),'90°');
                 await page.locator('#rotation').fill('90');
-                assert.equal(await page.locator('#rotationOut').inputValue(),'90°');
+                assert.equal(await page.locator('#rotationOut').evaluate(el=>el.value),'90°');
                 await page.locator('#vertexCenter').click();
-                assert.equal(await page.locator('#rotationOut').inputValue(),'180°');
+                assert.equal(await page.locator('#rotationOut').evaluate(el=>el.value),'180°');
                 await page.locator('#shapeButtons button').filter({hasText:'Квадрат'}).click();
                 await page.locator('#revealShape').click();
                 assert.equal(await page.locator('#axisCount').textContent(),'4');
