@@ -34,7 +34,7 @@ const evidence={
 for(const group of data.groups)for(const item of group.items||[]){
  const entry=evidence[item.id];if(!entry)continue;
  item.evidence=Array.isArray(item.evidence)?item.evidence.filter(x=>x&&x.date!=="01.12.26"):[];
- item.evidence.push({date:"01.12.26",text:entry[1],href:"01.12.26.html#"+entry[0]});
+ item.evidence.unshift({date:"01.12.26",relation:"touched",text:entry[1],href:"01.12.26.html#"+entry[0]});
 }
 data.updated="01.12.26";
 data.latestLesson={date:"01.12.26",title:"Длина окружности и площадь круга",href:"01.12.26.html"};
