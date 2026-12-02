@@ -1,19 +1,19 @@
 name: Temporary Daniil 2026-12-02 publication gate
 on:
-  push:
-    branches: ['lesson/daniil-khriastov-2026-12-02']
-    paths: ['.github/workflows/temp-publish-daniil-20261202.yml']
+  pull_request:
+    types: [synchronize, opened, reopened, ready_for_review]
 permissions:
-  contents: write
+  contents: read
 jobs:
   publish:
+    if: github.head_ref == 'lesson/daniil-khriastov-2026-12-02'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -21,11 +21,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git switch -C lesson/daniil-khriastov-2026-12-02
-          git merge --ff-only origin/lesson/daniil-khriastov-2026-12-02
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git merge --no-edit origin/main
           node scripts/publish-lesson.mjs daniil_khriastov 02.12.26 --intent students/daniil_khriastov/publication-intents/2026-12-02.json --dry-run > /tmp/plan.json
           cat /tmp/plan.json
           node --input-type=module <<'JS'
@@ -61,10 +56,8 @@ jobs:
           const actual=execFileSync('git',['status','--porcelain','-uall'],{encoding:'utf8'}).trim().split('\n').filter(Boolean).map(s=>s.slice(3));
           assert.deepEqual(actual.sort(),[...p.changedFiles].sort());
           for(const f of p.changedFiles) {
-            console.log('PUBLISH_OUTPUT '+JSON.stringify({path:f,base64:fs.readFileSync(f).toString('base64')}));
+            console.log('PUBLICATION_FILE '+JSON.stringify({path:f,content:fs.readFileSync(f,'utf8')}));
             execFileSync('git',['add','--',f]);
           }
           JS
           git diff --cached --stat
-          git commit -m "Publish Daniil lesson 2026-12-02 via native transactional publisher"
-          git push origin HEAD:refs/heads/lesson/daniil-khriastov-2026-12-02
