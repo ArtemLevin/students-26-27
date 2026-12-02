@@ -1,0 +1,70 @@
+name: Temporary Daniil 2026-12-02 publication gate
+on:
+  push:
+    branches: ['lesson/daniil-khriastov-2026-12-02']
+    paths: ['.github/workflows/temp-publish-daniil-20261202.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Review and run canonical publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          git switch -C lesson/daniil-khriastov-2026-12-02
+          git merge --ff-only origin/lesson/daniil-khriastov-2026-12-02
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-edit origin/main
+          node scripts/publish-lesson.mjs daniil_khriastov 02.12.26 --intent students/daniil_khriastov/publication-intents/2026-12-02.json --dry-run > /tmp/plan.json
+          cat /tmp/plan.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p=JSON.parse(fs.readFileSync('/tmp/plan.json','utf8'));
+          assert.equal(p.executable,true);
+          assert.deepEqual(p.reviewItems,[]);
+          assert.deepEqual(p.conflicts,[]);
+          assert.deepEqual(p.ktpChanges,{});
+          assert.deepEqual(p.masteryChanges,{});
+          const known='В действующем КТП отсутствуют плановые позиции; сопоставление не выполнено. Независимая оценка mastery не подтверждена.';
+          assert.ok(p.warnings.every(w=>w===known),JSON.stringify(p.warnings));
+          const allow=/^students\/daniil_khriastov\/site\/(?:data\/lessons\/2026-12-02\.lesson\.json|lesson-registry\.js|dashboard\.js|index\.html|archive\.html|ktp\.html|data\/ktp-state\.json)$/;
+          assert.ok(p.changedFiles.length>=2 && p.changedFiles.every(f=>allow.test(f)),JSON.stringify(p.changedFiles));
+          JS
+          node scripts/publish-lesson.mjs daniil_khriastov 02.12.26 --intent students/daniil_khriastov/publication-intents/2026-12-02.json | tee /tmp/apply.json
+          node scripts/student.mjs validate daniil_khriastov
+          node scripts/student.mjs audit
+          node shared/practice/validate-configs.mjs
+          node shared/practice/audit-lesson-coverage.mjs
+          node --test shared/practice/test/*.test.mjs
+          node --test pipeline/practice/test/*.test.mjs
+          git diff --check
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          const p=JSON.parse(fs.readFileSync('/tmp/plan.json','utf8'));
+          const a=JSON.parse(fs.readFileSync('/tmp/apply.json','utf8'));
+          assert.equal(a.rolledBack,false);
+          assert.deepEqual([...a.changedFiles].sort(),[...p.changedFiles].sort());
+          const actual=execFileSync('git',['status','--porcelain','-uall'],{encoding:'utf8'}).trim().split('\n').filter(Boolean).map(s=>s.slice(3));
+          assert.deepEqual(actual.sort(),[...p.changedFiles].sort());
+          for(const f of p.changedFiles) {
+            console.log('PUBLISH_OUTPUT '+JSON.stringify({path:f,base64:fs.readFileSync(f).toString('base64')}));
+            execFileSync('git',['add','--',f]);
+          }
+          JS
+          git diff --cached --stat
+          git commit -m "Publish Daniil lesson 2026-12-02 via native transactional publisher"
+          git push origin HEAD:refs/heads/lesson/daniil-khriastov-2026-12-02
