@@ -45,21 +45,23 @@ const dayFormat=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',week
 const el=(tag,cls,value)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(value!==undefined)node.textContent=value;return node};
 const link=(href,label,cls)=>{const a=el('a',cls,label);a.href=href;return a};
 const ruDate=date=>date.split('-').reverse().join('.');
+const plural=new Intl.PluralRules('ru');
+const lessonCount=n=>n+' '+({one:'занятие',few:'занятия',many:'занятий',other:'занятия'}[plural.select(n)]);
 const safePath=value=>typeof value==='string'&&/^(?:\.\.\/)?(?:[a-zA-Z0-9_.-]+\/)*[a-zA-Z0-9_.-]+$/.test(value)&&!value.split('/').slice(1).includes('..')&&!value.startsWith('//');
 let lessons=[];
 function render(){
   const query=$('query').value.trim().toLocaleLowerCase('ru');
-  const filtered=lessons.filter(l=>[l.title,l.summary,ruDate(l.date),l.date,...(l.topics||[])].join(' ').toLocaleLowerCase('ru').includes(query));
+  const filtered=lessons.filter(l=>[l.title,l.summary,ruDate(l.date),ruDate(l.date).slice(0,-4)+l.date.slice(2,4),l.date,...(l.topics||[])].join(' ').toLocaleLowerCase('ru').includes(query));
   const groups=new Map();
   for(const l of filtered){const key=l.date.slice(0,7);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(l)}
   $('months').replaceChildren();$('archive').replaceChildren();
-  $('count').textContent=filtered.length+' / '+lessons.length+' занятий';
+  $('count').textContent=filtered.length+' / '+lessonCount(lessons.length);
   $('notice').hidden=filtered.length!==0;$('notice').textContent=lessons.length?'По вашему запросу занятий не найдено.':'Опубликованных занятий пока нет.';
   for(const [key,items] of groups){
     const id='month-'+key,raw=monthFormat.format(new Date(key+'-01T00:00:00Z')),name=raw.charAt(0).toUpperCase()+raw.slice(1);
     $('months').append(link('#'+id,name+' · '+items.length,'btn'));
     const section=el('section','month');section.id=id;section.setAttribute('aria-labelledby',id+'-title');
-    const head=el('header','month-head'),title=el('h2','',name);title.id=id+'-title';head.append(title,el('span','count',items.length+' занятий'));
+    const head=el('header','month-head'),title=el('h2','',name);title.id=id+'-title';head.append(title,el('span','count',lessonCount(items.length)));
     const grid=el('ul','tiles');
     for(const l of items){
       const tile=el('li','tile'),a=link(l.href,undefined,'tile-main'),date=el('time','date',dayFormat.format(new Date(l.date+'T00:00:00Z')));date.dateTime=l.date;
