@@ -18,5 +18,20 @@ function mathMarkup(input){
  const content=rel();if(k!==ts.length)throw Error("Unparsed "+input);return '<math xmlns="http://www.w3.org/1998/Math/MathML">'+content+'</math>';
 }
 function render(target,source){const html=mathMarkup(source);target.innerHTML=html;return target.firstElementChild}
-root.AnnaMath=Object.freeze({markup:mathMarkup,render});
+
+// Formula fragments with Russian measurement units. Preserve the units and
+// punctuation as text, render only complete mathematical fragments.
+function renderEquation(target,source){
+ const doc=target.ownerDocument,frag=doc.createDocumentFragment();
+ for(const part of String(source).split(/(км\/ч|км|мин|ч|с|м)(?![а-яё])/gi)){
+  if(!part)continue;
+  if(/^(?:км\/ч|км|мин|ч|с|м)$/i.test(part)){frag.append(doc.createTextNode(part));continue}
+  const leading=part.match(/^\s*(?:[=⇒;]\s*)?/)[0],trailing=part.match(/\s*$/)[0],body=part.slice(leading.length,part.length-trailing.length);
+  if(leading)frag.append(doc.createTextNode(leading));
+  if(body){const span=doc.createElement('span');try{render(span,body);frag.append(span)}catch(error){frag.append(doc.createTextNode(body));}}
+  if(trailing)frag.append(doc.createTextNode(trailing));
+ }
+ target.replaceChildren(frag);
+}
+root.AnnaMath=Object.freeze({markup:mathMarkup,render,renderEquation});
 })(globalThis);
