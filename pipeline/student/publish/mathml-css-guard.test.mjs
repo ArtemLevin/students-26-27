@@ -37,3 +37,11 @@ test('publication guard follows local stylesheet and CSS import chain',()=>{
     assert.doesNotThrow(()=>assertLessonMathmlCss(root,'site/lesson.html'));
   }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
+
+test('class-only selector on a native MathML root is a conflict',()=>{
+  assert.equal(scanHtml('<style>.math{display:block}</style><math class="math"><mi>x</mi></math>').length,1);
+  assert.equal(scanHtml('<style>.math{display:block}</style><div class="math"><math><mi>x</mi></math></div>').length,0);
+  assert.equal(scanHtml('<style>div.math{display:block}</style><math class="math"><mi>x</mi></math>').length,0);
+  assert.equal(scanHtml('<style>.math{display:block math}</style><math class="math"><mi>x</mi></math>').length,0);
+  assert.equal(scanCss('@import "theme.css"; math{display:block}').length,1);
+});

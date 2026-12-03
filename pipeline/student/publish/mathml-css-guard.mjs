@@ -15,36 +15,47 @@ function lastDisplay(body){
     .map(x=>({value:normalize(x[1].replace(/\s*!important\s*$/i,'')),important:/!\s*important\s*$/i.test(x[1])}));
   return (values.filter(x=>x.important).at(-1)||values.at(-1))?.value;
 }
-function target(selector){
+function target(selector,classes=new Set()){
   // Ignore attribute contents and :not() arguments. The rightmost compound
   // must be a MathML tag, a functional selector containing one, or math's *.
   const s=selector.replace(/\[[^\]]*\]/g,'').replace(/:not\([^()]*\)/gi,'');
   const chunks=s.trim().split(/\s+(?![^()]*\))|[>+~](?![^()]*\))/).filter(Boolean);
   const last=chunks.at(-1)||'';
-  return tag.test(last)||(/^\*(?:[.#:]|$)/.test(last)&&tag.test(s)&&!/[+~]/.test(s));
+  const classMatch=/^\./.test(last)&&[...last.matchAll(/\.([_a-zA-Z][\w-]*)/g)].some(m=>classes.has(m[1]));
+  return classMatch||tag.test(last)||(/^\*(?:[.#:]|$)/.test(last)&&tag.test(s)&&!/[+~]/.test(s));
 }
 function issue(file,line,selector,value){return {file,line,selector:selector.trim(),value,code:'MATHML_DISPLAY'};}
 function lineAt(source,offset){return source.slice(0,offset).split('\n').length;}
-export function scanCss(source,file='<css>',offset=0){
+export function scanCss(source,file='<css>',offset=0,classes=new Set()){
   const css=stripComments(source),findings=[];
   // Leaf rules, including those inside @media/@supports. Mask quoted braces
   // so generated content cannot interfere with finding rule boundaries.
   const masked=css.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,m=>m.replace(/[{}]/g,' '));
   for(const match of masked.matchAll(/([^{}]+)\{([^{}]*)\}/g)){
-    const selector=css.slice(match.index,match.index+match[1].length).trim();
-    if(selector.startsWith('@')||!selector.split(/,(?![^()]*\))/).some(target))continue;
+    const selector=css.slice(match.index,match.index+match[1].length).replace(/^\s*(?:@(?:import|charset|namespace)\b[^;]*;\s*)+/gi,'').trim();
+    if(selector.startsWith('@')||!selector.split(/,(?![^()]*\))/).some(s=>target(s,classes)))continue;
     const value=lastDisplay(match[2]);
     if(value&&!safe.has(value))findings.push(issue(file,offset+lineAt(source,match.index+match[1].search(/\S/)),selector,value));
   }
   return findings;
+}
+function mathClasses(source){
+  const classes=new Set();
+  const tags=new RegExp('<(?:'+MATH_TAGS+')\\b[^>]*>','gi');
+  for(const m of source.matchAll(tags)){
+    const value=attr(m[0],'class');
+    if(value)for(const cls of value.split(/\s+/))if(cls)classes.add(cls);
+  }
+  return classes;
 }
 export function scanHtml(source,file='<html>'){
   const findings=[];
   // Ignore script contents; literal CSS in dynamically injected styles is
   // exercised by the browser guard rather than interpreted as static HTML.
   const html=source.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,m=>m.replace(/[^\n]/g,' '));
+  const classes=mathClasses(html);
   for(const m of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)){
-    findings.push(...scanCss(m[1],file,lineAt(html,m.index+m[0].indexOf('>')+1)-1));
+    findings.push(...scanCss(m[1],file,lineAt(html,m.index+m[0].indexOf('>')+1)-1,classes));
   }
   const re=new RegExp('<('+MATH_TAGS+')\\b[^>]*>','gi');
   for(const m of html.matchAll(re)){
@@ -70,13 +81,13 @@ function imports(css){
 }
 export function scanLesson(root,htmlFile){
   const file=path.resolve(root,htmlFile),source=read(root,file);
-  const findings=scanHtml(source,relative(root,file)),seen=new Set();
+  const findings=scanHtml(source,relative(root,file)),seen=new Set(),classes=mathClasses(source);
   function visit(from,ref){
     const target=localRef(root,from,ref);
     if(!target||seen.has(target))return;
     seen.add(target);
     const css=read(root,target);
-    findings.push(...scanCss(css,relative(root,target)));
+    findings.push(...scanCss(css,relative(root,target),0,classes));
     for(const nested of imports(css))visit(target,nested);
   }
   if(mathStart.test(source)){
@@ -117,8 +128,8 @@ export function changedPaths(root,base){
   try{return new Set(execFileSync('git',['diff','--name-only','-z',base,'HEAD'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean));}catch{return null;}
 }
 function main(){
-  const root=process.cwd(),result=audit(root),changed=changedPaths(root,process.env.MATHML_BASE_SHA);
-  const blocking=result.findings.filter(x=>!changed||changed.has(x.file));
+  const root=process.cwd(),result=audit(root);
+  const blocking=result.findings;
   fs.mkdirSync('mathml-audit',{recursive:true});
   fs.writeFileSync('mathml-audit/static.json',JSON.stringify({...result,blocking},null,2)+'\n');
   console.log(JSON.stringify({files:result.files,students:result.students,mathPages:result.mathPages.length,findings:result.findings,blocking},null,2));

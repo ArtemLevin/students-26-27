@@ -9,8 +9,11 @@ const root=process.cwd();
 const playwright=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const changed=changedPaths(root,process.env.MATHML_BASE_SHA);
 const {mathPages}=audit(root);
-const full=process.argv.includes('--all')||!changed||[...changed].some(f=>/\.(css|js|mjs)$/i.test(f)||f.startsWith('design-system/')||f.startsWith('pipeline/student/publish/'));
-const candidates=mathPages.filter(f=>full||changed?.has(f));
+const scope=[...(changed||[])];
+const full=process.argv.includes('--all')||!changed||scope.some(f=>f.startsWith('pipeline/student/publish/')||f==='.github/workflows/mathml-layout-regression.yml'||(/^(shared|design-system)\//.test(f)&&/\.(css|js|mjs)$/i.test(f)));
+const impactedStudents=new Set(scope.filter(f=>/^students\/[^/]+\//.test(f)&&/\.(css|js|mjs)$/i.test(f)&&!f.includes('/tests/')&&!f.endsWith('/lesson-registry.js')).map(f=>f.split('/')[1]));
+const changedHtml=scope.filter(f=>/^students\/[^/]+\//.test(f)&&/\.html$/i.test(f)&&fs.existsSync(path.join(root,f)));
+const candidates=[...new Set([...mathPages.filter(f=>full||changed?.has(f)||impactedStudents.has(f.split('/')[1])),...changedHtml])].sort();
 const shard=Number(process.env.MATHML_SHARD||0),total=Number(process.env.MATHML_SHARDS||1);
 const files=candidates.filter((_,i)=>i%total===shard);
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2'};
@@ -66,10 +69,9 @@ try{
       }catch(error){report.findings.push({file,width,kind:'navigation-error',error:String(error)});}
     }
   }
-  // Existing defects are reported across the repository. New/modified pages
-  // fail CI; changes to CSS/JS additionally gate impacted whole-site scans.
-  const globalStyleChange=changed&&[...changed].some(f=>/\.(css|js)$/i.test(f)&&!f.includes('/tests/'));
-  report.blocking=report.findings.filter(x=>!changed||changed.has(x.file)||globalStyleChange);
+  // Every inspected page is a release gate. Scope includes all changed pages,
+  // affected student sites, and the full inventory for shared/tooling changes.
+  report.blocking=report.findings;
   console.log(JSON.stringify(report,null,2));
   if(report.blocking.length)process.exitCode=1;
 }finally{
