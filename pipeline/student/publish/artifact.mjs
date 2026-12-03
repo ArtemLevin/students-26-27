@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {assertLessonMathmlCss} from './mathml-css-guard.mjs';
 
 function validDate(year,month,day){
   const value=new Date(Date.UTC(year,month-1,day));
@@ -43,6 +44,7 @@ export function discoverLessonArtifact({root=process.cwd(),studentId,lessonDate}
   const htmlPath=path.join(siteRoot,base+'.html');
   if(!fs.existsSync(htmlPath))throw new Error('lesson artifact: missing HTML '+path.relative(root,htmlPath));
   const htmlSource=fs.readFileSync(htmlPath,'utf8');
+  assertLessonMathmlCss(root,htmlPath);
   const meta=pageMeta(htmlSource);
 
   const materials={html:base+'.html'};
@@ -51,7 +53,10 @@ export function discoverLessonArtifact({root=process.cwd(),studentId,lessonDate}
   const labPath=path.join(siteRoot,base+'-lab.html');
   if(fs.existsSync(pdfPath))materials.pdf='../pdf_docs/'+base+'.pdf';
   if(fs.existsSync(texPath))materials.tex='../tex_docs/'+base+'.tex';
-  if(fs.existsSync(labPath))materials.lab=base+'-lab.html';
+  if(fs.existsSync(labPath)){
+    assertLessonMathmlCss(root,labPath);
+    materials.lab=base+'-lab.html';
+  }
 
   return {
     studentId,

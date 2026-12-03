@@ -1,0 +1,7 @@
+# MathML layout regression audit — 2026-12-03
+
+Initial static inventory (CI run 47133276888): 30 student directories, 928 HTML/CSS files including shared styles, 401 MathML pages, 102 unsafe declarations in 78 files across 18 student directories. Values: 83 block, 18 inline-block, 1 inline. All six Chromium shards completed the initial inventory: 1604 page/viewport/theme checks, 60288 formula-root observations and 6160 non-native-display findings (64 unique pages). Browser-only class selector in students/ekaterina/site/10.10.26.html also needs remediation.
+
+Repair policy: preserve every formula and HTML anchor; change only affected CSS declaration values to block math / inline math. The class-only selector is repaired and covered by an additional static test. The regression gate uses native computed display plus negative and positive browser controls. Local publication preflight checks lesson and lab HTML plus reachable local CSS/imports. The static inventory is global; browser CI is scoped to changed pages, affected student sites, or the full MathML inventory for shared/tooling changes.
+
+Static parsing is intentionally conservative and does not model the entire CSS cascade, CSS custom properties, or dynamic DOM states. Chromium checks visible MathML at initial load with 390/1440 viewports and light/dark color schemes; this is not a full visual or interactive browser QA, and does not imply Firefox/WebKit verification. Full browser reports are CI artifacts. No learning metadata or mastery state is modified.
