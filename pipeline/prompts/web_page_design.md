@@ -17,7 +17,7 @@ TEACHER=Лёвин Артём Александрович
 
 ## 0. Production workflow contract
 
-Этот prompt является частью production workflow Student Platform v2. Создание кабинета, публикация занятия и post-lesson обновления должны проходить через канонические scripts/contracts репозитория. Фактический `main` и executable validation имеют приоритет над устаревшими инструкциями.
+Этот prompt является частью production workflow Student Platform v2. Создание кабинета, публикация занятия и post-lesson обновления должны проходить через канонические scripts/contracts репозитория. Фактический `main` и executable validation имеют приоритет над устаревшими инструкциями. Если исполнение канонического publisher технически невозможно в текущей среде, применяется контролируемый резервный режим из раздела 0.
 
 ### Новый ученик
 
@@ -78,6 +78,20 @@ node scripts/publish-lesson.mjs STUDENT DATE \
 - `ktp-state.json` в обход KTP mapping/publication;
 - canonical mastery source или уровни heatmap ради визуального результата;
 - cache-busting/registry projection как обход publisher.
+
+### Резервный режим: ручная публикация через GitHub
+
+Если среда технически не позволяет клонировать/получить рабочий checkout репозитория или запустить `scripts/publish-lesson.mjs` (например, доступен только GitHub connector), допускается и предпочтительна контролируемая ручная публикация урока. Недоступность CLI сама по себе не является причиной оставлять готовое занятие в Draft. Этот режим — исключение из запрета ручного редактирования выше и применяется также в разделах 28, 32 и 33.
+
+1. Зафиксировать причину недоступности штатного инструмента; прочитать актуальные файлы `main`, `student-contract.json`, схемы и код publisher/validation, existing lesson metadata, registry, KTP и mastery source. Подготовить reviewed publication intent как обычно.
+2. Создать или обновить canonical lesson metadata по контракту. Синхронно вручную дополнить `lesson-registry.js` как точную projection метаданных, сохранив предыдущие занятия, уникальность дат, сортировку, материалы, topics и outcomes. При необходимости обновить предусмотренные архитектурой cache versions. Не создавать второй источник истины в `index.html`.
+3. Вручную обновить KTP state только по точным, обоснованным KTP mappings; при пустом rolling plan оставить KTP без изменений. Если применим Practice Engine, сохранить обязательные reviewed practice fields и соответствующие sidecars; не подменять отсутствующие evidence или Stage 04 результаты догадками.
+4. Допускается вручную обновить канонические уровни освоения компетенций и связанные evidence/projections тепловой карты по тем же правилам, что у publisher и Stage 04. Повышение уровня допустимо только при `assessed` с exact evidence и обоснованным masteryClaim; `touched`/`practiced` добавляют учебные свидетельства без автоматического повышения mastery. Не занижать/завышать уровень без основания, не перезаписывать более свежие оценки, не дублировать evidence и не менять unrelated competencies. В legacy UI, если архитектура этого требует, согласовать отображаемое состояние с каноническим источником.
+5. Проверить статически схему JSON, соответствие canonical metadata ↔ registry, наличие всех materials и HTML anchors, стабильность competency/KTP IDs, отсутствие дублей и потерь, корректность mastery/evidence, diff относительно свежего `main`. Применять изменения одним согласованным набором через отдельную ветку и PR, с проверкой конфликтов и доступных CI checks. Если доступен CI, использовать его для executable validation вместо локального запуска.
+6. Merge разрешён после успешных доступных обязательных CI checks и статических проверок, если нет известных нарушений контракта, математических ошибок или критических дефектов. Не обходить failing CI, failed validation, защиту ветки или реальные конфликты. Невозможность локального dry-run сама по себе не блокирует merge при корректном резервном процессе. Если обязательный CI недоступен/не завершён или проверка выявила ошибку — явно указать blocker, не выдавать публикацию за проверенную.
+7. В отчёте указать `publication mode: manual fallback`, причину, список изменённых файлов, основания изменений mastery, фактически выполненные проверки, `NOT VERIFIED` для недоступных проверок, PR и merge status. Не утверждать, что publisher или Stage 04 были запущены, если они не запускались.
+
+Резервный режим разрешает ручную синхронизацию существующего v2-кабинета, но не отменяет контракт данных, evidence rules и необходимость исправлять реальные ошибки публикации.
 
 ### Предпубликационное решение по Practice Engine
 
@@ -966,7 +980,7 @@ Student Platform v2 использует canonical lesson metadata и `lesson-re
 - KTP mapping и competency evidence должны быть подготовлены;
 - publication intent должен ссылаться только на реальные KTP IDs, competency IDs и HTML evidence anchors.
 
-Publication выполняется только через:
+В штатном режиме publication выполняется через (при технической недоступности CLI — ручной резервный режим раздела 0):
 
 ```bash
 node scripts/publish-lesson.mjs STUDENT DATE \
@@ -985,7 +999,7 @@ node scripts/publish-lesson.mjs STUDENT DATE \
 
 `index.html` изменять только если текущая архитектура кабинета действительно требует presentation/UX-правки, которую registry/runtime не покрывает. Такое изменение не должно создавать второй source of truth для lesson history, heatmap или mastery.
 
-Mastery/heatmap levels не обновлять вручную из факта наличия новой страницы. Для этого используется evidence + применимый Stage 04.
+Mastery/heatmap levels не обновлять из одного факта наличия новой страницы. Использовать evidence + применимый Stage 04; в ручном резервном режиме раздела 0 допускается обновление канонического mastery по тем же доказательным правилам.
 
 ## 29. Objective UX/UI gates
 
@@ -1167,8 +1181,8 @@ Mastery/heatmap levels не обновлять вручную из факта н
 17. Сопоставить урок с KTP через `pipeline/prompts/map_lesson_to_ktp.md`.
 18. Извлечь competency evidence через `pipeline/prompts/extract_lesson_evidence.md` и проверить реальные HTML anchors.
 19. Собрать reviewed `lesson-publication-intent-v1`.
-20. Выполнить `node scripts/publish-lesson.mjs STUDENT DATE --intent PATH_TO_PUBLICATION_INTENT --dry-run` и устранить review/conflict/warning blockers.
-21. Выполнить transactional publication той же командой без `--dry-run`.
+20. Выполнить `node scripts/publish-lesson.mjs STUDENT DATE --intent PATH_TO_PUBLICATION_INTENT --dry-run` и устранить review/conflict/warning blockers. Если CLI технически недоступен, перейти к ручному резервному режиму раздела 0.
+21. Выполнить transactional publication той же командой без `--dry-run` либо согласованную ручную публикацию по разделу 0.
 22. Если применим Stage 04 — выполнить `post-lesson-practice.mjs` сначала в dry-run, затем apply; проверить zero unexpected drift.
 23. Выполнить Objective UX/UI gates.
 24. Выполнить Anti-slop audit и screenshot review.
@@ -1182,7 +1196,7 @@ Mastery/heatmap levels не обновлять вручную из факта н
 32. Проверить post-merge CI/deployment на merge commit.
 33. Подготовить отчёт.
 
-Нельзя заявлять READY / опубликовано, если обязательный scaffolder/publish contract или применимый CI gate завершился ошибкой.
+Нельзя заявлять READY / опубликовано, если обязательный scaffolder/publish contract или применимый CI gate завершился ошибкой. Техническая недоступность CLI допускает ручную публикацию по разделу 0 при соблюдении контракта и доступных release gates.
 
 
 ---
@@ -1208,7 +1222,7 @@ Mastery/heatmap levels не обновлять вручную из факта н
 - результаты accessibility проверки;
 - результат anti-slop audit: READY / REWORK / BLOCKED;
 - использовался ли scaffolder и его результат, если создавался новый кабинет;
-- результат `scripts/publish-lesson.mjs`, режим публикации и изменённые им файлы;
+- режим публикации (`transactional-v2` / `manual fallback`), результат `scripts/publish-lesson.mjs` либо причина его недоступности, изменённые файлы и проверки резервного режима;
 - результат Stage 04, если он применим;
 - какие findings были исправлены;
 - какие проверки остались NOT VERIFIED и почему;
