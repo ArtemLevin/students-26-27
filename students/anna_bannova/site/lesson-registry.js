@@ -1,5 +1,68 @@
 export const LESSONS=[
   {
+  "date": "2026-12-02",
+  "ktpRefs": [
+    "ktp-007"
+  ],
+  "href": "02.12.26.html",
+  "title": "Задачи на растворы, смеси и сплавы",
+  "navTitle": "Задачи на растворы, смеси и сплавы",
+  "navSubtitle": "Массовая концентрация, табличный метод, смешивание и разбавление, сплавы, сохранение сухого вещества и две таблицы для разных сценариев.",
+  "summary": "Массовая концентрация, табличный метод, смешивание и разбавление, сплавы, сохранение сухого вещества и две таблицы для разных сценариев.",
+  "topics": [
+    "массовая концентрация и масса вещества",
+    "табличный метод смешивания и разбавления",
+    "равные массы и взвешенное среднее",
+    "сплавы: неизвестные массы",
+    "высушивание и сохранение сухого вещества",
+    "две таблицы и система уравнений",
+    "проверка единиц и смысла ответа"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "text_01",
+      "evidenceAnchor": "theory",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_02",
+      "evidenceAnchor": "alloys",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_03",
+      "evidenceAnchor": "mix",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_16",
+      "evidenceAnchor": "equal",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "text_17",
+      "evidenceAnchor": "dry",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_18",
+      "evidenceAnchor": "scenarios",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "text_21",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "02.12.26.html",
+    "pdf": "../pdf_docs/02.12.26.pdf",
+    "tex": "../tex_docs/02.12.26.tex",
+    "lab": "02.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-29",
   "ktpRefs": [
     "ktp-007"

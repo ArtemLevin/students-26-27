@@ -1,0 +1,105 @@
+name: Anna Bannova December 2 publication
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'students/anna_bannova/site/02.12.26*.html'
+      - 'students/anna_bannova/publication-intents/2026-12-02.json'
+      - '.github/workflows/anna-2026-12-02-publication.yml'
+permissions:
+  contents: read
+jobs:
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Canonical dry run and publication
+        run: |
+          set -euo pipefail
+          INTENT=students/anna_bannova/publication-intents/2026-12-02.json
+          node scripts/publish-lesson.mjs anna_bannova 02.12.26 --intent "$INTENT" --dry-run > /tmp/anna-plan.json
+          node -e 'const p=require("/tmp/anna-plan.json"); console.log(JSON.stringify({executable:p.executable,reviewItems:p.reviewItems,conflicts:p.conflicts,warnings:p.warnings,ktpChanges:p.ktpChanges,masteryChanges:p.masteryChanges,plannedWrites:p.plannedWrites},null,2)); if(!p.executable||p.reviewItems.length||p.conflicts.length||p.warnings.length||Object.keys(p.masteryChanges||{}).length)process.exit(1)'
+          node scripts/publish-lesson.mjs anna_bannova 02.12.26 --intent "$INTENT" > /tmp/anna-applied.json
+          cat /tmp/anna-applied.json
+          node scripts/student.mjs validate anna_bannova
+          git status --short
+      - name: Verify published PR is transactionally idempotent
+        run: |
+          git diff --exit-code -- students/anna_bannova/site
+          test -z "$(git ls-files --others --exclude-standard -- students/anna_bannova/site)"
+      - name: Install browser harness
+        run: |
+          npm install --prefix /tmp/anna-browser --no-audit --no-fund playwright@1.56.1
+          /tmp/anna-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Browser QA
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import path from 'node:path';
+          import fs from 'node:fs';
+          import {pathToFileURL} from 'node:url';
+          import {chromium} from '/tmp/anna-browser/node_modules/playwright/index.mjs';
+          const site=path.resolve('students/anna_bannova/site');
+          const browser=await chromium.launch({headless:true});
+          const page=await browser.newPage();
+          const errors=[];
+          page.on('pageerror',e=>errors.push(String(e)));
+          for(const file of ['02.12.26.html','02.12.26-lab.html']){
+            const html=fs.readFileSync(path.join(site,file),'utf8');
+            const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
+            assert.equal(new Set(ids).size,ids.length);
+            for(const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g)){
+              const href=match[1];
+              if(href.startsWith('#'))assert.ok(ids.includes(href.slice(1)),href);
+              else if(!href.startsWith('data:'))assert.ok(fs.existsSync(path.resolve(site,href.split('#')[0])),href);
+            }
+            for(const width of [390,768,1440]){
+              await page.setViewportSize({width,height:900});
+              await page.goto(pathToFileURL(path.join(site,file)).href);
+              for(const theme of ['light','dark']){
+                if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('#theme').click();
+                assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
+                const sizes=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
+                assert.ok(sizes.s<=sizes.w+2,JSON.stringify({file,width,theme,sizes}));
+              }
+            }
+          }
+          await page.goto(pathToFileURL(path.join(site,'02.12.26.html')).href);
+          assert.equal(await page.locator('.task').count(),10);
+          const answers=[[10],[21],[10],[20],[40],[30],[60],[8],[15],[30,50]];
+          for(let i=0;i<answers.length;i++){
+            const t=page.locator('#task-'+(i+1));
+            for(let j=0;j<answers[i].length;j++)await t.locator('input').nth(j).fill(String(answers[i][j]));
+            await t.locator('.check-answer').click();
+            assert.equal(await t.getAttribute('data-correct'),'true');
+          }
+          assert.match(await page.locator('#practice-status').textContent(),/10 из 10/);
+          await page.locator('#answer-10-1').fill('49');
+          await page.locator('#task-10 .check-answer').click();
+          assert.equal(await page.locator('#task-10').getAttribute('data-correct'),'false');
+          await page.locator('#reset').click();
+          assert.match(await page.locator('#practice-status').textContent(),/0 из 10/);
+          await page.locator('#showAnswers').click();
+          assert.equal(await page.locator('.task details[open]').count(),10);
+          const expected={mix:'17%',dilute:'5%',dry:'20 кг',scenarios:'41% → 53%'};
+          for(const [mode,result] of Object.entries(expected)){
+            await page.goto(pathToFileURL(path.join(site,'02.12.26-lab.html')).href+'#'+mode);
+            assert.equal(await page.locator('#result').textContent(),result);
+            assert.equal(await page.locator('[data-mode="'+mode+'"]').getAttribute('aria-pressed'),'true');
+            assert.ok(await page.locator('#balanceRows tr').count()>=2);
+            const first=page.locator('#controls input').first();
+            await first.focus();await page.keyboard.press('ArrowRight');
+            assert.notEqual(await page.locator('#result').textContent(),result);
+            await page.locator('#resetLab').click();
+            assert.equal(await page.locator('#result').textContent(),result);
+          }
+          assert.deepEqual(errors,[]);
+          await browser.close();
+          console.log('ANNA_BROWSER_PASS: lesson and lab, 3 viewports, 2 themes, 10 answers, 4 experiments');
+          JS
