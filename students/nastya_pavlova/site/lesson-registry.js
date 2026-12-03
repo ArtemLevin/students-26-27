@@ -5,6 +5,94 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-03",
+  "ktpRefs": [],
+  "href": "03.12.26.html",
+  "title": "Дерево вероятностей. Многоэтапные задачи",
+  "navTitle": "Дерево вероятностей. Многоэтапные задачи",
+  "navSubtitle": "Повторный анализ, зависимые переходы погоды, турнирные очки, минимальное число попыток и формула полной вероятности. Десять задач для закрепления.",
+  "summary": "Повторный анализ, зависимые переходы погоды, турнирные очки, минимальное число попыток и формула полной вероятности. Десять задач для закрепления.",
+  "topics": [
+    "Дерево вероятностей",
+    "Зависимые переходы погоды",
+    "Турнирные очки",
+    "Повторные попытки и порог",
+    "Формула полной вероятности",
+    "Точность десятичных вычислений"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "prob_04",
+      "evidenceAnchor": "attempts",
+      "relation": "practiced",
+      "label": "Противоположное событие",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_01",
+      "evidenceAnchor": "tree",
+      "relation": "practiced",
+      "label": "Правило сложения несовместных событий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_02",
+      "evidenceAnchor": "sport",
+      "relation": "practiced",
+      "label": "Правило умножения независимых событий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_03",
+      "evidenceAnchor": "sport",
+      "relation": "practiced",
+      "label": "Вероятность пересечения независимых событий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_05",
+      "evidenceAnchor": "attempts",
+      "relation": "practiced",
+      "label": "Событие «хотя бы одно» через дополнение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_06",
+      "evidenceAnchor": "tree",
+      "relation": "practiced",
+      "label": "Два последовательных испытания",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_09",
+      "evidenceAnchor": "tree",
+      "relation": "practiced",
+      "label": "Дерево вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_10",
+      "evidenceAnchor": "weather",
+      "relation": "practiced",
+      "label": "Условная вероятность по дереву",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_14",
+      "evidenceAnchor": "sport",
+      "relation": "practiced",
+      "label": "Комбинации нескольких условий",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "03.12.26.html",
+    "pdf": "../pdf_docs/03.12.26.pdf",
+    "tex": "../tex_docs/03.12.26.tex",
+    "lab": "03.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-30",
   "ktpRefs": [],
   "href": "30.11.26.html",
