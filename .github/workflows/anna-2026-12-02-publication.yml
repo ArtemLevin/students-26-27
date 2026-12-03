@@ -1,7 +1,5 @@
 name: Anna Bannova December 2 publication
 on:
-  push:
-    branches: ['lesson/anna-bannova-2026-12-02']
   pull_request:
     branches: [main]
     paths:
@@ -12,10 +10,8 @@ permissions:
   contents: read
 jobs:
   publication:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,20 +29,7 @@ jobs:
           cat /tmp/anna-applied.json
           node scripts/student.mjs validate anna_bannova
           git status --short
-      - name: Commit only canonical publisher outputs to topic branch
-        if: github.event_name == 'push' && github.ref == 'refs/heads/lesson/anna-bannova-2026-12-02'
-        run: |
-          set -euo pipefail
-          git add -- students/anna_bannova/site/data/lessons/2026-12-02.lesson.json students/anna_bannova/site/data/ktp-state.json students/anna_bannova/site/lesson-registry.js
-          git diff --quiet
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Publish Anna Bannova 02.12.26 via canonical publisher'
-            git push origin HEAD:refs/heads/lesson/anna-bannova-2026-12-02
-          fi
       - name: Verify published PR is transactionally idempotent
-        if: github.event_name == 'pull_request'
         run: |
           git diff --exit-code -- students/anna_bannova/site
           test -z "$(git ls-files --others --exclude-standard -- students/anna_bannova/site)"
