@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Архив занятий · Марк Гукин</title>
+<link rel="stylesheet" href="../../../design-system/tokens.css?v=20260919-2">
+<style>
+*{box-sizing:border-box}
+html{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
+body{margin:0;background:var(--la-paper);color:var(--la-ink);font:1rem/1.5 var(--la-font-body)}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--la-cobalt);outline-offset:3px}
+.skip{position:absolute;top:-5rem;left:1rem;padding:.7rem;background:var(--la-surface);z-index:10}.skip:focus{top:1rem}
+.shell{width:min(1200px,calc(100% - 2rem));margin:auto}
+header{border-bottom:1px solid var(--la-line);padding:1rem 0}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.brand{font-weight:700}.brand small{display:block;color:var(--la-ink-soft);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:.5rem}
+.control{display:inline-flex;align-items:center;min-height:44px;padding:.55rem .85rem;border:1px solid var(--la-line-strong);border-radius:var(--la-r-sm);background:var(--la-surface);text-decoration:none}
+.control:hover{border-color:var(--la-cobalt)}
+.intro{padding:clamp(2rem,5vw,4.5rem) 0 1.5rem;border-bottom:1px solid var(--la-line)}
+.eyebrow{font:700 .78rem/1.4 var(--la-font-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--la-ink-soft)}
+h1{font:500 clamp(2.5rem,6vw,4.5rem)/1.08 var(--la-font-display);margin:.5rem 0 1rem}
+h2,h3,p{margin:0}
+.intro p:not(.eyebrow){color:var(--la-ink-soft);max-width:65ch}
+.toolbar{padding:1.5rem 0;display:grid;gap:1rem}
+.search{display:grid;gap:.35rem;max-width:34rem}
+input{width:100%;min-height:44px;padding:.6rem .8rem;border:1px solid var(--la-line-strong);border-radius:var(--la-r-sm);background:var(--la-surface)}
+#months{display:flex;flex-wrap:wrap;gap:.5rem}
+#count{color:var(--la-ink-soft);font-family:var(--la-font-mono);font-size:.875rem}
+.month{margin:0 0 2.5rem;scroll-margin-top:1rem}
+.month-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap;border-bottom:2px solid var(--la-line-strong);padding-bottom:.65rem;margin-bottom:1rem}
+.month-head h2{font:500 clamp(1.6rem,3vw,2.2rem)/1.15 var(--la-font-display)}
+.month-head span{font:.85rem var(--la-font-mono);color:var(--la-ink-soft)}
+.tiles{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.9rem}
+.tile{min-width:0;display:flex;flex-direction:column;background:var(--la-surface);border:1px solid var(--la-line);border-radius:var(--la-r-sm);padding:1rem;gap:.8rem;overflow-wrap:anywhere}
+.tile:hover{border-color:var(--la-line-strong)}
+.tile-date{display:flex;align-items:baseline;gap:.65rem;border-bottom:1px solid var(--la-line);padding-bottom:.5rem;font: .85rem var(--la-font-mono);color:var(--la-ink-soft)}
+.day{font:500 2rem/1 var(--la-font-display);color:var(--la-ink)}
+.tile h3{font-size:1.12rem;line-height:1.35}
+.tile h3 a{text-decoration:none}.tile h3 a:hover{text-decoration:underline}
+.tile p{font-size:.9rem;color:var(--la-ink-soft)}
+.materials{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:auto;padding-top:.45rem}
+.materials a{font-size:.85rem}
+.open{font-weight:700;border-color:var(--la-line-strong)}
+footer{border-top:1px solid var(--la-line);padding:1.5rem 0 2rem;color:var(--la-ink-soft);font-size:.85rem}
+@media(min-width:1000px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:500px){.shell{width:calc(100% - 1.5rem)}.tiles{grid-template-columns:1fr}}
+</style>
+<script>
+try{document.documentElement.dataset.theme=localStorage.getItem('mark_gukin-ege-profile-math-theme')|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header><div class="shell header-row"><div class="brand">Марк Гукин<small>ЕГЭ · профильная математика</small></div><nav aria-label="Навигация"><a class="control" href="index.html#map">← Тепловая карта</a></nav></div></header>
+<main class="shell" id="main">
+<section class="intro" aria-labelledby="title"><p class="eyebrow">Учебный кабинет / Журнал</p><h1 id="title">Архив занятий</h1><p>Все опубликованные занятия по месяцам и дням. Откройте нужную тему, чек-лист или лабораторию для повторения.</p></section>
+<div class="toolbar">
+<label class="search" for="search">Поиск по теме или дате<input type="search" id="search" placeholder="Например, производная или 03.12" autocomplete="off"></label>
+<nav id="months" aria-label="Переход к месяцу"></nav>
+<p id="count" role="status">Загрузка занятий…</p>
+</div>
+<div id="archive"></div>
+<noscript><p>Для автоматического каталога включите JavaScript. <a href="index.html#lessonJournal">Обычный журнал занятий</a>.</p></noscript>
+</main>
+<footer><div class="shell">Лёвин Артём Александрович · персональный учебный кабинет</div></footer>
+<script type="module">
+const root=document.getElementById('archive'), months=document.getElementById('months'), count=document.getElementById('count'), search=document.getElementById('search');
+const names=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const node=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e};
+const link=(href,label,cls='control')=>{const a=node('a',cls,label);a.href=href;return a};
+const labelMonth=key=>names[Number(key.slice(5,7))-1]+' '+key.slice(0,4);
+const dateLabel=date=>date.split('-').reverse().join('.');
+const norm=value=>String(value??'').toLocaleLowerCase('ru').replace(/ё/g,'е');
+try{
+ const {sortedLessons,formatLongDateRu}=await import('./lesson-registry.js');
+ const lessons=sortedLessons();
+ function render(){
+  const query=norm(search.value).trim();
+  const filtered=lessons.filter(l=>norm([l.date,dateLabel(l.date),l.title,l.summary,...(l.topics||[]),labelMonth(l.date.slice(0,7))].join(' ')).includes(query));
+  const groups=new Map();
+  for(const l of filtered){const key=l.date.slice(0,7);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(l)}
+  const sections=[], jumps=[];
+  for(const [key,items] of groups){
+   const section=node('section','month');section.id='month-'+key;section.setAttribute('aria-labelledby','title-'+key);
+   const head=node('div','month-head'), h=node('h2','',labelMonth(key));h.id='title-'+key;
+   head.append(h,node('span','',items.length+' зан.'));section.append(head);
+   const tiles=node('ul','tiles');
+   for(const lesson of items){
+    const tile=node('li','tile'), date=node('time','tile-date');date.dateTime=lesson.date;
+    date.append(node('span','day',lesson.date.slice(-2)),node('span','',formatLongDateRu(lesson.date)));
+    const title=node('h3');title.append(link(lesson.href,lesson.title,''));tile.append(date,title);
+    if(lesson.summary)tile.append(node('p','',lesson.summary));
+    const actions=node('div','materials');actions.append(link(lesson.href,'Открыть урок →','control open'));
+    for(const [key,label] of [['pdf','PDF'],['lab','Лаборатория'],['poster','Постер'],['image','Постер']]){
+     const href=lesson.materials?.[key];if(href&&!Array.from(actions.querySelectorAll('a')).some(a=>a.getAttribute('href')===href))actions.append(link(href,label));
+    }
+    tile.append(actions);tiles.append(tile);
+   }
+   section.append(tiles);sections.push(section);jumps.push(link('#'+section.id,labelMonth(key)));
+  }
+  root.replaceChildren(...sections);months.replaceChildren(...jumps);
+  count.textContent='Занятий: '+filtered.length+' из '+lessons.length;
+  if(!filtered.length)root.append(node('p','',lessons.length?'По запросу ничего не найдено.':'Опубликованных занятий пока нет.'));
+ }
+ search.addEventListener('input',render);render();
+ const target=document.getElementById(location.hash.slice(1));if(target?.classList.contains('month'))target.scrollIntoView();
+}catch(error){
+ count.textContent='Не удалось загрузить каталог.';
+ const p=node('p','');p.append('Попробуйте обновить страницу или откройте ',link('index.html#lessonJournal','обычный журнал',''),'.');root.replaceChildren(p);
+}
+</script>
+</body>
+</html>
