@@ -5,6 +5,88 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-03",
+  "ktpRefs": [],
+  "href": "03.12.26.html",
+  "title": "Цилиндр, шар и комбинации тел",
+  "navTitle": "Цилиндр, шар и комбинации тел",
+  "navSubtitle": "Метод деления формул, переливание воды, площади и объёмы шара, вписанные и описанные тела. 10 задач с ответами.",
+  "summary": "Метод деления формул, переливание воды, площади и объёмы шара, вписанные и описанные тела. 10 задач с ответами.",
+  "topics": [
+    "метод деления формул",
+    "переливание воды",
+    "шар: площадь и объём",
+    "сумма объёмов шаров",
+    "призма около цилиндра",
+    "цилиндр около шара",
+    "куб и вписанный и описанный шары"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t3_cylinder",
+      "evidenceAnchor": "ratio",
+      "relation": "practiced",
+      "label": "Переливание: отношение объёмов цилиндров",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_sphere",
+      "evidenceAnchor": "sphere",
+      "relation": "practiced",
+      "label": "Шар: площадь, объём и сумма объёмов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_scale",
+      "evidenceAnchor": "sphere",
+      "relation": "practiced",
+      "label": "Квадрат и куб коэффициента радиусов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_prism",
+      "evidenceAnchor": "prism",
+      "relation": "practiced",
+      "label": "Призма, описанная около цилиндра",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_combo",
+      "evidenceAnchor": "combo",
+      "relation": "practiced",
+      "label": "Цилиндр и вписанный шар",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_cube",
+      "evidenceAnchor": "cube",
+      "relation": "touched",
+      "label": "Куб: пространственная диагональ и площадь",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_surface",
+      "evidenceAnchor": "cube",
+      "relation": "touched",
+      "label": "Площади вписанного и описанного тел",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_basic_sections",
+      "evidenceAnchor": "sphere",
+      "relation": "touched",
+      "label": "Большой круг шара",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "03.12.26.html",
+    "pdf": "../pdf_docs/03.12.26.pdf",
+    "tex": "../tex_docs/03.12.26.tex",
+    "lab": "03.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-26",
   "ktpRefs": [],
   "href": "26.11.26.html",
