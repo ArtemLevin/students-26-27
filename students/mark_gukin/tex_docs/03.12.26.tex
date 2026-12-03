@@ -1,0 +1,304 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools,icomma}
+\usepackage{geometry,microtype,xcolor,tikz,booktabs,tabularx,enumitem,fancyhdr,setspace,parskip}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\geometry{top=25mm,bottom=24mm,left=20mm,right=20mm,headheight=28pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\setstretch{1.35}
+\setlength{\parskip}{4pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{6pt}}
+\newcommand{\heading}[1]{\par\medskip{\Large\color{darkaccent}#1}\par\smallskip{\color{accent}\hrule height .45pt}\medskip}
+\newcommand{\sub}[1]{\par\smallskip\textcolor{darkaccent}{\textbf{#1}}\par}
+\newcommand{\checkitem}{\item[$\square$]}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Производная функции}
+\fancyhead[R]{\small Марк Гукин}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\allowdisplaybreaks[1]
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{14mm}
+{\huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Производная функции\\ Правила вычисления и преобразования\par}
+\vspace{13mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\large Марк Гукин\par}
+\vspace{7mm}
+{\large 3 декабря 2026 г.\par}
+\vspace{18mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Марка Гукина\par}
+\vspace{19mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,1) and (4,-1) .. (6,0) .. controls (8,1) and (10,-1) .. (12,0);
+\fill[darkaccent] (6,0) circle (1.3pt);
+\end{tikzpicture}
+\vspace{9mm}
+\end{titlepage}
+\setcounter{page}{1}
+\heading{1. Базовые производные}
+Производная функции $y=f(x)$ обозначается $y'$ или $f'(x)$. На этом занятии главная цель --- научиться уверенно вычислять и упрощать производную, сохраняя исходные ограничения.
+
+\sub{Степенная функция}
+\[ (x^m)'=mx^{m-1}. \]
+Вынесите показатель перед степенью, затем уменьшите исходный показатель на единицу. Для произвольного вещественного $m$ формула применима при $x>0$; для положительных целых $m$ --- при всех $x$, для отрицательных целых --- при $x\ne0$.
+\[ (x^5)'=5x^4,\qquad (x^{-3})'=-3x^{-4}=-\frac{3}{x^4}. \]
+\[ (x^{1/3})'=\frac13x^{-2/3}=\frac{1}{3\sqrt[3]{x^2}}\quad(x\ne0). \]
+Здесь дробная степень понимается как кубический корень. В точке $x=0$ конечной производной у кубического корня нет.
+
+\sub{Таблица опорных формул}
+{\renewcommand{\arraystretch}{1.55}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule Функция & Производная & Условия \\\midrule
+$c$ & $0$ & $c$ --- постоянная \\
+$x$ & $1$ & $x\in\mathbb R$ \\
+$1/x$ & $-1/x^2$ & $x\ne0$ \\
+$\sqrt{x}$ & $\dfrac{1}{2\sqrt{x}}$ & $x>0$ \\
+$x\sqrt{x}$ & $\dfrac32\sqrt{x}$ & $x>0$ \\
+\bottomrule
+\end{tabularx}}
+
+\sub{Почему $(x\sqrt{x})'=\frac32\sqrt{x}$?}
+При $x>0$ сначала объединяем степени:
+\[ x\sqrt{x}=x^{1+1/2}=x^{3/2},\qquad (x^{3/2})'=\frac32x^{1/2}. \]
+Формула используется внутри области определения. В граничной точке $0$ можно отдельно рассматривать правую производную.
+\clearpage
+\heading{2. Таблица и правила дифференцирования}
+{\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule Функция & Производная & Условия \\\midrule
+$\sin x$ & $\cos x$ & $x\in\mathbb R$ \\
+$\cos x$ & $-\sin x$ & $x\in\mathbb R$ \\
+$\tg x$ & $1/\cos^2x$ & $\cos x\ne0$ \\
+$\ctg x$ & $-1/\sin^2x$ & $\sin x\ne0$ \\
+$e^x$ & $e^x$ & $x\in\mathbb R$ \\
+$\ln x$ & $1/x$ & $x>0$ \\
+\bottomrule
+\end{tabularx}}
+
+Аргументы тригонометрических функций измеряются в радианах. Числа $\pi$, $\pi^2$, $3\sqrt{3}$ и $e$ сами по себе являются константами.
+
+\sub{Сумма, разность и постоянный множитель}
+\[ (u\pm v)'=u'\pm v',\qquad (cu)'=cu'. \]
+\[ (\pi^2x^3+3\sqrt{3})'=3\pi^2x^2,\qquad (x+3x^5)'=1+15x^4. \]
+Постоянный множитель сохраняется; производная отдельного постоянного слагаемого равна нулю.
+
+\sub{Произведение двух функций}
+\[ (uv)'=u'v+uv'. \]
+Сначала проверьте, можно ли упростить произведение. Например, $x^2x^5=x^7$, откуда производная равна $7x^6$.
+
+Проверка по формуле произведения:
+\[ (x^2x^5)'=2x\cdot x^5+x^2\cdot5x^4=7x^6. \]
+
+\sub{Частное двух функций}
+\[ \left(\frac uv\right)'=\frac{u'v-uv'}{v^2},\qquad v\ne0. \]
+В числителе сохраняйте порядок двух произведений. Если $u$ или $v'$ содержит несколько слагаемых, поставьте скобки.
+\clearpage
+\heading{3. Частное и сложная функция}
+\sub{Пример 1. Производная частного}
+\[ y=\frac{x^2+36}{x},\qquad x\ne0. \]
+Выпишите функции и их производные отдельно:
+\[ u=x^2+36,\quad u'=2x,\qquad v=x,\quad v'=1. \]
+\begin{align*}
+y'&=\frac{2x\cdot x-(x^2+36)\cdot1}{x^2}\\
+&=\frac{2x^2-x^2-36}{x^2}=\frac{x^2-36}{x^2}.
+\end{align*}
+Проверка: $y=x+36/x$, поэтому $y'=1-36/x^2$. Результаты совпадают. Вынесенный минус меняет знак каждого слагаемого числителя.
+
+\sub{Правило сложной функции}
+Если $y=f(g(x))$, то
+\[ y'=f'(g(x))\cdot g'(x). \]
+Сначала найдите производную внешней функции, сохранив внутреннее выражение. Затем умножьте на производную внутренней функции.
+\[ (\sqrt{g})'=\frac{g'}{2\sqrt{g}}\ (g>0),\quad
+(e^g)'=g'e^g,\quad (\ln g)'=\frac{g'}{g}\ (g>0). \]
+
+\sub{Пример 2. Корень из выражения}
+\[ y=\sqrt{2x^5-1},\quad g=2x^5-1,\quad g'=10x^4. \]
+\[ y'=\frac{10x^4}{2\sqrt{2x^5-1}}=\frac{5x^4}{\sqrt{2x^5-1}},\quad x>\sqrt[5]{\tfrac12}. \]
+Исходная функция определена и в граничной точке $x=\sqrt[5]{1/2}$; конечной производной там нет.
+
+\sub{Пример 3. Экспонента с линейным показателем}
+\[ y=e^{3-x},\qquad y'=(3-x)'e^{3-x}=-e^{3-x}. \]
+Ключевой множитель --- $-1$, производная показателя. Его потеря изменяет знак ответа.
+\clearpage
+\heading{4. Произведение с тригонометрией и экспонентой}
+\sub{Пример 4. Сокращение одинаковых слагаемых}
+\[ y=(0,5-x)\cos x+\sin x. \]
+Пусть $u=0,5-x$, $v=\cos x$. Тогда $u'=-1$, $v'=-\sin x$.
+\begin{align*}
+((0,5-x)\cos x)'&=-\cos x+(0,5-x)(-\sin x)\\
+&=-\cos x+(x-0,5)\sin x,\\
+y'&=-\cos x+(x-0,5)\sin x+\cos x\\
+&=(x-0,5)\sin x.
+\end{align*}
+Перенесите минус к линейной скобке: $-(0,5-x)=x-0,5$. После этого противоположные слагаемые с косинусом сокращаются.
+
+\sub{Пример 5. Вынесение общего множителя}
+\[ y=(x^2-17x-17)e^{7-x}. \]
+\[ u'=2x-17,\qquad (e^{7-x})'=-e^{7-x}. \]
+\begin{align*}
+y'&=(2x-17)e^{7-x}-(x^2-17x-17)e^{7-x}\\
+&=e^{7-x}\bigl(2x-17-x^2+17x+17\bigr)\\
+&=e^{7-x}(-x^2+19x)=xe^{7-x}(19-x).
+\end{align*}
+
+\sub{Универсальная структура для подобных задач}
+Если $P(x)$ --- многочлен, $a$ --- постоянная, то
+\[ (P(x)e^{a-x})'=e^{a-x}\bigl(P'(x)-P(x)\bigr). \]
+А для показателя $x-a$ знак внутри скобок будет плюсом:
+\[ (P(x)e^{x-a})'=e^{x-a}\bigl(P'(x)+P(x)\bigr). \]
+Обе формулы следуют из правил произведения и сложной функции. Все выражения здесь определены на $\mathbb R$. Сохраняйте экспоненту общим множителем: такая запись пригодится при дальнейшем исследовании функций.
+\clearpage
+\heading{5. Знаки, квадраты и запись решения}
+\sub{Квадрат суммы и квадрат разности}
+\[ (a+b)^2=a^2+2ab+b^2,\qquad (a-b)^2=a^2-2ab+b^2. \]
+Если перед квадратом стоит минус, сначала раскройте квадрат, затем измените знак каждого слагаемого:
+\begin{align*}
+-(x-4)^2&=-(x^2-8x+16)\\
+&=-x^2+8x-16,\\
+-(t+2)^2&=-(t^2+4t+4)\\
+&=-t^2-4t-4.
+\end{align*}
+Можно также внести минус в один из двух множителей:
+\[ -(x-4)^2=(4-x)(x-4). \]
+Если изменить знак обоих множителей, произведение останется положительным или нулевым. Поэтому запись $-(x-4)^2=(4-x)^2$ в общем случае ошибочна.
+
+\sub{Пример 6. Квадрат, экспонента и константа}
+\[ y=(x-4)^2e^{6-x}+4. \]
+\begin{align*}
+y'&=2(x-4)e^{6-x}-(x-4)^2e^{6-x}+0\\
+&=e^{6-x}\bigl(2x-8-(x^2-8x+16)\bigr)\\
+&=e^{6-x}(-x^2+10x-24).
+\end{align*}
+Число $4$ сохраняется во всех строках преобразования исходной функции $y$. Оно исчезает только после дифференцирования: $(4)'=0$.
+
+\sub{Самопроверка записи}
+\begin{itemize}
+\checkitem Выписывайте $u$, $v$, $u'$ и $v'$ отдельной строкой.
+\checkitem Перед раскрытием квадрата запишите все три слагаемых.
+\checkitem При внесении минуса проверьте знак каждого слагаемого, включая первое.
+\checkitem Сохраняйте штрих, чтобы различать исходную функцию и её производную.
+\checkitem Записывайте промежуточные равенства последовательно; не пропускайте арифметические действия.
+\end{itemize}
+\clearpage
+\heading{6. Логарифмы и общий знаменатель}
+\sub{Пример 7. Линейное выражение под логарифмом}
+\[ y=x-\ln(x-7)+7,\qquad x>7. \]
+\begin{align*}
+y'&=1-\frac{(x-7)'}{x-7}=1-\frac{1}{x-7}\\
+&=\frac{x-7-1}{x-7}=\frac{x-8}{x-7}.
+\end{align*}
+Если в производной есть дробь и другие слагаемые, при возможности приведите их к общему знаменателю.
+
+\sub{Пример 8. Сокращение множителей}
+\[ y=-7x+\ln(7x),\quad x>0. \]
+\[ y'=-7+\frac{7}{7x}=-7+\frac1x=\frac{1-7x}{x}. \]
+Сокращать разрешается общие ненулевые множители. Ограничение $x>0$ сохраняется и после сокращения.
+
+\sub{Пример 9. Степень под логарифмом}
+Для $a>0$ справедливо $\ln(a^n)=n\ln a$. Используйте это свойство до дифференцирования, если оно упрощает функцию.
+\[ y=x^2-5x+\ln\bigl((x+2)^5\bigr),\quad x>-2. \]
+Так как пятая степень положительна только при $x+2>0$,
+\begin{align*}
+y&=x^2-5x+5\ln(x+2),\\
+y'&=2x-5+\frac{5}{x+2}\\
+&=\frac{(2x-5)(x+2)+5}{x+2}\\
+&=\frac{2x^2-x-5}{x+2}.
+\end{align*}
+Для чётной степени аргумент может быть положительным и при отрицательном основании: в таком случае формулу с $\ln a$ нельзя применять без проверки области определения.
+
+\sub{Итоговая идея}
+Перед вычислением производной разрешено тождественно упростить исходную функцию в её области определения. После вычисления полезно раскрыть нужные скобки, сократить дроби, привести слагаемые к общему знаменателю и вынести общий множитель.
+\clearpage
+\heading{Алгоритм: вычисление производной}
+\thispagestyle{empty}
+\vspace{10mm}
+\begin{center}
+\begin{tikzpicture}[node distance=8mm,>=Stealth, every node/.style={font=\small,align=center},
+term/.style={ellipse,draw=accent,minimum width=50mm,minimum height=10mm},
+actionnode/.style={draw=darkaccent,rounded corners=2pt,text width=94mm,minimum height=12mm,inner sep=5pt},
+choice/.style={diamond,draw=accent,aspect=3.1,text width=38mm,inner sep=1pt},
+arr/.style={->,line width=.7pt,draw=darkaccent}]
+\node[term] (start) {Исходная функция $y=f(x)$};
+\node[actionnode,below=of start] (dom) {Установите область определения};
+\node[choice,below=of dom] (simpl) {Можно\\упростить?};
+\node[actionnode,below=of simpl,text width=55mm,xshift=-36mm] (yes) {Объедините степени,\\ сократите, примените свойства логарифмов};
+\node[actionnode,below=of simpl,text width=55mm,xshift=36mm] (no) {Сохраните исходную\\ структуру функции};
+\node[actionnode,below=19mm of simpl,yshift=-28mm] (rules) {Выберите правило: сумма, произведение, частное, сложная функция};
+\node[actionnode,below=of rules] (derive) {Выпишите компоненты и их производные. Примените выбранные правила};
+\node[actionnode,below=of derive] (clean) {Упростите результат: скобки, знаки, общий множитель или знаменатель};
+\node[actionnode,below=of clean] (check) {Проверьте знаки и ограничения. Убедитесь, что производная существует};
+\node[term,below=of check] (end) {Запишите $y'$ и условия};
+\draw[arr] (start)--(dom);\draw[arr] (dom)--(simpl);
+\draw[arr] (simpl.west)-|node[pos=.25,above]{Да}(yes.north);
+\draw[arr] (simpl.east)-|node[pos=.25,above]{Нет}(no.north);
+\coordinate (merge) at ([yshift=4mm]rules.north);
+\draw[draw=darkaccent,line width=.7pt] (yes.south)|-(merge);
+\draw[draw=darkaccent,line width=.7pt] (no.south)|-(merge);
+\draw[arr] (merge)--(rules.north);
+\draw[arr] (rules)--(derive);\draw[arr] (derive)--(clean);\draw[arr] (clean)--(check);\draw[arr] (check)--(end);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\heading{Тренировочный блок}
+Найдите производную каждой функции, упростите ответ и укажите область, на которой полученная производная существует. Все промежуточные преобразования записывайте последовательно.
+\sub{Базовый уровень}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=7pt]
+\item $\displaystyle y=4x^5-\frac{3}{x^2}+\pi^2.$
+\item $\displaystyle y=3\sqrt{x}+2x\sqrt{x}.$
+\item $\displaystyle y=2\sin x-3\cos x+\tg x-\ctg x.$
+\end{enumerate}
+\sub{Средний уровень}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,start=4,itemsep=9pt]
+\item $\displaystyle y=\frac{x^2+25}{x}.$
+\item $\displaystyle y=\sqrt{3x^4+1}.$
+\item $\displaystyle y=e^{5-2x}+\ln(3x).$
+\item $\displaystyle y=(1,5-x)\cos x+\sin x.$
+\end{enumerate}
+\sub{Повышенный уровень}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,start=8,itemsep=10pt]
+\item $\displaystyle y=(x^2-8x-8)e^{6-x}+4.$
+\item $\displaystyle y=(x-3)^2e^{5-x}+7.$
+\item $\displaystyle y=x^2-4x-\ln\bigl((2x+1)^5\bigr).$
+\end{enumerate}
+\clearpage
+\heading{Ответы}
+{\renewcommand{\arraystretch}{1.7}
+\begin{tabularx}{\linewidth}{@{}r X l@{}}
+\toprule № & Производная $y'$ & Условия \\\midrule
+1 & $\displaystyle 20x^4+\frac{6}{x^3}$ & $x\ne0$ \\
+2 & $\displaystyle \frac{6x+3}{2\sqrt{x}}$ & $x>0$ \\
+3 & $\displaystyle 2\cos x+3\sin x+\frac1{\cos^2x}+\frac1{\sin^2x}$ & $\sin x\cos x\ne0$ \\
+4 & $\displaystyle \frac{x^2-25}{x^2}$ & $x\ne0$ \\
+5 & $\displaystyle \frac{6x^3}{\sqrt{3x^4+1}}$ & $x\in\mathbb R$ \\
+6 & $\displaystyle \frac{1-2xe^{5-2x}}{x}$ & $x>0$ \\
+7 & $\displaystyle (x-1,5)\sin x$ & $x\in\mathbb R$ \\
+8 & $\displaystyle xe^{6-x}(10-x)$ & $x\in\mathbb R$ \\
+9 & $\displaystyle e^{5-x}(-x^2+8x-15)$ & $x\in\mathbb R$ \\
+10 & $\displaystyle \frac{4x^2-6x-14}{2x+1}$ & $x>-\tfrac12$ \\
+\bottomrule
+\end{tabularx}}
+\vfill
+\sub{Перед завершением работы}
+\begin{itemize}
+\checkitem Производные всех внутренних функций учтены.
+\checkitem В формуле частного знаменатель возведён в квадрат.
+\checkitem Знаки перед скобками проверены; общий множитель вынесен.
+\checkitem Дроби упрощены с сохранением ограничений исходной функции.
+\end{itemize}
+\end{document}

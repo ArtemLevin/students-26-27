@@ -1,0 +1,265 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=20mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{microtype,booktabs,tabularx,enumitem,setspace,fancyhdr,xcolor,tikz,tkz-euclide}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\onehalfspacing
+\setlist[enumerate]{leftmargin=*,itemsep=7pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Углы при параллельных прямых}
+\fancyhead[R]{\small Кирилл Зиновьев}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{25pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .4pt\hfill}\vskip-.4pt}
+\newcommand{\heading}[1]{\par\medskip{\Large\color{darkaccent}#1}\par\vspace{3pt}{\color{accent}\hrule height .45pt}\medskip}
+\newcommand{\sub}[1]{\par\medskip{\color{darkaccent}\textbf{#1}}\par}
+\newcommand{\ang}[1]{\angle #1}
+% Схема соответствует нумерации на доске занятия.
+\newcommand{\eightangles}{%
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\tkzDefPoint(-3,1){A}\tkzDefPoint(3,1){C}
+\tkzDefPoint(-3,-1){D}\tkzDefPoint(3,-1){F}
+\tkzDefPoint(-1.5,-2.25){H}\tkzDefPoint(1.5,2.25){G}
+\tkzInterLL(A,C)(H,G)\tkzGetPoint{B}
+\tkzInterLL(D,F)(H,G)\tkzGetPoint{E}
+\tkzDrawSegments[line width=.8pt,color=darkaccent](A,C D,F H,G)
+\node[right] at (C) {$a$}; \node[right] at (F) {$b$}; \node[right] at (G) {$c$};
+\foreach \n/\p/\dx/\dy in {1/B/-.62/.30,2/B/.61/.30,3/B/.62/-.30,4/B/-.61/-.30,5/E/-.62/.30,6/E/.61/.30,7/E/.62/-.30,8/E/-.61/-.30}{\node at ([xshift=\dx cm,yshift=\dy cm]\p) {$\n$};}
+\end{tikzpicture}}
+\newcommand{\letterangles}{%
+\begin{tikzpicture}[every node/.style={font=\small}]
+\tkzDefPoint(-3,1){A}\tkzDefPoint(3,1){C}
+\tkzDefPoint(-3,-1){D}\tkzDefPoint(3,-1){F}
+\tkzDefPoint(-1.5,-2.25){H}\tkzDefPoint(1.5,2.25){G}
+\tkzInterLL(A,C)(H,G)\tkzGetPoint{B}
+\tkzInterLL(D,F)(H,G)\tkzGetPoint{E}
+\tkzDrawSegments[line width=.8pt,color=darkaccent](A,C D,F H,G)
+\tkzDrawPoints[size=3,color=darkaccent](A,B,C,D,E,F,G,H)
+\tkzLabelPoints[above](A,C,D,F)
+\tkzLabelPoints[above left](B,E)
+\tkzLabelPoints[right](G)
+\tkzLabelPoints[left](H)
+\end{tikzpicture}}
+\begin{document}
+\color{textgray}
+\begin{titlepage}
+\centering\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{15mm}{\Huge Чек-лист\par}
+\vspace{11mm}{\LARGE\color{accent} Углы при параллельных\\ прямых и секущей\par}
+\vspace{14mm}{\large Геометрия. 7 класс\par}
+\vfill
+{\large Кирилл Зиновьев\par}\vspace{9mm}
+2 декабря 2026 г.\par
+\vspace{17mm}
+Лёвин Артём Александрович\\эксклюзивно для Кирилла Зиновьева\par
+\vspace{14mm}
+\begin{tikzpicture}
+\draw[accent,line width=.8pt] (0,0) .. controls (2,0.8) and (4,-.8) .. (6,0) .. controls (8,.8) and (10,-.8) .. (12,0);
+\fill[darkaccent] (6,0) circle (1.2pt);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\heading{1. Как читать чертёж}
+\textbf{Секущая} --- прямая, пересекающая две данные прямые в разных точках. На рисунке $c$ --- секущая прямых $a$ и $b$. При двух пересечениях образуется восемь углов.
+\begin{center}
+\eightangles\par
+{\small Рис. 1. Общая нумерация углов. Параллельность определяется условием задачи.}
+\end{center}
+Внутренние углы находятся между прямыми $a$ и $b$: $3,4,5,6$. Внешние --- за пределами этой области: $1,2,7,8$.
+\par\medskip\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.27\linewidth}@{}}
+\toprule
+Вид углов & Как распознать & Пары на рис. 1\\
+\midrule
+Накрест лежащие внутренние & Между прямыми, по разные стороны секущей & $(3,5)$; $(4,6)$\\
+Соответственные & При разных пересечениях, в одинаковых положениях & $(1,5)$; $(2,6)$;\newline $(3,7)$; $(4,8)$\\
+Односторонние внутренние & Между прямыми, по одну сторону секущей & $(3,6)$; $(4,5)$\\
+\bottomrule
+\end{tabularx}\par
+\sub{Углы при одном пересечении}
+Вертикальные углы равны: $\ang1=\ang3$, $\ang2=\ang4$, $\ang5=\ang7$, $\ang6=\ang8$.
+Сумма смежных углов равна $180^\circ$, например $\ang1+\ang2=180^\circ$. Эти два правила действуют независимо от параллельности прямых.
+\clearpage
+\heading{2. Свойства и признаки параллельности}
+\sub{Свойства: параллельность уже известна}
+Если $a\parallel b$, то при пересечении секущей:
+\begin{itemize}
+\item накрест лежащие внутренние углы равны: $\ang3=\ang5$;
+\item соответственные углы равны: $\ang3=\ang7$;
+\item сумма односторонних внутренних углов равна $180^\circ$:
+$\ang3+\ang6=180^\circ$.
+\end{itemize}
+\sub{Признаки: параллельность нужно установить}
+Две прямые, пересечённые секущей, параллельны, если выполнено хотя бы одно из условий:
+\begin{itemize}
+\item накрест лежащие внутренние углы равны;
+\item соответственные углы равны;
+\item сумма односторонних внутренних углов равна $180^\circ$.
+\end{itemize}
+\textbf{Важно.} Равенство вертикальных углов само по себе ничего не сообщает о параллельности двух прямых. Сначала определите вид пары, затем выбирайте свойство или признак.
+\heading{3. Вычисление всех восьми углов}
+Пусть $a\parallel b$ и $\ang2=68^\circ$ (рис. 1). По свойствам вертикальных и соответственных углов:
+\[
+\ang2=\ang4=\ang6=\ang8=68^\circ.
+\]
+Угол $1$ смежный с углом $2$, поэтому $\ang1=180^\circ-68^\circ=112^\circ$. Остальные углы этой группы равны ему:
+\[
+\ang1=\ang3=\ang5=\ang7=112^\circ.
+\]
+\textbf{Самопроверка.} При каждом пересечении сумма четырёх углов равна $360^\circ$; любая смежная пара даёт $180^\circ$.
+\clearpage
+\heading{4. Уравнения и отношения углов}
+\sub{Пример 1. Углы заданы выражениями}
+Пусть $a\parallel b$, $\ang3=(3x+12)^\circ$, $\ang6=(5x+8)^\circ$.
+Углы $3$ и $6$ --- односторонние внутренние, поэтому их сумма равна $180^\circ$.
+\begin{align*}
+(3x+12)+(5x+8)&=180,\\
+8x+20&=180,\\
+x&=20.
+\end{align*}
+Подставляем найденное значение в \textbf{оба} исходных выражения:
+\[
+\ang3=(3\cdot20+12)^\circ=72^\circ,\qquad
+\ang6=(5\cdot20+8)^\circ=108^\circ.
+\]
+Проверка: $72^\circ+108^\circ=180^\circ$. Число $x=20$ само по себе ещё не является градусной мерой ни одного из данных углов.
+\sub{Пример 2. Углы относятся как $2:3$}
+Пусть $a\parallel b$, $\ang4:\ang5=2:3$. Углы односторонние внутренние. Обозначим градусную меру одной доли через $x$. Тогда $\ang4=(2x)^\circ$, $\ang5=(3x)^\circ$ (то есть градусные меры равны $2x$ и $3x$).
+\[
+2x+3x=180\quad\Longrightarrow\quad x=36.
+\]
+Следовательно, $\ang4=72^\circ$, $\ang5=108^\circ$.
+\sub{Универсальная формула для отношения}
+Если углы относятся как $m:n$ и их сумма равна $180^\circ$, то
+\[
+\alpha=\frac{180^\circ m}{m+n},\qquad
+\beta=\frac{180^\circ n}{m+n},\qquad m,n>0.
+\]
+\textbf{Проверяйте два условия:} сумму углов и заданное отношение. В примере $72+108=180$ и $72:108=2:3$.
+\clearpage
+\heading{5. Доказательство и сумма нескольких углов}
+\sub{Пример 3. Доказательство через вертикальные углы}
+Дано $\ang1=\ang7$ (рис. 1). Докажем, что $a\parallel b$.
+Углы $1$ и $3$ вертикальные, поэтому $\ang1=\ang3$. По условию $\ang1=\ang7$. Следовательно, $\ang3=\ang7$. Это соответственные углы. По признаку параллельности прямых $a\parallel b$.
+\sub{Пример 4. Сумма трёх углов}
+\begin{center}
+\letterangles\par
+{\small Рис. 2. Обозначение углов тремя буквами.}
+\end{center}
+Прямые $AC$ и $DF$ параллельны. Известно, что
+\[\ang{ABE}+\ang{BEF}+\ang{CBE}=228^\circ.\]
+Углы $ABE$ и $BEF$ --- накрест лежащие внутренние, поэтому равны. Обозначим каждый через $x^\circ$. Углы $ABE$ и $CBE$ смежные: $\ang{CBE}=(180-x)^\circ$. Тогда
+\[
+x+x+(180-x)=228\quad\Longrightarrow\quad x=48.
+\]
+Итак, $\ang{ABE}=\ang{BEF}=48^\circ$, $\ang{CBE}=132^\circ$.
+Проверка: $48+48+132=228$.
+\sub{Типичные ошибки}
+\begin{itemize}
+\item Применение свойства параллельных прямых без установленной параллельности.
+\item Подмена равенства углов условием суммы $180^\circ$.
+\item Потеря свободного слагаемого при подстановке $x$.
+\item Неверный порядок букв: вершина угла должна обозначаться средней буквой.
+\end{itemize}
+\clearpage
+\heading{Алгоритм: выбор свойства или признака}
+\vfill
+\begin{center}
+\begin{tikzpicture}[font=\small, node distance=9mm, >=Latex,
+ action/.style={draw=accent,rounded corners=2pt,text width=8cm,align=center,inner sep=7pt},
+ smallaction/.style={action,text width=5.5cm},
+ decision/.style={diamond,draw=accent,aspect=2.4,text width=4.8cm,align=center,inner sep=2pt},
+ term/.style={ellipse,draw=accent,inner xsep=17pt,inner ysep=5pt},
+ arr/.style={->,line width=.7pt,color=darkaccent}]
+\node[term] (start) {Начало};
+\node[action,below=of start] (read) {Определите, что требуется: вычислить угол или доказать параллельность};
+\node[action,below=of read] (pair) {Распознайте пару углов. При необходимости используйте смежные и вертикальные углы};
+\node[decision,below=of pair] (given) {Параллельность известна или уже доказана?};
+\node[smallaction,below=13mm of given,xshift=-3.6cm] (yes) {Примените свойство: равенство или сумма $180^\circ$};
+\node[smallaction,below=13mm of given,xshift=3.6cm] (no) {Проверьте условие одного из признаков параллельности};
+\node[smallaction,below=of yes] (calc) {При необходимости составьте уравнение и вычислите углы};
+\node[smallaction,below=of no] (proof) {Если признак выполнен, установите параллельность и при необходимости вычислите углы. Иначе сделайте вывод по условию};
+\coordinate (mid) at ($(calc.south)!0.5!(proof.south)$);
+\node[action,below=15mm of mid] (check) {Проверьте равенства, суммы и соответствие ответа условию задачи};
+\node[term,below=of check] (end) {Ответ};
+\draw[arr] (start)--(read);\draw[arr] (read)--(pair);\draw[arr] (pair)--(given);
+\draw[arr] (given.west) -| node[pos=.25,above]{Да} (yes.north);
+\draw[arr] (given.east) -| node[pos=.25,above]{Нет} (no.north);
+\draw[arr] (yes)--(calc);\draw[arr] (no)--(proof);
+\draw[arr] (calc.south) -- (calc.south |- check.north);\draw[arr] (proof.south) -- (proof.south |- check.north);
+\draw[arr] (check)--(end);
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\heading{Тренировочный блок}
+\textit{Задания 1--8 относятся к рис. 3. Чертёж схематический: параллельность прямых определяйте по условию каждого задания. Записывайте название применяемого свойства или признака.}
+\begin{center}
+\eightangles\par
+{\small Рис. 3. Общий чертёж для заданий 1--8.}
+\end{center}
+\sub{Базовый и средний уровни}
+\begin{enumerate}
+\item Прямые $a$ и $b$ пересечены секущей $c$. Для угла $4$ укажите накрест лежащий внутренний, соответственный и односторонний внутренний углы. Запишите номера в указанном порядке.
+\item Известно, что $a\parallel b$ и $\ang5=123^\circ$. Найдите градусные меры остальных семи углов, пользуясь свойствами вертикальных, смежных и соответственных углов.
+\item Прямые $a$ и $b$ пересечены секущей $c$. Можно ли утверждать, что $a\parallel b$, в каждом из двух случаев? Обоснуйте ответы.\par
+1) $\ang3=115^\circ$, $\ang6=65^\circ$;\qquad 2) $\ang3=115^\circ$, $\ang6=55^\circ$.
+\item Известно, что $\ang2=\ang8$. Докажите, что прямые $a$ и $b$ параллельны. Используйте равенство вертикальных углов и признак параллельности по соответственным углам.
+\item Прямые $a$ и $b$ параллельны. Градусные меры углов $4$ и $6$ заданы выражениями $(3x+14)^\circ$ и $(5x-22)^\circ$ соответственно. Составьте уравнение, найдите $x$ и оба угла.
+\end{enumerate}
+\clearpage
+\heading{Тренировочный блок. Продолжение}
+\sub{Уровень выше среднего}
+\begin{enumerate}[start=6]
+\item Пусть $a\parallel b$ (рис. 3). Известно, что $\ang3=(5x+10)^\circ$, а $\ang6=(3x+10)^\circ$. Определите вид этой пары углов. Найдите $x$ и градусные меры углов $3$ и $6$.
+\item При пересечении параллельных прямых $a$ и $b$ секущей $c$ (рис. 3) оказалось, что градусные меры углов $4$ и $5$ относятся как $3:7$. Найдите оба угла. Проверьте их сумму и отношение.
+\item Прямые $a$ и $b$ параллельны (рис. 3). Угол $1$ на $38^\circ$ больше угла $2$. Найдите градусные меры углов $1$ и $2$, а затем определите величины всех остальных углов на рисунке.
+\end{enumerate}
+\sub{Сложный уровень}
+\begin{center}
+\letterangles\par
+{\small Рис. 4. Общий чертёж для заданий 9--10.}
+\end{center}
+\begin{enumerate}[start=9]
+\item Прямые $AC$ и $DF$ параллельны и пересечены секущей $GH$ (рис. 4). Сумма градусных мер углов $ABE$, $BEF$ и $CBE$ равна $237^\circ$. Найдите каждый из трёх углов, составив уравнение с одной неизвестной.
+\item Прямые $AC$ и $DF$ пересечены секущей $GH$ (рис. 4). Известно, что $\ang{ABE}=(3x+8)^\circ$, $\ang{CBE}=(5x+12)^\circ$ и $\ang{BEF}=68^\circ$. Найдите $x$ и углы $ABE$, $CBE$. Затем докажите, что $AC\parallel DF$, и вычислите угол $DEB$.
+\end{enumerate}
+\clearpage
+\heading{Ответы}
+\renewcommand{\arraystretch}{1.28}
+\noindent\begin{tabularx}{\linewidth}{@{}rX@{}}
+\toprule
+№ & Ответ\\
+\midrule
+1 & $6$; $8$; $5$.\\
+2 & $\ang1=\ang3=\ang7=123^\circ$; $\ang2=\ang4=\ang6=\ang8=57^\circ$.\\
+3 & 1) Да, по признаку односторонних внутренних углов; 2) нет, их сумма $170^\circ$.\\
+4 & $a\parallel b$; $\ang4=\ang2=\ang8$, признак соответственных углов.\\
+5 & $x=18$; $\ang4=\ang6=68^\circ$.\\
+6 & Односторонние внутренние; $x=20$; $\ang3=110^\circ$, $\ang6=70^\circ$.\\
+7 & $\ang4=54^\circ$, $\ang5=126^\circ$.\\
+8 & $\ang1=\ang3=\ang5=\ang7=109^\circ$; $\ang2=\ang4=\ang6=\ang8=71^\circ$.\\
+9 & $\ang{ABE}=\ang{BEF}=57^\circ$; $\ang{CBE}=123^\circ$.\\
+10 & $x=20$; $\ang{ABE}=68^\circ$, $\ang{CBE}=112^\circ$; $AC\parallel DF$ по накрест лежащим внутренним углам; $\ang{DEB}=112^\circ$.\\
+\bottomrule
+\end{tabularx}\par
+\heading{Итоговая самопроверка}
+\begin{itemize}[label=$\square$]
+\item Умею распознавать три основные пары углов на чертеже.
+\item Различаю свойства параллельных прямых и признаки параллельности.
+\item Использую равенство вертикальных углов и сумму смежных углов.
+\item Составляю уравнение по условию и нахожу все требуемые углы.
+\item Проверяю вычисления, отношение углов и обосновываю доказательство.
+\end{itemize}
+\end{document}
