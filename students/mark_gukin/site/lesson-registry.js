@@ -5,6 +5,54 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
   {
+  "date": "2026-12-03",
+  "ktpRefs": [],
+  "href": "03.12.26.html",
+  "title": "Производная функции",
+  "navTitle": "Производная функции",
+  "navSubtitle": "Производная функции: базовые формулы, сумма, произведение, частное, сложная функция, преобразования и 10 задач. Материалы 03.12.2026.",
+  "summary": "Производная функции: базовые формулы, сумма, произведение, частное, сложная функция, преобразования и 10 задач. Материалы 03.12.2026.",
+  "topics": [
+    "Базовые производные",
+    "Сумма, разность, произведение и частное",
+    "Производная сложной функции",
+    "Тригонометрические, экспоненциальные и логарифмические выражения",
+    "Алгебраические преобразования производной"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege09_12",
+      "evidenceAnchor": "power",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_13",
+      "evidenceAnchor": "rules",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_14",
+      "evidenceAnchor": "product",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_15",
+      "evidenceAnchor": "chain",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege08_17",
+      "evidenceAnchor": "signs",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "03.12.26.html",
+    "pdf": "../pdf_docs/03.12.26.pdf",
+    "tex": "../tex_docs/03.12.26.tex"
+  }
+},
+{
   "date": "2026-11-29",
   "ktpRefs": [],
   "href": "29.11.26.html",

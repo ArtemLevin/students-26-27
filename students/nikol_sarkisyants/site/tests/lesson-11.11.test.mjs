@@ -62,7 +62,11 @@ test('evidence is linked to real anchors and does not assert independent mastery
     assert.ok(practice.outcomes.some(x=>x.competencyId===evidence.competencyId&&x.evidenceAnchor===evidence.evidenceAnchor&&x.relation===evidence.relation&&x.practiceDisposition==='manual'));
   }
   assert.match(read('index.html'),/dashboard-data-11\.11\.js/);
-  assert.match(read('dashboard.js'),/lesson-registry\.js\?v=20\d{6}-\d+/);
+  const registryVersion=read('dashboard.js').match(/lesson-registry\.js\?v=(20\d{6}(?:-\d+)?)(?=['"])/)?.[1];
+  const dashboardVersion=read('index.html').match(/dashboard\.js\?v=(20\d{6}(?:-\d+)?)(?=['"])/)?.[1];
+  assert.ok(registryVersion,'Missing versioned registry import');
+  assert.equal(dashboardVersion,registryVersion,'Dashboard and registry versions must agree');
+  assert.ok(registryVersion.slice(0,8)>=LESSONS[0].date.replaceAll('-',''),'Registry version must cover latest lesson');
 });
 
 test('worked values and answer key agree with elementary geometry',()=>{
