@@ -5,6 +5,150 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-03",
+  "ktpRefs": [],
+  "href": "03.12.26.html",
+  "title": "Исследование функций и сложные тригонометрические уравнения",
+  "navTitle": "Исследование функций и сложные тригонометрические уравнения",
+  "navSubtitle": "Логарифмические производные, экстремумы композиции, формулы приведения и метод половинного угла. Семь разобранных примеров и десять заданий с ответами.",
+  "summary": "Логарифмические производные, экстремумы композиции, формулы приведения и метод половинного угла. Семь разобранных примеров и десять заданий с ответами.",
+  "topics": [
+    "Производная логарифмической и сложной функции",
+    "Экстремумы и значения на отрезке",
+    "Монотонность внешней и внутренней функции",
+    "Логарифмические уравнения и формулы приведения",
+    "Метод половинного угла и проверка корней"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "calculus_03",
+      "evidenceAnchor": "extrema",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_06",
+      "evidenceAnchor": "extrema",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_08",
+      "evidenceAnchor": "extrema",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_10",
+      "evidenceAnchor": "extrema",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_11",
+      "evidenceAnchor": "extrema",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_12",
+      "evidenceAnchor": "extrema",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_13",
+      "evidenceAnchor": "bounds",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "functions_01",
+      "evidenceAnchor": "composition",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "functions_05",
+      "evidenceAnchor": "composition",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "functions_12",
+      "evidenceAnchor": "composition",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "functions_13",
+      "evidenceAnchor": "composition",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "functions_14",
+      "evidenceAnchor": "composition",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_18",
+      "evidenceAnchor": "log-equation",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_20",
+      "evidenceAnchor": "log-equation",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_16",
+      "evidenceAnchor": "log-equation",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_06",
+      "evidenceAnchor": "shifts",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_07",
+      "evidenceAnchor": "shifts",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_05",
+      "evidenceAnchor": "half-angle",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_08",
+      "evidenceAnchor": "half-angle",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_05",
+      "evidenceAnchor": "half-angle",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_17",
+      "evidenceAnchor": "half-angle",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_14",
+      "evidenceAnchor": "half-angle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_15",
+      "evidenceAnchor": "homogeneous",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "equations_19",
+      "evidenceAnchor": "homogeneous",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "03.12.26.html",
+    "pdf": "../pdf_docs/03.12.26.pdf",
+    "tex": "../tex_docs/03.12.26.tex",
+    "lab": "03.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-29",
   "ktpRefs": [],
   "href": "29.11.26.html",
