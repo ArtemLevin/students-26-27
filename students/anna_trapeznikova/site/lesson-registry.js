@@ -5,6 +5,95 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-03",
+  "ktpRefs": [],
+  "href": "03.12.26.html",
+  "title": "Параллельность в пространстве и сечения параллелепипеда",
+  "navTitle": "Параллельность в пространстве и сечения параллелепипеда",
+  "navSubtitle": "Общая плоскость, подобие при пересечении параллельных плоскостей, треугольное, пятиугольное и шестиугольное сечения, метод следов.",
+  "summary": "Общая плоскость, подобие при пересечении параллельных плоскостей, треугольное, пятиугольное и шестиугольное сечения, метод следов.",
+  "topics": [
+    "Общая плоскость и параллельность",
+    "Подобие при пересечении параллельных плоскостей",
+    "Треугольное сечение через диагональ основания",
+    "Метод следов: пятиугольник",
+    "Параллельные следы: шестиугольник"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "stereo_axioms_09",
+      "evidenceAnchor": "similarity",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "parallelism_01",
+      "evidenceAnchor": "parallel",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "parallelism_04",
+      "evidenceAnchor": "similarity",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "parallelism_11",
+      "evidenceAnchor": "similarity",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "parallelism_12",
+      "evidenceAnchor": "similarity",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "sections_01",
+      "evidenceAnchor": "traces",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "sections_02",
+      "evidenceAnchor": "traces",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "sections_03",
+      "evidenceAnchor": "triangle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "sections_05",
+      "evidenceAnchor": "traces",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "sections_08",
+      "evidenceAnchor": "traces",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "sections_09",
+      "evidenceAnchor": "hexagon",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "sections_10",
+      "evidenceAnchor": "hexagon",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "sections_12",
+      "evidenceAnchor": "triangle",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "03.12.26.html",
+    "pdf": "../pdf_docs/03.12.26.pdf",
+    "tex": "../tex_docs/03.12.26.tex",
+    "lab": "03.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-01",
   "ktpRefs": [],
   "href": "01.12.26.html",
