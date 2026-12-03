@@ -190,5 +190,10 @@ try{
   await exited;
  }
  await new Promise(resolve=>server.close(resolve));
- fs.rmSync(profile,{recursive:true,force:true,maxRetries:15,retryDelay:100});
+ try{
+  await fs.promises.rm(profile,{recursive:true,force:true,maxRetries:15,retryDelay:100});
+ }catch(error){
+  if(error.code!=='ENOTEMPTY'&&error.code!=='EBUSY')throw error;
+  console.warn('Chromium profile cleanup deferred to ephemeral CI runner');
+ }
 }
