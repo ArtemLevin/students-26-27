@@ -1,0 +1,94 @@
+name: Jaroslav 3 December publication QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'students/jaroslav_gavrilov/site/**'
+      - 'pipeline/publication-intents/jaroslav_gavrilov/2026-12-03.json'
+      - '.github/workflows/jaroslav-2026-12-03-publication.yml'
+permissions:
+  contents: read
+jobs:
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Canonical dry run and publication
+        run: |
+          set -euo pipefail
+          INTENT=pipeline/publication-intents/jaroslav_gavrilov/2026-12-03.json
+          node scripts/publish-lesson.mjs jaroslav_gavrilov 03.12.26 --intent "$INTENT" --dry-run > /tmp/plan.json
+          cat /tmp/plan.json
+          node -e 'const p=require("/tmp/plan.json");if(!p.executable||p.reviewItems.length||p.conflicts.length||p.warnings.length||Object.keys(p.masteryChanges||{}).length)process.exit(1)'
+          node scripts/publish-lesson.mjs jaroslav_gavrilov 03.12.26 --intent "$INTENT" > /tmp/applied.json
+          cat /tmp/applied.json
+          node scripts/student.mjs validate jaroslav_gavrilov
+          node scripts/student.mjs audit
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const p=JSON.parse(fs.readFileSync('/tmp/applied.json','utf8'));
+          for(const file of p.changedFiles){
+            if(!file.startsWith('students/jaroslav_gavrilov/site/'))throw Error('Unexpected write: '+file);
+            console.log('PUBLICATION_FILE '+JSON.stringify({path:file,content:fs.readFileSync(file,'utf8')}));
+          }
+          JS
+      - name: Verify published PR is transactionally idempotent
+        run: |
+          git diff --exit-code -- students/jaroslav_gavrilov/site
+          test -z "$(git ls-files --others --exclude-standard -- students/jaroslav_gavrilov/site)"
+      - name: Install browser harness
+        run: |
+          npm install --prefix /tmp/jaroslav-browser --no-audit --no-fund playwright@1.56.1
+          /tmp/jaroslav-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Browser QA
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import path from 'node:path';
+          import fs from 'node:fs';
+          import {pathToFileURL} from 'node:url';
+          import {chromium} from '/tmp/jaroslav-browser/node_modules/playwright/index.mjs';
+          const site=path.resolve('students/jaroslav_gavrilov/site');
+          const browser=await chromium.launch();
+          const page=await browser.newPage();
+          const errors=[];
+          page.on('pageerror',e=>errors.push(String(e)));
+          for(const file of ['03.12.26.html','03.12.26-lab.html']){
+            const html=fs.readFileSync(path.join(site,file),'utf8');
+            const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]).filter(x=>!x.includes("'"));
+            assert.equal(new Set(ids).size,ids.length);
+            for(const width of [375,390,768,1024,1366,1440,1920]){
+              await page.setViewportSize({width,height:900});
+              await page.goto(pathToFileURL(path.join(site,file)).href);
+              for(const theme of ['light','dark']){
+                if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('#theme').click();
+                assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
+                const sizes=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
+                assert.ok(sizes.s<=sizes.w+2,JSON.stringify({file,width,theme,sizes}));
+              }
+            }
+          }
+          await page.goto(pathToFileURL(path.join(site,'03.12.26.html')).href);
+          assert.equal(await page.locator('.task').count(),10);
+          await page.locator('input[value="2x"]').check();
+          await page.locator('#quiz button[type=submit]').click();
+          assert.match(await page.locator('#quizFeedback').textContent(),/Верно/);
+          const expected={mix:'33%',chase:'300 м',river:'616 км',average:'16 км/ч',work:'9 ч'};
+          for(const [mode,result] of Object.entries(expected)){
+            await page.goto(pathToFileURL(path.join(site,'03.12.26-lab.html')).href+'#'+mode);
+            await page.waitForFunction(mode=>document.querySelector('[data-mode="'+mode+'"]').getAttribute('aria-pressed')==='true',mode);
+            assert.equal(await page.locator('#result').textContent(),result);
+            const first=page.locator('#controls input').first();
+            await first.focus();await page.keyboard.press('ArrowRight');
+            assert.notEqual(await page.locator('#result').textContent(),result);
+            await page.locator('#reset').click();
+            assert.equal(await page.locator('#result').textContent(),result);
+          }
+          assert.deepEqual(errors,[]);
+          await browser.close();
+          console.log('JAROSLAV_DEC03_BROWSER_PASS');
+          JS
