@@ -1,0 +1,73 @@
+name: MathML layout regression
+
+on:
+  pull_request: {}
+  push:
+    branches: [main]
+    paths:
+      - 'students/**'
+      - 'shared/**'
+      - 'design-system/**'
+      - 'pipeline/student/publish/**'
+      - '.github/workflows/mathml-layout-regression.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mathml-layout-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: MathML CSS inventory and publication guard
+    runs-on: ubuntu-latest
+    env:
+      MATHML_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test pipeline/student/publish/mathml-css-guard.test.mjs
+      - name: Audit every student HTML and stylesheet
+        run: node pipeline/student/publish/mathml-css-guard.mjs --gate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mathml-static-inventory
+          path: mathml-audit/static.json
+  browser:
+    name: MathML browser shard ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    env:
+      MATHML_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+      MATHML_SHARD: ${{ matrix.shard }}
+      MATHML_SHARDS: 6
+      PLAYWRIGHT_MODULE: /tmp/mathml-browser/node_modules/playwright/index.mjs
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium browser harness
+        run: |
+          npm install --prefix /tmp/mathml-browser --no-audit --no-fund playwright@1.56.1
+          /tmp/mathml-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Check native MathML in student pages
+        run: node pipeline/student/publish/mathml-layout.browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mathml-browser-${{ matrix.shard }}
+          path: mathml-audit/browser-*.json
