@@ -1,0 +1,30 @@
+name: Publish Nikol 03 Dec (temporary)
+on:
+  push:
+    branches: ['lesson/nikol-2026-12-03']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Static syntax checks and canonical publication
+        run: |
+          node scripts/publish-lesson.mjs nikol_sarkisyants 03.12.26 --intent students/nikol_sarkisyants/site/data/publication-intent-2026-12-03.json --dry-run
+          node scripts/publish-lesson.mjs nikol_sarkisyants 03.12.26 --intent students/nikol_sarkisyants/site/data/publication-intent-2026-12-03.json
+          node scripts/student.mjs validate nikol_sarkisyants
+          node shared/practice/validate-configs.mjs
+      - name: Commit publication and remove temporary workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/temporary-nikol-20261203.yml students/nikol_sarkisyants/site/data/publication-intent-2026-12-03.json
+          git add students/nikol_sarkisyants/site
+          git commit -m "Publish Nikol lesson 03.12.26 through canonical publisher"
+          git push
