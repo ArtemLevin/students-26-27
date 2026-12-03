@@ -5,6 +5,91 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-03",
+  "ktpRefs": [],
+  "href": "03.12.26.html",
+  "title": "Текстовые задачи: растворы и движение",
+  "navTitle": "Текстовые задачи: растворы и движение",
+  "navSubtitle": "Единый табличный метод, смешивание и разбавление, встреча с задержкой старта, движение вдогонку и по кругу, течение и стоянка. 10 задач Пути А.",
+  "summary": "Единый табличный метод, смешивание и разбавление, встреча с задержкой старта, движение вдогонку и по кругу, течение и стоянка. 10 задач Пути А.",
+  "topics": [
+    "Табличный метод текстовых задач",
+    "Смешивание и разбавление растворов",
+    "Движение навстречу с задержкой старта",
+    "Движение вдогонку и по кругу",
+    "Движение по течению и против течения",
+    "10 задач Пути А"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_21_1_1",
+      "evidenceAnchor": "mix",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_21_1_2",
+      "evidenceAnchor": "mix",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_21_1_3",
+      "evidenceAnchor": "mix",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_21_1_4",
+      "evidenceAnchor": "mix",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_21_2_1",
+      "evidenceAnchor": "straight",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_21_2_2",
+      "evidenceAnchor": "straight",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_21_2_3",
+      "evidenceAnchor": "straight",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_21_2_4",
+      "evidenceAnchor": "straight",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_21_3_1",
+      "evidenceAnchor": "river",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_21_3_2",
+      "evidenceAnchor": "river",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_21_3_3",
+      "evidenceAnchor": "river",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_21_3_4",
+      "evidenceAnchor": "river",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "03.12.26.html",
+    "pdf": "../pdf_docs/03.12.26.pdf",
+    "tex": "../tex_docs/03.12.26.tex",
+    "lab": "03.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-30",
   "ktpRefs": [],
   "href": "30.11.26.html",
