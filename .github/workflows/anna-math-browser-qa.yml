@@ -1,0 +1,35 @@
+name: Anna cabinet math browser QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'students/anna_bannova/site/**'
+      - '.github/workflows/anna-math-browser-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Math notation regression
+        run: node --test students/anna_bannova/site/tests/math-notation.test.mjs
+      - name: Install browser harness
+        run: |
+          npm install --prefix /tmp/anna-math --no-audit --no-fund playwright@1.56.1
+          /tmp/anna-math/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+      - name: Browser QA of all dated lesson and laboratory pages
+        env:
+          PLAYWRIGHT_MODULE: /tmp/anna-math/node_modules/playwright/index.mjs
+        run: node students/anna_bannova/site/tests/math-notation.browser.mjs
+      - name: Upload browser report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: anna-math-browser
+          path: anna-math-browser/
+          if-no-files-found: ignore
