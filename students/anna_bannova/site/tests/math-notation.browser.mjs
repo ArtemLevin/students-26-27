@@ -29,7 +29,9 @@ for(const name of ['chromium','firefox','webkit']){
        }
        if(root.getClientRects().length&&root.getBoundingClientRect().height===0)bad.push('zero height');
       }
-      return {math:all.length,bad,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
+      const viewport=document.documentElement.clientWidth,overflow=document.documentElement.scrollWidth-viewport;
+      const offenders=overflow>2?[...document.querySelectorAll('body *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.right>viewport+2&&!el.closest('math')}).sort((a,b)=>b.getBoundingClientRect().right-a.getBoundingClientRect().right).slice(0,12).map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',right:Math.round(el.getBoundingClientRect().right),width:Math.round(el.getBoundingClientRect().width)})):[];
+      return {math:all.length,bad,overflow,offenders};
      });
      findings.push({name,file,width,theme,...result,errors:[...errors]});
      if(name==='chromium'&&['04.10.26.html','22.11.26.html','22.11.26-lab.html'].includes(file))await page.screenshot({path:path.join(artifact,file+'-'+width+'-'+theme+'.png'),fullPage:true});
