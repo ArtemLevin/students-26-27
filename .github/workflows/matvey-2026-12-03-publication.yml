@@ -1,0 +1,107 @@
+name: Matvey Gorbachev 3 December publication QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'students/matvey_gorbachev/site/**'
+      - 'pipeline/intents/matvey_gorbachev-2026-12-03.json'
+      - '.github/workflows/matvey-2026-12-03-publication.yml'
+permissions:
+  contents: read
+jobs:
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Canonical dry run and publication
+        run: |
+          set -euo pipefail
+          INTENT=pipeline/intents/matvey_gorbachev-2026-12-03.json
+          node scripts/publish-lesson.mjs matvey_gorbachev 03.12.26 --intent "$INTENT" --dry-run > /tmp/matvey-plan.json
+          cat /tmp/matvey-plan.json
+          node -e 'const p=require("/tmp/matvey-plan.json");if(!p.executable||p.reviewItems.length||p.conflicts.length||p.warnings.length||Object.keys(p.ktpChanges||{}).length||Object.keys(p.masteryChanges||{}).length)process.exit(1)'
+          node scripts/publish-lesson.mjs matvey_gorbachev 03.12.26 --intent "$INTENT" > /tmp/matvey-applied.json
+          cat /tmp/matvey-applied.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const p=JSON.parse(fs.readFileSync('/tmp/matvey-applied.json','utf8'));
+          for(const file of p.changedFiles){
+            if(!file.startsWith('students/matvey_gorbachev/site/'))throw Error('Unexpected write: '+file);
+            console.log('PUBLICATION_FILE '+JSON.stringify({path:file,content:fs.readFileSync(file,'utf8')}));
+          }
+          JS
+          node scripts/student.mjs validate matvey_gorbachev
+          node scripts/student.mjs audit
+      - name: Practice release gate
+        run: |
+          node shared/practice/validate-configs.mjs
+          node shared/practice/audit-lesson-coverage.mjs
+          node --test shared/practice/test/*.test.mjs
+          node --test pipeline/practice/test/*.test.mjs
+      - name: Install browser harness
+        run: |
+          npm install --prefix /tmp/matvey-browser --no-audit --no-fund playwright@1.56.1
+          /tmp/matvey-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Lesson and laboratory browser regression
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {pathToFileURL} from 'node:url';
+          import {chromium} from '/tmp/matvey-browser/node_modules/playwright/index.mjs';
+          const site=path.resolve('students/matvey_gorbachev/site');
+          for(const name of ['../pdf_docs/03.12.26.pdf','../tex_docs/03.12.26.tex','../images/03.12.26.png'])assert.ok(fs.statSync(path.resolve(site,name)).size>0,name);
+          const browser=await chromium.launch();
+          const page=await browser.newPage();
+          const errors=[];
+          page.on('pageerror',e=>errors.push(String(e)));
+          for(const [width,height] of [[375,812],[390,844],[768,1024],[1024,768],[1366,768],[1440,900],[1920,1080]]){
+            await page.setViewportSize({width,height});
+            for(const file of ['03.12.26.html','03.12.26-lab.html']){
+              await page.goto(pathToFileURL(path.join(site,file)).href);
+              for(const theme of ['light','dark']){
+                if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('#theme').click();
+                assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
+                const sizes=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
+                assert.ok(sizes.s<=sizes.w+2,JSON.stringify({file,width,theme,sizes}));
+              }
+            }
+          }
+          await page.goto(pathToFileURL(path.join(site,'03.12.26.html')).href);
+          assert.equal(await page.locator('.task').count(),10);
+          assert.ok(await page.locator('math').count()>=40);
+          await page.locator('.task summary').first().click();
+          assert.equal(await page.locator('.task details[open]').count(),1);
+          await page.locator('#clearChecks').click();
+          await page.locator('[data-skill="0"]').check();
+          assert.match(await page.locator('#progress').textContent(),/1 из 5/);
+          await page.locator('#clearChecks').click();
+          assert.match(await page.locator('#progress').textContent(),/0 из 5/);
+          await page.goto(pathToFileURL(path.join(site,'03.12.26-lab.html')).href+'#derivative');
+          assert.match(await page.locator('#dout').textContent(),/Точка максимума/);
+          await page.locator('#dx').focus();
+          await page.keyboard.press('ArrowRight');
+          assert.match(await page.locator('#dout').textContent(),/убывает/);
+          await page.locator('#dreset').click();
+          assert.match(await page.locator('#dout').textContent(),/Точка максимума/);
+          await page.locator('#cmode').selectOption('log2');
+          assert.match(await page.locator('#cout').textContent(),/не определено/);
+          await page.locator('#cmode').selectOption('logthird');
+          assert.match(await page.locator('#cout').textContent(),/Наибольшее значение −1/);
+          await page.locator('#tfirst').click();
+          assert.match(await page.locator('#tout').textContent(),/Уравнение выполнено/);
+          await page.locator('#tsecond').click();
+          assert.match(await page.locator('#tout').textContent(),/Уравнение выполнено/);
+          assert.deepEqual(errors,[]);
+          await browser.close();
+          console.log('MATVEY_BROWSER_PASS: seven viewport sizes, two themes, ten exercises, three experiments, keyboard controls');
+          JS
+      - name: Confirm canonical transaction is already committed
+        run: |
+          git diff --exit-code -- students/matvey_gorbachev/site
+          test -z "$(git ls-files --others --exclude-standard -- students/matvey_gorbachev/site)"

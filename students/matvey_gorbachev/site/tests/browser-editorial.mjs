@@ -50,7 +50,8 @@ try{
   assert.equal(await page.locator('#competencyMap').getAttribute('role'),'group','interactive map should expose child buttons to assistive technology');
   assert.equal(await page.locator('#competencyMap .radial-cell').first().getAttribute('role'),'button','map cell accessibility semantics');
   assert.ok(basic.focus,'focus control missing '+width);
-  assert.ok(basic.lesson==='Экстремумы функций и исследование производной','latest lesson wrong '+width);
+  assert.equal(basic.lesson,'Исследование функций и сложные тригонометрические уравнения','latest lesson wrong '+width);
+  assert.equal(await page.locator('#latestLessonCta').getAttribute('href'),'03.12.26.html','latest lesson link '+width);
   if(width===1440){
     const cell=page.locator('#competencyMap .radial-cell').first();
     await cell.focus();
@@ -76,6 +77,8 @@ try{
     assert.equal(await page.locator('#dialogHistory a[href="26.11.26.html#extrema"]').count(),1,'26 November evidence link');
     assert.ok(derivHistory.includes('29.11.26'),'29 November derivative evidence missing');
     assert.equal(await page.locator('#dialogHistory a[href="29.11.26.html#extrema"]').count(),1,'29 November evidence link');
+    assert.ok(derivHistory.includes('03.12.26'),'3 December derivative evidence missing');
+    assert.equal(await page.locator('#dialogHistory a[href="03.12.26.html#extrema"]').count(),1,'3 December evidence link');
     await page.locator('#dialogClose').click();
     const repeatFilter=page.locator('.filter[data-filter="repeat"]');
     await repeatFilter.click();
@@ -117,8 +120,8 @@ try{
       titles:visible.filter(t=>t.querySelector('.archive-tile-title').scrollHeight>t.querySelector('.archive-tile-title').clientHeight+2).length};
   });
   assert.ok(archive.width<=archive.viewport+2,'archive overflow '+width+': '+JSON.stringify(archive));
-  assert.equal(archive.counts,18,'archive lesson count '+width);
-  assert.equal(archive.months,3,'archive month groups '+width);
+  assert.equal(archive.counts,19,'archive lesson count '+width);
+  assert.equal(archive.months,4,'archive month groups '+width);
   assert.ok(Math.max(...archive.heights)-Math.min(...archive.heights)<=2,'unequal tiles '+width+': '+JSON.stringify(archive.heights));
   assert.equal(archive.clipped,0,'clipped archive card '+width);
   assert.equal(archive.titles,0,'clipped archive title '+width);
@@ -126,7 +129,7 @@ try{
   await page.locator('#archiveSearch').fill('вклады');
   assert.equal(await page.locator('.archive-tile:visible').count(),2,'archive search failed '+width);
   await page.locator('#archiveSearch').fill('');
-  assert.equal(await page.locator('.archive-tile:visible').count(),18,'archive reset failed '+width);
+  assert.equal(await page.locator('.archive-tile:visible').count(),19,'archive reset failed '+width);
   await page.screenshot({path:path.join(artifactDir,'archive-'+width+'.png'),fullPage:true});
   await page.goto(origin+'18.10.26.html',{waitUntil:'networkidle'});
   await page.locator('.poster img').scrollIntoViewIfNeeded();
@@ -538,6 +541,37 @@ try{
     assert.equal((await page.locator('#xVal').textContent()).replace('−','-'),mode==='product'?'0':mode==='ends'?'4':'-1,5708');
     if(width===1440||width===390)await page.screenshot({path:path.join(artifactDir,'lab-29-'+mode+'-'+width+'.png'),fullPage:true});
   }
+  // 3 December: lesson materials and the three source-grounded experiments.
+  await page.goto(origin+'03.12.26.html',{waitUntil:'networkidle'});
+  assert.equal(await page.locator('h1').textContent(),'Исследование функций и сложные тригонометрические уравнения');
+  assert.equal(await page.locator('#practice .task').count(),10);
+  assert.ok(await page.locator('math').count()>=40);
+  assert.ok(await page.locator('math').evaluateAll(nodes=>nodes.every(n=>n.namespaceURI==='http://www.w3.org/1998/Math/MathML')));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'3 Dec lesson overflow '+width);
+  await page.locator('#poster img').scrollIntoViewIfNeeded();
+  await page.locator('#poster img').evaluate(image=>image.decode());
+  await page.locator('.task summary').first().click();
+  assert.equal(await page.locator('.task details[open]').count(),1);
+  await page.locator('#clearChecks').click();
+  await page.locator('[data-skill="0"]').check();
+  assert.match(await page.locator('#progress').textContent(),/1 из 5/);
+  if(width===1440||width===390)await page.screenshot({path:path.join(artifactDir,'lesson-03dec-'+width+'.png'),fullPage:true});
+  await page.goto(origin+'03.12.26-lab.html#derivative',{waitUntil:'networkidle'});
+  assert.match(await page.locator('#dout').textContent(),/Точка максимума/);
+  await page.locator('#dx').focus();await page.keyboard.press('ArrowRight');
+  assert.match(await page.locator('#dout').textContent(),/убывает/);
+  await page.locator('#dreset').click();
+  assert.match(await page.locator('#dout').textContent(),/Точка максимума/);
+  await page.locator('#cmode').selectOption('log2');
+  assert.match(await page.locator('#cout').textContent(),/не определено/);
+  await page.locator('#cmode').selectOption('logthird');
+  assert.match(await page.locator('#cout').textContent(),/Наибольшее значение −1/);
+  await page.locator('#tfirst').click();
+  assert.match(await page.locator('#tout').textContent(),/Уравнение выполнено/);
+  await page.locator('#tsecond').click();
+  assert.match(await page.locator('#tout').textContent(),/Уравнение выполнено/);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'3 Dec lab overflow '+width);
+  if(width===1440||width===390)await page.screenshot({path:path.join(artifactDir,'lab-03dec-'+width+'.png'),fullPage:true});
   assert.deepEqual(failures,[],'Matvey browser console/network failures '+width+': '+failures.join('; '));
   console.log('PASS',width+'x'+height,JSON.stringify({map:basic.map,tiles:archive.counts,heights:archive.heights,theme:width===390?'dark':'light'}));
   completed++;await page.close();
