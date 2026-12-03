@@ -64,7 +64,9 @@ export function applyKtpPublication({
       after.status='in_progress';
       after.coverage=inProgressCoverage(before.coverage,match.coverage);
       delete after.actualDate;
-      after.actualSummary=actualSummary;
+      // A replay of an older partial lesson must not replace the latest lesson summary.
+      const newerLesson=(before.lessonRefs||[]).some(ref=>ref>lessonDate);
+      after.actualSummary=newerLesson&&before.actualSummary!=null?before.actualSummary:actualSummary;
     }
 
     if(after.scheduledDate===undefined){

@@ -5,6 +5,107 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-03",
+  "ktpRefs": [
+    "ktp-022",
+    "ktp-023",
+    "ktp-028",
+    "ktp-029"
+  ],
+  "href": "03.12.26.html",
+  "title": "Текстовые задачи: смеси, движение и производительность",
+  "navTitle": "Текстовые задачи: смеси, движение и производительность",
+  "navSubtitle": "3 декабря 2026 года: табличный метод, два опыта с растворами, встреча и догонка, круг, река, средняя скорость, протяжённые тела, совместная работа и 10 тренировочных задач.",
+  "summary": "3 декабря 2026 года: табличный метод, два опыта с растворами, встреча и догонка, круг, река, средняя скорость, протяжённые тела, совместная работа и 10 тренировочных задач.",
+  "topics": [
+    "Табличный метод",
+    "Растворы: два опыта и неизвестные концентрации",
+    "Встречное движение, догонка и окружность",
+    "Движение по реке и средняя скорость",
+    "Протяжённые тела",
+    "Совместная работа и производительность",
+    "10 тренировочных задач"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege10_04",
+      "evidenceAnchor": "concentration",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_12",
+      "evidenceAnchor": "mix",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_01",
+      "evidenceAnchor": "motion",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_02",
+      "evidenceAnchor": "meeting",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_03",
+      "evidenceAnchor": "chase",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_04",
+      "evidenceAnchor": "circle",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_05",
+      "evidenceAnchor": "river",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_06",
+      "evidenceAnchor": "average",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_07",
+      "evidenceAnchor": "joint",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege11_08",
+      "evidenceAnchor": "work",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_17",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_18",
+      "evidenceAnchor": "scenarios",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_19",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege11_20",
+      "evidenceAnchor": "units",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "03.12.26.html",
+    "pdf": "../pdf_docs/03.12.26.pdf",
+    "tex": "../tex_docs/03.12.26.tex",
+    "lab": "03.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-30",
   "ktpRefs": [
     "ktp-029"
