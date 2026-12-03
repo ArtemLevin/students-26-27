@@ -1,0 +1,289 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools,icomma}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,margin=22mm,headheight=16pt]{geometry}
+\usepackage{microtype,xcolor,tikz,booktabs,tabularx,enumitem,fancyhdr,setspace,parskip}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Производная и сложные уравнения}
+\fancyhead[R]{\small Матвей Горбачев}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\topic}[1]{\section*{\color{darkaccent}#1}}
+\newcommand{\key}[1]{\textcolor{darkaccent}{\textbf{#1}}}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=*,itemsep=5pt,topsep=4pt}
+\tikzset{flow/.style={draw=accent!70!black,rounded corners=3pt,align=center,text width=10.6cm,minimum height=11mm,inner sep=5pt,font=\small},term/.style={flow,ellipse,text width=5.8cm},decision/.style={diamond,draw=accent!70!black,aspect=3.1,align=center,text width=4.4cm,inner sep=1pt,font=\small},arrow/.style={-{Stealth[length=2.5mm]},thick,draw=accent!70!black}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{18mm}
+{\Large\color{accent}\textbf{МАТЕМАТИКА}\par}
+\vspace{27mm}
+{\Huge\bfseries Чек-лист\par}
+\vspace{9mm}
+{\LARGE\bfseries Исследование функций\\[3mm] и сложные тригонометрические\\[3mm] уравнения\par}
+\vspace{12mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vspace{20mm}
+{\Large Матвей Горбачев\par}
+\vspace{6mm}
+{\large 3 декабря 2026 г.\par}
+\vfill
+{\large Лёвин Артём Александрович\\эксклюзивно для Матвея Горбачева\par}
+\vspace{9mm}
+\begin{tikzpicture}
+\draw[accent!65,line width=.9pt] (0,0) .. controls (3,1.3) and (5,-1) .. (8,.15) .. controls (10,1) and (12,.3) .. (13,0);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\topic{1. Производная логарифмической функции}
+При исследовании функции сначала установите её область определения. Для натурального логарифма $\ln u(x)$ необходимо $u(x)>0$.
+\[ (\ln u)'=\frac{u'}{u},\qquad
+(\log_a u)'=\frac{u'}{u\ln a},\quad a>0,\ a\ne1.\]
+В дробной производной приведите слагаемые к общему знаменателю, найдите нули числителя и определите знаки на допустимых промежутках.
+
+\key{Пример 1. Точка максимума.} Найдём точку максимума функции
+\[y=\ln(x-8)-x+5,\qquad x>8.\]
+\[y'=\frac{1}{x-8}-1=\frac{9-x}{x-8}.\]
+При $x>8$ знаменатель положителен, поэтому знак производной определяется числителем: $9-x=0$ при $x=9$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\draw[->,thick] (0,0)--(10,0) node[right]{$x$};
+\draw[gray,dashed] (1,0)--(1,-.95);
+\draw[fill=white,accent,thick] (1,0) circle (2.6pt) node[above left]{$8$};
+\fill[accent] (5,0) circle (2.6pt) node[above]{$9$};
+\node at (3,.28){$+$};\node at (7.5,.28){$-$};
+\draw[->,accent,thick] (1.45,-1.2)--(4.7,-.45);
+\draw[->,accent,thick] (5.3,-.45)--(9.1,-1.2);
+\node[above,text=darkaccent] at (5,.62){максимум};
+\node[left] at (0,0){$y'$};
+\end{tikzpicture}
+\end{center}
+Функция возрастает на $(8;9)$ и убывает на $(9;+\infty)$. Ответ: $x_{\max}=9$.
+
+\key{Различайте формулировки.} Точка максимума или минимума --- значение аргумента $x$. Наибольшее или наименьшее значение функции --- значение $y=f(x)$.
+
+\topic{2. Значение функции на отрезке}
+Рассмотрите концы отрезка и все внутренние точки, в которых $f'=0$ или производная не существует, если сама функция в них определена. Для непрерывной на отрезке функции сравнение этих значений даёт искомые экстремумы (при конечном наборе кандидатов).
+\clearpage
+\topic{3. Логарифмы: упрощение и самопроверка}
+\key{Пример 2.} Найдём наименьшее значение функции на $[-4{,}5;1]$:
+\[y=5x-\ln((x+5)^5).\]
+ОДЗ: $x>-5$, так как пятая степень сохраняет знак. На ОДЗ применимо свойство $\ln(u^5)=5\ln u$ при $u>0$.
+\[y'=5-\frac5{x+5}=\frac{5(x+4)}{x+5}.\]
+На отрезке производная отрицательна левее $-4$, положительна правее $-4$. Следовательно, минимум достигается при $x=-4$.
+\[y(-4)=5\cdot(-4)-\ln(1^5)=-20.\]
+\key{Пример 3.} Найдём наибольшее значение
+\[y=7-7x+\ln(7x),\quad x\in\left[\frac1{13};\frac13\right].\]
+ОДЗ: $x>0$. По правилу производной сложной функции
+\[ (\ln(7x))'=\frac{7}{7x}=\frac1x,\qquad
+ y'=-7+\frac1x=\frac{1-7x}{x}.\]
+Точка $x=\frac17$ лежит на данном отрезке; знак производной меняется с плюса на минус. Тогда
+\[y\left(\frac17\right)=7-1+\ln1=6.\]
+\key{Быстрая самопроверка.} В задачах, где ожидается простой числовой ответ, полезно проверить точку, в которой аргумент логарифма равен единице: $\ln1=0$. Однако равенство аргумента единице само по себе не доказывает экстремум. Например, у $f(x)=\ln x-2x$ максимум достигается при $x=\frac12$, где $\ln x\ne0$.
+
+\key{Типичные ошибки}
+\begin{itemize}
+\item забыть множитель $u'$ в производной логарифма;
+\item при сокращении $\frac{7}{7x}$ получить $\frac{1}{7x}$ вместо $\frac1x$;
+\item использовать точки вне ОДЗ или вне заданного отрезка;
+\item принять корень производной за готовое значение функции.
+\end{itemize}
+\clearpage
+\topic{4. Исследование внутренней функции}
+Пусть $y=F(u(x))$. Если внешняя функция строго возрастает, порядок значений $u$ сохраняется. Если она строго убывает, порядок меняется на противоположный. Всегда учитывайте ОДЗ композиции.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+Внешняя функция & Условие & Поведение относительно $u$\\\midrule
+$\sqrt{u}$ & $u\ge0$ & возрастает\\
+$a^u$ & $a>1$ & возрастает\\
+$a^u$ & $0<a<1$ & убывает\\
+$\log_a u$ & $u>0,\ a>1$ & возрастает\\
+$\log_a u$ & $u>0,\ 0<a<1$ & убывает\\\bottomrule
+\end{tabularx}
+\end{center}
+\key{Пример 4.} Для $u=x^2-4x+4=(x-2)^2$ имеем $u'=2x-4$. Минимум $u=0$ достигается при $x=2$.
+\begin{itemize}
+\item $\sqrt{u}=|x-2|$ имеет минимум $0$ при $x=2$, даже если производная самой функции там не существует.
+\item $2^u$ имеет минимум $1$ при $x=2$.
+\item $\log_2 u$ при $x=2$ не определён; при приближении к $2$ значения стремятся к $-\infty$. Минимума на всей ОДЗ нет.
+\end{itemize}
+\key{Пример 5.} $y=\log_5(x^2-6x+12)+2$. Подлогарифмическое выражение $(x-3)^2+3>0$ при всех $x$. Минимум внутренней функции достигается при $x=3$. Так как $5>1$, это также точка минимума $y$.
+
+\key{Пример 6. Дробное основание.} Найдём наибольшее значение $y=\log_{1/3}(x^2+6x+12)$ на $[-19;-1]$. Имеем
+\[x^2+6x+12=(x+3)^2+3\ge3,\qquad
+\log_{1/3}u=-\log_3u.\]
+Внутренняя функция минимальна при $x=-3$. Внешняя убывает, поэтому $y_{\max}=\log_{1/3}3=-1$.
+\clearpage
+\topic{Алгоритм: исследование функции}
+\begin{center}
+\begin{tikzpicture}[node distance=8mm]
+\node[term] (a){Начало};
+\node[flow,below=of a] (b){Установите ОДЗ и заданный промежуток.};
+\node[decision,below=of b] (c){Есть композиция со строго монотонной внешней функцией?};
+\node[flow,below left=13mm and -9mm of c,text width=6.3cm] (d){Исследуйте внутреннюю функцию на ОДЗ. Учтите направление монотонности внешней.};
+\node[flow,below right=13mm and -9mm of c,text width=6.3cm] (e){Найдите производную исходной функции и её критические точки на ОДЗ.};
+\node[flow,below=27mm of c,yshift=-21mm] (f){Установите знаки производной или монотонность на допустимых промежутках.};
+\node[flow,below=of f] (g){На отрезке сравните значения в критических точках и на концах. На открытых промежутках учтите поведение у границ.};
+\node[flow,below=of g] (h){Запишите аргумент $x$ или значение $f(x)$ согласно вопросу.};
+\node[term,below=of h] (i){Ответ};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);
+\draw[arrow](c.west)-|node[pos=.25,above]{да}(d.north);
+\draw[arrow](c.east)-|node[pos=.25,above]{нет}(e.north);
+\coordinate (merge) at ([yshift=5mm]f.north);\draw[thick,draw=accent!70!black](d.south)|-(merge);\draw[thick,draw=accent!70!black](e.south)|-(merge);\draw[arrow](merge)--(f.north);
+\draw[arrow](f)--(g);\draw[arrow](g)--(h);\draw[arrow](h)--(i);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{5. Логарифмическое уравнение с тригонометрией}
+По определению логарифма, при $a>0$, $a\ne1$,
+\[\log_a U(x)=b\quad\Longleftrightarrow\quad U(x)=a^b.\]
+Правая часть положительна, поэтому при равносильных преобразованиях найденные корни автоматически удовлетворяют условию $U(x)>0$. Если в ходе решения были неравносильные шаги или дополнительные ограничения, требуется проверка.
+
+\key{Пример 7.} Решим уравнение
+\[\log_2\left(\sqrt2\cos\left(x-\frac\pi2\right)
+ -\cos\left(x-\frac\pi4\right)\right)=-\frac12.\]
+ОДЗ: выражение в скобках строго положительно. Переходим к равенству
+\[\sqrt2\cos\left(x-\frac\pi2\right)-\cos\left(x-\frac\pi4\right)
+=2^{-1/2}=\frac{\sqrt2}{2}.\]
+Делим обе части на $\frac{\sqrt2}{2}$ (ненулевое число):
+\[2\cos\left(x-\frac\pi2\right)-\sqrt2\cos\left(x-\frac\pi4\right)=1.\]
+Здесь $\frac{2}{\sqrt2}=\sqrt2$. Используем формулы:
+\[\cos\left(x-\frac\pi2\right)=\sin x,\quad
+\sin\left(x-\frac\pi2\right)=-\cos x.\]
+\[\begin{aligned}
+\cos(\alpha\pm\beta)&=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta,\\
+\sin(\alpha\pm\beta)&=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta.
+\end{aligned}\]
+Для угла $\pi/4$ используем формулу косинуса разности:
+\[\cos\left(x-\frac\pi4\right)=\frac{\sqrt2}{2}(\cos x+\sin x).\]
+Подставляем и упрощаем:
+\[2\sin x-(\cos x+\sin x)=1\quad\Longleftrightarrow\quad
+\sin x-\cos x=1.\]
+Получили уравнение вида $A\sin x+B\cos x=C$.
+\clearpage
+\topic{6. Метод половинного угла}
+Для решения $\sin x-\cos x=1$ приведём все слагаемые к одному углу $t=\frac x2$:
+\[\sin x=2\sin t\cos t,\quad \cos x=\cos^2t-\sin^2t,
+\quad 1=\sin^2t+\cos^2t.\]
+После подстановки имеем
+\[\begin{aligned}
+2\sin t\cos t-(\cos^2t-\sin^2t)&=\sin^2t+\cos^2t,\\
+2\sin t\cos t-2\cos^2t&=0,\\
+2\cos t(\sin t-\cos t)&=0.
+\end{aligned}\]
+Произведение равно нулю, если хотя бы один множитель равен нулю.
+\begin{enumerate}[label=\arabic*)]
+\item $\cos t=0\Longleftrightarrow t=\frac\pi2+\pi k$, откуда $x=\pi+2\pi k$.
+\item $\sin t-\cos t=0$. При $\cos t=0$ синус равен $\pm1$, поэтому в этой ветви $\cos t\ne0$. Делим на $\cos t$:
+\[\tg t=1\Longleftrightarrow t=\frac\pi4+\pi k
+\Longleftrightarrow x=\frac\pi2+2\pi k.\]
+\end{enumerate}
+Обе серии дают $\sin x-\cos x=1$; исходный аргумент логарифма равен $\sqrt2/2>0$. Ответ: $x=\pi+2\pi k$ или $x=\frac\pi2+2\pi k$, $k\in\mathbb Z$.
+
+\key{Однородный случай.} В уравнении $A\sin x+B\cos x=0$ при $A\ne0$ значения с $\cos x=0$ не являются решениями. Тогда деление на косинус даёт $\tg x=-\frac BA$. При $A=0$, $B\ne0$ решайте $\cos x=0$ отдельно. Если $A=B=0$, подходят все действительные $x$.
+
+\key{Общий случай.} Для $A\sin x+B\cos x=C$ после замены $t=x/2$ получаем
+\[(B-C)\cos^2t+2A\sin t\cos t-(B+C)\sin^2t=0.\]
+Если общий множитель выделить не удалось, отдельно проверьте $\cos t=0$. При $\cos t\ne0$ деление на $\cos^2t$ и замена $z=\tg t$ дают
+\[(B+C)z^2-2Az+C-B=0.\]
+Решите это уравнение (оно может оказаться линейным), вернитесь к $t$, затем к $x$.
+
+\key{Типичные ошибки}
+\begin{itemize}
+\item перепутать знаки в формулах суммы и разности;
+\item потерять угол $x/2$ при подстановке двойного угла;
+\item делить на переменное выражение без проверки его нулей;
+\item забыть умножить всю серию решений для $t$ на два при возвращении к $x$.
+\end{itemize}
+\clearpage
+\topic{Алгоритм: уравнение с синусом и косинусом}
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+\node[term] (a){Начало};
+\node[flow,below=of a] (b){Установите ОДЗ. Если есть логарифм, примените его определение.};
+\node[flow,below=of b] (c){Раскройте сдвиги углов и приведите подобные: $A\sin x+B\cos x=C$.};
+\node[decision,below=of c] (d){$C=0$?};
+\node[flow,below left=13mm and -8mm of d,text width=6.2cm] (e){При $A\ne0$ перейдите к $\tg x=-B/A$. При $A=0$ разберите случай отдельно.};
+\node[flow,below right=13mm and -8mm of d,text width=6.2cm] (f){Введите $t=x/2$. Используйте формулы двойного угла и основное тождество.};
+\node[flow,below=of f,text width=6.2cm] (g){Вынесите общий множитель, если это возможно. Иначе решите полученное однородное квадратное уравнение с проверкой $\cos t=0$.};
+\node[flow,below=34mm of e,yshift=-14mm,text width=6.2cm] (h){Запишите все серии решений.};
+\node[flow,below=of g,text width=6.2cm] (j){Решите ветви и вернитесь к $x=2t$.};
+\node[flow,below=21mm of j,xshift=-3.55cm] (k){Проверьте ограничения и при необходимости отберите корни на заданном отрезке.};
+\node[term,below=of k] (l){Ответ};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);\draw[arrow](c)--(d);
+\draw[arrow](d.west)-|node[pos=.25,above]{да}(e.north);\draw[arrow](d.east)-|node[pos=.25,above]{нет}(f.north);
+\draw[arrow](e)--(h);\draw[arrow](f)--(g);\draw[arrow](g)--(j);
+\coordinate (merge) at ([yshift=5mm]k.north);\draw[thick,draw=accent!70!black](h.south)|-(merge);\draw[thick,draw=accent!70!black](j.south)|-(merge);\draw[arrow](merge)--(k.north);\draw[arrow](k)--(l);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{Тренировочный блок}
+Выполняйте преобразования последовательно. В заданиях на исследование функции записывайте ОДЗ, обосновывайте монотонность и формулируйте итог в соответствии с вопросом. В уравнениях $k\in\mathbb Z$.
+\key{Средний уровень}
+\begin{enumerate}
+\item Найдите точку максимума $y=\ln(x-3)-2x$.
+\item Найдите наименьшее значение $y=4x-\ln((x+2)^4)$ на $[-1{,}5;2]$.
+\item Найдите наибольшее значение $y=6-5x+\ln(5x)$ на $\left[\frac1{10};\frac12\right]$.
+\item Найдите точку минимума $y=\sqrt{x^2-6x+9}$.
+\item Найдите наименьшее значение $y=2^{x^2-8x+19}$.
+\end{enumerate}
+\key{Уровень выше среднего}
+\begin{enumerate}[start=6]
+\item Найдите наибольшее значение $y=\log_{1/3}(x^2+4x+7)$ на $[-5;1]$.
+\item Упростите выражение
+\[\sin\left(x-\frac\pi2\right)+\sqrt2\cos\left(x-\frac\pi4\right).\]
+\item Решите уравнение $\sin x+\cos x=1$ методом половинного угла.
+\item Решите уравнение $\sqrt3\sin x-\cos x=0$.
+\end{enumerate}
+\key{Сложный уровень}
+\begin{enumerate}[start=10]
+\item Решите уравнение и найдите его корни на отрезке $[-2\pi;\pi]$:
+\[\log_2\left(\sqrt2\sin\left(x+\frac\pi2\right)-
+\sin\left(x+\frac\pi4\right)\right)=-\frac12.\]
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}r X@{}}
+\toprule № & Ответ\\\midrule
+1 & $x=\frac72$\\
+2 & $-4$\\
+3 & $5$\\
+4 & $x=3$\\
+5 & $8$\\
+6 & $-1$\\
+7 & $\sin x$\\
+8 & $x=2\pi k$ или $x=\frac\pi2+2\pi k$\\
+9 & $x=\frac\pi6+\pi k$\\
+10 & $x=2\pi k$ или $x=-\frac\pi2+2\pi k$; на отрезке: $-2\pi$, $-\frac\pi2$, $0$\\\bottomrule
+\end{tabularx}
+\end{center}
+В сериях решений $k\in\mathbb Z$.
+\vspace{5mm}
+\topic{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{.35\linewidth} X@{}}
+\toprule Сигнал & Действие\\\midrule
+Логарифм & Установите ОДЗ; при дифференцировании используйте $u'/u$ для $\ln u$.\\
+Корень или сложная функция & Проверьте монотонность внешней функции и область определения.\\
+Дробное основание & При $0<a<1$ порядок значений меняется на противоположный.\\
+Сдвиг $\pi/2$ или $\pi/4$ & Используйте формулы приведения или суммы и разности.\\
+$A\sin x+B\cos x=0$ & Проверьте нули делителя; перейдите к тангенсу при допустимости.\\
+$A\sin x+B\cos x=C$, $C\ne0$ & Рассмотрите метод половинного угла.\\\bottomrule
+\end{tabularx}
+\end{document}
