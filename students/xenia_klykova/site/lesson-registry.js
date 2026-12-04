@@ -1558,57 +1558,211 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-10-05",
-    "ktpRefs": [],
-    "href": "05.10.26.html",
-    "title": "Повторение ключевых тем ЕГЭ: геометрия, вероятность и модели",
-    "navTitle": "Повторение ключевых тем ЕГЭ",
-    "navSubtitle": "геометрия · векторы · вероятность · уравнения · движение",
-    "summary": "Смешанное повторение: вписанный угол, площадь треугольника, скалярное произведение, классическая и условная вероятность, формула Бернулли, уравнения с корнем и дробями, прикладные формулы и движение.",
-    "topics": [
-      "геометрия",
-      "векторы",
-      "условная вероятность",
-      "формула Бернулли",
-      "уравнения",
-      "движение"
-    ],
-    "outcomes": [
-      {
-        "label": "Скалярное произведение и угол между векторами",
-        "level": 2,
-        "competencyId": "t2_dot",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Условная вероятность: выбор правильного знаменателя",
-        "level": 2,
-        "competencyId": "t5_conditional",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Формула Бернулли и сокращение факториалов",
-        "level": 2,
-        "competencyId": "t5_bernoulli",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Движение по прямой: таблица S–v–t и разница во времени",
-        "level": 2,
-        "competencyId": "t10_line",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "05.10.26.html",
-      "pdf": "../pdf_docs/05.10.26.pdf",
-      "tex": "../tex_docs/05.10.26.tex"
+  "date": "2026-10-05",
+  "ktpRefs": [],
+  "href": "05.10.26.html",
+  "title": "Повторение ключевых тем ЕГЭ: геометрия, вероятность и модели",
+  "navTitle": "Повторение ключевых тем ЕГЭ",
+  "navSubtitle": "геометрия · векторы · вероятность · уравнения · движение",
+  "summary": "Смешанное повторение: вписанный угол, площадь треугольника, скалярное произведение, классическая и условная вероятность, формула Бернулли, уравнения с корнем и дробями, прикладные формулы и движение.",
+  "topics": [
+    "геометрия",
+    "векторы",
+    "условная вероятность",
+    "формула Бернулли",
+    "уравнения",
+    "движение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t1_circle_angles",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Центральные и вписанные углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_general",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Треугольник общего вида",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_isosceles",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Равнобедренный треугольник",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_areas",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Площади треугольников",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_dot",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Скалярное произведение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_angle",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Угол между векторами",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_length",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Длина вектора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t4_classic",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Равновозможные исходы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t4_selection",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Случайный выбор объекта",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_conditional",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Условная вероятность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_tree",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Дерево вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_sum",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Сложение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_product",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Умножение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_bernoulli",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Схема Бернулли",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_combinatorics",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Комбинаторика в вероятности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_repeated",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Повторные испытания",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_total",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Полная вероятность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_irrational",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Иррациональные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_rational",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Рациональные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_radical_num",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Числовые иррациональные выражения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_line",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Движение по прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_validation",
+      "evidenceAnchor": "control",
+      "relation": "touched",
+      "label": "Проверка ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Скалярное произведение и угол между векторами",
+      "level": 2,
+      "competencyId": "t2_dot",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Условная вероятность: выбор правильного знаменателя",
+      "level": 2,
+      "competencyId": "t5_conditional",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Формула Бернулли и сокращение факториалов",
+      "level": 2,
+      "competencyId": "t5_bernoulli",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Движение по прямой: таблица S–v–t и разница во времени",
+      "level": 2,
+      "competencyId": "t10_line",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "05.10.26.html",
+    "pdf": "../pdf_docs/05.10.26.pdf",
+    "tex": "../tex_docs/05.10.26.tex"
+  }
+},
   {
     "date": "2026-09-30",
     "ktpRefs": [],
