@@ -118,6 +118,8 @@ export function transformEgeProfile2027Catalog(groups){
     retargetGroup(old.get(3),3),
     retargetGroup(old.get(4),4),
     retargetGroup(old.get(5),5),
+    // Descriptive statistics is a supplemental school-program group, separate from EGE task numbering.
+    ...groups.filter(group=>group?.id==='statistics_foundations').map(group=>({...group,items:(group.items||[]).map(item=>({...item}))})),
     randomVariablesGroup(),
     retargetGroup(old.get(6),7),
     retargetGroup(old.get(7),8),
