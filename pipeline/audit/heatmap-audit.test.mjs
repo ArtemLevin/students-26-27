@@ -114,3 +114,8 @@ test('new-only queue excludes recorded partial reviews without marking them comp
   assert.equal(inventory(f.root).queueSize,2);
   assert.equal(inventory(f.root,{newOnly:true}).queueSize,1);
 });
+
+test('teacher exclusions reject manifests before any writes',t=>{
+  const f=fixture(t),m=f.manifest();m.lessons[0].studentId='marina';
+  assert.throws(()=>planBatch(f.root,m),/Excluded cabinet/);
+});
