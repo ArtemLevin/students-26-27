@@ -1,0 +1,78 @@
+name: Heatmap Apply Reviewed Batch
+on:
+  push:
+    branches: ['audit/heatmap-batch-*']
+    paths: ['pipeline/audit/manifests/*.json']
+permissions:
+  contents: write
+concurrency:
+  group: heatmap-reviewed-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  apply-reviewed:
+    if: github.event.deleted == false && github.event.forced == false && github.event.created == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify manifest-only branch and base revision
+        env:
+          BRANCH: ${{ github.ref_name }}
+          EXPECTED_HEAD: ${{ github.sha }}
+          BEFORE: ${{ github.event.before }}
+        shell: bash
+        run: |
+          [[ "$BRANCH" =~ ^audit/heatmap-batch-[a-z0-9][a-z0-9_-]*$ ]]
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_HEAD" ]]
+          [[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$BEFORE" HEAD
+          git fetch origin main
+          BASE=$(git merge-base HEAD origin/main)
+          # Only one new reviewed manifest may differ from the main branch.
+          mapfile -t changes < <(git diff --name-status "$BASE" HEAD)
+          [[ ${#changes[@]} -eq 1 ]]
+          [[ "${changes[0]}" =~ ^A[[:space:]]pipeline/audit/manifests/[a-zA-Z0-9_-]+\.json$ ]]
+          MANIFEST="${changes[0]#*$'\t'}"
+          [[ -f "$MANIFEST" && ! -L "$MANIFEST" ]]
+          [[ "$(realpath "$MANIFEST")" == "$PWD/$MANIFEST" ]]
+          [[ "$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)" == "$EXPECTED_HEAD" ]]
+          printf 'REVIEWED_MANIFEST=%s\n' "$MANIFEST" >> "$GITHUB_ENV"
+      - name: Unit and transaction tests
+        run: node --test pipeline/audit/heatmap-audit.test.mjs
+      - name: Validate and apply reviewed batch
+        shell: bash
+        run: |
+          mkdir -p audit-out
+          node scripts/heatmap-validate.mjs --manifest "$REVIEWED_MANIFEST" > audit-out/validation.json
+          node scripts/heatmap-apply.mjs --manifest "$REVIEWED_MANIFEST" --apply > audit-out/application.json
+          node scripts/student.mjs validate
+          git diff --check
+          node scripts/heatmap-export.mjs --report audit-out/application.json --out audit-out/write-set.json
+          git diff --binary > audit-out/reviewed.patch
+      - name: Upload reviewed diff and reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: heatmap-reviewed-write-set
+          path: audit-out/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Commit and push only to the same audit branch
+        env:
+          BRANCH: ${{ github.ref_name }}
+          EXPECTED_HEAD: ${{ github.sha }}
+        shell: bash
+        run: |
+          [[ "$BRANCH" =~ ^audit/heatmap-batch-[a-z0-9][a-z0-9_-]*$ ]]
+          [[ "$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)" == "$EXPECTED_HEAD" ]]
+          if git diff --quiet HEAD; then echo 'Nothing to commit'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -u
+          git commit -m 'Apply reviewed Heatmap Audit batch'
+          git push origin "HEAD:refs/heads/$BRANCH"
+          git rev-parse HEAD
