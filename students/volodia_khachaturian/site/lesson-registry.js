@@ -1827,120 +1827,267 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-30",
-    "ktpRefs": [],
-    "href": "30.09.26.html",
-    "title": "Движение протяжённых тел и условие встречи",
-    "navTitle": "Протяжённые тела и встреча",
-    "navSubtitle": "относительная скорость, длины объектов, знаки скоростей и равенство координат",
-    "summary": "Движение протяжённых тел: относительное перемещение и относительная скорость при встречном и попутном движении, перевод единиц, задачи на поезд и протяжённый объект; встреча двух тел через уравнения координат, знаки проекций скоростей и условие x₁=x₂.",
-    "topics": [
-      "протяжённые тела",
-      "относительная скорость",
-      "уравнение координаты",
-      "условие встречи",
-      "знаки скорости"
-    ],
-    "outcomes": [
-      {
-        "label": "Перевод и согласование единиц",
-        "level": 2,
-        "competencyId": "measure_03",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Материальная точка и модель тела",
-        "level": 2,
-        "competencyId": "kin_01",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Уравнение координаты",
-        "level": 2,
-        "competencyId": "kin_12",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Знак проекции скорости",
-        "level": 2,
-        "competencyId": "kin_13",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Относительная скорость при встречном движении",
-        "level": 2,
-        "competencyId": "kin_15",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Относительная скорость при движении вдогонку",
-        "level": 2,
-        "competencyId": "kin_16",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Выбор формулы по условию задачи",
-        "level": 2,
-        "competencyId": "exam_02",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Проверка размерности",
-        "level": 1,
-        "competencyId": "exam_03",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Полное решение расчётной задачи",
-        "level": 1,
-        "competencyId": "exam_23",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Формула перед подстановкой",
-        "level": 2,
-        "competencyId": "exam_24",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Преобразование формул и уравнений",
-        "level": 2,
-        "competencyId": "exam_25",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Единицы и оформление результата",
-        "level": 2,
-        "competencyId": "exam_27",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Проверка физического смысла",
-        "level": 2,
-        "competencyId": "exam_28",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "30.09.26.html",
-      "pdf": "../pdf_docs/30.09.26.pdf",
-      "tex": "../tex_docs/30.09.26.tex",
-      "lab": "30.09.26-lab.html"
+  "date": "2026-09-30",
+  "ktpRefs": [],
+  "href": "30.09.26.html",
+  "title": "Движение протяжённых тел и условие встречи",
+  "navTitle": "Протяжённые тела и встреча",
+  "navSubtitle": "относительная скорость, длины объектов, знаки скоростей и равенство координат",
+  "summary": "Движение протяжённых тел: относительное перемещение и относительная скорость при встречном и попутном движении, перевод единиц, задачи на поезд и протяжённый объект; встреча двух тел через уравнения координат, знаки проекций скоростей и условие x₁=x₂.",
+  "topics": [
+    "протяжённые тела",
+    "относительная скорость",
+    "уравнение координаты",
+    "условие встречи",
+    "знаки скорости"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "measure_03",
+      "evidenceAnchor": "extended",
+      "relation": "touched",
+      "label": "Перевод единиц в СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_01",
+      "evidenceAnchor": "extended",
+      "relation": "touched",
+      "label": "Материальная точка и модель тела",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_02",
+      "evidenceAnchor": "meeting",
+      "relation": "touched",
+      "label": "Система отсчёта",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_03",
+      "evidenceAnchor": "relative",
+      "relation": "touched",
+      "label": "Относительность механического движения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_04",
+      "evidenceAnchor": "extended",
+      "relation": "touched",
+      "label": "Траектория, путь и перемещение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_05",
+      "evidenceAnchor": "meeting",
+      "relation": "touched",
+      "label": "Равномерное и неравномерное движение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_07",
+      "evidenceAnchor": "extended",
+      "relation": "touched",
+      "label": "Нахождение пути по скорости и времени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_08",
+      "evidenceAnchor": "extended",
+      "relation": "touched",
+      "label": "Нахождение времени по пути и скорости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_12",
+      "evidenceAnchor": "meeting",
+      "relation": "touched",
+      "label": "Уравнение координаты x = x₀ + vₓt",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_13",
+      "evidenceAnchor": "meeting",
+      "relation": "touched",
+      "label": "Проекция скорости и знак направления",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_14",
+      "evidenceAnchor": "relative",
+      "relation": "touched",
+      "label": "Сложение перемещений на прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_15",
+      "evidenceAnchor": "relative",
+      "relation": "touched",
+      "label": "Относительная скорость при встречном движении",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_16",
+      "evidenceAnchor": "relative",
+      "relation": "touched",
+      "label": "Относительная скорость при движении вдогонку",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_02",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Выбор формулы по условию задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_03",
+      "evidenceAnchor": "extended",
+      "relation": "touched",
+      "label": "Проверка размерности физической величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_23",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Запись полного решения расчётной задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_24",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Запись исходных формул перед подстановкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_25",
+      "evidenceAnchor": "meeting",
+      "relation": "touched",
+      "label": "Преобразование формул и выражение неизвестной величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_26",
+      "evidenceAnchor": "extended",
+      "relation": "touched",
+      "label": "Подстановка значений в единицах СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_27",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Округление результата и указание единицы измерения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_28",
+      "evidenceAnchor": "selfcheck",
+      "relation": "touched",
+      "label": "Проверка физического смысла полученного ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Перевод и согласование единиц",
+      "level": 2,
+      "competencyId": "measure_03",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Материальная точка и модель тела",
+      "level": 2,
+      "competencyId": "kin_01",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Уравнение координаты",
+      "level": 2,
+      "competencyId": "kin_12",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Знак проекции скорости",
+      "level": 2,
+      "competencyId": "kin_13",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Относительная скорость при встречном движении",
+      "level": 2,
+      "competencyId": "kin_15",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Относительная скорость при движении вдогонку",
+      "level": 2,
+      "competencyId": "kin_16",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Выбор формулы по условию задачи",
+      "level": 2,
+      "competencyId": "exam_02",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Проверка размерности",
+      "level": 1,
+      "competencyId": "exam_03",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Полное решение расчётной задачи",
+      "level": 1,
+      "competencyId": "exam_23",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Формула перед подстановкой",
+      "level": 2,
+      "competencyId": "exam_24",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Преобразование формул и уравнений",
+      "level": 2,
+      "competencyId": "exam_25",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Единицы и оформление результата",
+      "level": 2,
+      "competencyId": "exam_27",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Проверка физического смысла",
+      "level": 2,
+      "competencyId": "exam_28",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "30.09.26.html",
+    "pdf": "../pdf_docs/30.09.26.pdf",
+    "tex": "../tex_docs/30.09.26.tex",
+    "lab": "30.09.26-lab.html"
+  }
+},
   {
     "date": "2026-09-26",
     "ktpRefs": [],

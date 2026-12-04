@@ -1790,63 +1790,203 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-19",
-    "ktpRefs": [],
-    "href": "19.09.26.html",
-    "title": "Отношения величин, прямоугольник и математическая модель",
-    "navTitle": "Отношения и прямоугольник",
-    "navSubtitle": "отношение · общий x · периметр · площадь · модель",
-    "summary": "Перевод отношения сторон в записи a = mx и b = nx, составление уравнения по известному периметру, вычисление площади и проверка достаточности данных в текстовой задаче на движение.",
-    "topics": [
-      "отношение величин",
-      "общий множитель x",
-      "периметр и площадь",
-      "математическая модель"
-    ],
-    "outcomes": [
-      {
-        "label": "Понимание отношения двух величин",
-        "level": 2,
-        "competencyId": "percent_1",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Сокращение отношения",
-        "level": 2,
-        "competencyId": "percent_2",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Составление уравнения по условию задачи",
-        "level": 2,
-        "competencyId": "equations_12",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Выражение величин через одну переменную",
-        "level": 2,
-        "competencyId": "models_2",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Площадь прямоугольника по найденным сторонам",
-        "level": 2,
-        "competencyId": "geo_reason_2",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "19.09.26.html",
-      "pdf": "../pdf_docs/19.09.26.pdf",
-      "tex": "../tex_docs/19.09.26.tex",
-      "lab": "19.09.26-lab.html?mode=ratio"
+  "date": "2026-09-19",
+  "ktpRefs": [],
+  "href": "19.09.26.html",
+  "title": "Отношения величин, прямоугольник и математическая модель",
+  "navTitle": "Отношения и прямоугольник",
+  "navSubtitle": "отношение · общий x · периметр · площадь · модель",
+  "summary": "Перевод отношения сторон в записи a = mx и b = nx, составление уравнения по известному периметру, вычисление площади и проверка достаточности данных в текстовой задаче на движение.",
+  "topics": [
+    "отношение величин",
+    "общий множитель x",
+    "периметр и площадь",
+    "математическая модель"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "percent_1",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Понимать отношение двух величин",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "percent_2",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Сокращать отношение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_12",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Составлять уравнение по условию задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_2",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Выражать остальные величины через переменную",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_reason_2",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Вычислять площадь прямоугольника и квадрата",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_reason_1",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Вычислять периметр многоугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_6",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Приводить подобные слагаемые",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_9",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Выносить общий числовой множитель",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_1",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Понимать основание и показатель степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_5",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Делить обе части уравнения на ненулевой коэффициент",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_6",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Решать уравнение вида ax+b=0",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_1",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Выбирать неизвестную величину и вводить переменную",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_3",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Переводить текстовое условие в уравнение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_4",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Следить за единицами измерения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_5",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Записывать ответ с единицами",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_6",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Использовать связь скорость–время–расстояние",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_14",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Проверять физический смысл найденного значения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "systems_1",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Понимать линейное уравнение с двумя переменными",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "systems_5",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Понимать систему двух линейных уравнений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "systems_12",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Составлять систему по условию текстовой задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Понимание отношения двух величин",
+      "level": 2,
+      "competencyId": "percent_1",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Сокращение отношения",
+      "level": 2,
+      "competencyId": "percent_2",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Составление уравнения по условию задачи",
+      "level": 2,
+      "competencyId": "equations_12",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Выражение величин через одну переменную",
+      "level": 2,
+      "competencyId": "models_2",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Площадь прямоугольника по найденным сторонам",
+      "level": 2,
+      "competencyId": "geo_reason_2",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "19.09.26.html",
+    "pdf": "../pdf_docs/19.09.26.pdf",
+    "tex": "../tex_docs/19.09.26.tex",
+    "lab": "19.09.26-lab.html?mode=ratio"
+  }
+},
   {
     "date": "2026-09-16",
     "ktpRefs": [],
