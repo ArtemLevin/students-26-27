@@ -51,6 +51,10 @@ jobs:
           args=(--limit "$LIMIT" --sources --out audit-out)
           if [[ -n "$STUDENTS" ]]; then args+=(--students "$STUDENTS"); fi
           node scripts/heatmap-audit.mjs "${args[@]}"
+          # A separate frontier pack avoids repeatedly reviewing already recorded partial lessons.
+          next=(--limit "$LIMIT" --sources --new-only --out audit-out/frontier)
+          if [[ -n "$STUDENTS" ]]; then next+=(--students "$STUDENTS"); fi
+          node scripts/heatmap-audit.mjs "${next[@]}"
           git rev-parse HEAD > audit-out/base-sha.txt
           git rev-parse 'HEAD^{tree}' > audit-out/base-tree-sha.txt
       - name: Prepare reviewed patch
