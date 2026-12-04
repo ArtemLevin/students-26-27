@@ -3369,51 +3369,86 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-08-29",
-    "ktpRefs": [],
-    "href": "29.08.26.html",
-    "title": "Путь, перемещение и уравнение координаты",
-    "navTitle": "Уравнение координаты",
-    "navSubtitle": "путь, перемещение, скорость и знак направления",
-    "summary": "Путь и модуль перемещения, проекция скорости, уравнение x = x₀ + vₓt, чтение готовой формулы, движение на координатной плоскости и физическая проверка ответа.",
-    "topics": [
-      "путь и перемещение",
-      "x = x₀ + vₓt",
-      "знак скорости",
-      "проверка ответа"
-    ],
-    "outcomes": [
-      {
-        "label": "Путь и перемещение",
-        "level": 2,
-        "competencyId": "kin_04",
-        "tone": "process"
-      },
-      {
-        "label": "Уравнение координаты",
-        "level": 2,
-        "competencyId": "kin_12",
-        "tone": "process"
-      },
-      {
-        "label": "Знак проекции скорости",
-        "level": 2,
-        "competencyId": "kin_13",
-        "tone": "process"
-      },
-      {
-        "label": "Преобразование уравнений",
-        "level": 1,
-        "competencyId": "exam_25",
-        "tone": "process"
-      }
-    ],
-    "materials": {
-      "html": "29.08.26.html",
-      "pdf": "../pdf_docs/29.08.26.pdf",
-      "tex": "../tex_docs/29.08.26.tex"
+  "date": "2026-08-29",
+  "ktpRefs": [],
+  "href": "29.08.26.html",
+  "title": "Путь, перемещение и уравнение координаты",
+  "navTitle": "Уравнение координаты",
+  "navSubtitle": "путь, перемещение, скорость и знак направления",
+  "summary": "Путь и модуль перемещения, проекция скорости, уравнение x = x₀ + vₓt, чтение готовой формулы, движение на координатной плоскости и физическая проверка ответа.",
+  "topics": [
+    "путь и перемещение",
+    "x = x₀ + vₓt",
+    "знак скорости",
+    "проверка ответа"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "kin_04",
+      "evidenceAnchor": "path",
+      "relation": "touched",
+      "label": "Траектория, путь и перемещение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_12",
+      "evidenceAnchor": "equation",
+      "relation": "touched",
+      "label": "Уравнение координаты x = x₀ + vₓt",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_13",
+      "evidenceAnchor": "equation",
+      "relation": "touched",
+      "label": "Проекция скорости и знак направления",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_25",
+      "evidenceAnchor": "equation",
+      "relation": "touched",
+      "label": "Преобразование формул и выражение неизвестной величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_28",
+      "evidenceAnchor": "check",
+      "relation": "touched",
+      "label": "Проверка физического смысла полученного ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Путь и перемещение",
+      "level": 2,
+      "competencyId": "kin_04",
+      "tone": "process"
+    },
+    {
+      "label": "Уравнение координаты",
+      "level": 2,
+      "competencyId": "kin_12",
+      "tone": "process"
+    },
+    {
+      "label": "Знак проекции скорости",
+      "level": 2,
+      "competencyId": "kin_13",
+      "tone": "process"
+    },
+    {
+      "label": "Преобразование уравнений",
+      "level": 1,
+      "competencyId": "exam_25",
+      "tone": "process"
     }
-  },
+  ],
+  "materials": {
+    "html": "29.08.26.html",
+    "pdf": "../pdf_docs/29.08.26.pdf",
+    "tex": "../tex_docs/29.08.26.tex"
+  }
+},
   {
   "date": "2026-08-22",
   "ktpRefs": [],

@@ -46,6 +46,20 @@ export const LESSONS=[
       "competencyId": "expr_07",
       "evidenceAnchor": "foundation",
       "relation": "touched"
+    },
+    {
+      "competencyId": "eq_18",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Равносильность преобразований уравнений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_19",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Проверка посторонних корней",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -95,6 +109,20 @@ export const LESSONS=[
       "competencyId": "expr_07",
       "evidenceAnchor": "domain",
       "relation": "touched"
+    },
+    {
+      "competencyId": "calc_13",
+      "evidenceAnchor": "even-power",
+      "relation": "touched",
+      "label": "Модуль числа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_12",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Преобразование степенных выражений",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -147,6 +175,13 @@ export const LESSONS=[
       "competencyId": "calc_10",
       "evidenceAnchor": "types",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_09",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Показательные уравнения",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -195,6 +230,13 @@ export const LESSONS=[
       "competencyId": "eq_09",
       "evidenceAnchor": "decay",
       "relation": "touched"
+    },
+    {
+      "competencyId": "text_21",
+      "evidenceAnchor": "checks",
+      "relation": "touched",
+      "label": "Проверка физического смысла ответа",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -247,6 +289,13 @@ export const LESSONS=[
       "competencyId": "eq_09",
       "evidenceAnchor": "equations",
       "relation": "touched"
+    },
+    {
+      "competencyId": "expr_07",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Алгебраические дроби: ОДЗ",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {

@@ -516,6 +516,34 @@ export const LESSONS=[
       "competencyId": "rational_equations_09",
       "evidenceAnchor": "discriminant",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "sets_logic_04",
+      "evidenceAnchor": "intersection",
+      "relation": "touched",
+      "label": "Находить пересечение множеств",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_equations_14",
+      "evidenceAnchor": "intersection",
+      "relation": "touched",
+      "label": "Включать граничные точки и исключать точки ОДЗ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "sets_logic_03",
+      "evidenceAnchor": "module",
+      "relation": "touched",
+      "label": "Находить объединение множеств",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "irrational_02",
+      "evidenceAnchor": "radical",
+      "relation": "touched",
+      "label": "Изолировать радикал перед возведением в степень",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -576,6 +604,20 @@ export const LESSONS=[
       "competencyId": "functions_01",
       "evidenceAnchor": "method",
       "relation": "touched"
+    },
+    {
+      "competencyId": "real_numbers_21",
+      "evidenceAnchor": "efficiency",
+      "relation": "touched",
+      "label": "Применять проценты в многошаговых задачах",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_roots_03",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Находить арифметический корень натуральной степени",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -641,6 +683,13 @@ export const LESSONS=[
       "competencyId": "powers_roots_01",
       "evidenceAnchor": "physics",
       "relation": "touched"
+    },
+    {
+      "competencyId": "rational_equations_14",
+      "evidenceAnchor": "height",
+      "relation": "touched",
+      "label": "Включать граничные точки и исключать точки ОДЗ",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -711,6 +760,13 @@ export const LESSONS=[
       "competencyId": "functions_01",
       "evidenceAnchor": "translation",
       "relation": "touched"
+    },
+    {
+      "competencyId": "powers_roots_02",
+      "evidenceAnchor": "units",
+      "relation": "touched",
+      "label": "Работать с отрицательным показателем степени",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -966,6 +1022,13 @@ export const LESSONS=[
       "competencyId": "sets_logic_04",
       "evidenceAnchor": "intervals",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "rational_equations_14",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Включать граничные точки и исключать точки ОДЗ",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -975,57 +1038,66 @@ export const LESSONS=[
   }
 },
 {
-    "date": "2026-10-04",
-    "ktpRefs": [],
-    "href": "04.10.26.html",
-    "title": "Неравенства с модулем",
-    "navTitle": "Неравенства с модулем",
-    "summary": "Неравенства с модулем: система и совокупность, двойные и вложенные модули, замена t = |x| и контроль знака при преобразованиях.",
-    "topics": [
-      "неравенства с модулем",
-      "система и совокупность",
-      "вложенные модули",
-      "замена t = |x|"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "real_numbers_15",
-        "evidenceAnchor": "transitions",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "real_numbers_16",
-        "evidenceAnchor": "double",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "rational_equations_08",
-        "evidenceAnchor": "substitution",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "sets_logic_03",
-        "evidenceAnchor": "transitions",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "sets_logic_04",
-        "evidenceAnchor": "transitions",
-        "relation": "practiced"
-      }
-    ],
-    "materials": {
-      "html": "04.10.26.html",
-      "pdf": "../pdf_docs/04.10.26.pdf",
-      "tex": "../tex_docs/04.10.26.tex"
+  "date": "2026-10-04",
+  "ktpRefs": [],
+  "href": "04.10.26.html",
+  "title": "Неравенства с модулем",
+  "navTitle": "Неравенства с модулем",
+  "navSubtitle": "Неравенства с модулем: система и совокупность, двойные и вложенные модули, замена t = |x| и контроль знака при преобразованиях.",
+  "summary": "Неравенства с модулем: система и совокупность, двойные и вложенные модули, замена t = |x| и контроль знака при преобразованиях.",
+  "topics": [
+    "неравенства с модулем",
+    "система и совокупность",
+    "вложенные модули",
+    "замена t = |x|"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "real_numbers_15",
+      "evidenceAnchor": "transitions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "real_numbers_16",
+      "evidenceAnchor": "double",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "rational_equations_08",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "sets_logic_03",
+      "evidenceAnchor": "transitions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "sets_logic_04",
+      "evidenceAnchor": "transitions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "rational_equations_14",
+      "evidenceAnchor": "double",
+      "relation": "touched",
+      "label": "Включать граничные точки и исключать точки ОДЗ",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "04.10.26.html",
+    "pdf": "../pdf_docs/04.10.26.pdf",
+    "tex": "../tex_docs/04.10.26.tex"
+  }
+},
   {
   "date": "2026-09-29",
   "ktpRefs": [],
   "href": "29.09.26.html",
   "title": "Уравнения с модулем",
   "navTitle": "Уравнения с модулем",
+  "navSubtitle": "Уравнения с модулем: знак подмодульного выражения, равносильный переход и метод интервалов. Учебная страница Анны Трапезниковой.",
   "summary": "Уравнения с модулем: знак подмодульного выражения, равносильный переход и метод интервалов. Учебная страница Анны Трапезниковой.",
   "topics": [],
   "outcomes": [
@@ -1042,6 +1114,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Решать простейшие уравнения и неравенства с модулем · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "rational_equations_01",
+      "evidenceAnchor": "single",
+      "relation": "touched",
+      "label": "Различать равносильные уравнения и уравнения-следствия",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "sets_logic_03",
+      "evidenceAnchor": "many",
+      "relation": "touched",
+      "label": "Находить объединение множеств",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1057,6 +1143,7 @@ export const LESSONS=[
   "href": "27.09.26.html",
   "title": "Рациональные неравенства",
   "navTitle": "Рациональные неравенства",
+  "navSubtitle": "Рациональные неравенства: метод интервалов, кратность корней и нормализация. Учебная страница Анны Трапезниковой.",
   "summary": "Рациональные неравенства: метод интервалов, кратность корней и нормализация. Учебная страница Анны Трапезниковой.",
   "topics": [],
   "outcomes": [
@@ -1101,6 +1188,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Включать граничные точки и исключать точки ОДЗ · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "polynomials_01",
+      "evidenceAnchor": "normalize",
+      "relation": "touched",
+      "label": "Приводить многочлен к стандартному виду",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1115,6 +1209,7 @@ export const LESSONS=[
   "href": "08.09.26.html",
   "title": "Область определения функции и метод интервалов",
   "navTitle": "Область определения функции и метод интервалов",
+  "navSubtitle": "Интерактивное занятие Анны Трапезниковой: область определения функции и метод интервалов",
   "summary": "Интерактивное занятие Анны Трапезниковой: область определения функции и метод интервалов",
   "topics": [],
   "outcomes": [
@@ -1173,6 +1268,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Включать граничные точки и исключать точки ОДЗ · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "irrational_01",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Находить ОДЗ выражения с корнем чётной степени",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1270,6 +1372,7 @@ export const LESSONS=[
   "href": "01.09.26.html",
   "title": "Числа и периодические дроби",
   "navTitle": "Числа и периодические дроби",
+  "navSubtitle": "Интерактивное занятие Анны Трапезниковой по рациональным и иррациональным числам и периодическим дробям",
   "summary": "Интерактивное занятие Анны Трапезниковой по рациональным и иррациональным числам и периодическим дробям",
   "topics": [],
   "outcomes": [
@@ -1349,6 +1452,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Использовать включения N ⊂ Z ⊂ Q ⊂ R · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "real_numbers_01",
+      "evidenceAnchor": "sets",
+      "relation": "touched",
+      "label": "Распознавать натуральные, целые, рациональные и иррациональные числа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_roots_06",
+      "evidenceAnchor": "radicals",
+      "relation": "touched",
+      "label": "Выносить множитель из-под корня",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {

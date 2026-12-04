@@ -9,6 +9,7 @@ const site=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const page=fs.readFileSync(path.join(site,'11.11.26.html'),'utf8');
 const lab=fs.readFileSync(path.join(site,'11.11.26-lab.html'),'utf8');
 const index=fs.readFileSync(path.join(site,'index.html'),'utf8');
+const canonicalIds=new Set(JSON.parse(fs.readFileSync(path.join(site,'data/competency-catalog.json'),'utf8')).groups.flatMap(g=>g.items.map(x=>x.id)));
 const map=fs.readFileSync(path.join(site,'competency-map-data-assemble.js'),'utf8');
 const meta=JSON.parse(fs.readFileSync(path.join(site,'data/lessons/2026-11-11.lesson.json'),'utf8'));
 const intent=JSON.parse(fs.readFileSync(path.join(site,'data/publication-intents/2026-11-11.json'),'utf8'));
@@ -59,7 +60,19 @@ test('Source mathematics: ordered pairs, products, Bernoulli and intervals',()=>
 test('New canonical lesson metadata, evidence and dashboard links',()=>{
  assert.equal(meta.date,'2026-11-11');
  assert.equal(meta.materials.html,'11.11.26.html');
- assert.equal(meta.outcomes.length,intent.outcomes.length);
+ // Historical audit may append reviewed coverage without changing original publication evidence.
+  for(const expected of intent.outcomes.filter(x=>x.decision==='apply')){
+    const actual=meta.outcomes.find(x=>x.competencyId===expected.competencyId&&x.evidenceAnchor===expected.evidenceAnchor);
+    assert.ok(actual,expected.competencyId+' original evidence missing');
+    assert.equal(actual.relation,expected.relation);
+    assert.deepEqual(actual.masteryClaim,expected.masteryClaim);
+  }
+  const originalIds=new Set(intent.outcomes.filter(x=>x.decision==='apply').map(x=>x.competencyId));
+  for(const extra of meta.outcomes.filter(x=>!originalIds.has(x.competencyId))){
+    assert.equal(extra.relation,'touched');
+    assert.equal(extra.masteryClaim,null);
+    assert.ok(page.includes('id="'+extra.evidenceAnchor+'"'),extra.evidenceAnchor);
+  }
  assert.ok(meta.outcomes.every(x=>x.masteryClaim===null));
  assert.equal(intent.ktpMatches.length,0);
  assert.ok(index.includes('Последнее занятие · 11.11.26'));
@@ -69,6 +82,7 @@ test('New canonical lesson metadata, evidence and dashboard links',()=>{
  assert.ok(lab.includes('a+b===8'));
  for(const x of meta.outcomes){
   assert.ok(page.includes('id="'+x.evidenceAnchor+'"'),x.evidenceAnchor);
-  assert.ok(map.includes('"'+x.competencyId+'"'),x.competencyId);
+  if(originalIds.has(x.competencyId)) assert.ok(map.includes('"'+x.competencyId+'"'),x.competencyId);
+  else assert.ok(canonicalIds.has(x.competencyId),x.competencyId);
  }
 });
