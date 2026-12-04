@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {inventory,json,read,load,PROGRESS} from './inventory.mjs';
 import {applyBatch,planBatch,validateManifest} from './apply.mjs';
 import {validateStudentPackage} from '../student/contract.mjs';
@@ -79,4 +81,19 @@ test('zero additions can certify a reviewed lesson and later source edits reopen
   const date=m.lessons[0].date,stem=date.slice(8)+'.'+date.slice(5,7)+'.26';
   f.write(f.base+'tex_docs/'+stem+'.tex',quote+' Additional material');
   assert.equal(inventory(f.root).counts.stale,1);
+});
+
+test('Git export produces one exact write-set and rejects unrelated dirty files',t=>{
+  const f=fixture(t),git=(...args)=>execFileSync('git',args,{cwd:f.root,encoding:'utf8'}).trim();
+  git('init','-q');git('config','user.name','Audit Test');git('config','user.email','audit@example.invalid');git('add','.');git('commit','-qm','Fixture');
+  const baseCommit=git('rev-parse','HEAD'),baseTree=git('rev-parse','HEAD^{tree}');
+  const report=applyBatch(f.root,f.manifest(),{dryRun:false});
+  const reportFile=f.write('audit-out/application.json',report),out=path.join(f.root,'audit-out/write-set.json');
+  const script=fileURLToPath(new URL('../../scripts/heatmap-export.mjs',import.meta.url));
+  const run=()=>execFileSync(process.execPath,[script,'--report',reportFile,'--out',out],{cwd:f.root,encoding:'utf8',stdio:['ignore','pipe','pipe']});
+  run();const exported=load(out);
+  assert.equal(exported.baseCommitSha,baseCommit);assert.equal(exported.baseTreeSha,baseTree);
+  assert.deepEqual(exported.writes.map(w=>w.path).sort(),report.files);
+  assert.ok(exported.writes.every(w=>w.mode==='100644'&&w.type==='blob'&&w.content===read(path.join(f.root,w.path))));
+  fs.appendFileSync(f.mastery,'\n');assert.throws(run);
 });
