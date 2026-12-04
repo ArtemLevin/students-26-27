@@ -1,0 +1,285 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{russian.ldf}{\usepackage[russian]{babel}}{\usepackage{babel}\babelprovide[import,main]{russian}}
+\usepackage{amsmath,amssymb,geometry,microtype,xcolor,tikz,tkz-euclide,booktabs,tabularx,enumitem,fancyhdr,setspace,parskip}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\geometry{left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=16pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{aux}{HTML}{77848A}
+\color{textgray}
+\onehalfspacing
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small Параллелограмм и четырёхугольники}\fancyhead[R]{\small Тимофей Васильченко}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlist[enumerate]{label=\arabic*),leftmargin=*,itemsep=4pt,topsep=3pt}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\color{darkaccent}#1}\par\smallskip}
+\newcommand{\idea}[1]{\textcolor{darkaccent}{\textbf{Ключевая идея.}} #1}
+\newcommand{\example}[1]{\textbf{Пример.} #1}
+\newcommand{\warn}[1]{\textbf{Проверьте.} #1}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{15mm}
+{\huge Чек-лист\par}
+\vspace{9mm}
+{\LARGE\color{accent} Параллелограмм: биссектрисы,\\[2mm] теорема Вариньона и окружность\par}
+\vspace{15mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\large Тимофей Васильченко\par}
+\vspace{9mm}
+4 декабря 2026 г.\par
+\vspace{16mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Тимофея Васильченко\par}
+\vspace{17mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\topic{1. Биссектрисы и равнобедренные треугольники}
+Пусть $ABCD$ --- параллелограмм, $AB=a$, $BC=AD=b$. Противоположные стороны равны и параллельны; сумма соседних углов равна $180^\circ$.
+
+\idea{Биссектриса в сочетании с параллельными прямыми часто позволяет получить равные углы и затем равные стороны треугольника.}
+
+Пусть $b>a$, биссектриса угла $DAB$ пересекает $BC$ в точке $T$. Тогда $\angle BAT=\angle TAD$ по определению биссектрисы, а $\angle TAD=\angle ATB$ по параллельности $AD$ и $BC$. Следовательно, $\angle BAT=\angle ATB$ и $AB=BT=a$.
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}\tkzDefPoint(2,0){B}
+\tkzDefPoint(3,5.19615){D}\tkzDefPoint(5,5.19615){C}
+\tkzDefPoint(3,1.73205){T}\tkzDefPoint(9,5.19615){M}\tkzDefPoint(-1,5.19615){N}
+\tkzDrawPolygon[line width=.9pt](A,B,C,D)
+\tkzDrawSegments[dashed,color=aux](N,D C,M)
+\tkzDrawSegments[color=accent,line width=1pt](A,M B,N)
+\tkzDrawPoints(A,B,C,D,T,M,N)
+\tkzLabelPoints[below](A,B)\tkzLabelPoints[above](N,D,C,M)\tkzLabelPoints[right](T)
+\end{tikzpicture}
+
+{\small Биссектрисы выходят на продолжения стороны $CD$ при $b=3a$.}
+\end{center}
+Если $M$ --- пересечение луча $AT$ с прямой $CD$, то $\triangle ABT\sim\triangle MCT$ по двум углам: углы при $T$ вертикальные, $AB\parallel MC$. Поэтому
+\[
+ \frac{AB}{MC}=\frac{BT}{CT}=\frac{a}{b-a},\qquad MC=b-a.
+\]
+Аналогично для биссектрисы из $B$, пересекающей прямую $CD$ в $N$, получаем $DN=b-a$.
+\warn{Этот чертёж и указанное подобие соответствуют случаю $b>a$. При другом отношении сторон положение точек меняется.}
+\clearpage
+\topic{2. Как найти отрезки на прямой $CD$}
+Пусть $M$ и $N$ --- точки пересечения внутренних биссектрис углов $A$ и $B$ с прямой $CD$ соответственно. Благодаря $AB\parallel CD$ имеем $\angle DAM=\angle AMD$, а также $\angle CBN=\angle BNC$. Значит, $\triangle ADM$ и $\triangle BCN$ равнобедренные:
+\[
+ DM=AD=b,\qquad CN=BC=b.
+\]
+Отсчитывая расстояния вдоль прямой $DC$ от точки $D$ в сторону $C$, получаем для $M$ число $b$, для $N$ число $a-b$. Поэтому во всех случаях
+\[
+ MN=|2b-a|.
+\]
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule Условие & Положение точек & Длина $MN$\\\midrule
+$b>a$ & $N,D,C,M$ & $2b-a$\\
+$b=a$ & $N=D$, $M=C$ & $a$\\
+$a/2<b<a$ & $D,N,M,C$ & $2b-a$\\
+$b=a/2$ & $M=N$ & $0$\\
+$0<b<a/2$ & $D,M,N,C$ & $a-2b$\\\bottomrule
+\end{tabularx}
+\end{center}
+\example{В параллелограмме $BC=3AB$, $MN=35$. Найдите стороны, $MC$ и $DN$.}
+
+Положим $AB=x$, тогда $BC=3x$. Точки идут в порядке $N,D,C,M$, следовательно,
+\[
+ MC=DN=2x,\quad MN=2x+x+2x=35.
+\]
+Отсюда $5x=35$, $x=7$. Ответ: $AB=CD=7$, $BC=AD=21$, $MC=DN=14$.
+
+\example{Если $AB=20$, $BC=7$, то $DM=CN=7$, точки идут в порядке $D,M,N,C$ и $MN=20-14=6$.}
+
+\topic{3. Угол между соседними биссектрисами}
+Если $Q$ --- точка пересечения прямых биссектрис, то половины соседних углов в сумме дают $90^\circ$. В треугольнике $ABQ$:
+\[
+ \angle AQB=180^\circ-\tfrac12(\angle A+\angle B)=90^\circ.
+\]
+Соседние внутренние биссектрисы параллелограмма перпендикулярны независимо от отношения его сторон.
+\clearpage
+\topic{4. Теорема Вариньона}
+Пусть $M,T,K,J$ --- середины сторон $AB,BC,CD,DA$ выпуклого четырёхугольника $ABCD$ соответственно. Тогда $MTKJ$ --- параллелограмм.
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\tkzDefPoint(0,0){A}\tkzDefPoint(.8,3.8){B}\tkzDefPoint(6,3){C}\tkzDefPoint(4.5,-.4){D}
+\tkzDefMidPoint(A,B)\tkzGetPoint{M}\tkzDefMidPoint(B,C)\tkzGetPoint{T}
+\tkzDefMidPoint(C,D)\tkzGetPoint{K}\tkzDefMidPoint(D,A)\tkzGetPoint{J}
+\tkzDrawPolygon[line width=.8pt](A,B,C,D)
+\tkzDrawSegments[dashed,color=aux](A,C B,D)
+\tkzDrawPolygon[color=accent,line width=1.2pt](M,T,K,J)
+\tkzDrawPoints(A,B,C,D,M,T,K,J)
+\tkzLabelPoints[left](A,B,M)\tkzLabelPoints[right](C,K,D)\tkzLabelPoints[above](T)\tkzLabelPoints[below](J)
+\end{tikzpicture}
+\end{center}
+\textbf{Доказательство.} Проведём диагональ $BD$. В треугольниках $ABD$ и $BCD$ отрезки $MJ$ и $TK$ являются средними линиями, поэтому
+\[
+ MJ=TK=\frac{BD}{2},\qquad MJ\parallel BD,\quad TK\parallel BD.
+\]
+Две противоположные стороны $MTKJ$ равны и параллельны. По признаку параллелограмма получаем требуемое. Аналогично, проводя $AC$, устанавливаем:
+\[
+ MT=JK=\frac{AC}{2},\qquad MT\parallel JK\parallel AC.
+\]
+\topic{5. Периметр и специальные случаи}
+\[P_{MTKJ}=AC+BD.\]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Если $AC=BD$, то $MTKJ$ --- ромб.
+\item Если $AC\perp BD$, то $MTKJ$ --- прямоугольник.
+\item Если оба условия выполнены, $MTKJ$ --- квадрат.
+\end{itemize}
+Обратные утверждения также верны: равные соседние стороны внутреннего параллелограмма означают равные диагонали исходной фигуры, а прямой угол --- перпендикулярность этих диагоналей.
+\clearpage
+\topic{6. Площади двух четырёхугольников}
+Для выпуклого четырёхугольника с диагоналями $AC$, $BD$ и углом $\alpha$ между ними:
+\[
+ S_{ABCD}=\frac12 AC\cdot BD\cdot\sin\alpha.
+\]
+Формула следует из сложения площадей четырёх треугольников с общей вершиной в точке пересечения диагоналей. Синусы смежных углов равны.
+
+Для параллелограмма площадь равна произведению соседних сторон на синус угла между ними. По теореме Вариньона соседние стороны $JK$ и $KT$ параллельны диагоналям исходного четырёхугольника. Поэтому синус соответствующего угла равен $\sin\alpha$:
+\begin{align*}
+ S_{MTKJ}&=JK\cdot KT\cdot\sin\alpha\\
+ &=\frac{AC}{2}\cdot\frac{BD}{2}\cdot\sin\alpha\\
+ &=\frac14 AC\cdot BD\cdot\sin\alpha.
+\end{align*}
+Сопоставим площади:
+\[
+ \boxed{S_{MTKJ}=\frac12S_{ABCD}}.
+\]
+\example{Диагонали выпуклого четырёхугольника равны $10$ и $16$, угол между ними $30^\circ$.}
+\[
+ S_{ABCD}=\tfrac12\cdot10\cdot16\cdot\tfrac12=40,
+ \qquad S_{MTKJ}=20.
+\]
+Периметр внутреннего параллелограмма равен $10+16=26$.
+
+\topic{7. Как использовать диагонали внутреннего параллелограмма}
+Если $MK\perp TJ$, то уже доказанный параллелограмм $MTKJ$ является ромбом. Следовательно, $MT=TK$, откуда
+\[
+ \frac{AC}{2}=\frac{BD}{2}\quad\Longrightarrow\quad AC=BD.
+\]
+\warn{Перпендикулярность диагоналей $MK$ и $TJ$ внутренней фигуры и перпендикулярность диагоналей $AC$ и $BD$ исходной фигуры --- разные условия. Следите за буквами. На экзамене обоснуйте теорему Вариньона через средние линии.}
+\clearpage
+\topic{8. Параллелограмм и окружность}
+Окружность с диаметром $AD$ проходит через вершину $B$ и середину $J$ стороны $BC$ параллелограмма $ABCD$. Найдём его углы.
+\begin{center}
+\begin{tikzpicture}[scale=1.12]
+\tkzDefPoint(0,0){A}\tkzDefPoint(4,0){D}\tkzDefPoint(1,1.73205){B}\tkzDefPoint(5,1.73205){C}
+\tkzDefMidPoint(A,D)\tkzGetPoint{O}\tkzDefMidPoint(B,C)\tkzGetPoint{J}
+\tkzDrawCircle[color=aux,line width=.7pt](O,A)
+\tkzDrawPolygon[line width=.9pt](A,B,C,D)
+\tkzDrawSegments[color=accent,line width=1.1pt](O,B O,J)
+\tkzDrawPoints(A,B,C,D,O,J)
+\tkzLabelPoints[below](A,D,O)\tkzLabelPoints[above](B,J,C)
+\end{tikzpicture}
+\end{center}
+Пусть $r$ --- радиус окружности. Центр $O$ является серединой $AD$. Поскольку $AD=BC=2r$, имеем
+\[
+ AO=OB=OJ=r,\qquad BJ=\frac{BC}{2}=r.
+\]
+Значит, $\triangle BOJ$ равносторонний, $\angle OBJ=60^\circ$.
+
+Из $AD\parallel BC$ следует $\angle AOB=\angle OBJ=60^\circ$ (накрест лежащие углы). Треугольник $AOB$ равнобедренный с $AO=OB$, поэтому его углы при основании равны по $60^\circ$. Он тоже равносторонний. В частности, $AB=r$ и $\angle BAD=60^\circ$.
+\[
+ \angle A=\angle C=60^\circ,\qquad
+ \angle B=\angle D=120^\circ.
+\]
+Отрезок $BO$ делит угол $ABC$ пополам. Дополнительный полезный факт: $\angle ABD=\angle AJD=90^\circ$, поскольку эти вписанные углы опираются на диаметр $AD$.
+
+\idea{В задачах с окружностью сначала отметьте центр, радиусы и диаметр, затем ищите равнобедренные, равносторонние и прямоугольные треугольники.}
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+{\Large\color{darkaccent} Алгоритм: выбор дополнительного построения\par}
+\vspace{9mm}
+\begin{tikzpicture}[node distance=8mm and 7mm, every node/.style={font=\small,align=center},
+ action/.style={draw=accent,rounded corners=3pt,inner sep=6pt,text width=5.8cm,minimum height=12mm},
+ decision/.style={diamond,draw=accent,aspect=2.3,text width=3.0cm,inner sep=1pt},
+ term/.style={ellipse,draw=accent,inner sep=6pt},flow/.style={-{Stealth[length=2.4mm]},thick,draw=aux}]
+\node[term] (start) {Условие и чертёж};
+\node[decision,below=of start] (circ) {Есть окружность?};
+\node[action,right=10mm of circ,text width=4.3cm] (r) {Отметьте центр, радиусы, диаметр. Ищите треугольники.};
+\node[decision,below=of circ] (mid) {Даны середины сторон?};
+\node[action,right=10mm of mid,text width=4.3cm] (diag) {Проведите диагонали. Используйте средние линии.};
+\node[decision,below=of mid] (bis) {Дана биссектриса?};
+\node[action,right=10mm of bis,text width=4.3cm] (ang) {Используйте параллельность, равные углы и подобие.};
+\node[action,below=of bis] (other) {Ищите треугольники и подходящие признаки.};
+\node[action,below=of other] (calc) {Докажите нужные свойства. Запишите равенства и найдите неизвестные.};
+\node[term,below=of calc] (end) {Проверка и ответ};
+\draw[flow] (start)--(circ);
+\draw[flow] (circ)--node[above]{да}(r);
+\draw[flow] (circ)--node[left]{нет}(mid);
+\draw[flow] (mid)--node[above]{да}(diag);
+\draw[flow] (mid)--node[left]{нет}(bis);
+\draw[flow] (bis)--node[above]{да}(ang);
+\draw[flow] (bis)--node[left]{нет}(other);
+\draw[flow] (other)--(calc);\draw[flow] (calc)--(end);
+\coordinate (join) at ([xshift=5mm]r.east);
+\draw[flow] (r.east)--(join)|-(calc.east);
+\draw[thick,draw=aux] (diag.east)--(diag.east -| join);\fill[aux] (diag.east -| join) circle[radius=1.3pt];
+\draw[thick,draw=aux] (ang.east)--(ang.east -| join);\fill[aux] (ang.east -| join) circle[radius=1.3pt];
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{Тренировочный блок}
+Выполняйте чертежи с обозначениями. Обосновывайте равенство углов, подобие и признаки фигур. В задачах 2--4 $M,N$ --- пересечения внутренних биссектрис углов $A,B$ параллелограмма $ABCD$ с прямой $CD$ соответственно.
+\textbf{Средний уровень}
+\begin{enumerate}
+\item В параллелограмме $\angle A=110^\circ$. Найдите половины углов $A$ и $B$ и угол между их биссектрисами.
+\item $AB=6$, $BC=10$. Найдите $MC$, $DN$ и $MN$.
+\item $BC=3AB$, $MN=45$. Найдите стороны параллелограмма, $MC$ и $DN$.
+\item $AB=4BC$, $MN=10$. Найдите $AB$, $BC$, $DM$, $NC$.
+\end{enumerate}
+\textbf{Уровень выше среднего}
+
+В задачах 5--8 $M,T,K,J$ --- середины сторон $AB,BC,CD,DA$ выпуклого четырёхугольника $ABCD$ соответственно. Обоснуйте применение теоремы Вариньона.
+\begin{enumerate}[resume]
+\item $AC=18$, $BD=24$. Найдите стороны и периметр $MTKJ$.
+\item $AC=12$, $BD=20$, угол между диагоналями $30^\circ$. Найдите площади $ABCD$ и $MTKJ$.
+\item Диагонали $MK$ и $TJ$ перпендикулярны, периметр $MTKJ$ равен $36$. Найдите $AC$ и $BD$.
+\item $MTKJ$ --- прямоугольник, $MT=5$, $TK=7$. Найдите длины $AC$, $BD$, угол между ними и площадь $ABCD$.
+\end{enumerate}
+\textbf{Сложный уровень}
+
+В задачах 9--10 окружность с диаметром $AD$ параллелограмма $ABCD$ проходит через $B$ и середину $J$ стороны $BC$. $O$ --- центр окружности.
+\begin{enumerate}[resume]
+\item $AD=16$. Найдите $BJ$, $OB$, $AB$, $\angle A$ и $\angle B$.
+\item Радиус окружности равен $6$. Докажите, что $BO$ --- биссектриса угла $ABC$. Найдите периметр и площадь параллелограмма.
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}rX@{}}
+\toprule № & Ответ\\\midrule
+1 & $55^\circ$, $35^\circ$; $90^\circ$.\\
+2 & $MC=DN=4$, $MN=14$.\\
+3 & $AB=CD=9$, $BC=AD=27$, $MC=DN=18$.\\
+4 & $AB=20$, $BC=5$, $DM=NC=5$.\\
+5 & $MT=KJ=9$, $TK=JM=12$; $P=42$.\\
+6 & $S_{ABCD}=60$, $S_{MTKJ}=30$.\\
+7 & $AC=BD=18$.\\
+8 & $AC=10$, $BD=14$; $90^\circ$; $S_{ABCD}=70$.\\
+9 & $BJ=OB=AB=8$; $\angle A=60^\circ$, $\angle B=120^\circ$.\\
+10 & $\angle ABO=\angle OBC=60^\circ$; $P=36$, $S=36\sqrt3$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\topic{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{.35\linewidth}X@{}}
+\toprule Сигнал в условии & Полезное действие\\\midrule
+Биссектриса и параллельные стороны & Найдите равные углы, затем равные стороны.\\
+Середины сторон & Проведите диагонали; используйте средние линии.\\
+Площадь четырёхугольника & Выразите через диагонали и синус угла между ними.\\
+Окружность и диаметр & Отметьте центр и радиусы; найдите прямые углы и равнобедренные треугольники.\\
+\bottomrule
+\end{tabularx}
+\end{document}
