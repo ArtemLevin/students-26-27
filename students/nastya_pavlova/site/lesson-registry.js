@@ -219,6 +219,13 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Комбинации нескольких условий",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_11",
+      "evidenceAnchor": "groups",
+      "relation": "touched",
+      "label": "Выбор без возвращения",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -455,6 +462,27 @@ export const LESSONS=[
       "evidenceAnchor": "mixtures",
       "relation": "touched",
       "label": "Концентрация раствора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "func_18",
+      "evidenceAnchor": "linear",
+      "relation": "touched",
+      "label": "Восстановление формулы по характерным точкам",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_20",
+      "evidenceAnchor": "linear",
+      "relation": "touched",
+      "label": "Система двух уравнений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "func_17",
+      "evidenceAnchor": "linear",
+      "relation": "touched",
+      "label": "Пересечение графиков и число решений",
       "practiceDisposition": "manual"
     }
   ],
@@ -710,6 +738,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Проверка ставки по условиям",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "fin_09",
+      "evidenceAnchor": "differential",
+      "relation": "touched",
+      "label": "Платёж как сумма процентов и погашения долга",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "fin_11",
+      "evidenceAnchor": "differential",
+      "relation": "touched",
+      "label": "Таблица движения долга",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -784,6 +826,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Проверка нулевого остатка и единиц ответа",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_02",
+      "evidenceAnchor": "formula",
+      "relation": "touched",
+      "label": "Нулевая степень",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -958,6 +1007,13 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Ограничения на величину платежа",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "fin_10",
+      "evidenceAnchor": "scheme",
+      "relation": "touched",
+      "label": "Проценты на текущий остаток",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1025,6 +1081,27 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Платёж, проценты и погашение долга",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "fin_14",
+      "evidenceAnchor": "overpay",
+      "relation": "touched",
+      "label": "Сумма всех выплат",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "fin_15",
+      "evidenceAnchor": "overpay",
+      "relation": "touched",
+      "label": "Переплата по кредиту",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "fin_10",
+      "evidenceAnchor": "credit",
+      "relation": "touched",
+      "label": "Проценты на текущий остаток",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1091,6 +1168,13 @@ export const LESSONS=[
       "evidenceAnchor": "growth",
       "relation": "practiced",
       "label": "Последовательные процентные изменения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "app_07",
+      "evidenceAnchor": "formula",
+      "relation": "touched",
+      "label": "Изменение величины на несколько процентов",
       "practiceDisposition": "manual"
     }
   ],
@@ -1159,6 +1243,13 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Разбавление раствора",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_01",
+      "evidenceAnchor": "inverse",
+      "relation": "touched",
+      "label": "Линейное уравнение",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1168,70 +1259,84 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-10-12",
-    "ktpRefs": [],
-    "href": "12.10.26.html",
-    "title": "Растворы, смеси и сплавы",
-    "navTitle": "Растворы, смеси и сплавы",
-    "navSubtitle": "Урок по задачам на растворы, смеси и сплавы: массовая доля, баланс масс при смешивании и разбавлении, равные порции, системы для сплавов, сохранение сухого вещества при высушивании и два эксперимента с общей исходной смесью.",
-    "summary": "Урок по задачам на растворы, смеси и сплавы: массовая доля, баланс масс при смешивании и разбавлении, равные порции, системы для сплавов, сохранение сухого вещества при высушивании и два эксперимента с общей исходной смесью.",
-    "topics": [
-      "Массовая доля и концентрация",
-      "Смешивание и разбавление растворов",
-      "Сплавы и сохранение массы вещества",
-      "Высушивание и сухое вещество",
-      "Системы уравнений для двух опытов"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "text_13",
-        "evidenceAnchor": "mixing",
-        "relation": "practiced",
-        "label": "Смеси и сплавы",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "text_14",
-        "evidenceAnchor": "base",
-        "relation": "practiced",
-        "label": "Концентрация вещества",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "text_15",
-        "evidenceAnchor": "water",
-        "relation": "practiced",
-        "label": "Разбавление раствора",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "text_20",
-        "evidenceAnchor": "alloys",
-        "relation": "practiced",
-        "label": "Уравнение по условию о сплавах",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "eq_20",
-        "evidenceAnchor": "double",
-        "relation": "practiced",
-        "label": "Система уравнений по двум опытам",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "text_16",
-        "evidenceAnchor": "drying",
-        "relation": "touched",
-        "label": "Проценты при высушивании",
-        "practiceDisposition": "none"
-      }
-    ],
-    "materials": {
-      "html": "12.10.26.html",
-      "pdf": "../pdf_docs/12.10.26.pdf",
-      "tex": "../tex_docs/12.10.26.tex"
+  "date": "2026-10-12",
+  "ktpRefs": [],
+  "href": "12.10.26.html",
+  "title": "Растворы, смеси и сплавы",
+  "navTitle": "Растворы, смеси и сплавы",
+  "navSubtitle": "Урок по задачам на растворы, смеси и сплавы: массовая доля, баланс масс при смешивании и разбавлении, равные порции, системы для сплавов, сохранение сухого вещества при высушивании и два эксперимента с общей исходной смесью.",
+  "summary": "Урок по задачам на растворы, смеси и сплавы: массовая доля, баланс масс при смешивании и разбавлении, равные порции, системы для сплавов, сохранение сухого вещества при высушивании и два эксперимента с общей исходной смесью.",
+  "topics": [
+    "Массовая доля и концентрация",
+    "Смешивание и разбавление растворов",
+    "Сплавы и сохранение массы вещества",
+    "Высушивание и сухое вещество",
+    "Системы уравнений для двух опытов"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "text_13",
+      "evidenceAnchor": "mixing",
+      "relation": "practiced",
+      "label": "Смеси и сплавы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "text_14",
+      "evidenceAnchor": "base",
+      "relation": "practiced",
+      "label": "Концентрация вещества",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "text_15",
+      "evidenceAnchor": "water",
+      "relation": "practiced",
+      "label": "Разбавление раствора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "text_20",
+      "evidenceAnchor": "alloys",
+      "relation": "practiced",
+      "label": "Уравнение по условию о сплавах",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_20",
+      "evidenceAnchor": "double",
+      "relation": "practiced",
+      "label": "Система уравнений по двум опытам",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "text_16",
+      "evidenceAnchor": "drying",
+      "relation": "touched",
+      "label": "Проценты при высушивании",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "app_06",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Процент от величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "text_22",
+      "evidenceAnchor": "mixing",
+      "relation": "touched",
+      "label": "Проверка ответа по смыслу задачи",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "12.10.26.html",
+    "pdf": "../pdf_docs/12.10.26.pdf",
+    "tex": "../tex_docs/12.10.26.tex"
+  }
+},
   {
   "date": "2026-10-08",
   "ktpRefs": [],
@@ -1302,6 +1407,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Изменение состава бригады и этапы работы",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_21",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Отбор корней по ОДЗ",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1317,6 +1429,7 @@ export const LESSONS=[
   "href": "05.10.26.html",
   "title": "Задачи на производительность",
   "navTitle": "Задачи на производительность",
+  "navSubtitle": "Занятие Анастасии Павловой: совместная работа, производительность и время, трубы, бригады и попарные условия",
   "summary": "Занятие Анастасии Павловой: совместная работа, производительность и время, трубы, бригады и попарные условия",
   "topics": [],
   "outcomes": [
@@ -1368,6 +1481,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Проверка ответа по смыслу задачи · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_21",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Отбор корней по ОДЗ",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1383,6 +1503,7 @@ export const LESSONS=[
   "href": "28.09.26.html",
   "title": "Круг, вода и средняя скорость",
   "navTitle": "Круг, вода и средняя скорость",
+  "navSubtitle": "Занятие Анастасии Павловой: движение по круговой трассе, движение по воде и средняя скорость",
   "summary": "Занятие Анастасии Павловой: движение по круговой трассе, движение по воде и средняя скорость",
   "topics": [],
   "outcomes": [
@@ -1420,6 +1541,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Перевод единиц измерения · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_20",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Составление уравнения по условию",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1435,6 +1563,7 @@ export const LESSONS=[
   "href": "24.09.26.html",
   "title": "Движение: от текста к уравнению",
   "navTitle": "Движение: от текста к уравнению",
+  "navSubtitle": "Интерактивное занятие Анастасии Павловой: текстовые задачи на движение, таблица v–t–S, встречное движение, догонка, неодновременный старт и разворот",
   "summary": "Интерактивное занятие Анастасии Павловой: текстовые задачи на движение, таблица v–t–S, встречное движение, догонка, неодновременный старт и разворот",
   "topics": [],
   "outcomes": [
@@ -1472,6 +1601,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Проверка ответа по смыслу задачи · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "app_03",
+      "evidenceAnchor": "turnaround",
+      "relation": "touched",
+      "label": "Перевод единиц измерения",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1487,6 +1623,7 @@ export const LESSONS=[
   "href": "21.09.26.html",
   "title": "Векторы на координатной плоскости",
   "navTitle": "Векторы на координатной плоскости",
+  "navSubtitle": "Интерактивное занятие Анастасии Павловой: координаты и длина вектора, действия с векторами, скалярное произведение и косинус угла",
   "summary": "Интерактивное занятие Анастасии Павловой: координаты и длина вектора, действия с векторами, скалярное произведение и косинус угла",
   "topics": [],
   "outcomes": [
@@ -1545,6 +1682,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Перпендикулярность векторов · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "pl_05",
+      "evidenceAnchor": "length",
+      "relation": "touched",
+      "label": "Теорема Пифагора",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1560,6 +1704,7 @@ export const LESSONS=[
   "href": "17.09.26.html",
   "title": "Графики функций: узловые точки и пересечения",
   "navTitle": "Графики функций: узловые точки и пересечения",
+  "navSubtitle": "Интерактивное занятие Анастасии Павловой: узловые точки, восстановление формул функций и точки пересечения графиков",
   "summary": "Интерактивное занятие Анастасии Павловой: узловые точки, восстановление формул функций и точки пересечения графиков",
   "topics": [],
   "outcomes": [
@@ -1611,6 +1756,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Система двух уравнений · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "app_01",
+      "evidenceAnchor": "linear-example",
+      "relation": "touched",
+      "label": "Подстановка в готовую формулу",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1626,6 +1778,7 @@ export const LESSONS=[
   "href": "14.09.26.html",
   "title": "Графики показательных функций",
   "navTitle": "Графики показательных функций",
+  "navSubtitle": "Интерактивное занятие Анастасии Павловой: графики показательных функций, узловые точки и восстановление формулы",
   "summary": "Интерактивное занятие Анастасии Павловой: графики показательных функций, узловые точки и восстановление формулы",
   "topics": [],
   "outcomes": [
@@ -1670,6 +1823,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Корень как степень с дробным показателем · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "dg_04",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Промежутки возрастания и убывания",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1685,6 +1845,7 @@ export const LESSONS=[
   "href": "10.09.26.html",
   "title": "Прикладные задачи со степенями",
   "navTitle": "Прикладные задачи со степенями",
+  "navSubtitle": "Анастасия Павлова — прикладные задачи со степенями, занятие 10.09.26",
   "summary": "Анастасия Павлова — прикладные задачи со степенями, занятие 10.09.26",
   "topics": [],
   "outcomes": [
@@ -1736,6 +1897,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Степень степени · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "func_06",
+      "evidenceAnchor": "decay",
+      "relation": "touched",
+      "label": "Показательная функция",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
