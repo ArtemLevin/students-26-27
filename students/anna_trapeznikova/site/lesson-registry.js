@@ -84,6 +84,21 @@ export const LESSONS=[
       "competencyId": "sections_12",
       "evidenceAnchor": "triangle",
       "relation": "touched"
+    },
+    {
+      "competencyId": "stereo_axioms_02",
+      "evidenceAnchor": "parallel",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "stereo_axioms_08",
+      "evidenceAnchor": "parallel",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "parallelism_02",
+      "evidenceAnchor": "parallel",
+      "relation": "touched"
     }
   ],
   "materials": {
@@ -1063,21 +1078,87 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-06",
-    "ktpRefs": [],
-    "href": "06.09.26.html",
-    "title": "Планиметрия: треугольник, окружность, хорды и теорема Птолемея",
-    "navTitle": "Планиметрия: треугольник, окружность, хорды и теорема Птолемея",
-    "summary": "Интерактивное занятие Анны Трапезниковой: прямоугольный треугольник, окружность, хорды, вписанная трапеция и теорема Птолемея",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "06.09.26.html",
-      "pdf": "../pdf_docs/06.09.26.pdf",
-      "tex": "../tex_docs/06.09.26.tex",
-      "lab": "06.09.26-lab.html"
+  "date": "2026-09-06",
+  "ktpRefs": [],
+  "href": "06.09.26.html",
+  "title": "Планиметрия: треугольник, окружность, хорды и теорема Птолемея",
+  "navTitle": "Планиметрия: треугольник, окружность, хорды и теорема Птолемея",
+  "summary": "Интерактивное занятие Анны Трапезниковой: прямоугольный треугольник, окружность, хорды, вписанная трапеция и теорема Птолемея",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "planimetry_circle_01",
+      "evidenceAnchor": "triangle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "planimetry_circle_02",
+      "evidenceAnchor": "triangle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "planimetry_circle_03",
+      "evidenceAnchor": "triangle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "planimetry_circle_04",
+      "evidenceAnchor": "circle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "planimetry_circle_05",
+      "evidenceAnchor": "circle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "planimetry_circle_06",
+      "evidenceAnchor": "circle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "planimetry_circle_07",
+      "evidenceAnchor": "circle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "planimetry_circle_08",
+      "evidenceAnchor": "chords",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "planimetry_circle_09",
+      "evidenceAnchor": "chords",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "planimetry_circle_10",
+      "evidenceAnchor": "chords",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "planimetry_circle_11",
+      "evidenceAnchor": "chords",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "planimetry_circle_12",
+      "evidenceAnchor": "ptolemy",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "planimetry_circle_13",
+      "evidenceAnchor": "ptolemy",
+      "relation": "touched"
     }
-  },
+  ],
+  "materials": {
+    "html": "06.09.26.html",
+    "pdf": "../pdf_docs/06.09.26.pdf",
+    "tex": "../tex_docs/06.09.26.tex",
+    "lab": "06.09.26-lab.html"
+  }
+},
   {
   "date": "2026-09-01",
   "ktpRefs": [],
