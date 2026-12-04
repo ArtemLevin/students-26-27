@@ -218,7 +218,8 @@ test('11.10.26 lesson and laboratory integrate with canonical publication and or
   assert.equal(metadata.date,'2026-10-11');
   assert.equal(intent.lessonDate,metadata.date);
   assert.equal(intent.ktpMatches.filter(x=>x.decision==='apply').length,3);
-  assert.equal(metadata.outcomes.length,5);
+  assert.deepEqual(metadata.outcomes.map(x=>[x.competencyId,x.evidenceAnchor,x.relation,x.masteryClaim]),intent.outcomes.filter(x=>x.decision==='apply').map(x=>[x.competencyId,x.evidenceAnchor,x.relation,x.masteryClaim]));
+  assert.deepEqual(metadata.outcomes.slice(0,5).map(x=>x.competencyId),["func_13","func_17","eq_09","calc_09","expr_15"],'original published evidence is preserved');
   for(const outcome of metadata.outcomes){
     assert.match(lesson,new RegExp('\\bid="'+outcome.evidenceAnchor+'"'),'evidence anchor');
     assert.equal(outcome.masteryClaim,null,'no ungrounded mastery promotion');
@@ -299,7 +300,8 @@ test('16.10.26 lesson has the reviewed source exercises and publication anchors'
   const intent=readJson('data/lessons/2026-10-16.intent.json');
   assert.equal([...html.matchAll(/class="task"/g)].length,10);
   assert.equal([...html.matchAll(/class="answer"/g)].length,10);
-  assert.deepEqual(metadata.outcomes.map(x=>x.competencyId),intent.outcomes.filter(x=>x.decision==='apply').map(x=>x.competencyId));
+  assert.deepEqual(metadata.outcomes.map(x=>[x.competencyId,x.evidenceAnchor,x.relation,x.masteryClaim]),intent.outcomes.filter(x=>x.decision==='apply').map(x=>[x.competencyId,x.evidenceAnchor,x.relation,x.masteryClaim]));
+  assert.deepEqual(metadata.outcomes.slice(0,6).map(x=>x.competencyId),["calc_09","calc_10","expr_12","expr_13","eq_09","ineq_11"],'original published evidence is preserved');
   for(const outcome of metadata.outcomes){
     assert.ok(html.includes('id="'+outcome.evidenceAnchor+'"'),outcome.evidenceAnchor);
     assert.equal(outcome.masteryClaim,null);
@@ -419,7 +421,8 @@ test('25.10.26 reviewed graph models and accessible readouts preserve canonical 
   assert.equal(metadata.date,'2026-10-25');
   assert.equal(intent.lessonDate,metadata.date);
   assert.deepEqual(metadata.ktpRefs,['ktp-004','ktp-005']);
-  assert.equal(metadata.outcomes.length,5);
+  assert.deepEqual(metadata.outcomes.map(x=>[x.competencyId,x.evidenceAnchor,x.relation,x.masteryClaim]),intent.outcomes.filter(x=>x.decision==='apply').map(x=>[x.competencyId,x.evidenceAnchor,x.relation,x.masteryClaim]));
+  assert.deepEqual(metadata.outcomes.slice(0,5).map(x=>x.competencyId),["func_08","func_09","func_10","func_01","expr_02"],'original published evidence is preserved');
   assert.ok(metadata.outcomes.every(x=>x.masteryClaim===null),'no mastery inferred from guided exercises');
   for(const o of metadata.outcomes)assert.ok(lesson.includes('id="'+o.evidenceAnchor+'"'),'missing anchor '+o.evidenceAnchor);
   for(const model of ['line','parabola','hyperbola']){

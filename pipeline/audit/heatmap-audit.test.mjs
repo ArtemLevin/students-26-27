@@ -97,3 +97,25 @@ test('Git export produces one exact write-set and rejects unrelated dirty files'
   assert.ok(exported.writes.every(w=>w.mode==='100644'&&w.type==='blob'&&w.content===read(path.join(f.root,w.path))));
   fs.appendFileSync(f.mastery,'\n');assert.throws(run);
 });
+
+for(const suffix of ['.intent.json','.publication-intent.json']){
+  test('lesson-local intent parity '+suffix,t=>{
+    const f=fixture(t),m=f.manifest();
+    const local=path.join(f.root,f.base,'site/data/lessons',dates[0]+suffix);
+    fs.renameSync(f.intent,local);
+    applyBatch(f.root,m,{dryRun:false});
+    assert.equal(load(local).outcomes.length,2);
+    assert.equal(load(local).outcomes[1].competencyId,'new_skill');
+  });
+}
+test('new-only queue excludes recorded partial reviews without marking them complete',t=>{
+  const f=fixture(t),m=f.manifest();m.lessons=m.lessons.slice(0,1);m.lessons[0].reviewStatus='partial';m.lessons[0].unresolved=['Catalog gap'];
+  applyBatch(f.root,m,{dryRun:false});
+  assert.equal(inventory(f.root).queueSize,2);
+  assert.equal(inventory(f.root,{newOnly:true}).queueSize,1);
+});
+
+test('teacher exclusions reject manifests before any writes',t=>{
+  const f=fixture(t),m=f.manifest();m.lessons[0].studentId='marina';
+  assert.throws(()=>planBatch(f.root,m),/Excluded cabinet/);
+});
