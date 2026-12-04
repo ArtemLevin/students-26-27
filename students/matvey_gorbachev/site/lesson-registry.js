@@ -139,6 +139,41 @@ export const LESSONS=[
       "competencyId": "equations_19",
       "evidenceAnchor": "homogeneous",
       "relation": "touched"
+    },
+    {
+      "competencyId": "trig_12",
+      "evidenceAnchor": "half-angle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "equations_20",
+      "evidenceAnchor": "half-angle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "functions_09",
+      "evidenceAnchor": "composition",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_06",
+      "evidenceAnchor": "composition",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_16",
+      "evidenceAnchor": "extrema",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_01",
+      "evidenceAnchor": "half-angle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_18",
+      "evidenceAnchor": "shifts",
+      "relation": "touched"
     }
   ],
   "materials": {
