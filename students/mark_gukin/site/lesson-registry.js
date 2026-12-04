@@ -44,6 +44,46 @@ export const LESSONS=[
       "competencyId": "ege08_17",
       "evidenceAnchor": "signs",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "ege08_02",
+      "evidenceAnchor": "power",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege08_03",
+      "evidenceAnchor": "power",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege08_04",
+      "evidenceAnchor": "product",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege08_05",
+      "evidenceAnchor": "power",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege08_06",
+      "evidenceAnchor": "power",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege08_10",
+      "evidenceAnchor": "logarithms",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege08_16",
+      "evidenceAnchor": "logarithms",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege12_01",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
     }
   ],
   "materials": {
