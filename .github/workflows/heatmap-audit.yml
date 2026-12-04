@@ -1,0 +1,76 @@
+name: Heatmap Audit Pipeline
+on:
+  pull_request:
+    paths:
+      - 'pipeline/audit/**'
+      - 'pipeline/prompts/heatmap_audit.md'
+      - 'scripts/heatmap-*.mjs'
+      - '.github/workflows/heatmap-audit.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Inventory or prepare a verified patch from a reviewed manifest'
+        type: choice
+        options: [inventory, plan]
+        default: inventory
+      students:
+        description: 'Comma-separated student IDs (empty = all v2)'
+        type: string
+        default: ''
+      limit:
+        description: 'Number of lessons in review pack (1–200)'
+        type: number
+        default: 50
+      manifest:
+        description: 'Reviewed JSON manifest under pipeline/audit/manifests/ (plan mode)'
+        type: string
+        default: ''
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit and transaction tests
+        run: node --test pipeline/audit/heatmap-audit.test.mjs
+      - name: Inventory and semantic review pack
+        if: github.event_name == 'pull_request' || inputs.mode == 'inventory'
+        env:
+          STUDENTS: ${{ inputs.students || '' }}
+          LIMIT: ${{ inputs.limit || 50 }}
+        shell: bash
+        run: |
+          args=(--limit "$LIMIT" --sources --out audit-out)
+          if [[ -n "$STUDENTS" ]]; then args+=(--students "$STUDENTS"); fi
+          node scripts/heatmap-audit.mjs "${args[@]}"
+          git rev-parse HEAD > audit-out/base-sha.txt
+      - name: Prepare reviewed patch
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'plan'
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+        shell: bash
+        run: |
+          [[ "$MANIFEST" =~ ^pipeline/audit/manifests/[a-zA-Z0-9_-]+\.json$ ]]
+          [[ -f "$MANIFEST" && ! -L "$MANIFEST" ]]
+          [[ "$(realpath "$MANIFEST")" == "$PWD/$MANIFEST" ]]
+          mkdir -p audit-out
+          git rev-parse HEAD > audit-out/base-sha.txt
+          node scripts/heatmap-validate.mjs --manifest "$MANIFEST" > audit-out/validation.json
+          node scripts/heatmap-apply.mjs --manifest "$MANIFEST" --apply > audit-out/application.json
+          node scripts/student.mjs validate
+          git diff --check
+          git diff --binary > audit-out/reviewed.patch
+      - name: Upload audit artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: heatmap-review-pack
+          path: audit-out/
+          if-no-files-found: error
+          retention-days: 7
