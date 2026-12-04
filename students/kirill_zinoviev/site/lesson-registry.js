@@ -1613,70 +1613,182 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-23",
-    "ktpRefs": [],
-    "href": "23.09.26.html",
-    "title": "Уравнения, корни и преобразования",
-    "navTitle": "Уравнения и корни",
-    "navSubtitle": "скобки · подобные · корень · подстановка · равносильность",
-    "summary": "Закрепление раскрытия скобок и приведения подобных с переходом к понятию корня уравнения: проверка числа подстановкой, простейшие уравнения с модулем и нулевым произведением, сравнение множеств корней равносильных уравнений.",
-    "topics": [
-      "раскрытие скобок",
-      "подобные слагаемые",
-      "корень уравнения",
-      "проверка подстановкой",
-      "равносильные уравнения"
-    ],
-    "outcomes": [
-      {
-        "label": "Распознавание подобных слагаемых",
-        "level": 3,
-        "competencyId": "expr_5",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Приведение подобных слагаемых",
-        "level": 2,
-        "competencyId": "expr_6",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Раскрытие скобок по распределительному закону",
-        "level": 2,
-        "competencyId": "expr_7",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Раскрытие скобок со знаком минус",
-        "level": 2,
-        "competencyId": "expr_8",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Понимание корня уравнения",
-        "level": 2,
-        "competencyId": "equations_1",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Проверка числа подстановкой в уравнение",
-        "level": 2,
-        "competencyId": "equations_2",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "23.09.26.html",
-      "pdf": "../pdf_docs/23.09.26.pdf",
-      "tex": "../tex_docs/23.09.26.tex"
+  "date": "2026-09-23",
+  "ktpRefs": [],
+  "href": "23.09.26.html",
+  "title": "Уравнения, корни и преобразования",
+  "navTitle": "Уравнения и корни",
+  "navSubtitle": "скобки · подобные · корень · подстановка · равносильность",
+  "summary": "Закрепление раскрытия скобок и приведения подобных с переходом к понятию корня уравнения: проверка числа подстановкой, простейшие уравнения с модулем и нулевым произведением, сравнение множеств корней равносильных уравнений.",
+  "topics": [
+    "раскрытие скобок",
+    "подобные слагаемые",
+    "корень уравнения",
+    "проверка подстановкой",
+    "равносильные уравнения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "expr_2",
+      "evidenceAnchor": "root",
+      "relation": "touched",
+      "label": "Находить значение выражения подстановкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_3",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Распознавать слагаемое и множитель",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_4",
+      "evidenceAnchor": "terms",
+      "relation": "touched",
+      "label": "Распознавать коэффициент",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_5",
+      "evidenceAnchor": "terms",
+      "relation": "touched",
+      "label": "Находить подобные слагаемые",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_6",
+      "evidenceAnchor": "terms",
+      "relation": "touched",
+      "label": "Приводить подобные слагаемые",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_7",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Раскрывать скобки по распределительному закону",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_8",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Раскрывать скобки со знаком минус",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_11",
+      "evidenceAnchor": "terms",
+      "relation": "touched",
+      "label": "Упрощать выражение в несколько действий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_3",
+      "evidenceAnchor": "types",
+      "relation": "touched",
+      "label": "Находить модуль числа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_4",
+      "evidenceAnchor": "types",
+      "relation": "touched",
+      "label": "Находить число, противоположное данному",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_8",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Определять знак произведения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_10",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Работать с двойными знаками и скобками",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_1",
+      "evidenceAnchor": "root",
+      "relation": "touched",
+      "label": "Понимать корень уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_2",
+      "evidenceAnchor": "root",
+      "relation": "touched",
+      "label": "Проверять число подстановкой в уравнение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_3",
+      "evidenceAnchor": "equiv",
+      "relation": "touched",
+      "label": "Использовать равносильные преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_6",
+      "evidenceAnchor": "root",
+      "relation": "touched",
+      "label": "Решать уравнение вида ax+b=0",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Распознавание подобных слагаемых",
+      "level": 3,
+      "competencyId": "expr_5",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Приведение подобных слагаемых",
+      "level": 2,
+      "competencyId": "expr_6",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Раскрытие скобок по распределительному закону",
+      "level": 2,
+      "competencyId": "expr_7",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Раскрытие скобок со знаком минус",
+      "level": 2,
+      "competencyId": "expr_8",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Понимание корня уравнения",
+      "level": 2,
+      "competencyId": "equations_1",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Проверка числа подстановкой в уравнение",
+      "level": 2,
+      "competencyId": "equations_2",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "23.09.26.html",
+    "pdf": "../pdf_docs/23.09.26.pdf",
+    "tex": "../tex_docs/23.09.26.tex"
+  }
+},
   {
     "date": "2026-09-19",
     "ktpRefs": [],
