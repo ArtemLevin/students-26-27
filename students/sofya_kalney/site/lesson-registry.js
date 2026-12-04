@@ -1198,65 +1198,233 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-27",
-    "ktpRefs": [],
-    "href": "27.09.26.html",
-    "title": "Сложные задачи ОГЭ: неравенства, графики, движение и подобие",
-    "navTitle": "Сложные задачи ОГЭ",
-    "navSubtitle": "разность квадратов, средняя скорость, выколотая точка и подобие",
-    "summary": "Тотальное повторение повышенной сложности: разность квадратов и знак множителя в неравенствах, сумма неотрицательных выражений, средняя скорость на равных частях пути, многоэтажные дроби, рациональный график с выколотой точкой и параметром y=m, подобие треугольников.",
-    "topics": [
-      "разность квадратов",
-      "метод интервалов",
-      "средняя скорость",
-      "выколотая точка",
-      "параметр y=m",
-      "подобие треугольников"
-    ],
-    "outcomes": [
-      {
-        "label": "Знак множителя и метод интервалов",
-        "level": 2,
-        "competencyId": "oge_13_2_3",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Средняя скорость",
-        "level": 3,
-        "competencyId": "oge_21_2_2",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Выколотая точка после сокращения",
-        "level": 3,
-        "competencyId": "oge_22_3_3",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Параметр y=m и число пересечений",
-        "level": 3,
-        "competencyId": "oge_22_3_5",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Распознавание подобия",
-        "level": 3,
-        "competencyId": "oge_24_2_2",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "27.09.26.html",
-      "pdf": "../pdf_docs/27.09.26.pdf",
-      "tex": "../tex_docs/27.09.26.tex",
-      "lab": "27.09.26-lab.html"
+  "date": "2026-09-27",
+  "ktpRefs": [],
+  "href": "27.09.26.html",
+  "title": "Сложные задачи ОГЭ: неравенства, графики, движение и подобие",
+  "navTitle": "Сложные задачи ОГЭ",
+  "navSubtitle": "разность квадратов, средняя скорость, выколотая точка и подобие",
+  "summary": "Тотальное повторение повышенной сложности: разность квадратов и знак множителя в неравенствах, сумма неотрицательных выражений, средняя скорость на равных частях пути, многоэтажные дроби, рациональный график с выколотой точкой и параметром y=m, подобие треугольников.",
+  "topics": [
+    "разность квадратов",
+    "метод интервалов",
+    "средняя скорость",
+    "выколотая точка",
+    "параметр y=m",
+    "подобие треугольников"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_13_2_1",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Квадратные неравенства: равносильные преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_2_2",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Квадратные неравенства: граничные точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_2_3",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Квадратные неравенства: числовая прямая",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_2_4",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Квадратные неравенства: запись ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_1_1",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Линейные неравенства: равносильные преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_1_4",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Линейные неравенства: запись ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_8_1_2",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Степени с целым показателем: тождественное преобразование",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Алгебраические выражения: тождественное преобразование",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_9_2_2",
+      "evidenceAnchor": "nonnegative",
+      "relation": "touched",
+      "label": "Квадратные уравнения: выбор метода",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_9_2_3",
+      "evidenceAnchor": "nonnegative",
+      "relation": "touched",
+      "label": "Квадратные уравнения: вычисление корней",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_6_1_1",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Обыкновенные дроби: базовые действия",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_6_1_2",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Обыкновенные дроби: порядок вычислений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_2_2",
+      "evidenceAnchor": "speed",
+      "relation": "touched",
+      "label": "Движение по прямой: таблица модели",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_1_1",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Параболы: построение основы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_1_2",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Параболы: область определения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_1_3",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Параболы: особые точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_1_5",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Параболы: пересечение с прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_3",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: особые точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_5",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: пересечение с прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_2_3",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Треугольники общего вида: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_4_2",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Трапеция: диагонали",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_4_3",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Трапеция: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_2_2",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Треугольники и их элементы: ключевой признак",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_2_4",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Треугольники и их элементы: полная аргументация",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Знак множителя и метод интервалов",
+      "level": 2,
+      "competencyId": "oge_13_2_3",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Средняя скорость",
+      "level": 3,
+      "competencyId": "oge_21_2_2",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Выколотая точка после сокращения",
+      "level": 3,
+      "competencyId": "oge_22_3_3",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Параметр y=m и число пересечений",
+      "level": 3,
+      "competencyId": "oge_22_3_5",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Распознавание подобия",
+      "level": 3,
+      "competencyId": "oge_24_2_2",
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "27.09.26.html",
+    "pdf": "../pdf_docs/27.09.26.pdf",
+    "tex": "../tex_docs/27.09.26.tex",
+    "lab": "27.09.26-lab.html"
+  }
+},
   {
     "date": "2026-09-25",
     "ktpRefs": [],
