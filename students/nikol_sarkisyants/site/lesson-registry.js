@@ -1333,13 +1333,6 @@ export const LESSONS=[
       "practiceDisposition": "manual"
     },
     {
-      "competencyId": "t12_endpoints",
-      "evidenceAnchor": "interval",
-      "relation": "touched",
-      "label": "Сравнение критических точек и концов",
-      "practiceDisposition": "manual"
-    },
-    {
       "label": "Геометрический смысл производной",
       "level": 3,
       "competencyId": "t8_geometric",
