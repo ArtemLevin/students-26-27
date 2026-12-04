@@ -102,6 +102,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Отделять измерение по рисунку от строгого вывода",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_12",
+      "evidenceAnchor": "calculate",
+      "relation": "touched",
+      "label": "Составлять уравнение по условию задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_6",
+      "evidenceAnchor": "calculate",
+      "relation": "touched",
+      "label": "Решать уравнение вида ax+b=0",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -196,6 +210,13 @@ export const LESSONS=[
       "evidenceAnchor": "combined",
       "relation": "touched",
       "label": "Соблюдать порядок действий со степенями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_11",
+      "evidenceAnchor": "combined",
+      "relation": "touched",
+      "label": "Упрощать выражение в несколько действий",
       "practiceDisposition": "manual"
     }
   ],
@@ -299,6 +320,20 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Проверять пару координат подстановкой",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_2",
+      "evidenceAnchor": "through-point",
+      "relation": "touched",
+      "label": "Находить значение выражения подстановкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_reason_12",
+      "evidenceAnchor": "congruence",
+      "relation": "touched",
+      "label": "Строить логическую цепочку из нескольких утверждений",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -366,6 +401,13 @@ export const LESSONS=[
       "evidenceAnchor": "through-point",
       "relation": "practiced",
       "label": "Решать линейное уравнение при поиске коэффициента",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_7",
+      "evidenceAnchor": "intersection",
+      "relation": "touched",
+      "label": "Решать уравнения с переменной в обеих частях",
       "practiceDisposition": "manual"
     }
   ],
@@ -464,6 +506,13 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Сравнивать две линейные зависимости по графику",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_7",
+      "evidenceAnchor": "intersection",
+      "relation": "touched",
+      "label": "Решать уравнения с переменной в обеих частях",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -538,6 +587,20 @@ export const LESSONS=[
       "evidenceAnchor": "membership",
       "relation": "practiced",
       "label": "Проверять принадлежность точки линейному графику",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_7",
+      "evidenceAnchor": "intersection",
+      "relation": "touched",
+      "label": "Решать уравнения с переменной в обеих частях",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_2",
+      "evidenceAnchor": "membership",
+      "relation": "touched",
+      "label": "Находить значение выражения подстановкой",
       "practiceDisposition": "manual"
     }
   ],
@@ -621,6 +684,13 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Строить прямую по двум точкам",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_2",
+      "evidenceAnchor": "table",
+      "relation": "touched",
+      "label": "Находить значение выражения подстановкой",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -687,6 +757,13 @@ export const LESSONS=[
       "evidenceAnchor": "direction",
       "relation": "touched",
       "label": "Связывать знак k с направлением графика",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "functions_12",
+      "evidenceAnchor": "coordinates",
+      "relation": "touched",
+      "label": "Строить прямую по двум точкам",
       "practiceDisposition": "manual"
     }
   ],

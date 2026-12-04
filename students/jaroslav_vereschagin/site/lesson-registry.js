@@ -80,6 +80,13 @@ export const LESSONS=[
       "competencyId": "oge_21_3_4",
       "evidenceAnchor": "river",
       "relation": "touched"
+    },
+    {
+      "competencyId": "oge_12_1_2",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Вычисление по формуле: перевод единиц",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -172,6 +179,13 @@ export const LESSONS=[
       "competencyId": "oge_21_2_4",
       "evidenceAnchor": "method",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_12_1_2",
+      "evidenceAnchor": "units",
+      "relation": "touched",
+      "label": "Вычисление по формуле: перевод единиц",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -238,6 +252,20 @@ export const LESSONS=[
       "competencyId": "oge_21_2_4",
       "evidenceAnchor": "motion",
       "relation": "touched"
+    },
+    {
+      "competencyId": "oge_8_2_3",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Квадратные корни: вычисление значения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_6_1_2",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Обыкновенные дроби: порядок вычислений",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -407,6 +435,20 @@ export const LESSONS=[
       "competencyId": "oge_20_1_3",
       "evidenceAnchor": "powers",
       "relation": "touched"
+    },
+    {
+      "competencyId": "oge_13_2_4",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Квадратные неравенства: запись ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_4_4",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Трапеция: площадь",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -451,6 +493,34 @@ export const LESSONS=[
       "competencyId": "oge_21_2_4",
       "evidenceAnchor": "method",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_21_3_1",
+      "evidenceAnchor": "principle",
+      "relation": "touched",
+      "label": "Движение по воде: выбор неизвестной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_3_2",
+      "evidenceAnchor": "principle",
+      "relation": "touched",
+      "label": "Движение по воде: таблица модели",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_3_3",
+      "evidenceAnchor": "cases",
+      "relation": "touched",
+      "label": "Движение по воде: составление уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_3_4",
+      "evidenceAnchor": "cases",
+      "relation": "touched",
+      "label": "Движение по воде: проверка смысла",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -497,6 +567,13 @@ export const LESSONS=[
       "competencyId": "oge_21_2_4",
       "evidenceAnchor": "errors",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_12_1_2",
+      "evidenceAnchor": "units",
+      "relation": "touched",
+      "label": "Вычисление по формуле: перевод единиц",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -543,6 +620,13 @@ export const LESSONS=[
       "competencyId": "oge_21_2_4",
       "evidenceAnchor": "errors",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_12_1_5",
+      "evidenceAnchor": "formula",
+      "relation": "touched",
+      "label": "Вычисление по формуле: контроль размерности",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -609,6 +693,13 @@ export const LESSONS=[
       "competencyId": "oge_8_3_2",
       "evidenceAnchor": "substitution",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_2_1",
+      "evidenceAnchor": "normal",
+      "relation": "touched",
+      "label": "Квадратные неравенства: равносильные преобразования",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -885,6 +976,13 @@ export const LESSONS=[
       "competencyId": "oge_20_2_4",
       "evidenceAnchor": "two-quadratics",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_2_5",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Неравенства: проверка и запись",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -895,136 +993,179 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-10-12",
-    "ktpRefs": [],
-    "href": "12.10.26.html",
-    "title": "Замена переменной в уравнениях",
-    "navTitle": "Замена переменной в уравнениях",
-    "navSubtitle": "Ярослав Верещагин: метод замены переменной, семь разобранных примеров, алгоритм, ОДЗ и 10 задач с ответами. Занятие 12.10.26.",
-    "summary": "Ярослав Верещагин: метод замены переменной, семь разобранных примеров, алгоритм, ОДЗ и 10 задач с ответами. Занятие 12.10.26.",
-    "topics": [
-      "Метод замены переменной",
-      "ОДЗ и ограничения",
-      "Обратная замена",
-      "Рациональные выражения",
-      "Разность квадратов",
-      "Задание № 20 ОГЭ"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "oge_20_1_1",
-        "evidenceAnchor": "idea",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_20_1_2",
-        "evidenceAnchor": "example-3",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "oge_20_1_3",
-        "evidenceAnchor": "example-6",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_20_1_4",
-        "evidenceAnchor": "example-1",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_20_1_5",
-        "evidenceAnchor": "check",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "oge_8_3_2",
-        "evidenceAnchor": "example-2",
-        "relation": "practiced"
-      }
-    ],
-    "materials": {
-      "html": "12.10.26.html",
-      "pdf": "../pdf_docs/12.10.26.pdf",
-      "tex": "../tex_docs/12.10.26.tex"
+  "date": "2026-10-12",
+  "ktpRefs": [],
+  "href": "12.10.26.html",
+  "title": "Замена переменной в уравнениях",
+  "navTitle": "Замена переменной в уравнениях",
+  "navSubtitle": "Ярослав Верещагин: метод замены переменной, семь разобранных примеров, алгоритм, ОДЗ и 10 задач с ответами. Занятие 12.10.26.",
+  "summary": "Ярослав Верещагин: метод замены переменной, семь разобранных примеров, алгоритм, ОДЗ и 10 задач с ответами. Занятие 12.10.26.",
+  "topics": [
+    "Метод замены переменной",
+    "ОДЗ и ограничения",
+    "Обратная замена",
+    "Рациональные выражения",
+    "Разность квадратов",
+    "Задание № 20 ОГЭ"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_20_1_1",
+      "evidenceAnchor": "idea",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_1_2",
+      "evidenceAnchor": "example-3",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_20_1_3",
+      "evidenceAnchor": "example-6",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_1_4",
+      "evidenceAnchor": "example-1",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_1_5",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "example-2",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_2_3",
+      "evidenceAnchor": "example-1",
+      "relation": "touched",
+      "label": "Квадратные уравнения: вычисление корней",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "12.10.26.html",
+    "pdf": "../pdf_docs/12.10.26.pdf",
+    "tex": "../tex_docs/12.10.26.tex"
+  }
+},
   {
-    "date": "2026-10-08",
-    "ktpRefs": [],
-    "href": "08.10.26.html",
-    "title": "Решение уравнений разложением на множители",
-    "navTitle": "Решение уравнений разложением на множители",
-    "summary": "Кубические уравнения, группировка четырёх слагаемых, вынесение скобок и общих множителей, разность квадратов и уравнения четвёртой степени; контроль знаков и полноты корней.",
-    "topics": [
-      "Группировка",
-      "Общий множитель",
-      "Разность квадратов",
-      "Уравнения четвёртой степени",
-      "Задание №20 ОГЭ"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "oge_20_1_1",
-        "evidenceAnchor": "grouping",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_20_1_3",
-        "evidenceAnchor": "factor",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_20_1_4",
-        "evidenceAnchor": "identities",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_20_1_5",
-        "evidenceAnchor": "check",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "oge_8_3_2",
-        "evidenceAnchor": "factor",
-        "relation": "practiced"
-      }
-    ],
-    "materials": {
-      "html": "08.10.26.html",
-      "tex": "../tex_docs/08.10.26.tex"
+  "date": "2026-10-08",
+  "ktpRefs": [],
+  "href": "08.10.26.html",
+  "title": "Решение уравнений разложением на множители",
+  "navTitle": "Решение уравнений разложением на множители",
+  "navSubtitle": "Кубические уравнения, группировка четырёх слагаемых, вынесение скобок и общих множителей, разность квадратов и уравнения четвёртой степени; контроль знаков и полноты корней.",
+  "summary": "Кубические уравнения, группировка четырёх слагаемых, вынесение скобок и общих множителей, разность квадратов и уравнения четвёртой степени; контроль знаков и полноты корней.",
+  "topics": [
+    "Группировка",
+    "Общий множитель",
+    "Разность квадратов",
+    "Уравнения четвёртой степени",
+    "Задание №20 ОГЭ"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_20_1_1",
+      "evidenceAnchor": "grouping",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_1_3",
+      "evidenceAnchor": "factor",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_1_4",
+      "evidenceAnchor": "identities",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_1_5",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "factor",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_2_3",
+      "evidenceAnchor": "factor",
+      "relation": "touched",
+      "label": "Квадратные уравнения: вычисление корней",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "08.10.26.html",
+    "tex": "../tex_docs/08.10.26.tex"
+  }
+},
   {
-    "date": "2026-10-05",
-    "ktpRefs": [],
-    "href": "05.10.26.html",
-    "title": "Парабола и рациональные функции",
-    "navTitle": "Парабола и рациональные функции",
-    "summary": "Интерактивное занятие Ярослава Верещагина: парабола, ОДЗ рациональной функции, сокращение и выколотая точка",
-    "topics": [
-      "Парабола",
-      "Рациональные функции",
-      "ОДЗ",
-      "Выколотая точка"
-    ],
-    "outcomes": [
-      {"competencyId":"oge_11_2_1","evidenceAnchor":"parabola","relation":"practiced"},
-      {"competencyId":"oge_8_3_2","evidenceAnchor":"rational","relation":"practiced"},
-      {"competencyId":"oge_8_3_3","evidenceAnchor":"hole","relation":"practiced"}
-    ],
-    "materials": {
-      "html": "05.10.26.html",
-      "pdf": "../pdf_docs/05.10.26.pdf",
-      "tex": "../tex_docs/05.10.26.tex",
-      "lab": "05.10.26-lab.html"
+  "date": "2026-10-05",
+  "ktpRefs": [],
+  "href": "05.10.26.html",
+  "title": "Парабола и рациональные функции",
+  "navTitle": "Парабола и рациональные функции",
+  "navSubtitle": "Интерактивное занятие Ярослава Верещагина: парабола, ОДЗ рациональной функции, сокращение и выколотая точка",
+  "summary": "Интерактивное занятие Ярослава Верещагина: парабола, ОДЗ рациональной функции, сокращение и выколотая точка",
+  "topics": [
+    "Парабола",
+    "Рациональные функции",
+    "ОДЗ",
+    "Выколотая точка"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_11_2_1",
+      "evidenceAnchor": "parabola",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "rational",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_8_3_3",
+      "evidenceAnchor": "hole",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_22_1_1",
+      "evidenceAnchor": "parabola",
+      "relation": "touched",
+      "label": "Параболы: построение основы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_1_3",
+      "evidenceAnchor": "parabola",
+      "relation": "touched",
+      "label": "Параболы: особые точки",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "05.10.26.html",
+    "pdf": "../pdf_docs/05.10.26.pdf",
+    "tex": "../tex_docs/05.10.26.tex",
+    "lab": "05.10.26-lab.html"
+  }
+},
   {
   "date": "2026-09-28",
   "ktpRefs": [],
   "href": "28.09.26.html",
   "title": "Автомобильные шины",
   "navTitle": "Автомобильные шины",
+  "navSubtitle": "Интерактивное занятие Ярослава Верещагина: маркировка автомобильных шин, размеры колеса, проценты и прикладные задачи ОГЭ",
   "summary": "Интерактивное занятие Ярослава Верещагина: маркировка автомобильных шин, размеры колеса, проценты и прикладные задачи ОГЭ",
   "topics": [],
   "outcomes": [
@@ -1076,6 +1217,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Связь, шины и печи: проверка решения · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_12_1_2",
+      "evidenceAnchor": "formulas",
+      "relation": "touched",
+      "label": "Вычисление по формуле: перевод единиц",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1090,6 +1238,7 @@ export const LESSONS=[
   "href": "24.09.26.html",
   "title": "Парабола, гипербола и модуль",
   "navTitle": "Парабола, гипербола и модуль",
+  "navSubtitle": "Ярослав Верещагин: парабола, гипербола и модуль — учебная страница по графикам функций для ОГЭ",
   "summary": "Ярослав Верещагин: парабола, гипербола и модуль — учебная страница по графикам функций для ОГЭ",
   "topics": [],
   "outcomes": [
@@ -1127,6 +1276,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Функции с модулем: преобразование графика · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_2_2",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched",
+      "label": "Гиперболы: область определения",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1142,6 +1298,7 @@ export const LESSONS=[
   "href": "21.09.26.html",
   "title": "График прямой",
   "navTitle": "График прямой",
+  "navSubtitle": "Ярослав Верещагин: линейная функция y = kx + b, коэффициенты, восстановление формулы по графику и пересечение прямых",
   "summary": "Ярослав Верещагин: линейная функция y = kx + b, коэффициенты, восстановление формулы по графику и пересечение прямых",
   "topics": [],
   "outcomes": [
@@ -1165,6 +1322,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Линейные уравнения: выбор метода · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_12_2_3",
+      "evidenceAnchor": "physics",
+      "relation": "touched",
+      "label": "Линейная зависимость: подстановка",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1180,6 +1344,7 @@ export const LESSONS=[
   "href": "17.09.26.html",
   "title": "Линейные неравенства, системы и задачи по формулам",
   "navTitle": "Линейные неравенства, системы и задачи по формулам",
+  "navSubtitle": "Интерактивное занятие Ярослава Верещагина: линейные неравенства, системы и задачи по формулам",
   "summary": "Интерактивное занятие Ярослава Верещагина: линейные неравенства, системы и задачи по формулам",
   "topics": [],
   "outcomes": [
@@ -1245,6 +1410,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Обыкновенные дроби: базовые действия · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_6_1_2",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Обыкновенные дроби: порядок вычислений",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1260,6 +1432,7 @@ export const LESSONS=[
   "href": "14.09.26.html",
   "title": "Степени, корни, уравнения и системы",
   "navTitle": "Степени, корни, уравнения и системы",
+  "navSubtitle": "Интерактивное занятие Ярослава Верещагина: степени, квадратные корни, уравнения и системы",
   "summary": "Интерактивное занятие Ярослава Верещагина: степени, квадратные корни, уравнения и системы",
   "topics": [],
   "outcomes": [
@@ -1311,6 +1484,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Системы уравнений: решение · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_8_2_1",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Квадратные корни: применение определения",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1326,6 +1506,7 @@ export const LESSONS=[
   "href": "10.09.26.html",
   "title": "Степени, квадратные корни, ФСУ и модуль",
   "navTitle": "Степени, квадратные корни, ФСУ и модуль",
+  "navSubtitle": "Интерактивное занятие Ярослава Верещагина: степени, квадратные корни, формулы сокращённого умножения и модуль",
   "summary": "Интерактивное занятие Ярослава Верещагина: степени, квадратные корни, формулы сокращённого умножения и модуль",
   "topics": [],
   "outcomes": [
@@ -1370,6 +1551,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Алгебраические выражения: применение определения · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_8_1_3",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Степени с целым показателем: вычисление значения",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1385,6 +1573,7 @@ export const LESSONS=[
   "href": "07.09.26.html",
   "title": "Квадратные корни и преобразование выражений",
   "navTitle": "Квадратные корни и преобразование выражений",
+  "navSubtitle": "Интерактивное занятие Ярослава Верещагина: квадратные корни, преобразование выражений и сравнение чисел",
   "summary": "Интерактивное занятие Ярослава Верещагина: квадратные корни, преобразование выражений и сравнение чисел",
   "topics": [],
   "outcomes": [
@@ -1422,6 +1611,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Сравнение чисел: точное сравнение · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_6_1_3",
+      "evidenceAnchor": "transform",
+      "relation": "touched",
+      "label": "Обыкновенные дроби: сокращение и оценка",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1436,6 +1632,7 @@ export const LESSONS=[
   "href": "03.09.26.html",
   "title": "Дроби, числовая прямая и оценка чисел",
   "navTitle": "Дроби, числовая прямая и оценка чисел",
+  "navSubtitle": "Интерактивное занятие Ярослава Верещагина по дробям, числовой прямой и оценке чисел",
   "summary": "Интерактивное занятие Ярослава Верещагина по дробям, числовой прямой и оценке чисел",
   "topics": [],
   "outcomes": [
@@ -1473,6 +1670,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Числа на прямой: графическая интерпретация · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_6_3_1",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Смешанные дроби: базовые действия",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_7_3_3",
+      "evidenceAnchor": "compare",
+      "relation": "touched",
+      "label": "Числа на прямой: проверка варианта",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
