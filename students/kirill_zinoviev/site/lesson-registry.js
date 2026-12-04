@@ -839,6 +839,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Сравнение статистических характеристик",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "percent_13",
+      "evidenceAnchor": "relative",
+      "relation": "touched",
+      "label": "Находить процентное отношение двух чисел",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_1",
+      "evidenceAnchor": "frequency",
+      "relation": "touched",
+      "label": "Читать данные из таблицы",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -913,6 +927,20 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Выполнять чертёж и обозначать данные",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_12",
+      "evidenceAnchor": "median",
+      "relation": "touched",
+      "label": "Составлять уравнение по условию задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "triangles_11",
+      "evidenceAnchor": "roles",
+      "relation": "touched",
+      "label": "Использовать свойства равнобедренного треугольника",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -972,6 +1000,20 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Оформление геометрического чертежа",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_base_12",
+      "evidenceAnchor": "altitude",
+      "relation": "touched",
+      "label": "Распознавать перпендикулярные прямые",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_base_3",
+      "evidenceAnchor": "median",
+      "relation": "touched",
+      "label": "Находить середину отрезка",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1023,6 +1065,13 @@ export const LESSONS=[
       "evidenceAnchor": "compare",
       "relation": "touched",
       "label": "Сравнивать среднее арифметическое и медиану разных рядов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_2",
+      "evidenceAnchor": "order",
+      "relation": "touched",
+      "label": "Сравнивать рациональные числа",
       "practiceDisposition": "manual"
     }
   ],
@@ -1089,6 +1138,20 @@ export const LESSONS=[
       "evidenceAnchor": "proof",
       "relation": "touched",
       "label": "Ссылаться на определение или теорему в доказательстве",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "parallel_10",
+      "evidenceAnchor": "parallel",
+      "relation": "touched",
+      "label": "Доказывать параллельность прямых",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "triangles_2",
+      "evidenceAnchor": "terms",
+      "relation": "touched",
+      "label": "Классифицировать треугольники по сторонам",
       "practiceDisposition": "manual"
     }
   ],
@@ -1169,6 +1232,20 @@ export const LESSONS=[
       "evidenceAnchor": "graph",
       "relation": "touched",
       "label": "Читать значение функции по графику",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "functions_2",
+      "evidenceAnchor": "dependency",
+      "relation": "touched",
+      "label": "Различать аргумент и значение функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_12",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Преобразовывать простую формулу относительно указанной величины",
       "practiceDisposition": "manual"
     }
   ],
@@ -1289,6 +1366,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Уравнение с переменной в обеих частях",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_2",
+      "evidenceAnchor": "word-problem",
+      "relation": "touched",
+      "label": "Проверять число подстановкой в уравнение",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1386,125 +1470,206 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-10-07",
-    "ktpRefs": [],
-    "href": "07.10.26.html",
-    "title": "Уравнения: корни, скобки и число решений",
-    "navTitle": "Корни и число решений",
-    "navSubtitle": "подстановка · подобные · скобки · 0=0 / 0=c",
-    "summary": "Комплексное повторение уравнений: понятие корня и проверка подстановкой, подобные слагаемые, знаки при раскрытии скобок, три случая для ax=b и перевод суммы и разности выражений в уравнение.",
-    "topics": [
-      "корень уравнения",
-      "проверка подстановкой",
-      "подобные слагаемые",
-      "скобки и знаки",
-      "число корней",
-      "текст → уравнение"
-    ],
-    "outcomes": [
-      {"competencyId":"equations_1","evidenceAnchor":"root","relation":"practiced","label":"Понимание корня уравнения","practiceDisposition":"manual"},
-      {"competencyId":"equations_2","evidenceAnchor":"root","relation":"practiced","label":"Проверка числа подстановкой","practiceDisposition":"manual"},
-      {"competencyId":"expr_5","evidenceAnchor":"terms","relation":"practiced","label":"Распознавание подобных слагаемых","practiceDisposition":"manual"},
-      {"competencyId":"expr_6","evidenceAnchor":"terms","relation":"practiced","label":"Приведение подобных слагаемых","practiceDisposition":"manual"},
-      {"competencyId":"expr_7","evidenceAnchor":"cases","relation":"practiced","label":"Раскрытие скобок по распределительному закону","practiceDisposition":"manual"},
-      {"competencyId":"expr_8","evidenceAnchor":"brackets","relation":"practiced","label":"Раскрытие скобок со знаком минус","practiceDisposition":"manual"},
-      {"competencyId":"equations_7","evidenceAnchor":"cases","relation":"practiced","label":"Уравнения с переменной в обеих частях","practiceDisposition":"manual"},
-      {"competencyId":"equations_8","evidenceAnchor":"cases","relation":"practiced","label":"Уравнения со скобками","practiceDisposition":"manual"},
-      {"competencyId":"equations_11","evidenceAnchor":"cases","relation":"assessed","label":"Тождество и отсутствие решений","practiceDisposition":"manual"},
-      {"competencyId":"equations_12","evidenceAnchor":"translation","relation":"practiced","label":"Составление уравнения по условию задачи","practiceDisposition":"manual"}
-    ],
-    "materials": {
-      "html": "07.10.26.html",
-      "pdf": "../pdf_docs/07.10.26.pdf",
-      "tex": "../tex_docs/07.10.26.tex"
+  "date": "2026-10-07",
+  "ktpRefs": [],
+  "href": "07.10.26.html",
+  "title": "Уравнения: корни, скобки и число решений",
+  "navTitle": "Корни и число решений",
+  "navSubtitle": "подстановка · подобные · скобки · 0=0 / 0=c",
+  "summary": "Комплексное повторение уравнений: понятие корня и проверка подстановкой, подобные слагаемые, знаки при раскрытии скобок, три случая для ax=b и перевод суммы и разности выражений в уравнение.",
+  "topics": [
+    "корень уравнения",
+    "проверка подстановкой",
+    "подобные слагаемые",
+    "скобки и знаки",
+    "число корней",
+    "текст → уравнение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "equations_1",
+      "evidenceAnchor": "root",
+      "relation": "practiced",
+      "label": "Понимание корня уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_2",
+      "evidenceAnchor": "root",
+      "relation": "practiced",
+      "label": "Проверка числа подстановкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_5",
+      "evidenceAnchor": "terms",
+      "relation": "practiced",
+      "label": "Распознавание подобных слагаемых",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_6",
+      "evidenceAnchor": "terms",
+      "relation": "practiced",
+      "label": "Приведение подобных слагаемых",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_7",
+      "evidenceAnchor": "cases",
+      "relation": "practiced",
+      "label": "Раскрытие скобок по распределительному закону",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_8",
+      "evidenceAnchor": "brackets",
+      "relation": "practiced",
+      "label": "Раскрытие скобок со знаком минус",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_7",
+      "evidenceAnchor": "cases",
+      "relation": "practiced",
+      "label": "Уравнения с переменной в обеих частях",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_8",
+      "evidenceAnchor": "cases",
+      "relation": "practiced",
+      "label": "Уравнения со скобками",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_11",
+      "evidenceAnchor": "cases",
+      "relation": "assessed",
+      "label": "Тождество и отсутствие решений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_12",
+      "evidenceAnchor": "translation",
+      "relation": "practiced",
+      "label": "Составление уравнения по условию задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_5",
+      "evidenceAnchor": "cases",
+      "relation": "touched",
+      "label": "Делить обе части уравнения на ненулевой коэффициент",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_6",
+      "evidenceAnchor": "cases",
+      "relation": "touched",
+      "label": "Решать уравнение вида ax+b=0",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "07.10.26.html",
+    "pdf": "../pdf_docs/07.10.26.pdf",
+    "tex": "../tex_docs/07.10.26.tex"
+  }
+},
   {
-    "date": "2026-10-03",
-    "ktpRefs": [],
-    "href": "03.10.26.html",
-    "title": "Текстовые задачи: система и метод подстановки",
-    "navTitle": "Система и подстановка",
-    "navSubtitle": "текст → два уравнения → подстановка → проверка",
-    "summary": "Перевод условия текстовой задачи в две связанные математические связи: выбор x и y, составление системы, учёт всех частей целого, подстановка одного выражения в другое, нахождение обеих неизвестных и проверка ответа.",
-    "topics": [
-      "текстовые задачи",
-      "две неизвестные",
-      "система уравнений",
-      "метод подстановки",
-      "проверка модели"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "models_1",
-        "evidenceAnchor": "model",
-        "relation": "practiced",
-        "label": "Выбор неизвестных величин",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "models_2",
-        "evidenceAnchor": "model",
-        "relation": "practiced",
-        "label": "Выражение одной величины через другую",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "models_3",
-        "evidenceAnchor": "translation",
-        "relation": "practiced",
-        "label": "Перевод текстового условия в уравнение",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "equations_12",
-        "evidenceAnchor": "system",
-        "relation": "practiced",
-        "label": "Составление уравнения по условию задачи",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "systems_5",
-        "evidenceAnchor": "system",
-        "relation": "practiced",
-        "label": "Система двух линейных уравнений",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "systems_9",
-        "evidenceAnchor": "substitution",
-        "relation": "practiced",
-        "label": "Решение системы способом подстановки",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "systems_12",
-        "evidenceAnchor": "system",
-        "relation": "practiced",
-        "label": "Составление системы по условию текстовой задачи",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "systems_6",
-        "evidenceAnchor": "check",
-        "relation": "practiced",
-        "label": "Проверка пары чисел как решения системы",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "models_5",
-        "evidenceAnchor": "check",
-        "relation": "practiced",
-        "label": "Запись ответа с единицами",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "03.10.26.html",
-      "pdf": "../pdf_docs/03.10.26.pdf",
-      "tex": "../tex_docs/03.10.26.tex"
+  "date": "2026-10-03",
+  "ktpRefs": [],
+  "href": "03.10.26.html",
+  "title": "Текстовые задачи: система и метод подстановки",
+  "navTitle": "Система и подстановка",
+  "navSubtitle": "текст → два уравнения → подстановка → проверка",
+  "summary": "Перевод условия текстовой задачи в две связанные математические связи: выбор x и y, составление системы, учёт всех частей целого, подстановка одного выражения в другое, нахождение обеих неизвестных и проверка ответа.",
+  "topics": [
+    "текстовые задачи",
+    "две неизвестные",
+    "система уравнений",
+    "метод подстановки",
+    "проверка модели"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "models_1",
+      "evidenceAnchor": "model",
+      "relation": "practiced",
+      "label": "Выбор неизвестных величин",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_2",
+      "evidenceAnchor": "model",
+      "relation": "practiced",
+      "label": "Выражение одной величины через другую",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_3",
+      "evidenceAnchor": "translation",
+      "relation": "practiced",
+      "label": "Перевод текстового условия в уравнение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_12",
+      "evidenceAnchor": "system",
+      "relation": "practiced",
+      "label": "Составление уравнения по условию задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "systems_5",
+      "evidenceAnchor": "system",
+      "relation": "practiced",
+      "label": "Система двух линейных уравнений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "systems_9",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced",
+      "label": "Решение системы способом подстановки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "systems_12",
+      "evidenceAnchor": "system",
+      "relation": "practiced",
+      "label": "Составление системы по условию текстовой задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "systems_6",
+      "evidenceAnchor": "check",
+      "relation": "practiced",
+      "label": "Проверка пары чисел как решения системы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_5",
+      "evidenceAnchor": "check",
+      "relation": "practiced",
+      "label": "Запись ответа с единицами",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_14",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Проверять физический смысл найденного значения",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "03.10.26.html",
+    "pdf": "../pdf_docs/03.10.26.pdf",
+    "tex": "../tex_docs/03.10.26.tex"
+  }
+},
   {
   "date": "2026-09-30",
   "ktpRefs": [],
@@ -3102,6 +3267,13 @@ export const LESSONS=[
       "practiceDisposition": "none"
     },
     {
+      "competencyId": "percent_11",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Находить процент от числа",
+      "practiceDisposition": "manual"
+    },
+    {
       "label": "Перевод условия в математическую модель",
       "level": 3,
       "tone": "good"
@@ -3174,6 +3346,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Записывать ответ с единицами · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "equations_12",
+      "evidenceAnchor": "alg",
+      "relation": "touched",
+      "label": "Составлять уравнение по условию задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_14",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Проверять физический смысл найденного значения",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -3233,6 +3419,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Следить за единицами измерения · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "equations_12",
+      "evidenceAnchor": "alg",
+      "relation": "touched",
+      "label": "Составлять уравнение по условию задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_14",
+      "evidenceAnchor": "alg",
+      "relation": "touched",
+      "label": "Проверять физический смысл найденного значения",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -3379,6 +3579,27 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Определять знак произведения · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_4",
+      "evidenceAnchor": "start",
+      "relation": "touched",
+      "label": "Соблюдать приоритет умножения и деления",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_13",
+      "evidenceAnchor": "decimals",
+      "relation": "touched",
+      "label": "Делать десятичный делитель целым",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "fractions_12",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Вычитать дроби с разными знаменателями",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {

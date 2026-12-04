@@ -248,6 +248,27 @@ export const LESSONS=[
       "competencyId": "calculus_13",
       "evidenceAnchor": "ends",
       "relation": "touched"
+    },
+    {
+      "competencyId": "equations_17",
+      "evidenceAnchor": "trig",
+      "relation": "touched",
+      "label": "Тригонометрические уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_20",
+      "evidenceAnchor": "ends",
+      "relation": "touched",
+      "label": "Отбор корней и проверка",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "functions_05",
+      "evidenceAnchor": "extrema",
+      "relation": "touched",
+      "label": "Возрастание и убывание функции",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -347,6 +368,20 @@ export const LESSONS=[
       "competencyId": "trig_16",
       "evidenceAnchor": "trig",
       "relation": "touched"
+    },
+    {
+      "competencyId": "equations_17",
+      "evidenceAnchor": "trig",
+      "relation": "touched",
+      "label": "Тригонометрические уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_20",
+      "evidenceAnchor": "trig",
+      "relation": "touched",
+      "label": "Отбор корней и проверка",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -406,6 +441,13 @@ export const LESSONS=[
       "competencyId": "stereo_14",
       "evidenceAnchor": "cube",
       "relation": "touched"
+    },
+    {
+      "competencyId": "numbers_09",
+      "evidenceAnchor": "angle",
+      "relation": "touched",
+      "label": "Модуль числа",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -415,212 +457,247 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-11-12",
-    "ktpRefs": [],
-    "href": "12.11.26.html",
-    "title": "Оптимизация сложных функций",
-    "navTitle": "Оптимизация сложных функций",
-    "navSubtitle": "Матвей Горбачёв. Поиск максимума сложных функций: приведение дроби к постоянному числителю, минимум подкоренного выражения, производная, знак, физические ограничения. Колебания лайнера и электрический контур. Путь А — 10 развёрнутых задач.",
-    "summary": "Матвей Горбачёв. Поиск максимума сложных функций: приведение дроби к постоянному числителю, минимум подкоренного выражения, производная, знак, физические ограничения. Колебания лайнера и электрический контур. Путь А — 10 развёрнутых задач.",
-    "topics": [
-      "Оптимизация K/√D(x) через минимум D(x) на допустимой области",
-      "Преобразование знаменателя и степеней перед дифференцированием",
-      "Амплитуда вынужденных колебаний лайнера: оптимальный период и параметр n",
-      "Напряжение на катушке индуктивности: условие существования максимума",
-      "Знаки производной, проверка границ, ОДЗ и контроль ошибок"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "algebra_06",
-        "evidenceAnchor": "algebra",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "algebra_17",
-        "evidenceAnchor": "algebra",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "calculus_02",
-        "evidenceAnchor": "wave",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "calculus_05",
-        "evidenceAnchor": "circuit",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "calculus_11",
-        "evidenceAnchor": "circuit",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "calculus_12",
-        "evidenceAnchor": "wave",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "modeling_04",
-        "evidenceAnchor": "principle",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "modeling_10",
-        "evidenceAnchor": "circuit",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "functions_01",
-        "evidenceAnchor": "mistakes",
-        "relation": "touched"
-      }
-    ],
-    "materials": {
-      "html": "12.11.26.html",
-      "pdf": "../pdf_docs/12.11.26.pdf",
-      "tex": "../tex_docs/12.11.26.tex",
-      "lab": "12.11.26-lab.html"
+  "date": "2026-11-12",
+  "ktpRefs": [],
+  "href": "12.11.26.html",
+  "title": "Оптимизация сложных функций",
+  "navTitle": "Оптимизация сложных функций",
+  "navSubtitle": "Матвей Горбачёв. Поиск максимума сложных функций: приведение дроби к постоянному числителю, минимум подкоренного выражения, производная, знак, физические ограничения. Колебания лайнера и электрический контур. Путь А — 10 развёрнутых задач.",
+  "summary": "Матвей Горбачёв. Поиск максимума сложных функций: приведение дроби к постоянному числителю, минимум подкоренного выражения, производная, знак, физические ограничения. Колебания лайнера и электрический контур. Путь А — 10 развёрнутых задач.",
+  "topics": [
+    "Оптимизация K/√D(x) через минимум D(x) на допустимой области",
+    "Преобразование знаменателя и степеней перед дифференцированием",
+    "Амплитуда вынужденных колебаний лайнера: оптимальный период и параметр n",
+    "Напряжение на катушке индуктивности: условие существования максимума",
+    "Знаки производной, проверка границ, ОДЗ и контроль ошибок"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "algebra_06",
+      "evidenceAnchor": "algebra",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_17",
+      "evidenceAnchor": "algebra",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_02",
+      "evidenceAnchor": "wave",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_05",
+      "evidenceAnchor": "circuit",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_11",
+      "evidenceAnchor": "circuit",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_12",
+      "evidenceAnchor": "wave",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "modeling_04",
+      "evidenceAnchor": "principle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "modeling_10",
+      "evidenceAnchor": "circuit",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "functions_01",
+      "evidenceAnchor": "mistakes",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_04",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Приведение подобных слагаемых",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calculus_10",
+      "evidenceAnchor": "wave",
+      "relation": "touched",
+      "label": "Критические точки",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "12.11.26.html",
+    "pdf": "../pdf_docs/12.11.26.pdf",
+    "tex": "../tex_docs/12.11.26.tex",
+    "lab": "12.11.26-lab.html"
+  }
+},
   {
-    "date": "2026-11-05",
-    "ktpRefs": [],
-    "href": "05.11.26.html",
-    "title": "От формулы производной к поведению функции",
-    "navTitle": "Производные и исследование функции",
-    "navSubtitle": "Матвей Горбачёв. Вычисление производных: базовые формулы, произведение, частное, сложная функция, синус, косинус и показательные функции. Исследование знака производной, монотонности, экстремумов и ОДЗ. Путь А — 10 заданий.",
-    "summary": "Матвей Горбачёв. Вычисление производных: базовые формулы, произведение, частное, сложная функция, синус, косинус и показательные функции. Исследование знака производной, монотонности, экстремумов и ОДЗ. Путь А — 10 заданий.",
-    "topics": [
-      "производная степени, суммы, постоянного множителя и константы",
-      "производные произведения и частного, правила для sin и cos",
-      "производная сложной и показательной функции",
-      "знаки производной, интервалы монотонности и локальные экстремумы",
-      "ОДЗ при исследовании дробно-рациональной функции"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "calculus_02",
-        "evidenceAnchor": "rules",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "calculus_03",
-        "evidenceAnchor": "rules",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "calculus_04",
-        "evidenceAnchor": "product",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "calculus_05",
-        "evidenceAnchor": "product",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "calculus_06",
-        "evidenceAnchor": "chain",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "calculus_07",
-        "evidenceAnchor": "trig",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "calculus_08",
-        "evidenceAnchor": "exponential",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "calculus_10",
-        "evidenceAnchor": "sign",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "calculus_11",
-        "evidenceAnchor": "sign",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "calculus_12",
-        "evidenceAnchor": "sign",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "functions_01",
-        "evidenceAnchor": "rational",
-        "relation": "touched"
-      }
-    ],
-    "materials": {
-      "html": "05.11.26.html",
-      "pdf": "../pdf_docs/05.11.26.pdf",
-      "tex": "../tex_docs/05.11.26.tex",
-      "lab": "05.11.26-lab.html"
+  "date": "2026-11-05",
+  "ktpRefs": [],
+  "href": "05.11.26.html",
+  "title": "От формулы производной к поведению функции",
+  "navTitle": "Производные и исследование функции",
+  "navSubtitle": "Матвей Горбачёв. Вычисление производных: базовые формулы, произведение, частное, сложная функция, синус, косинус и показательные функции. Исследование знака производной, монотонности, экстремумов и ОДЗ. Путь А — 10 заданий.",
+  "summary": "Матвей Горбачёв. Вычисление производных: базовые формулы, произведение, частное, сложная функция, синус, косинус и показательные функции. Исследование знака производной, монотонности, экстремумов и ОДЗ. Путь А — 10 заданий.",
+  "topics": [
+    "производная степени, суммы, постоянного множителя и константы",
+    "производные произведения и частного, правила для sin и cos",
+    "производная сложной и показательной функции",
+    "знаки производной, интервалы монотонности и локальные экстремумы",
+    "ОДЗ при исследовании дробно-рациональной функции"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "calculus_02",
+      "evidenceAnchor": "rules",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_03",
+      "evidenceAnchor": "rules",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calculus_04",
+      "evidenceAnchor": "product",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_05",
+      "evidenceAnchor": "product",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_06",
+      "evidenceAnchor": "chain",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_07",
+      "evidenceAnchor": "trig",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_08",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_10",
+      "evidenceAnchor": "sign",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calculus_11",
+      "evidenceAnchor": "sign",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_12",
+      "evidenceAnchor": "sign",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "functions_01",
+      "evidenceAnchor": "rational",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "functions_05",
+      "evidenceAnchor": "sign",
+      "relation": "touched",
+      "label": "Возрастание и убывание функции",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "05.11.26.html",
+    "pdf": "../pdf_docs/05.11.26.pdf",
+    "tex": "../tex_docs/05.11.26.tex",
+    "lab": "05.11.26-lab.html"
+  }
+},
   {
-    "date": "2026-11-01",
-    "ktpRefs": [],
-    "href": "01.11.26.html",
-    "title": "Производная — наклон касательной",
-    "navTitle": "Производная — наклон касательной",
-    "navSubtitle": "Геометрический смысл производной: наклон касательной, угловой коэффициент, знаки производной, параллельные прямые и условия касания. Матвей Горбачёв, 1 ноября 2026.",
-    "summary": "Геометрический смысл производной: наклон касательной, угловой коэффициент, знаки производной, параллельные прямые и условия касания. Матвей Горбачёв, 1 ноября 2026.",
-    "topics": [
-      "производная как наклон касательной и тангенс угла",
-      "угловой коэффициент по двум точкам и проверка знака",
-      "параллельные прямые и геометрический смысл производной",
-      "чтение графиков функции и производной, точки экстремума",
-      "два условия касания, отбор кандидатов и задачи с параметром"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "calculus_17",
-        "evidenceAnchor": "slope",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "calculus_09",
-        "evidenceAnchor": "contact",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "calculus_02",
-        "evidenceAnchor": "parameter",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "calculus_03",
-        "evidenceAnchor": "contact",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "calculus_10",
-        "evidenceAnchor": "reading",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "calculus_11",
-        "evidenceAnchor": "reading",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "functions_05",
-        "evidenceAnchor": "reading",
-        "relation": "touched"
-      }
-    ],
-    "materials": {
-      "html": "01.11.26.html",
-      "pdf": "../pdf_docs/01.11.26.pdf",
-      "tex": "../tex_docs/01.11.26.tex",
-      "lab": "01.11.26-lab.html"
+  "date": "2026-11-01",
+  "ktpRefs": [],
+  "href": "01.11.26.html",
+  "title": "Производная — наклон касательной",
+  "navTitle": "Производная — наклон касательной",
+  "navSubtitle": "Геометрический смысл производной: наклон касательной, угловой коэффициент, знаки производной, параллельные прямые и условия касания. Матвей Горбачёв, 1 ноября 2026.",
+  "summary": "Геометрический смысл производной: наклон касательной, угловой коэффициент, знаки производной, параллельные прямые и условия касания. Матвей Горбачёв, 1 ноября 2026.",
+  "topics": [
+    "производная как наклон касательной и тангенс угла",
+    "угловой коэффициент по двум точкам и проверка знака",
+    "параллельные прямые и геометрический смысл производной",
+    "чтение графиков функции и производной, точки экстремума",
+    "два условия касания, отбор кандидатов и задачи с параметром"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "calculus_17",
+      "evidenceAnchor": "slope",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_09",
+      "evidenceAnchor": "contact",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calculus_02",
+      "evidenceAnchor": "parameter",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calculus_03",
+      "evidenceAnchor": "contact",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calculus_10",
+      "evidenceAnchor": "reading",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calculus_11",
+      "evidenceAnchor": "reading",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "functions_05",
+      "evidenceAnchor": "reading",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "vectors_05",
+      "evidenceAnchor": "slope",
+      "relation": "touched",
+      "label": "Угловой коэффициент прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "parameters_13",
+      "evidenceAnchor": "contact",
+      "relation": "touched",
+      "label": "Касание графиков",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "01.11.26.html",
+    "pdf": "../pdf_docs/01.11.26.pdf",
+    "tex": "../tex_docs/01.11.26.tex",
+    "lab": "01.11.26-lab.html"
+  }
+},
   {
     "date": "2026-10-25",
     "ktpRefs": [],
@@ -681,319 +758,369 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-10-22",
-    "ktpRefs": [],
-    "href": "22.10.26.html",
-    "title": "Как устроен платёж",
-    "navTitle": "Как устроен платёж",
-    "navSubtitle": "Матвей Горбачёв. Финансовые задачи ЕГЭ: кредиты и вклады, аннуитетная, дифференцированная, произвольная и смешанная схемы, таблица долга, переплата и целочисленные ограничения. Путь А — 10 заданий.",
-    "summary": "Матвей Горбачёв. Финансовые задачи ЕГЭ: кредиты и вклады, аннуитетная, дифференцированная, произвольная и смешанная схемы, таблица долга, переплата и целочисленные ограничения. Путь А — 10 заданий.",
-    "topics": [
-      "распознавание аннуитетной и дифференцированной схем",
-      "вклады с пополнением и аннуитетная формула",
-      "произвольные остатки долга и таблица платежей",
-      "переплата и строгие ограничения на каждый платёж",
-      "смешанная схема: сначала проценты, затем равные платежи"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "finance_04",
-        "evidenceAnchor": "annuity",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "finance_05",
-        "evidenceAnchor": "diff",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "finance_06",
-        "evidenceAnchor": "recurrence",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "finance_07",
-        "evidenceAnchor": "model",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "finance_08",
-        "evidenceAnchor": "models",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "finance_09",
-        "evidenceAnchor": "deposit",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "finance_11",
-        "evidenceAnchor": "model",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "finance_12",
-        "evidenceAnchor": "constraints",
-        "relation": "practiced"
-      }
-    ],
-    "materials": {
-      "html": "22.10.26.html",
-      "pdf": "../pdf_docs/22.10.26.pdf",
-      "tex": "../tex_docs/22.10.26.tex",
-      "lab": "22.10.26-lab.html"
+  "date": "2026-10-22",
+  "ktpRefs": [],
+  "href": "22.10.26.html",
+  "title": "Как устроен платёж",
+  "navTitle": "Как устроен платёж",
+  "navSubtitle": "Матвей Горбачёв. Финансовые задачи ЕГЭ: кредиты и вклады, аннуитетная, дифференцированная, произвольная и смешанная схемы, таблица долга, переплата и целочисленные ограничения. Путь А — 10 заданий.",
+  "summary": "Матвей Горбачёв. Финансовые задачи ЕГЭ: кредиты и вклады, аннуитетная, дифференцированная, произвольная и смешанная схемы, таблица долга, переплата и целочисленные ограничения. Путь А — 10 заданий.",
+  "topics": [
+    "распознавание аннуитетной и дифференцированной схем",
+    "вклады с пополнением и аннуитетная формула",
+    "произвольные остатки долга и таблица платежей",
+    "переплата и строгие ограничения на каждый платёж",
+    "смешанная схема: сначала проценты, затем равные платежи"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "finance_04",
+      "evidenceAnchor": "annuity",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "finance_05",
+      "evidenceAnchor": "diff",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "finance_06",
+      "evidenceAnchor": "recurrence",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "finance_07",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "finance_08",
+      "evidenceAnchor": "models",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "finance_09",
+      "evidenceAnchor": "deposit",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "finance_11",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "finance_12",
+      "evidenceAnchor": "constraints",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "modeling_02",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Перевод условия в формулы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "finance_02",
+      "evidenceAnchor": "deposit",
+      "relation": "touched",
+      "label": "Сложный процент",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "22.10.26.html",
+    "pdf": "../pdf_docs/22.10.26.pdf",
+    "tex": "../tex_docs/22.10.26.tex",
+    "lab": "22.10.26-lab.html"
+  }
+},
   {
-    "date": "2026-10-18",
-    "ktpRefs": [],
-    "href": "18.10.26.html",
-    "title": "Кредитные платежи",
-    "navTitle": "Кредитные платежи",
-    "navSubtitle": "Матвей Горбачёв. Кредитные задачи: дифференцированные и аннуитетные платежи, расчётная таблица, переплата, переменная ставка. Путь А — 10 заданий.",
-    "summary": "Матвей Горбачёв. Кредитные задачи: дифференцированные и аннуитетные платежи, расчётная таблица, переплата, переменная ставка. Путь А — 10 заданий.",
-    "topics": [
-      "дифференцированная схема и погашение долга равными долями",
-      "таблица начисления процентов на остаток",
-      "формулы выплат, переплаты и процента переплаты",
-      "аннуитетные платежи и рекуррентная модель",
-      "выбор периода, изменение ставки и сравнение схем"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "finance_05",
-        "evidenceAnchor": "diff",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "finance_11",
-        "evidenceAnchor": "model",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "finance_04",
-        "evidenceAnchor": "annuity",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "finance_06",
-        "evidenceAnchor": "recurrence",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "finance_10",
-        "evidenceAnchor": "rates",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "finance_08",
-        "evidenceAnchor": "compare",
-        "relation": "touched"
-      }
-    ],
-    "materials": {
-      "html": "18.10.26.html",
-      "pdf": "../pdf_docs/18.10.26.pdf",
-      "tex": "../tex_docs/18.10.26.tex",
-      "lab": "18.10.26-lab.html"
+  "date": "2026-10-18",
+  "ktpRefs": [],
+  "href": "18.10.26.html",
+  "title": "Кредитные платежи",
+  "navTitle": "Кредитные платежи",
+  "navSubtitle": "Матвей Горбачёв. Кредитные задачи: дифференцированные и аннуитетные платежи, расчётная таблица, переплата, переменная ставка. Путь А — 10 заданий.",
+  "summary": "Матвей Горбачёв. Кредитные задачи: дифференцированные и аннуитетные платежи, расчётная таблица, переплата, переменная ставка. Путь А — 10 заданий.",
+  "topics": [
+    "дифференцированная схема и погашение долга равными долями",
+    "таблица начисления процентов на остаток",
+    "формулы выплат, переплаты и процента переплаты",
+    "аннуитетные платежи и рекуррентная модель",
+    "выбор периода, изменение ставки и сравнение схем"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "finance_05",
+      "evidenceAnchor": "diff",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "finance_11",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "finance_04",
+      "evidenceAnchor": "annuity",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "finance_06",
+      "evidenceAnchor": "recurrence",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "finance_10",
+      "evidenceAnchor": "rates",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "finance_08",
+      "evidenceAnchor": "compare",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "modeling_02",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Перевод условия в формулы",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "18.10.26.html",
+    "pdf": "../pdf_docs/18.10.26.pdf",
+    "tex": "../tex_docs/18.10.26.tex",
+    "lab": "18.10.26-lab.html"
+  }
+},
   {
-    "date": "2026-10-15",
-    "ktpRefs": [],
-    "href": "15.10.26.html",
-    "title": "Вклады. Часть 2",
-    "navTitle": "Вклады. Часть 2",
-    "navSubtitle": "Матвей Горбачёв. Вклады. Часть 2: сложные проценты, таблица капитализации, пополнения и снятия, неизвестные ставка и срок, переменные ставки. Путь А — 10 задач.",
-    "summary": "Матвей Горбачёв. Вклады. Часть 2: сложные проценты, таблица капитализации, пополнения и снятия, неизвестные ставка и срок, переменные ставки. Путь А — 10 задач.",
-    "topics": [
-      "сложные проценты и капитализация вклада",
-      "таблица расчёта по годам",
-      "дополнительные взносы и снятия",
-      "нахождение неизвестной суммы, ставки и срока",
-      "вклад с переменной процентной ставкой"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "finance_02",
-        "evidenceAnchor": "principle",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "finance_03",
-        "evidenceAnchor": "table",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "finance_09",
-        "evidenceAnchor": "contributions",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "finance_10",
-        "evidenceAnchor": "rates",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "finance_12",
-        "evidenceAnchor": "unknowns",
-        "relation": "touched"
-      }
-    ],
-    "materials": {
-      "html": "15.10.26.html",
-      "pdf": "../pdf_docs/15.10.26.pdf",
-      "tex": "../tex_docs/15.10.26.tex",
-      "lab": "15.10.26-lab.html"
+  "date": "2026-10-15",
+  "ktpRefs": [],
+  "href": "15.10.26.html",
+  "title": "Вклады. Часть 2",
+  "navTitle": "Вклады. Часть 2",
+  "navSubtitle": "Матвей Горбачёв. Вклады. Часть 2: сложные проценты, таблица капитализации, пополнения и снятия, неизвестные ставка и срок, переменные ставки. Путь А — 10 задач.",
+  "summary": "Матвей Горбачёв. Вклады. Часть 2: сложные проценты, таблица капитализации, пополнения и снятия, неизвестные ставка и срок, переменные ставки. Путь А — 10 задач.",
+  "topics": [
+    "сложные проценты и капитализация вклада",
+    "таблица расчёта по годам",
+    "дополнительные взносы и снятия",
+    "нахождение неизвестной суммы, ставки и срока",
+    "вклад с переменной процентной ставкой"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "finance_02",
+      "evidenceAnchor": "principle",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "finance_03",
+      "evidenceAnchor": "table",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "finance_09",
+      "evidenceAnchor": "contributions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "finance_10",
+      "evidenceAnchor": "rates",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "finance_12",
+      "evidenceAnchor": "unknowns",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "modeling_02",
+      "evidenceAnchor": "table",
+      "relation": "touched",
+      "label": "Перевод условия в формулы",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "15.10.26.html",
+    "pdf": "../pdf_docs/15.10.26.pdf",
+    "tex": "../tex_docs/15.10.26.tex",
+    "lab": "15.10.26-lab.html"
+  }
+},
   {
-    "date": "2026-10-11",
-    "ktpRefs": [],
-    "href": "11.10.26.html",
-    "title": "Смеси, растворы и проценты",
-    "navTitle": "Смеси, растворы и проценты",
-    "navSubtitle": "Матвей Горбачёв. Смеси, растворы и проценты: массовая доля, сохранение сухого вещества, системы уравнений, повышение и снижение цены, сравнение стоимостей. Путь А — 10 задач.",
-    "summary": "Матвей Горбачёв. Смеси, растворы и проценты: массовая доля, сохранение сухого вещества, системы уравнений, повышение и снижение цены, сравнение стоимостей. Путь А — 10 задач.",
-    "topics": [
-      "смешивание растворов и сплавов",
-      "сохранение сухого вещества при сушке",
-      "системы уравнений по двум опытам",
-      "процентное повышение и снижение цены",
-      "сравнение стоимостей через отношение"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "text_08",
-        "evidenceAnchor": "mix",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "text_09",
-        "evidenceAnchor": "system",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "text_10",
-        "evidenceAnchor": "price",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "text_12",
-        "evidenceAnchor": "ratio",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "text_15",
-        "evidenceAnchor": "mix",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "text_16",
-        "evidenceAnchor": "system",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "numbers_07",
-        "evidenceAnchor": "price",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "numbers_08",
-        "evidenceAnchor": "ratio",
-        "relation": "practiced"
-      }
-    ],
-    "materials": {
-      "html": "11.10.26.html",
-      "pdf": "../pdf_docs/11.10.26.pdf",
-      "tex": "../tex_docs/11.10.26.tex"
+  "date": "2026-10-11",
+  "ktpRefs": [],
+  "href": "11.10.26.html",
+  "title": "Смеси, растворы и проценты",
+  "navTitle": "Смеси, растворы и проценты",
+  "navSubtitle": "Матвей Горбачёв. Смеси, растворы и проценты: массовая доля, сохранение сухого вещества, системы уравнений, повышение и снижение цены, сравнение стоимостей. Путь А — 10 задач.",
+  "summary": "Матвей Горбачёв. Смеси, растворы и проценты: массовая доля, сохранение сухого вещества, системы уравнений, повышение и снижение цены, сравнение стоимостей. Путь А — 10 задач.",
+  "topics": [
+    "смешивание растворов и сплавов",
+    "сохранение сухого вещества при сушке",
+    "системы уравнений по двум опытам",
+    "процентное повышение и снижение цены",
+    "сравнение стоимостей через отношение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "text_08",
+      "evidenceAnchor": "mix",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_09",
+      "evidenceAnchor": "system",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_10",
+      "evidenceAnchor": "price",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_12",
+      "evidenceAnchor": "ratio",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_15",
+      "evidenceAnchor": "mix",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_16",
+      "evidenceAnchor": "system",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "numbers_07",
+      "evidenceAnchor": "price",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "numbers_08",
+      "evidenceAnchor": "ratio",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "systems_01",
+      "evidenceAnchor": "system",
+      "relation": "touched",
+      "label": "Система двух линейных уравнений подстановкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "systems_02",
+      "evidenceAnchor": "system",
+      "relation": "touched",
+      "label": "Система двух линейных уравнений сложением",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "11.10.26.html",
+    "pdf": "../pdf_docs/11.10.26.pdf",
+    "tex": "../tex_docs/11.10.26.tex"
+  }
+},
   {
-    "date": "2026-10-08",
-    "ktpRefs": [],
-    "href": "08.10.26.html",
-    "title": "Текстовые задачи на работу и растворы",
-    "navTitle": "Текстовые задачи на работу и растворы",
-    "summary": "Табличный метод A=pt и q=mc: совместная работа, производительность, системы по работе парами, трубы, изменение состава бригад и массовая доля раствора.",
-    "topics": [
-      "производительность и совместная работа",
-      "разность времени",
-      "работа трёх исполнителей",
-      "трубы и изменение состава бригад",
-      "массовая доля растворов",
-      "смешивание и разбавление водой"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "text_06",
-        "evidenceAnchor": "work",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "text_07",
-        "evidenceAnchor": "work",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "text_08",
-        "evidenceAnchor": "mixtures",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "text_09",
-        "evidenceAnchor": "mixtures",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "text_11",
-        "evidenceAnchor": "changes",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "text_15",
-        "evidenceAnchor": "method",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "text_16",
-        "evidenceAnchor": "pair",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "modeling_01",
-        "evidenceAnchor": "method",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "modeling_02",
-        "evidenceAnchor": "method",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "modeling_09",
-        "evidenceAnchor": "time",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "modeling_14",
-        "evidenceAnchor": "changes",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "modeling_15",
-        "evidenceAnchor": "practice",
-        "relation": "practiced"
-      }
-    ],
-    "materials": {
-      "html": "08.10.26.html",
-      "pdf": "../pdf_docs/08.10.26.pdf",
-      "tex": "../tex_docs/08.10.26.tex",
-      "lab": "08.10.26-lab.html"
+  "date": "2026-10-08",
+  "ktpRefs": [],
+  "href": "08.10.26.html",
+  "title": "Текстовые задачи на работу и растворы",
+  "navTitle": "Текстовые задачи на работу и растворы",
+  "navSubtitle": "Табличный метод A=pt и q=mc: совместная работа, производительность, системы по работе парами, трубы, изменение состава бригад и массовая доля раствора.",
+  "summary": "Табличный метод A=pt и q=mc: совместная работа, производительность, системы по работе парами, трубы, изменение состава бригад и массовая доля раствора.",
+  "topics": [
+    "производительность и совместная работа",
+    "разность времени",
+    "работа трёх исполнителей",
+    "трубы и изменение состава бригад",
+    "массовая доля растворов",
+    "смешивание и разбавление водой"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "text_06",
+      "evidenceAnchor": "work",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_07",
+      "evidenceAnchor": "work",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_08",
+      "evidenceAnchor": "mixtures",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_09",
+      "evidenceAnchor": "mixtures",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_11",
+      "evidenceAnchor": "changes",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_15",
+      "evidenceAnchor": "method",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_16",
+      "evidenceAnchor": "pair",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "modeling_01",
+      "evidenceAnchor": "method",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "modeling_02",
+      "evidenceAnchor": "method",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "modeling_09",
+      "evidenceAnchor": "time",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "modeling_14",
+      "evidenceAnchor": "changes",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "modeling_15",
+      "evidenceAnchor": "practice",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "numbers_07",
+      "evidenceAnchor": "mixtures",
+      "relation": "touched",
+      "label": "Проценты и доли",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "08.10.26.html",
+    "pdf": "../pdf_docs/08.10.26.pdf",
+    "tex": "../tex_docs/08.10.26.tex",
+    "lab": "08.10.26-lab.html"
+  }
+},
   {
     "date": "2026-10-04",
     "ktpRefs": [],
@@ -1084,6 +1211,7 @@ export const LESSONS=[
   "href": "27.09.26.html",
   "title": "Из текста — в математическую модель",
   "navTitle": "Из текста — в математическую модель",
+  "navSubtitle": "Интерактивный конспект Матвея Горбачева: прикладные задачи, формулы, единицы измерения, квадратные уравнения и отбор корней.",
   "summary": "Интерактивный конспект Матвея Горбачева: прикладные задачи, формулы, единицы измерения, квадратные уравнения и отбор корней.",
   "topics": [],
   "outcomes": [
@@ -1135,6 +1263,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Возрастание и убывание функции · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "equations_20",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Отбор корней и проверка",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "modeling_02",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Перевод условия в формулы",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1150,6 +1292,7 @@ export const LESSONS=[
   "href": "24.09.26.html",
   "title": "Вектор как точное смещение",
   "navTitle": "Вектор как точное смещение",
+  "navSubtitle": "Интерактивный конспект Матвея Горбачева: векторы на координатной плоскости, длина, операции, скалярное произведение и угол между векторами.",
   "summary": "Интерактивный конспект Матвея Горбачева: векторы на координатной плоскости, длина, операции, скалярное произведение и угол между векторами.",
   "topics": [],
   "outcomes": [
@@ -1208,6 +1351,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Координатный метод в планиметрии · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "plan_basic_09",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Теорема Пифагора",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1223,6 +1373,7 @@ export const LESSONS=[
   "href": "20.09.26.html",
   "title": "Графики функций и узловые точки",
   "navTitle": "Графики функций и узловые точки",
+  "navSubtitle": "Интерактивный конспект Матвея Горбачева: графики функций и метод узловых точек.",
   "summary": "Интерактивный конспект Матвея Горбачева: графики функций и метод узловых точек.",
   "topics": [],
   "outcomes": [
@@ -1267,6 +1418,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Отбор корней и проверка · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "systems_06",
+      "evidenceAnchor": "variants",
+      "relation": "touched",
+      "label": "Системы с показательной функцией",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1282,6 +1440,7 @@ export const LESSONS=[
   "href": "17.09.26.html",
   "title": "Показательные уравнения и прикладные задачи",
   "navTitle": "Показательные уравнения и прикладные задачи",
+  "navSubtitle": "Интерактивный конспект Матвея Горбачева: показательные уравнения и задачи прикладного характера.",
   "summary": "Интерактивный конспект Матвея Горбачева: показательные уравнения и задачи прикладного характера.",
   "topics": [],
   "outcomes": [
@@ -1340,6 +1499,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Интерпретация ответа в условиях задачи · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "equations_19",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Равносильные преобразования уравнений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "modeling_02",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Перевод условия в формулы",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1355,6 +1528,7 @@ export const LESSONS=[
   "href": "13.09.26.html",
   "title": "Алгебраическая база и степени",
   "navTitle": "Алгебраическая база и степени",
+  "navSubtitle": "Интерактивный конспект Матвея Горбачёва: алгебраическая база, степени, корни, неравенства и исследовательский симулятор свойств степеней.",
   "summary": "Интерактивный конспект Матвея Горбачёва: алгебраическая база, степени, корни, неравенства и исследовательский симулятор свойств степеней.",
   "topics": [],
   "outcomes": [
@@ -1497,6 +1671,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Корень в знаменателе · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "algebra_12",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Квадратный трёхчлен",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_13",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Преобразование составных чисел в степени простых",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {

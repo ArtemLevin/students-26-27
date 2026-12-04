@@ -54,6 +54,13 @@ export const LESSONS=[
       "competencyId": "alg_07",
       "evidenceAnchor": "area",
       "relation": "touched"
+    },
+    {
+      "competencyId": "strategy_10",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Контроль единиц измерения и смысла ответа",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -125,6 +132,27 @@ export const LESSONS=[
       "competencyId": "ratio_13",
       "evidenceAnchor": "percent",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "ratio_01",
+      "evidenceAnchor": "proportion",
+      "relation": "touched",
+      "label": "Понятие отношения двух величин",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "data_07",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Составление таблицы по условию",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "model_13",
+      "evidenceAnchor": "direct",
+      "relation": "touched",
+      "label": "Задачи на отношения и пропорции",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
