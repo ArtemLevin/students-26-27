@@ -1426,64 +1426,232 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-25",
-    "ktpRefs": [],
-    "href": "25.09.26.html",
-    "title": "Трапеции, окружности и прямоугольные треугольники",
-    "navTitle": "Трапеции и окружности",
-    "navSubtitle": "касательные, высота к гипотенузе и описанная окружность",
-    "summary": "Повышенная планиметрия ОГЭ: равные касательные и биссектрисы, прямоугольная трапеция с вписанной окружностью, равнобедренная трапеция в описанной окружности, метрические соотношения высоты к гипотенузе и стратегия перехода к рабочему треугольнику.",
-    "topics": [
-      "касательные к окружности",
-      "вписанная окружность",
-      "равнобедренная трапеция",
-      "высота к гипотенузе",
-      "описанная окружность",
-      "дополнительные построения"
-    ],
-    "outcomes": [
-      {
-        "label": "Вписанная окружность и метрические связи",
-        "level": 2,
-        "competencyId": "oge_16_3_2",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Равнобедренная трапеция: отрезки оснований",
-        "level": 3,
-        "competencyId": "oge_17_4_3",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Высота к гипотенузе",
-        "level": 3,
-        "competencyId": "oge_15_4_1",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Выбор дополнительных построений",
-        "level": 2,
-        "competencyId": "oge_24_3_3",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Полная геометрическая аргументация",
-        "level": 2,
-        "competencyId": "oge_24_3_4",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "25.09.26.html",
-      "pdf": "../pdf_docs/25.09.26.pdf",
-      "tex": "../tex_docs/25.09.26.tex"
+  "date": "2026-09-25",
+  "ktpRefs": [],
+  "href": "25.09.26.html",
+  "title": "Трапеции, окружности и прямоугольные треугольники",
+  "navTitle": "Трапеции и окружности",
+  "navSubtitle": "касательные, высота к гипотенузе и описанная окружность",
+  "summary": "Повышенная планиметрия ОГЭ: равные касательные и биссектрисы, прямоугольная трапеция с вписанной окружностью, равнобедренная трапеция в описанной окружности, метрические соотношения высоты к гипотенузе и стратегия перехода к рабочему треугольнику.",
+  "topics": [
+    "касательные к окружности",
+    "вписанная окружность",
+    "равнобедренная трапеция",
+    "высота к гипотенузе",
+    "описанная окружность",
+    "дополнительные построения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_16_2_1",
+      "evidenceAnchor": "tangents",
+      "relation": "touched",
+      "label": "Касательная, хорда, секущая и радиус: углы и дуги",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_2_2",
+      "evidenceAnchor": "tangents",
+      "relation": "touched",
+      "label": "Касательная, хорда, секущая и радиус: метрическое соотношение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_2_3",
+      "evidenceAnchor": "inscribed",
+      "relation": "touched",
+      "label": "Касательная, хорда, секущая и радиус: длины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_3_1",
+      "evidenceAnchor": "inscribed",
+      "relation": "touched",
+      "label": "Вписанная окружность: углы и дуги",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_3_2",
+      "evidenceAnchor": "inscribed",
+      "relation": "touched",
+      "label": "Вписанная окружность: метрическое соотношение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_3_3",
+      "evidenceAnchor": "inscribed",
+      "relation": "touched",
+      "label": "Вписанная окружность: длины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_4_1",
+      "evidenceAnchor": "circumscribed",
+      "relation": "touched",
+      "label": "Описанная окружность: углы и дуги",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_4_2",
+      "evidenceAnchor": "circumscribed",
+      "relation": "touched",
+      "label": "Описанная окружность: метрическое соотношение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_4_3",
+      "evidenceAnchor": "circumscribed",
+      "relation": "touched",
+      "label": "Описанная окружность: длины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_1",
+      "evidenceAnchor": "height",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: основное свойство",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_2",
+      "evidenceAnchor": "height",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: элементы треугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_3",
+      "evidenceAnchor": "height",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_4",
+      "evidenceAnchor": "height",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: площадь",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_4_1",
+      "evidenceAnchor": "inscribed",
+      "relation": "touched",
+      "label": "Трапеция: свойства сторон и углов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_4_2",
+      "evidenceAnchor": "circumscribed",
+      "relation": "touched",
+      "label": "Трапеция: диагонали",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_4_3",
+      "evidenceAnchor": "circumscribed",
+      "relation": "touched",
+      "label": "Трапеция: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_2_2",
+      "evidenceAnchor": "height",
+      "relation": "touched",
+      "label": "Треугольники и их элементы: ключевой признак",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_2_4",
+      "evidenceAnchor": "height",
+      "relation": "touched",
+      "label": "Треугольники и их элементы: полная аргументация",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_3_2",
+      "evidenceAnchor": "inscribed",
+      "relation": "touched",
+      "label": "Четырёхугольники и их элементы: ключевой признак",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_3_3",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Четырёхугольники и их элементы: дополнительное построение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_3_4",
+      "evidenceAnchor": "inscribed",
+      "relation": "touched",
+      "label": "Четырёхугольники и их элементы: полная аргументация",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_4_3",
+      "evidenceAnchor": "tangents",
+      "relation": "touched",
+      "label": "Окружности и их элементы: дополнительное построение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_4_2",
+      "evidenceAnchor": "inscribed",
+      "relation": "touched",
+      "label": "Комбинации многоугольников и окружностей: метрические соотношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_4_5",
+      "evidenceAnchor": "circumscribed",
+      "relation": "touched",
+      "label": "Комбинации многоугольников и окружностей: комбинированное решение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Вписанная окружность и метрические связи",
+      "level": 2,
+      "competencyId": "oge_16_3_2",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Равнобедренная трапеция: отрезки оснований",
+      "level": 3,
+      "competencyId": "oge_17_4_3",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Высота к гипотенузе",
+      "level": 3,
+      "competencyId": "oge_15_4_1",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Выбор дополнительных построений",
+      "level": 2,
+      "competencyId": "oge_24_3_3",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Полная геометрическая аргументация",
+      "level": 2,
+      "competencyId": "oge_24_3_4",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "25.09.26.html",
+    "pdf": "../pdf_docs/25.09.26.pdf",
+    "tex": "../tex_docs/25.09.26.tex"
+  }
+},
   {
     "date": "2026-09-20",
     "ktpRefs": [],

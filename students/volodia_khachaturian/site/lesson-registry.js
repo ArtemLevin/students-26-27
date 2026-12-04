@@ -2089,119 +2089,266 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-26",
-    "ktpRefs": [],
-    "href": "26.09.26.html",
-    "title": "Средняя скорость: полный путь, полное время и доли пути",
-    "navTitle": "Средняя скорость",
-    "navSubtitle": "полный путь, полное время, доли пути и алгебра дробей",
-    "summary": "Средняя путевая скорость через полный путь и полное время: разбиение движения на участки, восстановление Sᵢ и tᵢ, случаи равных долей пути и времени, проценты пути, работа с алгебраическими дробями и проверка физического смысла результата.",
-    "topics": [
-      "средняя путевая скорость",
-      "полный путь и полное время",
-      "равные доли пути",
-      "равные доли времени",
-      "алгебра дробей"
-    ],
-    "outcomes": [
-      {
-        "label": "Перевод и согласование единиц",
-        "level": 2,
-        "competencyId": "measure_03",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Путь и перемещение",
-        "level": 2,
-        "competencyId": "kin_04",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Равномерное движение",
-        "level": 2,
-        "competencyId": "kin_05",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Средняя путевая скорость",
-        "level": 2,
-        "competencyId": "kin_06",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Путь S = vt",
-        "level": 2,
-        "competencyId": "kin_07",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Время t = S/v",
-        "level": 2,
-        "competencyId": "kin_08",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Выбор формулы по типу условия",
-        "level": 2,
-        "competencyId": "exam_02",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Размерностная проверка",
-        "level": 1,
-        "competencyId": "exam_03",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Полное решение расчётной задачи",
-        "level": 1,
-        "competencyId": "exam_23",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Формула перед подстановкой",
-        "level": 2,
-        "competencyId": "exam_24",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Алгебраические дроби",
-        "level": 2,
-        "competencyId": "exam_25",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Единицы и оформление результата",
-        "level": 2,
-        "competencyId": "exam_27",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Проверка физического смысла",
-        "level": 2,
-        "competencyId": "exam_28",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "26.09.26.html",
-      "pdf": "../pdf_docs/26.09.26.pdf",
-      "tex": "../tex_docs/26.09.26.tex"
+  "date": "2026-09-26",
+  "ktpRefs": [],
+  "href": "26.09.26.html",
+  "title": "Средняя скорость: полный путь, полное время и доли пути",
+  "navTitle": "Средняя скорость",
+  "navSubtitle": "полный путь, полное время, доли пути и алгебра дробей",
+  "summary": "Средняя путевая скорость через полный путь и полное время: разбиение движения на участки, восстановление Sᵢ и tᵢ, случаи равных долей пути и времени, проценты пути, работа с алгебраическими дробями и проверка физического смысла результата.",
+  "topics": [
+    "средняя путевая скорость",
+    "полный путь и полное время",
+    "равные доли пути",
+    "равные доли времени",
+    "алгебра дробей"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "measure_03",
+      "evidenceAnchor": "selfCheck",
+      "relation": "touched",
+      "label": "Перевод единиц в СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_04",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Траектория, путь и перемещение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_05",
+      "evidenceAnchor": "average",
+      "relation": "touched",
+      "label": "Равномерное и неравномерное движение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_06",
+      "evidenceAnchor": "average",
+      "relation": "touched",
+      "label": "Средняя скорость: v = S/t",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_07",
+      "evidenceAnchor": "average",
+      "relation": "touched",
+      "label": "Нахождение пути по скорости и времени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_08",
+      "evidenceAnchor": "average",
+      "relation": "touched",
+      "label": "Нахождение времени по пути и скорости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_13",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Проекция скорости и знак направления",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_14",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Сложение перемещений на прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_17",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Ускорение как изменение скорости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_18",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Равноускоренное прямолинейное движение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_19",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "v = v₀ + at",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_20",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "s = v₀t + at²/2",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_21",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "v² − v₀² = 2as",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_22",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Средняя скорость при равноускоренном движении в одном направлении",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_02",
+      "evidenceAnchor": "cases",
+      "relation": "touched",
+      "label": "Выбор формулы по условию задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_03",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Проверка размерности физической величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_23",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Запись полного решения расчётной задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_24",
+      "evidenceAnchor": "average",
+      "relation": "touched",
+      "label": "Запись исходных формул перед подстановкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_25",
+      "evidenceAnchor": "algebra",
+      "relation": "touched",
+      "label": "Преобразование формул и выражение неизвестной величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_27",
+      "evidenceAnchor": "selfCheck",
+      "relation": "touched",
+      "label": "Округление результата и указание единицы измерения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_28",
+      "evidenceAnchor": "cases",
+      "relation": "touched",
+      "label": "Проверка физического смысла полученного ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Перевод и согласование единиц",
+      "level": 2,
+      "competencyId": "measure_03",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Путь и перемещение",
+      "level": 2,
+      "competencyId": "kin_04",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Равномерное движение",
+      "level": 2,
+      "competencyId": "kin_05",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Средняя путевая скорость",
+      "level": 2,
+      "competencyId": "kin_06",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Путь S = vt",
+      "level": 2,
+      "competencyId": "kin_07",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Время t = S/v",
+      "level": 2,
+      "competencyId": "kin_08",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Выбор формулы по типу условия",
+      "level": 2,
+      "competencyId": "exam_02",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Размерностная проверка",
+      "level": 1,
+      "competencyId": "exam_03",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Полное решение расчётной задачи",
+      "level": 1,
+      "competencyId": "exam_23",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Формула перед подстановкой",
+      "level": 2,
+      "competencyId": "exam_24",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Алгебраические дроби",
+      "level": 2,
+      "competencyId": "exam_25",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Единицы и оформление результата",
+      "level": 2,
+      "competencyId": "exam_27",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Проверка физического смысла",
+      "level": 2,
+      "competencyId": "exam_28",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "26.09.26.html",
+    "pdf": "../pdf_docs/26.09.26.pdf",
+    "tex": "../tex_docs/26.09.26.tex"
+  }
+},
   {
     "date": "2026-09-23",
     "ktpRefs": [],

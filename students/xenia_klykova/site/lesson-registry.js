@@ -1876,59 +1876,122 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-28",
-    "ktpRefs": [],
-    "href": "28.09.26.html",
-    "title": "Математическое ожидание: распределение и число испытаний",
-    "navTitle": "Математическое ожидание",
-    "navSubtitle": "распределение · E(X)=np · 1/p · r/p",
-    "summary": "Математическое ожидание дискретной случайной величины как долгосрочное среднее; построение распределения; линейность ожидания для суммы индикаторов; ожидаемое число успехов в n испытаниях; ожидаемое число испытаний до первого и нескольких успехов.",
-    "topics": [
-      "математическое ожидание",
-      "дискретная случайная величина",
-      "распределение",
-      "число успехов",
-      "число испытаний до успеха"
-    ],
-    "outcomes": [
-      {
-        "label": "Смысл математического ожидания как долгосрочного среднего",
-        "level": 2,
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Вычисление E(X) по распределению",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Построение распределения числа событий",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Ожидаемое число успехов в фиксированном числе испытаний",
-        "level": 3,
-        "competencyId": "t5_bernoulli",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Ожидаемое число испытаний до первого и нескольких успехов",
-        "level": 2,
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "28.09.26.html",
-      "pdf": "../pdf_docs/28.09.26.pdf",
-      "tex": "../tex_docs/28.09.26.tex"
+  "date": "2026-09-28",
+  "ktpRefs": [],
+  "href": "28.09.26.html",
+  "title": "Математическое ожидание: распределение и число испытаний",
+  "navTitle": "Математическое ожидание",
+  "navSubtitle": "распределение · E(X)=np · 1/p · r/p",
+  "summary": "Математическое ожидание дискретной случайной величины как долгосрочное среднее; построение распределения; линейность ожидания для суммы индикаторов; ожидаемое число успехов в n испытаниях; ожидаемое число испытаний до первого и нескольких успехов.",
+  "topics": [
+    "математическое ожидание",
+    "дискретная случайная величина",
+    "распределение",
+    "число успехов",
+    "число испытаний до успеха"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege2027_t6_random_variable",
+      "evidenceAnchor": "meaning",
+      "relation": "touched",
+      "label": "Случайная величина и её значения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege2027_t6_distribution",
+      "evidenceAnchor": "distribution",
+      "relation": "touched",
+      "label": "Распределение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege2027_t6_expectation",
+      "evidenceAnchor": "meaning",
+      "relation": "touched",
+      "label": "Математическое ожидание",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege2027_t6_distributions",
+      "evidenceAnchor": "formulas",
+      "relation": "touched",
+      "label": "Типовые распределения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_distribution",
+      "evidenceAnchor": "distribution",
+      "relation": "touched",
+      "label": "Распределение числа успехов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_product",
+      "evidenceAnchor": "distribution",
+      "relation": "touched",
+      "label": "Умножение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_complement",
+      "evidenceAnchor": "distribution",
+      "relation": "touched",
+      "label": "Противоположное событие",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_bernoulli",
+      "evidenceAnchor": "formulas",
+      "relation": "touched",
+      "label": "Схема Бернулли",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_repeated",
+      "evidenceAnchor": "formulas",
+      "relation": "touched",
+      "label": "Повторные испытания",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Смысл математического ожидания как долгосрочного среднего",
+      "level": 2,
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Вычисление E(X) по распределению",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Построение распределения числа событий",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Ожидаемое число успехов в фиксированном числе испытаний",
+      "level": 3,
+      "competencyId": "t5_bernoulli",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Ожидаемое число испытаний до первого и нескольких успехов",
+      "level": 2,
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "28.09.26.html",
+    "pdf": "../pdf_docs/28.09.26.pdf",
+    "tex": "../tex_docs/28.09.26.tex"
+  }
+},
   {
     "date": "2026-09-24",
     "ktpRefs": [],
