@@ -1430,56 +1430,133 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-10-07",
-    "ktpRefs": [],
-    "href": "07.10.26.html",
-    "title": "Быстрые методы первой части ЕГЭ",
-    "navTitle": "Быстрые методы первой части",
-    "navSubtitle": "тождества · тригонометрия · корни · векторы · вероятность",
-    "summary": "Повторение коротких приёмов первой части: сумма квадратов через тождества, дополнительные углы в прямоугольном треугольнике, точные корни, координатные операции с векторами и классическая вероятность.",
-    "topics": [
-      "алгебраические тождества",
-      "прямоугольный треугольник",
-      "точные корни",
-      "векторы",
-      "классическая вероятность"
-    ],
-    "outcomes": [
-      {
-        "label": "Прямоугольный треугольник: sin и cos дополнительных углов",
-        "level": 2,
-        "competencyId": "t1_right",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Тождества и короткие преобразования без поиска лишних неизвестных",
-        "level": 2,
-        "competencyId": "t7_power_actions",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Координаты, сумма и скалярное произведение векторов",
-        "level": 2,
-        "competencyId": "t2_dot",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Классическая вероятность после фиксации одного участника",
-        "level": 3,
-        "competencyId": "t4_classic",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "07.10.26.html",
-      "pdf": "../pdf_docs/07.10.26.pdf",
-      "tex": "../tex_docs/07.10.26.tex"
+  "date": "2026-10-07",
+  "ktpRefs": [],
+  "href": "07.10.26.html",
+  "title": "Быстрые методы первой части ЕГЭ",
+  "navTitle": "Быстрые методы первой части",
+  "navSubtitle": "тождества · тригонометрия · корни · векторы · вероятность",
+  "summary": "Повторение коротких приёмов первой части: сумма квадратов через тождества, дополнительные углы в прямоугольном треугольнике, точные корни, координатные операции с векторами и классическая вероятность.",
+  "topics": [
+    "алгебраические тождества",
+    "прямоугольный треугольник",
+    "точные корни",
+    "векторы",
+    "классическая вероятность"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t1_right",
+      "evidenceAnchor": "trig",
+      "relation": "touched",
+      "label": "Прямоугольный треугольник",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Действия со степенями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_algebra",
+      "evidenceAnchor": "identities",
+      "relation": "touched",
+      "label": "Алгебраические выражения и дроби",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_radical_num",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Числовые иррациональные выражения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_nth_root",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Корень степени n",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_coordinates",
+      "evidenceAnchor": "vectors",
+      "relation": "touched",
+      "label": "Координаты вектора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_length",
+      "evidenceAnchor": "vectors",
+      "relation": "touched",
+      "label": "Длина вектора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_operations",
+      "evidenceAnchor": "vectors",
+      "relation": "touched",
+      "label": "Сложение и умножение векторов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_dot",
+      "evidenceAnchor": "vectors",
+      "relation": "touched",
+      "label": "Скалярное произведение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t4_classic",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Равновозможные исходы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t4_selection",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Случайный выбор объекта",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Прямоугольный треугольник: sin и cos дополнительных углов",
+      "level": 2,
+      "competencyId": "t1_right",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Тождества и короткие преобразования без поиска лишних неизвестных",
+      "level": 2,
+      "competencyId": "t7_power_actions",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Координаты, сумма и скалярное произведение векторов",
+      "level": 2,
+      "competencyId": "t2_dot",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Классическая вероятность после фиксации одного участника",
+      "level": 3,
+      "competencyId": "t4_classic",
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "07.10.26.html",
+    "pdf": "../pdf_docs/07.10.26.pdf",
+    "tex": "../tex_docs/07.10.26.tex"
+  }
+},
   {
     "date": "2026-10-05",
     "ktpRefs": [],
