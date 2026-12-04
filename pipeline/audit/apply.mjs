@@ -44,7 +44,9 @@ export function validateManifest(m){
 function stageIntent({root,ctx,s,additions,stage,guard}){
   const files=[
     path.join(root,'pipeline','publication-intents',ctx.id,s.metadata.date+'.json'),
-    path.join(root,'pipeline','intents',ctx.id+'-'+s.metadata.date+'.json')
+    path.join(root,'pipeline','intents',ctx.id+'-'+s.metadata.date+'.json'),
+    path.join(ctx.metadataDir,s.metadata.date+'.intent.json'),
+    path.join(ctx.metadataDir,s.metadata.date+'.publication-intent.json')
   ];
   for(const file of files)guard(file);
   const existing=files.filter(f=>fs.existsSync(f));
