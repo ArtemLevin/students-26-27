@@ -1172,51 +1172,100 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-25",
-    "ktpRefs": [],
-    "href": "25.09.26.html",
-    "title": "Производная и касательная",
-    "navTitle": "Производная и касательная",
-    "navSubtitle": "угловой коэффициент · параллельность · точка касания",
-    "summary": "На занятии закреплена связь f′(x₀)=k=tg α и отработаны основные типы задач на касательную: вычисление производной по двум точкам прямой, использование параллельности, чтение уровня y=m на графике производной и поиск абсциссы точки касания по двум условиям.",
-    "topics": [
-      "производная",
-      "касательная",
-      "угловой коэффициент",
-      "параллельные прямые",
-      "график производной",
-      "точка касания"
-    ],
-    "outcomes": [
-      {
-        "label": "Геометрический смысл производной",
-        "level": 3,
-        "competencyId": "t8_geometric",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Чтение графика производной",
-        "level": 3,
-        "competencyId": "t8_derivative_graph",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Задачи на касательную",
-        "level": 3,
-        "competencyId": "t8_interpret",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "25.09.26.html",
-      "pdf": "../pdf_docs/25.09.26.pdf",
-      "tex": "../tex_docs/25.09.26.tex",
-      "lab": "25.09.26-lab.html"
+  "date": "2026-09-25",
+  "ktpRefs": [],
+  "href": "25.09.26.html",
+  "title": "Производная и касательная",
+  "navTitle": "Производная и касательная",
+  "navSubtitle": "угловой коэффициент · параллельность · точка касания",
+  "summary": "На занятии закреплена связь f′(x₀)=k=tg α и отработаны основные типы задач на касательную: вычисление производной по двум точкам прямой, использование параллельности, чтение уровня y=m на графике производной и поиск абсциссы точки касания по двум условиям.",
+  "topics": [
+    "производная",
+    "касательная",
+    "угловой коэффициент",
+    "параллельные прямые",
+    "график производной",
+    "точка касания"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t8_geometric",
+      "evidenceAnchor": "core",
+      "relation": "touched",
+      "label": "Геометрический смысл производной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_tangent",
+      "evidenceAnchor": "slope",
+      "relation": "touched",
+      "label": "Касательная к графику",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_derivative_graph",
+      "evidenceAnchor": "parallel",
+      "relation": "touched",
+      "label": "График производной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_interpret",
+      "evidenceAnchor": "parallel",
+      "relation": "touched",
+      "label": "Графики f и f′",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_derivative_rules",
+      "evidenceAnchor": "contact",
+      "relation": "touched",
+      "label": "Правила дифференцирования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_elementary_derivatives",
+      "evidenceAnchor": "contact",
+      "relation": "touched",
+      "label": "Производные элементарных функций",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "contact",
+      "relation": "touched",
+      "label": "Линейные, квадратные и кубические",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Геометрический смысл производной",
+      "level": 3,
+      "competencyId": "t8_geometric",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Чтение графика производной",
+      "level": 3,
+      "competencyId": "t8_derivative_graph",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Задачи на касательную",
+      "level": 3,
+      "competencyId": "t8_interpret",
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "25.09.26.html",
+    "pdf": "../pdf_docs/25.09.26.pdf",
+    "tex": "../tex_docs/25.09.26.tex",
+    "lab": "25.09.26-lab.html"
+  }
+},
   {
     "date": "2026-09-21",
     "ktpRefs": [],
