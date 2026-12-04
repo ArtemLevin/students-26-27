@@ -131,22 +131,32 @@
     return clampLevel(state.levels[item.id] ?? item.level ?? 0);
   }
 
+  // Study coverage is independent of diagnostic mastery.
+  let coverageById = new Map();
+  function hasCoverage(item) { return levelOf(item) > 0 || coverageById.has(item.id); }
+  function coverageHistory(item) {
+    return (coverageById.get(item.id)?.entries || []).map(entry => ({
+      date: entry.date.split('-').reverse().join('.'),
+      text: ({touched:'Рассмотрено',practiced:'Отработано',assessed:'Оценивалось'}[entry.relation] || 'Изучено') + ': ' + entry.title,
+      href: entry.href + '#' + entry.anchor
+    }));
+  }
   function statusOf(item) {
     if (state.repeat.has(item.id)) return "repeat";
-    return levelOf(item) > 0 ? "covered" : "future";
+    return hasCoverage(item) ? "covered" : "future";
   }
 
   function statusLabel(item) {
     if (state.repeat.has(item.id)) return "Пора повторить";
     const level = levelOf(item);
-    return level > 0 ? `${LEVEL_LABELS[level]} · уровень ${level}/4` : "Ещё впереди";
+    return level > 0 ? `${LEVEL_LABELS[level]} · уровень ${level}/4` : coverageById.has(item.id) ? "Изучено · уровень не оценён" : "Ещё впереди";
   }
 
   function filterMatches(item) {
     const status = statusOf(item);
-    if (state.filter === "covered") return levelOf(item) > 0;
+    if (state.filter === "covered") return hasCoverage(item);
     if (state.filter === "repeat") return status === "repeat";
-    if (state.filter === "future") return levelOf(item) === 0 && status !== "repeat";
+    if (state.filter === "future") return status === "future";
     return true;
   }
 
@@ -157,9 +167,9 @@
   }
 
   function computeSummary() {
-    const covered = allItems.filter(item => levelOf(item) > 0).length;
+    const covered = allItems.filter(item => hasCoverage(item)).length;
     const repeat = state.repeat.size;
-    const touched = allItems.filter(item => levelOf(item) > 0 || state.repeat.has(item.id)).length;
+    const touched = allItems.filter(item => hasCoverage(item) || state.repeat.has(item.id)).length;
     return {
       total: allItems.length,
       covered,
@@ -270,7 +280,7 @@
   function renderCatalog() {
     els.catalog.innerHTML = DATA.groups.map(group => {
       const fullItems = group.items.map(item => itemById.get(item.id));
-      const touched = fullItems.filter(item => levelOf(item) > 0 || state.repeat.has(item.id)).length;
+      const touched = fullItems.filter(item => hasCoverage(item) || state.repeat.has(item.id)).length;
       const rows = fullItems.map(item => {
         const level = levelOf(item);
         const status = statusOf(item);
@@ -344,7 +354,7 @@
       };
     }
 
-    const futureItem = allItems.find(item => levelOf(item) === 0);
+    const futureItem = allItems.find(item => !hasCoverage(item) && !state.repeat.has(item.id));
     if (futureItem) {
       return {
         item: futureItem,
@@ -434,7 +444,7 @@
         const rect = label.getBoundingClientRect();
         const touched = group.items.filter(raw => {
           const item = itemById.get(raw.id);
-          return levelOf(item) > 0 || state.repeat.has(item.id);
+          return hasCoverage(item) || state.repeat.has(item.id);
         }).length;
         showTooltipContent(
           group.title,
@@ -523,12 +533,15 @@
     // catalog so newly published lessons also appear in dialog history.
     const canonicalItem = DATA.groups.find(group => group.id === item.groupId)
       ?.items.find(entry => entry.id === id);
-    const evidence = Array.isArray(canonicalItem?.evidence)
+    const current = coverageHistory(item);
+    const known = new Set(current.map(entry => entry.href));
+    const previous = Array.isArray(canonicalItem?.evidence)
       ? canonicalItem.evidence : (Array.isArray(item.evidence) ? item.evidence : []);
+    const evidence = [...current, ...previous.filter(entry => !known.has(entry.href))];
 
     els.dialogGroup.textContent = `${item.groupShort} · ${item.groupTitle}`;
     els.dialogTitle.textContent = item.title;
-    els.dialogLevel.textContent = `${level} / 4 · ${LEVEL_LABELS[level]}`;
+    els.dialogLevel.textContent = `${level} / 4 · ${level === 0 && coverageById.has(item.id) ? 'Изучено · уровень не оценён' : LEVEL_LABELS[level]}`;
     els.dialogExam.textContent = item.exam || "ЕГЭ профиль";
     els.dialogDescription.textContent = item.description;
     els.dialogDiagnostic.textContent = item.diagnostic;
@@ -672,4 +685,9 @@
   initTheme();
   renderMaterials();
   renderAll();
+  Promise.all([import('./lesson-registry.js?v=20261204-audit1'), import('../../../shared/student-dashboard/learning-coverage.js')])
+    .then(([{LESSONS},{cumulativeCoverage}]) => {
+      coverageById = cumulativeCoverage(LESSONS, {knownIds:new Set(itemById.keys())}).byId;
+      renderAll();
+    }).catch(error => console.warn('Не удалось загрузить охват занятий:', error));
 })();
