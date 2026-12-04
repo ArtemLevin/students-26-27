@@ -1653,301 +1653,1169 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-20",
-    "ktpRefs": [],
-    "href": "20.09.26.html",
-    "title": "Ключевые идеи урока: уравнения, смеси, графики и геометрия",
-    "navTitle": "Уравнения, смеси и кусочные графики",
-    "navSubtitle": "модуль, концентрации, y=m и окружность",
-    "summary": "Комплексное повторение ОГЭ: чётные степени и модуль, два способа решения уравнений, смеси и высушивание, кусочные графики с граничными точками, параметр y=m и геометрическая стратегия через радиусы и прямоугольные треугольники.",
-    "topics": [
-      "чётные степени и модуль",
-      "смеси и высушивание",
-      "кусочный график",
-      "параметр y=m",
-      "окружность и квадрат"
-    ],
-    "outcomes": [
-      {
-        "label": "Выбор метода решения уравнения",
-        "level": 3,
-        "competencyId": "oge_9_2_2",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Смеси и концентрации",
-        "level": 3,
-        "competencyId": "oge_21_1_2",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Параметр и число пересечений",
-        "level": 3,
-        "competencyId": "oge_22_3_5",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Осмысленные дополнительные построения",
-        "level": 3,
-        "competencyId": "oge_24_3_3",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "20.09.26.html",
-      "pdf": "../pdf_docs/20.09.26.pdf",
-      "tex": "../tex_docs/20.09.26.tex",
-      "lab": "20.09.26-lab.html"
+  "date": "2026-09-20",
+  "ktpRefs": [],
+  "href": "20.09.26.html",
+  "title": "Ключевые идеи урока: уравнения, смеси, графики и геометрия",
+  "navTitle": "Уравнения, смеси и кусочные графики",
+  "navSubtitle": "модуль, концентрации, y=m и окружность",
+  "summary": "Комплексное повторение ОГЭ: чётные степени и модуль, два способа решения уравнений, смеси и высушивание, кусочные графики с граничными точками, параметр y=m и геометрическая стратегия через радиусы и прямоугольные треугольники.",
+  "topics": [
+    "чётные степени и модуль",
+    "смеси и высушивание",
+    "кусочный график",
+    "параметр y=m",
+    "окружность и квадрат"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_8_1_2",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Степени с целым показателем: тождественное преобразование",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_8_2_2",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Квадратные корни: тождественное преобразование",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Алгебраические выражения: тождественное преобразование",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_1_1",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Уравнения: выбор метода",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_1_3",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Уравнения: равносильные преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_9_2_2",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Квадратные уравнения: выбор метода",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_9_2_3",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Квадратные уравнения: вычисление корней",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_9_2_4",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Квадратные уравнения: проверка корней",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_1_4",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Уравнения: решение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_1_5",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Уравнения: проверка и запись",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_1_1",
+      "evidenceAnchor": "mixtures",
+      "relation": "touched",
+      "label": "Проценты, сплавы и смеси: выбор неизвестной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_1_3",
+      "evidenceAnchor": "mixtures",
+      "relation": "touched",
+      "label": "Проценты, сплавы и смеси: составление уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_1_4",
+      "evidenceAnchor": "mixtures",
+      "relation": "touched",
+      "label": "Проценты, сплавы и смеси: проверка смысла",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_11_4_1",
+      "evidenceAnchor": "graphs",
+      "relation": "touched",
+      "label": "Функции с модулем: характерные точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_11_4_2",
+      "evidenceAnchor": "graphs",
+      "relation": "touched",
+      "label": "Функции с модулем: преобразование графика",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_1",
+      "evidenceAnchor": "graphs",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: построение основы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_2",
+      "evidenceAnchor": "graphs",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: область определения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_11_2_1",
+      "evidenceAnchor": "graphs",
+      "relation": "touched",
+      "label": "Параболы: характерные точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_11_2_2",
+      "evidenceAnchor": "graphs",
+      "relation": "touched",
+      "label": "Параболы: преобразование графика",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_1_3",
+      "evidenceAnchor": "graphs",
+      "relation": "touched",
+      "label": "Параболы: особые точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_3",
+      "evidenceAnchor": "graphs",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: особые точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_5",
+      "evidenceAnchor": "graphs",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: пересечение с прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_1",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: основное свойство",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_3",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_2_4",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Прямоугольник: площадь",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_4_1",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Комбинации многоугольников и окружностей: структурный анализ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_4_2",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Комбинации многоугольников и окружностей: метрические соотношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_4_5",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Комбинации многоугольников и окружностей: комбинированное решение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Выбор метода решения уравнения",
+      "level": 3,
+      "competencyId": "oge_9_2_2",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Смеси и концентрации",
+      "level": 3,
+      "competencyId": "oge_21_1_2",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Параметр и число пересечений",
+      "level": 3,
+      "competencyId": "oge_22_3_5",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Осмысленные дополнительные построения",
+      "level": 3,
+      "competencyId": "oge_24_3_3",
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "20.09.26.html",
+    "pdf": "../pdf_docs/20.09.26.pdf",
+    "tex": "../tex_docs/20.09.26.tex",
+    "lab": "20.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-19",
-    "ktpRefs": [],
-    "href": "19.09.26.html",
-    "title": "Трапеция: ключевые методы и дополнительные построения",
-    "navTitle": "Трапеция: ключевые методы",
-    "navSubtitle": "высота, перенос, окружность и средняя линия",
-    "summary": "Площадь и средняя линия трапеции, поиск высоты через треугольник, параллельный перенос боковой стороны или диагонали, формула Герона, равнобедренная трапеция, вписанная окружность и метрические соотношения прямоугольного треугольника.",
-    "topics": [
-      "площадь трапеции",
-      "параллельный перенос",
-      "равнобедренная трапеция",
-      "вписанная окружность",
-      "высота к гипотенузе",
-      "середины диагоналей"
-    ],
-    "outcomes": [
-      {
-        "label": "Трапеция: площадь и высота",
-        "level": 3,
-        "competencyId": "oge_17_4_4",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Трапеция: длины и отношения",
-        "level": 3,
-        "competencyId": "oge_17_4_3",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Диагонали трапеции",
-        "level": 3,
-        "competencyId": "oge_17_4_2",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Осмысленные дополнительные построения",
-        "level": 3,
-        "competencyId": "oge_24_3_3",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "19.09.26.html",
-      "pdf": "../pdf_docs/19.09.26.pdf",
-      "tex": "../tex_docs/19.09.26.tex",
-      "lab": "19.09.26-lab.html"
+  "date": "2026-09-19",
+  "ktpRefs": [],
+  "href": "19.09.26.html",
+  "title": "Трапеция: ключевые методы и дополнительные построения",
+  "navTitle": "Трапеция: ключевые методы",
+  "navSubtitle": "высота, перенос, окружность и средняя линия",
+  "summary": "Площадь и средняя линия трапеции, поиск высоты через треугольник, параллельный перенос боковой стороны или диагонали, формула Герона, равнобедренная трапеция, вписанная окружность и метрические соотношения прямоугольного треугольника.",
+  "topics": [
+    "площадь трапеции",
+    "параллельный перенос",
+    "равнобедренная трапеция",
+    "вписанная окружность",
+    "высота к гипотенузе",
+    "середины диагоналей"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_17_4_3",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Трапеция: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_4_4",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Трапеция: площадь",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_3_3",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Четырёхугольники и их элементы: дополнительное построение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_3_1",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Четырёхугольники: анализ чертежа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_3_2",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Четырёхугольники: выбор теоремы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_2_4",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Треугольники общего вида: площадь",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_1_4",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Треугольники: отношения площадей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_4_1",
+      "evidenceAnchor": "iso",
+      "relation": "touched",
+      "label": "Трапеция: свойства сторон и углов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_4_2",
+      "evidenceAnchor": "iso",
+      "relation": "touched",
+      "label": "Трапеция: диагонали",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_2_2",
+      "evidenceAnchor": "iso",
+      "relation": "touched",
+      "label": "Четырёхугольники: метрические соотношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_3_1",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Вписанная окружность: углы и дуги",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_3_2",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Вписанная окружность: метрическое соотношение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_3_3",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Вписанная окружность: длины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_4_2",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Комбинации многоугольников и окружностей: метрические соотношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_2",
+      "evidenceAnchor": "triangle",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: элементы треугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_3",
+      "evidenceAnchor": "triangle",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_1_2",
+      "evidenceAnchor": "triangle",
+      "relation": "touched",
+      "label": "Треугольники: метрические соотношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_3_4",
+      "evidenceAnchor": "midpoints",
+      "relation": "touched",
+      "label": "Четырёхугольники и их элементы: полная аргументация",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Трапеция: площадь и высота",
+      "level": 3,
+      "competencyId": "oge_17_4_4",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Трапеция: длины и отношения",
+      "level": 3,
+      "competencyId": "oge_17_4_3",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Диагонали трапеции",
+      "level": 3,
+      "competencyId": "oge_17_4_2",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Осмысленные дополнительные построения",
+      "level": 3,
+      "competencyId": "oge_24_3_3",
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "19.09.26.html",
+    "pdf": "../pdf_docs/19.09.26.pdf",
+    "tex": "../tex_docs/19.09.26.tex",
+    "lab": "19.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-13",
-    "ktpRefs": [],
-    "href": "13.09.26.html",
-    "title": "Повторение задач повышенной сложности: алгебра, графики и геометрия",
-    "navTitle": "Повторение: алгебра, графики и геометрия",
-    "navSubtitle": "интервалы, системы, параметры и трапеции",
-    "summary": "Комплексное повторение ОГЭ: рациональные неравенства и ОДЗ, текстовые задачи на работу, системы двумя способами, рациональные и кусочные графики, высота в прямоугольном треугольнике и стратегия дополнительных построений в трапеции.",
-    "topics": [
-      "метод интервалов",
-      "системы уравнений",
-      "задачи на работу",
-      "выколотые точки",
-      "графики с модулем",
-      "треугольники и трапеции"
-    ],
-    "outcomes": [
-      {
-        "label": "Метод интервалов и границы",
-        "level": 3,
-        "competencyId": "oge_13_2_4",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Системы: полное множество пар",
-        "level": 3,
-        "competencyId": "oge_20_3_5",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Параметр и число пересечений",
-        "level": 3,
-        "competencyId": "oge_22_3_5",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Осмысленные дополнительные построения",
-        "level": 3,
-        "competencyId": "oge_24_3_3",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "13.09.26.html",
-      "pdf": "../pdf_docs/13.09.26.pdf",
-      "tex": "../tex_docs/13.09.26.tex",
-      "lab": "13.09.26-lab.html"
+  "date": "2026-09-13",
+  "ktpRefs": [],
+  "href": "13.09.26.html",
+  "title": "Повторение задач повышенной сложности: алгебра, графики и геометрия",
+  "navTitle": "Повторение: алгебра, графики и геометрия",
+  "navSubtitle": "интервалы, системы, параметры и трапеции",
+  "summary": "Комплексное повторение ОГЭ: рациональные неравенства и ОДЗ, текстовые задачи на работу, системы двумя способами, рациональные и кусочные графики, высота в прямоугольном треугольнике и стратегия дополнительных построений в трапеции.",
+  "topics": [
+    "метод интервалов",
+    "системы уравнений",
+    "задачи на работу",
+    "выколотые точки",
+    "графики с модулем",
+    "треугольники и трапеции"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_20_2_1",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Неравенства: выбор метода",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_2",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Неравенства: ОДЗ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_3",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Неравенства: равносильные преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_4",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Неравенства: решение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_5",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Неравенства: проверка и запись",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_4_1",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Совместная работа: выбор неизвестной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_4_2",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Совместная работа: таблица модели",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_4_3",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Совместная работа: составление уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "holes",
+      "relation": "touched",
+      "label": "Алгебраические выражения: тождественное преобразование",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_11_1_1",
+      "evidenceAnchor": "holes",
+      "relation": "touched",
+      "label": "Линейные функции: характерные точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_3_1",
+      "evidenceAnchor": "systems",
+      "relation": "touched",
+      "label": "Системы уравнений: выбор метода",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_3_2",
+      "evidenceAnchor": "systems",
+      "relation": "touched",
+      "label": "Системы уравнений: ОДЗ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_3_3",
+      "evidenceAnchor": "systems",
+      "relation": "touched",
+      "label": "Системы уравнений: равносильные преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_3_4",
+      "evidenceAnchor": "systems",
+      "relation": "touched",
+      "label": "Системы уравнений: решение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_9_2_2",
+      "evidenceAnchor": "systems",
+      "relation": "touched",
+      "label": "Квадратные уравнения: выбор метода",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_9_2_3",
+      "evidenceAnchor": "systems",
+      "relation": "touched",
+      "label": "Квадратные уравнения: вычисление корней",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_11_4_2",
+      "evidenceAnchor": "modulus",
+      "relation": "touched",
+      "label": "Функции с модулем: преобразование графика",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_1",
+      "evidenceAnchor": "modulus",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: построение основы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_2",
+      "evidenceAnchor": "modulus",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: область определения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_3",
+      "evidenceAnchor": "modulus",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: особые точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_5",
+      "evidenceAnchor": "modulus",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: пересечение с прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_1",
+      "evidenceAnchor": "triangle",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: основное свойство",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_2",
+      "evidenceAnchor": "triangle",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: элементы треугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_3",
+      "evidenceAnchor": "triangle",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_4",
+      "evidenceAnchor": "triangle",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: площадь",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_3_2",
+      "evidenceAnchor": "trapezoid-proof",
+      "relation": "touched",
+      "label": "Равнобедренные треугольники: элементы треугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_3_3",
+      "evidenceAnchor": "trapezoid-proof",
+      "relation": "touched",
+      "label": "Четырёхугольники и их элементы: дополнительное построение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_3_4",
+      "evidenceAnchor": "trapezoid-proof",
+      "relation": "touched",
+      "label": "Четырёхугольники и их элементы: полная аргументация",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_4_2",
+      "evidenceAnchor": "trapezoid-similarity",
+      "relation": "touched",
+      "label": "Трапеция: диагонали",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_4_3",
+      "evidenceAnchor": "trapezoid-similarity",
+      "relation": "touched",
+      "label": "Трапеция: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_2_2",
+      "evidenceAnchor": "trapezoid-similarity",
+      "relation": "touched",
+      "label": "Четырёхугольники: метрические соотношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Метод интервалов и границы",
+      "level": 3,
+      "competencyId": "oge_13_2_4",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Системы: полное множество пар",
+      "level": 3,
+      "competencyId": "oge_20_3_5",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Параметр и число пересечений",
+      "level": 3,
+      "competencyId": "oge_22_3_5",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Осмысленные дополнительные построения",
+      "level": 3,
+      "competencyId": "oge_24_3_3",
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "13.09.26.html",
+    "pdf": "../pdf_docs/13.09.26.pdf",
+    "tex": "../tex_docs/13.09.26.tex",
+    "lab": "13.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-11",
-    "ktpRefs": [],
-    "href": "11.09.26.html",
-    "title": "Параллелограмм в составных задачах и теорема Вариньона",
-    "navTitle": "Параллелограмм и теорема Вариньона",
-    "navSubtitle": "подобие, средние линии, диагонали и площади",
-    "summary": "Стратегия сложной планиметрии: корректный чертёж, поиск треугольников, подобие по параллельным прямым, свойства ромба и параллелограмма, формулы площади и теорема Вариньона.",
-    "topics": [
-      "параллелограмм",
-      "ромб",
-      "подобие",
-      "средняя линия",
-      "теорема Вариньона",
-      "площади"
-    ],
-    "outcomes": [
-      {
-        "label": "Параллелограмм: длины и отношения",
-        "level": 3,
-        "competencyId": "oge_17_3_3",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Дополнительные построения",
-        "level": 3,
-        "competencyId": "oge_24_3_3",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Отношения площадей",
-        "level": 2,
-        "competencyId": "oge_25_2_4",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "11.09.26.html",
-      "pdf": "../pdf_docs/11.09.26.pdf",
-      "tex": "../tex_docs/11.09.26.tex",
-      "lab": "11.09.26-lab.html"
+  "date": "2026-09-11",
+  "ktpRefs": [],
+  "href": "11.09.26.html",
+  "title": "Параллелограмм в составных задачах и теорема Вариньона",
+  "navTitle": "Параллелограмм и теорема Вариньона",
+  "navSubtitle": "подобие, средние линии, диагонали и площади",
+  "summary": "Стратегия сложной планиметрии: корректный чертёж, поиск треугольников, подобие по параллельным прямым, свойства ромба и параллелограмма, формулы площади и теорема Вариньона.",
+  "topics": [
+    "параллелограмм",
+    "ромб",
+    "подобие",
+    "средняя линия",
+    "теорема Вариньона",
+    "площади"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_17_3_4",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Параллелограмм: площадь",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_3_2",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Параллелограмм: диагонали",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_1_1",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Ромб: свойства сторон и углов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_1_2",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Ромб: диагонали",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_1_3",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Ромб: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_2_1",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Прямоугольник: свойства сторон и углов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_3",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_3_1",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Параллелограмм: свойства сторон и углов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_3_3",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Параллелограмм: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_2_3",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Треугольники общего вида: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_3_2",
+      "evidenceAnchor": "varignon",
+      "relation": "touched",
+      "label": "Четырёхугольники и их элементы: ключевой признак",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_3_4",
+      "evidenceAnchor": "varignon",
+      "relation": "touched",
+      "label": "Четырёхугольники и их элементы: полная аргументация",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_2_4",
+      "evidenceAnchor": "varignon",
+      "relation": "touched",
+      "label": "Четырёхугольники: отношения площадей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Параллелограмм: длины и отношения",
+      "level": 3,
+      "competencyId": "oge_17_3_3",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Дополнительные построения",
+      "level": 3,
+      "competencyId": "oge_24_3_3",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Отношения площадей",
+      "level": 2,
+      "competencyId": "oge_25_2_4",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "11.09.26.html",
+    "pdf": "../pdf_docs/11.09.26.pdf",
+    "tex": "../tex_docs/11.09.26.tex",
+    "lab": "11.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-06",
-    "ktpRefs": [],
-    "href": "06.09.26.html",
-    "title": "Рациональные неравенства, радикалы и графики с модулем",
-    "navTitle": "Неравенства, радикалы и модуль",
-    "navSubtitle": "метод интервалов, ОДЗ, движение и параметры",
-    "summary": "Метод интервалов с кратностями и запретом нулей знаменателя; ОДЗ при радикалах; модель движения; извлечение больших квадратных корней; кусочные графики с модулем и параметры y=m, y=kx.",
-    "topics": [
-      "метод интервалов",
-      "ОДЗ и радикалы",
-      "задачи на движение",
-      "квадратные корни",
-      "графики с модулем",
-      "параметры"
-    ],
-    "outcomes": [
-      {
-        "label": "Метод интервалов: знаки и кратности",
-        "level": 2,
-        "competencyId": "oge_13_2_3",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Квадратные корни и преобразования",
-        "level": 2,
-        "competencyId": "oge_8_2_2",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Параметр и число пересечений",
-        "level": 3,
-        "competencyId": "oge_22_3_5",
-        "tone": "confident",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "06.09.26.html",
-      "pdf": "../pdf_docs/06.09.26.pdf",
-      "tex": "../tex_docs/06.09.26.tex",
-      "lab": "06.09.26-lab.html"
+  "date": "2026-09-06",
+  "ktpRefs": [],
+  "href": "06.09.26.html",
+  "title": "Рациональные неравенства, радикалы и графики с модулем",
+  "navTitle": "Неравенства, радикалы и модуль",
+  "navSubtitle": "метод интервалов, ОДЗ, движение и параметры",
+  "summary": "Метод интервалов с кратностями и запретом нулей знаменателя; ОДЗ при радикалах; модель движения; извлечение больших квадратных корней; кусочные графики с модулем и параметры y=m, y=kx.",
+  "topics": [
+    "метод интервалов",
+    "ОДЗ и радикалы",
+    "задачи на движение",
+    "квадратные корни",
+    "графики с модулем",
+    "параметры"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_20_2_1",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Неравенства: выбор метода",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_2",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Неравенства: ОДЗ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_4",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Неравенства: решение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_5",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Неравенства: проверка и запись",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_3",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Неравенства: равносильные преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_1_2",
+      "evidenceAnchor": "radicals",
+      "relation": "touched",
+      "label": "Уравнения: ОДЗ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_1_3",
+      "evidenceAnchor": "radicals",
+      "relation": "touched",
+      "label": "Уравнения: равносильные преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_9_2_3",
+      "evidenceAnchor": "radicals",
+      "relation": "touched",
+      "label": "Квадратные уравнения: вычисление корней",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_9_2_4",
+      "evidenceAnchor": "radicals",
+      "relation": "touched",
+      "label": "Квадратные уравнения: проверка корней",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_2_1",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Движение по прямой: выбор неизвестной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_2_2",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Движение по прямой: таблица модели",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_2_3",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Движение по прямой: составление уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_2_4",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Движение по прямой: проверка смысла",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_8_2_3",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Квадратные корни: вычисление значения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_11_4_2",
+      "evidenceAnchor": "modulus",
+      "relation": "touched",
+      "label": "Функции с модулем: преобразование графика",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_1",
+      "evidenceAnchor": "modulus",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: построение основы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_2",
+      "evidenceAnchor": "modulus",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: область определения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_1_3",
+      "evidenceAnchor": "modulus",
+      "relation": "touched",
+      "label": "Параболы: особые точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_3",
+      "evidenceAnchor": "modulus",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: особые точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_5",
+      "evidenceAnchor": "modulus",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: пересечение с прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Метод интервалов: знаки и кратности",
+      "level": 2,
+      "competencyId": "oge_13_2_3",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Квадратные корни и преобразования",
+      "level": 2,
+      "competencyId": "oge_8_2_2",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Параметр и число пересечений",
+      "level": 3,
+      "competencyId": "oge_22_3_5",
+      "tone": "confident",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "06.09.26.html",
+    "pdf": "../pdf_docs/06.09.26.pdf",
+    "tex": "../tex_docs/06.09.26.tex",
+    "lab": "06.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-04",
-    "ktpRefs": [],
-    "href": "04.09.26.html",
-    "title": "Планиметрия повышенной сложности: четырёхугольники",
-    "navTitle": "Четырёхугольники и прямоугольные треугольники",
-    "navSubtitle": "подобие, биссектрисы, ромб и площади",
-    "summary": "Стратегия сложной планиметрии: прямоугольные треугольники, подобие по двум углам, тангенс, биссектрисы в параллелограмме, свойства ромба, высоты и площади.",
-    "topics": [
-      "прямоугольный треугольник",
-      "подобие",
-      "параллелограмм",
-      "биссектрисы",
-      "ромб",
-      "площади"
-    ],
-    "outcomes": [
-      {
-        "label": "Свойства диагоналей ромба",
-        "level": 2,
-        "competencyId": "oge_17_1_2",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Параллелограмм: длины и отношения",
-        "level": 2,
-        "competencyId": "oge_17_3_3",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Полная геометрическая аргументация",
-        "level": 2,
-        "competencyId": "oge_24_3_4",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "04.09.26.html",
-      "pdf": "../pdf_docs/04.09.26.pdf",
-      "tex": "../tex_docs/04.09.26.tex",
-      "lab": "04.09.26-lab.html"
+  "date": "2026-09-04",
+  "ktpRefs": [],
+  "href": "04.09.26.html",
+  "title": "Планиметрия повышенной сложности: четырёхугольники",
+  "navTitle": "Четырёхугольники и прямоугольные треугольники",
+  "navSubtitle": "подобие, биссектрисы, ромб и площади",
+  "summary": "Стратегия сложной планиметрии: прямоугольные треугольники, подобие по двум углам, тангенс, биссектрисы в параллелограмме, свойства ромба, высоты и площади.",
+  "topics": [
+    "прямоугольный треугольник",
+    "подобие",
+    "параллелограмм",
+    "биссектрисы",
+    "ромб",
+    "площади"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_15_4_1",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: основное свойство",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_2",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: элементы треугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_3",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_2_3",
+      "evidenceAnchor": "tasks",
+      "relation": "touched",
+      "label": "Треугольники общего вида: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_1_2",
+      "evidenceAnchor": "tasks",
+      "relation": "touched",
+      "label": "Треугольники: метрические соотношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_1_5",
+      "evidenceAnchor": "tasks",
+      "relation": "touched",
+      "label": "Треугольники: комбинированное решение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_2_4",
+      "evidenceAnchor": "tasks",
+      "relation": "touched",
+      "label": "Прямоугольник: площадь",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_3_1",
+      "evidenceAnchor": "tasks",
+      "relation": "touched",
+      "label": "Параллелограмм: свойства сторон и углов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_3_3",
+      "evidenceAnchor": "tasks",
+      "relation": "touched",
+      "label": "Параллелограмм: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_3_1",
+      "evidenceAnchor": "tasks",
+      "relation": "touched",
+      "label": "Равнобедренные треугольники: основное свойство",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_3_3",
+      "evidenceAnchor": "tasks",
+      "relation": "touched",
+      "label": "Четырёхугольники: цепочка вычислений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_1_3",
+      "evidenceAnchor": "tasks",
+      "relation": "touched",
+      "label": "Ромб: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_1_4",
+      "evidenceAnchor": "tasks",
+      "relation": "touched",
+      "label": "Ромб: площадь",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_3_4",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Четырёхугольники: контроль ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Свойства диагоналей ромба",
+      "level": 2,
+      "competencyId": "oge_17_1_2",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Параллелограмм: длины и отношения",
+      "level": 2,
+      "competencyId": "oge_17_3_3",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Полная геометрическая аргументация",
+      "level": 2,
+      "competencyId": "oge_24_3_4",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "04.09.26.html",
+    "pdf": "../pdf_docs/04.09.26.pdf",
+    "tex": "../tex_docs/04.09.26.tex",
+    "lab": "04.09.26-lab.html"
+  }
+},
   {
   "date": "2026-08-28",
   "ktpRefs": [],

@@ -1790,57 +1790,155 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-04",
-    "ktpRefs": [],
-    "href": "04.09.26.html",
-    "title": "Повторение алгебры и введение в производную",
-    "navTitle": "Алгебра и производная",
-    "navSubtitle": "дроби · степени · первые правила производной",
-    "summary": "На занятии разобраны ошибки в задачах на движение по воде, степенях, функциональных подстановках и алгебраических дробях. Затем введён первый вычислительный блок по производной: степенное правило, производная константы, постоянный множитель, сумма и разность.",
-    "topics": [
-      "движение по воде",
-      "алгебраические дроби",
-      "корни и степени",
-      "функциональная подстановка",
-      "производная",
-      "степенное правило"
-    ],
-    "outcomes": [
-      {
-        "label": "Правила дифференцирования",
-        "level": 2,
-        "competencyId": "t8_derivative_rules",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Производные элементарных функций",
-        "level": 2,
-        "competencyId": "t8_elementary_derivatives",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Движение по воде",
-        "level": 2,
-        "competencyId": "t10_water",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Алгебраические дроби и ОДЗ",
-        "level": 2,
-        "tone": "alert",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "04.09.26.html",
-      "pdf": "../pdf_docs/04.09.26.pdf",
-      "tex": "../tex_docs/04.09.26.tex",
-      "lab": "04.09.26-lab.html"
+  "date": "2026-09-04",
+  "ktpRefs": [],
+  "href": "04.09.26.html",
+  "title": "Повторение алгебры и введение в производную",
+  "navTitle": "Алгебра и производная",
+  "navSubtitle": "дроби · степени · первые правила производной",
+  "summary": "На занятии разобраны ошибки в задачах на движение по воде, степенях, функциональных подстановках и алгебраических дробях. Затем введён первый вычислительный блок по производной: степенное правило, производная константы, постоянный множитель, сумма и разность.",
+  "topics": [
+    "движение по воде",
+    "алгебраические дроби",
+    "корни и степени",
+    "функциональная подстановка",
+    "производная",
+    "степенное правило"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t10_water",
+      "evidenceAnchor": "review",
+      "relation": "touched",
+      "label": "Движение по воде",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_rational",
+      "evidenceAnchor": "review",
+      "relation": "touched",
+      "label": "Рациональные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "review",
+      "relation": "touched",
+      "label": "Линейные, квадратные и кубические",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_validation",
+      "evidenceAnchor": "review",
+      "relation": "touched",
+      "label": "Проверка ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_fractions",
+      "evidenceAnchor": "review",
+      "relation": "touched",
+      "label": "Дроби, проценты, рациональные числа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "review",
+      "relation": "touched",
+      "label": "Действия со степенями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_integer_power",
+      "evidenceAnchor": "review",
+      "relation": "touched",
+      "label": "Степень с целым показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_algebra",
+      "evidenceAnchor": "functions",
+      "relation": "touched",
+      "label": "Алгебраические выражения и дроби",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_domain",
+      "evidenceAnchor": "functions",
+      "relation": "touched",
+      "label": "Область определения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_nth_root",
+      "evidenceAnchor": "functions",
+      "relation": "touched",
+      "label": "Корень степени n",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_rational_power",
+      "evidenceAnchor": "functions",
+      "relation": "touched",
+      "label": "Степень с рациональным показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_radical_var",
+      "evidenceAnchor": "functions",
+      "relation": "touched",
+      "label": "Буквенные иррациональные выражения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_elementary_derivatives",
+      "evidenceAnchor": "derivative",
+      "relation": "touched",
+      "label": "Производные элементарных функций",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_derivative_rules",
+      "evidenceAnchor": "derivative",
+      "relation": "touched",
+      "label": "Правила дифференцирования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Правила дифференцирования",
+      "level": 2,
+      "competencyId": "t8_derivative_rules",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Производные элементарных функций",
+      "level": 2,
+      "competencyId": "t8_elementary_derivatives",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Движение по воде",
+      "level": 2,
+      "competencyId": "t10_water",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Алгебраические дроби и ОДЗ",
+      "level": 2,
+      "tone": "alert",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "04.09.26.html",
+    "pdf": "../pdf_docs/04.09.26.pdf",
+    "tex": "../tex_docs/04.09.26.tex",
+    "lab": "04.09.26-lab.html"
+  }
+},
   {
   "date": "2026-08-25",
   "ktpRefs": [],
@@ -1947,55 +2045,139 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-08-23",
-    "ktpRefs": [],
-    "href": "23.08.26.html",
-    "title": "Повторение алгебры и базовой планиметрии",
-    "navTitle": "Алгебра и планиметрия",
-    "navSubtitle": "радикалы · площади · окружности",
-    "summary": "После занятия основной фокус сместился на самостоятельное применение формул планиметрии, аккуратность преобразований с радикалами и проверку корней в иррациональных уравнениях.",
-    "topics": [
-      "показательные",
-      "логарифмы",
-      "иррациональные",
-      "площади",
-      "окружности",
-      "синусы и косинусы"
-    ],
-    "outcomes": [
-      {
-        "label": "Показательные уравнения",
-        "level": 3,
-        "tone": "good"
-      },
-      {
-        "label": "Логарифмические уравнения",
-        "level": 3,
-        "tone": "good"
-      },
-      {
-        "label": "Иррациональные уравнения",
-        "level": 2,
-        "tone": "process"
-      },
-      {
-        "label": "Базовая планиметрия",
-        "level": 2,
-        "tone": "process"
-      },
-      {
-        "label": "Преобразования радикалов",
-        "level": 2,
-        "competencyId": "t7_radical_num",
-        "tone": "alert"
-      }
-    ],
-    "materials": {
-      "html": "23.08.26.html",
-      "pdf": "../pdf_docs/23.08.26.pdf",
-      "tex": "../tex_docs/23.08.26.tex"
+  "date": "2026-08-23",
+  "ktpRefs": [],
+  "href": "23.08.26.html",
+  "title": "Повторение алгебры и базовой планиметрии",
+  "navTitle": "Алгебра и планиметрия",
+  "navSubtitle": "радикалы · площади · окружности",
+  "summary": "После занятия основной фокус сместился на самостоятельное применение формул планиметрии, аккуратность преобразований с радикалами и проверку корней в иррациональных уравнениях.",
+  "topics": [
+    "показательные",
+    "логарифмы",
+    "иррациональные",
+    "площади",
+    "окружности",
+    "синусы и косинусы"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t6_exponential",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Показательные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_irrational",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Иррациональные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_equivalence",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Равносильность преобразований",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_logarithmic",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Логарифмические уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_definition",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Определение и свойства логарифма",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_areas",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Площади треугольников",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_general",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Треугольник общего вида",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_incircle",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Вписанные окружности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_circumcircle",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Описанные окружности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_right",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Прямоугольный треугольник",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_medians",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Медианы, биссектрисы и высоты",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_sine_cosine",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Теоремы синусов и косинусов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Показательные уравнения",
+      "level": 3,
+      "tone": "good"
+    },
+    {
+      "label": "Логарифмические уравнения",
+      "level": 3,
+      "tone": "good"
+    },
+    {
+      "label": "Иррациональные уравнения",
+      "level": 2,
+      "tone": "process"
+    },
+    {
+      "label": "Базовая планиметрия",
+      "level": 2,
+      "tone": "process"
+    },
+    {
+      "label": "Преобразования радикалов",
+      "level": 2,
+      "competencyId": "t7_radical_num",
+      "tone": "alert"
     }
-  },
+  ],
+  "materials": {
+    "html": "23.08.26.html",
+    "pdf": "../pdf_docs/23.08.26.pdf",
+    "tex": "../tex_docs/23.08.26.tex"
+  }
+},
   {
   "date": "2026-08-18",
   "ktpRefs": [],
