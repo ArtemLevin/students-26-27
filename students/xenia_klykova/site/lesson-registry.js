@@ -1815,6 +1815,34 @@ export const LESSONS=[
       "practiceDisposition": "manual"
     },
     {
+      "competencyId": "t6_bezout",
+      "evidenceAnchor": "bezu",
+      "relation": "touched",
+      "label": "Теорема Безу: корень и линейный множитель",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_rational_root_candidates",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Поиск кандидатов на рациональные корни многочлена",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_horner",
+      "evidenceAnchor": "horner",
+      "relation": "touched",
+      "label": "Схема Горнера: частное и остаток",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_polynomial_zero_coefficients",
+      "evidenceAnchor": "gaps",
+      "relation": "touched",
+      "label": "Пропущенные степени и нулевые коэффициенты",
+      "practiceDisposition": "manual"
+    },
+    {
       "label": "Разложение многочлена через найденный корень и свойство нулевого произведения",
       "level": 3,
       "competencyId": "t6_factor",
