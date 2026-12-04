@@ -1049,56 +1049,154 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-10-02",
-    "ktpRefs": [],
-    "href": "02.10.26.html",
-    "title": "Высоты, площади и биссектрисы треугольника",
-    "navTitle": "Высоты, площади и биссектрисы треугольника",
-    "navSubtitle": "Высота через площадь и формулу Герона, альтернативный способ через два прямоугольных треугольника, площадь через две стороны и синус угла, вывод и применение формул биссектрисы.",
-    "summary": "Высота через площадь и формулу Герона, альтернативный способ через два прямоугольных треугольника, площадь через две стороны и синус угла, вывод и применение формул биссектрисы.",
-    "topics": [
-      "высота треугольника",
-      "формула Герона",
-      "прямоугольные треугольники",
-      "площадь через синус",
-      "биссектриса"
-    ],
-    "outcomes": [
-      {
-        "label": "Выбор способа поиска высоты",
-        "level": 3,
-        "competencyId": "oge_23_2_2",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Цепочка вычислений в треугольнике",
-        "level": 3,
-        "competencyId": "oge_23_2_3",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Метрические соотношения треугольника",
-        "level": 3,
-        "competencyId": "oge_25_1_2",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Отношения площадей и биссектриса",
-        "level": 3,
-        "competencyId": "oge_25_1_4",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "02.10.26.html",
-      "pdf": "../pdf_docs/02.10.26.pdf",
-      "tex": "../tex_docs/02.10.26.tex"
+  "date": "2026-10-02",
+  "ktpRefs": [],
+  "href": "02.10.26.html",
+  "title": "Высоты, площади и биссектрисы треугольника",
+  "navTitle": "Высоты, площади и биссектрисы треугольника",
+  "navSubtitle": "Высота через площадь и формулу Герона, альтернативный способ через два прямоугольных треугольника, площадь через две стороны и синус угла, вывод и применение формул биссектрисы.",
+  "summary": "Высота через площадь и формулу Герона, альтернативный способ через два прямоугольных треугольника, площадь через две стороны и синус угла, вывод и применение формул биссектрисы.",
+  "topics": [
+    "высота треугольника",
+    "формула Герона",
+    "прямоугольные треугольники",
+    "площадь через синус",
+    "биссектриса"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_15_2_2",
+      "evidenceAnchor": "height",
+      "relation": "touched",
+      "label": "Треугольники общего вида: элементы треугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_2_3",
+      "evidenceAnchor": "bisector",
+      "relation": "touched",
+      "label": "Треугольники общего вида: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_2_4",
+      "evidenceAnchor": "sine",
+      "relation": "touched",
+      "label": "Треугольники общего вида: площадь",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_1",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: основное свойство",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_2",
+      "evidenceAnchor": "height",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: элементы треугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_3",
+      "evidenceAnchor": "height",
+      "relation": "touched",
+      "label": "Прямоугольные треугольники: длины и отношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_2_1",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Треугольники: анализ чертежа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_2_2",
+      "evidenceAnchor": "height",
+      "relation": "touched",
+      "label": "Треугольники: выбор теоремы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_2_3",
+      "evidenceAnchor": "height",
+      "relation": "touched",
+      "label": "Треугольники: цепочка вычислений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_2_4",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Треугольники: контроль ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_1_1",
+      "evidenceAnchor": "bisector",
+      "relation": "touched",
+      "label": "Треугольники: структурный анализ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_1_2",
+      "evidenceAnchor": "bisector",
+      "relation": "touched",
+      "label": "Треугольники: метрические соотношения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_1_4",
+      "evidenceAnchor": "bisector",
+      "relation": "touched",
+      "label": "Треугольники: отношения площадей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_1_5",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Треугольники: комбинированное решение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Выбор способа поиска высоты",
+      "level": 3,
+      "competencyId": "oge_23_2_2",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Цепочка вычислений в треугольнике",
+      "level": 3,
+      "competencyId": "oge_23_2_3",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Метрические соотношения треугольника",
+      "level": 3,
+      "competencyId": "oge_25_1_2",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Отношения площадей и биссектриса",
+      "level": 3,
+      "competencyId": "oge_25_1_4",
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "02.10.26.html",
+    "pdf": "../pdf_docs/02.10.26.pdf",
+    "tex": "../tex_docs/02.10.26.tex"
+  }
+},
   {
     "date": "2026-09-27",
     "ktpRefs": [],
