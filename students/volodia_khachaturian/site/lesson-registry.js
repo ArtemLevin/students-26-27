@@ -1394,40 +1394,204 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-10-07",
-    "ktpRefs": [],
-    "href": "07.10.26.html",
-    "title": "Равномерное движение по окружности",
-    "navTitle": "Движение по окружности",
-    "navSubtitle": "период, частота, линейная и угловая скорость, центростремительное ускорение",
-    "summary": "Связь числа оборотов и времени с периодом и частотой; линейная и угловая скорости, соотношение v=ωR, направление скорости по касательной и центростремительного ускорения к центру, формулы aц=v²/R и aц=ω²R.",
-    "topics": [
-      "равномерное движение по окружности",
-      "период и частота",
-      "линейная скорость",
-      "угловая скорость",
-      "центростремительное ускорение"
-    ],
-    "outcomes": [
-      {"label":"Равномерное движение по окружности","level":1,"competencyId":"kin_29","tone":"process","practiceDisposition":"manual"},
-      {"label":"Период и частота обращения","level":1,"competencyId":"kin_30","tone":"process","practiceDisposition":"manual"},
-      {"label":"Линейная скорость v = 2πR/T","level":1,"competencyId":"kin_31","tone":"process","practiceDisposition":"manual"},
-      {"label":"Центростремительное ускорение a = v²/R","level":1,"competencyId":"kin_32","tone":"process","practiceDisposition":"manual"},
-      {"label":"Направления скорости и ускорения","level":1,"competencyId":"kin_33","tone":"process","practiceDisposition":"manual"},
-      {"label":"Выбор формулы по условию","level":2,"competencyId":"exam_02","tone":"process","practiceDisposition":"manual"},
-      {"label":"Проверка размерности","level":1,"competencyId":"exam_03","tone":"process","practiceDisposition":"manual"},
-      {"label":"Формула перед подстановкой","level":2,"competencyId":"exam_24","tone":"process","practiceDisposition":"manual"},
-      {"label":"Преобразование формул","level":2,"competencyId":"exam_25","tone":"process","practiceDisposition":"manual"},
-      {"label":"Единицы и оформление результата","level":2,"competencyId":"exam_27","tone":"process","practiceDisposition":"manual"},
-      {"label":"Проверка физического смысла","level":2,"competencyId":"exam_28","tone":"process","practiceDisposition":"manual"}
-    ],
-    "materials": {
-      "html": "07.10.26.html",
-      "pdf": "../pdf_docs/07.10.26.pdf",
-      "tex": "../tex_docs/07.10.26.tex",
-      "lab": "07.10.26-lab.html"
+  "date": "2026-10-07",
+  "ktpRefs": [],
+  "href": "07.10.26.html",
+  "title": "Равномерное движение по окружности",
+  "navTitle": "Движение по окружности",
+  "navSubtitle": "период, частота, линейная и угловая скорость, центростремительное ускорение",
+  "summary": "Связь числа оборотов и времени с периодом и частотой; линейная и угловая скорости, соотношение v=ωR, направление скорости по касательной и центростремительного ускорения к центру, формулы aц=v²/R и aц=ω²R.",
+  "topics": [
+    "равномерное движение по окружности",
+    "период и частота",
+    "линейная скорость",
+    "угловая скорость",
+    "центростремительное ускорение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "kin_29",
+      "evidenceAnchor": "observed",
+      "relation": "touched",
+      "label": "Равномерное движение по окружности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_30",
+      "evidenceAnchor": "observed",
+      "relation": "touched",
+      "label": "Период и частота обращения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_31",
+      "evidenceAnchor": "speeds",
+      "relation": "touched",
+      "label": "v = 2πR/T",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_32",
+      "evidenceAnchor": "accel",
+      "relation": "touched",
+      "label": "Центростремительное ускорение a = v²/R",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_33",
+      "evidenceAnchor": "accel",
+      "relation": "touched",
+      "label": "Направление скорости и ускорения при движении по окружности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_03",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Перевод единиц в СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_02",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Выбор формулы по условию задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_03",
+      "evidenceAnchor": "accel",
+      "relation": "touched",
+      "label": "Проверка размерности физической величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_23",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Запись полного решения расчётной задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_24",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Запись исходных формул перед подстановкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_25",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Преобразование формул и выражение неизвестной величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_26",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Подстановка значений в единицах СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_27",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Округление результата и указание единицы измерения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_28",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Проверка физического смысла полученного ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Равномерное движение по окружности",
+      "level": 1,
+      "competencyId": "kin_29",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Период и частота обращения",
+      "level": 1,
+      "competencyId": "kin_30",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Линейная скорость v = 2πR/T",
+      "level": 1,
+      "competencyId": "kin_31",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Центростремительное ускорение a = v²/R",
+      "level": 1,
+      "competencyId": "kin_32",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Направления скорости и ускорения",
+      "level": 1,
+      "competencyId": "kin_33",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Выбор формулы по условию",
+      "level": 2,
+      "competencyId": "exam_02",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Проверка размерности",
+      "level": 1,
+      "competencyId": "exam_03",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Формула перед подстановкой",
+      "level": 2,
+      "competencyId": "exam_24",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Преобразование формул",
+      "level": 2,
+      "competencyId": "exam_25",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Единицы и оформление результата",
+      "level": 2,
+      "competencyId": "exam_27",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Проверка физического смысла",
+      "level": 2,
+      "competencyId": "exam_28",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "07.10.26.html",
+    "pdf": "../pdf_docs/07.10.26.pdf",
+    "tex": "../tex_docs/07.10.26.tex",
+    "lab": "07.10.26-lab.html"
+  }
+},
   {
     "date": "2026-10-03",
     "ktpRefs": [],
