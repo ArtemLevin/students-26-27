@@ -4,7 +4,7 @@ import {validateStudentPackage,validateLessonMetadataData,validateKtpPlanData,re
 import {parseLessonRegistrySource,validateLessonPublicationIntentData,assertEvidenceAnchors} from '../student/publication-contract.mjs';
 import {deriveRegistrySource} from '../student/publish/registry.mjs';
 import {parsePracticePublication,assertPracticePublicationReady} from '../student/publish/practice-enrichment.mjs';
-import {PROGRESS,json,sha,read,load,same,key,outcomeKey,requireThat,studentContext,lessonSnapshot,anchorIds,readProgress,studentIdOK} from './inventory.mjs';
+import {PROGRESS,json,sha,read,load,same,key,outcomeKey,requireThat,studentContext,lessonSnapshot,anchorIds,readProgress,studentIdOK,EXCLUDED_CABINETS} from './inventory.mjs';
 
 const plain=o=>o&&typeof o==='object'&&!Array.isArray(o);
 function fields(o,required,optional=[],label='record'){
@@ -23,6 +23,7 @@ export function validateManifest(m){
   const seen=new Set();
   for(const l of m.lessons){
     fields(l,['studentId','date','fingerprints','reviewStatus','additions','unresolved'],[],'lesson review');
+    requireThat(!EXCLUDED_CABINETS.has(l.studentId),'Excluded cabinet: '+l.studentId);
     requireThat(studentIdOK(l.studentId)&&typeof l.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(l.date),'Invalid lesson identity');
     requireThat(!seen.has(key(l.studentId,l.date)),'Duplicate lesson in batch');seen.add(key(l.studentId,l.date));
     fields(l.fingerprints,['metadata','tex','html','catalog'],[],'fingerprints');
