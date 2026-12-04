@@ -1014,65 +1014,163 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-28",
-    "ktpRefs": [],
-    "href": "28.09.26.html",
-    "title": "Оптимизационные задачи с производной",
-    "navTitle": "Оптимизация с производной",
-    "navSubtitle": "целевая функция · ограничения · максимум и минимум",
-    "summary": "На занятии выстроен универсальный маршрут прикладной оптимизации: определить целевую величину, свести модель к одной переменной, зафиксировать допустимую область, найти критические точки и доказать максимум или минимум по знаку производной и, когда нужно, по граничным значениям. Разобраны модели выручки, произведения, мощности и объёма коробки.",
-    "topics": [
-      "оптимизация",
-      "целевая функция",
-      "ограничения",
-      "критические точки",
-      "максимум и минимум",
-      "прикладные задачи"
-    ],
-    "outcomes": [
-      {
-        "label": "Прикладная оптимизация",
-        "level": 2,
-        "competencyId": "t12_applied",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "ОДЗ и допустимая область",
-        "level": 2,
-        "competencyId": "t12_domain",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Критические точки и границы",
-        "level": 2,
-        "competencyId": "t12_endpoints",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Произведения функций",
-        "level": 2,
-        "competencyId": "t12_product",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Частные функций",
-        "level": 2,
-        "competencyId": "t12_quotient",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "28.09.26.html",
-      "pdf": "../pdf_docs/28.09.26.pdf",
-      "tex": "../tex_docs/28.09.26.tex",
-      "lab": "28.09.26-lab.html"
+  "date": "2026-09-28",
+  "ktpRefs": [],
+  "href": "28.09.26.html",
+  "title": "Оптимизационные задачи с производной",
+  "navTitle": "Оптимизация с производной",
+  "navSubtitle": "целевая функция · ограничения · максимум и минимум",
+  "summary": "На занятии выстроен универсальный маршрут прикладной оптимизации: определить целевую величину, свести модель к одной переменной, зафиксировать допустимую область, найти критические точки и доказать максимум или минимум по знаку производной и, когда нужно, по граничным значениям. Разобраны модели выручки, произведения, мощности и объёма коробки.",
+  "topics": [
+    "оптимизация",
+    "целевая функция",
+    "ограничения",
+    "критические точки",
+    "максимум и минимум",
+    "прикладные задачи"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t12_applied",
+      "evidenceAnchor": "route",
+      "relation": "touched",
+      "label": "Прикладная оптимизация",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t12_domain",
+      "evidenceAnchor": "limits",
+      "relation": "touched",
+      "label": "ОДЗ при исследовании функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t12_endpoints",
+      "evidenceAnchor": "limits",
+      "relation": "touched",
+      "label": "Сравнение критических точек и концов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t12_product",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Произведения функций",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t12_quotient",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Частные функций",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t12_exact_value",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Точное значение экстремума",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_extrema",
+      "evidenceAnchor": "route",
+      "relation": "touched",
+      "label": "Точки экстремума",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_monotonicity",
+      "evidenceAnchor": "route",
+      "relation": "touched",
+      "label": "Возрастание и убывание",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_derivative_rules",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Правила дифференцирования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_elementary_derivatives",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Производные элементарных функций",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_internal_extreme",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Экстремум внутри отрезка",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_boundary_extreme",
+      "evidenceAnchor": "limits",
+      "relation": "touched",
+      "label": "Экстремум на границе",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t9_power",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Квадратные и степенные модели",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t9_rational",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Рациональные модели",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Прикладная оптимизация",
+      "level": 2,
+      "competencyId": "t12_applied",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "ОДЗ и допустимая область",
+      "level": 2,
+      "competencyId": "t12_domain",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Критические точки и границы",
+      "level": 2,
+      "competencyId": "t12_endpoints",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Произведения функций",
+      "level": 2,
+      "competencyId": "t12_product",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Частные функций",
+      "level": 2,
+      "competencyId": "t12_quotient",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "28.09.26.html",
+    "pdf": "../pdf_docs/28.09.26.pdf",
+    "tex": "../tex_docs/28.09.26.tex",
+    "lab": "28.09.26-lab.html"
+  }
+},
   {
     "date": "2026-09-25",
     "ktpRefs": [],
