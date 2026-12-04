@@ -2278,59 +2278,129 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-14",
-    "ktpRefs": [],
-    "href": "14.09.26.html",
-    "title": "Статистические данные: частоты и средние",
-    "navTitle": "Частоты и средние",
-    "navSubtitle": "вариационный ряд, выборка, частоты и взвешенное среднее",
-    "summary": "Вариационный ряд и объём выборки; абсолютная и относительная частоты; контроль сумм частот; таблицы и интервальные данные; среднее арифметическое и взвешенное среднее; восстановление суммы по среднему и анализ изменения выборки.",
-    "topics": [
-      "вариационный ряд",
-      "объём выборки",
-      "абсолютная и относительная частоты",
-      "таблицы частот",
-      "среднее и взвешенное среднее"
-    ],
-    "outcomes": [
-      {
-        "label": "Абсолютная и относительная частоты",
-        "level": 3,
-        "competencyId": "t4_frequency",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Вариационный ряд и объём выборки",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Таблица частот и контроль сумм",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Среднее и взвешенное среднее",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Интервальные данные",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "14.09.26.html",
-      "pdf": "../pdf_docs/14.09.26.pdf",
-      "tex": "../tex_docs/14.09.26.tex"
+  "date": "2026-09-14",
+  "ktpRefs": [],
+  "href": "14.09.26.html",
+  "title": "Статистические данные: частоты и средние",
+  "navTitle": "Частоты и средние",
+  "navSubtitle": "вариационный ряд, выборка, частоты и взвешенное среднее",
+  "summary": "Вариационный ряд и объём выборки; абсолютная и относительная частоты; контроль сумм частот; таблицы и интервальные данные; среднее арифметическое и взвешенное среднее; восстановление суммы по среднему и анализ изменения выборки.",
+  "topics": [
+    "вариационный ряд",
+    "объём выборки",
+    "абсолютная и относительная частоты",
+    "таблицы частот",
+    "среднее и взвешенное среднее"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "stats_variation_row",
+      "evidenceAnchor": "data",
+      "relation": "touched",
+      "label": "Составление вариационного ряда",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_sample_size",
+      "evidenceAnchor": "data",
+      "relation": "touched",
+      "label": "Определение объёма выборки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_absolute_frequency",
+      "evidenceAnchor": "data",
+      "relation": "touched",
+      "label": "Нахождение абсолютной частоты",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_relative_frequency",
+      "evidenceAnchor": "data",
+      "relation": "touched",
+      "label": "Нахождение и восстановление относительной частоты",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_frequency_table",
+      "evidenceAnchor": "tables",
+      "relation": "touched",
+      "label": "Таблица частот и восстановление неизвестной частоты",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_grouped_data",
+      "evidenceAnchor": "tables",
+      "relation": "touched",
+      "label": "Обработка интервальных данных",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_arithmetic_mean",
+      "evidenceAnchor": "averages",
+      "relation": "touched",
+      "label": "Вычисление среднего арифметического",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_weighted_mean",
+      "evidenceAnchor": "averages",
+      "relation": "touched",
+      "label": "Среднее по таблице частот",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_mean_change",
+      "evidenceAnchor": "averages",
+      "relation": "touched",
+      "label": "Восстановление суммы и изменение среднего",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_mean_bounds",
+      "evidenceAnchor": "averages",
+      "relation": "touched",
+      "label": "Проверка среднего по минимуму и максимуму",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Абсолютная и относительная частоты",
+      "level": 3,
+      "competencyId": "t4_frequency",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Вариационный ряд и объём выборки",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Таблица частот и контроль сумм",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Среднее и взвешенное среднее",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Интервальные данные",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "14.09.26.html",
+    "pdf": "../pdf_docs/14.09.26.pdf",
+    "tex": "../tex_docs/14.09.26.tex"
+  }
+},
   {
   "date": "2026-09-10",
   "ktpRefs": [],
@@ -2445,60 +2515,130 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-09",
-    "ktpRefs": [],
-    "href": "09.09.26.html",
-    "title": "Стереометрия: способы задания плоскости",
-    "navTitle": "Способы задания плоскости",
-    "navSubtitle": "единственность, пересекающиеся, параллельные и скрещивающиеся прямые",
-    "summary": "Аксиомы A1–A3 и три следствия о единственной плоскости; доказательства для прямой и точки вне неё, пересекающихся и параллельных прямых; использование единственности для совпадения плоскостей; различие параллельных и скрещивающихся прямых.",
-    "topics": [
-      "единственная плоскость",
-      "следствия из аксиом",
-      "пересекающиеся прямые",
-      "параллельные прямые",
-      "скрещивающиеся прямые"
-    ],
-    "outcomes": [
-      {
-        "label": "Базовая пространственная логика",
-        "level": 3,
-        "competencyId": "t3_basic_sections",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Следствие 1: прямая и точка",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Следствие 2: пересекающиеся прямые",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Следствие 3: параллельные прямые",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Единственность и совпадение плоскостей",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "09.09.26.html",
-      "pdf": "../pdf_docs/09.09.26.pdf",
-      "tex": "../tex_docs/09.09.26.tex",
-      "lab": "09.09.26-lab.html"
+  "date": "2026-09-09",
+  "ktpRefs": [],
+  "href": "09.09.26.html",
+  "title": "Стереометрия: способы задания плоскости",
+  "navTitle": "Способы задания плоскости",
+  "navSubtitle": "единственность, пересекающиеся, параллельные и скрещивающиеся прямые",
+  "summary": "Аксиомы A1–A3 и три следствия о единственной плоскости; доказательства для прямой и точки вне неё, пересекающихся и параллельных прямых; использование единственности для совпадения плоскостей; различие параллельных и скрещивающихся прямых.",
+  "topics": [
+    "единственная плоскость",
+    "следствия из аксиом",
+    "пересекающиеся прямые",
+    "параллельные прямые",
+    "скрещивающиеся прямые"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t3_stereo_notation",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Обозначения точек, прямых, плоскостей и принадлежности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_axiom1",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Аксиома A1: три неколлинеарные точки задают плоскость",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_axiom2",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Аксиома A2: принадлежность прямой плоскости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_axiom3",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Аксиома A3: пересечение различных плоскостей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_plane_line_point",
+      "evidenceAnchor": "conseq",
+      "relation": "touched",
+      "label": "Задание плоскости прямой и внешней точкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_plane_intersecting_lines",
+      "evidenceAnchor": "conseq",
+      "relation": "touched",
+      "label": "Задание плоскости двумя пересекающимися прямыми",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_plane_parallel_lines",
+      "evidenceAnchor": "conseq",
+      "relation": "touched",
+      "label": "Задание плоскости двумя параллельными прямыми",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_skew_lines",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Различение параллельных и скрещивающихся прямых",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_plane_coincidence",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Доказательство совпадения плоскостей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_proof_contradiction",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Доказательство от противного в стереометрии",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Базовая пространственная логика",
+      "level": 3,
+      "competencyId": "t3_basic_sections",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Следствие 1: прямая и точка",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Следствие 2: пересекающиеся прямые",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Следствие 3: параллельные прямые",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Единственность и совпадение плоскостей",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "09.09.26.html",
+    "pdf": "../pdf_docs/09.09.26.pdf",
+    "tex": "../tex_docs/09.09.26.tex",
+    "lab": "09.09.26-lab.html"
+  }
+},
   {
   "date": "2026-09-07",
   "ktpRefs": [],
@@ -2728,95 +2868,193 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-02",
-    "ktpRefs": [],
-    "href": "02.09.26.html",
-    "title": "Стереометрия: аксиома A3 и следствия",
-    "navTitle": "Аксиома A3 и следствия",
-    "navSubtitle": "пересечение плоскостей, A1–A3 и единственность",
-    "summary": "Третья аксиома стереометрии; линия пересечения двух плоскостей; математическая запись принадлежности; доказательство от противного; следствия о прямой и точке вне неё, пересекающихся и параллельных прямых; выбор между A1, A2 и A3.",
-    "topics": [
-      "аксиома 3",
-      "пересечение плоскостей",
-      "следствия из аксиом",
-      "доказательство от противного"
-    ],
-    "outcomes": [
-      {
-        "label": "Базовая пространственная логика",
-        "level": 2,
-        "competencyId": "t3_basic_sections",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Аксиома A3",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Выбор A1 / A2 / A3",
-        "level": 2,
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Строгая запись доказательства",
-        "level": 2,
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "02.09.26.html",
-      "pdf": "../pdf_docs/02.09.26.pdf",
-      "tex": "../tex_docs/02.09.26.tex",
-      "lab": "02.09.26-lab.html"
+  "date": "2026-09-02",
+  "ktpRefs": [],
+  "href": "02.09.26.html",
+  "title": "Стереометрия: аксиома A3 и следствия",
+  "navTitle": "Аксиома A3 и следствия",
+  "navSubtitle": "пересечение плоскостей, A1–A3 и единственность",
+  "summary": "Третья аксиома стереометрии; линия пересечения двух плоскостей; математическая запись принадлежности; доказательство от противного; следствия о прямой и точке вне неё, пересекающихся и параллельных прямых; выбор между A1, A2 и A3.",
+  "topics": [
+    "аксиома 3",
+    "пересечение плоскостей",
+    "следствия из аксиом",
+    "доказательство от противного"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t3_stereo_notation",
+      "evidenceAnchor": "a3",
+      "relation": "touched",
+      "label": "Обозначения точек, прямых, плоскостей и принадлежности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_axiom1",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Аксиома A1: три неколлинеарные точки задают плоскость",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_axiom2",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Аксиома A2: принадлежность прямой плоскости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_axiom3",
+      "evidenceAnchor": "a3",
+      "relation": "touched",
+      "label": "Аксиома A3: пересечение различных плоскостей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_intersection_line",
+      "evidenceAnchor": "a3",
+      "relation": "touched",
+      "label": "Определение линии пересечения по двум общим точкам",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_plane_line_point",
+      "evidenceAnchor": "consequence",
+      "relation": "touched",
+      "label": "Задание плоскости прямой и внешней точкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_choose_axiom",
+      "evidenceAnchor": "choose",
+      "relation": "touched",
+      "label": "Выбор аксиомы A1, A2 или A3 по условию",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Базовая пространственная логика",
+      "level": 2,
+      "competencyId": "t3_basic_sections",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Аксиома A3",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Выбор A1 / A2 / A3",
+      "level": 2,
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Строгая запись доказательства",
+      "level": 2,
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "02.09.26.html",
+    "pdf": "../pdf_docs/02.09.26.pdf",
+    "tex": "../tex_docs/02.09.26.tex",
+    "lab": "02.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-08-31",
-    "ktpRefs": [],
-    "href": "31.08.26.html",
-    "title": "Основы стереометрии: обозначения и аксиомы",
-    "navTitle": "Основы стереометрии",
-    "navSubtitle": "плоскости, принадлежность и первые аксиомы",
-    "summary": "Точки, прямые и плоскости; знаки принадлежности и пересечения; первая и вторая аксиомы стереометрии; совпадение плоскостей и доказательство от противного.",
-    "topics": [
-      "обозначения",
-      "аксиома 1",
-      "аксиома 2",
-      "доказательство от противного"
-    ],
-    "outcomes": [
-      {
-        "label": "Язык стереометрии",
-        "level": 3,
-        "tone": "good"
-      },
-      {
-        "label": "Первая аксиома",
-        "level": 3,
-        "tone": "good"
-      },
-      {
-        "label": "Вторая аксиома",
-        "level": 2,
-        "tone": "process"
-      },
-      {
-        "label": "Доказательство от противного",
-        "level": 2,
-        "tone": "process"
-      }
-    ],
-    "materials": {
-      "html": "31.08.26.html",
-      "pdf": "../pdf_docs/31.08.26.pdf",
-      "tex": "../tex_docs/31.08.26.tex"
+  "date": "2026-08-31",
+  "ktpRefs": [],
+  "href": "31.08.26.html",
+  "title": "Основы стереометрии: обозначения и аксиомы",
+  "navTitle": "Основы стереометрии",
+  "navSubtitle": "плоскости, принадлежность и первые аксиомы",
+  "summary": "Точки, прямые и плоскости; знаки принадлежности и пересечения; первая и вторая аксиомы стереометрии; совпадение плоскостей и доказательство от противного.",
+  "topics": [
+    "обозначения",
+    "аксиома 1",
+    "аксиома 2",
+    "доказательство от противного"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t3_stereo_notation",
+      "evidenceAnchor": "lang",
+      "relation": "touched",
+      "label": "Обозначения точек, прямых, плоскостей и принадлежности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_axiom1",
+      "evidenceAnchor": "ax1",
+      "relation": "touched",
+      "label": "Аксиома A1: три неколлинеарные точки задают плоскость",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_collinear_limit",
+      "evidenceAnchor": "ax1",
+      "relation": "touched",
+      "label": "Коллинеарные точки и неоднозначность плоскости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_axiom2",
+      "evidenceAnchor": "ax2",
+      "relation": "touched",
+      "label": "Аксиома A2: принадлежность прямой плоскости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_point_on_plane",
+      "evidenceAnchor": "ax2",
+      "relation": "touched",
+      "label": "Принадлежность точки через прямую в плоскости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_plane_coincidence",
+      "evidenceAnchor": "ax1",
+      "relation": "touched",
+      "label": "Доказательство совпадения плоскостей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_proof_contradiction",
+      "evidenceAnchor": "proof",
+      "relation": "touched",
+      "label": "Доказательство от противного в стереометрии",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Язык стереометрии",
+      "level": 3,
+      "tone": "good"
+    },
+    {
+      "label": "Первая аксиома",
+      "level": 3,
+      "tone": "good"
+    },
+    {
+      "label": "Вторая аксиома",
+      "level": 2,
+      "tone": "process"
+    },
+    {
+      "label": "Доказательство от противного",
+      "level": 2,
+      "tone": "process"
     }
-  },
+  ],
+  "materials": {
+    "html": "31.08.26.html",
+    "pdf": "../pdf_docs/31.08.26.pdf",
+    "tex": "../tex_docs/31.08.26.tex"
+  }
+},
   {
   "date": "2026-08-28",
   "ktpRefs": [],
