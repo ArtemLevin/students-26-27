@@ -1375,189 +1375,420 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-20",
-    "ktpRefs": [],
-    "href": "20.09.26.html",
-    "title": "Графики функции и производной",
-    "navTitle": "Графики функции и производной",
-    "navSubtitle": "знак производной · монотонность · экстремумы",
-    "summary": "Главный навык занятия — различать график функции и график производной и переводить информацию между ними. Закреплены знак f′, промежутки монотонности и знакопостоянства, нули производной, смена знака в точках экстремума, строгие неравенства, границы и выколотые точки.",
-    "topics": [
-      "график функции",
-      "график производной",
-      "знак производной",
-      "монотонность",
-      "экстремумы",
-      "границы и выколотые точки"
-    ],
-    "outcomes": [
-      {
-        "label": "График производной",
-        "level": 3,
-        "competencyId": "t8_derivative_graph",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Сопоставление f и f′",
-        "level": 3,
-        "competencyId": "t8_interpret",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Возрастание и убывание",
-        "level": 3,
-        "competencyId": "t8_monotonicity",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Экстремумы по знаку f′",
-        "level": 3,
-        "competencyId": "t8_extrema",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Геометрический смысл производной",
-        "level": 2,
-        "competencyId": "t8_geometric",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "20.09.26.html",
-      "pdf": "../pdf_docs/20.09.26.pdf",
-      "tex": "../tex_docs/20.09.26.tex",
-      "lab": "20.09.26-lab.html"
+  "date": "2026-09-20",
+  "ktpRefs": [],
+  "href": "20.09.26.html",
+  "title": "Графики функции и производной",
+  "navTitle": "Графики функции и производной",
+  "navSubtitle": "знак производной · монотонность · экстремумы",
+  "summary": "Главный навык занятия — различать график функции и график производной и переводить информацию между ними. Закреплены знак f′, промежутки монотонности и знакопостоянства, нули производной, смена знака в точках экстремума, строгие неравенства, границы и выколотые точки.",
+  "topics": [
+    "график функции",
+    "график производной",
+    "знак производной",
+    "монотонность",
+    "экстремумы",
+    "границы и выколотые точки"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t8_geometric",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Геометрический смысл производной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_tangent",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Касательная к графику",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_derivative_graph",
+      "evidenceAnchor": "reading",
+      "relation": "touched",
+      "label": "График производной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_interpret",
+      "evidenceAnchor": "reading",
+      "relation": "touched",
+      "label": "Графики f и f′",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_monotonicity",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Возрастание и убывание",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_extrema",
+      "evidenceAnchor": "reading",
+      "relation": "touched",
+      "label": "Точки экстремума",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_domain",
+      "evidenceAnchor": "ege",
+      "relation": "touched",
+      "label": "Область определения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_answer",
+      "evidenceAnchor": "ege",
+      "relation": "touched",
+      "label": "Запись множества решений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "График производной",
+      "level": 3,
+      "competencyId": "t8_derivative_graph",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Сопоставление f и f′",
+      "level": 3,
+      "competencyId": "t8_interpret",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Возрастание и убывание",
+      "level": 3,
+      "competencyId": "t8_monotonicity",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Экстремумы по знаку f′",
+      "level": 3,
+      "competencyId": "t8_extrema",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Геометрический смысл производной",
+      "level": 2,
+      "competencyId": "t8_geometric",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "20.09.26.html",
+    "pdf": "../pdf_docs/20.09.26.pdf",
+    "tex": "../tex_docs/20.09.26.tex",
+    "lab": "20.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-14",
-    "ktpRefs": [],
-    "href": "14.09.26.html",
-    "title": "Исследование функции с помощью производной",
-    "navTitle": "Исследование функции",
-    "navSubtitle": "монотонность · критические точки · экстремумы",
-    "summary": "На занятии выстроен алгоритм исследования функции по производной: область определения, критические точки, числовая ось и знаки производной. Закреплены интервалы возрастания и убывания, признаки локального максимума и минимума, а также различие между критической и запрещённой точкой.",
-    "topics": [
-      "производная",
-      "монотонность",
-      "критические точки",
-      "экстремумы",
-      "ПКОЗА",
-      "ОДЗ"
-    ],
-    "outcomes": [
-      {
-        "label": "Возрастание и убывание",
-        "level": 3,
-        "competencyId": "t8_monotonicity",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Точки экстремума",
-        "level": 3,
-        "competencyId": "t8_extrema",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Применение производной",
-        "level": 3,
-        "competencyId": "t8_derivative_rules",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "14.09.26.html",
-      "pdf": "../pdf_docs/14.09.26.pdf",
-      "tex": "../tex_docs/14.09.26.tex",
-      "lab": "14.09.26-lab.html"
+  "date": "2026-09-14",
+  "ktpRefs": [],
+  "href": "14.09.26.html",
+  "title": "Исследование функции с помощью производной",
+  "navTitle": "Исследование функции",
+  "navSubtitle": "монотонность · критические точки · экстремумы",
+  "summary": "На занятии выстроен алгоритм исследования функции по производной: область определения, критические точки, числовая ось и знаки производной. Закреплены интервалы возрастания и убывания, признаки локального максимума и минимума, а также различие между критической и запрещённой точкой.",
+  "topics": [
+    "производная",
+    "монотонность",
+    "критические точки",
+    "экстремумы",
+    "ПКОЗА",
+    "ОДЗ"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t8_monotonicity",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Возрастание и убывание",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_extrema",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Точки экстремума",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_internal_extreme",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Экстремум внутри отрезка",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_derivative_rules",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Правила дифференцирования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_elementary_derivatives",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Производные элементарных функций",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_domain",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Область определения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Линейные, квадратные и кубические",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_irrational",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Иррациональные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_algebra",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Алгебраические выражения и дроби",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_rational_power",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Степень с рациональным показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_intervals",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Метод интервалов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Возрастание и убывание",
+      "level": 3,
+      "competencyId": "t8_monotonicity",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Точки экстремума",
+      "level": 3,
+      "competencyId": "t8_extrema",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Применение производной",
+      "level": 3,
+      "competencyId": "t8_derivative_rules",
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "14.09.26.html",
+    "pdf": "../pdf_docs/14.09.26.pdf",
+    "tex": "../tex_docs/14.09.26.tex",
+    "lab": "14.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-11",
-    "ktpRefs": [],
-    "href": "11.09.26.html",
-    "title": "Производная сложной функции",
-    "navTitle": "Производная сложной функции",
-    "navSubtitle": "правило цепочки · переменные и константы",
-    "summary": "На занятии систематизировано правило цепочки: выделение внешней и внутренней функций, умножение на производную внутренней части и контроль переменной дифференцирования. Метод применён к корню, экспоненте, степени и синусу; отдельно закреплена проверка ОДЗ.",
-    "topics": [
-      "производная",
-      "правило цепочки",
-      "сложная функция",
-      "экспонента",
-      "степень",
-      "ОДЗ"
-    ],
-    "outcomes": [
-      {
-        "label": "Правило цепочки",
-        "level": 3,
-        "competencyId": "t8_derivative_rules",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Производные сложных функций",
-        "level": 3,
-        "competencyId": "t8_elementary_derivatives",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "11.09.26.html",
-      "pdf": "../pdf_docs/11.09.26.pdf",
-      "tex": "../tex_docs/11.09.26.tex",
-      "lab": "11.09.26-lab.html"
+  "date": "2026-09-11",
+  "ktpRefs": [],
+  "href": "11.09.26.html",
+  "title": "Производная сложной функции",
+  "navTitle": "Производная сложной функции",
+  "navSubtitle": "правило цепочки · переменные и константы",
+  "summary": "На занятии систематизировано правило цепочки: выделение внешней и внутренней функций, умножение на производную внутренней части и контроль переменной дифференцирования. Метод применён к корню, экспоненте, степени и синусу; отдельно закреплена проверка ОДЗ.",
+  "topics": [
+    "производная",
+    "правило цепочки",
+    "сложная функция",
+    "экспонента",
+    "степень",
+    "ОДЗ"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t8_derivative_rules",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Правила дифференцирования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_elementary_derivatives",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Производные элементарных функций",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_domain",
+      "evidenceAnchor": "root-example",
+      "relation": "touched",
+      "label": "Область определения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_algebra",
+      "evidenceAnchor": "root-example",
+      "relation": "touched",
+      "label": "Алгебраические выражения и дроби",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Правило цепочки",
+      "level": 3,
+      "competencyId": "t8_derivative_rules",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Производные сложных функций",
+      "level": 3,
+      "competencyId": "t8_elementary_derivatives",
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "11.09.26.html",
+    "pdf": "../pdf_docs/11.09.26.pdf",
+    "tex": "../tex_docs/11.09.26.tex",
+    "lab": "11.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-07",
-    "ktpRefs": [],
-    "href": "07.09.26.html",
-    "title": "Производная: произведение, частное и специальные функции",
-    "navTitle": "Производная: правила и функции",
-    "navSubtitle": "произведение · частное · тригонометрия · exp/log",
-    "summary": "На занятии расширен вычислительный аппарат производной: отработаны правила произведения и частного, правило цепочки, производные тригонометрических, показательных и логарифмических функций. Отдельный акцент сделан на распознавании структуры выражения, порядке u′v − uv′, знаках и ОДЗ.",
-    "topics": [
-      "производная",
-      "произведение и частное",
-      "тригонометрия",
-      "показательная функция",
-      "логарифмы",
-      "ОДЗ"
-    ],
-    "outcomes": [
-      {
-        "label": "Правила дифференцирования",
-        "level": 3,
-        "competencyId": "t8_derivative_rules",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Производные элементарных функций",
-        "level": 2,
-        "competencyId": "t8_elementary_derivatives",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "07.09.26.html",
-      "pdf": "../pdf_docs/07.09.26.pdf",
-      "tex": "../tex_docs/07.09.26.tex",
-      "lab": "07.09.26-lab.html"
+  "date": "2026-09-07",
+  "ktpRefs": [],
+  "href": "07.09.26.html",
+  "title": "Производная: произведение, частное и специальные функции",
+  "navTitle": "Производная: правила и функции",
+  "navSubtitle": "произведение · частное · тригонометрия · exp/log",
+  "summary": "На занятии расширен вычислительный аппарат производной: отработаны правила произведения и частного, правило цепочки, производные тригонометрических, показательных и логарифмических функций. Отдельный акцент сделан на распознавании структуры выражения, порядке u′v − uv′, знаках и ОДЗ.",
+  "topics": [
+    "производная",
+    "произведение и частное",
+    "тригонометрия",
+    "показательная функция",
+    "логарифмы",
+    "ОДЗ"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t8_derivative_rules",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Правила дифференцирования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_elementary_derivatives",
+      "evidenceAnchor": "elementary",
+      "relation": "touched",
+      "label": "Производные элементарных функций",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Действия со степенями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_integer_power",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Степень с целым показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_rational_power",
+      "evidenceAnchor": "route",
+      "relation": "touched",
+      "label": "Степень с рациональным показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_trig_var",
+      "evidenceAnchor": "elementary",
+      "relation": "touched",
+      "label": "Буквенные тригонометрические преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_definition",
+      "evidenceAnchor": "elementary",
+      "relation": "touched",
+      "label": "Определение и свойства логарифма",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_algebra",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Алгебраические выражения и дроби",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_domain",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Область определения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_double_angle",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Формулы двойного угла",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Правила дифференцирования",
+      "level": 3,
+      "competencyId": "t8_derivative_rules",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Производные элементарных функций",
+      "level": 2,
+      "competencyId": "t8_elementary_derivatives",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "07.09.26.html",
+    "pdf": "../pdf_docs/07.09.26.pdf",
+    "tex": "../tex_docs/07.09.26.tex",
+    "lab": "07.09.26-lab.html"
+  }
+},
   {
     "date": "2026-09-04",
     "ktpRefs": [],
