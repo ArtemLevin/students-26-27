@@ -12,11 +12,13 @@ function fields(o,required,optional=[],label='record'){
   requireThat(required.every(k=>Object.hasOwn(o,k))&&Object.keys(o).every(k=>required.includes(k)||optional.includes(k)),label+' has missing or unexpected fields');
 }
 const nonempty=s=>typeof s==='string'&&s.trim().length>0;
+const stable=o=>Array.isArray(o)?o.map(stable):plain(o)?Object.fromEntries(Object.keys(o).sort().map(k=>[k,stable(o[k])])):o;
+const equivalent=(a,b)=>same(stable(a),stable(b));
 const fingerprintOK=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
 function compareFingerprints(a,b){return ['metadata','tex','html','catalog'].every(k=>a?.[k]===b?.[k]);}
 export function validateManifest(m){
   fields(m,['version','batchId','reviewer','lessons'],[],'manifest');
-  requireThat(m.version===1&&typeof m.batchId==='string'&&/^[a-z0-9][a-z0-9_-]{0,79}$/.test(m.batchId)&&nonempty(m.reviewer),'Invalid batch identity');
+  requireThat(m.version===1&&typeof m.batchId==='string'&&/^[a-z0-9][a-z0-9_-]{0,79}$/.test(m.batchId)&&nonempty(m.reviewer)&&m.reviewer!=='REVIEW REQUIRED'&&m.batchId!=='replace-with-unique-id','Invalid batch identity or unreviewed draft');
   requireThat(Array.isArray(m.lessons)&&m.lessons.length>=1&&m.lessons.length<=100,'Batch must contain 1–100 lessons');
   const seen=new Set();
   for(const l of m.lessons){
@@ -52,7 +54,7 @@ function stageIntent({root,ctx,s,additions,stage,guard}){
   validateLessonPublicationIntentData(intent,{studentId:ctx.id,plan,competencyIds:ctx.catalog.ids});
   requireThat(intent.lessonDate===s.metadata.date,'Publication intent date mismatch');
   const projected=intent.outcomes.filter(o=>o.decision==='apply').map(o=>({competencyId:o.competencyId,evidenceAnchor:o.evidenceAnchor,relation:o.relation,masteryClaim:o.masteryClaim}));
-  requireThat(same(projected,s.metadata.outcomes),'Existing publication intent differs from canonical outcomes; manual reconciliation required');
+  requireThat(equivalent(projected,s.metadata.outcomes),'Existing publication intent differs from canonical outcomes; manual reconciliation required');
   for(const a of additions){
     requireThat(!intent.outcomes.some(o=>o.competencyId===a.competencyId),'Existing non-applied intent for skill requires manual reconciliation');
     intent.outcomes.push({competencyId:a.competencyId,evidenceAnchor:a.evidenceAnchor,relation:'touched',confidence:'exact',decision:'apply',masteryClaim:null,basis:a.basis});
