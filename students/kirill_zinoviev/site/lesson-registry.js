@@ -1988,63 +1988,133 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-16",
-    "ktpRefs": [],
-    "href": "16.09.26.html",
-    "title": "График координаты x(t): направление движения и скорость",
-    "navTitle": "График координаты x(t)",
-    "navSubtitle": "координата · направление · скорость · Δx/Δt",
-    "summary": "Чтение графика зависимости координаты от времени: опорные точки и x = 0, определение направления движения по росту или уменьшению координаты, распознавание разворота и вычисление скорости на прямолинейном участке двумя способами.",
-    "topics": [
-      "график x(t)",
-      "направление движения",
-      "знак скорости",
-      "скорость по Δx/Δt"
-    ],
-    "outcomes": [
-      {
-        "label": "Чтение координат точки на графике",
-        "level": 2,
-        "competencyId": "functions_4",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Чтение значения по графику",
-        "level": 2,
-        "competencyId": "functions_6",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Интерпретация графика в физической ситуации",
-        "level": 2,
-        "competencyId": "functions_14",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Связь скорости, времени и перемещения",
-        "level": 2,
-        "competencyId": "models_6",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Проверка физического смысла результата",
-        "level": 2,
-        "competencyId": "models_14",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "16.09.26.html",
-      "pdf": "../pdf_docs/16.09.26.pdf",
-      "tex": "../tex_docs/16.09.26.tex",
-      "lab": "16.09.26-lab.html?mode=main"
+  "date": "2026-09-16",
+  "ktpRefs": [],
+  "href": "16.09.26.html",
+  "title": "График координаты x(t): направление движения и скорость",
+  "navTitle": "График координаты x(t)",
+  "navSubtitle": "координата · направление · скорость · Δx/Δt",
+  "summary": "Чтение графика зависимости координаты от времени: опорные точки и x = 0, определение направления движения по росту или уменьшению координаты, распознавание разворота и вычисление скорости на прямолинейном участке двумя способами.",
+  "topics": [
+    "график x(t)",
+    "направление движения",
+    "знак скорости",
+    "скорость по Δx/Δt"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "functions_1",
+      "evidenceAnchor": "meaning",
+      "relation": "touched",
+      "label": "Понимать зависимость одной величины от другой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "functions_2",
+      "evidenceAnchor": "meaning",
+      "relation": "touched",
+      "label": "Различать аргумент и значение функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "functions_4",
+      "evidenceAnchor": "meaning",
+      "relation": "touched",
+      "label": "Читать координаты точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "functions_6",
+      "evidenceAnchor": "meaning",
+      "relation": "touched",
+      "label": "Читать значение функции по графику",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "functions_7",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Находить аргумент по заданному значению функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "functions_14",
+      "evidenceAnchor": "meaning",
+      "relation": "touched",
+      "label": "Интерпретировать график в текстовой задаче",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_4",
+      "evidenceAnchor": "speed",
+      "relation": "touched",
+      "label": "Следить за единицами измерения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_5",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Записывать ответ с единицами",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_6",
+      "evidenceAnchor": "speed",
+      "relation": "touched",
+      "label": "Использовать связь скорость–время–расстояние",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_14",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Проверять физический смысл найденного значения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Чтение координат точки на графике",
+      "level": 2,
+      "competencyId": "functions_4",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Чтение значения по графику",
+      "level": 2,
+      "competencyId": "functions_6",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Интерпретация графика в физической ситуации",
+      "level": 2,
+      "competencyId": "functions_14",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Связь скорости, времени и перемещения",
+      "level": 2,
+      "competencyId": "models_6",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Проверка физического смысла результата",
+      "level": 2,
+      "competencyId": "models_14",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "16.09.26.html",
+    "pdf": "../pdf_docs/16.09.26.pdf",
+    "tex": "../tex_docs/16.09.26.tex",
+    "lab": "16.09.26-lab.html?mode=main"
+  }
+},
   {
     "date": "2026-09-12",
     "ktpRefs": [],
