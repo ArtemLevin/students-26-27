@@ -114,9 +114,19 @@
     return clampLevel(state.levels[item.id] ?? item.level ?? 0);
   }
 
+  // Study coverage is independent of diagnostic mastery.
+  let coverageById = new Map();
+  function hasCoverage(item) { return levelOf(item) > 0 || coverageById.has(item.id); }
+  function coverageHistory(item) {
+    return (coverageById.get(item.id)?.entries || []).map(entry => ({
+      date: entry.date.split('-').reverse().join('.'),
+      text: ({touched:'Рассмотрено',practiced:'Отработано',assessed:'Оценивалось'}[entry.relation] || 'Изучено') + ': ' + entry.title,
+      href: entry.href + '#' + entry.anchor
+    }));
+  }
   function statusOf(item) {
     if (state.repeat.has(item.id)) return 'repeat';
-    return levelOf(item) > 0 ? 'covered' : 'future';
+    return hasCoverage(item) ? 'covered' : 'future';
   }
 
   function statusLabel(status) {
@@ -165,9 +175,9 @@
 
   function summary() {
     const total = items.length;
-    const covered = items.filter(item => levelOf(item) > 0).length;
+    const covered = items.filter(item => hasCoverage(item)).length;
     const repeat = state.repeat.size;
-    const touched = items.filter(item => levelOf(item) > 0 || state.repeat.has(item.id)).length;
+    const touched = items.filter(item => hasCoverage(item) || state.repeat.has(item.id)).length;
     return { total, covered, repeat, touched, coverage: total ? Math.round(touched / total * 100) : 0 };
   }
 
@@ -233,7 +243,7 @@
 
   function renderCatalog() {
     els.catalog.innerHTML = groups.map(group => {
-      const covered = group.items.filter(raw => levelOf(itemById.get(raw.id)) > 0).length;
+      const covered = group.items.filter(raw => hasCoverage(itemById.get(raw.id))).length;
       const visible = group.items.filter(raw => {
         const item = itemById.get(raw.id);
         return matchesFilter(item) && matchesSearch(item);
@@ -276,7 +286,7 @@
     const repeat = items.find(item => state.repeat.has(item.id));
     if (repeat) return { item: repeat, text: 'Тема уже помечена для повторения. Начните с короткой диагностики и затем решите 2–3 задачи этого типа.' };
 
-    const future = items.find(item => levelOf(item) === 0);
+    const future = items.find(item => !hasCoverage(item) && !state.repeat.has(item.id));
     if (future) return { item: future, text: 'Это ближайшая ещё не затронутая микротема в каталоге. Подойдёт короткое объяснение, затем базовая диагностика.' };
 
     const low = items.find(item => levelOf(item) === 1 || levelOf(item) === 2);
@@ -305,7 +315,7 @@
 
   function showTooltip(item, x, y) {
     const status = statusOf(item);
-    els.tooltip.innerHTML = `<strong>${esc(item.title)}</strong><span>${esc(item.group.title)}</span><span>${statusLabel(status)} · уровень ${levelOf(item)}/4</span>`;
+    els.tooltip.innerHTML = `<strong>${esc(item.title)}</strong><span>${esc(item.group.title)}</span><span>${levelOf(item) === 0 && coverageById.has(item.id) ? 'Изучено · уровень не оценён' : statusLabel(status) + ' · уровень ' + levelOf(item) + '/4'}</span>`;
     els.tooltip.hidden = false;
     moveTooltip(x, y);
   }
@@ -338,16 +348,19 @@
     document.getElementById('dialogDescription').textContent = item.description;
     document.getElementById('dialogDiagnostic').textContent = item.diagnostic;
 
-    const evidence = Array.isArray(item.evidence) ? item.evidence : [];
+    const current = coverageHistory(item);
+    const known = new Set(current.map(entry => entry.href));
+    const evidence = [...current, ...(Array.isArray(item.evidence) ? item.evidence : []).filter(entry => !known.has(entry.href))];
     document.getElementById('dialogHistory').textContent = evidence.length
       ? evidence.map(entry => entry.text || entry).join(' ')
       : 'Диагностических данных пока нет. Тема ещё не подтверждена материалами ученика.';
 
     const material = document.getElementById('dialogMaterial');
-    if (item.material && item.material.href) {
+    const linked = current[0]?.href ? {href:current[0].href,label:'Открыть связанное занятие →'} : item.material;
+    if (linked && linked.href) {
       material.hidden = false;
-      material.href = item.material.href;
-      material.textContent = item.material.label || 'Открыть связанный материал →';
+      material.href = linked.href;
+      material.textContent = linked.label || 'Открыть связанный материал →';
     } else {
       material.hidden = true;
       material.removeAttribute('href');
@@ -363,7 +376,7 @@
     const statusEl = document.getElementById('dialogStatus');
     statusEl.textContent = statusLabel(status);
     statusEl.className = `status-pill ${status === 'future' ? '' : status}`;
-    document.getElementById('dialogLevel').textContent = `${level} / 4 · ${levelLabel(level)}`;
+    document.getElementById('dialogLevel').textContent = `${level} / 4 · ${level === 0 && coverageById.has(item.id) ? 'Изучено · уровень не оценён' : levelLabel(level)}`;
     document.querySelectorAll('.level-picker [data-level]').forEach(button => {
       const selected = Number(button.dataset.level) === level;
       button.classList.toggle('active', selected);
@@ -453,4 +466,13 @@
   }
 
   render();
+  Promise.all([import('./lesson-registry.js?v=20261204-audit1'), import('../../../shared/student-dashboard/learning-coverage.js')])
+    .then(([{LESSONS},{cumulativeCoverage}]) => {
+      coverageById = cumulativeCoverage(LESSONS, {knownIds:new Set(itemById.keys())}).byId;
+      render();
+      if (state.activeId && els.dialog.open) {
+        const item = itemById.get(state.activeId);
+        if (item) updateDialogState(item);
+      }
+    }).catch(error => console.warn('Не удалось загрузить охват занятий:', error));
 })();
