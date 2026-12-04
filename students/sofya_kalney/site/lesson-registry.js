@@ -912,65 +912,142 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-10-04",
-    "ktpRefs": [],
-    "href": "04.10.26.html",
-    "title": "Математическая модель, график и векторный маршрут",
-    "navTitle": "Модель, график и векторный маршрут",
-    "navSubtitle": "круговое движение, модуль, ограничения и векторы",
-    "summary": "Движение по круговой трассе с выбором удобной неизвестной, график функции с модулем и параметр y=m, ограничения кусочной функции и сложение векторов по маршруту.",
-    "topics": [
-      "задачи на движение",
-      "выбор неизвестной",
-      "графики с модулем",
-      "кусочные функции",
-      "параметр y=m",
-      "векторы"
-    ],
-    "outcomes": [
-      {
-        "label": "Таблица и модель движения",
-        "level": 2,
-        "competencyId": "oge_21_2_2",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Составление уравнения движения",
-        "level": 2,
-        "competencyId": "oge_21_2_3",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Кусочно заданная функция: построение",
-        "level": 3,
-        "competencyId": "oge_22_3_1",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "ОДЗ и ограничения ветви",
-        "level": 2,
-        "competencyId": "oge_22_3_2",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Параметр и число пересечений",
-        "level": 3,
-        "competencyId": "oge_22_3_5",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "04.10.26.html",
-      "pdf": "../pdf_docs/04.10.26.pdf",
-      "tex": "../tex_docs/04.10.26.tex",
-      "lab": "04.10.26-lab.html"
+  "date": "2026-10-04",
+  "ktpRefs": [],
+  "href": "04.10.26.html",
+  "title": "Математическая модель, график и векторный маршрут",
+  "navTitle": "Модель, график и векторный маршрут",
+  "navSubtitle": "круговое движение, модуль, ограничения и векторы",
+  "summary": "Движение по круговой трассе с выбором удобной неизвестной, график функции с модулем и параметр y=m, ограничения кусочной функции и сложение векторов по маршруту.",
+  "topics": [
+    "задачи на движение",
+    "выбор неизвестной",
+    "графики с модулем",
+    "кусочные функции",
+    "параметр y=m",
+    "векторы"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_21_2_1",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Движение по прямой: выбор неизвестной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_2_2",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Движение по прямой: таблица модели",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_2_3",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Движение по прямой: составление уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_1",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: построение основы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_2",
+      "evidenceAnchor": "piecewise",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: область определения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_3",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: особые точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_4",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: свойства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_5",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: пересечение с прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_11_4_1",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Функции с модулем: характерные точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_1_3",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Параболы: особые точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_2_2",
+      "evidenceAnchor": "piecewise",
+      "relation": "touched",
+      "label": "Гиперболы: область определения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Таблица и модель движения",
+      "level": 2,
+      "competencyId": "oge_21_2_2",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Составление уравнения движения",
+      "level": 2,
+      "competencyId": "oge_21_2_3",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Кусочно заданная функция: построение",
+      "level": 3,
+      "competencyId": "oge_22_3_1",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "ОДЗ и ограничения ветви",
+      "level": 2,
+      "competencyId": "oge_22_3_2",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Параметр и число пересечений",
+      "level": 3,
+      "competencyId": "oge_22_3_5",
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "04.10.26.html",
+    "pdf": "../pdf_docs/04.10.26.pdf",
+    "tex": "../tex_docs/04.10.26.tex",
+    "lab": "04.10.26-lab.html"
+  }
+},
   {
     "date": "2026-10-02",
     "ktpRefs": [],

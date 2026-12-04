@@ -1429,98 +1429,189 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-09-30",
-    "ktpRefs": [],
-    "href": "30.09.26.html",
-    "title": "Линейные уравнения: от текста к уравнению",
-    "navTitle": "От текста к уравнению",
-    "navSubtitle": "больше/меньше · на/в раз · составление уравнения",
-    "summary": "Закрепление линейных уравнений со скобками и переменной в обеих частях с главным акцентом на перевод словесных сравнений «больше/меньше на» и «больше/меньше в несколько раз» в математическое уравнение и проверку подстановкой.",
-    "topics": [
-      "линейные уравнения",
-      "раскрытие скобок",
-      "больше/меньше на",
-      "больше/меньше в несколько раз",
-      "текст → уравнение"
-    ],
-    "outcomes": [
-      {
-        "label": "Приведение подобных слагаемых",
-        "level": 3,
-        "competencyId": "expr_6",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Раскрытие скобок по распределительному закону",
-        "level": 3,
-        "competencyId": "expr_7",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Раскрытие скобок со знаком минус",
-        "level": 3,
-        "competencyId": "expr_8",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Перенос слагаемых между частями уравнения",
-        "level": 3,
-        "competencyId": "equations_4",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Деление обеих частей на ненулевой коэффициент",
-        "level": 3,
-        "competencyId": "equations_5",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Уравнения с переменной в обеих частях",
-        "level": 3,
-        "competencyId": "equations_7",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Уравнения со скобками",
-        "level": 3,
-        "competencyId": "equations_8",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Проверка числа подстановкой",
-        "level": 2,
-        "competencyId": "equations_2",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Составление уравнения по условию задачи",
-        "level": 2,
-        "competencyId": "equations_12",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Перевод текстового условия в уравнение",
-        "level": 2,
-        "competencyId": "models_3",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "30.09.26.html",
-      "pdf": "../pdf_docs/30.09.26.pdf",
-      "tex": "../tex_docs/30.09.26.tex"
+  "date": "2026-09-30",
+  "ktpRefs": [],
+  "href": "30.09.26.html",
+  "title": "Линейные уравнения: от текста к уравнению",
+  "navTitle": "От текста к уравнению",
+  "navSubtitle": "больше/меньше · на/в раз · составление уравнения",
+  "summary": "Закрепление линейных уравнений со скобками и переменной в обеих частях с главным акцентом на перевод словесных сравнений «больше/меньше на» и «больше/меньше в несколько раз» в математическое уравнение и проверку подстановкой.",
+  "topics": [
+    "линейные уравнения",
+    "раскрытие скобок",
+    "больше/меньше на",
+    "больше/меньше в несколько раз",
+    "текст → уравнение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "expr_6",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Приводить подобные слагаемые",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_7",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Раскрывать скобки по распределительному закону",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_8",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Раскрывать скобки со знаком минус",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_4",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Переносить слагаемые между частями уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_5",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Делить обе части уравнения на ненулевой коэффициент",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_7",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Решать уравнения с переменной в обеих частях",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_8",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Решать уравнения со скобками",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_2",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Проверять число подстановкой в уравнение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_12",
+      "evidenceAnchor": "translator",
+      "relation": "touched",
+      "label": "Составлять уравнение по условию задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_3",
+      "evidenceAnchor": "translator",
+      "relation": "touched",
+      "label": "Переводить текстовое условие в уравнение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_3",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Использовать равносильные преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_6",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Решать уравнение вида ax+b=0",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_1",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Выбирать неизвестную величину и вводить переменную",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Приведение подобных слагаемых",
+      "level": 3,
+      "competencyId": "expr_6",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Раскрытие скобок по распределительному закону",
+      "level": 3,
+      "competencyId": "expr_7",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Раскрытие скобок со знаком минус",
+      "level": 3,
+      "competencyId": "expr_8",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Перенос слагаемых между частями уравнения",
+      "level": 3,
+      "competencyId": "equations_4",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Деление обеих частей на ненулевой коэффициент",
+      "level": 3,
+      "competencyId": "equations_5",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Уравнения с переменной в обеих частях",
+      "level": 3,
+      "competencyId": "equations_7",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Уравнения со скобками",
+      "level": 3,
+      "competencyId": "equations_8",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Проверка числа подстановкой",
+      "level": 2,
+      "competencyId": "equations_2",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Составление уравнения по условию задачи",
+      "level": 2,
+      "competencyId": "equations_12",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Перевод текстового условия в уравнение",
+      "level": 2,
+      "competencyId": "models_3",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "30.09.26.html",
+    "pdf": "../pdf_docs/30.09.26.pdf",
+    "tex": "../tex_docs/30.09.26.tex"
+  }
+},
   {
     "date": "2026-09-23",
     "ktpRefs": [],
