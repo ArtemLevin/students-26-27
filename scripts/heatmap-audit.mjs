@@ -7,8 +7,9 @@ function run(args){
   let output=null;
   while(args.length){
     const flag=args.shift();
-    if(flag==='--help'){console.log('node scripts/heatmap-audit.mjs [--students id,id] [--limit 50] [--offset 0] [--sources] [--include-reviewed] [--out DIR] [--root DIR]');return;}
+    if(flag==='--help'){console.log('node scripts/heatmap-audit.mjs [--students id,id] [--limit 50] [--offset 0] [--sources] [--include-reviewed] [--new-only] [--out DIR] [--root DIR]');return;}
     if(flag==='--sources'){o.includeSources=true;continue;}
+    if(flag==='--new-only'){o.newOnly=true;continue;}
     if(flag==='--include-reviewed'){o.includeReviewed=true;continue;}
     const v=args.shift();if(!v)throw Error('Missing value for '+flag);
     if(flag==='--students')o.students=v.split(',').filter(Boolean);
