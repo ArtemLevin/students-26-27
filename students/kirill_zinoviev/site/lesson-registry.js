@@ -2116,227 +2116,682 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-12",
-    "ktpRefs": [],
-    "href": "12.09.26.html",
-    "title": "Буквенные выражения, смысл формул и проценты",
-    "navTitle": "Выражения и проценты",
-    "navSubtitle": "знаки · формулы · 100% · пропорция",
-    "summary": "Закрепление трёх связанных навыков: контроль внешнего знака при раскрытии скобок, перевод буквенной записи в математический смысл и различение трёх базовых типов процентных задач через определение 100% и пропорцию.",
-    "topics": [
-      "раскрытие скобок",
-      "подобные слагаемые",
-      "смысл формул",
-      "три типа задач на проценты"
-    ],
-    "outcomes": [
-      {
-        "label": "Распознавание подобных слагаемых",
-        "level": 3,
-        "competencyId": "expr_5",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Приведение подобных слагаемых",
-        "level": 2,
-        "competencyId": "expr_6",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Раскрытие скобок со знаком минус",
-        "level": 2,
-        "competencyId": "expr_8",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Нахождение числа по его проценту",
-        "level": 3,
-        "competencyId": "percent_12",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Нахождение процентного отношения",
-        "level": 2,
-        "competencyId": "percent_13",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "12.09.26.html",
-      "pdf": "../pdf_docs/12.09.26.pdf",
-      "tex": "../tex_docs/12.09.26.tex",
-      "lab": "12.09.26-lab.html?mode=brackets"
+  "date": "2026-09-12",
+  "ktpRefs": [],
+  "href": "12.09.26.html",
+  "title": "Буквенные выражения, смысл формул и проценты",
+  "navTitle": "Выражения и проценты",
+  "navSubtitle": "знаки · формулы · 100% · пропорция",
+  "summary": "Закрепление трёх связанных навыков: контроль внешнего знака при раскрытии скобок, перевод буквенной записи в математический смысл и различение трёх базовых типов процентных задач через определение 100% и пропорцию.",
+  "topics": [
+    "раскрытие скобок",
+    "подобные слагаемые",
+    "смысл формул",
+    "три типа задач на проценты"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "expr_1",
+      "evidenceAnchor": "meaning",
+      "relation": "touched",
+      "label": "Различать число, переменную и буквенное выражение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_2",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Находить значение выражения подстановкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_3",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Распознавать слагаемое и множитель",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_4",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Распознавать коэффициент",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_6",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Приводить подобные слагаемые",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_5",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Находить подобные слагаемые",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_7",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Раскрывать скобки по распределительному закону",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_8",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Раскрывать скобки со знаком минус",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_10",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Работать с двойными знаками и скобками",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_11",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Упрощать выражение в несколько действий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_6",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Складывать числа разных знаков",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_reason_1",
+      "evidenceAnchor": "meaning",
+      "relation": "touched",
+      "label": "Вычислять периметр многоугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_reason_2",
+      "evidenceAnchor": "meaning",
+      "relation": "touched",
+      "label": "Вычислять площадь прямоугольника и квадрата",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "percent_3",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Находить неизвестный член пропорции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "percent_11",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Находить процент от числа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "percent_12",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Находить число по его проценту",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "percent_13",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Находить процентное отношение двух чисел",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_12",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Решать задачи на проценты",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Распознавание подобных слагаемых",
+      "level": 3,
+      "competencyId": "expr_5",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Приведение подобных слагаемых",
+      "level": 2,
+      "competencyId": "expr_6",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Раскрытие скобок со знаком минус",
+      "level": 2,
+      "competencyId": "expr_8",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Нахождение числа по его проценту",
+      "level": 3,
+      "competencyId": "percent_12",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Нахождение процентного отношения",
+      "level": 2,
+      "competencyId": "percent_13",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "12.09.26.html",
+    "pdf": "../pdf_docs/12.09.26.pdf",
+    "tex": "../tex_docs/12.09.26.tex",
+    "lab": "12.09.26-lab.html?mode=brackets"
+  }
+},
   {
-    "date": "2026-09-09",
-    "ktpRefs": [],
-    "href": "09.09.26.html",
-    "title": "Раскрытие скобок, приведение подобных и подстановка значений",
-    "navTitle": "Скобки и подобные",
-    "navSubtitle": "распределительный закон · знаки · подобные · подстановка",
-    "summary": "Последовательное упрощение буквенных выражений: распознавание и приведение подобных слагаемых, раскрытие скобок по распределительному закону, особый контроль минуса перед скобками, многошаговое упрощение и отдельная запись подстановки отрицательных значений.",
-    "topics": [
-      "подобные слагаемые",
-      "раскрытие скобок",
-      "контроль знаков",
-      "подстановка значений"
-    ],
-    "outcomes": [
-      {
-        "label": "Распознавание подобных слагаемых",
-        "level": 3,
-        "competencyId": "expr_5",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Приведение подобных слагаемых",
-        "level": 2,
-        "competencyId": "expr_6",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Раскрытие скобок по распределительному закону",
-        "level": 2,
-        "competencyId": "expr_7",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Раскрытие скобок со знаком минус",
-        "level": 2,
-        "competencyId": "expr_8",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Подстановка значений с контролем знаков",
-        "level": 2,
-        "competencyId": "expr_2",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "09.09.26.html",
-      "tex": "../tex_docs/09.09.26.tex"
+  "date": "2026-09-09",
+  "ktpRefs": [],
+  "href": "09.09.26.html",
+  "title": "Раскрытие скобок, приведение подобных и подстановка значений",
+  "navTitle": "Скобки и подобные",
+  "navSubtitle": "распределительный закон · знаки · подобные · подстановка",
+  "summary": "Последовательное упрощение буквенных выражений: распознавание и приведение подобных слагаемых, раскрытие скобок по распределительному закону, особый контроль минуса перед скобками, многошаговое упрощение и отдельная запись подстановки отрицательных значений.",
+  "topics": [
+    "подобные слагаемые",
+    "раскрытие скобок",
+    "контроль знаков",
+    "подстановка значений"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "expr_2",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Находить значение выражения подстановкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_3",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Распознавать слагаемое и множитель",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_4",
+      "evidenceAnchor": "core",
+      "relation": "touched",
+      "label": "Распознавать коэффициент",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_6",
+      "evidenceAnchor": "core",
+      "relation": "touched",
+      "label": "Приводить подобные слагаемые",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_5",
+      "evidenceAnchor": "core",
+      "relation": "touched",
+      "label": "Находить подобные слагаемые",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_7",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Раскрывать скобки по распределительному закону",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_8",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Раскрывать скобки со знаком минус",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_11",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Упрощать выражение в несколько действий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_8",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Определять знак произведения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_10",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Работать с двойными знаками и скобками",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_11",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Вычислять выражения с несколькими отрицательными числами",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_6",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Умножать одночлен на многочлен",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_8",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Раскрывать скобки в цепочке преобразований",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Распознавание подобных слагаемых",
+      "level": 3,
+      "competencyId": "expr_5",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Приведение подобных слагаемых",
+      "level": 2,
+      "competencyId": "expr_6",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Раскрытие скобок по распределительному закону",
+      "level": 2,
+      "competencyId": "expr_7",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Раскрытие скобок со знаком минус",
+      "level": 2,
+      "competencyId": "expr_8",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Подстановка значений с контролем знаков",
+      "level": 2,
+      "competencyId": "expr_2",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "09.09.26.html",
+    "tex": "../tex_docs/09.09.26.tex"
+  }
+},
   {
-    "date": "2026-09-05",
-    "ktpRefs": [],
-    "href": "05.09.26.html",
-    "title": "Периодические дроби, раскрытие скобок и общий множитель",
-    "navTitle": "Периодические дроби и скобки",
-    "navSubtitle": "период · деление · знаки · распределительное свойство",
-    "summary": "Периодические десятичные дроби через цикл остатков при делении, запись конечной дроби как бесконечной с периодом 0, контроль знаков, распределительное свойство и вынесение общего множителя для упрощения вычислений и доказательства делимости.",
-    "topics": [
-      "периодическая дробь",
-      "цикл остатков",
-      "раскрытие скобок",
-      "общий множитель"
-    ],
-    "outcomes": [
-      {
-        "label": "Дополнение десятичной записи нулями и понимание периода 0",
-        "level": 2,
-        "competencyId": "calc_10",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Определение знака произведения",
-        "level": 3,
-        "competencyId": "rational_8",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Деление на дробь через обратную дробь",
-        "level": 3,
-        "competencyId": "fractions_16",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Раскрытие скобок по распределительному закону",
-        "level": 2,
-        "competencyId": "expr_7",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Вынесение общего числового множителя",
-        "level": 2,
-        "competencyId": "expr_9",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "05.09.26.html",
-      "pdf": "../pdf_docs/05.09.26.pdf",
-      "tex": "../tex_docs/05.09.26.tex",
-      "lab": "05.09.26-lab.html"
+  "date": "2026-09-05",
+  "ktpRefs": [],
+  "href": "05.09.26.html",
+  "title": "Периодические дроби, раскрытие скобок и общий множитель",
+  "navTitle": "Периодические дроби и скобки",
+  "navSubtitle": "период · деление · знаки · распределительное свойство",
+  "summary": "Периодические десятичные дроби через цикл остатков при делении, запись конечной дроби как бесконечной с периодом 0, контроль знаков, распределительное свойство и вынесение общего множителя для упрощения вычислений и доказательства делимости.",
+  "topics": [
+    "периодическая дробь",
+    "цикл остатков",
+    "раскрытие скобок",
+    "общий множитель"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "calc_10",
+      "evidenceAnchor": "period",
+      "relation": "touched",
+      "label": "Дополнять десятичную запись нулями справа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_8",
+      "evidenceAnchor": "signs",
+      "relation": "touched",
+      "label": "Определять знак произведения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_12",
+      "evidenceAnchor": "signs",
+      "relation": "touched",
+      "label": "Проверять знак результата оценкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_9",
+      "evidenceAnchor": "signs",
+      "relation": "touched",
+      "label": "Определять знак частного",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_3",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Распознавать слагаемое и множитель",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_7",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Раскрывать скобки по распределительному закону",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_9",
+      "evidenceAnchor": "factor",
+      "relation": "touched",
+      "label": "Выносить общий числовой множитель",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_10",
+      "evidenceAnchor": "factor",
+      "relation": "touched",
+      "label": "Выносить общий буквенный множитель",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_9",
+      "evidenceAnchor": "factor",
+      "relation": "touched",
+      "label": "Выносить общий множитель за скобки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_11",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Упрощать выражение в несколько действий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_6",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Приводить подобные слагаемые",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_6",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Умножать одночлен на многочлен",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Дополнение десятичной записи нулями и понимание периода 0",
+      "level": 2,
+      "competencyId": "calc_10",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Определение знака произведения",
+      "level": 3,
+      "competencyId": "rational_8",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Деление на дробь через обратную дробь",
+      "level": 3,
+      "competencyId": "fractions_16",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Раскрытие скобок по распределительному закону",
+      "level": 2,
+      "competencyId": "expr_7",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Вынесение общего числового множителя",
+      "level": 2,
+      "competencyId": "expr_9",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "05.09.26.html",
+    "pdf": "../pdf_docs/05.09.26.pdf",
+    "tex": "../tex_docs/05.09.26.tex",
+    "lab": "05.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-02",
-    "ktpRefs": [],
-    "href": "02.09.26.html",
-    "title": "Выражения, проценты, дроби и простейшие неравенства",
-    "navTitle": "Выражения и неравенства",
-    "navSubtitle": "подстановка · проценты · дроби · числовая прямая",
-    "summary": "Комплексное повторение семи базовых приёмов: подстановка в буквенные выражения, использование известного выражения как целого блока, буквенная модель площади, нахождение числа по его проценту, общий знаменатель и сравнение отрицательных дробей, вынесение общего множителя и чтение простейших неравенств по числовой прямой.",
-    "topics": [
-      "подстановка",
-      "число по проценту",
-      "общий знаменатель",
-      "простейшие неравенства"
-    ],
-    "outcomes": [
-      {
-        "label": "Подстановка и работа с известным выражением целиком",
-        "level": 2,
-        "competencyId": "expr_2",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Нахождение числа по его проценту",
-        "level": 3,
-        "competencyId": "percent_12",
-        "tone": "good",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Общий знаменатель и сравнение дробей",
-        "level": 2,
-        "competencyId": "fractions_9",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Числовая прямая и простейшие неравенства",
-        "level": 2,
-        "competencyId": "rational_1",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "02.09.26.html",
-      "pdf": "../pdf_docs/02.09.26.pdf",
-      "tex": "../tex_docs/02.09.26.tex"
+  "date": "2026-09-02",
+  "ktpRefs": [],
+  "href": "02.09.26.html",
+  "title": "Выражения, проценты, дроби и простейшие неравенства",
+  "navTitle": "Выражения и неравенства",
+  "navSubtitle": "подстановка · проценты · дроби · числовая прямая",
+  "summary": "Комплексное повторение семи базовых приёмов: подстановка в буквенные выражения, использование известного выражения как целого блока, буквенная модель площади, нахождение числа по его проценту, общий знаменатель и сравнение отрицательных дробей, вынесение общего множителя и чтение простейших неравенств по числовой прямой.",
+  "topics": [
+    "подстановка",
+    "число по проценту",
+    "общий знаменатель",
+    "простейшие неравенства"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "expr_2",
+      "evidenceAnchor": "substitution",
+      "relation": "touched",
+      "label": "Находить значение выражения подстановкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "fractions_2",
+      "evidenceAnchor": "block",
+      "relation": "touched",
+      "label": "Проверять условие ненулевого знаменателя",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_10",
+      "evidenceAnchor": "substitution",
+      "relation": "touched",
+      "label": "Работать с двойными знаками и скобками",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_3",
+      "evidenceAnchor": "substitution",
+      "relation": "touched",
+      "label": "Вычислять степень отрицательного числа в скобках",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_4",
+      "evidenceAnchor": "substitution",
+      "relation": "touched",
+      "label": "Учитывать чётность показателя при определении знака",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_reason_2",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Вычислять площадь прямоугольника и квадрата",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_2",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Выражать остальные величины через переменную",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_7",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Раскрывать скобки по распределительному закону",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_6",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Умножать одночлен на многочлен",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_9",
+      "evidenceAnchor": "factor",
+      "relation": "touched",
+      "label": "Выносить общий числовой множитель",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_10",
+      "evidenceAnchor": "factor",
+      "relation": "touched",
+      "label": "Выносить общий буквенный множитель",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_9",
+      "evidenceAnchor": "factor",
+      "relation": "touched",
+      "label": "Выносить общий множитель за скобки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "percent_3",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Находить неизвестный член пропорции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "percent_12",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Находить число по его проценту",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_12",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Решать задачи на проценты",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "percent_14",
+      "evidenceAnchor": "training",
+      "relation": "touched",
+      "label": "Решать задачи на увеличение и уменьшение на несколько процентов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "fractions_9",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Находить общий знаменатель двух дробей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "fractions_7",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Распознавать равные дроби",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_2",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Сравнивать рациональные числа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_1",
+      "evidenceAnchor": "inequality",
+      "relation": "touched",
+      "label": "Показывать положительные и отрицательные числа на координатной прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_14",
+      "evidenceAnchor": "factor",
+      "relation": "touched",
+      "label": "Умножать и делить на 10, 100, 1000",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_11",
+      "evidenceAnchor": "training",
+      "relation": "touched",
+      "label": "Упрощать выражение в несколько действий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Подстановка и работа с известным выражением целиком",
+      "level": 2,
+      "competencyId": "expr_2",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Нахождение числа по его проценту",
+      "level": 3,
+      "competencyId": "percent_12",
+      "tone": "good",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Общий знаменатель и сравнение дробей",
+      "level": 2,
+      "competencyId": "fractions_9",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Числовая прямая и простейшие неравенства",
+      "level": 2,
+      "competencyId": "rational_1",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "02.09.26.html",
+    "pdf": "../pdf_docs/02.09.26.pdf",
+    "tex": "../tex_docs/02.09.26.tex"
+  }
+},
   {
   "date": "2026-08-29",
   "ktpRefs": [],
@@ -2424,45 +2879,94 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-08-26",
-    "ktpRefs": [],
-    "href": "26.08.26.html",
-    "title": "Проценты: три типа задач и пропорция",
-    "navTitle": "Проценты",
-    "navSubtitle": "100%, пропорция и три типа задач",
-    "summary": "Как определить исходное число, правильно поставить x, различать три базовых типа процентных задач и решать их через пропорцию с проверкой смысла ответа.",
-    "topics": [
-      "100% = исходное число",
-      "процент от числа",
-      "число по проценту",
-      "процентное отношение"
-    ],
-    "outcomes": [
-      {
-        "label": "Определение величины, соответствующей 100%",
-        "level": 2,
-        "competencyId": "percent_12",
-        "tone": "process"
-      },
-      {
-        "label": "Три типа задач на проценты",
-        "level": 2,
-        "competencyId": "percent_11",
-        "tone": "process"
-      },
-      {
-        "label": "Пропорция и перемножение крест-накрест",
-        "level": 2,
-        "competencyId": "percent_13",
-        "tone": "process"
-      }
-    ],
-    "materials": {
-      "html": "26.08.26.html",
-      "pdf": "../pdf_docs/26.08.26.pdf",
-      "tex": "../tex_docs/26.08.26.tex"
+  "date": "2026-08-26",
+  "ktpRefs": [],
+  "href": "26.08.26.html",
+  "title": "Проценты: три типа задач и пропорция",
+  "navTitle": "Проценты",
+  "navSubtitle": "100%, пропорция и три типа задач",
+  "summary": "Как определить исходное число, правильно поставить x, различать три базовых типа процентных задач и решать их через пропорцию с проверкой смысла ответа.",
+  "topics": [
+    "100% = исходное число",
+    "процент от числа",
+    "число по проценту",
+    "процентное отношение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "percent_1",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Понимать отношение двух величин",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "percent_3",
+      "evidenceAnchor": "type1",
+      "relation": "touched",
+      "label": "Находить неизвестный член пропорции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "percent_11",
+      "evidenceAnchor": "type1",
+      "relation": "touched",
+      "label": "Находить процент от числа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "percent_12",
+      "evidenceAnchor": "type2",
+      "relation": "touched",
+      "label": "Находить число по его проценту",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "percent_13",
+      "evidenceAnchor": "type3",
+      "relation": "touched",
+      "label": "Находить процентное отношение двух чисел",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_1",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Выбирать неизвестную величину и вводить переменную",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "models_12",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Решать задачи на проценты",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Определение величины, соответствующей 100%",
+      "level": 2,
+      "competencyId": "percent_12",
+      "tone": "process"
+    },
+    {
+      "label": "Три типа задач на проценты",
+      "level": 2,
+      "competencyId": "percent_11",
+      "tone": "process"
+    },
+    {
+      "label": "Пропорция и перемножение крест-накрест",
+      "level": 2,
+      "competencyId": "percent_13",
+      "tone": "process"
     }
-  },
+  ],
+  "materials": {
+    "html": "26.08.26.html",
+    "pdf": "../pdf_docs/26.08.26.pdf",
+    "tex": "../tex_docs/26.08.26.tex"
+  }
+},
   {
   "date": "2026-08-22",
   "ktpRefs": [],
