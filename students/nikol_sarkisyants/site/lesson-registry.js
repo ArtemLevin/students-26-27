@@ -1267,64 +1267,120 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-21",
-    "ktpRefs": [],
-    "href": "21.09.26.html",
-    "title": "Геометрический смысл производной",
-    "navTitle": "Геометрический смысл производной",
-    "navSubtitle": "f и f′ · экстремумы · формулировки ЕГЭ",
-    "summary": "На занятии закреплён геометрический смысл производной и систематизировано чтение графиков f и f′. Отработаны знак производной, монотонность, смена знака в точках экстремума, наибольшее и наименьшее значение на заданном промежутке, параллельность касательной прямой и разные форматы ответа ЕГЭ.",
-    "topics": [
-      "геометрический смысл производной",
-      "график функции",
-      "график производной",
-      "монотонность",
-      "экстремумы",
-      "формулировки ЕГЭ"
-    ],
-    "outcomes": [
-      {
-        "label": "Геометрический смысл производной",
-        "level": 3,
-        "competencyId": "t8_geometric",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Чтение графика производной",
-        "level": 3,
-        "competencyId": "t8_derivative_graph",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Возрастание и убывание",
-        "level": 3,
-        "competencyId": "t8_monotonicity",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Экстремумы по знаку f′",
-        "level": 3,
-        "competencyId": "t8_extrema",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Интерпретация условий ЕГЭ",
-        "level": 3,
-        "competencyId": "t8_interpret",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "21.09.26.html",
-      "pdf": "../pdf_docs/21.09.26.pdf",
-      "tex": "../tex_docs/21.09.26.tex"
+  "date": "2026-09-21",
+  "ktpRefs": [],
+  "href": "21.09.26.html",
+  "title": "Геометрический смысл производной",
+  "navTitle": "Геометрический смысл производной",
+  "navSubtitle": "f и f′ · экстремумы · формулировки ЕГЭ",
+  "summary": "На занятии закреплён геометрический смысл производной и систематизировано чтение графиков f и f′. Отработаны знак производной, монотонность, смена знака в точках экстремума, наибольшее и наименьшее значение на заданном промежутке, параллельность касательной прямой и разные форматы ответа ЕГЭ.",
+  "topics": [
+    "геометрический смысл производной",
+    "график функции",
+    "график производной",
+    "монотонность",
+    "экстремумы",
+    "формулировки ЕГЭ"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t8_geometric",
+      "evidenceAnchor": "exam",
+      "relation": "touched",
+      "label": "Геометрический смысл производной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_tangent",
+      "evidenceAnchor": "exam",
+      "relation": "touched",
+      "label": "Касательная к графику",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_derivative_graph",
+      "evidenceAnchor": "read",
+      "relation": "touched",
+      "label": "График производной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_monotonicity",
+      "evidenceAnchor": "read",
+      "relation": "touched",
+      "label": "Возрастание и убывание",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_extrema",
+      "evidenceAnchor": "extrema",
+      "relation": "touched",
+      "label": "Точки экстремума",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_interpret",
+      "evidenceAnchor": "read",
+      "relation": "touched",
+      "label": "Графики f и f′",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_boundary_extreme",
+      "evidenceAnchor": "interval",
+      "relation": "touched",
+      "label": "Экстремум на границе",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t12_endpoints",
+      "evidenceAnchor": "interval",
+      "relation": "touched",
+      "label": "Сравнение критических точек и концов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Геометрический смысл производной",
+      "level": 3,
+      "competencyId": "t8_geometric",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Чтение графика производной",
+      "level": 3,
+      "competencyId": "t8_derivative_graph",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Возрастание и убывание",
+      "level": 3,
+      "competencyId": "t8_monotonicity",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Экстремумы по знаку f′",
+      "level": 3,
+      "competencyId": "t8_extrema",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Интерпретация условий ЕГЭ",
+      "level": 3,
+      "competencyId": "t8_interpret",
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "21.09.26.html",
+    "pdf": "../pdf_docs/21.09.26.pdf",
+    "tex": "../tex_docs/21.09.26.tex"
+  }
+},
   {
     "date": "2026-09-20",
     "ktpRefs": [],
