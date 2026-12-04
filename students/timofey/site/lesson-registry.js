@@ -1114,164 +1114,402 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-09-27",
-    "ktpRefs": [],
-    "href": "27.09.26.html",
-    "title": "Финансово-экономические задачи: вклады и кредиты",
-    "navTitle": "Вклады и кредиты",
-    "navSubtitle": "проценты · таблица по годам · схемы погашения",
-    "summary": "Финансовая задача сведена к последовательности состояний: точный порядок операций, база начисления процентов, перенос остатка между годами. Разобраны вклады, неизвестная ставка, кредитная таблица, равные платежи и равномерное уменьшение тела долга.",
-    "topics": [
-      "вклады и проценты",
-      "кредиты и остаток долга",
-      "равные платежи",
-      "равномерное уменьшение долга"
-    ],
-    "outcomes": [
-      {
-        "label": "Вклады и порядок начисления процентов",
-        "level": 3,
-        "competencyId": "t16_deposits",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Кредиты и переход остатка по годам",
-        "level": 2,
-        "competencyId": "t16_credits",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Таблица изменения долга",
-        "level": 2,
-        "competencyId": "t16_debt_table",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Равные платежи как неизвестная величина",
-        "level": 2,
-        "competencyId": "t16_annuity",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Равномерное уменьшение тела кредита",
-        "level": 2,
-        "competencyId": "t16_equal_reduction",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "27.09.26.html",
-      "pdf": "../pdf_docs/27.09.26.pdf",
-      "tex": "../tex_docs/27.09.26.tex"
+  "date": "2026-09-27",
+  "ktpRefs": [],
+  "href": "27.09.26.html",
+  "title": "Финансово-экономические задачи: вклады и кредиты",
+  "navTitle": "Вклады и кредиты",
+  "navSubtitle": "проценты · таблица по годам · схемы погашения",
+  "summary": "Финансовая задача сведена к последовательности состояний: точный порядок операций, база начисления процентов, перенос остатка между годами. Разобраны вклады, неизвестная ставка, кредитная таблица, равные платежи и равномерное уменьшение тела долга.",
+  "topics": [
+    "вклады и проценты",
+    "кредиты и остаток долга",
+    "равные платежи",
+    "равномерное уменьшение долга"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t16_deposits",
+      "evidenceAnchor": "deposits",
+      "relation": "touched",
+      "label": "Вклады",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_deposit_contrib",
+      "evidenceAnchor": "deposits",
+      "relation": "touched",
+      "label": "Вклад с регулярными взносами",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_percent_change",
+      "evidenceAnchor": "deposits",
+      "relation": "touched",
+      "label": "Последовательные процентные изменения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_model_equation",
+      "evidenceAnchor": "deposits",
+      "relation": "touched",
+      "label": "Уравнение финансовой модели",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "deposits",
+      "relation": "touched",
+      "label": "Действия со степенями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_credits",
+      "evidenceAnchor": "credits",
+      "relation": "touched",
+      "label": "Кредиты",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_debt_table",
+      "evidenceAnchor": "credits",
+      "relation": "touched",
+      "label": "Таблица изменения долга",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_annuity",
+      "evidenceAnchor": "schemes",
+      "relation": "touched",
+      "label": "Аннуитетные платежи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_diff",
+      "evidenceAnchor": "schemes",
+      "relation": "touched",
+      "label": "Дифференцированные платежи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_equal_reduction",
+      "evidenceAnchor": "schemes",
+      "relation": "touched",
+      "label": "Равные уменьшения долга",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Вклады и порядок начисления процентов",
+      "level": 3,
+      "competencyId": "t16_deposits",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Кредиты и переход остатка по годам",
+      "level": 2,
+      "competencyId": "t16_credits",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Таблица изменения долга",
+      "level": 2,
+      "competencyId": "t16_debt_table",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Равные платежи как неизвестная величина",
+      "level": 2,
+      "competencyId": "t16_annuity",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Равномерное уменьшение тела кредита",
+      "level": 2,
+      "competencyId": "t16_equal_reduction",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "27.09.26.html",
+    "pdf": "../pdf_docs/27.09.26.pdf",
+    "tex": "../tex_docs/27.09.26.tex"
+  }
+},
   {
-    "date": "2026-09-20",
-    "ktpRefs": [],
-    "href": "20.09.26.html",
-    "title": "Показательно-логарифмическое неравенство",
-    "navTitle": "Показательно-логарифмическое неравенство",
-    "navSubtitle": "замены · ОДЗ · модуль · метод интервалов",
-    "summary": "Комплексное неравенство разобрано как цепочка стандартных действий: показательная замена и факторизация числителя, ОДЗ логарифма, корректное снятие чётной степени через модуль, свёртка знаменателя в квадрат, исключение его нуля и финальный метод интервалов.",
-    "topics": [
-      "показательные преобразования",
-      "логарифмы и ОДЗ",
-      "факторизация",
-      "метод интервалов"
-    ],
-    "outcomes": [
-      {
-        "label": "ОДЗ и логарифмическая часть неравенства",
-        "level": 2,
-        "competencyId": "t15_log_basic",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Показательная замена и факторизация",
-        "level": 3,
-        "competencyId": "t15_exp_rational",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Метод интервалов и нули знаменателя",
-        "level": 3,
-        "competencyId": "t15_rational",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Преобразование логарифма чётной степени",
-        "level": 2,
-        "competencyId": "t7_log_var",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "20.09.26.html",
-      "pdf": "../pdf_docs/20.09.26.pdf",
-      "tex": "../tex_docs/20.09.26.tex",
-      "lab": "20.09.26-lab.html"
+  "date": "2026-09-20",
+  "ktpRefs": [],
+  "href": "20.09.26.html",
+  "title": "Показательно-логарифмическое неравенство",
+  "navTitle": "Показательно-логарифмическое неравенство",
+  "navSubtitle": "замены · ОДЗ · модуль · метод интервалов",
+  "summary": "Комплексное неравенство разобрано как цепочка стандартных действий: показательная замена и факторизация числителя, ОДЗ логарифма, корректное снятие чётной степени через модуль, свёртка знаменателя в квадрат, исключение его нуля и финальный метод интервалов.",
+  "topics": [
+    "показательные преобразования",
+    "логарифмы и ОДЗ",
+    "факторизация",
+    "метод интервалов"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t15_exp_rational",
+      "evidenceAnchor": "transform",
+      "relation": "touched",
+      "label": "Рациональные относительно экспоненты",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_factor",
+      "evidenceAnchor": "transform",
+      "relation": "touched",
+      "label": "Уравнения, сводимые к произведению",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Действия со степенями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_log_properties",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Логарифмические преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_definition",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Определение и свойства логарифма",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_log_exp",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Логарифмы и экспоненты",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_equivalence",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Равносильные переходы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_rational",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Рациональные неравенства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_exponential",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Показательные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_logarithmic",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Логарифмические уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_intervals",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Метод интервалов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_systems_mixed",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Системы сложных неравенств",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_answer",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Запись множества решений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "ОДЗ и логарифмическая часть неравенства",
+      "level": 2,
+      "competencyId": "t15_log_basic",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Показательная замена и факторизация",
+      "level": 3,
+      "competencyId": "t15_exp_rational",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Метод интервалов и нули знаменателя",
+      "level": 3,
+      "competencyId": "t15_rational",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Преобразование логарифма чётной степени",
+      "level": 2,
+      "competencyId": "t7_log_var",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "20.09.26.html",
+    "pdf": "../pdf_docs/20.09.26.pdf",
+    "tex": "../tex_docs/20.09.26.tex",
+    "lab": "20.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-19",
-    "ktpRefs": [],
-    "href": "19.09.26.html",
-    "title": "Тригонометрические уравнения с радикалами",
-    "navTitle": "Тригонометрические уравнения",
-    "navSubtitle": "радикалы · приведение · факторизация · отбор корней",
-    "summary": "Сложные тригонометрические уравнения: равносильный переход при работе с радикалом, формулы приведения, сведение к одной функции, замена t=cos x, группировка кубического уравнения, общие серии и отбор корней на промежутке.",
-    "topics": [
-      "тригонометрические уравнения",
-      "радикалы и ограничения",
-      "факторизация",
-      "отбор корней"
-    ],
-    "outcomes": [
-      {
-        "label": "Равносильный переход с радикалом",
-        "level": 3,
-        "competencyId": "t6_irrational",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Сведение тригонометрического уравнения",
-        "level": 3,
-        "competencyId": "t6_trigonometric",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Группировка и факторизация",
-        "level": 2,
-        "competencyId": "t6_factor",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Общие серии и частные случаи",
-        "level": 3,
-        "competencyId": "t6_trig_special",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "19.09.26.html",
-      "pdf": "../pdf_docs/19.09.26.pdf",
-      "tex": "../tex_docs/19.09.26.tex",
-      "lab": "19.09.26-lab.html"
+  "date": "2026-09-19",
+  "ktpRefs": [],
+  "href": "19.09.26.html",
+  "title": "Тригонометрические уравнения с радикалами",
+  "navTitle": "Тригонометрические уравнения",
+  "navSubtitle": "радикалы · приведение · факторизация · отбор корней",
+  "summary": "Сложные тригонометрические уравнения: равносильный переход при работе с радикалом, формулы приведения, сведение к одной функции, замена t=cos x, группировка кубического уравнения, общие серии и отбор корней на промежутке.",
+  "topics": [
+    "тригонометрические уравнения",
+    "радикалы и ограничения",
+    "факторизация",
+    "отбор корней"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t13_trig_radical",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Тригонометрия и иррациональности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_equivalence",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Равносильность преобразований",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_trig_domain",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Исследование ОДЗ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_reduction",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Формулы приведения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_trig_var",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Буквенные тригонометрические преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_trig_factor",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Разложение на множители",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_factor",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Уравнения, сводимые к произведению",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Линейные, квадратные и кубические",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_trig_special",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Простейшие тригонометрические серии",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_trig_values",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Значения тригонометрических выражений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_selection",
+      "evidenceAnchor": "selection",
+      "relation": "touched",
+      "label": "Отбор корней",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Равносильный переход с радикалом",
+      "level": 3,
+      "competencyId": "t6_irrational",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Сведение тригонометрического уравнения",
+      "level": 3,
+      "competencyId": "t6_trigonometric",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Группировка и факторизация",
+      "level": 2,
+      "competencyId": "t6_factor",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Общие серии и частные случаи",
+      "level": 3,
+      "competencyId": "t6_trig_special",
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "19.09.26.html",
+    "pdf": "../pdf_docs/19.09.26.pdf",
+    "tex": "../tex_docs/19.09.26.tex",
+    "lab": "19.09.26-lab.html"
+  }
+},
   {
     "date": "2026-09-13",
     "ktpRefs": [],
@@ -1375,45 +1613,122 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-08-28",
-    "ktpRefs": [],
-    "href": "28.08.26.html",
-    "title": "Текстовые задачи и проблемный дискриминант",
-    "navTitle": "Текстовые задачи",
-    "navSubtitle": "движение · производительность · растворы · √D",
-    "summary": "Текстовые задачи ЕГЭ: универсальный табличный метод, движение, производительность, растворы, алгебраические дроби и рациональные способы извлечения корня из большого дискриминанта.",
-    "topics": [
-      "текстовые задачи",
-      "движение и производительность",
-      "растворы",
-      "дискриминант"
-    ],
-    "outcomes": [
-      {
-        "label": "Движение и табличная модель",
-        "level": 3,
-        "competencyId": "t10_line",
-        "tone": "good"
-      },
-      {
-        "label": "Производительность и согласование единиц",
-        "level": 3,
-        "competencyId": "t10_work",
-        "tone": "good"
-      },
-      {
-        "label": "Растворы и система уравнений",
-        "level": 2,
-        "competencyId": "t10_percent",
-        "tone": "process"
-      }
-    ],
-    "materials": {
-      "html": "28.08.26.html",
-      "pdf": "../pdf_docs/28.08.26.pdf",
-      "tex": "../tex_docs/28.08.26.tex"
+  "date": "2026-08-28",
+  "ktpRefs": [],
+  "href": "28.08.26.html",
+  "title": "Текстовые задачи и проблемный дискриминант",
+  "navTitle": "Текстовые задачи",
+  "navSubtitle": "движение · производительность · растворы · √D",
+  "summary": "Текстовые задачи ЕГЭ: универсальный табличный метод, движение, производительность, растворы, алгебраические дроби и рациональные способы извлечения корня из большого дискриминанта.",
+  "topics": [
+    "текстовые задачи",
+    "движение и производительность",
+    "растворы",
+    "дискриминант"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t10_validation",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Проверка ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_line",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Движение по прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_rational",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Рациональные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Линейные, квадратные и кубические",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_algebra",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Алгебраические выражения и дроби",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_radical_num",
+      "evidenceAnchor": "disc",
+      "relation": "touched",
+      "label": "Числовые иррациональные выражения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_work",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Совместная работа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_pipes",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Трубы и бассейны",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_percent",
+      "evidenceAnchor": "mix",
+      "relation": "touched",
+      "label": "Проценты, сплавы и смеси",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_alloys",
+      "evidenceAnchor": "mix",
+      "relation": "touched",
+      "label": "Сплавы и массовые доли",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_fractions",
+      "evidenceAnchor": "mix",
+      "relation": "touched",
+      "label": "Дроби, проценты, рациональные числа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Движение и табличная модель",
+      "level": 3,
+      "competencyId": "t10_line",
+      "tone": "good"
+    },
+    {
+      "label": "Производительность и согласование единиц",
+      "level": 3,
+      "competencyId": "t10_work",
+      "tone": "good"
+    },
+    {
+      "label": "Растворы и система уравнений",
+      "level": 2,
+      "competencyId": "t10_percent",
+      "tone": "process"
     }
-  },
+  ],
+  "materials": {
+    "html": "28.08.26.html",
+    "pdf": "../pdf_docs/28.08.26.pdf",
+    "tex": "../tex_docs/28.08.26.tex"
+  }
+},
   {
   "date": "2026-08-27",
   "ktpRefs": [],

@@ -1804,131 +1804,301 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-03",
-    "ktpRefs": [],
-    "href": "03.09.26.html",
-    "title": "Степени: вычисления и преобразования",
-    "navTitle": "Степени: вычисления и преобразования",
-    "summary": "Анастасия Павлова — степени и степенные преобразования, занятие 03.09.26",
-    "topics": [],
-    "outcomes": [
-      {
-        "label": "Умножение степеней",
-        "level": 2,
-        "competencyId": "calc_03",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Деление степеней",
-        "level": 2,
-        "competencyId": "calc_04",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Степень степени",
-        "level": 2,
-        "competencyId": "calc_07",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Отрицательный показатель",
-        "level": 2,
-        "competencyId": "calc_08",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Переворот дроби и знак показателя",
-        "level": 2,
-        "competencyId": "calc_09",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Корень как дробная степень",
-        "level": 2,
-        "competencyId": "calc_10",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Дробный показатель",
-        "level": 2,
-        "competencyId": "calc_11",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Приведение к общему основанию",
-        "level": 2,
-        "competencyId": "calc_12",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "ОДЗ и скобки",
-        "level": 2,
-        "competencyId": "calc_14",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "03.09.26.html",
-      "tex": "../tex_docs/03.09.26.tex",
-      "lab": "03.09.26-lab.html"
+  "date": "2026-09-03",
+  "ktpRefs": [],
+  "href": "03.09.26.html",
+  "title": "Степени: вычисления и преобразования",
+  "navTitle": "Степени: вычисления и преобразования",
+  "navSubtitle": "Анастасия Павлова — степени и степенные преобразования, занятие 03.09.26",
+  "summary": "Анастасия Павлова — степени и степенные преобразования, занятие 03.09.26",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "calc_03",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Умножение степеней с одинаковым основанием",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_04",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Деление степеней с одинаковым основанием",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_10",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Корень как степень с дробным показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_11",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Дробный показатель степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_02",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Нулевая степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_07",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Степень степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_24",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Комбинированные преобразования выражений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_05",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Произведение степеней с одинаковым показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_08",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Отрицательный показатель степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_12",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Разложение числа и приведение к общему основанию",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_14",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Область определения степенных преобразований и скобки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Умножение степеней",
+      "level": 2,
+      "competencyId": "calc_03",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Деление степеней",
+      "level": 2,
+      "competencyId": "calc_04",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Степень степени",
+      "level": 2,
+      "competencyId": "calc_07",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Отрицательный показатель",
+      "level": 2,
+      "competencyId": "calc_08",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Переворот дроби и знак показателя",
+      "level": 2,
+      "competencyId": "calc_09",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Корень как дробная степень",
+      "level": 2,
+      "competencyId": "calc_10",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Дробный показатель",
+      "level": 2,
+      "competencyId": "calc_11",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Приведение к общему основанию",
+      "level": 2,
+      "competencyId": "calc_12",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "ОДЗ и скобки",
+      "level": 2,
+      "competencyId": "calc_14",
+      "practiceDisposition": "manual"
     }
-  },
-  {
-    "date": "2026-08-26",
-    "ktpRefs": [],
-    "href": "26.08.26.html",
-    "title": "Степени и степенные преобразования",
-    "navTitle": "Степени и степенные преобразования",
-    "summary": "Интерактивное пособие Анастасии Павловой по степеням и степенным преобразованиям",
-    "topics": [],
-    "outcomes": [
-      {
-        "label": "Смысл степени",
-        "level": 2,
-        "competencyId": "calc_01"
-      },
-      {
-        "label": "Умножение степеней",
-        "level": 2,
-        "competencyId": "calc_03"
-      },
-      {
-        "label": "Деление степеней",
-        "level": 2,
-        "competencyId": "calc_04"
-      },
-      {
-        "label": "Степень степени",
-        "level": 2,
-        "competencyId": "calc_07"
-      },
-      {
-        "label": "Отрицательный показатель",
-        "level": 2,
-        "competencyId": "calc_08"
-      },
-      {
-        "label": "Корень как дробная степень",
-        "level": 2,
-        "competencyId": "calc_10"
-      },
-      {
-        "label": "Дробный показатель",
-        "level": 2,
-        "competencyId": "calc_11"
-      },
-      {
-        "label": "Общее основание",
-        "level": 2,
-        "competencyId": "calc_12"
-      }
-    ],
-    "materials": {
-      "html": "26.08.26.html",
-      "pdf": "../pdf_docs/26.08.26.pdf",
-      "tex": "../tex_docs/26.08.26.tex"
-    }
+  ],
+  "materials": {
+    "html": "03.09.26.html",
+    "tex": "../tex_docs/03.09.26.tex",
+    "lab": "03.09.26-lab.html"
   }
+},
+  {
+  "date": "2026-08-26",
+  "ktpRefs": [],
+  "href": "26.08.26.html",
+  "title": "Степени и степенные преобразования",
+  "navTitle": "Степени и степенные преобразования",
+  "navSubtitle": "Интерактивное пособие Анастасии Павловой по степеням и степенным преобразованиям",
+  "summary": "Интерактивное пособие Анастасии Павловой по степеням и степенным преобразованиям",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "calc_01",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Смысл степени и показатель степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_02",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Нулевая степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_03",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Умножение степеней с одинаковым основанием",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_04",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Деление степеней с одинаковым основанием",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_05",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Произведение степеней с одинаковым показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_07",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Степень степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_12",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Разложение числа и приведение к общему основанию",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_08",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Отрицательный показатель степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_09",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Переворот дроби и знак показателя",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_10",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Корень как степень с дробным показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_11",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Дробный показатель степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_14",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Область определения степенных преобразований и скобки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_24",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Комбинированные преобразования выражений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Смысл степени",
+      "level": 2,
+      "competencyId": "calc_01"
+    },
+    {
+      "label": "Умножение степеней",
+      "level": 2,
+      "competencyId": "calc_03"
+    },
+    {
+      "label": "Деление степеней",
+      "level": 2,
+      "competencyId": "calc_04"
+    },
+    {
+      "label": "Степень степени",
+      "level": 2,
+      "competencyId": "calc_07"
+    },
+    {
+      "label": "Отрицательный показатель",
+      "level": 2,
+      "competencyId": "calc_08"
+    },
+    {
+      "label": "Корень как дробная степень",
+      "level": 2,
+      "competencyId": "calc_10"
+    },
+    {
+      "label": "Дробный показатель",
+      "level": 2,
+      "competencyId": "calc_11"
+    },
+    {
+      "label": "Общее основание",
+      "level": 2,
+      "competencyId": "calc_12"
+    }
+  ],
+  "materials": {
+    "html": "26.08.26.html",
+    "pdf": "../pdf_docs/26.08.26.pdf",
+    "tex": "../tex_docs/26.08.26.tex"
+  }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}

@@ -2350,548 +2350,1024 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-23",
-    "ktpRefs": [],
-    "href": "23.09.26.html",
-    "title": "Равноускоренное движение: чтение x(t), v(t) и перемещение за n-ю секунду",
-    "navTitle": "x(t), v(t) и n-я секунда",
-    "navSubtitle": "коэффициенты закона движения, знак скорости, остановка, путь и перемещение",
-    "summary": "Чтение закона координаты и скорости: извлечение x₀, v₀ₓ и aₓ из коэффициентов, вычисление координаты и перемещения, вывод формулы перемещения за n-ю секунду, условие vₓ=0 для остановки и проверка смены направления перед вычислением пути.",
-    "topics": [
-      "x(t) и коэффициенты",
-      "vₓ = v₀ₓ + aₓt",
-      "перемещение за n-ю секунду",
-      "остановка",
-      "путь и перемещение"
-    ],
-    "outcomes": [
-      {
-        "label": "Путь и перемещение",
-        "level": 2,
-        "competencyId": "kin_04",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Уравнение координаты",
-        "level": 2,
-        "competencyId": "kin_12",
-        "tone": "process",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Знак проекции скорости",
-        "level": 2,
-        "competencyId": "kin_13",
-        "tone": "process",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Ускорение и его знак",
-        "level": 2,
-        "competencyId": "kin_17",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Равноускоренное движение",
-        "level": 2,
-        "competencyId": "kin_18",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Закон скорости v = v₀ + at",
-        "level": 1,
-        "competencyId": "kin_19",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Перемещение s = v₀t + at²/2",
-        "level": 3,
-        "competencyId": "kin_20",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Скорость, остановка и смена направления",
-        "level": 2,
-        "competencyId": "kin_24",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Перевод условия и выбор формулы",
-        "level": 2,
-        "competencyId": "exam_02",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Полное решение расчётной задачи",
-        "level": 1,
-        "competencyId": "exam_23",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Формула перед подстановкой",
-        "level": 2,
-        "competencyId": "exam_24",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Алгебраические преобразования и знаки",
-        "level": 2,
-        "competencyId": "exam_25",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Единицы и оформление результата",
-        "level": 2,
-        "competencyId": "exam_27",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Проверка физического смысла",
-        "level": 2,
-        "competencyId": "exam_28",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "23.09.26.html",
-      "pdf": "../pdf_docs/23.09.26.pdf",
-      "tex": "../tex_docs/23.09.26.tex",
-      "lab": "23.09.26-lab.html"
+  "date": "2026-09-23",
+  "ktpRefs": [],
+  "href": "23.09.26.html",
+  "title": "Равноускоренное движение: чтение x(t), v(t) и перемещение за n-ю секунду",
+  "navTitle": "x(t), v(t) и n-я секунда",
+  "navSubtitle": "коэффициенты закона движения, знак скорости, остановка, путь и перемещение",
+  "summary": "Чтение закона координаты и скорости: извлечение x₀, v₀ₓ и aₓ из коэффициентов, вычисление координаты и перемещения, вывод формулы перемещения за n-ю секунду, условие vₓ=0 для остановки и проверка смены направления перед вычислением пути.",
+  "topics": [
+    "x(t) и коэффициенты",
+    "vₓ = v₀ₓ + aₓt",
+    "перемещение за n-ю секунду",
+    "остановка",
+    "путь и перемещение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "kin_18",
+      "evidenceAnchor": "read",
+      "relation": "touched",
+      "label": "Равноускоренное прямолинейное движение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_20",
+      "evidenceAnchor": "read",
+      "relation": "touched",
+      "label": "s = v₀t + at²/2",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_19",
+      "evidenceAnchor": "read",
+      "relation": "touched",
+      "label": "Извлечение информации, явно представленной в тексте",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_19",
+      "evidenceAnchor": "velocity",
+      "relation": "touched",
+      "label": "v = v₀ + at",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_17",
+      "evidenceAnchor": "velocity",
+      "relation": "touched",
+      "label": "Ускорение как изменение скорости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_13",
+      "evidenceAnchor": "velocity",
+      "relation": "touched",
+      "label": "Проекция скорости и знак направления",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_04",
+      "evidenceAnchor": "path",
+      "relation": "touched",
+      "label": "Траектория, путь и перемещение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_14",
+      "evidenceAnchor": "path",
+      "relation": "touched",
+      "label": "Сложение перемещений на прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_13",
+      "evidenceAnchor": "path",
+      "relation": "touched",
+      "label": "Расчётная задача с несколькими этапами",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_25",
+      "evidenceAnchor": "nth",
+      "relation": "touched",
+      "label": "Преобразование формул и выражение неизвестной величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_24",
+      "evidenceAnchor": "nth",
+      "relation": "touched",
+      "label": "Запись исходных формул перед подстановкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_28",
+      "evidenceAnchor": "check",
+      "relation": "touched",
+      "label": "Проверка физического смысла полученного ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Путь и перемещение",
+      "level": 2,
+      "competencyId": "kin_04",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Уравнение координаты",
+      "level": 2,
+      "competencyId": "kin_12",
+      "tone": "process",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Знак проекции скорости",
+      "level": 2,
+      "competencyId": "kin_13",
+      "tone": "process",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Ускорение и его знак",
+      "level": 2,
+      "competencyId": "kin_17",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Равноускоренное движение",
+      "level": 2,
+      "competencyId": "kin_18",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Закон скорости v = v₀ + at",
+      "level": 1,
+      "competencyId": "kin_19",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Перемещение s = v₀t + at²/2",
+      "level": 3,
+      "competencyId": "kin_20",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Скорость, остановка и смена направления",
+      "level": 2,
+      "competencyId": "kin_24",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Перевод условия и выбор формулы",
+      "level": 2,
+      "competencyId": "exam_02",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Полное решение расчётной задачи",
+      "level": 1,
+      "competencyId": "exam_23",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Формула перед подстановкой",
+      "level": 2,
+      "competencyId": "exam_24",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Алгебраические преобразования и знаки",
+      "level": 2,
+      "competencyId": "exam_25",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Единицы и оформление результата",
+      "level": 2,
+      "competencyId": "exam_27",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Проверка физического смысла",
+      "level": 2,
+      "competencyId": "exam_28",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "23.09.26.html",
+    "pdf": "../pdf_docs/23.09.26.pdf",
+    "tex": "../tex_docs/23.09.26.tex",
+    "lab": "23.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-19",
-    "ktpRefs": [],
-    "href": "19.09.26.html",
-    "title": "Равноускоренное движение: выбор формулы и путь за отдельную секунду",
-    "navTitle": "Формулы и отдельная секунда",
-    "navSubtitle": "знак ускорения, СИ, выбор формулы, торможение и s(n)−s(n−1)",
-    "summary": "Закрепление прямолинейного равноускоренного движения: перевод условия в физические величины, выбор формулы по известным данным, начальная скорость без автоподстановки нуля, знак ускорения при торможении, перевод единиц в СИ, составные задачи и различие пути за несколько секунд и за отдельную секунду.",
-    "topics": [
-      "равноускоренное движение",
-      "выбор формулы",
-      "торможение",
-      "единицы СИ",
-      "путь за n-ю секунду"
-    ],
-    "outcomes": [
-      {
-        "label": "Перевод единиц в СИ",
-        "level": 2,
-        "competencyId": "measure_03",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Ускорение как изменение скорости",
-        "level": 2,
-        "competencyId": "kin_17",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Равноускоренное движение",
-        "level": 2,
-        "competencyId": "kin_18",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Закон скорости v = v₀ + at",
-        "level": 2,
-        "competencyId": "kin_19",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Перемещение s = v₀t + at²/2",
-        "level": 3,
-        "competencyId": "kin_20",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Связь v² − v₀² = 2as",
-        "level": 2,
-        "competencyId": "kin_21",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Средняя скорость при равноускоренном движении",
-        "level": 2,
-        "competencyId": "kin_22",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Выбор формулы по известным величинам",
-        "level": 2,
-        "competencyId": "exam_02",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Полное решение расчётной задачи",
-        "level": 2,
-        "competencyId": "exam_23",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Формула перед подстановкой",
-        "level": 2,
-        "competencyId": "exam_24",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Преобразование формул",
-        "level": 2,
-        "competencyId": "exam_25",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Подстановка значений в СИ",
-        "level": 2,
-        "competencyId": "exam_26",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Единицы и оформление результата",
-        "level": 2,
-        "competencyId": "exam_27",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Проверка физического смысла",
-        "level": 2,
-        "competencyId": "exam_28",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "19.09.26.html",
-      "pdf": "../pdf_docs/19.09.26.pdf",
-      "tex": "../tex_docs/19.09.26.tex",
-      "lab": "19.09.26-lab.html"
+  "date": "2026-09-19",
+  "ktpRefs": [],
+  "href": "19.09.26.html",
+  "title": "Равноускоренное движение: выбор формулы и путь за отдельную секунду",
+  "navTitle": "Формулы и отдельная секунда",
+  "navSubtitle": "знак ускорения, СИ, выбор формулы, торможение и s(n)−s(n−1)",
+  "summary": "Закрепление прямолинейного равноускоренного движения: перевод условия в физические величины, выбор формулы по известным данным, начальная скорость без автоподстановки нуля, знак ускорения при торможении, перевод единиц в СИ, составные задачи и различие пути за несколько секунд и за отдельную секунду.",
+  "topics": [
+    "равноускоренное движение",
+    "выбор формулы",
+    "торможение",
+    "единицы СИ",
+    "путь за n-ю секунду"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "kin_18",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Равноускоренное прямолинейное движение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_17",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Ускорение как изменение скорости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_19",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "v = v₀ + at",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_20",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "s = v₀t + at²/2",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_21",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "v² − v₀² = 2as",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_22",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Средняя скорость при равноускоренном движении в одном направлении",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_02",
+      "evidenceAnchor": "choice",
+      "relation": "touched",
+      "label": "Выбор формулы по условию задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_24",
+      "evidenceAnchor": "choice",
+      "relation": "touched",
+      "label": "Запись исходных формул перед подстановкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_25",
+      "evidenceAnchor": "choice",
+      "relation": "touched",
+      "label": "Преобразование формул и выражение неизвестной величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_13",
+      "evidenceAnchor": "braking",
+      "relation": "touched",
+      "label": "Проекция скорости и знак направления",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_13",
+      "evidenceAnchor": "braking",
+      "relation": "touched",
+      "label": "Расчётная задача с несколькими этапами",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_03",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Перевод единиц в СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_26",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Подстановка значений в единицах СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_28",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Проверка физического смысла полученного ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Перевод единиц в СИ",
+      "level": 2,
+      "competencyId": "measure_03",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Ускорение как изменение скорости",
+      "level": 2,
+      "competencyId": "kin_17",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Равноускоренное движение",
+      "level": 2,
+      "competencyId": "kin_18",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Закон скорости v = v₀ + at",
+      "level": 2,
+      "competencyId": "kin_19",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Перемещение s = v₀t + at²/2",
+      "level": 3,
+      "competencyId": "kin_20",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Связь v² − v₀² = 2as",
+      "level": 2,
+      "competencyId": "kin_21",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Средняя скорость при равноускоренном движении",
+      "level": 2,
+      "competencyId": "kin_22",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Выбор формулы по известным величинам",
+      "level": 2,
+      "competencyId": "exam_02",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Полное решение расчётной задачи",
+      "level": 2,
+      "competencyId": "exam_23",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Формула перед подстановкой",
+      "level": 2,
+      "competencyId": "exam_24",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Преобразование формул",
+      "level": 2,
+      "competencyId": "exam_25",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Подстановка значений в СИ",
+      "level": 2,
+      "competencyId": "exam_26",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Единицы и оформление результата",
+      "level": 2,
+      "competencyId": "exam_27",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Проверка физического смысла",
+      "level": 2,
+      "competencyId": "exam_28",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "19.09.26.html",
+    "pdf": "../pdf_docs/19.09.26.pdf",
+    "tex": "../tex_docs/19.09.26.tex",
+    "lab": "19.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-16",
-    "ktpRefs": [],
-    "href": "16.09.26.html",
-    "title": "Равноускоренное движение: путь и координата",
-    "navTitle": "Путь и координата",
-    "navSubtitle": "x=x₀+v₀ₓt+aₓt²/2, три формулы перемещения и выбор способа",
-    "summary": "Равноускоренное движение через формулы скорости, перемещения и координаты; чтение параметров из x(t), составление уравнения координаты, выбор одной из трёх формул перемещения, перевод текста условия на язык физики и проверка физического смысла ответа.",
-    "topics": [
-      "равноускоренное движение",
-      "x = x₀ + v₀ₓt + aₓt²/2",
-      "формулы перемещения",
-      "выбор формулы",
-      "физический смысл"
-    ],
-    "outcomes": [
-      {
-        "label": "Ускорение как изменение скорости",
-        "level": 2,
-        "competencyId": "kin_17",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Равноускоренное движение",
-        "level": 2,
-        "competencyId": "kin_18",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Закон скорости v = v₀ + at",
-        "level": 2,
-        "competencyId": "kin_19",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Перемещение s = v₀t + at²/2",
-        "level": 2,
-        "competencyId": "kin_20",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Связь v² − v₀² = 2as",
-        "level": 2,
-        "competencyId": "kin_21",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Средняя скорость при равноускоренном движении",
-        "level": 2,
-        "competencyId": "kin_22",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Выбор формулы по известным величинам",
-        "level": 2,
-        "competencyId": "exam_02",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Формула перед подстановкой",
-        "level": 2,
-        "competencyId": "exam_24",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Квадратные и линейные преобразования",
-        "level": 1,
-        "competencyId": "exam_25",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Единицы в ответе",
-        "level": 1,
-        "competencyId": "exam_27",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Проверка физического смысла",
-        "level": 2,
-        "competencyId": "exam_28",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "16.09.26.html",
-      "pdf": "../pdf_docs/16.09.26.pdf",
-      "tex": "../tex_docs/16.09.26.tex",
-      "lab": "16.09.26-lab.html"
+  "date": "2026-09-16",
+  "ktpRefs": [],
+  "href": "16.09.26.html",
+  "title": "Равноускоренное движение: путь и координата",
+  "navTitle": "Путь и координата",
+  "navSubtitle": "x=x₀+v₀ₓt+aₓt²/2, три формулы перемещения и выбор способа",
+  "summary": "Равноускоренное движение через формулы скорости, перемещения и координаты; чтение параметров из x(t), составление уравнения координаты, выбор одной из трёх формул перемещения, перевод текста условия на язык физики и проверка физического смысла ответа.",
+  "topics": [
+    "равноускоренное движение",
+    "x = x₀ + v₀ₓt + aₓt²/2",
+    "формулы перемещения",
+    "выбор формулы",
+    "физический смысл"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "kin_17",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Ускорение как изменение скорости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_18",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Равноускоренное прямолинейное движение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_02",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Физические величины и единицы СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_04",
+      "evidenceAnchor": "coordinate",
+      "relation": "touched",
+      "label": "Траектория, путь и перемещение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_20",
+      "evidenceAnchor": "coordinate",
+      "relation": "touched",
+      "label": "s = v₀t + at²/2",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_21",
+      "evidenceAnchor": "choice",
+      "relation": "touched",
+      "label": "v² − v₀² = 2as",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_22",
+      "evidenceAnchor": "choice",
+      "relation": "touched",
+      "label": "Средняя скорость при равноускоренном движении в одном направлении",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_02",
+      "evidenceAnchor": "choice",
+      "relation": "touched",
+      "label": "Выбор формулы по условию задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_19",
+      "evidenceAnchor": "text",
+      "relation": "touched",
+      "label": "v = v₀ + at",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_19",
+      "evidenceAnchor": "text",
+      "relation": "touched",
+      "label": "Извлечение информации, явно представленной в тексте",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_25",
+      "evidenceAnchor": "coordinate",
+      "relation": "touched",
+      "label": "Преобразование формул и выражение неизвестной величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_28",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Проверка физического смысла полученного ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_13",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Проекция скорости и знак направления",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Ускорение как изменение скорости",
+      "level": 2,
+      "competencyId": "kin_17",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Равноускоренное движение",
+      "level": 2,
+      "competencyId": "kin_18",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Закон скорости v = v₀ + at",
+      "level": 2,
+      "competencyId": "kin_19",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Перемещение s = v₀t + at²/2",
+      "level": 2,
+      "competencyId": "kin_20",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Связь v² − v₀² = 2as",
+      "level": 2,
+      "competencyId": "kin_21",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Средняя скорость при равноускоренном движении",
+      "level": 2,
+      "competencyId": "kin_22",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Выбор формулы по известным величинам",
+      "level": 2,
+      "competencyId": "exam_02",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Формула перед подстановкой",
+      "level": 2,
+      "competencyId": "exam_24",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Квадратные и линейные преобразования",
+      "level": 1,
+      "competencyId": "exam_25",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Единицы в ответе",
+      "level": 1,
+      "competencyId": "exam_27",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Проверка физического смысла",
+      "level": 2,
+      "competencyId": "exam_28",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "16.09.26.html",
+    "pdf": "../pdf_docs/16.09.26.pdf",
+    "tex": "../tex_docs/16.09.26.tex",
+    "lab": "16.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-12",
-    "ktpRefs": [],
-    "href": "12.09.26.html",
-    "title": "Ускорение и график скорости",
-    "navTitle": "Ускорение и скорость",
-    "navSubtitle": "aₓ=Δvₓ/Δt, vₓ=v₀ₓ+aₓt, остановка и смена направления",
-    "summary": "Ускорение как быстрота изменения скорости, формула vₓ=v₀ₓ+aₓt, поиск неизвестных через базовые алгебраические преобразования, чтение графика vₓ(t), момент остановки и интерпретация знаков скорости и ускорения.",
-    "topics": [
-      "ускорение",
-      "vₓ = v₀ₓ + aₓt",
-      "график vₓ(t)",
-      "остановка",
-      "знак скорости"
-    ],
-    "outcomes": [
-      {
-        "label": "Ускорение как изменение скорости",
-        "level": 2,
-        "competencyId": "kin_17",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Равноускоренное движение",
-        "level": 2,
-        "competencyId": "kin_18",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Закон скорости v = v₀ + at",
-        "level": 2,
-        "competencyId": "kin_19",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "График скорости при равноускоренном движении",
-        "level": 2,
-        "competencyId": "kin_24",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Знак проекции скорости и направление",
-        "level": 2,
-        "competencyId": "kin_13",
-        "tone": "process",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Преобразование линейных уравнений",
-        "level": 1,
-        "competencyId": "exam_25",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Единицы в ответе",
-        "level": 1,
-        "competencyId": "exam_27",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "12.09.26.html",
-      "pdf": "../pdf_docs/12.09.26.pdf",
-      "tex": "../tex_docs/12.09.26.tex",
-      "lab": "12.09.26-lab.html"
+  "date": "2026-09-12",
+  "ktpRefs": [],
+  "href": "12.09.26.html",
+  "title": "Ускорение и график скорости",
+  "navTitle": "Ускорение и скорость",
+  "navSubtitle": "aₓ=Δvₓ/Δt, vₓ=v₀ₓ+aₓt, остановка и смена направления",
+  "summary": "Ускорение как быстрота изменения скорости, формула vₓ=v₀ₓ+aₓt, поиск неизвестных через базовые алгебраические преобразования, чтение графика vₓ(t), момент остановки и интерпретация знаков скорости и ускорения.",
+  "topics": [
+    "ускорение",
+    "vₓ = v₀ₓ + aₓt",
+    "график vₓ(t)",
+    "остановка",
+    "знак скорости"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "kin_17",
+      "evidenceAnchor": "acceleration",
+      "relation": "touched",
+      "label": "Ускорение как изменение скорости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_13",
+      "evidenceAnchor": "acceleration",
+      "relation": "touched",
+      "label": "Проекция скорости и знак направления",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_02",
+      "evidenceAnchor": "acceleration",
+      "relation": "touched",
+      "label": "Физические величины и единицы СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_03",
+      "evidenceAnchor": "acceleration",
+      "relation": "touched",
+      "label": "Проверка размерности физической величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_18",
+      "evidenceAnchor": "velocity",
+      "relation": "touched",
+      "label": "Равноускоренное прямолинейное движение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_19",
+      "evidenceAnchor": "velocity",
+      "relation": "touched",
+      "label": "v = v₀ + at",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_25",
+      "evidenceAnchor": "velocity",
+      "relation": "touched",
+      "label": "Преобразование формул и выражение неизвестной величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_24",
+      "evidenceAnchor": "graphs",
+      "relation": "touched",
+      "label": "График скорости от времени при равноускоренном движении",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_05",
+      "evidenceAnchor": "graphs",
+      "relation": "touched",
+      "label": "Работа с графиком физической зависимости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_12",
+      "evidenceAnchor": "meeting",
+      "relation": "touched",
+      "label": "Уравнение координаты x = x₀ + vₓt",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_24",
+      "evidenceAnchor": "start",
+      "relation": "touched",
+      "label": "Запись исходных формул перед подстановкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_26",
+      "evidenceAnchor": "start",
+      "relation": "touched",
+      "label": "Подстановка значений в единицах СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_28",
+      "evidenceAnchor": "start",
+      "relation": "touched",
+      "label": "Проверка физического смысла полученного ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Ускорение как изменение скорости",
+      "level": 2,
+      "competencyId": "kin_17",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Равноускоренное движение",
+      "level": 2,
+      "competencyId": "kin_18",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Закон скорости v = v₀ + at",
+      "level": 2,
+      "competencyId": "kin_19",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "График скорости при равноускоренном движении",
+      "level": 2,
+      "competencyId": "kin_24",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Знак проекции скорости и направление",
+      "level": 2,
+      "competencyId": "kin_13",
+      "tone": "process",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Преобразование линейных уравнений",
+      "level": 1,
+      "competencyId": "exam_25",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Единицы в ответе",
+      "level": 1,
+      "competencyId": "exam_27",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "12.09.26.html",
+    "pdf": "../pdf_docs/12.09.26.pdf",
+    "tex": "../tex_docs/12.09.26.tex",
+    "lab": "12.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-09",
-    "ktpRefs": [],
-    "href": "09.09.26.html",
-    "title": "Условия встречи двух тел",
-    "navTitle": "Встреча двух тел",
-    "navSubtitle": "x₁=x₂, время и координата встречи, восстановление закона движения",
-    "summary": "Условие встречи двух тел как равенство координат, составление x₁(t) и x₂(t), поиск времени и координаты встречи, восстановление x₀ и vₓ из данных и проверка линейных уравнений.",
-    "topics": [
-      "условие встречи",
-      "x₁ = x₂",
-      "x = x₀ + vₓt",
-      "время встречи",
-      "координата встречи"
-    ],
-    "outcomes": [
-      {
-        "label": "Чтение координаты и параметров движения",
-        "level": 2,
-        "competencyId": "kin_10",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Уравнение координаты",
-        "level": 2,
-        "competencyId": "kin_12",
-        "tone": "process",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Знак проекции скорости",
-        "level": 3,
-        "competencyId": "kin_13",
-        "tone": "good",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Формула перед подстановкой",
-        "level": 2,
-        "competencyId": "exam_24",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Преобразование линейных уравнений",
-        "level": 1,
-        "competencyId": "exam_25",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Проверка физического смысла",
-        "level": 2,
-        "competencyId": "exam_28",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "09.09.26.html",
-      "pdf": "../pdf_docs/09.09.26.pdf",
-      "tex": "../tex_docs/09.09.26.tex",
-      "lab": "09.09.26-lab.html"
+  "date": "2026-09-09",
+  "ktpRefs": [],
+  "href": "09.09.26.html",
+  "title": "Условия встречи двух тел",
+  "navTitle": "Встреча двух тел",
+  "navSubtitle": "x₁=x₂, время и координата встречи, восстановление закона движения",
+  "summary": "Условие встречи двух тел как равенство координат, составление x₁(t) и x₂(t), поиск времени и координаты встречи, восстановление x₀ и vₓ из данных и проверка линейных уравнений.",
+  "topics": [
+    "условие встречи",
+    "x₁ = x₂",
+    "x = x₀ + vₓt",
+    "время встречи",
+    "координата встречи"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "kin_12",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Уравнение координаты x = x₀ + vₓt",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_13",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Проекция скорости и знак направления",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_10",
+      "evidenceAnchor": "reading",
+      "relation": "touched",
+      "label": "График координаты от времени при равномерном движении",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_05",
+      "evidenceAnchor": "reading",
+      "relation": "touched",
+      "label": "Работа с графиком физической зависимости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_19",
+      "evidenceAnchor": "data",
+      "relation": "touched",
+      "label": "Извлечение информации, явно представленной в тексте",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_24",
+      "evidenceAnchor": "data",
+      "relation": "touched",
+      "label": "Запись исходных формул перед подстановкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_25",
+      "evidenceAnchor": "reverse",
+      "relation": "touched",
+      "label": "Преобразование формул и выражение неизвестной величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_28",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Проверка физического смысла полученного ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Чтение координаты и параметров движения",
+      "level": 2,
+      "competencyId": "kin_10",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Уравнение координаты",
+      "level": 2,
+      "competencyId": "kin_12",
+      "tone": "process",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Знак проекции скорости",
+      "level": 3,
+      "competencyId": "kin_13",
+      "tone": "good",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Формула перед подстановкой",
+      "level": 2,
+      "competencyId": "exam_24",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Преобразование линейных уравнений",
+      "level": 1,
+      "competencyId": "exam_25",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Проверка физического смысла",
+      "level": 2,
+      "competencyId": "exam_28",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "09.09.26.html",
+    "pdf": "../pdf_docs/09.09.26.pdf",
+    "tex": "../tex_docs/09.09.26.tex",
+    "lab": "09.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-05",
-    "ktpRefs": [],
-    "href": "05.09.26.html",
-    "title": "График координаты и линейная функция",
-    "navTitle": "График координаты",
-    "navSubtitle": "x(t), начальная координата, скорость и метод двух точек",
-    "summary": "Связь x = x₀ + vₓt с линейной функцией y = kx + b, чтение графика координаты, знак скорости, начальная координата, метод двух узловых точек и смысловая проверка результата.",
-    "topics": [
-      "график x(t)",
-      "x = x₀ + vₓt",
-      "линейная функция",
-      "метод двух точек",
-      "смысловая проверка"
-    ],
-    "outcomes": [
-      {
-        "label": "График координаты от времени",
-        "level": 2,
-        "competencyId": "kin_10",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Уравнение координаты",
-        "level": 2,
-        "competencyId": "kin_12",
-        "tone": "process",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Знак проекции скорости",
-        "level": 3,
-        "competencyId": "kin_13",
-        "tone": "good",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Преобразование уравнений",
-        "level": 1,
-        "competencyId": "exam_25",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Проверка физического смысла",
-        "level": 2,
-        "competencyId": "exam_28",
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "05.09.26.html",
-      "pdf": "../pdf_docs/05.09.26.pdf",
-      "tex": "../tex_docs/05.09.26.tex",
-      "lab": "05.09.26-lab.html"
+  "date": "2026-09-05",
+  "ktpRefs": [],
+  "href": "05.09.26.html",
+  "title": "График координаты и линейная функция",
+  "navTitle": "График координаты",
+  "navSubtitle": "x(t), начальная координата, скорость и метод двух точек",
+  "summary": "Связь x = x₀ + vₓt с линейной функцией y = kx + b, чтение графика координаты, знак скорости, начальная координата, метод двух узловых точек и смысловая проверка результата.",
+  "topics": [
+    "график x(t)",
+    "x = x₀ + vₓt",
+    "линейная функция",
+    "метод двух точек",
+    "смысловая проверка"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "kin_05",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Равномерное и неравномерное движение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_12",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Уравнение координаты x = x₀ + vₓt",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_13",
+      "evidenceAnchor": "reading",
+      "relation": "touched",
+      "label": "Проекция скорости и знак направления",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_10",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "График координаты от времени при равномерном движении",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_05",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Работа с графиком физической зависимости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_24",
+      "evidenceAnchor": "solution",
+      "relation": "touched",
+      "label": "Запись исходных формул перед подстановкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_25",
+      "evidenceAnchor": "solution",
+      "relation": "touched",
+      "label": "Преобразование формул и выражение неизвестной величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_28",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "Проверка физического смысла полученного ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "График координаты от времени",
+      "level": 2,
+      "competencyId": "kin_10",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Уравнение координаты",
+      "level": 2,
+      "competencyId": "kin_12",
+      "tone": "process",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Знак проекции скорости",
+      "level": 3,
+      "competencyId": "kin_13",
+      "tone": "good",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Преобразование уравнений",
+      "level": 1,
+      "competencyId": "exam_25",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Проверка физического смысла",
+      "level": 2,
+      "competencyId": "exam_28",
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "05.09.26.html",
+    "pdf": "../pdf_docs/05.09.26.pdf",
+    "tex": "../tex_docs/05.09.26.tex",
+    "lab": "05.09.26-lab.html"
+  }
+},
   {
     "date": "2026-08-29",
     "ktpRefs": [],
