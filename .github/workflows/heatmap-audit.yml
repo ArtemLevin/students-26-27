@@ -51,6 +51,7 @@ jobs:
           if [[ -n "$STUDENTS" ]]; then args+=(--students "$STUDENTS"); fi
           node scripts/heatmap-audit.mjs "${args[@]}"
           git rev-parse HEAD > audit-out/base-sha.txt
+          git rev-parse 'HEAD^{tree}' > audit-out/base-tree-sha.txt
       - name: Prepare reviewed patch
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'plan'
         env:
@@ -62,11 +63,13 @@ jobs:
           [[ "$(realpath "$MANIFEST")" == "$PWD/$MANIFEST" ]]
           mkdir -p audit-out
           git rev-parse HEAD > audit-out/base-sha.txt
+          git rev-parse 'HEAD^{tree}' > audit-out/base-tree-sha.txt
           node scripts/heatmap-validate.mjs --manifest "$MANIFEST" > audit-out/validation.json
           node scripts/heatmap-apply.mjs --manifest "$MANIFEST" --apply > audit-out/application.json
           node scripts/student.mjs validate
           git diff --check
           git diff --binary > audit-out/reviewed.patch
+          node scripts/heatmap-export.mjs --report audit-out/application.json --out audit-out/write-set.json
       - name: Upload audit artifacts
         uses: actions/upload-artifact@v4
         with:
