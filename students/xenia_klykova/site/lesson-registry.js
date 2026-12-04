@@ -1764,54 +1764,89 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-30",
-    "ktpRefs": [],
-    "href": "30.09.26.html",
-    "title": "Теорема Безу и схема Горнера: рациональные корни многочлена",
-    "navTitle": "Теорема Безу и схема Горнера",
-    "navSubtitle": "корень · множитель · p/q · нулевые коэффициенты",
-    "summary": "Поиск рациональных корней многочлена; связь P(a)=0 с множителем x−a; деление многочлена и схема Горнера; рациональные кандидаты p/q; нулевые коэффициенты при пропущенных степенях; последовательное понижение степени.",
-    "topics": [
-      "теорема Безу",
-      "рациональные корни",
-      "схема Горнера",
-      "деление многочлена",
-      "пропущенные степени"
-    ],
-    "outcomes": [
-      {
-        "label": "Разложение многочлена через найденный корень и свойство нулевого произведения",
-        "level": 3,
-        "competencyId": "t6_factor",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Поиск целых и рациональных кандидатов на корни",
-        "level": 2,
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Схема Горнера: остаток и коэффициенты частного",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Нулевые коэффициенты при пропущенных степенях",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "30.09.26.html",
-      "pdf": "../pdf_docs/30.09.26.pdf",
-      "tex": "../tex_docs/30.09.26.tex",
-      "lab": "30.09.26-lab.html"
+  "date": "2026-09-30",
+  "ktpRefs": [],
+  "href": "30.09.26.html",
+  "title": "Теорема Безу и схема Горнера: рациональные корни многочлена",
+  "navTitle": "Теорема Безу и схема Горнера",
+  "navSubtitle": "корень · множитель · p/q · нулевые коэффициенты",
+  "summary": "Поиск рациональных корней многочлена; связь P(a)=0 с множителем x−a; деление многочлена и схема Горнера; рациональные кандидаты p/q; нулевые коэффициенты при пропущенных степенях; последовательное понижение степени.",
+  "topics": [
+    "теорема Безу",
+    "рациональные корни",
+    "схема Горнера",
+    "деление многочлена",
+    "пропущенные степени"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t6_factor",
+      "evidenceAnchor": "bezu",
+      "relation": "touched",
+      "label": "Уравнения, сводимые к произведению",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "bezu",
+      "relation": "touched",
+      "label": "Линейные, квадратные и кубические",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_algebra",
+      "evidenceAnchor": "horner",
+      "relation": "touched",
+      "label": "Алгебраические выражения и дроби",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_divisibility",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Делимость и разложения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_fractions",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Дроби, проценты, рациональные числа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Разложение многочлена через найденный корень и свойство нулевого произведения",
+      "level": 3,
+      "competencyId": "t6_factor",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Поиск целых и рациональных кандидатов на корни",
+      "level": 2,
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Схема Горнера: остаток и коэффициенты частного",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Нулевые коэффициенты при пропущенных степенях",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "30.09.26.html",
+    "pdf": "../pdf_docs/30.09.26.pdf",
+    "tex": "../tex_docs/30.09.26.tex",
+    "lab": "30.09.26-lab.html"
+  }
+},
   {
     "date": "2026-09-28",
     "ktpRefs": [],
