@@ -1993,102 +1993,137 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-24",
-    "ktpRefs": [],
-    "href": "24.09.26.html",
-    "title": "Сечения куба и тетраэдра: построение и обоснование",
-    "navTitle": "Сечения многогранников",
-    "navSubtitle": "след плоскости · вспомогательные точки · строгая запись",
-    "summary": "Построение сечений куба и тетраэдра методом перехода от грани к грани; вспомогательные точки и продолжения прямых; обоснование принадлежности каждой новой точки плоскости сечения; видимые и скрытые линии.",
-    "topics": [
-      "сечения куба",
-      "сечения тетраэдра",
-      "след плоскости",
-      "вспомогательные точки",
-      "обоснование построения"
-    ],
-    "outcomes": [
-      {
-        "label": "Построение сечений и переход от грани к грани",
-        "level": 3,
-        "competencyId": "t3_basic_sections",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Вспомогательные точки и продолжение прямых",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Строгое обоснование принадлежности точек плоскости сечения",
-        "level": 2,
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Видимые и скрытые линии на чертеже",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "24.09.26.html",
-      "pdf": "../pdf_docs/24.09.26.pdf",
-      "tex": "../tex_docs/24.09.26.tex"
+  "date": "2026-09-24",
+  "ktpRefs": [],
+  "href": "24.09.26.html",
+  "title": "Сечения куба и тетраэдра: построение и обоснование",
+  "navTitle": "Сечения многогранников",
+  "navSubtitle": "след плоскости · вспомогательные точки · строгая запись",
+  "summary": "Построение сечений куба и тетраэдра методом перехода от грани к грани; вспомогательные точки и продолжения прямых; обоснование принадлежности каждой новой точки плоскости сечения; видимые и скрытые линии.",
+  "topics": [
+    "сечения куба",
+    "сечения тетраэдра",
+    "след плоскости",
+    "вспомогательные точки",
+    "обоснование построения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t3_basic_sections",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Простейшие сечения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t14_box_section",
+      "evidenceAnchor": "cube",
+      "relation": "touched",
+      "label": "Сечения параллелепипедов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t14_pyramid_section",
+      "evidenceAnchor": "tetra",
+      "relation": "touched",
+      "label": "Сечения пирамид",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Построение сечений и переход от грани к грани",
+      "level": 3,
+      "competencyId": "t3_basic_sections",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Вспомогательные точки и продолжение прямых",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Строгое обоснование принадлежности точек плоскости сечения",
+      "level": 2,
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Видимые и скрытые линии на чертеже",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "24.09.26.html",
+    "pdf": "../pdf_docs/24.09.26.pdf",
+    "tex": "../tex_docs/24.09.26.tex"
+  }
+},
   {
-    "date": "2026-09-21",
-    "ktpRefs": [],
-    "href": "21.09.26.html",
-    "title": "Сечения куба: построение по трём точкам",
-    "navTitle": "Сечения куба",
-    "navSubtitle": "следы плоскости · общие рёбра · вспомогательные точки",
-    "summary": "Сечение куба как многоугольник пересечения с секущей плоскостью; построение следа на грани; переход между соседними гранями через общее ребро; вспомогательные точки вне куба; проверка принадлежности каждой стороны грани и замкнутости сечения.",
-    "topics": [
-      "сечения куба",
-      "секущая плоскость",
-      "след на грани",
-      "общее ребро граней",
-      "вспомогательные точки"
-    ],
-    "outcomes": [
-      {
-        "label": "Построение сечения куба и пространственная логика",
-        "level": 3,
-        "competencyId": "t3_basic_sections",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Переход с грани на грань через общее ребро",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Вспомогательные точки вне куба",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Самостоятельное построение без подсказки",
-        "level": 2,
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "21.09.26.html",
-      "pdf": "../pdf_docs/21.09.26.pdf",
-      "tex": "../tex_docs/21.09.26.tex",
-      "lab": "21.09.26-lab.html?case=1"
+  "date": "2026-09-21",
+  "ktpRefs": [],
+  "href": "21.09.26.html",
+  "title": "Сечения куба: построение по трём точкам",
+  "navTitle": "Сечения куба",
+  "navSubtitle": "следы плоскости · общие рёбра · вспомогательные точки",
+  "summary": "Сечение куба как многоугольник пересечения с секущей плоскостью; построение следа на грани; переход между соседними гранями через общее ребро; вспомогательные точки вне куба; проверка принадлежности каждой стороны грани и замкнутости сечения.",
+  "topics": [
+    "сечения куба",
+    "секущая плоскость",
+    "след на грани",
+    "общее ребро граней",
+    "вспомогательные точки"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t3_basic_sections",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Простейшие сечения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t14_box_section",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Сечения параллелепипедов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Построение сечения куба и пространственная логика",
+      "level": 3,
+      "competencyId": "t3_basic_sections",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Переход с грани на грань через общее ребро",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Вспомогательные точки вне куба",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Самостоятельное построение без подсказки",
+      "level": 2,
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "21.09.26.html",
+    "pdf": "../pdf_docs/21.09.26.pdf",
+    "tex": "../tex_docs/21.09.26.tex",
+    "lab": "21.09.26-lab.html?case=1"
+  }
+},
   {
   "date": "2026-09-17",
   "ktpRefs": [],
@@ -2167,60 +2202,81 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-09-16",
-    "ktpRefs": [],
-    "href": "16.09.26.html",
-    "title": "Стереометрия: параллельность и переход к плоской задаче",
-    "navTitle": "Параллельность и плоская задача",
-    "navSubtitle": "прямая и плоскость, средняя линия и подобие",
-    "summary": "Принадлежность прямой плоскости через две точки; роль параллельности; вспомогательная плоскость через параллельные прямые; единственная прямая пересечения двух плоскостей; средние линии граней тетраэдра; переход к подобию треугольников и отношениям отрезков.",
-    "topics": [
-      "прямая и плоскость",
-      "параллельные прямые",
-      "пересечение плоскостей",
-      "средняя линия",
-      "подобие треугольников"
-    ],
-    "outcomes": [
-      {
-        "label": "Пространственная логика и вспомогательная плоскость",
-        "level": 3,
-        "competencyId": "t3_basic_sections",
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Принадлежность прямой плоскости через две точки",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Пересечение плоскостей и коллинеарность",
-        "level": 2,
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Средняя линия в пространственной конструкции",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Подобие после сведения к плоской задаче",
-        "level": 2,
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "16.09.26.html",
-      "pdf": "../pdf_docs/16.09.26.pdf",
-      "tex": "../tex_docs/16.09.26.tex",
-      "lab": "16.09.26-lab.html"
+  "date": "2026-09-16",
+  "ktpRefs": [],
+  "href": "16.09.26.html",
+  "title": "Стереометрия: параллельность и переход к плоской задаче",
+  "navTitle": "Параллельность и плоская задача",
+  "navSubtitle": "прямая и плоскость, средняя линия и подобие",
+  "summary": "Принадлежность прямой плоскости через две точки; роль параллельности; вспомогательная плоскость через параллельные прямые; единственная прямая пересечения двух плоскостей; средние линии граней тетраэдра; переход к подобию треугольников и отношениям отрезков.",
+  "topics": [
+    "прямая и плоскость",
+    "параллельные прямые",
+    "пересечение плоскостей",
+    "средняя линия",
+    "подобие треугольников"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t1_similarity",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Подобие треугольников",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_parallelogram",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Параллелограммы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t14_proof",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Доказательство параллельности и перпендикулярности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Пространственная логика и вспомогательная плоскость",
+      "level": 3,
+      "competencyId": "t3_basic_sections",
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Принадлежность прямой плоскости через две точки",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Пересечение плоскостей и коллинеарность",
+      "level": 2,
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Средняя линия в пространственной конструкции",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Подобие после сведения к плоской задаче",
+      "level": 2,
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "16.09.26.html",
+    "pdf": "../pdf_docs/16.09.26.pdf",
+    "tex": "../tex_docs/16.09.26.tex",
+    "lab": "16.09.26-lab.html"
+  }
+},
   {
     "date": "2026-09-14",
     "ktpRefs": [],
@@ -2276,62 +2332,118 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-09-10",
-    "ktpRefs": [],
-    "href": "10.09.26.html",
-    "title": "Теория вероятностей: дерево и повторные испытания",
-    "navTitle": "Дерево и повторные испытания",
-    "navSubtitle": "маршруты, дополнение, полная вероятность и минимальное число попыток",
-    "summary": "Дерево вероятностей как модель последовательного эксперимента; умножение вдоль маршрута и сложение несовместимых маршрутов; различие «ровно на k-й» и «не позднее k-й»; дополнение для «хотя бы одного»; минимальное число попыток для заданного порога; полная вероятность, неизвестная первая ветвь, таблица для двух игр и повторный анализ.",
-    "topics": [
-      "дерево вероятностей",
-      "повторные попытки",
-      "противоположное событие",
-      "полная вероятность",
-      "«ровно» и «не позднее»"
-    ],
-    "outcomes": [
-      {
-        "label": "Умножение вдоль маршрута",
-        "level": 4,
-        "competencyId": "t5_product",
-        "tone": "good",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Сложение несовместимых маршрутов",
-        "level": 4,
-        "competencyId": "t5_sum",
-        "tone": "good",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Дополнение и «хотя бы один»",
-        "level": 4,
-        "competencyId": "t5_complement",
-        "tone": "good",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Минимальное число повторных попыток",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Полная вероятность и неизвестная ветвь",
-        "level": 3,
-        "tone": "good",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "10.09.26.html",
-      "pdf": "../pdf_docs/10.09.26.pdf",
-      "tex": "../tex_docs/10.09.26.tex",
-      "lab": "10.09.26-lab.html"
+  "date": "2026-09-10",
+  "ktpRefs": [],
+  "href": "10.09.26.html",
+  "title": "Теория вероятностей: дерево и повторные испытания",
+  "navTitle": "Дерево и повторные испытания",
+  "navSubtitle": "маршруты, дополнение, полная вероятность и минимальное число попыток",
+  "summary": "Дерево вероятностей как модель последовательного эксперимента; умножение вдоль маршрута и сложение несовместимых маршрутов; различие «ровно на k-й» и «не позднее k-й»; дополнение для «хотя бы одного»; минимальное число попыток для заданного порога; полная вероятность, неизвестная первая ветвь, таблица для двух игр и повторный анализ.",
+  "topics": [
+    "дерево вероятностей",
+    "повторные попытки",
+    "противоположное событие",
+    "полная вероятность",
+    "«ровно» и «не позднее»"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t5_product",
+      "evidenceAnchor": "strategy",
+      "relation": "touched",
+      "label": "Умножение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_tree",
+      "evidenceAnchor": "strategy",
+      "relation": "touched",
+      "label": "Дерево вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_sum",
+      "evidenceAnchor": "strategy",
+      "relation": "touched",
+      "label": "Сложение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_complement",
+      "evidenceAnchor": "strategy",
+      "relation": "touched",
+      "label": "Противоположное событие",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_conditional",
+      "evidenceAnchor": "total",
+      "relation": "touched",
+      "label": "Условная вероятность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_total",
+      "evidenceAnchor": "total",
+      "relation": "touched",
+      "label": "Полная вероятность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_repeated",
+      "evidenceAnchor": "repeat",
+      "relation": "touched",
+      "label": "Повторные испытания",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_at_least",
+      "evidenceAnchor": "repeat",
+      "relation": "touched",
+      "label": "Не менее и не более успехов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Умножение вдоль маршрута",
+      "level": 4,
+      "competencyId": "t5_product",
+      "tone": "good",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Сложение несовместимых маршрутов",
+      "level": 4,
+      "competencyId": "t5_sum",
+      "tone": "good",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Дополнение и «хотя бы один»",
+      "level": 4,
+      "competencyId": "t5_complement",
+      "tone": "good",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Минимальное число повторных попыток",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Полная вероятность и неизвестная ветвь",
+      "level": 3,
+      "tone": "good",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "10.09.26.html",
+    "pdf": "../pdf_docs/10.09.26.pdf",
+    "tex": "../tex_docs/10.09.26.tex",
+    "lab": "10.09.26-lab.html"
+  }
+},
   {
     "date": "2026-09-09",
     "ktpRefs": [],
@@ -2388,114 +2500,233 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-09-07",
-    "ktpRefs": [],
-    "href": "07.09.26.html",
-    "title": "Дерево вероятностей и диагностические тесты",
-    "navTitle": "Дерево вероятностей",
-    "navSubtitle": "траектории, полная вероятность и диагностические тесты",
-    "summary": "Последовательные случайные процессы через дерево вероятностей; умножение вероятностей вдоль траектории и сложение подходящих несовместимых маршрутов; повторный анализ; различие истинного состояния и результата теста; ложноположительные и ложноотрицательные результаты; полная вероятность, обратная задача и условная вероятность P(D|+).",
-    "topics": [
-      "дерево вероятностей",
-      "траектории «и/или»",
-      "диагностические тесты",
-      "полная вероятность",
-      "условная вероятность"
-    ],
-    "outcomes": [
-      {
-        "label": "Умножение вдоль траектории",
-        "level": 3,
-        "competencyId": "t5_product",
-        "tone": "good",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Сложение подходящих маршрутов",
-        "level": 3,
-        "competencyId": "t5_sum",
-        "tone": "good",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Повторный анализ через дополнение",
-        "level": 3,
-        "competencyId": "t5_complement",
-        "tone": "good",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Диагностические тесты и полная вероятность",
-        "level": 2,
-        "tone": "process",
-        "practiceDisposition": "manual"
-      },
-      {
-        "label": "Различение P(D), P(+) и P(D|+)",
-        "level": 2,
-        "tone": "process",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "07.09.26.html",
-      "pdf": "../pdf_docs/07.09.26.pdf",
-      "tex": "../tex_docs/07.09.26.tex",
-      "lab": "07.09.26-lab.html"
+  "date": "2026-09-07",
+  "ktpRefs": [],
+  "href": "07.09.26.html",
+  "title": "Дерево вероятностей и диагностические тесты",
+  "navTitle": "Дерево вероятностей",
+  "navSubtitle": "траектории, полная вероятность и диагностические тесты",
+  "summary": "Последовательные случайные процессы через дерево вероятностей; умножение вероятностей вдоль траектории и сложение подходящих несовместимых маршрутов; повторный анализ; различие истинного состояния и результата теста; ложноположительные и ложноотрицательные результаты; полная вероятность, обратная задача и условная вероятность P(D|+).",
+  "topics": [
+    "дерево вероятностей",
+    "траектории «и/или»",
+    "диагностические тесты",
+    "полная вероятность",
+    "условная вероятность"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t5_tree",
+      "evidenceAnchor": "tree",
+      "relation": "touched",
+      "label": "Дерево вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_product",
+      "evidenceAnchor": "tree",
+      "relation": "touched",
+      "label": "Умножение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_sum",
+      "evidenceAnchor": "weather",
+      "relation": "touched",
+      "label": "Сложение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_conditional",
+      "evidenceAnchor": "test",
+      "relation": "touched",
+      "label": "Условная вероятность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_total",
+      "evidenceAnchor": "total",
+      "relation": "touched",
+      "label": "Полная вероятность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "reverse",
+      "relation": "touched",
+      "label": "Линейные, квадратные и кубические",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Умножение вдоль траектории",
+      "level": 3,
+      "competencyId": "t5_product",
+      "tone": "good",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Сложение подходящих маршрутов",
+      "level": 3,
+      "competencyId": "t5_sum",
+      "tone": "good",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Повторный анализ через дополнение",
+      "level": 3,
+      "competencyId": "t5_complement",
+      "tone": "good",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Диагностические тесты и полная вероятность",
+      "level": 2,
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Различение P(D), P(+) и P(D|+)",
+      "level": 2,
+      "tone": "process",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "07.09.26.html",
+    "pdf": "../pdf_docs/07.09.26.pdf",
+    "tex": "../tex_docs/07.09.26.tex",
+    "lab": "07.09.26-lab.html"
+  }
+},
   {
-    "date": "2026-09-03",
-    "ktpRefs": [],
-    "href": "03.09.26.html",
-    "title": "Теория вероятностей: дерево и язык событий",
-    "navTitle": "Дерево вероятностей",
-    "navSubtitle": "«И», «ИЛИ», дополнение, Бернулли и полная вероятность",
-    "summary": "Перевод текста задачи на язык событий; умножение независимых событий и сложение несовместимых вариантов; дополнение для «хотя бы один»; различие между заданным порядком и ровно k успехами; схема Бернулли; дерево вероятностей; полная вероятность в задаче о лампах.",
-    "topics": [
-      "дерево вероятностей",
-      "«И» и «ИЛИ»",
-      "противоположное событие",
-      "схема Бернулли",
-      "полная вероятность"
-    ],
-    "outcomes": [
-      {
-        "label": "Умножение независимых событий",
-        "level": 3,
-        "competencyId": "t5_product",
-        "tone": "good",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Сложение несовместимых маршрутов",
-        "level": 3,
-        "competencyId": "t5_sum",
-        "tone": "good",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "«Хотя бы один» через дополнение",
-        "level": 3,
-        "competencyId": "t5_complement",
-        "tone": "good",
-        "practiceDisposition": "generator"
-      },
-      {
-        "label": "Схема Бернулли",
-        "level": 3,
-        "competencyId": "t5_bernoulli",
-        "tone": "good",
-        "practiceDisposition": "generator"
-      }
-    ],
-    "materials": {
-      "html": "03.09.26.html",
-      "pdf": "../pdf_docs/03.09.26.pdf",
-      "tex": "../tex_docs/03.09.26.tex",
-      "lab": "03.09.26-lab.html"
+  "date": "2026-09-03",
+  "ktpRefs": [],
+  "href": "03.09.26.html",
+  "title": "Теория вероятностей: дерево и язык событий",
+  "navTitle": "Дерево вероятностей",
+  "navSubtitle": "«И», «ИЛИ», дополнение, Бернулли и полная вероятность",
+  "summary": "Перевод текста задачи на язык событий; умножение независимых событий и сложение несовместимых вариантов; дополнение для «хотя бы один»; различие между заданным порядком и ровно k успехами; схема Бернулли; дерево вероятностей; полная вероятность в задаче о лампах.",
+  "topics": [
+    "дерево вероятностей",
+    "«И» и «ИЛИ»",
+    "противоположное событие",
+    "схема Бернулли",
+    "полная вероятность"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t5_complement",
+      "evidenceAnchor": "language",
+      "relation": "touched",
+      "label": "Противоположное событие",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_product",
+      "evidenceAnchor": "language",
+      "relation": "touched",
+      "label": "Умножение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_sum",
+      "evidenceAnchor": "language",
+      "relation": "touched",
+      "label": "Сложение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_at_least",
+      "evidenceAnchor": "language",
+      "relation": "touched",
+      "label": "Не менее и не более успехов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_bernoulli",
+      "evidenceAnchor": "bernoulli",
+      "relation": "touched",
+      "label": "Схема Бернулли",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_repeated",
+      "evidenceAnchor": "bernoulli",
+      "relation": "touched",
+      "label": "Повторные испытания",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_combinatorics",
+      "evidenceAnchor": "bernoulli",
+      "relation": "touched",
+      "label": "Комбинаторика в вероятности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_tree",
+      "evidenceAnchor": "tree",
+      "relation": "touched",
+      "label": "Дерево вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t4_classic",
+      "evidenceAnchor": "tree",
+      "relation": "touched",
+      "label": "Равновозможные исходы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_conditional",
+      "evidenceAnchor": "lamps",
+      "relation": "touched",
+      "label": "Условная вероятность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_total",
+      "evidenceAnchor": "lamps",
+      "relation": "touched",
+      "label": "Полная вероятность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Умножение независимых событий",
+      "level": 3,
+      "competencyId": "t5_product",
+      "tone": "good",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Сложение несовместимых маршрутов",
+      "level": 3,
+      "competencyId": "t5_sum",
+      "tone": "good",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "«Хотя бы один» через дополнение",
+      "level": 3,
+      "competencyId": "t5_complement",
+      "tone": "good",
+      "practiceDisposition": "generator"
+    },
+    {
+      "label": "Схема Бернулли",
+      "level": 3,
+      "competencyId": "t5_bernoulli",
+      "tone": "good",
+      "practiceDisposition": "generator"
     }
-  },
+  ],
+  "materials": {
+    "html": "03.09.26.html",
+    "pdf": "../pdf_docs/03.09.26.pdf",
+    "tex": "../tex_docs/03.09.26.tex",
+    "lab": "03.09.26-lab.html"
+  }
+},
   {
     "date": "2026-09-02",
     "ktpRefs": [],
@@ -2587,51 +2818,100 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-08-28",
-    "ktpRefs": [],
-    "href": "28.08.26.html",
-    "title": "Теория вероятностей: схема Бернулли",
-    "navTitle": "Схема Бернулли",
-    "navSubtitle": "ровно k успехов и «хотя бы один»",
-    "summary": "Независимые испытания, союзы «И» и «ИЛИ», выбор успеха по смыслу вопроса, факториалы, формула Бернулли и переход к противоположному событию для формулировки «хотя бы один».",
-    "topics": [
-      "формула Бернулли",
-      "независимые испытания",
-      "«И» и «ИЛИ»",
-      "противоположное событие"
-    ],
-    "outcomes": [
-      {
-        "label": "Умножение независимых событий",
-        "level": 3,
-        "competencyId": "t5_product",
-        "tone": "good"
-      },
-      {
-        "label": "Сложение несовместимых вариантов",
-        "level": 2,
-        "competencyId": "t5_sum",
-        "tone": "process"
-      },
-      {
-        "label": "Схема Бернулли",
-        "level": 2,
-        "competencyId": "t5_bernoulli",
-        "tone": "process"
-      },
-      {
-        "label": "«Хотя бы один» через дополнение",
-        "level": 2,
-        "competencyId": "t5_complement",
-        "tone": "process"
-      }
-    ],
-    "materials": {
-      "html": "28.08.26.html",
-      "pdf": "../pdf_docs/28.08.26.pdf",
-      "tex": "../tex_docs/28.08.26.tex"
+  "date": "2026-08-28",
+  "ktpRefs": [],
+  "href": "28.08.26.html",
+  "title": "Теория вероятностей: схема Бернулли",
+  "navTitle": "Схема Бернулли",
+  "navSubtitle": "ровно k успехов и «хотя бы один»",
+  "summary": "Независимые испытания, союзы «И» и «ИЛИ», выбор успеха по смыслу вопроса, факториалы, формула Бернулли и переход к противоположному событию для формулировки «хотя бы один».",
+  "topics": [
+    "формула Бернулли",
+    "независимые испытания",
+    "«И» и «ИЛИ»",
+    "противоположное событие"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t5_product",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Умножение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_sum",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Сложение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_bernoulli",
+      "evidenceAnchor": "bernoulli",
+      "relation": "touched",
+      "label": "Схема Бернулли",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_repeated",
+      "evidenceAnchor": "bernoulli",
+      "relation": "touched",
+      "label": "Повторные испытания",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_combinatorics",
+      "evidenceAnchor": "bernoulli",
+      "relation": "touched",
+      "label": "Комбинаторика в вероятности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_complement",
+      "evidenceAnchor": "atleast",
+      "relation": "touched",
+      "label": "Противоположное событие",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_at_least",
+      "evidenceAnchor": "atleast",
+      "relation": "touched",
+      "label": "Не менее и не более успехов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Умножение независимых событий",
+      "level": 3,
+      "competencyId": "t5_product",
+      "tone": "good"
+    },
+    {
+      "label": "Сложение несовместимых вариантов",
+      "level": 2,
+      "competencyId": "t5_sum",
+      "tone": "process"
+    },
+    {
+      "label": "Схема Бернулли",
+      "level": 2,
+      "competencyId": "t5_bernoulli",
+      "tone": "process"
+    },
+    {
+      "label": "«Хотя бы один» через дополнение",
+      "level": 2,
+      "competencyId": "t5_complement",
+      "tone": "process"
     }
-  },
+  ],
+  "materials": {
+    "html": "28.08.26.html",
+    "pdf": "../pdf_docs/28.08.26.pdf",
+    "tex": "../tex_docs/28.08.26.tex"
+  }
+},
   {
   "date": "2026-08-24",
   "ktpRefs": [],

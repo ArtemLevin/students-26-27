@@ -154,6 +154,41 @@ export const LESSONS=[
       "competencyId": "irrational_09",
       "evidenceAnchor": "domain",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "rational_equations_01",
+      "evidenceAnchor": "sign",
+      "relation": "touched",
+      "label": "Различать равносильные уравнения и уравнения-следствия",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_equations_08",
+      "evidenceAnchor": "domain",
+      "relation": "touched",
+      "label": "Решать линейное неравенство и систему линейных неравенств",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_equations_09",
+      "evidenceAnchor": "two",
+      "relation": "touched",
+      "label": "Решать квадратное неравенство",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_roots_10",
+      "evidenceAnchor": "repeat",
+      "relation": "touched",
+      "label": "Применять формулы сокращённого умножения к выражениям с корнями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "real_numbers_13",
+      "evidenceAnchor": "domain",
+      "relation": "touched",
+      "label": "Сравнивать действительные числа без калькулятора",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -213,6 +248,20 @@ export const LESSONS=[
       "competencyId": "rational_equations_08",
       "evidenceAnchor": "sign",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "irrational_01",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Находить ОДЗ выражения с корнем чётной степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_13",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Сокращать рациональные выражения с учётом ОДЗ",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -279,6 +328,34 @@ export const LESSONS=[
       "competencyId": "powers_roots_14",
       "evidenceAnchor": "radicals",
       "relation": "touched"
+    },
+    {
+      "competencyId": "real_numbers_15",
+      "evidenceAnchor": "sign",
+      "relation": "touched",
+      "label": "Использовать свойства модуля действительного числа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "irrational_01",
+      "evidenceAnchor": "radicals",
+      "relation": "touched",
+      "label": "Находить ОДЗ выражения с корнем чётной степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "real_numbers_20",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Выбирать удобную форму записи числа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_13",
+      "evidenceAnchor": "radicals",
+      "relation": "touched",
+      "label": "Сокращать рациональные выражения с учётом ОДЗ",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -335,6 +412,34 @@ export const LESSONS=[
       "competencyId": "powers_roots_04",
       "evidenceAnchor": "domains",
       "relation": "touched"
+    },
+    {
+      "competencyId": "power_function_11",
+      "evidenceAnchor": "domains",
+      "relation": "touched",
+      "label": "Находить функцию, обратную степенной на промежутке монотонности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_roots_11",
+      "evidenceAnchor": "odd",
+      "relation": "touched",
+      "label": "Переходить от корня к степени с рациональным показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_equations_01",
+      "evidenceAnchor": "domains",
+      "relation": "touched",
+      "label": "Различать равносильные уравнения и уравнения-следствия",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "real_numbers_15",
+      "evidenceAnchor": "composition",
+      "relation": "touched",
+      "label": "Использовать свойства модуля действительного числа",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
