@@ -85,5 +85,7 @@ try{
 }finally{
  socket?.close();chromeProcess.kill('SIGTERM');server.closeAllConnections();await new Promise(ok=>server.close(ok));
  for(let i=0;i<50&&chromeProcess.exitCode===null&&chromeProcess.signalCode===null;i++)await pause(100);
- fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200});
+ // Chromium subprocesses can still be releasing profile files after the browser exits.
+ // Retry only transient filesystem errors; preserve every navigation assertion and fail if cleanup remains impossible.
+ fs.rmSync(profile,{recursive:true,force:true,maxRetries:20,retryDelay:250});
 }
