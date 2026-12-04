@@ -66,7 +66,7 @@ export function candidateHints(ctx,snapshot,limit=20){
     return {competencyId:id,title,score:words.length?hits/words.length:0};
   }).filter(x=>x.score>=0.5).sort((a,b)=>b.score-a.score||a.competencyId.localeCompare(b.competencyId)).slice(0,limit);
 }
-export function inventory(root,{students=[],limit=50,offset=0,includeReviewed=false,includeSources=false}={}){
+export function inventory(root,{students=[],limit=50,offset=0,includeReviewed=false,includeSources=false,newOnly=false}={}){
   const progress=readProgress(root),all=discoverV2Students(root),scope=students.length?students:all;
   requireThat(new Set(scope).size===scope.length,'Duplicate student filter');
   requireThat(Number.isInteger(limit)&&limit>=1&&limit<=200&&Number.isInteger(offset)&&offset>=0,'Invalid limit/offset');
@@ -98,7 +98,7 @@ export function inventory(root,{students=[],limit=50,offset=0,includeReviewed=fa
     }
   }
   const rank={'empty':0,'legacy-only':1,'stale':2,'needs-review':3,'recovered':4,'complete':5};
-  const queue=rows.filter(r=>r.state!=='blocked'&&(includeReviewed||r.state!=='complete')).sort((a,b)=>(rank[a.state]-rank[b.state])||a.studentId.localeCompare(b.studentId)||b.date.localeCompare(a.date));
+  const queue=rows.filter(r=>r.state!=='blocked'&&(includeReviewed||r.state!=='complete')&&(!newOnly||!Object.hasOwn(progress.lessons,key(r.studentId,r.date)))).sort((a,b)=>(rank[a.state]-rank[b.state])||a.studentId.localeCompare(b.studentId)||b.date.localeCompare(a.date));
   const selected=queue.slice(offset,offset+limit);
   const pack=selected.map(row=>{
     const ctx=contexts.get(row.studentId),s=lessonSnapshot(ctx,row.date);
