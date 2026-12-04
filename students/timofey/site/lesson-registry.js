@@ -2,6 +2,86 @@ export const RECENT_LIMIT=3;
 export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
+{
+  "date": "2026-12-04",
+  "ktpRefs": [],
+  "href": "04.12.26.html",
+  "title": "Параллелограмм: биссектрисы, теорема Вариньона и окружность",
+  "navTitle": "Параллелограмм: биссектрисы, теорема Вариньона и окружность",
+  "navSubtitle": "Биссектрисы параллелограмма, средние линии и теорема Вариньона, площади четырёхугольников, окружность на диаметре AD и 10 задач.",
+  "summary": "Биссектрисы параллелограмма, средние линии и теорема Вариньона, площади четырёхугольников, окружность на диаметре AD и 10 задач.",
+  "topics": [
+    "Биссектрисы параллелограмма",
+    "Подобие и равнобедренные треугольники",
+    "Теорема Вариньона",
+    "Площади четырёхугольников",
+    "Окружность и параллелограмм"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t1_parallelogram",
+      "evidenceAnchor": "bisectors",
+      "relation": "practiced",
+      "label": "Биссектрисы и отрезки параллелограмма",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_isosceles",
+      "evidenceAnchor": "bisectors",
+      "relation": "touched",
+      "label": "Равные углы и равнобедренный треугольник",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_similarity",
+      "evidenceAnchor": "bisectors",
+      "relation": "touched",
+      "label": "Подобие при пересечении биссектрисы со стороной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t17_bisector",
+      "evidenceAnchor": "bisectors",
+      "relation": "practiced",
+      "label": "Отношения отрезков и угол между биссектрисами",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t17_quads",
+      "evidenceAnchor": "varignon",
+      "relation": "practiced",
+      "label": "Теорема Вариньона и признаки параллелограмма",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t17_area_ratios",
+      "evidenceAnchor": "areas",
+      "relation": "touched",
+      "label": "Площади исходного и внутреннего четырёхугольников",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t17_circle_quad_mix",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Параллелограмм и окружность на диаметре",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_circle_angles",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Вписанный угол, опирающийся на диаметр",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "04.12.26.html",
+    "pdf": "../pdf_docs/04.12.26.pdf",
+    "tex": "../tex_docs/04.12.26.tex",
+    "lab": "04.12.26-lab.html"
+  }
+},
   {
   "date": "2026-11-28",
   "ktpRefs": [],
