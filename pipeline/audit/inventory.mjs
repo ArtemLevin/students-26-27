@@ -4,6 +4,8 @@ import crypto from 'node:crypto';
 import {validateStudentContractData,resolveStudentContractPath,discoverV2Students,isCalendarDate} from '../student/contract.mjs';
 import {loadCompetencyCatalog,parseLessonRegistrySource} from '../student/publication-contract.mjs';
 
+// Teacher-approved exclusions for historical coverage recovery; keep all cabinets intact.
+export const EXCLUDED_CABINETS=new Set(['danil_kichuk','darya_savenkova','grisha_antipov','grisha_arkhipov','ivan_petrachenkov','kiril_zinoviev_physics','kristina','marina','xenia_klykova/chemistry']);
 export const PROGRESS='pipeline/audit/progress.json';
 export const json=value=>JSON.stringify(value,null,2)+'\n';
 export const sha=value=>crypto.createHash('sha256').update(value).digest('hex');
@@ -67,7 +69,7 @@ export function candidateHints(ctx,snapshot,limit=20){
   }).filter(x=>x.score>=0.5).sort((a,b)=>b.score-a.score||a.competencyId.localeCompare(b.competencyId)).slice(0,limit);
 }
 export function inventory(root,{students=[],limit=50,offset=0,includeReviewed=false,includeSources=false,newOnly=false}={}){
-  const progress=readProgress(root),all=discoverV2Students(root),scope=students.length?students:all;
+  const progress=readProgress(root),all=discoverV2Students(root),scope=(students.length?students:all).filter(id=>!EXCLUDED_CABINETS.has(id));
   requireThat(new Set(scope).size===scope.length,'Duplicate student filter');
   requireThat(Number.isInteger(limit)&&limit>=1&&limit<=200&&Number.isInteger(offset)&&offset>=0,'Invalid limit/offset');
   const rows=[],blocked=[],contexts=new Map(),catalogs={};
@@ -92,9 +94,9 @@ export function inventory(root,{students=[],limit=50,offset=0,includeReviewed=fa
   const studentsDir=path.join(root,'students');
   for(const e of fs.readdirSync(studentsDir,{withFileTypes:true}).filter(x=>x.isDirectory())){
     const base=path.join(studentsDir,e.name);
-    if(!all.includes(e.name)&&fs.existsSync(path.join(base,'site','index.html')))outside.push(e.name);
+    if(!EXCLUDED_CABINETS.has(e.name)&&!all.includes(e.name)&&fs.existsSync(path.join(base,'site','index.html')))outside.push(e.name);
     for(const child of fs.readdirSync(base,{withFileTypes:true}).filter(x=>x.isDirectory()&&!x.name.startsWith('.'))){
-      if(fs.existsSync(path.join(base,child.name,'site','index.html'))||fs.existsSync(path.join(base,child.name,'student-contract.json')))outside.push(e.name+'/'+child.name);
+      if(!EXCLUDED_CABINETS.has(e.name+'/'+child.name)&&(fs.existsSync(path.join(base,child.name,'site','index.html'))||fs.existsSync(path.join(base,child.name,'student-contract.json'))))outside.push(e.name+'/'+child.name);
     }
   }
   const rank={'empty':0,'legacy-only':1,'stale':2,'needs-review':3,'recovered':4,'complete':5};
@@ -108,5 +110,5 @@ export function inventory(root,{students=[],limit=50,offset=0,includeReviewed=fa
       sourcePaths:{tex:path.relative(root,s.texPath).replaceAll('\\','/'),html:path.relative(root,s.htmlPath).replaceAll('\\','/')}};
   });
   const counts={};for(const r of rows)counts[r.state]=(counts[r.state]||0)+1;
-  return {version:1,scope,counts,total:rows.length,queueSize:queue.length,offset,limit,blocked,outsideV2:outside,rows,pack:{version:1,catalogs,lessons:pack}};
+  return {version:1,scope,excluded:[...EXCLUDED_CABINETS],counts,total:rows.length,queueSize:queue.length,offset,limit,blocked,outsideV2:outside,rows,pack:{version:1,catalogs,lessons:pack}};
 }
