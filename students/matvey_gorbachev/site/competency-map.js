@@ -136,7 +136,7 @@
   function hasCoverage(item) { return levelOf(item) > 0 || coverageById.has(item.id); }
   function coverageHistory(item) {
     return (coverageById.get(item.id)?.entries || []).map(entry => ({
-      date: entry.date.split('-').reverse().join('.'),
+      date: entry.date.slice(8,10) + '.' + entry.date.slice(5,7) + '.' + entry.date.slice(2,4),
       text: ({touched:'Рассмотрено',practiced:'Отработано',assessed:'Оценивалось'}[entry.relation] || 'Изучено') + ': ' + entry.title,
       href: entry.href + '#' + entry.anchor
     }));
