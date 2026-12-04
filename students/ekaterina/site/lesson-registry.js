@@ -127,6 +127,13 @@ export const LESSONS=[
       "competencyId": "alg_roots_10",
       "evidenceAnchor": "comparison",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_fractions_02",
+      "evidenceAnchor": "rationalize",
+      "relation": "touched",
+      "label": "Основное свойство алгебраической дроби",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -432,6 +439,20 @@ export const LESSONS=[
       "competencyId": "alg_models_08",
       "evidenceAnchor": "models",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_functions_09",
+      "evidenceAnchor": "level",
+      "relation": "touched",
+      "label": "Линейная функция y=kx+b",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "alg_ineq_04",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Умножение неравенства на положительное число",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -442,58 +463,65 @@ export const LESSONS=[
   }
 },
 {
-    "date": "2026-10-17",
-    "ktpRefs": [],
-    "href": "17.10.26.html",
-    "title": "Параллелограмм, прямоугольник и системы счисления",
-    "navTitle": "Геометрия и системы счисления",
-    "navSubtitle": "Екатерина Скелли · свойства и признаки параллелограмма, доказательства, прямоугольник и перевод чисел между системами счисления · 17.10.2026",
-    "summary": "Екатерина Скелли · свойства и признаки параллелограмма, доказательства, прямоугольник и перевод чисел между системами счисления · 17.10.2026",
-    "topics": [
-      "параллелограмм: свойства и признаки",
-      "геометрические доказательства",
-      "прямоугольник",
-      "позиционные системы счисления",
-      "триады и тетрады"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "geo_quads_02",
-        "evidenceAnchor": "geometry",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "geo_quads_03",
-        "evidenceAnchor": "geometry",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "geo_quads_04",
-        "evidenceAnchor": "geometry",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "geo_quads_05",
-        "evidenceAnchor": "geometry",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "geo_quads_06",
-        "evidenceAnchor": "proofs",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "geo_quads_07",
-        "evidenceAnchor": "rectangle",
-        "relation": "practiced"
-      }
-    ],
-    "materials": {
-      "html": "17.10.26.html",
-      "pdf": "../pdf_docs/17.10.26.pdf",
-      "tex": "../tex_docs/17.10.26.tex"
+  "date": "2026-10-17",
+  "ktpRefs": [],
+  "href": "17.10.26.html",
+  "title": "Параллелограмм, прямоугольник и системы счисления",
+  "navTitle": "Геометрия и системы счисления",
+  "navSubtitle": "Екатерина Скелли · свойства и признаки параллелограмма, доказательства, прямоугольник и перевод чисел между системами счисления · 17.10.2026",
+  "summary": "Екатерина Скелли · свойства и признаки параллелограмма, доказательства, прямоугольник и перевод чисел между системами счисления · 17.10.2026",
+  "topics": [
+    "параллелограмм: свойства и признаки",
+    "геометрические доказательства",
+    "прямоугольник",
+    "позиционные системы счисления",
+    "триады и тетрады"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "geo_quads_02",
+      "evidenceAnchor": "geometry",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "geo_quads_03",
+      "evidenceAnchor": "geometry",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "geo_quads_04",
+      "evidenceAnchor": "geometry",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "geo_quads_05",
+      "evidenceAnchor": "geometry",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "geo_quads_06",
+      "evidenceAnchor": "proofs",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "geo_quads_07",
+      "evidenceAnchor": "rectangle",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "foundation_08",
+      "evidenceAnchor": "rectangle",
+      "relation": "touched",
+      "label": "Свойства равнобедренного треугольника",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "17.10.26.html",
+    "pdf": "../pdf_docs/17.10.26.pdf",
+    "tex": "../tex_docs/17.10.26.tex"
+  }
+},
   {
     "date": "2026-10-10",
     "ktpRefs": [],
@@ -563,28 +591,139 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-10-03",
-    "ktpRefs": [],
-    "href": "03.10.26.html",
-    "title": "Границы, знаки и движение",
-    "navTitle": "Границы, знаки и движение",
-    "summary": "Екатерина Скелли · числовые промежутки, свойства неравенств и движение протяжённых тел · 03.10.2026",
-    "topics": ["числовые промежутки","свойства неравенств","пересечение промежутков","задачи на движение"],
-    "outcomes": [
-      {"label":"Свойства числовых неравенств","level":2,"competencyId":"alg_ineq_02","tone":"process","practiceDisposition":"manual"},
-      {"label":"Умножение на отрицательное число","level":2,"competencyId":"alg_ineq_05","tone":"process","practiceDisposition":"manual"},
-      {"label":"Числовой промежуток","level":2,"competencyId":"alg_ineq_07","tone":"process","practiceDisposition":"manual"},
-      {"label":"Пересечение промежутков","level":2,"competencyId":"alg_ineq_10","tone":"process","practiceDisposition":"manual"},
-      {"label":"Задачи на движение","level":2,"competencyId":"alg_models_03","tone":"process","practiceDisposition":"manual"}
-    ],
-    "materials": {"html":"03.10.26.html","pdf":"../pdf_docs/03.10.26.pdf","tex":"../tex_docs/03.10.26.tex"}
-  },
+  "date": "2026-10-03",
+  "ktpRefs": [],
+  "href": "03.10.26.html",
+  "title": "Границы, знаки и движение",
+  "navTitle": "Границы, знаки и движение",
+  "navSubtitle": "Екатерина Скелли · числовые промежутки, свойства неравенств и движение протяжённых тел · 03.10.2026",
+  "summary": "Екатерина Скелли · числовые промежутки, свойства неравенств и движение протяжённых тел · 03.10.2026",
+  "topics": [
+    "числовые промежутки",
+    "свойства неравенств",
+    "пересечение промежутков",
+    "задачи на движение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "alg_ineq_07",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Числовой промежуток и его обозначение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "alg_ineq_08",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Изображение решения на числовой прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "alg_ineq_10",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Пересечение промежутков",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stat_data_07",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Объединение множеств",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stat_data_08",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Пересечение множеств",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "alg_ineq_02",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Свойства числовых неравенств",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "alg_ineq_03",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Прибавление одного числа к частям неравенства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "alg_ineq_04",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Умножение неравенства на положительное число",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "alg_ineq_05",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Умножение неравенства на отрицательное число",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "alg_models_03",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Задачи на движение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Свойства числовых неравенств",
+      "level": 2,
+      "competencyId": "alg_ineq_02",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Умножение на отрицательное число",
+      "level": 2,
+      "competencyId": "alg_ineq_05",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Числовой промежуток",
+      "level": 2,
+      "competencyId": "alg_ineq_07",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Пересечение промежутков",
+      "level": 2,
+      "competencyId": "alg_ineq_10",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Задачи на движение",
+      "level": 2,
+      "competencyId": "alg_models_03",
+      "tone": "process",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "03.10.26.html",
+    "pdf": "../pdf_docs/03.10.26.pdf",
+    "tex": "../tex_docs/03.10.26.tex"
+  }
+},
   {
   "date": "2026-09-27",
   "ktpRefs": [],
   "href": "27.09.26.html",
   "title": "Сначала множители",
   "navTitle": "Сначала множители",
+  "navSubtitle": "Екатерина Скелли · алгебраические дроби · разложение на множители и сокращение · 27.09.2026",
   "summary": "Екатерина Скелли · алгебраические дроби · разложение на множители и сокращение · 27.09.2026",
   "topics": [],
   "outcomes": [
@@ -629,6 +768,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Контроль ОДЗ после сокращения · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "alg_fractions_02",
+      "evidenceAnchor": "cancel",
+      "relation": "touched",
+      "label": "Основное свойство алгебраической дроби",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {

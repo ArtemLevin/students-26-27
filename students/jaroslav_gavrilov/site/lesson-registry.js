@@ -96,6 +96,13 @@ export const LESSONS=[
       "competencyId": "ege11_20",
       "evidenceAnchor": "units",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "ege10_03",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Работа с единицами измерения",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -160,6 +167,27 @@ export const LESSONS=[
       "competencyId": "ege11_20",
       "evidenceAnchor": "check",
       "relation": "touched"
+    },
+    {
+      "competencyId": "ege07_14",
+      "evidenceAnchor": "scenarios",
+      "relation": "touched",
+      "label": "Система уравнений сложением",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege07_12",
+      "evidenceAnchor": "scenarios",
+      "relation": "touched",
+      "label": "Система двух линейных уравнений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege07_13",
+      "evidenceAnchor": "alloys",
+      "relation": "touched",
+      "label": "Система уравнений подстановкой",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {

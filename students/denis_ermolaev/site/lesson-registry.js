@@ -63,6 +63,27 @@ export const LESSONS=[
       "competencyId": "trig_16",
       "evidenceAnchor": "cascade",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_19",
+      "evidenceAnchor": "identity",
+      "relation": "touched",
+      "label": "Тригонометрические тождества",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_20",
+      "evidenceAnchor": "reduction",
+      "relation": "touched",
+      "label": "Формулы приведения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_21",
+      "evidenceAnchor": "double",
+      "relation": "touched",
+      "label": "Формулы двойного угла",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -152,6 +173,27 @@ export const LESSONS=[
       "competencyId": "calc_03",
       "evidenceAnchor": "identity",
       "relation": "touched"
+    },
+    {
+      "competencyId": "expr_19",
+      "evidenceAnchor": "identity",
+      "relation": "touched",
+      "label": "Тригонометрические тождества",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_20",
+      "evidenceAnchor": "reduction",
+      "relation": "touched",
+      "label": "Формулы приведения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_21",
+      "evidenceAnchor": "double",
+      "relation": "touched",
+      "label": "Формулы двойного угла",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -254,6 +296,20 @@ export const LESSONS=[
       "competencyId": "text_17",
       "evidenceAnchor": "applications",
       "relation": "touched"
+    },
+    {
+      "competencyId": "expr_13",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Преобразование корней в выражениях",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_12",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Преобразование степенных выражений",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -311,6 +367,20 @@ export const LESSONS=[
       "competencyId": "func_13",
       "evidenceAnchor": "graph-points",
       "relation": "touched"
+    },
+    {
+      "competencyId": "expr_13",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Преобразование корней в выражениях",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_14",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Системы двух уравнений",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {

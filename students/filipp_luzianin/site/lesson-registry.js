@@ -178,6 +178,13 @@ export const LESSONS=[
       "competencyId": "phy9-dyn-03-04",
       "evidenceAnchor": "check",
       "relation": "touched"
+    },
+    {
+      "competencyId": "phy9-dyn-03-05",
+      "evidenceAnchor": "horizontal",
+      "relation": "touched",
+      "label": "Выбирать условия равновесия при отсутствии ускорения",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
