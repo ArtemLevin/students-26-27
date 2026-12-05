@@ -140,3 +140,27 @@ test('ambiguous intent paths block the entire batch before writes',t=>{
   assert.throws(()=>applyBatch(f.root,m,{dryRun:false}),/Multiple publication intents/);
   assert.equal(read(f.registry),registry);assert.equal(read(path.join(f.root,PROGRESS)),ledger);assert.equal(read(f.intent),intent);assert.equal(read(local),intent);
 });
+
+// Historical date-stem layouts used by Sofia physics and Xenia.
+for(const relative of ['12.09.26.intent.json','review_docs/12.09.26.lesson-publication-intent.json']){
+  test('historical cabinet intent parity '+relative,t=>{
+    const f=fixture(t),m=f.manifest();
+    const [year,month,day]=dates[0].split('-');
+    const local=path.join(f.root,f.base,relative.replace('12.09.26',day+'.'+month+'.'+year.slice(-2)));
+    fs.mkdirSync(path.dirname(local),{recursive:true});fs.renameSync(f.intent,local);
+    const original=load(local).outcomes[0],beforeMastery=read(f.mastery),beforeKtp=read(f.ktp);
+    const plan=planBatch(f.root,m);assert.ok(plan.guards.has(local));assert.ok(plan.writes.has(local));assert.equal(load(local).outcomes.length,1);
+    applyBatch(f.root,m,{dryRun:false});
+    const outcomes=load(local).outcomes;assert.equal(outcomes.length,2);assert.deepEqual(outcomes[0],original);
+    assert.equal(outcomes[1].competencyId,'new_skill');assert.equal(outcomes[1].relation,'touched');assert.equal(outcomes[1].masteryClaim,null);
+    assert.equal(read(f.mastery),beforeMastery);assert.equal(read(f.ktp),beforeKtp);
+  });
+}
+test('historical intent collision fails closed',t=>{
+  const f=fixture(t),m=f.manifest(),[year,month,day]=dates[0].split('-'),stem=day+'.'+month+'.'+year.slice(-2);
+  const local=path.join(f.root,f.base,'review_docs',stem+'.lesson-publication-intent.json');
+  fs.mkdirSync(path.dirname(local),{recursive:true});fs.copyFileSync(f.intent,local);
+  const registry=read(f.registry),ledger=read(path.join(f.root,PROGRESS)),intent=read(f.intent);
+  assert.throws(()=>applyBatch(f.root,m,{dryRun:false}),/Multiple publication intents/);
+  assert.equal(read(f.registry),registry);assert.equal(read(path.join(f.root,PROGRESS)),ledger);assert.equal(read(f.intent),intent);assert.equal(read(local),intent);
+});

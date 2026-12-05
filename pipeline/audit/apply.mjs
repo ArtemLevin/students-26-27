@@ -43,12 +43,16 @@ export function validateManifest(m){
   return m;
 }
 function stageIntent({root,ctx,s,additions,stage,guard}){
+  const [year,month,day]=s.metadata.date.split('-');
+  const stem=`${day}.${month}.${year.slice(-2)}`;
   const files=[
     path.join(root,'pipeline','publication-intents',ctx.id,s.metadata.date+'.json'),
     path.join(root,'pipeline','intents',ctx.id+'-'+s.metadata.date+'.json'),
     path.join(ctx.base,'publication-intents',s.metadata.date+'.json'),
     path.join(ctx.base,'site','data','publication-intents',s.metadata.date+'.json'),
     path.join(ctx.base,'site','data','lesson-publication-intents',s.metadata.date+'.json'),
+    path.join(ctx.base,stem+'.intent.json'),
+    path.join(ctx.base,'review_docs',stem+'.lesson-publication-intent.json'),
     path.join(ctx.metadataDir,s.metadata.date+'.intent.json'),
     path.join(ctx.metadataDir,s.metadata.date+'.publication-intent.json')
   ];
