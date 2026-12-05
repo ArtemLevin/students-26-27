@@ -12,3 +12,6 @@ await import('./lesson-20261128.browser.mjs');
 
 // Historical Heatmap deep links must select the correct lesson sections.
 await import('./july-evidence-anchors.browser.mjs');
+
+// Restored August evidence anchors for Timofey and Sofia.
+await import('./august-evidence-anchors.browser.mjs');
