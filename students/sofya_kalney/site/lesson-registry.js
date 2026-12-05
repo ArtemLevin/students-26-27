@@ -79,6 +79,20 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Пересечение решений системы",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_1_5",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Уравнения: проверка и запись",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_2_2",
+      "evidenceAnchor": "quadratic",
+      "relation": "touched",
+      "label": "Квадратные неравенства: граничные точки",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -143,6 +157,13 @@ export const LESSONS=[
       "evidenceAnchor": "division",
       "relation": "touched",
       "label": "Дополнительные построения в окружности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_3_1",
+      "evidenceAnchor": "properties",
+      "relation": "touched",
+      "label": "Равнобедренные треугольники: основное свойство",
       "practiceDisposition": "manual"
     }
   ],
@@ -231,6 +252,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Биссектрисы в равнобедренной трапеции",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_4_4",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Совместная работа: проверка смысла",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -281,6 +309,13 @@ export const LESSONS=[
       "evidenceAnchor": "example-midline",
       "relation": "practiced",
       "label": "Отношения площадей в сложной задаче",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_1_4",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Треугольники: отношения площадей",
       "practiceDisposition": "manual"
     }
   ],
@@ -360,6 +395,20 @@ export const LESSONS=[
       "evidenceAnchor": "diagonals",
       "relation": "touched",
       "label": "Площади через диагонали четырёхугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_8_2_3",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Квадратные корни: вычисление значения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_3_4",
+      "evidenceAnchor": "river",
+      "relation": "touched",
+      "label": "Движение по воде: проверка смысла",
       "practiceDisposition": "manual"
     }
   ],
@@ -535,6 +584,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Пересечение гиперболы с прямой y = kx",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_2",
+      "evidenceAnchor": "discontinuity",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: область определения",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -685,6 +741,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Последовательность геометрического доказательства",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_3_4",
+      "evidenceAnchor": "river",
+      "relation": "touched",
+      "label": "Движение по воде: проверка смысла",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_3",
+      "evidenceAnchor": "graphs",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: особые точки",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -758,159 +828,180 @@ export const LESSONS=[
     }
   },
     {
-    "date": "2026-10-11",
-    "ktpRefs": [],
-    "href": "11.10.26.html",
-    "title": "Графики, неравенства и геометрические доказательства",
-    "navTitle": "Графики, неравенства и геометрические доказательства",
-    "navSubtitle": "Графики с модулем, выколотые точки, неравенства, смеси и доказательства в геометрии. Математика ОГЭ, София Кальней, 11 октября 2026.",
-    "summary": "Графики с модулем, выколотые точки, неравенства, смеси и доказательства в геометрии. Математика ОГЭ, София Кальней, 11 октября 2026.",
-    "topics": [
-      "Модуль и преобразования графиков",
-      "ОДЗ и выколотые точки",
-      "Прямая y = kx и параметр",
-      "Метод интервалов",
-      "Смеси и концентрации",
-      "Биссектрисы трапеции",
-      "Высоты и подобие"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "oge_22_3_1",
-        "evidenceAnchor": "graphs",
-        "relation": "practiced",
-        "label": "Преобразование графика с модулем",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "oge_22_3_3",
-        "evidenceAnchor": "holes",
-        "relation": "practiced",
-        "label": "ОДЗ и выколотые точки после сокращения",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "oge_22_3_5",
-        "evidenceAnchor": "lines",
-        "relation": "touched",
-        "label": "Прямая с параметром и число пересечений",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "oge_13_2_3",
-        "evidenceAnchor": "inequality",
-        "relation": "practiced",
-        "label": "Метод интервалов для рационального неравенства",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "oge_21_1_2",
-        "evidenceAnchor": "mixtures",
-        "relation": "practiced",
-        "label": "Таблицы масс и концентраций",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "oge_21_1_3",
-        "evidenceAnchor": "mixtures",
-        "relation": "touched",
-        "label": "Система уравнений для двух способов смешивания",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "oge_17_4_1",
-        "evidenceAnchor": "trapezoid",
-        "relation": "practiced",
-        "label": "Сумма углов трапеции и биссектрисы",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "oge_24_2_2",
-        "evidenceAnchor": "altitudes",
-        "relation": "practiced",
-        "label": "Признак подобия треугольников",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "oge_16_4_1",
-        "evidenceAnchor": "altitudes",
-        "relation": "touched",
-        "label": "Вписанные углы и окружность с диаметром",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "11.10.26.html",
-      "pdf": "../pdf_docs/11.10.26.pdf",
-      "tex": "../tex_docs/11.10.26.tex",
-      "lab": "11.10.26-lab.html"
+  "date": "2026-10-11",
+  "ktpRefs": [],
+  "href": "11.10.26.html",
+  "title": "Графики, неравенства и геометрические доказательства",
+  "navTitle": "Графики, неравенства и геометрические доказательства",
+  "navSubtitle": "Графики с модулем, выколотые точки, неравенства, смеси и доказательства в геометрии. Математика ОГЭ, София Кальней, 11 октября 2026.",
+  "summary": "Графики с модулем, выколотые точки, неравенства, смеси и доказательства в геометрии. Математика ОГЭ, София Кальней, 11 октября 2026.",
+  "topics": [
+    "Модуль и преобразования графиков",
+    "ОДЗ и выколотые точки",
+    "Прямая y = kx и параметр",
+    "Метод интервалов",
+    "Смеси и концентрации",
+    "Биссектрисы трапеции",
+    "Высоты и подобие"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_22_3_1",
+      "evidenceAnchor": "graphs",
+      "relation": "practiced",
+      "label": "Преобразование графика с модулем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_3",
+      "evidenceAnchor": "holes",
+      "relation": "practiced",
+      "label": "ОДЗ и выколотые точки после сокращения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_5",
+      "evidenceAnchor": "lines",
+      "relation": "touched",
+      "label": "Прямая с параметром и число пересечений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_2_3",
+      "evidenceAnchor": "inequality",
+      "relation": "practiced",
+      "label": "Метод интервалов для рационального неравенства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_1_2",
+      "evidenceAnchor": "mixtures",
+      "relation": "practiced",
+      "label": "Таблицы масс и концентраций",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_1_3",
+      "evidenceAnchor": "mixtures",
+      "relation": "touched",
+      "label": "Система уравнений для двух способов смешивания",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_17_4_1",
+      "evidenceAnchor": "trapezoid",
+      "relation": "practiced",
+      "label": "Сумма углов трапеции и биссектрисы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_2_2",
+      "evidenceAnchor": "altitudes",
+      "relation": "practiced",
+      "label": "Признак подобия треугольников",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_4_1",
+      "evidenceAnchor": "altitudes",
+      "relation": "touched",
+      "label": "Вписанные углы и окружность с диаметром",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_11_4_2",
+      "evidenceAnchor": "graphs",
+      "relation": "touched",
+      "label": "Функции с модулем: преобразование графика",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_2",
+      "evidenceAnchor": "holes",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: область определения",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "11.10.26.html",
+    "pdf": "../pdf_docs/11.10.26.pdf",
+    "tex": "../tex_docs/11.10.26.tex",
+    "lab": "11.10.26-lab.html"
+  }
+},
   {
-    "date": "2026-10-09",
-    "ktpRefs": [],
-    "href": "09.10.26.html",
-    "title": "Высоты, касательные и отношения отрезков",
-    "navTitle": "Высоты, касательные и отношения отрезков",
-    "navSubtitle": "Высоты и площади, касательные к окружности, теорема Фалеса и отношения отрезков. Геометрия ОГЭ, занятие Софии Кальней 09.10.2026.",
-    "summary": "Высоты и площади, касательные к окружности, теорема Фалеса и отношения отрезков. Геометрия ОГЭ, занятие Софии Кальней 09.10.2026.",
-    "topics": [
-      "Высоты и площади",
-      "Формула Герона",
-      "Касательные к окружности",
-      "Теорема Фалеса",
-      "Отношения отрезков и подобие"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "oge_23_2_1",
-        "evidenceAnchor": "areas",
-        "relation": "touched",
-        "label": "Анализ чертежа и достроение треугольников",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "oge_25_1_4",
-        "evidenceAnchor": "areas",
-        "relation": "practiced",
-        "label": "Разложение площади на сумму площадей",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "oge_23_2_3",
-        "evidenceAnchor": "isosceles",
-        "relation": "practiced",
-        "label": "Две записи площади и прямоугольный треугольник",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "oge_16_2_3",
-        "evidenceAnchor": "tangents",
-        "relation": "practiced",
-        "label": "Расстояние между точками касания",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "oge_24_2_2",
-        "evidenceAnchor": "tangents",
-        "relation": "touched",
-        "label": "Доказательство перпендикулярности AO и BC",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "oge_25_1_5",
-        "evidenceAnchor": "thales",
-        "relation": "practiced",
-        "label": "Пропорциональные отрезки на медиане",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "09.10.26.html",
-      "pdf": "../pdf_docs/09.10.26.pdf",
-      "tex": "../tex_docs/09.10.26.tex"
+  "date": "2026-10-09",
+  "ktpRefs": [],
+  "href": "09.10.26.html",
+  "title": "Высоты, касательные и отношения отрезков",
+  "navTitle": "Высоты, касательные и отношения отрезков",
+  "navSubtitle": "Высоты и площади, касательные к окружности, теорема Фалеса и отношения отрезков. Геометрия ОГЭ, занятие Софии Кальней 09.10.2026.",
+  "summary": "Высоты и площади, касательные к окружности, теорема Фалеса и отношения отрезков. Геометрия ОГЭ, занятие Софии Кальней 09.10.2026.",
+  "topics": [
+    "Высоты и площади",
+    "Формула Герона",
+    "Касательные к окружности",
+    "Теорема Фалеса",
+    "Отношения отрезков и подобие"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_23_2_1",
+      "evidenceAnchor": "areas",
+      "relation": "touched",
+      "label": "Анализ чертежа и достроение треугольников",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_1_4",
+      "evidenceAnchor": "areas",
+      "relation": "practiced",
+      "label": "Разложение площади на сумму площадей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_2_3",
+      "evidenceAnchor": "isosceles",
+      "relation": "practiced",
+      "label": "Две записи площади и прямоугольный треугольник",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_2_3",
+      "evidenceAnchor": "tangents",
+      "relation": "practiced",
+      "label": "Расстояние между точками касания",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_2_2",
+      "evidenceAnchor": "tangents",
+      "relation": "touched",
+      "label": "Доказательство перпендикулярности AO и BC",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_1_5",
+      "evidenceAnchor": "thales",
+      "relation": "practiced",
+      "label": "Пропорциональные отрезки на медиане",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_3_3",
+      "evidenceAnchor": "isosceles",
+      "relation": "touched",
+      "label": "Равнобедренные треугольники: длины и отношения",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "09.10.26.html",
+    "pdf": "../pdf_docs/09.10.26.pdf",
+    "tex": "../tex_docs/09.10.26.tex"
+  }
+},
   {
   "date": "2026-10-04",
   "ktpRefs": [],
@@ -3053,6 +3144,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Треугольники: контроль ответа · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_16_4_1",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Описанная окружность: углы и дуги",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -3199,6 +3297,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Кусочно заданные функции: построение основы · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_20_3_3",
+      "evidenceAnchor": "systems",
+      "relation": "touched",
+      "label": "Системы уравнений: равносильные преобразования",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -3258,6 +3363,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Гиперболы: пересечение с прямой · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_3_2",
+      "evidenceAnchor": "fraction",
+      "relation": "touched",
+      "label": "Кусочно заданные функции: область определения",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -3303,6 +3415,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Параболы: особые точки · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_22_1_4",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Параболы: свойства",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
