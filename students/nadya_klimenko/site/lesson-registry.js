@@ -61,6 +61,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Контроль единиц измерения и смысла ответа",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo3_14",
+      "evidenceAnchor": "circumference",
+      "relation": "touched",
+      "label": "Вычисление длины окружности по радиусу или диаметру и обратные задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo3_15",
+      "evidenceAnchor": "area",
+      "relation": "touched",
+      "label": "Вычисление площади круга по радиусу или диаметру",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {

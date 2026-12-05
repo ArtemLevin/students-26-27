@@ -69,6 +69,13 @@ export const LESSONS=[
       "competencyId": "dynamics_14",
       "evidenceAnchor": "rotation",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "exam_06",
+      "evidenceAnchor": "check",
+      "relation": "touched",
+      "label": "Знаки проекций физических величин",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -137,6 +144,20 @@ export const LESSONS=[
       "competencyId": "statics_08",
       "evidenceAnchor": "buoyancy",
       "relation": "touched"
+    },
+    {
+      "competencyId": "exam_06",
+      "evidenceAnchor": "newton",
+      "relation": "touched",
+      "label": "Знаки проекций физических величин",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_01",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Перевод величин в единицы СИ",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {

@@ -582,6 +582,20 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Вынесение общего множителя",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_monotonicity",
+      "evidenceAnchor": "energy",
+      "relation": "touched",
+      "label": "Возрастание и убывание",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_extrema",
+      "evidenceAnchor": "energy",
+      "relation": "touched",
+      "label": "Точки экстремума",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -635,13 +649,27 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Преобразования степеней",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_intervals",
+      "evidenceAnchor": "methods",
+      "relation": "touched",
+      "label": "Метод интервалов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_equivalence",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Равносильные переходы",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
     "html": "26.10.26.html",
-    "lab": "26.10.26-lab.html",
     "pdf": "../pdf_docs/26.10.26.pdf",
-    "tex": "../tex_docs/26.10.26.tex"
+    "tex": "../tex_docs/26.10.26.tex",
+    "lab": "26.10.26-lab.html"
   }
 },
 {
@@ -701,6 +729,13 @@ export const LESSONS=[
       "evidenceAnchor": "practice",
       "relation": "touched",
       "label": "Сравнение методов решения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_reduction",
+      "evidenceAnchor": "recognize",
+      "relation": "touched",
+      "label": "Формулы приведения",
       "practiceDisposition": "manual"
     }
   ],
@@ -776,6 +811,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Основания логарифмов с радикалами",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_equal_reduction",
+      "evidenceAnchor": "finance",
+      "relation": "touched",
+      "label": "Равные уменьшения долга",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_double_angle",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Формулы двойного угла",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -843,6 +892,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Контроль деления на косинус",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_equal_reduction",
+      "evidenceAnchor": "finance",
+      "relation": "touched",
+      "label": "Равные уменьшения долга",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_payment_sum",
+      "evidenceAnchor": "formula",
+      "relation": "touched",
+      "label": "Сумма выплат и переплата",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -903,12 +966,26 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Квадратичная модель движения",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_trig_log",
+      "evidenceAnchor": "log",
+      "relation": "touched",
+      "label": "Тригонометрия и логарифмы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_sum_difference",
+      "evidenceAnchor": "log",
+      "relation": "touched",
+      "label": "Формулы суммы и разности",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
     "html": "14.10.26.html",
     "lab": "14.10.26-lab.html",
-      "tex": "../tex_docs/14.10.26.tex"
+    "tex": "../tex_docs/14.10.26.tex"
   }
 },
   {
@@ -2356,6 +2433,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Координатная планиметрия · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t1_medians",
+      "evidenceAnchor": "median",
+      "relation": "touched",
+      "label": "Медианы, биссектрисы и высоты",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -2662,6 +2746,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Формулы двойного угла · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_integer_power",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Степень с целым показателем",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -2853,6 +2944,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Корень степени n · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t9_units",
+      "evidenceAnchor": "texts",
+      "relation": "touched",
+      "label": "Согласование единиц",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -2905,6 +3003,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Дроби, проценты, рациональные числа · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "rate",
+      "relation": "touched",
+      "label": "Линейные, квадратные и кубические",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t9_rounding",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Округление по смыслу",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -2964,6 +3076,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Дроби, проценты, рациональные числа · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t10_progression",
+      "evidenceAnchor": "operations",
+      "relation": "touched",
+      "label": "Прогрессии",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_nth_root",
+      "evidenceAnchor": "compound",
+      "relation": "touched",
+      "label": "Корень степени n",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {

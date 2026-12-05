@@ -11,12 +11,20 @@ test('all lessons: deduplicate without promoting mastery',()=>{
  const snapshot=records.filter(x=>x.date<='2026-11-27');
  const result=coverage(snapshot);
  assert.deepEqual(Array.from(result.recent,x=>x.date),['2026-11-27','2026-11-25','2026-11-20','2026-11-16']);
- assert.equal(result.byId.size,25);
- assert.equal([...result.byId.values()].filter(x=>x.relation==='practiced').length,21);
- assert.equal([...result.byId.values()].filter(x=>x.relation==='touched').length,4);
+ // Historical evidence can expand coverage but must preserve every original relation.
+ const baseline={"dynamics_03":"practiced","dynamics_05":"practiced","dynamics_08":"practiced","dynamics_09":"practiced","dynamics_11":"practiced","dynamics_12":"practiced","dynamics_06":"practiced","statics_08":"touched","kinematics_15":"practiced","kinematics_16":"practiced","kinematics_17":"practiced","dynamics_04":"touched","dynamics_14":"touched","dynamics_15":"practiced","kinematics_03":"practiced","kinematics_08":"practiced","kinematics_09":"practiced","kinematics_12":"practiced","energy_03":"touched","energy_11":"practiced","kinematics_02":"practiced","kinematics_04":"practiced","kinematics_05":"practiced","kinematics_10":"practiced","kinematics_14":"practiced"};
+ const rank={touched:1,practiced:2,assessed:3};
+ const expected=new Map();
+ for(const row of snapshot)for(const o of row.outcomes){
+  if(!rank[o.relation]||!o.competencyId||!o.evidenceAnchor)continue;
+  if(!expected.has(o.competencyId)||rank[o.relation]>rank[expected.get(o.competencyId)])expected.set(o.competencyId,o.relation);
+ }
+ assert.deepEqual([...result.byId].map(([id,v])=>[id,v.relation]).sort(),[...expected].sort());
+ for(const [id,relation] of Object.entries(baseline))assert.ok(rank[result.byId.get(id)?.relation]>=rank[relation],id);
  assert.equal(result.byId.get('dynamics_12').entries.length,2);
  assert.equal(result.byId.get('dynamics_06').entries.length,2);
- assert.equal(result.newIds.size,6);
+ const earlier=new Set(snapshot.filter(x=>x.date<'2026-11-27').flatMap(x=>x.outcomes.filter(o=>rank[o.relation]&&o.competencyId&&o.evidenceAnchor).map(o=>o.competencyId)));
+ assert.deepEqual([...result.newIds].sort(),[...expected.keys()].filter(id=>!earlier.has(id)).sort());
  assert.equal(result.byId.has('kinematics_02'),true);
  for(const entry of [...result.byId.values()].flatMap(x=>x.entries)){
   const source=fs.readFileSync(new URL('../'+entry.href,import.meta.url),'utf8');

@@ -60,64 +60,78 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-10-20",
-    "ktpRefs": [],
-    "href": "20.10.26.html",
-    "title": "Уравнения: увидеть замену",
-    "navTitle": "Уравнения: увидеть замену",
-    "navSubtitle": "София Хоменко: замена переменной в уравнениях четвёртой степени, ОДЗ, дробные уравнения, общий знаменатель и разность кубов. Занятие 20 октября 2026 года.",
-    "summary": "София Хоменко: замена переменной в уравнениях четвёртой степени, ОДЗ, дробные уравнения, общий знаменатель и разность кубов. Занятие 20 октября 2026 года.",
-    "topics": [
-      "замена переменной в уравнениях четвёртой степени",
-      "обратная замена",
-      "ограничения новой переменной",
-      "ОДЗ радикалов и рациональных выражений",
-      "общий знаменатель алгебраических дробей",
-      "разность кубов"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "oge_08_11",
-        "evidenceAnchor": "substitution",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "oge_09_07",
-        "evidenceAnchor": "substitution",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_09_08",
-        "evidenceAnchor": "substitution",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_08_10",
-        "evidenceAnchor": "denominators",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_09_10",
-        "evidenceAnchor": "denominators",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_09_11",
-        "evidenceAnchor": "fraction-substitution",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_09_12",
-        "evidenceAnchor": "domain",
-        "relation": "practiced"
-      }
-    ],
-    "materials": {
-      "html": "20.10.26.html",
-      "pdf": "../pdf_docs/20.10.26.pdf",
-      "tex": "../tex_docs/20.10.26.tex"
+  "date": "2026-10-20",
+  "ktpRefs": [],
+  "href": "20.10.26.html",
+  "title": "Уравнения: увидеть замену",
+  "navTitle": "Уравнения: увидеть замену",
+  "navSubtitle": "София Хоменко: замена переменной в уравнениях четвёртой степени, ОДЗ, дробные уравнения, общий знаменатель и разность кубов. Занятие 20 октября 2026 года.",
+  "summary": "София Хоменко: замена переменной в уравнениях четвёртой степени, ОДЗ, дробные уравнения, общий знаменатель и разность кубов. Занятие 20 октября 2026 года.",
+  "topics": [
+    "замена переменной в уравнениях четвёртой степени",
+    "обратная замена",
+    "ограничения новой переменной",
+    "ОДЗ радикалов и рациональных выражений",
+    "общий знаменатель алгебраических дробей",
+    "разность кубов"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_08_11",
+      "evidenceAnchor": "substitution",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_09_07",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_09_08",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_08_10",
+      "evidenceAnchor": "denominators",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_09_10",
+      "evidenceAnchor": "denominators",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_09_11",
+      "evidenceAnchor": "fraction-substitution",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_09_12",
+      "evidenceAnchor": "domain",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_05",
+      "evidenceAnchor": "substitution",
+      "relation": "touched",
+      "label": "Применить замену переменной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_06",
+      "evidenceAnchor": "substitution",
+      "relation": "touched",
+      "label": "Решить биквадратное уравнение",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "20.10.26.html",
+    "pdf": "../pdf_docs/20.10.26.pdf",
+    "tex": "../tex_docs/20.10.26.tex"
+  }
+},
   {
     "date": "2026-10-13",
     "ktpRefs": [],
@@ -178,80 +192,95 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-10-06",
-    "ktpRefs": [],
-    "href": "06.10.26.html",
-    "title": "Задачи про террасы",
-    "navTitle": "Задачи про террасы",
-    "navSubtitle": "София Хоменко: задачи ОГЭ про террасы — теорема Пифагора, уклон в процентах, площади до и после террасирования, процентное уменьшение и расчёт массы урожая.",
-    "summary": "София Хоменко: задачи ОГЭ про террасы — теорема Пифагора, уклон в процентах, площади до и после террасирования, процентное уменьшение и расчёт массы урожая.",
-    "topics": [
-      "теорема Пифагора",
-      "извлечение квадратного корня",
-      "уклон в процентах",
-      "площади террас",
-      "процентное уменьшение",
-      "проценты и масса"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "oge_03_08",
-        "evidenceAnchor": "geometry",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_07_05",
-        "evidenceAnchor": "square-root",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_15_07",
-        "evidenceAnchor": "slope",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_17_11",
-        "evidenceAnchor": "areas",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_04_03",
-        "evidenceAnchor": "percent-change",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_12_05",
-        "evidenceAnchor": "percent-change",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_04_12",
-        "evidenceAnchor": "harvest",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_12_11",
-        "evidenceAnchor": "harvest",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "oge_12_13",
-        "evidenceAnchor": "slope",
-        "relation": "practiced"
-      }
-    ],
-    "materials": {
-      "html": "06.10.26.html",
-      "pdf": "../pdf_docs/06.10.26.pdf",
-      "tex": "../tex_docs/06.10.26.tex"
+  "date": "2026-10-06",
+  "ktpRefs": [],
+  "href": "06.10.26.html",
+  "title": "Задачи про террасы",
+  "navTitle": "Задачи про террасы",
+  "navSubtitle": "София Хоменко: задачи ОГЭ про террасы — теорема Пифагора, уклон в процентах, площади до и после террасирования, процентное уменьшение и расчёт массы урожая.",
+  "summary": "София Хоменко: задачи ОГЭ про террасы — теорема Пифагора, уклон в процентах, площади до и после террасирования, процентное уменьшение и расчёт массы урожая.",
+  "topics": [
+    "теорема Пифагора",
+    "извлечение квадратного корня",
+    "уклон в процентах",
+    "площади террас",
+    "процентное уменьшение",
+    "проценты и масса"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_03_08",
+      "evidenceAnchor": "geometry",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_07_05",
+      "evidenceAnchor": "square-root",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_15_07",
+      "evidenceAnchor": "slope",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_17_11",
+      "evidenceAnchor": "areas",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_04_03",
+      "evidenceAnchor": "percent-change",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_12_05",
+      "evidenceAnchor": "percent-change",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_04_12",
+      "evidenceAnchor": "harvest",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_12_11",
+      "evidenceAnchor": "harvest",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_12_13",
+      "evidenceAnchor": "slope",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_04_10",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Использовать Пифагора для неизвестного размера",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_12_09",
+      "evidenceAnchor": "areas",
+      "relation": "touched",
+      "label": "Использовать формулы площади",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "06.10.26.html",
+    "pdf": "../pdf_docs/06.10.26.pdf",
+    "tex": "../tex_docs/06.10.26.tex"
+  }
+},
   {
   "date": "2026-09-29",
   "ktpRefs": [],
   "href": "29.09.26.html",
   "title": "Шины, проценты и интервалы",
   "navTitle": "Шины, проценты и интервалы",
+  "navSubtitle": "София Хоменко: маркировка автомобильных шин, диаметр колеса, проценты, пробег и повторение метода интервалов для ОГЭ.",
   "summary": "София Хоменко: маркировка автомобильных шин, диаметр колеса, проценты, пробег и повторение метода интервалов для ОГЭ.",
   "topics": [],
   "outcomes": [
@@ -317,6 +346,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Учесть включение и исключение корней · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_04_13",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Округлить ответ в требуемую сторону",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -525,6 +561,7 @@ export const LESSONS=[
   "href": "08.09.26.html",
   "title": "Дроби, числовая прямая и сравнение чисел",
   "navTitle": "Дроби, числовая прямая и сравнение чисел",
+  "navSubtitle": "Интерактивное занятие Софии Хоменко: дроби, числовая прямая и сравнение чисел. 08.09.26.",
   "summary": "Интерактивное занятие Софии Хоменко: дроби, числовая прямая и сравнение чисел. 08.09.26.",
   "topics": [],
   "outcomes": [
@@ -590,6 +627,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Расположить числа в порядке возрастания · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "oge_06_13",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Рациональный выбор способа вычисления",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {

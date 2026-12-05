@@ -38,7 +38,14 @@ test('all v2 cabinets use valid canonical catalogs and cumulative coverage witho
    for(const id of result.byId.keys())assert.ok(catalog.ids.has(id),entry.name);
    if(entry.name==='sofya_luzianina'){
      const atDate=cumulativeCoverage(lessons.filter(l=>l.date<='2026-11-27'),{knownIds:catalog.ids,includeLegacy:true});
-     assert.equal(atDate.byId.size,25);assert.equal(atDate.newIds.size,6);
+     // Preserve the published baseline; reviewed historical evidence may extend it.
+     const baseline=["dynamics_03","dynamics_04","dynamics_05","dynamics_06","dynamics_08","dynamics_09","dynamics_11","dynamics_12","dynamics_14","dynamics_15","energy_03","energy_11","kinematics_02","kinematics_03","kinematics_04","kinematics_05","kinematics_08","kinematics_09","kinematics_10","kinematics_12","kinematics_14","kinematics_15","kinematics_16","kinematics_17","statics_08"];
+     for(const id of baseline)assert.ok(atDate.byId.has(id),'Missing historical coverage '+id);
+     const through=lessons.filter(l=>l.date<='2026-11-27');
+     const idsFor=records=>new Set(records.flatMap(l=>l.outcomes.filter(o=>catalog.ids.has(o.competencyId)&&typeof o.evidenceAnchor==='string'&&['touched','practiced','assessed'].includes(o.relation)).map(o=>o.competencyId)));
+     const expected=idsFor(through),earlier=idsFor(through.filter(l=>l.date<'2026-11-27'));
+     assert.deepEqual([...atDate.byId.keys()].sort(),[...expected].sort());
+     assert.deepEqual([...atDate.newIds].sort(),[...expected].filter(id=>!earlier.has(id)).sort());
    }
  }
 });
