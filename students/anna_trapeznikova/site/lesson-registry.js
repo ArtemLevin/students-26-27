@@ -837,6 +837,13 @@ export const LESSONS=[
       "competencyId": "systems_models_08",
       "evidenceAnchor": "gauss",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "sets_logic_03",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Находить объединение множеств",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -970,6 +977,41 @@ export const LESSONS=[
       "competencyId": "sets_logic_04",
       "evidenceAnchor": "substitution",
       "relation": "touched"
+    },
+    {
+      "competencyId": "polynomials_04",
+      "evidenceAnchor": "horner",
+      "relation": "touched",
+      "label": "Находить частное и остаток при делении многочленов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_05",
+      "evidenceAnchor": "horner",
+      "relation": "touched",
+      "label": "Применять теорему Безу",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_11",
+      "evidenceAnchor": "horner",
+      "relation": "touched",
+      "label": "Исследовать целые корни многочлена с целыми коэффициентами",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_14",
+      "evidenceAnchor": "substitution",
+      "relation": "touched",
+      "label": "Приводить рациональные выражения к общему знаменателю",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "rational_equations_09",
+      "evidenceAnchor": "substitution",
+      "relation": "touched",
+      "label": "Решать квадратное неравенство",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
