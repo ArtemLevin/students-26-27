@@ -936,6 +936,27 @@ export const LESSONS=[
       "competencyId": "word_16",
       "evidenceAnchor": "work",
       "relation": "touched"
+    },
+    {
+      "competencyId": "div_21",
+      "evidenceAnchor": "shares",
+      "relation": "touched",
+      "label": "Наименьшее общее кратное (НОК)",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "frac_base_12",
+      "evidenceAnchor": "minutes",
+      "relation": "touched",
+      "label": "Приведение дроби к новому знаменателю",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "frac_ops_14",
+      "evidenceAnchor": "minutes",
+      "relation": "touched",
+      "label": "Нахождение части от целого",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -946,78 +967,94 @@ export const LESSONS=[
   }
 },
 {
-    "date": "2026-10-06",
-    "ktpRefs": [],
-    "href": "06.10.26.html",
-    "title": "Приведение дробей к общему знаменателю",
-    "navTitle": "Общий знаменатель",
-    "summary": "Занятие Ксении Васильченко: приведение дробей к общему знаменателю через НОК, сложение, сравнение и упорядочивание дробей.",
-    "topics": [
-      "Общий знаменатель",
-      "НОК знаменателей",
-      "Сложение дробей",
-      "Сравнение дробей",
-      "Упорядочивание дробей"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "div_19",
-        "evidenceAnchor": "lcm",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "div_21",
-        "evidenceAnchor": "lcm",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "frac_base_09",
-        "evidenceAnchor": "equivalent",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "frac_base_10",
-        "evidenceAnchor": "equivalent",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "frac_base_12",
-        "evidenceAnchor": "multipliers",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "frac_ops_03",
-        "evidenceAnchor": "addition",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "frac_base_13",
-        "evidenceAnchor": "comparison",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "frac_base_15",
-        "evidenceAnchor": "comparison",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "frac_base_16",
-        "evidenceAnchor": "comparison",
-        "relation": "practiced"
-      }
-    ],
-    "materials": {
-      "html": "06.10.26.html",
-      "pdf": "../pdf_docs/06.10.26.pdf",
-      "tex": "../tex_docs/06.10.26.tex"
+  "date": "2026-10-06",
+  "ktpRefs": [],
+  "href": "06.10.26.html",
+  "title": "Приведение дробей к общему знаменателю",
+  "navTitle": "Общий знаменатель",
+  "navSubtitle": "Занятие Ксении Васильченко: приведение дробей к общему знаменателю через НОК, сложение, сравнение и упорядочивание дробей.",
+  "summary": "Занятие Ксении Васильченко: приведение дробей к общему знаменателю через НОК, сложение, сравнение и упорядочивание дробей.",
+  "topics": [
+    "Общий знаменатель",
+    "НОК знаменателей",
+    "Сложение дробей",
+    "Сравнение дробей",
+    "Упорядочивание дробей"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "div_19",
+      "evidenceAnchor": "lcm",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "div_21",
+      "evidenceAnchor": "lcm",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_base_09",
+      "evidenceAnchor": "equivalent",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_base_10",
+      "evidenceAnchor": "equivalent",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_base_12",
+      "evidenceAnchor": "multipliers",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_03",
+      "evidenceAnchor": "addition",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_base_13",
+      "evidenceAnchor": "comparison",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_base_15",
+      "evidenceAnchor": "comparison",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_base_16",
+      "evidenceAnchor": "comparison",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_base_11",
+      "evidenceAnchor": "mistakes",
+      "relation": "touched",
+      "label": "Сокращение дробей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "frac_ops_04",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Вычитание дробей с разными знаменателями",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "06.10.26.html",
+    "pdf": "../pdf_docs/06.10.26.pdf",
+    "tex": "../tex_docs/06.10.26.tex"
+  }
+},
   {
   "date": "2026-09-29",
   "ktpRefs": [],
   "href": "29.09.26.html",
   "title": "Общий знаменатель",
   "navTitle": "Общий знаменатель",
+  "navSubtitle": "Интерактивное занятие Ксении Васильченко: сокращение дробей, приведение к общему знаменателю и перевод обыкновенной дроби в конечную десятичную.",
   "summary": "Интерактивное занятие Ксении Васильченко: сокращение дробей, приведение к общему знаменателю и перевод обыкновенной дроби в конечную десятичную.",
   "topics": [],
   "outcomes": [
@@ -1069,6 +1106,27 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Перевод обыкновенной дроби в конечную десятичную · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_19",
+      "evidenceAnchor": "reduce",
+      "relation": "touched",
+      "label": "Разложение на простые множители",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "div_20",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Наибольший общий делитель (НОД)",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "frac_ops_12",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Действия со смешанными числами через неправильные дроби",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1083,6 +1141,7 @@ export const LESSONS=[
   "href": "24.09.26.html",
   "title": "НОД и НОК",
   "navTitle": "НОД и НОК",
+  "navSubtitle": "Интерактивное занятие Ксении Васильченко: НОД и НОК, разложение на простые множители и выбор метода в текстовых задачах.",
   "summary": "Интерактивное занятие Ксении Васильченко: НОД и НОК, разложение на простые множители и выбор метода в текстовых задачах.",
   "topics": [],
   "outcomes": [
@@ -1134,6 +1193,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Нахождение неизвестного делителя · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_19",
+      "evidenceAnchor": "compute",
+      "relation": "touched",
+      "label": "Разложение на простые множители",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_09",
+      "evidenceAnchor": "warmup",
+      "relation": "touched",
+      "label": "Проверка найденного неизвестного подстановкой",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1148,6 +1221,7 @@ export const LESSONS=[
   "href": "22.09.26.html",
   "title": "НОД в задачах и составные уравнения",
   "navTitle": "НОД в задачах и составные уравнения",
+  "navSubtitle": "Занятие Ксении Васильченко: вычисления с дробями, смысл НОД в текстовых задачах и составные уравнения.",
   "summary": "Занятие Ксении Васильченко: вычисления с дробями, смысл НОД в текстовых задачах и составные уравнения.",
   "topics": [],
   "outcomes": [
@@ -1206,6 +1280,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Проверка найденного неизвестного подстановкой · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_19",
+      "evidenceAnchor": "gcd",
+      "relation": "touched",
+      "label": "Разложение на простые множители",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_08",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Нахождение неизвестного делителя",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1220,6 +1308,7 @@ export const LESSONS=[
   "href": "17.09.26.html",
   "title": "Признаки делимости, простые множители и НОД",
   "navTitle": "Признаки делимости, простые множители и НОД",
+  "navSubtitle": "Интерактивное занятие Ксении Васильченко: признаки делимости, простые множители и наибольший общий делитель.",
   "summary": "Интерактивное занятие Ксении Васильченко: признаки делимости, простые множители и наибольший общий делитель.",
   "topics": [],
   "outcomes": [
@@ -1285,6 +1374,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Действия со смешанными числами через неправильные дроби · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "div_12",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Комбинирование признаков делимости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "frac_base_11",
+      "evidenceAnchor": "gcd",
+      "relation": "touched",
+      "label": "Сокращение дробей",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1300,6 +1403,7 @@ export const LESSONS=[
   "href": "15.09.26.html",
   "title": "Дроби, среднее арифметическое, уравнения и средняя скорость",
   "navTitle": "Дроби, среднее арифметическое, уравнения и средняя скорость",
+  "navSubtitle": "Интерактивное занятие Ксении Васильченко: дроби, среднее арифметическое, простейшие уравнения и средняя скорость.",
   "summary": "Интерактивное занятие Ксении Васильченко: дроби, среднее арифметическое, простейшие уравнения и средняя скорость.",
   "topics": [],
   "outcomes": [
@@ -1365,6 +1469,27 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Единицы времени и переход между ними · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "dec_12",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Умножение десятичных дробей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "arith_16",
+      "evidenceAnchor": "mean",
+      "relation": "touched",
+      "label": "Удобная группировка слагаемых и множителей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "frac_base_11",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Сокращение дробей",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1380,6 +1505,7 @@ export const LESSONS=[
   "href": "10.09.26.html",
   "title": "Десятичные и обыкновенные дроби",
   "navTitle": "Десятичные и обыкновенные дроби",
+  "navSubtitle": "Интерактивное занятие Ксении Васильченко: десятичные и обыкновенные дроби, действия, смешанные числа, сокращение и разложение на простые множители.",
   "summary": "Интерактивное занятие Ксении Васильченко: десятичные и обыкновенные дроби, действия, смешанные числа, сокращение и разложение на простые множители.",
   "topics": [],
   "outcomes": [
@@ -1452,6 +1578,27 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Разложение на простые множители · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "dec_08",
+      "evidenceAnchor": "decimals",
+      "relation": "touched",
+      "label": "Приписывание и удаление нулей справа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "frac_ops_11",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Деление обыкновенных дробей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "frac_ops_04",
+      "evidenceAnchor": "practice",
+      "relation": "touched",
+      "label": "Вычитание дробей с разными знаменателями",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -1466,6 +1613,7 @@ export const LESSONS=[
   "href": "08.09.26.html",
   "title": "Десятичные дроби, среднее арифметическое и простейшие уравнения",
   "navTitle": "Десятичные дроби, среднее арифметическое и простейшие уравнения",
+  "navSubtitle": "Интерактивное занятие Ксении Васильченко: десятичные дроби, среднее арифметическое и простейшие уравнения.",
   "summary": "Интерактивное занятие Ксении Васильченко: десятичные дроби, среднее арифметическое и простейшие уравнения.",
   "topics": [],
   "outcomes": [
@@ -1552,6 +1700,27 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Проверка найденного неизвестного подстановкой · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "arith_06",
+      "evidenceAnchor": "start",
+      "relation": "touched",
+      "label": "Проверка вычитания сложением",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_03",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Нахождение неизвестного слагаемого",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_17",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Составное уравнение с выражением в числителе или знаменателе",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
