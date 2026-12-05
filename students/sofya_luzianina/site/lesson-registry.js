@@ -221,6 +221,13 @@ export const LESSONS=[
       "competencyId": "dynamics_15",
       "evidenceAnchor": "orbit",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "exam_05",
+      "evidenceAnchor": "orbit",
+      "relation": "touched",
+      "label": "Вывод формулы через физические законы",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -283,6 +290,20 @@ export const LESSONS=[
       "competencyId": "energy_11",
       "evidenceAnchor": "bounce-height",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "exam_06",
+      "evidenceAnchor": "puck-laws",
+      "relation": "touched",
+      "label": "Знаки проекций физических величин",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dynamics_08",
+      "evidenceAnchor": "puck-laws",
+      "relation": "touched",
+      "label": "Сила реакции опоры и вес тела",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -352,6 +373,20 @@ export const LESSONS=[
       "competencyId": "kinematics_14",
       "evidenceAnchor": "horizontal",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "exam_06",
+      "evidenceAnchor": "projections",
+      "relation": "touched",
+      "label": "Знаки проекций физических величин",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_08",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Чтение графиков зависимостей",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
