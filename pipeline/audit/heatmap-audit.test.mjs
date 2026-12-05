@@ -119,3 +119,24 @@ test('teacher exclusions reject manifests before any writes',t=>{
   const f=fixture(t),m=f.manifest();m.lessons[0].studentId='marina';
   assert.throws(()=>planBatch(f.root,m),/Excluded cabinet/);
 });
+
+// Cabinet-local intent layouts used by production publication workflows.
+for(const dir of ['publication-intents','site/data/publication-intents']){
+  test('cabinet publication intent parity '+dir,t=>{
+    const f=fixture(t),m=f.manifest(),local=path.join(f.root,f.base,dir,dates[0]+'.json');
+    fs.mkdirSync(path.dirname(local),{recursive:true});fs.renameSync(f.intent,local);
+    const original=load(local).outcomes[0],beforeMastery=read(f.mastery),beforeKtp=read(f.ktp);
+    const plan=planBatch(f.root,m);assert.ok(plan.guards.has(local));assert.ok(plan.writes.has(local));assert.equal(load(local).outcomes.length,1);
+    applyBatch(f.root,m,{dryRun:false});
+    const outcomes=load(local).outcomes;assert.equal(outcomes.length,2);assert.deepEqual(outcomes[0],original);
+    assert.equal(outcomes[1].competencyId,'new_skill');assert.equal(outcomes[1].relation,'touched');assert.equal(outcomes[1].masteryClaim,null);
+    assert.equal(read(f.mastery),beforeMastery);assert.equal(read(f.ktp),beforeKtp);
+  });
+}
+test('ambiguous intent paths block the entire batch before writes',t=>{
+  const f=fixture(t),m=f.manifest(),local=path.join(f.root,f.base,'site/data/publication-intents',dates[0]+'.json');
+  fs.mkdirSync(path.dirname(local),{recursive:true});fs.copyFileSync(f.intent,local);
+  const registry=read(f.registry),ledger=read(path.join(f.root,PROGRESS)),intent=read(f.intent);
+  assert.throws(()=>applyBatch(f.root,m,{dryRun:false}),/Multiple publication intents/);
+  assert.equal(read(f.registry),registry);assert.equal(read(path.join(f.root,PROGRESS)),ledger);assert.equal(read(f.intent),intent);assert.equal(read(local),intent);
+});
