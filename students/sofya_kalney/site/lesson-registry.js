@@ -822,10 +822,11 @@ export const LESSONS=[
       }
     ],
     "materials": {
-      "html": "16.10.26.html",
-      "pdf": "../pdf_docs/16.10.26.pdf",
-      "lab": "16.10.26-lab.html"
-    }
+    "html": "16.10.26.html",
+    "pdf": "../pdf_docs/16.10.26.pdf",
+    "lab": "16.10.26-lab.html",
+    "tex": "../tex_docs/16.10.26.tex"
+  }
   },
     {
   "date": "2026-10-11",
