@@ -51,14 +51,19 @@ test('learning page has ten practice tasks, ten answer rows, source anchors and 
 });
 
 test('evidence is linked to real anchors and does not assert independent mastery',()=>{
-  assert.equal(metadata.outcomes.length,4);
-  assert.equal(practice.outcomes.length,4);
+  const historical=[["t3_prism","prism","practiced",null],["t3_surface","surface","practiced",null],["t3_scale","ratio","practiced",null],["t3_pyramid","pyramid","touched",null]];
+  for(const [id,anchor,relation,mastery] of historical)assert.ok(metadata.outcomes.some(o=>o.competencyId===id&&o.evidenceAnchor===anchor&&o.relation===relation&&o.masteryClaim===mastery),'Missing historical evidence '+id);
+  assert.equal(practice.outcomes.length,metadata.outcomes.length);
+  assert.equal(intent.outcomes.filter(o=>o.decision==='apply').length,metadata.outcomes.length);
   for(const evidence of metadata.outcomes){
     assert.equal(evidence.masteryClaim,null);
     assert.ok(['touched','practiced'].includes(evidence.relation));
     assert.ok(page.includes('id="'+evidence.evidenceAnchor+'"'));
+    if(historical.some(([id])=>id===evidence.competencyId)){
     assert.ok(overlay.includes(evidence.competencyId+':'));
     assert.ok(overlay.includes('11.11.26.html#'+evidence.evidenceAnchor));
+  }
+  assert.ok(intent.outcomes.some(o=>o.competencyId===evidence.competencyId&&o.evidenceAnchor===evidence.evidenceAnchor&&o.relation===evidence.relation&&o.decision==='apply'&&o.confidence==='exact'));
     assert.ok(practice.outcomes.some(x=>x.competencyId===evidence.competencyId&&x.evidenceAnchor===evidence.evidenceAnchor&&x.relation===evidence.relation&&x.practiceDisposition==='manual'));
   }
   assert.match(read('index.html'),/dashboard-data-11\.11\.js/);

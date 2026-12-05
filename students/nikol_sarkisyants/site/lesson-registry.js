@@ -77,6 +77,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Большой круг шара",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t9_formula_transform",
+      "evidenceAnchor": "ratio",
+      "relation": "touched",
+      "label": "Выражение величины из формулы",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -159,6 +166,20 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Параллельное сечение конуса",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t3_box",
+      "evidenceAnchor": "composite",
+      "relation": "touched",
+      "label": "Прямоугольный параллелепипед",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_cube",
+      "evidenceAnchor": "composite",
+      "relation": "touched",
+      "label": "Куб",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -212,6 +233,13 @@ export const LESSONS=[
       "evidenceAnchor": "sectors",
       "relation": "touched",
       "label": "Секторные части цилиндра",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_right",
+      "evidenceAnchor": "section",
+      "relation": "touched",
+      "label": "Прямоугольный треугольник",
       "practiceDisposition": "manual"
     }
   ],
@@ -267,6 +295,13 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Изменение площади и объёма при подобии",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_areas",
+      "evidenceAnchor": "hexagon",
+      "relation": "touched",
+      "label": "Площади треугольников",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -319,6 +354,13 @@ export const LESSONS=[
       "evidenceAnchor": "pyramid",
       "relation": "touched",
       "label": "Правильная треугольная пирамида",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_medians",
+      "evidenceAnchor": "heights",
+      "relation": "touched",
+      "label": "Медианы, биссектрисы и высоты",
       "practiceDisposition": "manual"
     }
   ],
@@ -380,6 +422,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Равномерное масштабирование тел",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_areas",
+      "evidenceAnchor": "prism",
+      "relation": "touched",
+      "label": "Площади треугольников",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -419,6 +468,20 @@ export const LESSONS=[
       "evidenceAnchor": "independent",
       "relation": "touched",
       "label": "Распределение числа успехов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_product",
+      "evidenceAnchor": "independent",
+      "relation": "touched",
+      "label": "Умножение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_repeated",
+      "evidenceAnchor": "independent",
+      "relation": "touched",
+      "label": "Повторные испытания",
       "practiceDisposition": "manual"
     }
   ],

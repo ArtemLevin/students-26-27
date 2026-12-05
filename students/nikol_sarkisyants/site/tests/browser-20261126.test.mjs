@@ -156,7 +156,11 @@ try{
     await shot('nov26-groove-'+width);
   }
   const lessonRecord=LESSONS.find(x=>x.date==='2026-11-26');
-  assert.ok(lessonRecord&&lessonRecord.outcomes.length===8,'Canonical registry entry or evidence missing');
+  assert.ok(lessonRecord,'Canonical registry entry missing');
+  const historical=[["t3_pyramid","pyramid","practiced",null],["t3_surface","surface","practiced",null],["t3_regular","scale","practiced",null],["t3_scale","scale","practiced",null],["t3_composite_volume","composite","practiced",null],["t3_composite_surface","composite","practiced",null],["t3_cone","cone","touched",null],["t3_basic_sections","similar","practiced",null]];
+  for(const [id,anchor,relation,mastery] of historical)assert.ok(lessonRecord.outcomes.some(o=>o.competencyId===id&&o.evidenceAnchor===anchor&&o.relation===relation),'Missing historical evidence '+id);
+  const canonical=JSON.parse(fs.readFileSync(path.join(root,'students/nikol_sarkisyants/site/data/lessons/2026-11-26.lesson.json'),'utf8'));
+  assert.deepEqual(lessonRecord.outcomes.map(o=>[o.competencyId,o.evidenceAnchor,o.relation]),canonical.outcomes.map(o=>[o.competencyId,o.evidenceAnchor,o.relation]));
   assert.equal(lessonRecord.materials.lab,'26.11.26-lab.html');
   const latest=getLatestLesson(LESSONS);
   await navigate('index.html',1366,900);

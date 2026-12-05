@@ -85,8 +85,10 @@ test('laboratory uses a single geometry model and computes every output from par
 });
 
 test('evidence and practice decisions are anchored without unverified mastery',()=>{
-  assert.equal(meta.outcomes.length,4);
-  assert.equal(practice.outcomes.length,4);
+  const historical=[["t3_pyramid","pyramid","practiced",null],["t3_surface","surface","practiced",null],["t3_regular","hexagon","touched",null],["t3_scale","scale","practiced",null]];
+  for(const [id,anchor,relation,mastery] of historical)assert.ok(meta.outcomes.some(o=>o.competencyId===id&&o.evidenceAnchor===anchor&&o.relation===relation&&o.masteryClaim===mastery),'Missing historical evidence '+id);
+  assert.equal(practice.outcomes.length,meta.outcomes.length);
+  assert.equal(intent.outcomes.filter(o=>o.decision==='apply').length,meta.outcomes.length);
   for(const e of meta.outcomes){
     assert.ok(lesson.includes('id="'+e.evidenceAnchor+'"'));
     assert.equal(e.masteryClaim,null);
