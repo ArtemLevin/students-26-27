@@ -34,7 +34,18 @@ test('canonical registry always controls latest lesson order',()=>{
 
 test('exact evidence anchors and practice dispositions are consistent',()=>{
   const ids=new Set(competencyCatalog.groups.flatMap(g=>g.items.map(i=>i.id)));
-  assert.equal(intent.outcomes.length,5);
+  // Preserve every original outcome while allowing reviewed additive evidence.
+  const evidenceKey=o=>JSON.stringify([o.competencyId,o.evidenceAnchor,o.relation,o.masteryClaim]);
+  const historical=[["t7_power_actions","algebra","practiced",null],["t10_validation","selection","practiced",null],["t10_water","river","practiced",null],["t10_alloys","alloys","practiced",null],["t10_work","work","practiced",null]];
+  const canonical=metadata.outcomes.map(evidenceKey);
+  assert.equal(new Set(canonical).size,canonical.length,'duplicate canonical evidence');
+  for(const old of historical)assert.ok(canonical.includes(JSON.stringify(old)),'historical outcome lost: '+old[0]);
+  assert.deepEqual(intent.outcomes.map(evidenceKey).sort(),[...canonical].sort(),'intent and canonical evidence must agree');
+  for(const outcome of metadata.outcomes)if(!historical.some(old=>JSON.stringify(old)===evidenceKey(outcome))) {
+    assert.equal(outcome.relation,'touched');assert.equal(outcome.masteryClaim,null);
+  }
+  assert.equal(practice.outcomes.length,canonical.length);
+  for(const outcome of metadata.outcomes)assert.ok(practice.outcomes.some(o=>o.competencyId===outcome.competencyId&&o.evidenceAnchor===outcome.evidenceAnchor&&o.relation===outcome.relation&&o.practiceDisposition==='manual'));
   for(const outcome of intent.outcomes){
     assert.ok(ids.has(outcome.competencyId),outcome.competencyId);
     assert.ok(page.includes('id="'+outcome.evidenceAnchor+'"'),outcome.evidenceAnchor);

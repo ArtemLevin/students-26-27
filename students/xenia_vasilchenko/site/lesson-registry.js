@@ -116,6 +116,20 @@ export const LESSONS=[
       "competencyId": "word_16",
       "evidenceAnchor": "pitfalls",
       "relation": "touched"
+    },
+    {
+      "competencyId": "eq_06",
+      "evidenceAnchor": "unknown",
+      "relation": "touched",
+      "label": "Нахождение неизвестного множителя",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_09",
+      "evidenceAnchor": "unknown",
+      "relation": "touched",
+      "label": "Проверка найденного неизвестного подстановкой",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -264,6 +278,13 @@ export const LESSONS=[
       "competencyId": "word_16",
       "evidenceAnchor": "algorithm",
       "relation": "touched"
+    },
+    {
+      "competencyId": "dec_14",
+      "evidenceAnchor": "whole",
+      "relation": "touched",
+      "label": "Деление десятичных дробей",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -346,6 +367,13 @@ export const LESSONS=[
       "competencyId": "word_03",
       "evidenceAnchor": "algorithm",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "dec_10",
+      "evidenceAnchor": "changes",
+      "relation": "touched",
+      "label": "Вычитание десятичных дробей",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -435,6 +463,20 @@ export const LESSONS=[
       "competencyId": "eq_16",
       "evidenceAnchor": "rectangle",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "area_06",
+      "evidenceAnchor": "rectangle",
+      "relation": "touched",
+      "label": "Площадь прямоугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "area_02",
+      "evidenceAnchor": "rectangle",
+      "relation": "touched",
+      "label": "Периметр прямоугольника",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -445,103 +487,117 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-10-29",
-    "ktpRefs": [],
-    "href": "29.10.26.html",
-    "title": "Дроби и уравнения с дробными коэффициентами",
-    "navTitle": "Дроби и уравнения с дробными коэффициентами",
-    "navSubtitle": "Дроби в разных формах, вычисления со скобками и степенями, неизвестные компоненты уравнений и приведение подобных слагаемых. Пошаговые разборы и 10 задач.",
-    "summary": "Дроби в разных формах, вычисления со скобками и степенями, неизвестные компоненты уравнений и приведение подобных слагаемых. Пошаговые разборы и 10 задач.",
-    "topics": [
-      "Перевод обыкновенных, смешанных и десятичных дробей",
-      "Сложение и деление дробей",
-      "Порядок действий со скобками и степенями",
-      "Неизвестные компоненты уравнения",
-      "Приведение подобных слагаемых"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "dec_05",
-        "evidenceAnchor": "forms",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "dec_19",
-        "evidenceAnchor": "forms",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "frac_base_06",
-        "evidenceAnchor": "forms",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "frac_base_11",
-        "evidenceAnchor": "forms",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "frac_ops_03",
-        "evidenceAnchor": "operations",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "frac_ops_09",
-        "evidenceAnchor": "operations",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "frac_ops_11",
-        "evidenceAnchor": "operations",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "frac_ops_12",
-        "evidenceAnchor": "order",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "frac_ops_13",
-        "evidenceAnchor": "order",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "dec_14",
-        "evidenceAnchor": "order",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "eq_06",
-        "evidenceAnchor": "equations",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "eq_08",
-        "evidenceAnchor": "equations",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "eq_03",
-        "evidenceAnchor": "equations",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "eq_05",
-        "evidenceAnchor": "equations",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "eq_09",
-        "evidenceAnchor": "equations",
-        "relation": "touched"
-      }
-    ],
-    "materials": {
-      "html": "29.10.26.html",
-      "pdf": "../pdf_docs/29.10.26.pdf",
-      "tex": "../tex_docs/29.10.26.tex"
+  "date": "2026-10-29",
+  "ktpRefs": [],
+  "href": "29.10.26.html",
+  "title": "Дроби и уравнения с дробными коэффициентами",
+  "navTitle": "Дроби и уравнения с дробными коэффициентами",
+  "navSubtitle": "Дроби в разных формах, вычисления со скобками и степенями, неизвестные компоненты уравнений и приведение подобных слагаемых. Пошаговые разборы и 10 задач.",
+  "summary": "Дроби в разных формах, вычисления со скобками и степенями, неизвестные компоненты уравнений и приведение подобных слагаемых. Пошаговые разборы и 10 задач.",
+  "topics": [
+    "Перевод обыкновенных, смешанных и десятичных дробей",
+    "Сложение и деление дробей",
+    "Порядок действий со скобками и степенями",
+    "Неизвестные компоненты уравнения",
+    "Приведение подобных слагаемых"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "dec_05",
+      "evidenceAnchor": "forms",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "dec_19",
+      "evidenceAnchor": "forms",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "frac_base_06",
+      "evidenceAnchor": "forms",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_base_11",
+      "evidenceAnchor": "forms",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_03",
+      "evidenceAnchor": "operations",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_09",
+      "evidenceAnchor": "operations",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_11",
+      "evidenceAnchor": "operations",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_12",
+      "evidenceAnchor": "order",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_13",
+      "evidenceAnchor": "order",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "dec_14",
+      "evidenceAnchor": "order",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_06",
+      "evidenceAnchor": "equations",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_08",
+      "evidenceAnchor": "equations",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_03",
+      "evidenceAnchor": "equations",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_05",
+      "evidenceAnchor": "equations",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_09",
+      "evidenceAnchor": "equations",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "frac_ops_08",
+      "evidenceAnchor": "operations",
+      "relation": "touched",
+      "label": "Умножение обыкновенных дробей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "frac_ops_10",
+      "evidenceAnchor": "operations",
+      "relation": "touched",
+      "label": "Взаимно обратные дроби",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "29.10.26.html",
+    "pdf": "../pdf_docs/29.10.26.pdf",
+    "tex": "../tex_docs/29.10.26.tex"
+  }
+},
 
   {
   "date": "2026-10-22",
@@ -613,6 +669,13 @@ export const LESSONS=[
       "competencyId": "eq_05",
       "evidenceAnchor": "equations",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_09",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Проверка найденного неизвестного подстановкой",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -726,6 +789,20 @@ export const LESSONS=[
       "competencyId": "word_16",
       "evidenceAnchor": "stories",
       "relation": "touched"
+    },
+    {
+      "competencyId": "dec_05",
+      "evidenceAnchor": "decimal",
+      "relation": "touched",
+      "label": "Перевод конечной десятичной дроби в обыкновенную",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_09",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Проверка найденного неизвестного подстановкой",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {

@@ -17,7 +17,18 @@ test('14 October publication is complete, linked and pedagogically conservative'
   assert.ok(tex.includes('Теорема Безу')&&tex.includes('Горнера'));
   assert.equal(intent.lessonDate,'2026-10-14');
   assert.equal(intent.ktpMatches.length,0);
-  assert.equal(metadata.outcomes.length,4);
+  // Preserve every original outcome while allowing reviewed additive evidence.
+  const evidenceKey=o=>JSON.stringify([o.competencyId,o.evidenceAnchor,o.relation,o.masteryClaim]);
+  const historical=[["t7_algebra","division","practiced",null],["t6_factor","horner","practiced",null],["t15_intervals","intervals","practiced",null],["t6_linear_quad","substitution","touched",null]];
+  const canonical=metadata.outcomes.map(evidenceKey);
+  assert.equal(new Set(canonical).size,canonical.length,'duplicate canonical evidence');
+  for(const old of historical)assert.ok(canonical.includes(JSON.stringify(old)),'historical outcome lost: '+old[0]);
+  assert.deepEqual(intent.outcomes.map(evidenceKey).sort(),[...canonical].sort(),'intent and canonical evidence must agree');
+  for(const outcome of metadata.outcomes)if(!historical.some(old=>JSON.stringify(old)===evidenceKey(outcome))) {
+    assert.equal(outcome.relation,'touched');assert.equal(outcome.masteryClaim,null);
+  }
+  assert.equal(practice.outcomes.length,canonical.length);
+  for(const outcome of metadata.outcomes)assert.ok(practice.outcomes.some(o=>o.competencyId===outcome.competencyId&&o.evidenceAnchor===outcome.evidenceAnchor&&o.relation===outcome.relation&&o.practiceDisposition==='manual'));
   const catalog=JSON.parse(fs.readFileSync(path.join(site,'data/competency-catalog.json'),'utf8'));
   const ids=new Set(catalog.groups.flatMap(g=>g.items.map(i=>i.id)));
   for(const evidence of intent.outcomes){

@@ -29,8 +29,18 @@ test('21 October remains registered exactly once as newer lessons are published'
 test('21 October canonical links, evidence anchors and manual practice decisions',()=>{
  assert.equal(metadata.studentId,'xenia_klykova');
  assert.equal(intent.lessonDate,day);
- assert.equal(metadata.outcomes.length,6);
- assert.equal(sidecar.outcomes.length,6);
+ // Preserve every original outcome while allowing reviewed additive evidence.
+  const evidenceKey=o=>JSON.stringify([o.competencyId,o.evidenceAnchor,o.relation,o.masteryClaim]);
+  const historical=[["t9_power","tank","practiced",null],["t9_units","bucket","practiced",null],["t9_formula_transform","bucket","practiced",null],["t10_validation","tank","practiced",null],["t10_alloys","mixtures","practiced",null],["t10_percent","drying","practiced",null]];
+  const canonical=metadata.outcomes.map(evidenceKey);
+  assert.equal(new Set(canonical).size,canonical.length,'duplicate canonical evidence');
+  for(const old of historical)assert.ok(canonical.includes(JSON.stringify(old)),'historical outcome lost: '+old[0]);
+  assert.deepEqual(intent.outcomes.map(evidenceKey).sort(),[...canonical].sort(),'intent and canonical evidence must agree');
+  for(const outcome of metadata.outcomes)if(!historical.some(old=>JSON.stringify(old)===evidenceKey(outcome))) {
+    assert.equal(outcome.relation,'touched');assert.equal(outcome.masteryClaim,null);
+  }
+  assert.equal(sidecar.outcomes.length,canonical.length);
+  for(const outcome of metadata.outcomes)assert.ok(sidecar.outcomes.some(o=>o.competencyId===outcome.competencyId&&o.evidenceAnchor===outcome.evidenceAnchor&&o.relation===outcome.relation&&o.practiceDisposition==='manual'));
  assert.ok(metadata.outcomes.every(x=>x.masteryClaim===null));
  for(const outcome of metadata.outcomes){
    assert.match(html,new RegExp('id="'+outcome.evidenceAnchor+'"'));
