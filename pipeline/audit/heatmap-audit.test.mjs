@@ -121,7 +121,7 @@ test('teacher exclusions reject manifests before any writes',t=>{
 });
 
 // Cabinet-local intent layouts used by production publication workflows.
-for(const dir of ['publication-intents','site/data/publication-intents']){
+for(const dir of ['publication-intents','site/data/publication-intents','site/data/lesson-publication-intents']){
   test('cabinet publication intent parity '+dir,t=>{
     const f=fixture(t),m=f.manifest(),local=path.join(f.root,f.base,dir,dates[0]+'.json');
     fs.mkdirSync(path.dirname(local),{recursive:true});fs.renameSync(f.intent,local);
