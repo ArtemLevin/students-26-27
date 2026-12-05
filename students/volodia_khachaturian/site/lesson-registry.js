@@ -46,6 +46,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Равновесие твёрдого тела",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_03",
+      "evidenceAnchor": "torque",
+      "relation": "touched",
+      "label": "Перевод единиц в СИ",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -371,6 +378,13 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Преобразование формул",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_16",
+      "evidenceAnchor": "bridges",
+      "relation": "touched",
+      "label": "Перегрузка на качественном уровне",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -483,6 +497,20 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Преобразование формул",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_21",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "v² − v₀² = 2as",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_03",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Перевод единиц в СИ",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -563,6 +591,13 @@ export const LESSONS=[
       "evidenceAnchor": "examples",
       "relation": "touched",
       "label": "Преобразование формул",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_28",
+      "evidenceAnchor": "review",
+      "relation": "touched",
+      "label": "Проверка физического смысла полученного ответа",
       "practiceDisposition": "manual"
     }
   ],
@@ -650,6 +685,13 @@ export const LESSONS=[
       "evidenceAnchor": "examples",
       "relation": "practiced",
       "label": "Преобразование формул и выражение неизвестной величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_28",
+      "evidenceAnchor": "mistakes",
+      "relation": "touched",
+      "label": "Проверка физического смысла полученного ответа",
       "practiceDisposition": "manual"
     }
   ],
@@ -748,6 +790,13 @@ export const LESSONS=[
       "evidenceAnchor": "balance",
       "relation": "touched",
       "label": "Скалярные и векторные величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_17",
+      "evidenceAnchor": "springs",
+      "relation": "touched",
+      "label": "Сила упругости",
       "practiceDisposition": "manual"
     }
   ],
@@ -907,6 +956,13 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Выбор физической формулы",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_10",
+      "evidenceAnchor": "ratio",
+      "relation": "touched",
+      "label": "Анализ изменения величин при изменении условий",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -938,7 +994,6 @@ export const LESSONS=[
       "competencyId": "dyn_08",
       "evidenceAnchor": "axis",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Второй закон Ньютона",
       "practiceDisposition": "manual"
     },
@@ -946,7 +1001,6 @@ export const LESSONS=[
       "competencyId": "dyn_12",
       "evidenceAnchor": "axis",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Сила тяжести",
       "practiceDisposition": "manual"
     },
@@ -954,7 +1008,6 @@ export const LESSONS=[
       "competencyId": "dyn_13",
       "evidenceAnchor": "elevator",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Реакция опоры",
       "practiceDisposition": "manual"
     },
@@ -962,7 +1015,6 @@ export const LESSONS=[
       "competencyId": "dyn_15",
       "evidenceAnchor": "elevator",
       "relation": "touched",
-      "masteryClaim": null,
       "label": "Невесомость",
       "practiceDisposition": "manual"
     },
@@ -970,7 +1022,6 @@ export const LESSONS=[
       "competencyId": "dyn_09",
       "evidenceAnchor": "fall",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Нулевая равнодействующая",
       "practiceDisposition": "manual"
     },
@@ -978,7 +1029,6 @@ export const LESSONS=[
       "competencyId": "mech_13",
       "evidenceAnchor": "buoyancy",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Сила Архимеда",
       "practiceDisposition": "manual"
     },
@@ -986,7 +1036,6 @@ export const LESSONS=[
       "competencyId": "mech_15",
       "evidenceAnchor": "buoyancy",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Воздухоплавание",
       "practiceDisposition": "manual"
     },
@@ -994,7 +1043,6 @@ export const LESSONS=[
       "competencyId": "kin_18",
       "evidenceAnchor": "combined",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Равноускоренное движение",
       "practiceDisposition": "manual"
     },
@@ -1002,7 +1050,6 @@ export const LESSONS=[
       "competencyId": "exam_07",
       "evidenceAnchor": "axis",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Схема действующих сил",
       "practiceDisposition": "manual"
     },
@@ -1010,7 +1057,6 @@ export const LESSONS=[
       "competencyId": "exam_13",
       "evidenceAnchor": "combined",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Составная расчётная задача",
       "practiceDisposition": "manual"
     },
@@ -1018,7 +1064,6 @@ export const LESSONS=[
       "competencyId": "exam_25",
       "evidenceAnchor": "axis",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Преобразование уравнений",
       "practiceDisposition": "manual"
     },
@@ -1026,8 +1071,14 @@ export const LESSONS=[
       "competencyId": "exam_28",
       "evidenceAnchor": "fall",
       "relation": "touched",
-      "masteryClaim": null,
       "label": "Проверка физического смысла",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_20",
+      "evidenceAnchor": "combined",
+      "relation": "touched",
+      "label": "s = v₀t + at²/2",
       "practiceDisposition": "manual"
     }
   ],
@@ -1061,7 +1112,6 @@ export const LESSONS=[
       "competencyId": "kin_17",
       "evidenceAnchor": "kinematics",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Ускорение как изменение скорости",
       "practiceDisposition": "manual"
     },
@@ -1069,7 +1119,6 @@ export const LESSONS=[
       "competencyId": "kin_20",
       "evidenceAnchor": "kinematics",
       "relation": "touched",
-      "masteryClaim": null,
       "label": "Перемещение за время и за отдельную секунду",
       "practiceDisposition": "manual"
     },
@@ -1077,7 +1126,6 @@ export const LESSONS=[
       "competencyId": "kin_30",
       "evidenceAnchor": "circle",
       "relation": "touched",
-      "masteryClaim": null,
       "label": "Период и частота",
       "practiceDisposition": "manual"
     },
@@ -1085,7 +1133,6 @@ export const LESSONS=[
       "competencyId": "kin_31",
       "evidenceAnchor": "circle",
       "relation": "touched",
-      "masteryClaim": null,
       "label": "Линейная и угловая скорости",
       "practiceDisposition": "manual"
     },
@@ -1093,7 +1140,6 @@ export const LESSONS=[
       "competencyId": "kin_32",
       "evidenceAnchor": "circle",
       "relation": "touched",
-      "masteryClaim": null,
       "label": "Центростремительное ускорение",
       "practiceDisposition": "manual"
     },
@@ -1101,7 +1147,6 @@ export const LESSONS=[
       "competencyId": "dyn_06",
       "evidenceAnchor": "vectors",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Сложение сил на одной прямой",
       "practiceDisposition": "manual"
     },
@@ -1109,7 +1154,6 @@ export const LESSONS=[
       "competencyId": "dyn_07",
       "evidenceAnchor": "vectors",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Равнодействующая нескольких сил",
       "practiceDisposition": "manual"
     },
@@ -1117,7 +1161,6 @@ export const LESSONS=[
       "competencyId": "dyn_08",
       "evidenceAnchor": "forces",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Второй закон Ньютона",
       "practiceDisposition": "manual"
     },
@@ -1125,7 +1168,6 @@ export const LESSONS=[
       "competencyId": "dyn_12",
       "evidenceAnchor": "directions",
       "relation": "touched",
-      "masteryClaim": null,
       "label": "Сила тяжести",
       "practiceDisposition": "manual"
     },
@@ -1133,7 +1175,6 @@ export const LESSONS=[
       "competencyId": "dyn_13",
       "evidenceAnchor": "elevator",
       "relation": "touched",
-      "masteryClaim": null,
       "label": "Сила реакции опоры",
       "practiceDisposition": "manual"
     },
@@ -1141,7 +1182,6 @@ export const LESSONS=[
       "competencyId": "dyn_22",
       "evidenceAnchor": "directions",
       "relation": "touched",
-      "masteryClaim": null,
       "label": "Сила трения скольжения",
       "practiceDisposition": "manual"
     },
@@ -1149,7 +1189,6 @@ export const LESSONS=[
       "competencyId": "exam_02",
       "evidenceAnchor": "forces",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Выбор физической формулы",
       "practiceDisposition": "manual"
     },
@@ -1157,7 +1196,6 @@ export const LESSONS=[
       "competencyId": "exam_07",
       "evidenceAnchor": "vectors",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Работа с векторной схемой",
       "practiceDisposition": "manual"
     },
@@ -1165,7 +1203,6 @@ export const LESSONS=[
       "competencyId": "exam_25",
       "evidenceAnchor": "elevator",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Уравнения в проекциях",
       "practiceDisposition": "manual"
     },
@@ -1173,8 +1210,14 @@ export const LESSONS=[
       "competencyId": "measure_03",
       "evidenceAnchor": "forces",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Перевод в СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_21",
+      "evidenceAnchor": "kinematics",
+      "relation": "touched",
+      "label": "v² − v₀² = 2as",
       "practiceDisposition": "manual"
     }
   ],
@@ -1384,6 +1427,13 @@ export const LESSONS=[
       "evidenceAnchor": "units",
       "relation": "practiced",
       "label": "Перевод единиц",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_10",
+      "evidenceAnchor": "compare",
+      "relation": "touched",
+      "label": "Анализ изменения величин при изменении условий",
       "practiceDisposition": "manual"
     }
   ],
