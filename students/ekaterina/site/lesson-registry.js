@@ -286,8 +286,9 @@ export const LESSONS=[
       }
     ],
     "materials": {
-      "html": "13.11.26.html"
-    }
+    "html": "13.11.26.html",
+    "tex": "../tex_doсs/13.11.26.tex"
+  }
   },
   {
     "date": "2026-11-04",
@@ -363,10 +364,11 @@ export const LESSONS=[
       }
     ],
     "materials": {
-      "html": "04.11.26.html",
-      "pdf": "../pdf_docs/04.11.26.pdf",
-      "lab": "04.11.26-lab.html"
-    }
+    "html": "04.11.26.html",
+    "pdf": "../pdf_docs/04.11.26.pdf",
+    "lab": "04.11.26-lab.html",
+    "tex": "../tex_doсs/04.11.26.tex"
+  }
   },
   {
   "date": "2026-10-28",
@@ -585,10 +587,11 @@ export const LESSONS=[
       }
     ],
     "materials": {
-      "html": "10.10.26.html",
-      "pdf": "../pdf_docs/10.10.26.pdf",
-      "lab": "10.10.26-lab.html"
-    }
+    "html": "10.10.26.html",
+    "pdf": "../pdf_docs/10.10.26.pdf",
+    "lab": "10.10.26-lab.html",
+    "tex": "../tex_doсs/10.10.26.tex"
+  }
   },
   {
   "date": "2026-10-03",
@@ -852,7 +855,8 @@ export const LESSONS=[
   "materials": {
     "html": "26.09.26.html",
     "pdf": "../pdf_docs/26.09.26.pdf",
-    "lab": "26.09.26-lab.html"
+    "lab": "26.09.26-lab.html",
+    "tex": "../tex_doсs/26.09.26.tex"
   }
 },
   {
@@ -966,7 +970,8 @@ export const LESSONS=[
   "materials": {
     "html": "19.09.26.html",
     "pdf": "../pdf_docs/19.09.26.pdf",
-    "lab": "19.09.26-lab.html"
+    "lab": "19.09.26-lab.html",
+    "tex": "../tex_doсs/19.09.26.tex"
   }
 },
   {
@@ -1066,7 +1071,8 @@ export const LESSONS=[
   "materials": {
     "html": "13.09.26.html",
     "pdf": "../pdf_docs/13.09.26.pdf",
-    "lab": "13.09.26-lab.html"
+    "lab": "13.09.26-lab.html",
+    "tex": "../tex_doсs/13.09.26.tex"
   }
 }
 ];
