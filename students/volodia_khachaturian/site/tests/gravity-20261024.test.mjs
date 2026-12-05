@@ -63,17 +63,18 @@ test('navigator loads versioned scripts aligned with the latest lesson date',()=
 
 test('release gate: publication metadata and evidence parity',()=>{
   assert.equal(meta.date,'2026-10-24');
-  assert.equal(meta.outcomes.length,7);
-  assert.equal(intent.outcomes.length,7);
-  assert.equal(practice.outcomes.length,7);
+  const historical=[{"competencyId":"dyn_27","evidenceAnchor":"law","relation":"practiced","masteryClaim":null},{"competencyId":"dyn_10","evidenceAnchor":"law","relation":"touched","masteryClaim":null},{"competencyId":"dyn_11","evidenceAnchor":"law","relation":"touched","masteryClaim":null},{"competencyId":"dyn_12","evidenceAnchor":"weight","relation":"practiced","masteryClaim":null},{"competencyId":"dyn_28","evidenceAnchor":"weight","relation":"practiced","masteryClaim":null},{"competencyId":"exam_25","evidenceAnchor":"ratio","relation":"practiced","masteryClaim":null},{"competencyId":"exam_02","evidenceAnchor":"ratio","relation":"practiced","masteryClaim":null}];
+  for(const original of historical)assert.ok(meta.outcomes.some(o=>o.competencyId===original.competencyId&&o.evidenceAnchor===original.evidenceAnchor&&o.relation===original.relation&&o.masteryClaim===original.masteryClaim),'Missing historical evidence '+original.competencyId);
+  assert.equal(intent.outcomes.filter(o=>o.decision==='apply').length,meta.outcomes.length);
+  assert.equal(practice.outcomes.length,meta.outcomes.length);
   assert.deepEqual(meta.ktpRefs,[]);
   assert.equal((registry.match(/"date": "2026-10-24"/g)||[]).length,1);
   const ids=new Set([...lesson.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
   for(const outcome of meta.outcomes){
     assert.ok(ids.has(outcome.evidenceAnchor),outcome.evidenceAnchor);
     assert.equal(outcome.masteryClaim,null);
-    assert.ok(intent.outcomes.some(i=>i.competencyId===outcome.competencyId&&i.evidenceAnchor===outcome.evidenceAnchor));
-    assert.ok(practice.outcomes.some(p=>p.competencyId===outcome.competencyId&&p.evidenceAnchor===outcome.evidenceAnchor));
+    assert.ok(intent.outcomes.some(i=>i.competencyId===outcome.competencyId&&i.evidenceAnchor===outcome.evidenceAnchor&&i.relation===outcome.relation&&i.masteryClaim===outcome.masteryClaim&&i.decision==='apply'));
+    assert.ok(practice.outcomes.some(p=>p.competencyId===outcome.competencyId&&p.evidenceAnchor===outcome.evidenceAnchor&&p.relation===outcome.relation));
   }
 });
 
