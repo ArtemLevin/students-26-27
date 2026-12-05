@@ -1,0 +1,338 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry,microtype,parskip,setspace,fancyhdr}
+\usepackage{xcolor,tikz,tkz-euclide,booktabs,tabularx,enumitem}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\geometry{left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=15pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\onehalfspacing
+\setlength{\parskip}{5pt}
+\setlist[enumerate]{label=\arabic*),leftmargin=*,itemsep=3pt,topsep=3pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Окружность и касательные}
+\fancyhead[R]{\small София Кальней}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\topic}[1]{\section*{\color{darkaccent}#1}}
+\newcommand{\idea}[1]{\textcolor{darkaccent}{\textbf{#1}}}
+\newcommand{\practice}[1]{\textbf{\color{darkaccent}#1}}
+\tkzSetUpLine[line width=0.8pt,color=accent]
+\tkzSetUpPoint[color=darkaccent,fill=darkaccent,size=3]
+\tkzSetUpLabel[color=textgray,font=\small]
+\tikzset{flowstart/.style={ellipse,draw=accent,minimum width=42mm,minimum height=10mm,align=center},flowstep/.style={rectangle,rounded corners=2pt,draw=accent,text width=65mm,align=center,inner sep=6pt},flowchoice/.style={diamond,draw=accent,aspect=2.4,text width=40mm,align=center,inner sep=1pt},flowarrow/.style={-{Stealth[length=2.4mm]},draw=darkaccent,semithick}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{15mm}
+{\huge Чек-лист\par}
+\vspace{9mm}
+{\LARGE\color{accent} Окружность и касательные\\[2mm] в геометрических задачах\par}
+\vspace{14mm}
+{\large Подготовка к ОГЭ по математике\par}
+\vfill
+{\large София Кальней\par}
+\vspace{9mm}
+5 декабря 2026 г.\par
+\vspace{16mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Софии Кальней\par}
+\vspace{20mm}
+\begin{tikzpicture}
+\draw[accent,line width=.7pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\end{tikzpicture}
+\vspace{5mm}
+\end{titlepage}
+\setcounter{page}{1}
+\topic{1. Касательная: первое дополнительное построение}
+Касательная имеет с окружностью ровно одну общую точку — точку касания. Радиус, проведённый в эту точку, перпендикулярен касательной.
+\[
+OT\perp PT,\qquad \angle OTP=90^\circ.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\tkzDefPoint(0,0){O}\tkzDefPoint(0,-1.45){T}\tkzDefPoint(2.5,-1.45){P}
+\tkzDefPoint(-2,-1.45){L}\tkzDefPoint(3.2,-1.45){R}
+\tkzDrawCircle[black!65](O,T)
+\tkzDrawSegment[black!75](L,R)\tkzDrawSegments(O,T O,P)
+\tkzMarkRightAngle[size=.23](O,T,P)
+\tkzDrawPoints(O,T,P)\tkzLabelPoints[above left](O)\tkzLabelPoints[below](T,P)
+\end{tikzpicture}
+\end{center}
+\idea{Что даёт построение?} Возникает прямоугольный треугольник $OTP$. Если $P$ — внешняя точка, то
+\[
+OP^2=OT^2+PT^2,\qquad PT=\sqrt{OP^2-r^2}.
+\]
+\textbf{Пример.} При $OP=25$, $r=7$ длина касательной от $P$ до $T$ равна
+\[
+PT=\sqrt{25^2-7^2}=\sqrt{576}=24.
+\]
+\idea{Катет против угла $30^\circ$.} В прямоугольном треугольнике такой катет равен половине гипотенузы. Если $\angle OPT=30^\circ$, то $OP=2r$.
+
+\idea{Проверяйте:} прямой угол находится в точке касания; гипотенуза лежит напротив прямого угла; угол $30^\circ$ расположен напротив нужного катета.
+\clearpage
+\topic{2. Две окружности и общая касательная}
+Пусть окружности радиусов $R>r>0$ касаются одной прямой, а линия центров пересекает её в точке $D$ под острым углом $30^\circ$. Проведём радиусы к точкам касания $T_1,T_2$.
+\[
+DO_1=2R,\qquad DO_2=2r.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.84]
+\tkzDefPoint(0,0){D}\tkzDefPoint(3.464,0){T1}\tkzDefPoint(1.732,0){T2}
+\tkzDefPoint(3.464,2){O1}\tkzDefPoint(1.732,1){O2}
+\tkzDefPoint(-.5,0){L}\tkzDefPoint(5.8,0){Q}
+\tkzDrawCircles[black!55](O1,T1 O2,T2)
+\tkzDrawSegment[black!70](L,Q)\tkzDrawSegments(D,O1 O1,T1 O2,T2)
+\tkzMarkRightAngle[size=.18](O1,T1,D)\tkzMarkRightAngle[size=.18](O2,T2,D)
+\tkzMarkAngle[size=.65](T2,D,O2)\tkzLabelAngle[pos=1.15](T2,D,O2){$30^\circ$}
+\tkzDrawPoints(D,O1,O2,T1,T2)
+\tkzLabelPoint[below left](D){$D$}\tkzLabelPoint[above left](O1){$O_1$}\tkzLabelPoint[above left](O2){$O_2$}\tkzLabelPoint[below](T1){$T_1$}\tkzLabelPoint[below](T2){$T_2$}
+\end{tikzpicture}
+\end{center}
+\idea{Случай 1.} Центры по одну сторону от прямой; точка $D$ находится вне отрезка $O_1O_2$.
+\[O_1O_2=DO_1-DO_2=2(R-r).\]
+\begin{center}
+\begin{tikzpicture}[scale=.72]
+\tkzDefPoint(0,0){D}\tkzDefPoint(3.464,0){T1}\tkzDefPoint(-1.732,0){T2}
+\tkzDefPoint(3.464,2){O1}\tkzDefPoint(-1.732,-1){O2}
+\tkzDefPoint(-3,0){L}\tkzDefPoint(5.8,0){Q}
+\tkzDrawCircles[black!55](O1,T1 O2,T2)
+\tkzDrawSegment[black!70](L,Q)\tkzDrawSegments(O2,O1 O1,T1 O2,T2)
+\tkzMarkRightAngle[size=.19](O1,T1,D)\tkzMarkRightAngle[size=.19](D,T2,O2)
+\tkzMarkAngle[size=.65](T1,D,O1)\tkzLabelAngle[pos=1.25](T1,D,O1){$30^\circ$}
+\tkzDrawPoints(D,O1,O2,T1,T2)\tkzLabelPoint[below right](D){$D$}\tkzLabelPoint[above left](O1){$O_1$}\tkzLabelPoint[below right](O2){$O_2$}\tkzLabelPoint[above](T2){$T_2$}\tkzLabelPoint[below](T1){$T_1$}
+\end{tikzpicture}
+\end{center}
+\idea{Случай 2.} Центры по разные стороны; $D$ лежит между ними.
+\[O_1O_2=DO_1+DO_2=2(R+r).\]
+Если расположение не оговорено, рассмотрите оба случая. Например, при $R=8$, $r=3$ получаем $10$ или $22$.
+\clearpage
+\topic{3. Касательные из одной точки и биссектриса}
+Из внешней точки $P$ проведены две касательные к окружности с центром $O$. Точки касания — $T_1,T_2$.
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0,0){O}\tkzDefPoint(3,0){P}\tkzDefPoint(.75,1.299038){T1}\tkzDefPoint(.75,-1.299038){T2}
+\tkzDrawCircle[black!65](O,T1)\tkzDrawSegments(P,T1 P,T2 O,T1 O,T2)
+\tkzDrawSegment[dashed,black!55](O,P)
+\tkzMarkRightAngle[size=.2](O,T1,P)\tkzMarkRightAngle[size=.2](P,T2,O)
+\tkzDrawPoints(O,P,T1,T2)\tkzLabelPoints[left](O)\tkzLabelPoints[right](P)\tkzLabelPoint[above](T1){$T_1$}\tkzLabelPoint[below](T2){$T_2$}
+\end{tikzpicture}
+\end{center}
+Треугольники $OPT_1$ и $OPT_2$ равны по гипотенузе $OP$ и катету $OT_1=OT_2=r$. Поэтому
+\[
+PT_1=PT_2,\qquad \angle T_1PO=\angle OPT_2.
+\]
+\idea{Два важных следствия:} отрезки касательных из одной точки равны; центр окружности, вписанной в угол, лежит на его биссектрисе.
+\topic{4. Окружность между параллельными прямыми}
+Пусть третья касательная пересекает параллельные касательные в точках $A$ и $B$. Центр окружности $O$ лежит внутри обоих углов, образованных отрезком $AB$ и лучами параллельных прямых, направленными к точкам касания.
+Обозначим эти точки касания $M$ и $N$. Тогда $AO$ и $BO$ — биссектрисы углов $BAM$ и $ABN$ соответственно. Эти углы односторонние при параллельных прямых, поэтому их сумма равна $180^\circ$.
+\[
+\begin{aligned}
+\angle AOB&=180^\circ-\angle BAO-\angle ABO\\
+&=180^\circ-\tfrac12(\angle BAM+\angle ABN)\\
+&=180^\circ-90^\circ=90^\circ.
+\end{aligned}
+\]
+\idea{Итог:} при такой конфигурации треугольник $AOB$ всегда прямоугольный, а $AB$ — его гипотенуза. Чертёж — на следующей странице.
+\clearpage
+\topic{5. Высота к гипотенузе: три формулы}
+В прямоугольном треугольнике $ABC$ с прямым углом при $C$ проведена высота $CH$ к гипотенузе $AB$.
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\tkzDefPoint(0,0){A}\tkzDefPoint(5,0){B}\tkzDefPoint(1.8,2.4){C}\tkzDefPoint(1.8,0){H}
+\tkzDrawPolygon[black!75](A,B,C)\tkzDrawSegment(C,H)
+\tkzMarkRightAngle[size=.24](A,C,B)\tkzMarkRightAngle[size=.22](C,H,B)
+\tkzDrawPoints(A,B,C,H)\tkzLabelPoints[below](A,H,B)\tkzLabelPoints[above](C)
+\end{tikzpicture}
+\end{center}
+Треугольники $ACH$, $CBH$, $ABC$ подобны по двум углам. Из отношений соответствующих сторон получаем:
+\[
+\frac{AH}{CH}=\frac{CH}{HB},\qquad
+\frac{AH}{AC}=\frac{AC}{AB},\qquad
+\frac{HB}{BC}=\frac{BC}{AB}.
+\]
+\[
+CH^2=AH\cdot HB,\qquad AC^2=AH\cdot AB,\qquad BC^2=HB\cdot AB.
+\]
+\idea{Запомните смысл:} квадрат высоты равен произведению двух отрезков гипотенузы; квадрат катета — произведению гипотенузы и проекции этого катета на неё.
+\topic{6. Применение: три касательные}
+\begin{center}
+\begin{tikzpicture}[scale=.32]
+\tkzDefPoint(0,0){O}\tkzDefPoint(0,-6){M}\tkzDefPoint(0,6){N}\tkzDefPoint(4,-6){A}\tkzDefPoint(9,6){B}\tkzDefPoint(5.5384615,-2.3076923){K}
+\tkzDefPoint(-7,-6){L}\tkzDefPoint(11,-6){R}\tkzDefPoint(-7,6){U}\tkzDefPoint(11,6){V}
+\tkzDrawCircle[black!60](O,M)\tkzDrawSegments[black!60](L,R U,V A,B)\tkzDrawSegments(O,M O,N O,K O,A O,B)
+\tkzMarkRightAngle[size=.65](A,O,B)\tkzMarkRightAngle[size=.65](O,K,B)\tkzMarkRightAngle[size=.65](O,M,A)\tkzMarkRightAngle[size=.65](B,N,O)
+\tkzDrawPoints(O,M,N,A,B,K)\tkzLabelPoint[left](O){$O$}\tkzLabelPoint[below](M){$M$}\tkzLabelPoint[above](N){$N$}\tkzLabelPoint[below](A){$A$}\tkzLabelPoint[above](B){$B$}\tkzLabelPoint[right](K){$K$}
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{7. Разбор задачи о трёх касательных}
+На предыдущем чертеже окружность радиуса $6$ касается двух параллельных прямых в $M,N$ и третьей прямой в $K$. Известно $AM=4$. Найдём $BN$, $AB$ и площадь $\triangle AOB$.
+
+\textbf{Шаг 1.} Проведём радиусы $OM$, $ON$, $OK$. Они перпендикулярны соответствующим касательным. Диаметр $MN=12$.
+
+\textbf{Шаг 2.} Используем равенство отрезков касательных:
+\[AK=AM=4,\qquad BK=BN.\]
+\textbf{Шаг 3.} По свойству биссектрис (раздел 4) $\angle AOB=90^\circ$. Радиус $OK=6$ является высотой треугольника $AOB$, проведённой к гипотенузе $AB$.
+\begin{center}
+\begin{tikzpicture}[scale=.62]
+\tkzDefPoint(0,0){A}\tkzDefPoint(13,0){B}\tkzDefPoint(4,6){O}\tkzDefPoint(4,0){K}
+\tkzDrawPolygon[black!75](A,B,O)\tkzDrawSegment(O,K)
+\tkzMarkRightAngle[size=.34](A,O,B)\tkzMarkRightAngle[size=.32](O,K,B)
+\tkzDrawPoints(A,B,O,K)\tkzLabelPoints[below](A,B,K)\tkzLabelPoints[above](O)
+\tkzLabelSegment[above](A,K){$4$}\tkzLabelSegment[above](K,B){$x$}\tkzLabelSegment[right](K,O){$6$}
+\end{tikzpicture}
+\end{center}
+\textbf{Шаг 4.} Обозначим $BK=x$. По формуле высоты:
+\[
+OK^2=AK\cdot BK,\qquad 36=4x,\qquad x=9.
+\]
+Значит, $BN=BK=9$, $AB=AK+BK=4+9=13$.
+
+\textbf{Шаг 5.} Площадь треугольника вычислим по основанию $AB$ и высоте $OK$:
+\[
+S_{AOB}=\frac12 AB\cdot OK=\frac12\cdot13\cdot6=39.
+\]
+\idea{Универсальная связь:} если $AM=p$, $BN=q$, то $r^2=pq$. Отсюда $q=r^2/p$, $AB=p+q$, $S_{AOB}=r(p+q)/2$.
+\clearpage
+\topic{8. Окружность в прямоугольном треугольнике}
+Пусть $\angle A=90^\circ$, окружность касается гипотенузы $BC$ в $H$, катетов $AB$ и $AC$ — в $M$ и $N$. Обозначим $BH=p$, $CH=q$, радиус — $r$.
+\begin{center}
+\begin{tikzpicture}[scale=.5]
+\tkzDefPoint(0,0){A}\tkzDefPoint(8,0){B}\tkzDefPoint(0,15){C}\tkzDefPoint(3,3){O}\tkzDefPoint(3,0){M}\tkzDefPoint(0,3){N}\tkzDefPoint(5.6470588,4.4117647){H}
+\tkzDrawPolygon[black!75](A,B,C)\tkzDrawCircle[black!55](O,M)\tkzDrawSegments(O,M O,N O,H)
+\tkzMarkRightAngle[size=.48](B,A,C)\tkzMarkRightAngle[size=.48](O,M,B)\tkzMarkRightAngle[size=.48](A,N,O)\tkzMarkRightAngle[size=.48](O,H,C)
+\tkzDrawPoints(A,B,C,O,M,N,H)\tkzLabelPoint[below left](A){$A$}\tkzLabelPoint[below right](B){$B$}\tkzLabelPoint[above](C){$C$}\tkzLabelPoint[above left](O){$O$}\tkzLabelPoint[below](M){$M$}\tkzLabelPoint[left](N){$N$}\tkzLabelPoint[right](H){$H$}
+\tkzLabelSegment[below](A,M){$r$}\tkzLabelSegment[right](B,H){$p$}\tkzLabelSegment[right](H,C){$q$}
+\end{tikzpicture}
+\end{center}
+Четырёхугольник $AMON$ — прямоугольник с равными соседними сторонами $OM=ON=r$, следовательно, квадрат. Поэтому $AM=AN=r$.
+По свойству касательных $BM=BH=p$, $CN=CH=q$. Получаем
+\[
+AB=p+r,\qquad AC=q+r,\qquad BC=p+q.
+\]
+По теореме Пифагора:
+\[
+(p+r)^2+(q+r)^2=(p+q)^2
+\quad\Longrightarrow\quad r^2+(p+q)r-pq=0.
+\]
+Из двух корней выбираем положительный, поскольку $r>0$.
+\clearpage
+\topic{9. Два примера: отрезки гипотенузы известны}
+\textbf{Пример 1.} Точка касания делит гипотенузу на отрезки $5$ и $12$. Найдём катеты.
+\[
+(5+r)^2+(12+r)^2=17^2,
+\]
+\[
+r^2+17r-60=0,\qquad (r-3)(r+20)=0.
+\]
+Корень $-20$ не подходит. Следовательно, $r=3$, катеты $8$ и $15$.
+Проверка: $8^2+15^2=64+225=289=17^2$.
+
+\textbf{Пример 2.} Отрезки гипотенузы равны $5$ и $2$. Применяем тот же метод:
+\[
+(5+r)^2+(2+r)^2=7^2,
+\qquad r^2+7r-10=0.
+\]
+\[
+D=89,\qquad r=\frac{-7+\sqrt{89}}{2}>0.
+\]
+Второй корень отрицателен. Катеты равны
+\[
+5+r=\frac{3+\sqrt{89}}2,\qquad
+2+r=\frac{\sqrt{89}-3}2.
+\]
+Проверка: сумма квадратов катетов равна $(89+9)/2=49$.
+\topic{10. Типичные ошибки и самопроверка}
+\begin{itemize}
+\item[$\square$] Проведены ли радиусы ко всем нужным точкам касания?
+\item[$\square$] Равные отрезки касательных имеют общее начало?
+\item[$\square$] При двух окружностях проверены оба расположения центров?
+\item[$\square$] Обосновано ли, что $\angle AOB=90^\circ$ в конфигурации с параллельными касательными?
+\item[$\square$] В формуле высоты перемножаются именно два отрезка гипотенузы?
+\item[$\square$] В формуле площади используется высота к выбранному основанию и множитель $1/2$?
+\item[$\square$] При вычислении радиуса отброшены неположительные корни?
+\end{itemize}
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+{\Large\color{darkaccent} Алгоритм: задачи с окружностью и касательными}
+\vspace{10mm}
+\begin{tikzpicture}[node distance=10mm]
+\node[flowstart](start){Начало};
+\node[flowstep,below=of start](radius){Отметьте точки касания.\\Проведите радиусы, отметьте $90^\circ$.};
+\node[flowchoice,below=of radius](choice){Из одной точки проведены две касательные?};
+\node[flowstep,below=13mm of choice](equal){Приравняйте отрезки касательных.\\Проведите биссектрису при необходимости.};
+\node[flowstep,below=of equal](triangle){Выделите прямоугольный треугольник.\\Найдите известные стороны и углы.};
+\node[flowstep,below=of triangle](formula){Выберите формулу: Пифагор, катет против $30^\circ$ или высота к гипотенузе.};
+\node[flowstep,below=of formula](check){Выполните вычисления.\\Проверьте ограничения и допустимые конфигурации.};
+\node[flowstart,below=of check](end){Запишите ответ};
+\draw[flowarrow](start)--(radius);\draw[flowarrow](radius)--(choice);
+\draw[flowarrow](choice)--node[right,font=\small]{да}(equal);
+\draw[flowarrow](choice.east)--++(19mm,0) node[above,font=\small]{нет}|-(triangle.east);
+\draw[flowarrow](equal)--(triangle);\draw[flowarrow](triangle)--(formula);\draw[flowarrow](formula)--(check);\draw[flowarrow](check)--(end);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{Тренировочный блок}
+Выполните все 10 заданий. В геометрических задачах делайте чертёж и обосновывайте применяемые свойства.
+
+\practice{Базовый уровень}
+\begin{enumerate}[label=\arabic*.,series=training]
+\item Из точки $P$ проведена касательная $PT$ к окружности с центром $O$. $OP=13$, $OT=5$. Найдите $PT$.
+\item Прямая $PT$ касается окружности в $T$. $OT=7$, $\angle OPT=30^\circ$. Найдите $OP$.
+\item Из внешней точки $P$ проведены касательные $PA$ и $PB$ к окружности с центром $O$. $PA=8$, $\angle APB=70^\circ$. Найдите $PB$ и $\angle APO$.
+\end{enumerate}
+\practice{Средний уровень}
+\begin{enumerate}[resume=training,label=\arabic*.]
+\item Окружность между двумя параллельными касательными касается третьей прямой, пересекающей их в $A$ и $B$. $O$ — центр окружности. Докажите, что $\angle AOB=90^\circ$, и найдите $\angle ABO$, если $\angle BAO=32^\circ$.
+\item Две окружности радиусов $4$ и $9$ касаются одной прямой. Линия центров образует с ней угол $30^\circ$. Найдите все возможные расстояния между центрами.
+\item В прямоугольном треугольнике $ABC$ ($\angle C=90^\circ$) высота $CH$ делит гипотенузу на отрезки $AH=4$, $HB=16$. Найдите $CH$, $AC$ и $BC$.
+\item Окружность с центром $O$ и радиусом $8$ касается двух параллельных прямых в $M,N$ и третьей прямой в $K$. Третья прямая пересекает первые две в $A,B$ соответственно. $AM=4$. Найдите $BN$, $AB$ и $S_{AOB}$.
+\end{enumerate}
+\practice{Повышенный уровень}
+\begin{enumerate}[resume=training,label=\arabic*.]
+\item В прямоугольном треугольнике точка касания вписанной окружности делит гипотенузу на отрезки $3$ и $10$. Найдите радиус и оба катета.
+\item В аналогичной конфигурации трёх касательных известно $AM=5$ и $BN=20$. Найдите радиус, расстояние между параллельными прямыми и $S_{AOB}$.
+\item Две окружности разных радиусов касаются одной прямой. Линия центров пересекает эту прямую под углом $30^\circ$. При расположении центров по одну сторону расстояние между ними равно $12$, по разные стороны — $28$. Найдите радиусы окружностей.
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}c X@{}}
+\toprule
+\textbf{№}&\textbf{Ответ}\\\midrule
+1&$12$\\
+2&$14$\\
+3&$PB=8$; $\angle APO=35^\circ$\\
+4&$\angle AOB=90^\circ$; $\angle ABO=58^\circ$\\
+5&$10$ или $26$\\
+6&$CH=8$; $AC=4\sqrt5$; $BC=8\sqrt5$\\
+7&$BN=16$; $AB=20$; $S_{AOB}=80$\\
+8&$r=2$; катеты $5$ и $12$\\
+9&$r=10$; расстояние $20$; $S_{AOB}=125$\\
+10&$R=10$; $r=4$\\\bottomrule
+\end{tabularx}
+\end{center}
+\topic{Итоговая памятка}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}p{.37\linewidth} X@{}}
+\toprule
+\textbf{Сигнал в условии}&\textbf{Полезное действие}\\\midrule
+Касательная&Проведите радиус и отметьте прямой угол.\\
+Две касательные из точки&Приравняйте отрезки; используйте биссектрису.\\
+Угол $30^\circ$&Гипотенуза вдвое больше противолежащего катета.\\
+Две окружности&Рассмотрите сумму и разность расстояний до пересечения линии центров с касательной.\\
+Высота к гипотенузе&Используйте $h^2=pq$.\\
+Вписанная окружность&Выразите стороны через отрезки касательных и радиус; примените теорему Пифагора.\\\bottomrule
+\end{tabularx}
+\end{document}
