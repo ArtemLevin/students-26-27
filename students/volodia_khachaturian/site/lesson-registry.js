@@ -1250,7 +1250,6 @@ export const LESSONS=[
       "competencyId": "dyn_07",
       "evidenceAnchor": "dynamics",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Равнодействующая сил",
       "practiceDisposition": "manual"
     },
@@ -1258,7 +1257,6 @@ export const LESSONS=[
       "competencyId": "dyn_08",
       "evidenceAnchor": "dynamics",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Второй закон Ньютона",
       "practiceDisposition": "manual"
     },
@@ -1266,7 +1264,6 @@ export const LESSONS=[
       "competencyId": "dyn_09",
       "evidenceAnchor": "balance",
       "relation": "touched",
-      "masteryClaim": null,
       "label": "Нулевая равнодействующая",
       "practiceDisposition": "manual"
     },
@@ -1274,7 +1271,6 @@ export const LESSONS=[
       "competencyId": "kin_17",
       "evidenceAnchor": "path",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Ускорение",
       "practiceDisposition": "manual"
     },
@@ -1282,7 +1278,6 @@ export const LESSONS=[
       "competencyId": "kin_20",
       "evidenceAnchor": "path",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Перемещение при ускорении",
       "practiceDisposition": "manual"
     },
@@ -1290,7 +1285,6 @@ export const LESSONS=[
       "competencyId": "kin_21",
       "evidenceAnchor": "path",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Связь скорости и пути",
       "practiceDisposition": "manual"
     },
@@ -1298,7 +1292,6 @@ export const LESSONS=[
       "competencyId": "kin_24",
       "evidenceAnchor": "graph",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "График скорости",
       "practiceDisposition": "manual"
     },
@@ -1306,7 +1299,6 @@ export const LESSONS=[
       "competencyId": "kin_30",
       "evidenceAnchor": "circle",
       "relation": "touched",
-      "masteryClaim": null,
       "label": "Период и частота",
       "practiceDisposition": "manual"
     },
@@ -1314,7 +1306,6 @@ export const LESSONS=[
       "competencyId": "kin_31",
       "evidenceAnchor": "circle",
       "relation": "touched",
-      "masteryClaim": null,
       "label": "Линейная скорость",
       "practiceDisposition": "manual"
     },
@@ -1322,7 +1313,6 @@ export const LESSONS=[
       "competencyId": "kin_32",
       "evidenceAnchor": "circle",
       "relation": "touched",
-      "masteryClaim": null,
       "label": "Центростремительное ускорение",
       "practiceDisposition": "manual"
     },
@@ -1330,7 +1320,6 @@ export const LESSONS=[
       "competencyId": "exam_02",
       "evidenceAnchor": "path",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Выбор формулы",
       "practiceDisposition": "manual"
     },
@@ -1338,7 +1327,6 @@ export const LESSONS=[
       "competencyId": "exam_25",
       "evidenceAnchor": "states",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Отношения величин",
       "practiceDisposition": "manual"
     },
@@ -1346,8 +1334,28 @@ export const LESSONS=[
       "competencyId": "measure_03",
       "evidenceAnchor": "units",
       "relation": "practiced",
-      "masteryClaim": null,
       "label": "Единицы СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_02",
+      "evidenceAnchor": "balance",
+      "relation": "touched",
+      "label": "Первый закон Ньютона",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_06",
+      "evidenceAnchor": "training",
+      "relation": "touched",
+      "label": "Сложение сил, направленных вдоль одной прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_29",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Равномерное движение по окружности",
       "practiceDisposition": "manual"
     }
   ],

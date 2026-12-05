@@ -2362,6 +2362,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Запись множества решений · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_double_angle",
+      "evidenceAnchor": "trig",
+      "relation": "touched",
+      "label": "Формулы двойного угла",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {

@@ -875,6 +875,62 @@ export const LESSONS=[
       "competencyId": "frac_base_11",
       "evidenceAnchor": "equations",
       "relation": "touched"
+    },
+    {
+      "competencyId": "frac_base_04",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Неправильная дробь",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "frac_base_12",
+      "evidenceAnchor": "borrow",
+      "relation": "touched",
+      "label": "Приведение дроби к новому знаменателю",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "frac_base_13",
+      "evidenceAnchor": "borrow",
+      "relation": "touched",
+      "label": "Сравнение дробей с одинаковыми знаменателями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "frac_base_15",
+      "evidenceAnchor": "borrow",
+      "relation": "touched",
+      "label": "Сравнение дробей приведением к общему знаменателю",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "frac_ops_01",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Сложение дробей с одинаковыми знаменателями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "frac_ops_02",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Вычитание дробей с одинаковыми знаменателями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "frac_ops_03",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Сложение дробей с разными знаменателями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dec_19",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Перевод обыкновенной дроби в конечную десятичную",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {

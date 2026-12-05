@@ -527,6 +527,13 @@ export const LESSONS=[
       "competencyId": "ege27_10_012",
       "evidenceAnchor": "annuity",
       "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_13_003",
+      "evidenceAnchor": "deposit",
+      "relation": "touched",
+      "label": "Ежегодное начисление процентов",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {

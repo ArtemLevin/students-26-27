@@ -223,153 +223,174 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-11-13",
-    "ktpRefs": [],
-    "href": "13.11.26.html",
-    "title": "Одна длина. Два взгляда.",
-    "navTitle": "Одна длина. Два взгляда.",
-    "navSubtitle": "Екатерина Скелли · 13 ноября 2026 · прямоугольник из девяти квадратов, системы и совокупности неравенств. Пошаговый разбор, числовая прямая и 10 задач.",
-    "summary": "Екатерина Скелли · 13 ноября 2026 · прямоугольник из девяти квадратов, системы и совокупности неравенств. Пошаговый разбор, числовая прямая и 10 задач.",
-    "topics": [
-      "прямоугольник из девяти квадратов",
-      "выражение длин через одну переменную",
-      "составление уравнения по противоположным сторонам",
-      "система неравенств и пересечение",
-      "совокупность неравенств и объединение",
-      "числовая прямая и границы промежутков"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "geo_quads_07",
-        "evidenceAnchor": "geometry",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "geo_quads_09",
-        "evidenceAnchor": "geometry",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "alg_models_02",
-        "evidenceAnchor": "equal-sides",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "alg_ineq_07",
-        "evidenceAnchor": "intervals",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_ineq_08",
-        "evidenceAnchor": "intervals",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_ineq_09",
-        "evidenceAnchor": "intervals",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_ineq_10",
-        "evidenceAnchor": "intervals",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_ineq_11",
-        "evidenceAnchor": "intervals",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "stat_data_07",
-        "evidenceAnchor": "intervals",
-        "relation": "touched"
-      }
-    ],
-    "materials": {
+  "date": "2026-11-13",
+  "ktpRefs": [],
+  "href": "13.11.26.html",
+  "title": "Одна длина. Два взгляда.",
+  "navTitle": "Одна длина. Два взгляда.",
+  "navSubtitle": "Екатерина Скелли · 13 ноября 2026 · прямоугольник из девяти квадратов, системы и совокупности неравенств. Пошаговый разбор, числовая прямая и 10 задач.",
+  "summary": "Екатерина Скелли · 13 ноября 2026 · прямоугольник из девяти квадратов, системы и совокупности неравенств. Пошаговый разбор, числовая прямая и 10 задач.",
+  "topics": [
+    "прямоугольник из девяти квадратов",
+    "выражение длин через одну переменную",
+    "составление уравнения по противоположным сторонам",
+    "система неравенств и пересечение",
+    "совокупность неравенств и объединение",
+    "числовая прямая и границы промежутков"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "geo_quads_07",
+      "evidenceAnchor": "geometry",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "geo_quads_09",
+      "evidenceAnchor": "geometry",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_models_02",
+      "evidenceAnchor": "equal-sides",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_ineq_07",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_08",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_09",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_10",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_11",
+      "evidenceAnchor": "intervals",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "stat_data_07",
+      "evidenceAnchor": "intervals",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "stat_data_08",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Пересечение множеств",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
     "html": "13.11.26.html",
     "tex": "../tex_doсs/13.11.26.tex"
   }
-  },
+},
   {
-    "date": "2026-11-04",
-    "ktpRefs": [],
-    "href": "04.11.26.html",
-    "title": "Увидеть границы. Удержать знак.",
-    "navTitle": "Увидеть границы. Удержать знак.",
-    "navSubtitle": "Екатерина Скелли · 04.11.2026 · подготовка к контрольной: линейные неравенства, числовые промежутки, оценки выражений, графический метод и параметр. Чек-лист, 20 упражнений и лаборатория.",
-    "summary": "Екатерина Скелли · 04.11.2026 · подготовка к контрольной: линейные неравенства, числовые промежутки, оценки выражений, графический метод и параметр. Чек-лист, 20 упражнений и лаборатория.",
-    "topics": [
-      "линейные и двойные неравенства",
-      "числовые промежутки и операции над множествами",
-      "оценки выражений и ограничения при делении",
-      "графический метод и пересечение прямых",
-      "неравенства с параметром",
-      "подготовка к контрольной: 20 упражнений"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "alg_ineq_01",
-        "evidenceAnchor": "training",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_ineq_05",
-        "evidenceAnchor": "linear",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_ineq_06",
-        "evidenceAnchor": "linear",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_ineq_07",
-        "evidenceAnchor": "intervals",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_ineq_08",
-        "evidenceAnchor": "intervals",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_ineq_10",
-        "evidenceAnchor": "intervals",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_ineq_11",
-        "evidenceAnchor": "estimates",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_functions_06",
-        "evidenceAnchor": "graph",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_functions_07",
-        "evidenceAnchor": "graph",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_models_08",
-        "evidenceAnchor": "training",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_ineq_12",
-        "evidenceAnchor": "training",
-        "relation": "practiced"
-      }
-    ],
-    "materials": {
+  "date": "2026-11-04",
+  "ktpRefs": [],
+  "href": "04.11.26.html",
+  "title": "Увидеть границы. Удержать знак.",
+  "navTitle": "Увидеть границы. Удержать знак.",
+  "navSubtitle": "Екатерина Скелли · 04.11.2026 · подготовка к контрольной: линейные неравенства, числовые промежутки, оценки выражений, графический метод и параметр. Чек-лист, 20 упражнений и лаборатория.",
+  "summary": "Екатерина Скелли · 04.11.2026 · подготовка к контрольной: линейные неравенства, числовые промежутки, оценки выражений, графический метод и параметр. Чек-лист, 20 упражнений и лаборатория.",
+  "topics": [
+    "линейные и двойные неравенства",
+    "числовые промежутки и операции над множествами",
+    "оценки выражений и ограничения при делении",
+    "графический метод и пересечение прямых",
+    "неравенства с параметром",
+    "подготовка к контрольной: 20 упражнений"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "alg_ineq_01",
+      "evidenceAnchor": "training",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_05",
+      "evidenceAnchor": "linear",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_06",
+      "evidenceAnchor": "linear",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_07",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_08",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_10",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_11",
+      "evidenceAnchor": "estimates",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_functions_06",
+      "evidenceAnchor": "graph",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_functions_07",
+      "evidenceAnchor": "graph",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_models_08",
+      "evidenceAnchor": "training",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_12",
+      "evidenceAnchor": "training",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_03",
+      "evidenceAnchor": "linear",
+      "relation": "touched",
+      "label": "Прибавление одного числа к частям неравенства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "alg_ineq_04",
+      "evidenceAnchor": "linear",
+      "relation": "touched",
+      "label": "Умножение неравенства на положительное число",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
     "html": "04.11.26.html",
     "pdf": "../pdf_docs/04.11.26.pdf",
     "lab": "04.11.26-lab.html",
     "tex": "../tex_doсs/04.11.26.tex"
   }
-  },
+},
   {
   "date": "2026-10-28",
   "ktpRefs": [],
@@ -525,74 +546,88 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-10-10",
-    "ktpRefs": [],
-    "href": "10.10.26.html",
-    "title": "Оценка выражений и неравенства",
-    "navTitle": "Оценка выражений и неравенства",
-    "navSubtitle": "Екатерина Скелли · оценка выражений, действия с промежутками, линейные неравенства и целые решения · 10.10.2026",
-    "summary": "Екатерина Скелли · оценка выражений, действия с промежутками, линейные неравенства и целые решения · 10.10.2026",
-    "topics": [
-      "оценка выражений",
-      "арифметика промежутков",
-      "линейные неравенства",
-      "целые решения",
-      "текстовые задачи"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "alg_ineq_02",
-        "evidenceAnchor": "estimates",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_ineq_05",
-        "evidenceAnchor": "inequalities",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_ineq_06",
-        "evidenceAnchor": "inequalities",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_ineq_07",
-        "evidenceAnchor": "inequalities",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "alg_ineq_08",
-        "evidenceAnchor": "inequalities",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_ineq_11",
-        "evidenceAnchor": "estimates",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_ineq_12",
-        "evidenceAnchor": "cases",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "alg_models_07",
-        "evidenceAnchor": "cases",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "alg_models_08",
-        "evidenceAnchor": "cases",
-        "relation": "practiced"
-      }
-    ],
-    "materials": {
+  "date": "2026-10-10",
+  "ktpRefs": [],
+  "href": "10.10.26.html",
+  "title": "Оценка выражений и неравенства",
+  "navTitle": "Оценка выражений и неравенства",
+  "navSubtitle": "Екатерина Скелли · оценка выражений, действия с промежутками, линейные неравенства и целые решения · 10.10.2026",
+  "summary": "Екатерина Скелли · оценка выражений, действия с промежутками, линейные неравенства и целые решения · 10.10.2026",
+  "topics": [
+    "оценка выражений",
+    "арифметика промежутков",
+    "линейные неравенства",
+    "целые решения",
+    "текстовые задачи"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "alg_ineq_02",
+      "evidenceAnchor": "estimates",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_05",
+      "evidenceAnchor": "inequalities",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_06",
+      "evidenceAnchor": "inequalities",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_07",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_ineq_08",
+      "evidenceAnchor": "inequalities",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_11",
+      "evidenceAnchor": "estimates",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_12",
+      "evidenceAnchor": "cases",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_models_07",
+      "evidenceAnchor": "cases",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_models_08",
+      "evidenceAnchor": "cases",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_03",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Прибавление одного числа к частям неравенства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "alg_ineq_04",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Умножение неравенства на положительное число",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
     "html": "10.10.26.html",
     "pdf": "../pdf_docs/10.10.26.pdf",
     "lab": "10.10.26-lab.html",
     "tex": "../tex_doсs/10.10.26.tex"
   }
-  },
+},
   {
   "date": "2026-10-03",
   "ktpRefs": [],
@@ -792,6 +827,7 @@ export const LESSONS=[
   "href": "26.09.26.html",
   "title": "Увидеть конструкцию",
   "navTitle": "Увидеть конструкцию",
+  "navSubtitle": "Екатерина Скелли · МЦКО · геометрия и статистика · 26.09.2026",
   "summary": "Екатерина Скелли · МЦКО · геометрия и статистика · 26.09.2026",
   "topics": [],
   "outcomes": [
@@ -850,6 +886,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Связь вписанного и центрального углов · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "stat_scatter_01",
+      "evidenceAnchor": "stats",
+      "relation": "touched",
+      "label": "Размах числового набора",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -865,6 +908,7 @@ export const LESSONS=[
   "href": "19.09.26.html",
   "title": "Геометрия, статистика и вероятность",
   "navTitle": "Геометрия, статистика и вероятность",
+  "navSubtitle": "Екатерина Скелли · геометрия треугольника, статистика и вероятность · 19.09.2026",
   "summary": "Екатерина Скелли · геометрия треугольника, статистика и вероятность · 19.09.2026",
   "topics": [],
   "outcomes": [
@@ -965,6 +1009,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Вероятность противоположного события · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "foundation_01",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Вертикальные углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "foundation_02",
+      "evidenceAnchor": "geometry",
+      "relation": "touched",
+      "label": "Смежные углы",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
