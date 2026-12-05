@@ -19,7 +19,17 @@ test('November 30 is unique, chronological and linked to existing materials',()=
   assert.deepEqual(LESSONS.map(x=>x.date),LESSONS.map(x=>x.date).sort().reverse());
   assert.deepEqual(entry.materials,metadata.materials);
   for(const rel of Object.values(entry.materials))assert.ok(fs.existsSync(path.resolve(site,rel)),rel);
-  assert.equal(entry.outcomes.length,21);
+  // Preserve every original outcome while allowing reviewed additive evidence.
+  const evidenceKey=o=>JSON.stringify([o.competencyId,o.evidenceAnchor,o.relation,o.masteryClaim]);
+  const historical=[["oge_9_1_1","linear","practiced",null],["oge_9_1_3","linear","practiced",null],["oge_9_2_2","factoring","practiced",null],["oge_9_2_3","quadratic","practiced",null],["oge_8_3_2","identities","practiced",null],["oge_20_1_2","linear","touched",null],["oge_13_1_1","inequalities","practiced",null],["oge_13_1_2","inequalities","practiced",null],["oge_13_1_3","inequalities","practiced",null],["oge_13_1_4","inequalities","practiced",null],["oge_13_3_1","system-ineq","practiced",null],["oge_13_3_3","system-ineq","practiced",null],["oge_13_3_4","system-ineq","practiced",null],["oge_20_3_1","substitution","practiced",null],["oge_20_3_4","substitution","practiced",null],["oge_13_2_1","intervals","practiced",null],["oge_13_2_2","intervals","practiced",null],["oge_13_2_3","intervals","practiced",null],["oge_13_2_4","intervals","practiced",null],["oge_20_2_1","products","touched",null],["oge_20_2_4","products","touched",null]];
+  const canonical=metadata.outcomes.map(evidenceKey);
+  assert.equal(new Set(canonical).size,canonical.length,'duplicate canonical evidence');
+  for(const old of historical)assert.ok(canonical.includes(JSON.stringify(old)),'historical outcome lost: '+old[0]);
+  assert.deepEqual(intent.outcomes.map(evidenceKey).sort(),[...canonical].sort(),'intent and canonical evidence must agree');
+  for(const outcome of metadata.outcomes)if(!historical.some(old=>JSON.stringify(old)===evidenceKey(outcome))) {
+    assert.equal(outcome.relation,'touched');assert.equal(outcome.masteryClaim,null);
+  }
+  assert.equal(entry.outcomes.length,canonical.length);
   assert.equal(metadata.outcomes.length,intent.outcomes.length);
   for(const o of intent.outcomes){
     assert.match(page,new RegExp('id="'+o.evidenceAnchor+'"'));
