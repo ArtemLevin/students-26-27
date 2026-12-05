@@ -1073,6 +1073,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Включать граничные точки и исключать точки ОДЗ",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "functions_04",
+      "evidenceAnchor": "intervals",
+      "relation": "touched",
+      "label": "Находить нули и промежутки знакопостоянства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_01",
+      "evidenceAnchor": "squares",
+      "relation": "touched",
+      "label": "Приводить многочлен к стандартному виду",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
