@@ -40,6 +40,13 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Делимость степенных выражений",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_sequences",
+      "evidenceAnchor": "cycles",
+      "relation": "touched",
+      "label": "Последовательности",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -106,6 +113,13 @@ export const LESSONS=[
       "relation": "practiced",
       "label": "Иррациональные уравнения",
       "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_equivalence",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Равносильность преобразований",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -157,6 +171,13 @@ export const LESSONS=[
       "evidenceAnchor": "section",
       "relation": "practiced",
       "label": "Отсечение по средней линии",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_similarity",
+      "evidenceAnchor": "section",
+      "relation": "touched",
+      "label": "Подобие треугольников",
       "practiceDisposition": "manual"
     }
   ],
@@ -219,6 +240,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Ромб: диагонали и площадь",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t1_areas",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Площади треугольников",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -259,6 +287,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Знакомство с целочисленными уравнениями",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t19_sequences",
+      "evidenceAnchor": "interval",
+      "relation": "touched",
+      "label": "Последовательности",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -269,119 +304,133 @@ export const LESSONS=[
   }
 },
 {
-    "date": "2026-11-19",
-    "ktpRefs": [],
-    "href": "19.11.26.html",
-    "title": "Прямоугольный параллелепипед и куб",
-    "navTitle": "Прямоугольный параллелепипед и куб",
-    "navSubtitle": "Ксения Клыкова · 19 ноября 2026: прямоугольный параллелепипед и куб, объём, полная поверхность, диагонали, изменение объёма и 10 задач Пути А.",
-    "summary": "Ксения Клыкова · 19 ноября 2026: прямоугольный параллелепипед и куб, объём, полная поверхность, диагонали, изменение объёма и 10 задач Пути А.",
-    "topics": [
-      "объём прямоугольного параллелепипеда, выбор основания и высоты",
-      "площадь полной поверхности и отличие от площади одной грани",
-      "диагонали грани и пространственная диагональ, теорема Пифагора",
-      "формулы куба и нахождение площади через диагонали",
-      "изменение ребра куба и объёма, уравнение с кубом суммы",
-      "10 упражнений Пути А"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "t3_box",
-        "evidenceAnchor": "box",
-        "relation": "practiced",
-        "label": "Объём прямоугольного параллелепипеда и поиск недостающего ребра",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t3_surface",
-        "evidenceAnchor": "surface",
-        "relation": "practiced",
-        "label": "Полная поверхность и площадь одной грани",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t3_cube",
-        "evidenceAnchor": "cube",
-        "relation": "practiced",
-        "label": "Формулы куба и диагонали",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t3_similarity",
-        "evidenceAnchor": "change",
-        "relation": "touched",
-        "label": "Зависимость объёма куба от изменения длины ребра",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "19.11.26.html",
-      "pdf": "../pdf_docs/19.11.26.pdf",
-      "tex": "../tex_docs/19.11.26.tex",
-      "lab": "19.11.26-lab.html"
+  "date": "2026-11-19",
+  "ktpRefs": [],
+  "href": "19.11.26.html",
+  "title": "Прямоугольный параллелепипед и куб",
+  "navTitle": "Прямоугольный параллелепипед и куб",
+  "navSubtitle": "Ксения Клыкова · 19 ноября 2026: прямоугольный параллелепипед и куб, объём, полная поверхность, диагонали, изменение объёма и 10 задач Пути А.",
+  "summary": "Ксения Клыкова · 19 ноября 2026: прямоугольный параллелепипед и куб, объём, полная поверхность, диагонали, изменение объёма и 10 задач Пути А.",
+  "topics": [
+    "объём прямоугольного параллелепипеда, выбор основания и высоты",
+    "площадь полной поверхности и отличие от площади одной грани",
+    "диагонали грани и пространственная диагональ, теорема Пифагора",
+    "формулы куба и нахождение площади через диагонали",
+    "изменение ребра куба и объёма, уравнение с кубом суммы",
+    "10 упражнений Пути А"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t3_box",
+      "evidenceAnchor": "box",
+      "relation": "practiced",
+      "label": "Объём прямоугольного параллелепипеда и поиск недостающего ребра",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_surface",
+      "evidenceAnchor": "surface",
+      "relation": "practiced",
+      "label": "Полная поверхность и площадь одной грани",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_cube",
+      "evidenceAnchor": "cube",
+      "relation": "practiced",
+      "label": "Формулы куба и диагонали",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_similarity",
+      "evidenceAnchor": "change",
+      "relation": "touched",
+      "label": "Зависимость объёма куба от изменения длины ребра",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_right",
+      "evidenceAnchor": "diagonals",
+      "relation": "touched",
+      "label": "Прямоугольный треугольник",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "19.11.26.html",
+    "pdf": "../pdf_docs/19.11.26.pdf",
+    "tex": "../tex_docs/19.11.26.tex",
+    "lab": "19.11.26-lab.html"
+  }
+},
   {
-    "date": "2026-11-14",
-    "ktpRefs": [],
-    "href": "14.11.26.html",
-    "title": "Остатки и чётность чисел",
-    "navTitle": "Остатки и чётность чисел",
-    "navSubtitle": "Ксения Клыкова · 14 ноября 2026: остатки при делении, сравнения по модулю, чётность, арифметика остатков, квадраты и 10 задач Пути А.",
-    "summary": "Ксения Клыкова · 14 ноября 2026: остатки при делении, сравнения по модулю, чётность, арифметика остатков, квадраты и 10 задач Пути А.",
-    "topics": [
-      "деление с остатком, сравнения и периодичность по модулю 2 и 3",
-      "чётные и нечётные числа: формулы 2k и 2k+1",
-      "арифметика остатков при сложении, вычитании, умножении и возведении в степень",
-      "делимость произведений последовательных чисел и инвариант чётности",
-      "остатки квадратов по модулям 4 и 8",
-      "невозможность целочисленных решений уравнения x²+y²=2027",
-      "10 упражнений Пути А"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "t19_remainders",
-        "evidenceAnchor": "remainders",
-        "relation": "practiced",
-        "label": "Деление с остатком и сравнения по модулю",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t19_parity",
-        "evidenceAnchor": "parity",
-        "relation": "practiced",
-        "label": "Доказательство чётности по формам 2k и 2k+1",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t19_divisibility",
-        "evidenceAnchor": "consecutive",
-        "relation": "practiced",
-        "label": "Делимость произведения последовательных чисел",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t19_invariants",
-        "evidenceAnchor": "consecutive",
-        "relation": "touched",
-        "label": "Инвариант чётности при операциях",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t19_integer_eq",
-        "evidenceAnchor": "equation",
-        "relation": "touched",
-        "label": "Проверка целочисленного уравнения по остаткам квадратов",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "14.11.26.html",
-      "pdf": "../pdf_docs/14.11.26.pdf",
-      "tex": "../tex_docs/14.11.26.tex",
-      "lab": "14.11.26-lab.html"
+  "date": "2026-11-14",
+  "ktpRefs": [],
+  "href": "14.11.26.html",
+  "title": "Остатки и чётность чисел",
+  "navTitle": "Остатки и чётность чисел",
+  "navSubtitle": "Ксения Клыкова · 14 ноября 2026: остатки при делении, сравнения по модулю, чётность, арифметика остатков, квадраты и 10 задач Пути А.",
+  "summary": "Ксения Клыкова · 14 ноября 2026: остатки при делении, сравнения по модулю, чётность, арифметика остатков, квадраты и 10 задач Пути А.",
+  "topics": [
+    "деление с остатком, сравнения и периодичность по модулю 2 и 3",
+    "чётные и нечётные числа: формулы 2k и 2k+1",
+    "арифметика остатков при сложении, вычитании, умножении и возведении в степень",
+    "делимость произведений последовательных чисел и инвариант чётности",
+    "остатки квадратов по модулям 4 и 8",
+    "невозможность целочисленных решений уравнения x²+y²=2027",
+    "10 упражнений Пути А"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t19_remainders",
+      "evidenceAnchor": "remainders",
+      "relation": "practiced",
+      "label": "Деление с остатком и сравнения по модулю",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_parity",
+      "evidenceAnchor": "parity",
+      "relation": "practiced",
+      "label": "Доказательство чётности по формам 2k и 2k+1",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_divisibility",
+      "evidenceAnchor": "consecutive",
+      "relation": "practiced",
+      "label": "Делимость произведения последовательных чисел",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_invariants",
+      "evidenceAnchor": "consecutive",
+      "relation": "touched",
+      "label": "Инвариант чётности при операциях",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_integer_eq",
+      "evidenceAnchor": "equation",
+      "relation": "touched",
+      "label": "Проверка целочисленного уравнения по остаткам квадратов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_sequences",
+      "evidenceAnchor": "consecutive",
+      "relation": "touched",
+      "label": "Последовательности",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "14.11.26.html",
+    "pdf": "../pdf_docs/14.11.26.pdf",
+    "tex": "../tex_docs/14.11.26.tex",
+    "lab": "14.11.26-lab.html"
+  }
+},
   {
     "date": "2026-11-12",
     "ktpRefs": [],
@@ -422,238 +471,266 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-11-09",
-    "ktpRefs": [],
-    "href": "09.11.26.html",
-    "title": "Кредит: от остатка долга к платежу",
-    "navTitle": "Кредит: от остатка долга к платежу",
-    "navSubtitle": "Ксения Клыкова · 9 ноября 2026: банковские кредиты, графики остатка долга, проценты, платежи, ограничения и 10 заданий Пути А.",
-    "summary": "Ксения Клыкова · 9 ноября 2026: банковские кредиты, графики остатка долга, проценты, платежи, ограничения и 10 заданий Пути А.",
-    "topics": [
-      "таблица остатков долга и последовательность начисления процентов",
-      "кредит на 750 тыс. рублей: три годовых платежа и переплата",
-      "ограничение каждого платежа и максимальная целая сумма кредита",
-      "ограничение общей суммы выплат за четыре года",
-      "ежемесячные 5% и процент переплаты за шесть месяцев",
-      "10 развёрнутых упражнений Пути А"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "t16_credits",
-        "evidenceAnchor": "model",
-        "relation": "touched",
-        "label": "Периодическое начисление процентов по кредиту",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t16_debt_table",
-        "evidenceAnchor": "example",
-        "relation": "touched",
-        "label": "Таблица изменения остатка долга",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t16_payment_sum",
-        "evidenceAnchor": "sum",
-        "relation": "touched",
-        "label": "Общая сумма выплат и переплата",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t16_optimal",
-        "evidenceAnchor": "limits",
-        "relation": "touched",
-        "label": "Наибольшая сумма кредита при ограничениях",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t9_units",
-        "evidenceAnchor": "checks",
-        "relation": "touched",
-        "label": "Единицы измерения и строгое неравенство",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "09.11.26.html",
-      "pdf": "../pdf_docs/09.11.26.pdf",
-      "tex": "../tex_docs/09.11.26.tex",
-      "lab": "09.11.26-lab.html"
+  "date": "2026-11-09",
+  "ktpRefs": [],
+  "href": "09.11.26.html",
+  "title": "Кредит: от остатка долга к платежу",
+  "navTitle": "Кредит: от остатка долга к платежу",
+  "navSubtitle": "Ксения Клыкова · 9 ноября 2026: банковские кредиты, графики остатка долга, проценты, платежи, ограничения и 10 заданий Пути А.",
+  "summary": "Ксения Клыкова · 9 ноября 2026: банковские кредиты, графики остатка долга, проценты, платежи, ограничения и 10 заданий Пути А.",
+  "topics": [
+    "таблица остатков долга и последовательность начисления процентов",
+    "кредит на 750 тыс. рублей: три годовых платежа и переплата",
+    "ограничение каждого платежа и максимальная целая сумма кредита",
+    "ограничение общей суммы выплат за четыре года",
+    "ежемесячные 5% и процент переплаты за шесть месяцев",
+    "10 развёрнутых упражнений Пути А"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t16_credits",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Периодическое начисление процентов по кредиту",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_debt_table",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Таблица изменения остатка долга",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_payment_sum",
+      "evidenceAnchor": "sum",
+      "relation": "touched",
+      "label": "Общая сумма выплат и переплата",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_optimal",
+      "evidenceAnchor": "limits",
+      "relation": "touched",
+      "label": "Наибольшая сумма кредита при ограничениях",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t9_units",
+      "evidenceAnchor": "checks",
+      "relation": "touched",
+      "label": "Единицы измерения и строгое неравенство",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_variable",
+      "evidenceAnchor": "example",
+      "relation": "touched",
+      "label": "Неравные платежи",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "09.11.26.html",
+    "pdf": "../pdf_docs/09.11.26.pdf",
+    "tex": "../tex_docs/09.11.26.tex",
+    "lab": "09.11.26-lab.html"
+  }
+},
   {
-    "date": "2026-11-06",
-    "ktpRefs": [],
-    "href": "06.11.26.html",
-    "title": "Как устроены вклады и кредиты",
-    "navTitle": "Как устроены вклады и кредиты",
-    "navSubtitle": "Ксения Клыкова, 6 ноября 2026: как распознавать вклад, дифференцированный и аннуитетный кредит, находить ставку, полную сумму платежей и проверять вычисления. 10 задач Пути А.",
-    "summary": "Ксения Клыкова, 6 ноября 2026: как распознавать вклад, дифференцированный и аннуитетный кредит, находить ставку, полную сумму платежей и проверять вычисления. 10 задач Пути А.",
-    "topics": [
-      "распознавание вклада, дифференцированного и аннуитетного кредита по тексту",
-      "вклад с пополнением после начисления процентов и поиск ставки",
-      "корень из большого дискриминанта через полные квадраты",
-      "уменьшение тела кредита и формула суммы платежей",
-      "равные аннуитетные платежи и проверка остатков долга",
-      "перевод тысяч и миллионов в рубли, вычислительная аккуратность",
-      "10 упражнений Пути А"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "t16_deposits",
-        "evidenceAnchor": "deposit",
-        "relation": "practiced",
-        "label": "Вклад с ежегодными процентами",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t16_deposit_contrib",
-        "evidenceAnchor": "deposit",
-        "relation": "practiced",
-        "label": "Вклад с пополнением после первого года",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t16_diff",
-        "evidenceAnchor": "differentiated",
-        "relation": "practiced",
-        "label": "Дифференцированная схема кредитования",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t16_payment_sum",
-        "evidenceAnchor": "differentiated",
-        "relation": "practiced",
-        "label": "Сумма выплат и процентов по кредиту",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t16_annuity",
-        "evidenceAnchor": "annuity",
-        "relation": "touched",
-        "label": "Аннуитетные ежегодные платежи",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t7_radical_num",
-        "evidenceAnchor": "root",
-        "relation": "practiced",
-        "label": "Извлечение корня из большого дискриминанта",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t9_units",
-        "evidenceAnchor": "notes",
-        "relation": "touched",
-        "label": "Согласование рублей, тысяч и миллионов",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "06.11.26.html",
-      "pdf": "../pdf_docs/06.11.26.pdf",
-      "tex": "../tex_docs/06.11.26.tex",
-      "lab": "06.11.26-lab.html"
+  "date": "2026-11-06",
+  "ktpRefs": [],
+  "href": "06.11.26.html",
+  "title": "Как устроены вклады и кредиты",
+  "navTitle": "Как устроены вклады и кредиты",
+  "navSubtitle": "Ксения Клыкова, 6 ноября 2026: как распознавать вклад, дифференцированный и аннуитетный кредит, находить ставку, полную сумму платежей и проверять вычисления. 10 задач Пути А.",
+  "summary": "Ксения Клыкова, 6 ноября 2026: как распознавать вклад, дифференцированный и аннуитетный кредит, находить ставку, полную сумму платежей и проверять вычисления. 10 задач Пути А.",
+  "topics": [
+    "распознавание вклада, дифференцированного и аннуитетного кредита по тексту",
+    "вклад с пополнением после начисления процентов и поиск ставки",
+    "корень из большого дискриминанта через полные квадраты",
+    "уменьшение тела кредита и формула суммы платежей",
+    "равные аннуитетные платежи и проверка остатков долга",
+    "перевод тысяч и миллионов в рубли, вычислительная аккуратность",
+    "10 упражнений Пути А"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t16_deposits",
+      "evidenceAnchor": "deposit",
+      "relation": "practiced",
+      "label": "Вклад с ежегодными процентами",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_deposit_contrib",
+      "evidenceAnchor": "deposit",
+      "relation": "practiced",
+      "label": "Вклад с пополнением после первого года",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_diff",
+      "evidenceAnchor": "differentiated",
+      "relation": "practiced",
+      "label": "Дифференцированная схема кредитования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_payment_sum",
+      "evidenceAnchor": "differentiated",
+      "relation": "practiced",
+      "label": "Сумма выплат и процентов по кредиту",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_annuity",
+      "evidenceAnchor": "annuity",
+      "relation": "touched",
+      "label": "Аннуитетные ежегодные платежи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_radical_num",
+      "evidenceAnchor": "root",
+      "relation": "practiced",
+      "label": "Извлечение корня из большого дискриминанта",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t9_units",
+      "evidenceAnchor": "notes",
+      "relation": "touched",
+      "label": "Согласование рублей, тысяч и миллионов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_equal_reduction",
+      "evidenceAnchor": "differentiated",
+      "relation": "touched",
+      "label": "Равные уменьшения долга",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "06.11.26.html",
+    "pdf": "../pdf_docs/06.11.26.pdf",
+    "tex": "../tex_docs/06.11.26.tex",
+    "lab": "06.11.26-lab.html"
+  }
+},
   {
-    "date": "2026-11-05",
-    "ktpRefs": [],
-    "href": "05.11.26.html",
-    "title": "Сумма и количество делителей",
-    "navTitle": "Сумма и количество делителей",
-    "navSubtitle": "Ксения Клыкова, 5 ноября 2026: τ- и σ-функции, геометрическая прогрессия, сумма и количество делителей с ограничениями, разбор числа 1080 и 10 упражнений.",
-    "summary": "Ксения Клыкова, 5 ноября 2026: τ- и σ-функции, геометрическая прогрессия, сумма и количество делителей с ограничениями, разбор числа 1080 и 10 упражнений.",
-    "topics": [
-      "τ-функция и σ-функция положительных делителей",
-      "каноническое разложение и сумма степеней простого",
-      "формула геометрической прогрессии для σ(n)",
-      "суммы чётных, нечётных и кратных m делителей",
-      "совместные ограничения: кратны 12, но не кратны 5",
-      "10 упражнений «Путь А»"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "t19_primes",
-        "evidenceAnchor": "canonical",
-        "relation": "practiced",
-        "label": "Каноническое разложение натурального числа",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t19_divisor_count",
-        "evidenceAnchor": "canonical",
-        "relation": "touched",
-        "label": "Количество делителей и τ-функция",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t19_progressions",
-        "evidenceAnchor": "progression",
-        "relation": "touched",
-        "label": "Геометрическая прогрессия в формуле σ-функции",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t19_divisibility",
-        "evidenceAnchor": "combined",
-        "relation": "practiced",
-        "label": "Делители с ограничениями кратности",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "05.11.26.html",
-      "pdf": "../pdf_docs/05.11.26.pdf",
-      "tex": "../tex_docs/05.11.26.tex",
-      "lab": "05.11.26-lab.html"
+  "date": "2026-11-05",
+  "ktpRefs": [],
+  "href": "05.11.26.html",
+  "title": "Сумма и количество делителей",
+  "navTitle": "Сумма и количество делителей",
+  "navSubtitle": "Ксения Клыкова, 5 ноября 2026: τ- и σ-функции, геометрическая прогрессия, сумма и количество делителей с ограничениями, разбор числа 1080 и 10 упражнений.",
+  "summary": "Ксения Клыкова, 5 ноября 2026: τ- и σ-функции, геометрическая прогрессия, сумма и количество делителей с ограничениями, разбор числа 1080 и 10 упражнений.",
+  "topics": [
+    "τ-функция и σ-функция положительных делителей",
+    "каноническое разложение и сумма степеней простого",
+    "формула геометрической прогрессии для σ(n)",
+    "суммы чётных, нечётных и кратных m делителей",
+    "совместные ограничения: кратны 12, но не кратны 5",
+    "10 упражнений «Путь А»"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t19_primes",
+      "evidenceAnchor": "canonical",
+      "relation": "practiced",
+      "label": "Каноническое разложение натурального числа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_divisor_count",
+      "evidenceAnchor": "canonical",
+      "relation": "touched",
+      "label": "Количество делителей и τ-функция",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_progressions",
+      "evidenceAnchor": "progression",
+      "relation": "touched",
+      "label": "Геометрическая прогрессия в формуле σ-функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_divisibility",
+      "evidenceAnchor": "combined",
+      "relation": "practiced",
+      "label": "Делители с ограничениями кратности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_parity",
+      "evidenceAnchor": "parity",
+      "relation": "touched",
+      "label": "Чётность",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "05.11.26.html",
+    "pdf": "../pdf_docs/05.11.26.pdf",
+    "tex": "../tex_docs/05.11.26.tex",
+    "lab": "05.11.26-lab.html"
+  }
+},
   {
-    "date": "2026-11-04",
-    "ktpRefs": [],
-    "href": "04.11.26.html",
-    "title": "Парабола по графику",
-    "navTitle": "Парабола по графику",
-    "navSubtitle": "Квадратичная функция: коэффициенты a, b, c по графику, вершина параболы, метод узловых точек, пересечение графиков и пять задач с координатными рисунками. Занятие Ксении Клыковой от 4 ноября 2026 года.",
-    "summary": "Квадратичная функция: коэффициенты a, b, c по графику, вершина параболы, метод узловых точек, пересечение графиков и пять задач с координатными рисунками. Занятие Ксении Клыковой от 4 ноября 2026 года.",
-    "topics": [
-      "квадратичная функция и коэффициенты a, b, c по графику",
-      "вершина, ось симметрии и приём смещения на одну единицу",
-      "метод узловых точек при неудобной вершине",
-      "пересечение прямой и параболы, двух парабол",
-      "5 графических задач «Путь А»"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "t11_parabola",
-        "evidenceAnchor": "vertex",
-        "relation": "practiced",
-        "label": "Определение коэффициентов и вершины квадратичной функции по графику",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t6_linear_quad",
-        "evidenceAnchor": "nodes",
-        "relation": "practiced",
-        "label": "Восстановление квадратичной функции методом узловых точек",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t11_intersections",
-        "evidenceAnchor": "intersections",
-        "relation": "practiced",
-        "label": "Нахождение абсцисс и ординат пересечения графиков",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "04.11.26.html",
-      "pdf": "../pdf_docs/04.11.26.pdf",
-      "tex": "../tex_docs/04.11.26.tex",
-      "lab": "04.11.26-lab.html"
+  "date": "2026-11-04",
+  "ktpRefs": [],
+  "href": "04.11.26.html",
+  "title": "Парабола по графику",
+  "navTitle": "Парабола по графику",
+  "navSubtitle": "Квадратичная функция: коэффициенты a, b, c по графику, вершина параболы, метод узловых точек, пересечение графиков и пять задач с координатными рисунками. Занятие Ксении Клыковой от 4 ноября 2026 года.",
+  "summary": "Квадратичная функция: коэффициенты a, b, c по графику, вершина параболы, метод узловых точек, пересечение графиков и пять задач с координатными рисунками. Занятие Ксении Клыковой от 4 ноября 2026 года.",
+  "topics": [
+    "квадратичная функция и коэффициенты a, b, c по графику",
+    "вершина, ось симметрии и приём смещения на одну единицу",
+    "метод узловых точек при неудобной вершине",
+    "пересечение прямой и параболы, двух парабол",
+    "5 графических задач «Путь А»"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t11_parabola",
+      "evidenceAnchor": "vertex",
+      "relation": "practiced",
+      "label": "Определение коэффициентов и вершины квадратичной функции по графику",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "nodes",
+      "relation": "practiced",
+      "label": "Восстановление квадратичной функции методом узловых точек",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_intersections",
+      "evidenceAnchor": "intersections",
+      "relation": "practiced",
+      "label": "Нахождение абсцисс и ординат пересечения графиков",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_transformations",
+      "evidenceAnchor": "vertex",
+      "relation": "touched",
+      "label": "Преобразования графиков",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "04.11.26.html",
+    "pdf": "../pdf_docs/04.11.26.pdf",
+    "tex": "../tex_docs/04.11.26.tex",
+    "lab": "04.11.26-lab.html"
+  }
+},
   {
     "date": "2026-11-02",
     "ktpRefs": [],
@@ -722,111 +799,132 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-11-01",
-    "ktpRefs": [],
-    "href": "01.11.26.html",
-    "title": "Делители, полные квадраты и ограничения на делимость",
-    "navTitle": "Делители: кратность и полные квадраты",
-    "navSubtitle": "Ограничения показателей, два способа исключения, светодиодные панно.",
-    "summary": "Олимпиадная теория чисел: выбор допустимых показателей, квадратные делители, кратность, вычитание и прямой запрет, модель светодиодных панно, 10 задач «Путь А».",
-    "topics": [
-      "показатели простых множителей в положительном делителе",
-      "верхние и нижние границы при требованиях кратности",
-      "полный квадрат и чётные показатели",
-      "два метода исключения запрещённой кратности",
-      "текстовая модель квадратных светодиодных панно",
-      "10 задач «Пути А»"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "t19_primes",
-        "evidenceAnchor": "canonical",
-        "relation": "practiced",
-        "label": "Запись делителя через показатели простых множителей",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t19_divisibility",
-        "evidenceAnchor": "multiples",
-        "relation": "practiced",
-        "label": "Нижние и верхние границы показателей при кратности",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t19_divisor_count",
-        "evidenceAnchor": "exclusion",
-        "relation": "practiced",
-        "label": "Подсчёт делителей с квадратностью и запретом кратности",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t19_story",
-        "evidenceAnchor": "text-model",
-        "relation": "touched",
-        "label": "Перевод текстовой задачи о панно в ограничения делимости",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "01.11.26.html",
-      "lab": "01.11.26-lab.html",
-      "pdf": "../pdf_docs/01.11.26.pdf",
-      "tex": "../tex_docs/01.11.26.tex"
+  "date": "2026-11-01",
+  "ktpRefs": [],
+  "href": "01.11.26.html",
+  "title": "Делители, полные квадраты и ограничения на делимость",
+  "navTitle": "Делители: кратность и полные квадраты",
+  "navSubtitle": "Ограничения показателей, два способа исключения, светодиодные панно.",
+  "summary": "Олимпиадная теория чисел: выбор допустимых показателей, квадратные делители, кратность, вычитание и прямой запрет, модель светодиодных панно, 10 задач «Путь А».",
+  "topics": [
+    "показатели простых множителей в положительном делителе",
+    "верхние и нижние границы при требованиях кратности",
+    "полный квадрат и чётные показатели",
+    "два метода исключения запрещённой кратности",
+    "текстовая модель квадратных светодиодных панно",
+    "10 задач «Пути А»"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t19_primes",
+      "evidenceAnchor": "canonical",
+      "relation": "practiced",
+      "label": "Запись делителя через показатели простых множителей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_divisibility",
+      "evidenceAnchor": "multiples",
+      "relation": "practiced",
+      "label": "Нижние и верхние границы показателей при кратности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_divisor_count",
+      "evidenceAnchor": "exclusion",
+      "relation": "practiced",
+      "label": "Подсчёт делителей с квадратностью и запретом кратности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_story",
+      "evidenceAnchor": "text-model",
+      "relation": "touched",
+      "label": "Перевод текстовой задачи о панно в ограничения делимости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_parity",
+      "evidenceAnchor": "square",
+      "relation": "touched",
+      "label": "Чётность",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "01.11.26.html",
+    "lab": "01.11.26-lab.html",
+    "pdf": "../pdf_docs/01.11.26.pdf",
+    "tex": "../tex_docs/01.11.26.tex"
+  }
+},
   {
-    "date": "2026-10-29",
-    "ktpRefs": [],
-    "href": "29.10.26.html",
-    "title": "Аннуитетные кредиты: равные платежи и переплата",
-    "navTitle": "Аннуитетные кредиты и переплата",
-    "navSubtitle": "Равные платежи, остаток долга, формулы на два и три года, поиск ставки.",
-    "summary": "Финансовые задачи ЕГЭ: аннуитетная схема, годовая таблица долга, формулы платежа, поиск ставки через дискриминант, переплата и 10 упражнений «Путь А».",
-    "topics": [
-      "аннуитетный кредит и равные ежегодные платежи",
-      "таблица задолженности и начисление процентов на остаток",
-      "формулы платежа для двух и трёх лет",
-      "квадратное уравнение для поиска неизвестной ставки",
-      "общая сумма выплат, переплата и её процент",
-      "проверка расчётов и дискриминанта"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "t16_annuity",
-        "evidenceAnchor": "formulas",
-        "relation": "practiced",
-        "label": "Формулы аннуитетного платежа для двух и трёх лет",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t16_debt_table",
-        "evidenceAnchor": "table",
-        "relation": "practiced",
-        "label": "Таблица изменения долга с начислением на остаток",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t16_model_equation",
-        "evidenceAnchor": "rate",
-        "relation": "practiced",
-        "label": "Поиск ставки через квадратное уравнение и проверку дискриминанта",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t16_payment_sum",
-        "evidenceAnchor": "overpay",
-        "relation": "practiced",
-        "label": "Сумма выплат, переплата и процент переплаты",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "29.10.26.html",
-      "lab": "29.10.26-lab.html",
-      "pdf": "../pdf_docs/29.10.26.pdf",
-      "tex": "../tex_docs/29.10.26.tex"
+  "date": "2026-10-29",
+  "ktpRefs": [],
+  "href": "29.10.26.html",
+  "title": "Аннуитетные кредиты: равные платежи и переплата",
+  "navTitle": "Аннуитетные кредиты и переплата",
+  "navSubtitle": "Равные платежи, остаток долга, формулы на два и три года, поиск ставки.",
+  "summary": "Финансовые задачи ЕГЭ: аннуитетная схема, годовая таблица долга, формулы платежа, поиск ставки через дискриминант, переплата и 10 упражнений «Путь А».",
+  "topics": [
+    "аннуитетный кредит и равные ежегодные платежи",
+    "таблица задолженности и начисление процентов на остаток",
+    "формулы платежа для двух и трёх лет",
+    "квадратное уравнение для поиска неизвестной ставки",
+    "общая сумма выплат, переплата и её процент",
+    "проверка расчётов и дискриминанта"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t16_annuity",
+      "evidenceAnchor": "formulas",
+      "relation": "practiced",
+      "label": "Формулы аннуитетного платежа для двух и трёх лет",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_debt_table",
+      "evidenceAnchor": "table",
+      "relation": "practiced",
+      "label": "Таблица изменения долга с начислением на остаток",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_model_equation",
+      "evidenceAnchor": "rate",
+      "relation": "practiced",
+      "label": "Поиск ставки через квадратное уравнение и проверку дискриминанта",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_payment_sum",
+      "evidenceAnchor": "overpay",
+      "relation": "practiced",
+      "label": "Сумма выплат, переплата и процент переплаты",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "rate",
+      "relation": "touched",
+      "label": "Линейные, квадратные и кубические",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_credits",
+      "evidenceAnchor": "recognition",
+      "relation": "touched",
+      "label": "Кредиты",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "29.10.26.html",
+    "lab": "29.10.26-lab.html",
+    "pdf": "../pdf_docs/29.10.26.pdf",
+    "tex": "../tex_docs/29.10.26.tex"
+  }
+},
   {
     "date": "2026-10-28",
     "ktpRefs": [],
@@ -880,170 +978,191 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-10-26",
-    "ktpRefs": [],
-    "href": "26.10.26.html",
-    "title": "Вклады и сложные проценты",
-    "navTitle": "Вклады и сложные проценты",
-    "navSubtitle": "Финансовая математика для Ксении Клыковой: сложные проценты, пополнения, снятия, обратные задачи и 10 упражнений. Занятие 26 октября 2026 года.",
-    "summary": "Финансовая математика для Ксении Клыковой: сложные проценты, пополнения, снятия, обратные задачи и 10 упражнений. Занятие 26 октября 2026 года.",
-    "topics": [
-      "сложные проценты и повышающий коэффициент",
-      "ежегодная капитализация процентов",
-      "вклады с регулярными пополнениями и снятиями",
-      "формула суммы и таблица начислений",
-      "обратные задачи на вклад и годовую ставку",
-      "проверка денежных единиц"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "t16_deposits",
-        "evidenceAnchor": "formula",
-        "relation": "practiced",
-        "label": "Формула сложных процентов и связь показателя со сроком",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t16_deposit_contrib",
-        "evidenceAnchor": "contrib",
-        "relation": "practiced",
-        "label": "Вклад с пополнениями и снятиями в начале года",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t16_model_equation",
-        "evidenceAnchor": "inverse",
-        "relation": "practiced",
-        "label": "Обратные задачи на начальный вклад и процентную ставку",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "26.10.26.html",
-      "pdf": "../pdf_docs/26.10.26.pdf",
-      "tex": "../tex_docs/26.10.26.tex",
-      "lab": "26.10.26-lab.html"
+  "date": "2026-10-26",
+  "ktpRefs": [],
+  "href": "26.10.26.html",
+  "title": "Вклады и сложные проценты",
+  "navTitle": "Вклады и сложные проценты",
+  "navSubtitle": "Финансовая математика для Ксении Клыковой: сложные проценты, пополнения, снятия, обратные задачи и 10 упражнений. Занятие 26 октября 2026 года.",
+  "summary": "Финансовая математика для Ксении Клыковой: сложные проценты, пополнения, снятия, обратные задачи и 10 упражнений. Занятие 26 октября 2026 года.",
+  "topics": [
+    "сложные проценты и повышающий коэффициент",
+    "ежегодная капитализация процентов",
+    "вклады с регулярными пополнениями и снятиями",
+    "формула суммы и таблица начислений",
+    "обратные задачи на вклад и годовую ставку",
+    "проверка денежных единиц"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t16_deposits",
+      "evidenceAnchor": "formula",
+      "relation": "practiced",
+      "label": "Формула сложных процентов и связь показателя со сроком",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_deposit_contrib",
+      "evidenceAnchor": "contrib",
+      "relation": "practiced",
+      "label": "Вклад с пополнениями и снятиями в начале года",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_model_equation",
+      "evidenceAnchor": "inverse",
+      "relation": "practiced",
+      "label": "Обратные задачи на начальный вклад и процентную ставку",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_percent_change",
+      "evidenceAnchor": "formula",
+      "relation": "touched",
+      "label": "Последовательные процентные изменения",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "26.10.26.html",
+    "pdf": "../pdf_docs/26.10.26.pdf",
+    "tex": "../tex_docs/26.10.26.tex",
+    "lab": "26.10.26-lab.html"
+  }
+},
   {
-    "date": "2026-10-22",
-    "ktpRefs": [],
-    "href": "22.10.26.html",
-    "title": "Делимость чисел и количество делителей",
-    "navTitle": "Делимость чисел и количество делителей",
-    "navSubtitle": "Ксения Клыкова. Делимость чисел, разность степеней, каноническое разложение, функция количества делителей. Занятие 22 октября 2026 года.",
-    "summary": "Ксения Клыкова. Делимость чисел, разность степеней, каноническое разложение, функция количества делителей. Занятие 22 октября 2026 года.",
-    "topics": [
-      "разность одинаковых степеней и доказательство делимости",
-      "каноническое разложение натурального числа",
-      "условие делимости через простые множители",
-      "количество натуральных делителей τ(N)",
-      "обратные задачи на показатель степени"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "t19_divisibility",
-        "evidenceAnchor": "divisibility",
-        "relation": "practiced",
-        "label": "Проверка делимости сравнением показателей простых множителей",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t19_primes",
-        "evidenceAnchor": "canonical",
-        "relation": "practiced",
-        "label": "Каноническое разложение натуральных чисел",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t19_divisor_count",
-        "evidenceAnchor": "divisor-count",
-        "relation": "practiced",
-        "label": "Формула числа делителей τ(N) и неизвестная степень",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t7_power_actions",
-        "evidenceAnchor": "difference",
-        "relation": "practiced",
-        "label": "Разность одинаковых степеней и доказательство кратности",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "22.10.26.html",
-      "pdf": "../pdf_docs/22.10.26.pdf",
-      "tex": "../tex_docs/22.10.26.tex"
+  "date": "2026-10-22",
+  "ktpRefs": [],
+  "href": "22.10.26.html",
+  "title": "Делимость чисел и количество делителей",
+  "navTitle": "Делимость чисел и количество делителей",
+  "navSubtitle": "Ксения Клыкова. Делимость чисел, разность степеней, каноническое разложение, функция количества делителей. Занятие 22 октября 2026 года.",
+  "summary": "Ксения Клыкова. Делимость чисел, разность степеней, каноническое разложение, функция количества делителей. Занятие 22 октября 2026 года.",
+  "topics": [
+    "разность одинаковых степеней и доказательство делимости",
+    "каноническое разложение натурального числа",
+    "условие делимости через простые множители",
+    "количество натуральных делителей τ(N)",
+    "обратные задачи на показатель степени"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t19_divisibility",
+      "evidenceAnchor": "divisibility",
+      "relation": "practiced",
+      "label": "Проверка делимости сравнением показателей простых множителей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_primes",
+      "evidenceAnchor": "canonical",
+      "relation": "practiced",
+      "label": "Каноническое разложение натуральных чисел",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_divisor_count",
+      "evidenceAnchor": "divisor-count",
+      "relation": "practiced",
+      "label": "Формула числа делителей τ(N) и неизвестная степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "difference",
+      "relation": "practiced",
+      "label": "Разность одинаковых степеней и доказательство кратности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_parity",
+      "evidenceAnchor": "consecutive",
+      "relation": "touched",
+      "label": "Чётность",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "22.10.26.html",
+    "pdf": "../pdf_docs/22.10.26.pdf",
+    "tex": "../tex_docs/22.10.26.tex"
+  }
+},
   {
-    "date": "2026-10-21",
-    "ktpRefs": [],
-    "href": "21.10.26.html",
-    "title": "От условия задачи к допустимому ответу",
-    "navTitle": "От условия задачи к допустимому ответу",
-    "navSubtitle": "ЕГЭ для Ксении Клыковой: колодец, вращение ведра, опорожнение бака, сплавы, сухофрукты и отбор допустимого ответа. Занятие 21 октября 2026.",
-    "summary": "ЕГЭ для Ксении Клыковой: колодец, вращение ведра, опорожнение бака, сплавы, сухофрукты и отбор допустимого ответа. Занятие 21 октября 2026.",
-    "topics": [
-      "прикладные формулы и моделирование",
-      "падение камня и разность квадратов",
-      "вращение ведра и граничное условие",
-      "опорожнение цилиндрического бака",
-      "сплавы и массовые доли",
-      "высушивание и сохранение сухого вещества",
-      "отбор допустимых значений"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "t9_power",
-        "evidenceAnchor": "tank",
-        "relation": "practiced",
-        "label": "Квадратичная модель высоты воды и корни уравнения",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t9_units",
-        "evidenceAnchor": "bucket",
-        "relation": "practiced",
-        "label": "Согласование сантиметров и метров в прикладной задаче",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t9_formula_transform",
-        "evidenceAnchor": "bucket",
-        "relation": "practiced",
-        "label": "Выражение минимальной скорости из физической формулы",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t10_validation",
-        "evidenceAnchor": "tank",
-        "relation": "practiced",
-        "label": "Физический отбор корней квадратного уравнения",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t10_alloys",
-        "evidenceAnchor": "mixtures",
-        "relation": "practiced",
-        "label": "Баланс массы и массовой доли в двух сплавах",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t10_percent",
-        "evidenceAnchor": "drying",
-        "relation": "practiced",
-        "label": "Проценты и неизменность сухого вещества при высушивании",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "21.10.26.html",
-      "pdf": "../pdf_docs/21.10.26.pdf",
-      "tex": "../tex_docs/21.10.26.tex",
-      "lab": "21.10.26-lab.html"
+  "date": "2026-10-21",
+  "ktpRefs": [],
+  "href": "21.10.26.html",
+  "title": "От условия задачи к допустимому ответу",
+  "navTitle": "От условия задачи к допустимому ответу",
+  "navSubtitle": "ЕГЭ для Ксении Клыковой: колодец, вращение ведра, опорожнение бака, сплавы, сухофрукты и отбор допустимого ответа. Занятие 21 октября 2026.",
+  "summary": "ЕГЭ для Ксении Клыковой: колодец, вращение ведра, опорожнение бака, сплавы, сухофрукты и отбор допустимого ответа. Занятие 21 октября 2026.",
+  "topics": [
+    "прикладные формулы и моделирование",
+    "падение камня и разность квадратов",
+    "вращение ведра и граничное условие",
+    "опорожнение цилиндрического бака",
+    "сплавы и массовые доли",
+    "высушивание и сохранение сухого вещества",
+    "отбор допустимых значений"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t9_power",
+      "evidenceAnchor": "tank",
+      "relation": "practiced",
+      "label": "Квадратичная модель высоты воды и корни уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t9_units",
+      "evidenceAnchor": "bucket",
+      "relation": "practiced",
+      "label": "Согласование сантиметров и метров в прикладной задаче",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t9_formula_transform",
+      "evidenceAnchor": "bucket",
+      "relation": "practiced",
+      "label": "Выражение минимальной скорости из физической формулы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_validation",
+      "evidenceAnchor": "tank",
+      "relation": "practiced",
+      "label": "Физический отбор корней квадратного уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_alloys",
+      "evidenceAnchor": "mixtures",
+      "relation": "practiced",
+      "label": "Баланс массы и массовой доли в двух сплавах",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_percent",
+      "evidenceAnchor": "drying",
+      "relation": "practiced",
+      "label": "Проценты и неизменность сухого вещества при высушивании",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "tank",
+      "relation": "touched",
+      "label": "Линейные, квадратные и кубические",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "21.10.26.html",
+    "pdf": "../pdf_docs/21.10.26.pdf",
+    "tex": "../tex_docs/21.10.26.tex",
+    "lab": "21.10.26-lab.html"
+  }
+},
   {
     "date": "2026-10-19",
     "ktpRefs": [],
@@ -1105,93 +1224,107 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-10-17",
-    "ktpRefs": [],
-    "href": "17.10.26.html",
-    "title": "Смысл условия → математическая модель",
-    "navTitle": "Повторение ЕГЭ: семь методов",
-    "navSubtitle": "геометрия · векторы · вероятность · статистика · алгебра · движение",
-    "summary": "Ксения Клыкова · повторение профильного ЕГЭ 17 октября 2026: площадь треугольника, векторы, вероятности, математическое ожидание, степени, квадратичная модель движения и текстовые задачи.",
-    "topics": [
-      "площади треугольников",
-      "векторы и скалярное произведение",
-      "вложенные события и два испытания",
-      "математическое ожидание",
-      "степени с общим основанием",
-      "квадратичная модель движения",
-      "текстовая задача на скорость"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "t1_areas",
-        "evidenceAnchor": "area",
-        "relation": "practiced",
-        "label": "Формулы площади треугольника",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t2_dot",
-        "evidenceAnchor": "vectors",
-        "relation": "practiced",
-        "label": "Скалярное произведение и знаки координат",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t5_sum",
-        "evidenceAnchor": "probability",
-        "relation": "practiced",
-        "label": "Вложенные события и сумма вероятностей",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t5_product",
-        "evidenceAnchor": "probability",
-        "relation": "practiced",
-        "label": "Произведение независимых результатов двух матчей",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "ege2027_t6_expectation",
-        "evidenceAnchor": "expectation",
-        "relation": "practiced",
-        "label": "Математическое ожидание дискретной величины",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t7_power_actions",
-        "evidenceAnchor": "powers",
-        "relation": "touched",
-        "label": "Степени с общим основанием",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t9_power",
-        "evidenceAnchor": "trajectory",
-        "relation": "practiced",
-        "label": "Квадратичная модель высоты и временной интервал",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t10_line",
-        "evidenceAnchor": "motion",
-        "relation": "practiced",
-        "label": "Таблица скорость — время — расстояние",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t9_units",
-        "evidenceAnchor": "motion",
-        "relation": "practiced",
-        "label": "Перевод минут в часы в текстовой задаче",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "17.10.26.html",
-      "pdf": "../pdf_docs/17.10.26.pdf",
-      "tex": "../tex_docs/17.10.26.tex"
+  "date": "2026-10-17",
+  "ktpRefs": [],
+  "href": "17.10.26.html",
+  "title": "Смысл условия → математическая модель",
+  "navTitle": "Повторение ЕГЭ: семь методов",
+  "navSubtitle": "геометрия · векторы · вероятность · статистика · алгебра · движение",
+  "summary": "Ксения Клыкова · повторение профильного ЕГЭ 17 октября 2026: площадь треугольника, векторы, вероятности, математическое ожидание, степени, квадратичная модель движения и текстовые задачи.",
+  "topics": [
+    "площади треугольников",
+    "векторы и скалярное произведение",
+    "вложенные события и два испытания",
+    "математическое ожидание",
+    "степени с общим основанием",
+    "квадратичная модель движения",
+    "текстовая задача на скорость"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t1_areas",
+      "evidenceAnchor": "area",
+      "relation": "practiced",
+      "label": "Формулы площади треугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_dot",
+      "evidenceAnchor": "vectors",
+      "relation": "practiced",
+      "label": "Скалярное произведение и знаки координат",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_sum",
+      "evidenceAnchor": "probability",
+      "relation": "practiced",
+      "label": "Вложенные события и сумма вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_product",
+      "evidenceAnchor": "probability",
+      "relation": "practiced",
+      "label": "Произведение независимых результатов двух матчей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege2027_t6_expectation",
+      "evidenceAnchor": "expectation",
+      "relation": "practiced",
+      "label": "Математическое ожидание дискретной величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Степени с общим основанием",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t9_power",
+      "evidenceAnchor": "trajectory",
+      "relation": "practiced",
+      "label": "Квадратичная модель высоты и временной интервал",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_line",
+      "evidenceAnchor": "motion",
+      "relation": "practiced",
+      "label": "Таблица скорость — время — расстояние",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t9_units",
+      "evidenceAnchor": "motion",
+      "relation": "practiced",
+      "label": "Перевод минут в часы в текстовой задаче",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_coordinates",
+      "evidenceAnchor": "vectors",
+      "relation": "touched",
+      "label": "Координаты вектора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_operations",
+      "evidenceAnchor": "vectors",
+      "relation": "touched",
+      "label": "Сложение и умножение векторов",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "17.10.26.html",
+    "pdf": "../pdf_docs/17.10.26.pdf",
+    "tex": "../tex_docs/17.10.26.tex"
+  }
+},
   {
     "date": "2026-10-15",
     "ktpRefs": [],
@@ -1231,56 +1364,77 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-10-14",
-    "ktpRefs": [],
-    "href": "14.10.26.html",
-    "title": "Многочлены. Корень меняет ход решения",
-    "navTitle": "Многочлены и метод интервалов",
-    "navSubtitle": "деление с остатком · Безу · Горнер · кратность корней",
-    "summary": "Многочлены: деление с остатком, теорема Безу, схема Горнера, кратность корней, метод интервалов и замена переменной. Урок Ксении Клыковой от 14 октября 2026 года.",
-    "topics": [
-      "деление многочленов с остатком",
-      "теорема Безу",
-      "схема Горнера",
-      "метод интервалов и кратности",
-      "замена переменной"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "t7_algebra",
-        "evidenceAnchor": "division",
-        "relation": "practiced",
-        "label": "Деление многочленов с остатком",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t6_factor",
-        "evidenceAnchor": "horner",
-        "relation": "practiced",
-        "label": "Теорема Безу и схема Горнера",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t15_intervals",
-        "evidenceAnchor": "intervals",
-        "relation": "practiced",
-        "label": "Метод интервалов: знаки и кратности",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t6_linear_quad",
-        "evidenceAnchor": "substitution",
-        "relation": "touched",
-        "label": "Замена переменной в многочленных уравнениях",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "14.10.26.html",
-      "tex": "../tex_docs/14.10.26.tex",
-      "lab": "14.10.26-lab.html"
+  "date": "2026-10-14",
+  "ktpRefs": [],
+  "href": "14.10.26.html",
+  "title": "Многочлены. Корень меняет ход решения",
+  "navTitle": "Многочлены и метод интервалов",
+  "navSubtitle": "деление с остатком · Безу · Горнер · кратность корней",
+  "summary": "Многочлены: деление с остатком, теорема Безу, схема Горнера, кратность корней, метод интервалов и замена переменной. Урок Ксении Клыковой от 14 октября 2026 года.",
+  "topics": [
+    "деление многочленов с остатком",
+    "теорема Безу",
+    "схема Горнера",
+    "метод интервалов и кратности",
+    "замена переменной"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t7_algebra",
+      "evidenceAnchor": "division",
+      "relation": "practiced",
+      "label": "Деление многочленов с остатком",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_factor",
+      "evidenceAnchor": "horner",
+      "relation": "practiced",
+      "label": "Теорема Безу и схема Горнера",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_intervals",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced",
+      "label": "Метод интервалов: знаки и кратности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "substitution",
+      "relation": "touched",
+      "label": "Замена переменной в многочленных уравнениях",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_bezout",
+      "evidenceAnchor": "bezout",
+      "relation": "touched",
+      "label": "Теорема Безу: корень и линейный множитель",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_horner",
+      "evidenceAnchor": "horner",
+      "relation": "touched",
+      "label": "Схема Горнера: частное и остаток",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_rational_root_candidates",
+      "evidenceAnchor": "horner",
+      "relation": "touched",
+      "label": "Поиск кандидатов на рациональные корни многочлена",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "14.10.26.html",
+    "tex": "../tex_docs/14.10.26.tex",
+    "lab": "14.10.26-lab.html"
+  }
+},
   {
     "date": "2026-10-12",
     "ktpRefs": [],
@@ -1327,65 +1481,72 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-10-09",
-    "ktpRefs": [],
-    "href": "09.10.26.html",
-    "title": "Сначала смысл, потом вычисления",
-    "navTitle": "Повторение ЕГЭ: текстовые задачи",
-    "navSubtitle": "алгебра · прикладные формулы · корни · движение · сплавы · работа",
-    "summary": "Повторение профильного ЕГЭ: степени и преобразования, прикладные формулы, отбор корней по смыслу, движение по реке, сплавы и совместная работа.",
-    "topics": [
-      "Алгебраические преобразования",
-      "прикладные формулы",
-      "отбор корней",
-      "движение по воде",
-      "сплавы",
-      "совместная работа"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "t7_power_actions",
-        "evidenceAnchor": "algebra",
-        "relation": "practiced",
-        "label": "Степени и преобразования",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t10_validation",
-        "evidenceAnchor": "selection",
-        "relation": "practiced",
-        "label": "Отбор корней и проверка ответа",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t10_water",
-        "evidenceAnchor": "river",
-        "relation": "practiced",
-        "label": "Движение по воде",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t10_alloys",
-        "evidenceAnchor": "alloys",
-        "relation": "practiced",
-        "label": "Сплавы и массовые доли",
-        "practiceDisposition": "manual"
-      },
-      {
-        "competencyId": "t10_work",
-        "evidenceAnchor": "work",
-        "relation": "practiced",
-        "label": "Совместная работа",
-        "practiceDisposition": "manual"
-      }
-    ],
-    "materials": {
-      "html": "09.10.26.html",
-      "pdf": "../pdf_docs/09.10.26.pdf",
-      "tex": "../tex_docs/09.10.26.tex",
-      "lab": "09.10.26-lab.html"
+  "date": "2026-10-09",
+  "ktpRefs": [],
+  "href": "09.10.26.html",
+  "title": "Сначала смысл, потом вычисления",
+  "navTitle": "Повторение ЕГЭ: текстовые задачи",
+  "navSubtitle": "алгебра · прикладные формулы · корни · движение · сплавы · работа",
+  "summary": "Повторение профильного ЕГЭ: степени и преобразования, прикладные формулы, отбор корней по смыслу, движение по реке, сплавы и совместная работа.",
+  "topics": [
+    "Алгебраические преобразования",
+    "прикладные формулы",
+    "отбор корней",
+    "движение по воде",
+    "сплавы",
+    "совместная работа"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "algebra",
+      "relation": "practiced",
+      "label": "Степени и преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_validation",
+      "evidenceAnchor": "selection",
+      "relation": "practiced",
+      "label": "Отбор корней и проверка ответа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_water",
+      "evidenceAnchor": "river",
+      "relation": "practiced",
+      "label": "Движение по воде",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_alloys",
+      "evidenceAnchor": "alloys",
+      "relation": "practiced",
+      "label": "Сплавы и массовые доли",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_work",
+      "evidenceAnchor": "work",
+      "relation": "practiced",
+      "label": "Совместная работа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t9_units",
+      "evidenceAnchor": "applied",
+      "relation": "touched",
+      "label": "Согласование единиц",
+      "practiceDisposition": "manual"
     }
-  },
+  ],
+  "materials": {
+    "html": "09.10.26.html",
+    "pdf": "../pdf_docs/09.10.26.pdf",
+    "tex": "../tex_docs/09.10.26.tex",
+    "lab": "09.10.26-lab.html"
+  }
+},
   {
     "date": "2026-10-08",
     "ktpRefs": [],
@@ -2168,6 +2329,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Сложение вероятностей · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "stats_arithmetic_mean",
+      "evidenceAnchor": "center",
+      "relation": "touched",
+      "label": "Вычисление среднего арифметического",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_variation_row",
+      "evidenceAnchor": "center",
+      "relation": "touched",
+      "label": "Составление вариационного ряда",
+      "practiceDisposition": "manual"
     },
     {
       "label": "Выбор без возвращения и последовательные вероятности",
@@ -3222,6 +3397,13 @@ export const LESSONS=[
       "practiceDisposition": "none"
     },
     {
+      "competencyId": "t5_repeated",
+      "evidenceAnchor": "models",
+      "relation": "touched",
+      "label": "Повторные испытания",
+      "practiceDisposition": "manual"
+    },
+    {
       "label": "Классическая вероятность",
       "level": 4,
       "tone": "good"
@@ -3430,6 +3612,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Проверка ответа · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t9_units",
+      "evidenceAnchor": "trains",
+      "relation": "touched",
+      "label": "Согласование единиц",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -3475,6 +3664,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Проверка ответа · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t9_units",
+      "evidenceAnchor": "time",
+      "relation": "touched",
+      "label": "Согласование единиц",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -3534,6 +3730,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Проверка ответа · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t9_units",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Согласование единиц",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -3586,6 +3789,20 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Линейные функции · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t16_business",
+      "evidenceAnchor": "profit",
+      "relation": "touched",
+      "label": "Бизнес-модели",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t16_production",
+      "evidenceAnchor": "revenue",
+      "relation": "touched",
+      "label": "Производство и прибыль",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -3697,6 +3914,13 @@ export const LESSONS=[
       "relation": "touched",
       "label": "Корень степени n · исторический охват",
       "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "t7_rational_power",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Степень с рациональным показателем",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
