@@ -2982,46 +2982,144 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-08-26",
-    "ktpRefs": [],
-    "href": "26.08.26.html",
-    "title": "Комплексное повторение алгебры ОГЭ",
-    "navTitle": "Повторение алгебры",
-    "navSubtitle": "уравнения, интервалы и модели",
-    "summary": "Группировка и факторизация, квадрат скобки, замена переменной, системы уравнений, метод интервалов, текстовые модели и графики рациональных функций после сокращения.",
-    "topics": [
-      "уравнения",
-      "системы",
-      "метод интервалов",
-      "текстовые задачи",
-      "ОДЗ и графики"
-    ],
-    "outcomes": [
-      {
-        "label": "Распознавание метода уравнения",
-        "level": 3,
-        "competencyId": "oge_9_2_2",
-        "tone": "good"
-      },
-      {
-        "label": "Системы: ветви и подстановка",
-        "level": 2,
-        "competencyId": "oge_20_3_5",
-        "tone": "process"
-      },
-      {
-        "label": "ОДЗ и метод интервалов",
-        "level": 3,
-        "competencyId": "oge_13_2_2",
-        "tone": "good"
-      }
-    ],
-    "materials": {
-      "html": "26.08.26.html",
-      "pdf": "../pdf_docs/26.08.26.pdf",
-      "tex": "../tex_docs/26.08.26.tex"
+  "date": "2026-08-26",
+  "ktpRefs": [],
+  "href": "26.08.26.html",
+  "title": "Комплексное повторение алгебры ОГЭ",
+  "navTitle": "Повторение алгебры",
+  "navSubtitle": "уравнения, интервалы и модели",
+  "summary": "Группировка и факторизация, квадрат скобки, замена переменной, системы уравнений, метод интервалов, текстовые модели и графики рациональных функций после сокращения.",
+  "topics": [
+    "уравнения",
+    "системы",
+    "метод интервалов",
+    "текстовые задачи",
+    "ОДЗ и графики"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "strategy",
+      "relation": "touched",
+      "label": "Алгебраические выражения: тождественное преобразование",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_9_2_2",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Квадратные уравнения: выбор метода",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_9_2_3",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Квадратные уравнения: вычисление корней",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_1_1",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Уравнения: выбор метода",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_1_2",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Уравнения: ОДЗ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_1_4",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Уравнения: решение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_3_1",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Системы уравнений: выбор метода",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_3_2",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Системы уравнений: ОДЗ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_3_4",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Системы уравнений: решение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_3_5",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Системы уравнений: проверка и запись",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_1",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Неравенства: выбор метода",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_2",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Неравенства: ОДЗ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_4",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Неравенства: решение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_5",
+      "evidenceAnchor": "inequalities",
+      "relation": "touched",
+      "label": "Неравенства: проверка и запись",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Распознавание метода уравнения",
+      "level": 3,
+      "competencyId": "oge_9_2_2",
+      "tone": "good"
+    },
+    {
+      "label": "Системы: ветви и подстановка",
+      "level": 2,
+      "competencyId": "oge_20_3_5",
+      "tone": "process"
+    },
+    {
+      "label": "ОДЗ и метод интервалов",
+      "level": 3,
+      "competencyId": "oge_13_2_2",
+      "tone": "good"
     }
-  },
+  ],
+  "materials": {
+    "html": "26.08.26.html",
+    "pdf": "../pdf_docs/26.08.26.pdf",
+    "tex": "../tex_docs/26.08.26.tex"
+  }
+},
   {
   "date": "2026-08-21",
   "ktpRefs": [],
