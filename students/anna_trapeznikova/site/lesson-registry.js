@@ -842,7 +842,8 @@ export const LESSONS=[
   "materials": {
     "html": "20.10.26.html",
     "pdf": "../pdf_docs/20.10.26.pdf",
-    "lab": "20.10.26-lab.html"
+    "lab": "20.10.26-lab.html",
+    "tex": "../tex_docs/20.10.26.tex"
   }
 },
 {
@@ -974,7 +975,8 @@ export const LESSONS=[
   "materials": {
     "html": "13.10.26.html",
     "pdf": "../pdf_docs/13.10.26.pdf",
-    "lab": "13.10.26-lab.html"
+    "lab": "13.10.26-lab.html",
+    "tex": "../tex_docs/13.10.26.tex"
   }
 },
   {
