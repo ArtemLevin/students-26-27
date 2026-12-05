@@ -925,7 +925,8 @@ export const LESSONS=[
   ],
   "materials": {
     "html": "29.10.26.html",
-    "lab": "29.10.26-lab.html"
+    "lab": "29.10.26-lab.html",
+    "tex": "../tex_docs/29.10.26.tex"
   }
 },
 {

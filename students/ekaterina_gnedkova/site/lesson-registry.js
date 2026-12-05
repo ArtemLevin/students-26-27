@@ -530,7 +530,8 @@ export const LESSONS=[
     }
   ],
   "materials": {
-    "html": "20.10.26.html"
+    "html": "20.10.26.html",
+    "tex": "../tex_docs/20.10.26.tex"
   }
 },
 {
