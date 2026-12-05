@@ -1780,51 +1780,114 @@ export const LESSONS=[
     }
   },
   {
-    "date": "2026-08-31",
-    "ktpRefs": [],
-    "href": "31.08.26.html",
-    "title": "Графики функций и метод узловых точек",
-    "navTitle": "Графики функций",
-    "navSubtitle": "узловые точки · прямая · парабола · гипербола",
-    "summary": "Графики функций ЕГЭ: метод узловых точек, восстановление формул прямой, параболы и гиперболы, различие f(a) и f(x)=c, пересечения графиков и обязательная проверка ответа по рисунку.",
-    "topics": [
-      "графики функций",
-      "узловые точки",
-      "прямая и парабола",
-      "гипербола и пересечения"
-    ],
-    "outcomes": [
-      {
-        "label": "Линейные функции и узловые точки",
-        "level": 3,
-        "competencyId": "t11_linear",
-        "tone": "good"
-      },
-      {
-        "label": "Параболы по узловым точкам",
-        "level": 3,
-        "competencyId": "t11_parabola",
-        "tone": "good"
-      },
-      {
-        "label": "Гиперболы и ОДЗ",
-        "level": 3,
-        "competencyId": "t11_hyperbola",
-        "tone": "good"
-      },
-      {
-        "label": "Пересечения графиков",
-        "level": 3,
-        "competencyId": "t11_intersections",
-        "tone": "good"
-      }
-    ],
-    "materials": {
-      "html": "31.08.26.html",
-      "pdf": "../pdf_docs/31.08.26.pdf",
-      "tex": "../tex_docs/31.08.26.tex"
+  "date": "2026-08-31",
+  "ktpRefs": [],
+  "href": "31.08.26.html",
+  "title": "Графики функций и метод узловых точек",
+  "navTitle": "Графики функций",
+  "navSubtitle": "узловые точки · прямая · парабола · гипербола",
+  "summary": "Графики функций ЕГЭ: метод узловых точек, восстановление формул прямой, параболы и гиперболы, различие f(a) и f(x)=c, пересечения графиков и обязательная проверка ответа по рисунку.",
+  "topics": [
+    "графики функций",
+    "узловые точки",
+    "прямая и парабола",
+    "гипербола и пересечения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t11_linear",
+      "evidenceAnchor": "linear",
+      "relation": "touched",
+      "label": "Линейные функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_parabola",
+      "evidenceAnchor": "parabola",
+      "relation": "touched",
+      "label": "Параболы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_hyperbola",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched",
+      "label": "Гиперболы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_intersections",
+      "evidenceAnchor": "intersections",
+      "relation": "touched",
+      "label": "Число точек пересечения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_domain",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched",
+      "label": "Область определения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_transformations",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Преобразования графиков",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_radical",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Функции с корнем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_exp_log",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Показательные и логарифмические функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_trig",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Тригонометрические функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "label": "Линейные функции и узловые точки",
+      "level": 3,
+      "competencyId": "t11_linear",
+      "tone": "good"
+    },
+    {
+      "label": "Параболы по узловым точкам",
+      "level": 3,
+      "competencyId": "t11_parabola",
+      "tone": "good"
+    },
+    {
+      "label": "Гиперболы и ОДЗ",
+      "level": 3,
+      "competencyId": "t11_hyperbola",
+      "tone": "good"
+    },
+    {
+      "label": "Пересечения графиков",
+      "level": 3,
+      "competencyId": "t11_intersections",
+      "tone": "good"
     }
-  },
+  ],
+  "materials": {
+    "html": "31.08.26.html",
+    "pdf": "../pdf_docs/31.08.26.pdf",
+    "tex": "../tex_docs/31.08.26.tex"
+  }
+},
   {
   "date": "2026-08-28",
   "ktpRefs": [],
