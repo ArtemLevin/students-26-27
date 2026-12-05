@@ -48,6 +48,7 @@ function stageIntent({root,ctx,s,additions,stage,guard}){
     path.join(root,'pipeline','intents',ctx.id+'-'+s.metadata.date+'.json'),
     path.join(ctx.base,'publication-intents',s.metadata.date+'.json'),
     path.join(ctx.base,'site','data','publication-intents',s.metadata.date+'.json'),
+    path.join(ctx.base,'site','data','lesson-publication-intents',s.metadata.date+'.json'),
     path.join(ctx.metadataDir,s.metadata.date+'.intent.json'),
     path.join(ctx.metadataDir,s.metadata.date+'.publication-intent.json')
   ];
