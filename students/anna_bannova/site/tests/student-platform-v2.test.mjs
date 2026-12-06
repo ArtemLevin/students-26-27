@@ -494,3 +494,5 @@ test('Anna monthly lesson archive links, groups, search and theme use the live r
 
 // Cabinet-wide mathematical notation regression is part of the existing CI entrypoint.
 import './math-notation.test.mjs';
+
+import './heatmap-coverage.test.mjs';
