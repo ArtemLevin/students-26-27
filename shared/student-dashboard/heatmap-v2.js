@@ -209,7 +209,7 @@ export function mountUnifiedHeatmap(host,marker){
  const selector=marker.dataset.legacyMap;
  const target=selector&&document.querySelector(selector);
  if(!target||target===host||target.contains(host))throw Error('Не найдена исходная секция карты');
- const old=[...target.children],original=old.map(n=>({n,hidden:n.hidden,inert:n.inert}));
+ const old=[...target.children],original=old.map(n=>({n,hidden:n.hidden,inert:n.inert,display:n.style.getPropertyValue('display'),priority:n.style.getPropertyPriority('display')}));
  const labelledby=target.getAttribute('aria-labelledby'),label=target.getAttribute('aria-label');
  const toolbar=el('div',null,{'data-heatmap-switcher':'','style':'display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:.6rem 0'});
  const toggle=el('button','Предыдущая версия карты',{type:'button','data-heatmap-legacy-toggle':'','aria-pressed':'false',style:'font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:3px;padding:.5rem .75rem;min-height:44px;cursor:pointer'});
@@ -224,7 +224,12 @@ export function mountUnifiedHeatmap(host,marker){
  const style=el('style','[data-heatmap-legacy-hidden],[data-heatmap-unified-hidden]{display:none!important}');
  target.prepend(style,toolbar,host);
  function setLegacy(legacy){
-  for(const {n,hidden,inert} of original){n.toggleAttribute('data-heatmap-legacy-hidden',!legacy);n.hidden=legacy?hidden:true;n.inert=legacy?inert:true;}
+  for(const {n,hidden,inert,display,priority} of original){
+   n.toggleAttribute('data-heatmap-legacy-hidden',!legacy);
+   n.hidden=legacy?hidden:true;n.inert=legacy?inert:true;
+   if(legacy){if(display)n.style.setProperty('display',display,priority);else n.style.removeProperty('display');}
+   else n.style.setProperty('display','none','important');
+  }
   host.toggleAttribute('data-heatmap-unified-hidden',legacy);host.inert=legacy;
   if(legacy){if(labelledby)target.setAttribute('aria-labelledby',labelledby);else target.removeAttribute('aria-labelledby');if(label)target.setAttribute('aria-label',label);else target.removeAttribute('aria-label');}
   else {target.removeAttribute('aria-labelledby');target.setAttribute('aria-label','Карта компетенций');}
