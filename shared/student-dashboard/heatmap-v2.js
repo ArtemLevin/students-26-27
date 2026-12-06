@@ -115,19 +115,19 @@ export function renderUnifiedHeatmap(host,model,catalog,root,levels,rawCatalog){
  }
  function mark(node,id){
   const [key,,glyph,color]=def(mode,state(id));node.dataset.state=key;node.dataset.new=String(fresh(id));node.style.setProperty('--skill-color',color);
-  node.setAttribute('aria-label',textFor(id));node.setAttribute('aria-pressed',String(selected===id));return glyph;
+  node.setAttribute('aria-label',textFor(id));node.setAttribute('aria-pressed',String(selected===id));node.setAttribute('aria-expanded',String(selected===id));if(selected===id)node.setAttribute('aria-controls','heatmap-skill-detail');return glyph;
  }
  function close(restore=true){
   if(detail)detail.remove();detail=null;
   const previous=selected;selected=null;
-  if(previous){const n=activeNodes.get(previous);n?.setAttribute('aria-pressed','false');if(restore)n?.focus({preventScroll:true});}
+  if(previous){const n=activeNodes.get(previous);n?.setAttribute('aria-pressed','false');n?.setAttribute('aria-expanded','false');n?.removeAttribute('aria-controls');if(restore)n?.focus({preventScroll:true});}
  }
  function showDetail(id,parent,focus=false){
   if(detail)detail.remove();
-  for(const [key,node] of activeNodes)node.setAttribute('aria-pressed',String(key===id));
+  for(const [key,node] of activeNodes){node.setAttribute('aria-pressed',String(key===id));node.setAttribute('aria-expanded',String(key===id));if(key===id)node.setAttribute('aria-controls','heatmap-skill-detail');else node.removeAttribute('aria-controls');}
   selected=id;focusedId=id;
   const i=items.get(id),raw=rawItems.get(id),entry=levels.get(id),evidence=model.byId.get(id);
-  detail=el('div',null,{class:'details','data-coverage-detail':'',role:'region','aria-label':'Сведения о компетенции',tabindex:'-1'});
+  detail=el('div',null,{class:'details',id:'heatmap-skill-detail','data-coverage-detail':'',role:'region','aria-label':'Сведения о компетенции',tabindex:'-1'});
   const header=el('div',null,{class:'detail-head'}),button=el('button','×',{type:'button',class:'detail-close','aria-label':'Закрыть сведения о компетенции'});button.addEventListener('click',()=>close());
   header.append(el('h3',i.title),button);detail.append(header,el('p',i.group+' · '+id,{class:'note'}));
   const statuses=el('div',null,{class:'detail-status'}),a=el('p',null,{'data-detail-coverage':''}),b=el('p',null,{'data-detail-mastery':''});
