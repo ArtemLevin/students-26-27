@@ -56,6 +56,7 @@ try{
    const native=student==='sofya_luzianina'||await page.locator('[data-map-mode="coverage"]').count()>0&&await page.locator('#radialMap').count()>0;
    report.lessons=metadata.length;report.catalog=known.size;report.canonicalCovered=canonicalExpected.size;report.coveredIncludingLegacy=expected.size;report.native=native;
    const unified=await page.locator('script[data-heatmap-version="2"]').count()>0;
+   assert.ok(unified,'cabinet missing explicit Heatmap 2.0 adapter');
    if(unified){
     await page.waitForFunction(()=>['ready','error'].includes(document.querySelector('atlas-learning-coverage')?.dataset.status),{},{timeout:30000});
     assert.equal(await host.getAttribute('data-status'),'ready','unified component did not load');
@@ -64,7 +65,14 @@ try{
     assert.equal(await host.getAttribute('data-view'),'radial');
     assert.equal(await host.getAttribute('data-legacy-active'),'false');
     assert.equal(await page.locator('#map > atlas-learning-coverage').count(),1,'original navigation anchor lost');
-    const old=page.locator('#map > [data-heatmap-legacy-hidden]');
+    const old=page.locator('#map > [data-heatmap-legacy-hidden], #catalog > [data-heatmap-legacy-hidden]');
+    const extraCatalog=await page.locator('script[data-legacy-catalog="#catalog"]').count()>0;
+    if(extraCatalog){
+      assert.ok(await page.locator('#catalog > [data-heatmap-legacy-hidden]').count()>0,'standalone catalog still visible');
+      await page.locator('[data-heatmap-catalog-link]').click();
+      assert.equal(await host.getAttribute('data-view'),'matrix','catalog navigation did not open matrix');
+      await host.locator('[data-heatmap-view="radial"]').click();
+    }
     assert.ok(await old.count()>0,'legacy projection not suppressed');
     assert.ok(await old.evaluateAll(nodes=>nodes.every(n=>n.hidden&&n.inert&&getComputedStyle(n).display==='none')),'duplicate legacy projection is visible');
     const mastery=JSON.parse(await fs.readFile(base+contract.competencies.mastery,'utf8'));
