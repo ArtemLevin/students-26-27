@@ -73,16 +73,32 @@ try{
     }
    }
    if(native){
-    await page.locator('#radialMap .cell').first().waitFor({timeout:30000});
+    const nativeCells=page.locator('#radialMap path[data-id]');
+    await nativeCells.first().waitFor({timeout:30000});
     const mode=page.locator('[data-map-mode="coverage"]');assert.equal(await mode.getAttribute('aria-pressed'),'true','coverage is not default');
-    const cells=await page.locator('#radialMap .cell').evaluateAll(nodes=>nodes.map(n=>[n.dataset.id,n.dataset.coverage||['historical','touched','practiced','assessed'].find(r=>n.classList.contains('coverage-'+r))||'none']));
-    verify(cells,canonicalExpected,'native radial');
+    const cells=await nativeCells.evaluateAll(nodes=>nodes.map(n=>[n.dataset.id,n.dataset.coverage||['historical','touched','practiced','assessed'].find(r=>n.classList.contains('coverage-'+r))||'none']));
+    verify(cells,student==='denis_ermolaev'?expected:canonicalExpected,'native radial');
     report.radial='native-pass';
    }
    assert.ok(report.radial,'no canonical radial map detected');
    await page.setViewportSize({width:390,height:844});
    const overflow=await page.evaluate(()=>({document:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
    report.mobileOverflow=overflow.document-overflow.viewport;
+   if(!native){
+    const comparison=await host.evaluate(h=>{
+      const radial=h.shadowRoot.querySelector('.radial-coverage');
+      const width=document.documentElement.clientWidth;
+      const before=document.documentElement.scrollWidth;
+      const bounds=radial.getBoundingClientRect();
+      radial.style.display='none';
+      const without=document.documentElement.scrollWidth;
+      radial.style.removeProperty('display');
+      return {before,without,width,radialWidth:bounds.width,radialRight:bounds.right};
+    });
+    report.mobileBaselineOverflow=Math.max(0,comparison.without-comparison.width);
+    report.mobileRadialDelta=Math.max(0,comparison.before-comparison.without);
+    assert.ok(report.mobileRadialDelta<=2,'new radial introduced horizontal overflow '+JSON.stringify(comparison));
+   }
    report.status='passed';
    console.log('PASS '+JSON.stringify(report));
    if(process.env.HEATMAP_SCREENSHOTS==='1')await page.screenshot({path:out+'/'+student+'.png',fullPage:true,timeout:30000});
