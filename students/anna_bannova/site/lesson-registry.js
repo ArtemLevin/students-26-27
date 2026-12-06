@@ -1,4 +1,77 @@
 export const LESSONS=[
+{
+  "date": "2026-12-06",
+  "ktpRefs": [
+    "ktp-006"
+  ],
+  "href": "06.12.26.html",
+  "title": "Текстовые задачи на движение",
+  "navTitle": "Текстовые задачи на движение",
+  "navSubtitle": "Таблица скорость–время–путь, встреча с задержкой старта, движение вдогонку, круговая трасса, движение по реке и средняя скорость.",
+  "summary": "Таблица скорость–время–путь, встреча с задержкой старта, движение вдогонку, круговая трасса, движение по реке и средняя скорость.",
+  "topics": [
+    "скорость, время, путь и единицы измерения",
+    "встречное движение с задержкой старта",
+    "попутное движение и догонка",
+    "первый обгон на круговой трассе",
+    "движение по реке со стоянкой",
+    "средняя скорость на равных участках",
+    "составление уравнения и проверка физического смысла"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "text_04",
+      "evidenceAnchor": "base",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "text_05",
+      "evidenceAnchor": "meeting",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "text_06",
+      "evidenceAnchor": "chase",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "text_07",
+      "evidenceAnchor": "circle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "text_08",
+      "evidenceAnchor": "river",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "text_09",
+      "evidenceAnchor": "average",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "text_17",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "text_19",
+      "evidenceAnchor": "base",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "text_21",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "06.12.26.html",
+    "pdf": "../pdf_docs/06.12.26.pdf",
+    "tex": "../tex_docs/06.12.26.tex",
+    "lab": "06.12.26-lab.html"
+  }
+},
   {
   "date": "2026-12-02",
   "ktpRefs": [
