@@ -22,7 +22,12 @@ try{
  await page.route('https://**',r=>r.abort());
  for(const width of [390,1440]){
   await page.setViewportSize({width,height:900});
-  await page.goto(url);await page.locator('#radialMap .cell').first().waitFor();
+  await page.goto(url);
+  if(await page.locator('script[data-heatmap-version="2"]').count()){
+    await page.waitForFunction(()=>document.querySelector('atlas-learning-coverage')?.dataset.status==='ready');
+    await page.locator('[data-heatmap-legacy-toggle]').click();
+  }
+  await page.locator('#radialMap .cell').first().waitFor();
   assert.equal(await page.locator('#radialMap .cell').count(),catalog.ids.size);
   assert.equal(await page.locator('#centerAssessed').textContent(),model.byId.size+' / '+catalog.ids.size);
   for(const [id,e] of model.byId){const cell=page.locator('#radialMap [data-id="'+id+'"]');assert.match(await cell.getAttribute('class'),new RegExp('coverage-'+e.relation));}

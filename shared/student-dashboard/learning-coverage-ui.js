@@ -236,7 +236,8 @@ async function boot(){
     const model=cumulativeCoverage(registry.LESSONS,{knownIds:catalog.ids,includeLegacy:true});
     if(marker.dataset.heatmapVersion==='2'){
       const {readMastery,renderUnifiedHeatmap,mountUnifiedHeatmap}=await import('./heatmap-v2.js');
-      const mastery=await json(resolveInside(root,contract.competencies.mastery));
+      const masteryUrl=resolveInside(root,contract.competencies.mastery);
+      const mastery=masteryUrl.pathname.endsWith('.json')?await json(masteryUrl):{version:1,studentId:contract.studentId,levels:(await import(masteryUrl.href)).mastery};
       const levels=readMastery(mastery,contract.studentId,catalog.ids);
       renderUnifiedHeatmap(host,model,catalog,root,levels,raw);
       mountUnifiedHeatmap(host,marker);

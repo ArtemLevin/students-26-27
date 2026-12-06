@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
 import {chromium} from 'playwright';
+import {pathToFileURL} from 'node:url';
 const ids=['anna_bannova','anna_trapeznikova','daniil_khriastov','denis_ermolaev','ekaterina','ekaterina_gnedkova','filipp_luzianin','jaroslav_gavrilov','jaroslav_vereschagin','kirill_zinoviev','mark_gukin','matvey_gorbachev','nadya_klimenko','nastya_pavlova','nikol_sarkisyants','sofya_kalney','sofya_khomenko','sofya_luzianina','timofey','volodia_khachaturian','volodia_khachaturian_math','xenia_klykova','xenia_vasilchenko'];
 const rank={historical:1,touched:2,practiced:3,assessed:4};
 const valid=o=>o&&typeof o.competencyId==='string'&&['touched','practiced','assessed'].includes(o.relation)&&typeof o.evidenceAnchor==='string'&&/^[A-Za-z][A-Za-z0-9_-]*$/.test(o.evidenceAnchor);
@@ -23,7 +24,7 @@ try{
  for(const student of ids.filter((_,i)=>i%shards===shard)){
   const report={student,status:'failed',errors:[],pageErrors:[]};reports.push(report);
   const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
-  const page=await context.newPage();page.on('pageerror',e=>report.pageErrors.push(String(e)));
+  const page=await context.newPage();page.on('pageerror',e=>report.pageErrors.push(String(e)));page.on('console',m=>{if(m.type()==='error'&&m.text().includes('Atlas learning coverage:'))report.errors.push(m.text());});
   try{
    const base='students/'+student+'/';
    const contract=JSON.parse(await fs.readFile(base+'student-contract.json','utf8'));
@@ -75,7 +76,8 @@ try{
     }
     assert.ok(await old.count()>0,'legacy projection not suppressed');
     assert.ok(await old.evaluateAll(nodes=>nodes.every(n=>n.hidden&&n.inert&&getComputedStyle(n).display==='none')),'duplicate legacy projection is visible');
-    const mastery=JSON.parse(await fs.readFile(base+contract.competencies.mastery,'utf8'));
+    const masteryPath=base+contract.competencies.mastery;
+    const mastery=masteryPath.endsWith('.json')?JSON.parse(await fs.readFile(masteryPath,'utf8')):{levels:(await import(pathToFileURL(path.resolve(masteryPath)).href)).mastery};
     const expectedMastery=new Map(Object.entries(mastery.levels).map(([id,e])=>[id,String(e.level)]));
     for(const mode of ['coverage','mastery']){
      await host.locator('[data-heatmap-mode="'+mode+'"]').click();

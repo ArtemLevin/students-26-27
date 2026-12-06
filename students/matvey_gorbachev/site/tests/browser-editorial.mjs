@@ -53,6 +53,11 @@ try{
   assert.equal(basic.lesson,'Исследование функций и сложные тригонометрические уравнения','latest lesson wrong '+width);
   assert.equal(await page.locator('#latestLessonCta').getAttribute('href'),'03.12.26.html','latest lesson link '+width);
   if(width===1440){
+    const legacyToggle=page.locator('[data-heatmap-legacy-toggle]');
+    if(await page.locator('script[data-heatmap-version="2"]').count()){
+      await page.waitForFunction(()=>document.querySelector('atlas-learning-coverage')?.dataset.status==='ready');
+      await legacyToggle.click();
+    }
     const cell=page.locator('#competencyMap .radial-cell').first();
     await cell.focus();
     await page.keyboard.press('Enter');
@@ -84,6 +89,7 @@ try{
     await repeatFilter.click();
     assert.equal(await repeatFilter.getAttribute('aria-pressed'),'true','repeat filter not selected');
     await page.locator('.filter[data-filter="all"]').click();
+    if(await legacyToggle.count())await legacyToggle.click();
   }
   if(width<=760){
     const button=page.locator('#menuButton');await button.click();
