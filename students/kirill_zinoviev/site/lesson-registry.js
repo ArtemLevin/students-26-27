@@ -3,6 +3,207 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-06",
+  "ktpRefs": [],
+  "href": "06.12.26.html",
+  "title": "Углы при параллельных прямых, пропорции и уравнения",
+  "navTitle": "Углы при параллельных прямых, пропорции и уравнения",
+  "navSubtitle": "Повторение пяти видов пар углов, основного свойства пропорции, правила «БУПС» и нахождения неизвестного компонента. 10 заданий и цифровая лаборатория.",
+  "summary": "Повторение пяти видов пар углов, основного свойства пропорции, правила «БУПС» и нахождения неизвестного компонента. 10 заданий и цифровая лаборатория.",
+  "topics": [
+    "смежные и вертикальные углы",
+    "соответственные, накрест лежащие и односторонние углы",
+    "вычисление углов при параллельных прямых",
+    "основное свойство пропорции",
+    "правило «БУПС»",
+    "нахождение неизвестного компонента",
+    "10 заданий по пути А"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "parallel_1",
+      "evidenceAnchor": "angles",
+      "relation": "touched",
+      "label": "Распознавать секущую двух прямых",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_base_7",
+      "evidenceAnchor": "angles",
+      "relation": "practiced",
+      "label": "Распознавать смежные углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_base_8",
+      "evidenceAnchor": "calculate",
+      "relation": "practiced",
+      "label": "Использовать сумму смежных углов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_base_9",
+      "evidenceAnchor": "angles",
+      "relation": "practiced",
+      "label": "Распознавать вертикальные углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_base_10",
+      "evidenceAnchor": "calculate",
+      "relation": "practiced",
+      "label": "Использовать равенство вертикальных углов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "parallel_2",
+      "evidenceAnchor": "angles",
+      "relation": "practiced",
+      "label": "Различать соответственные углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "parallel_3",
+      "evidenceAnchor": "angles",
+      "relation": "practiced",
+      "label": "Различать накрест лежащие углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "parallel_4",
+      "evidenceAnchor": "angles",
+      "relation": "practiced",
+      "label": "Различать односторонние углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "parallel_8",
+      "evidenceAnchor": "calculate",
+      "relation": "practiced",
+      "label": "Использовать свойства углов при параллельных прямых",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "parallel_9",
+      "evidenceAnchor": "calculate",
+      "relation": "practiced",
+      "label": "Вычислять неизвестные углы в конфигурации с секущей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "parallel_12",
+      "evidenceAnchor": "calculate",
+      "relation": "practiced",
+      "label": "Строить цепочку угловых равенств",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "percent_3",
+      "evidenceAnchor": "proportion",
+      "relation": "practiced",
+      "label": "Находить неизвестный член пропорции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "percent_4",
+      "evidenceAnchor": "proportion",
+      "relation": "touched",
+      "label": "Проверять пропорцию крест-накрест",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "fractions_2",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Проверять условие ненулевого знаменателя",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_7",
+      "evidenceAnchor": "brackets",
+      "relation": "practiced",
+      "label": "Раскрывать скобки по распределительному закону",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_8",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Раскрывать скобки со знаком минус",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_2",
+      "evidenceAnchor": "brackets",
+      "relation": "touched",
+      "label": "Находить значение выражения подстановкой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_12",
+      "evidenceAnchor": "components",
+      "relation": "practiced",
+      "label": "Преобразовывать простую формулу относительно указанной величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_5",
+      "evidenceAnchor": "components",
+      "relation": "practiced",
+      "label": "Делить обе части уравнения на ненулевой коэффициент",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_6",
+      "evidenceAnchor": "components",
+      "relation": "practiced",
+      "label": "Решать уравнение вида ax+b=0",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_7",
+      "evidenceAnchor": "proportion",
+      "relation": "practiced",
+      "label": "Решать уравнения с переменной в обеих частях",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_8",
+      "evidenceAnchor": "brackets",
+      "relation": "practiced",
+      "label": "Решать уравнения со скобками",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_10",
+      "evidenceAnchor": "proportion",
+      "relation": "practiced",
+      "label": "Решать простые уравнения с дробями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_2",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Проверять число подстановкой в уравнение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_11",
+      "evidenceAnchor": "components",
+      "relation": "touched",
+      "label": "Разбирать случаи тождества и отсутствия решений",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "06.12.26.html",
+    "pdf": "../pdf_docs/06.12.26.pdf",
+    "tex": "../tex_docs/06.12.26.tex",
+    "lab": "06.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-29",
   "ktpRefs": [],
   "href": "29.11.26.html",

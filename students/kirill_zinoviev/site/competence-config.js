@@ -76,6 +76,12 @@ const evidenceOnly=[
 {date:'19.11.26',href:'19.11.26.html#congruence',ids:['triangles_9']},
 {date:'19.11.26',href:'19.11.26.html#axes',ids:['functions_4','functions_7','functions_10','functions_11','equations_6']},
 {date:'19.11.26',href:'19.11.26.html#through-point',ids:['systems_2']},
+{date:'06.12.26',href:'06.12.26.html#angles',ids:["parallel_1","geo_base_7","geo_base_9","parallel_2","parallel_3","parallel_4"]},
+{date:'06.12.26',href:'06.12.26.html#calculate',ids:["geo_base_8","geo_base_10","parallel_8","parallel_9","parallel_12"]},
+{date:'06.12.26',href:'06.12.26.html#proportion',ids:["percent_3","percent_4","equations_7","equations_10"]},
+{date:'06.12.26',href:'06.12.26.html#algorithm',ids:["fractions_2","equations_2"]},
+{date:'06.12.26',href:'06.12.26.html#brackets',ids:["expr_7","expr_8","expr_2","equations_8"]},
+{date:'06.12.26',href:'06.12.26.html#components',ids:["expr_12","equations_5","equations_6","equations_11"]},
 ];
 const teacherSeed={},evidence={};
 for(const lesson of lessons)for(const id of lesson.ids){teacherSeed[id]=Math.max(teacherSeed[id]||0,2);evidence[id]={text:`Тема подтверждена материалом занятия ${lesson.date}.`,href:lesson.href};}
