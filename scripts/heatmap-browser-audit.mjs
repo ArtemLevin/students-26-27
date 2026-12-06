@@ -154,8 +154,9 @@ try{
    const overflow=await page.evaluate(()=>({document:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
    report.mobileOverflow=overflow.document-overflow.viewport;
    if(unified){
+    await page.waitForFunction(()=>{const h=document.querySelector('atlas-learning-coverage'),f=h?.shadowRoot?.querySelector('.frame'),svg=h?.shadowRoot?.querySelector('svg');return innerWidth===390&&f?.getBoundingClientRect().width>0&&svg?.getBoundingClientRect().width>0;},{},{timeout:5000});
     const bounds=await host.evaluate(h=>{const r=h.shadowRoot.querySelector('.frame').getBoundingClientRect();const s=h.shadowRoot.querySelector('svg').getBoundingClientRect();return {width:r.width,svgWidth:s.width,scroll:h.shadowRoot.querySelector('.frame').scrollWidth}});
-    assert.ok(bounds.svgWidth<=bounds.width+2&&bounds.scroll<=bounds.width+2,'unified component overflows '+JSON.stringify(bounds));
+    assert.ok(bounds.width>0&&bounds.svgWidth>0&&bounds.svgWidth<=bounds.width+2&&bounds.scroll<=bounds.width+2,'unified component overflows '+JSON.stringify(bounds));
    }else if(!native){
     const comparison=await host.evaluate(h=>{
       const radial=h.shadowRoot.querySelector('.radial-coverage');
