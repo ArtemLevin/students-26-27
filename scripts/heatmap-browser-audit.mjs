@@ -55,7 +55,66 @@ try{
    const host=page.locator('atlas-learning-coverage');
    const native=student==='sofya_luzianina'||await page.locator('[data-map-mode="coverage"]').count()>0&&await page.locator('#radialMap').count()>0;
    report.lessons=metadata.length;report.catalog=known.size;report.canonicalCovered=canonicalExpected.size;report.coveredIncludingLegacy=expected.size;report.native=native;
-   if(await page.locator('script[data-atlas-learning-coverage]').count()){
+   const unified=await page.locator('script[data-heatmap-version="2"]').count()>0;
+   if(unified){
+    await page.waitForFunction(()=>['ready','error'].includes(document.querySelector('atlas-learning-coverage')?.dataset.status),{},{timeout:30000});
+    assert.equal(await host.getAttribute('data-status'),'ready','unified component did not load');
+    assert.equal(await host.getAttribute('data-heatmap-version'),'2');
+    assert.equal(await host.getAttribute('data-mode'),'coverage');
+    assert.equal(await host.getAttribute('data-view'),'radial');
+    assert.equal(await host.getAttribute('data-legacy-active'),'false');
+    assert.equal(await page.locator('#map > atlas-learning-coverage').count(),1,'original navigation anchor lost');
+    const old=page.locator('#map > [data-heatmap-legacy-hidden]');
+    assert.ok(await old.count()>0,'legacy projection not suppressed');
+    assert.ok(await old.evaluateAll(nodes=>nodes.every(n=>n.hidden&&n.inert&&getComputedStyle(n).display==='none')),'duplicate legacy projection is visible');
+    const mastery=JSON.parse(await fs.readFile(base+contract.competencies.mastery,'utf8'));
+    const expectedMastery=new Map(Object.entries(mastery.levels).map(([id,e])=>[id,String(e.level)]));
+    for(const mode of ['coverage','mastery']){
+     await host.locator('[data-heatmap-mode="'+mode+'"]').click();
+     for(const view of ['radial','matrix']){
+      await host.locator('[data-heatmap-view="'+view+'"]').click();
+      assert.equal(await host.locator('[data-heatmap-active-view]').count(),1,'duplicate active view');
+      assert.equal(await host.locator('[data-heatmap-active-view]').getAttribute('data-heatmap-active-view'),view);
+      assert.equal(await host.locator('[data-heatmap-active-view="'+(view==='radial'?'matrix':'radial')+'"]').count(),0);
+      const selector=view==='radial'?'path[data-radial-skill]':'button[data-skill]';
+      const cells=host.locator(selector),actual=await cells.evaluateAll(nodes=>nodes.map(n=>[n.dataset.radialSkill||n.dataset.skill,n.dataset.state]));
+      verify(actual,mode==='coverage'?expected:expectedMastery,mode+' '+view);
+      assert.equal(await cells.evaluateAll(nodes=>nodes.every(n=>n.getBoundingClientRect().width>0)),true,'invisible cell');
+      const wanted=mode==='coverage'?expected:expectedMastery;
+      await host.locator('[data-heatmap-filter]').selectOption('covered');
+      const visible=await cells.evaluateAll(nodes=>nodes.filter(n=>n.dataset.filtered!=='true').length);
+      assert.equal(visible,wanted.size,'filter count');
+      await host.locator('[data-heatmap-filter]').selectOption('all');
+     }
+    }
+    await host.locator('[data-heatmap-mode="coverage"]').click();
+    await host.locator('[data-heatmap-view="radial"]').click();
+    if(expected.size){
+     const id=expected.keys().next().value;
+     await host.locator('path[data-radial-skill="'+id+'"]').dispatchEvent('click');
+     const detail=host.locator('[data-coverage-detail]');
+     await detail.waitFor();
+     assert.equal(await detail.locator('[data-detail-coverage]').count(),1);
+     assert.equal(await detail.locator('[data-detail-mastery]').count(),1);
+     assert.ok(await detail.locator('li').count()>0,'history absent');
+     const history=await detail.locator('a').evaluateAll(nodes=>nodes.map(n=>n.href));
+     await host.locator('[data-heatmap-mode="mastery"]').click();
+     assert.deepEqual(await detail.locator('a').evaluateAll(nodes=>nodes.map(n=>n.href)),history,'switch lost evidence links');
+     await host.locator('[data-heatmap-view="matrix"]').click();
+     assert.deepEqual(await detail.locator('a').evaluateAll(nodes=>nodes.map(n=>n.href)),history,'view switch lost selection');
+     await detail.getByRole('button',{name:'Закрыть сведения о компетенции'}).click();
+     assert.equal(await detail.count(),0);
+    }
+    await page.locator('[data-heatmap-legacy-toggle]').click();
+    assert.equal(await host.getAttribute('data-legacy-active'),'true');
+    assert.equal(await host.isVisible(),false);
+    assert.equal(await old.count(),0,'legacy fallback failed');
+    await page.locator('[data-heatmap-legacy-toggle]').click();
+    assert.equal(await host.isVisible(),true);
+    await host.locator('[data-heatmap-mode="coverage"]').click();
+    await host.locator('[data-heatmap-view="radial"]').click();
+    report.radial='unified-pass';report.matrix='unified-pass';report.mastery='pass';report.unified=true;
+   }else if(await page.locator('script[data-atlas-learning-coverage]').count()){
     await page.waitForFunction(()=>['ready','error'].includes(document.querySelector('atlas-learning-coverage')?.dataset.status),{},{timeout:30000});
     assert.equal(await host.getAttribute('data-status'),'ready','shared coverage did not load');
     const matrix=await host.locator('button[data-skill]').evaluateAll(nodes=>nodes.map(n=>[n.dataset.skill,['historical','touched','practiced','assessed'].find(r=>n.classList.contains(r))||'none']));
@@ -72,7 +131,7 @@ try{
       report.radial='shared-pass';
     }
    }
-   if(native){
+   if(native&&!unified){
     const nativeCells=page.locator('#radialMap path[data-id]');
     await nativeCells.first().waitFor({timeout:30000});
     const mode=page.locator('[data-map-mode="coverage"]');assert.equal(await mode.getAttribute('aria-pressed'),'true','coverage is not default');
@@ -84,7 +143,10 @@ try{
    await page.setViewportSize({width:390,height:844});
    const overflow=await page.evaluate(()=>({document:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
    report.mobileOverflow=overflow.document-overflow.viewport;
-   if(!native){
+   if(unified){
+    const bounds=await host.evaluate(h=>{const r=h.shadowRoot.querySelector('.frame').getBoundingClientRect();const s=h.shadowRoot.querySelector('svg').getBoundingClientRect();return {width:r.width,svgWidth:s.width,scroll:h.shadowRoot.querySelector('.frame').scrollWidth}});
+    assert.ok(bounds.svgWidth<=bounds.width+2&&bounds.scroll<=bounds.width+2,'unified component overflows '+JSON.stringify(bounds));
+   }else if(!native){
     const comparison=await host.evaluate(h=>{
       const radial=h.shadowRoot.querySelector('.radial-coverage');
       const width=document.documentElement.clientWidth;

@@ -233,7 +233,15 @@ async function boot(){
     if(raw?.studentId&&raw.studentId!==contract.studentId)throw Error('Несогласованный каталог');
     const catalog=normalizeCoverageCatalog(raw);
     if(!Array.isArray(registry.LESSONS))throw Error('Некорректный реестр занятий');
-    render(host,cumulativeCoverage(registry.LESSONS,{knownIds:catalog.ids,includeLegacy:true}),catalog,root);
+    const model=cumulativeCoverage(registry.LESSONS,{knownIds:catalog.ids,includeLegacy:true});
+    if(marker.dataset.heatmapVersion==='2'){
+      const {readMastery,renderUnifiedHeatmap,mountUnifiedHeatmap}=await import('./heatmap-v2.js');
+      const mastery=await json(resolveInside(root,contract.competencies.mastery));
+      const levels=readMastery(mastery,contract.studentId,catalog.ids);
+      renderUnifiedHeatmap(host,model,catalog,root,levels,raw);
+      mountUnifiedHeatmap(host,marker);
+      host.dataset.status='ready';
+    }else render(host,model,catalog,root);
   }catch(error){
     host.dataset.status='error';host.shadowRoot.replaceChildren(el('style',style),el('p','Накопительный охват временно недоступен. Остальные материалы кабинета остаются доступны.',{class:'error',role:'status'}));
     console.error('Atlas learning coverage:',error);
