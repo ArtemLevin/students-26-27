@@ -94,6 +94,10 @@
       item.evidence=history;
       currentMatched+=1;
     }));
+
+    currentMatched=0;
+    const december06=new Map([["oge_12_03","foundation"],["oge_21_01","algorithm"],["oge_21_02","simultaneous"],["oge_21_12","location"],["oge_21_13","difference"],["oge_21_14","errors"]]);
+    data.groups.forEach(group=>group.items.forEach(item=>{const anchor=december06.get(item.id);if(!anchor)return;item.href="06.12.26.html#"+anchor;const evidence="Занятие 06.12.26: таблица скорость–время–путь, встречное движение, место встречи и задержка старта; без оценки самостоятельного освоения.";const history=Array.isArray(item.evidence)?item.evidence:[];if(!history.includes(evidence))history.push(evidence);item.evidence=history;currentMatched+=1;}));
     const counter=document.getElementById("confirmedThisLesson");if(counter)counter.textContent=currentMatched;
   })();
 
