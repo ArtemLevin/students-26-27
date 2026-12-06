@@ -50,7 +50,7 @@ const radialStyle=`
 .radial-groups{display:grid;gap:.45rem;list-style:none;padding:0;margin:0;font-size:.82rem}
 .radial-groups li{display:grid;grid-template-columns:1.55rem 1fr auto;gap:.4rem;align-items:start}
 .radial-groups li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;opacity:.85}
-@media(max-width:680px){.radial-coverage{grid-template-columns:1fr}}
+@media(max-width:680px){.radial-coverage{grid-template-columns:minmax(0,1fr)}.radial-coverage svg,.radial-groups{min-width:0;max-width:100%}.radial-groups li{grid-template-columns:1.55rem minmax(0,1fr) auto}.radial-groups li span:nth-child(2){overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.radial-coverage .radial-sector{transition:none}}
 @media print{.radial-coverage .radial-sector{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 `;
