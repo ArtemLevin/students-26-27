@@ -5,6 +5,60 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
   {
+    "date": "2026-12-06",
+    "ktpRefs": [],
+    "href": "06.12.26.html",
+    "title": "Задачи на встречное движение",
+    "navTitle": "Задачи на встречное движение",
+    "navSubtitle": "Табличный метод: скорость, время, путь; одновременный выезд, место встречи, задержка старта и разность времён. 10 тренировочных задач.",
+    "summary": "Табличный метод: скорость, время, путь; одновременный выезд, место встречи, задержка старта и разность времён. 10 тренировочных задач.",
+    "topics": [
+      "Таблица скорость–время–путь",
+      "Одновременный выезд",
+      "Место встречи",
+      "Выезд с задержкой",
+      "Уравнение по разности времён"
+    ],
+    "outcomes": [
+      {
+        "competencyId": "oge_12_03",
+        "evidenceAnchor": "foundation",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_01",
+        "evidenceAnchor": "algorithm",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_02",
+        "evidenceAnchor": "simultaneous",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_12",
+        "evidenceAnchor": "location",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_13",
+        "evidenceAnchor": "difference",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_14",
+        "evidenceAnchor": "errors",
+        "relation": "touched"
+      }
+    ],
+    "materials": {
+      "html": "06.12.26.html",
+      "pdf": "../pdf_docs/06.12.26.pdf",
+      "tex": "../tex_docs/06.12.26.tex",
+      "lab": "06.12.26-lab.html"
+    }
+  },
+  {
     "date": "2026-11-10",
     "ktpRefs": [],
     "href": "10.11.26.html",
