@@ -5,6 +5,155 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-06",
+  "ktpRefs": [],
+  "href": "06.12.26.html",
+  "title": "Тригонометрические уравнения: однородные и комбинированные",
+  "navTitle": "Тригонометрические уравнения: однородные и комбинированные",
+  "navSubtitle": "Двойной угол, два метода решения однородных уравнений, показательная замена, равносильные переходы с корнями и отбор на окружности. Десять заданий с ответами.",
+  "summary": "Двойной угол, два метода решения однородных уравнений, показательная замена, равносильные переходы с корнями и отбор на окружности. Десять заданий с ответами.",
+  "topics": [
+    "Формулы двойного угла и понижения степени",
+    "Однородные тригонометрические уравнения",
+    "Показательно-тригонометрические уравнения",
+    "Равносильные переходы с корнями",
+    "Группировка и отбор корней"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "trig_08",
+      "evidenceAnchor": "homogeneous",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_05",
+      "evidenceAnchor": "homogeneous",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_17",
+      "evidenceAnchor": "homogeneous",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_07",
+      "evidenceAnchor": "two-variables",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_19",
+      "evidenceAnchor": "homogeneous",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_15",
+      "evidenceAnchor": "homogeneous",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_13",
+      "evidenceAnchor": "two-variables",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_01",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_05",
+      "evidenceAnchor": "exponential",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_04",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_15",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_14",
+      "evidenceAnchor": "exponential",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_13",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_14",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_18",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_10",
+      "evidenceAnchor": "radicals",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "equations_12",
+      "evidenceAnchor": "radicals",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_06",
+      "evidenceAnchor": "selection",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_02",
+      "evidenceAnchor": "selection",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_01",
+      "evidenceAnchor": "selection",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "equations_05",
+      "evidenceAnchor": "selection",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_02",
+      "evidenceAnchor": "selection",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_04",
+      "evidenceAnchor": "selection",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_17",
+      "evidenceAnchor": "selection",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "equations_20",
+      "evidenceAnchor": "selection",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "06.12.26.html",
+    "pdf": "../pdf_docs/06.12.26.pdf",
+    "tex": "../tex_docs/06.12.26.tex",
+    "lab": "06.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-03",
   "ktpRefs": [],
   "href": "03.12.26.html",
