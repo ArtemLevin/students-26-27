@@ -5,6 +5,79 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-03",
+  "ktpRefs": [],
+  "href": "03.12.26.html",
+  "title": "Осевая симметрия и буквенные выражения",
+  "navTitle": "Осевая симметрия и буквенные выражения",
+  "navSubtitle": "3 декабря: построение образа треугольника, запись и подстановка буквенных выражений, числовые коэффициенты, подобные слагаемые и раскрытие скобок. Путь А: 10 задач.",
+  "summary": "3 декабря: построение образа треугольника, запись и подстановка буквенных выражений, числовые коэффициенты, подобные слагаемые и раскрытие скобок. Путь А: 10 задач.",
+  "topics": [
+    "Осевая симметрия и образ треугольника",
+    "Буквенные выражения и подстановка",
+    "Числовой коэффициент и подобные слагаемые",
+    "Раскрытие скобок и распределительное свойство"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "angles_02",
+      "evidenceAnchor": "axis",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "angles_09",
+      "evidenceAnchor": "axis",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "geom_07",
+      "evidenceAnchor": "axis",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "geom_16",
+      "evidenceAnchor": "axis",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_11",
+      "evidenceAnchor": "expressions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_12",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "arith_13",
+      "evidenceAnchor": "coefficient",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "arith_15",
+      "evidenceAnchor": "brackets",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "arith_16",
+      "evidenceAnchor": "like",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "brackets",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "03.12.26.html",
+    "pdf": "../pdf_docs/03.12.26.pdf",
+    "tex": "../tex_docs/03.12.26.tex",
+    "lab": "03.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-01",
   "ktpRefs": [],
   "href": "01.12.26.html",
