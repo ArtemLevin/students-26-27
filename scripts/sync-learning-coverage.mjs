@@ -15,13 +15,16 @@ export function syncCoverage({root=ROOT,apply=false}={}){
       const file=path.join(site,name),relative=path.relative(root,file).replaceAll('\\','/');
       let html=fs.readFileSync(file,'utf8');
       if(name!=='index.html')standalone.push(relative);
-      if(html.includes('data-atlas-coverage-native')){
+      const unified=SCRIPT.trim().replace('data-atlas-learning-coverage data-contract=', 'data-atlas-learning-coverage data-heatmap-version="2" data-legacy-map="#map" data-contract=');
+      const unifiedCatalog=unified.replace('data-legacy-map="#map" data-contract=', 'data-legacy-map="#map" data-legacy-catalog="#catalog" data-contract=');
+      const validUnified=name==='index.html'&&(html.includes(unified)||html.includes(unifiedCatalog));
+      if(html.includes('data-atlas-coverage-native')&&!validUnified){
         if(html.includes('data-atlas-learning-coverage'))throw Error('Duplicate coverage adapters: '+relative);
         native.push(relative);files.push(relative);continue;
       }
       const existing=(html.match(/data-atlas-learning-coverage\b/g)||[]).length;
       if(existing>1)throw Error('Duplicate coverage scripts: '+relative);
-      if(existing===1){if(!html.includes(SCRIPT.trim()))throw Error('Unexpected coverage adapter: '+relative);files.push(relative);continue;}
+      if(existing===1){if(!html.includes(SCRIPT.trim())&&!validUnified)throw Error('Unexpected coverage adapter: '+relative);files.push(relative);continue;}
       if(!/<\/body\s*>/i.test(html))throw Error('Missing body: '+relative);
       missing.push(relative);files.push(relative);
       if(apply){html=html.replace(/<\/body\s*>/i,SCRIPT+'\n</body>');fs.writeFileSync(file,html);}
