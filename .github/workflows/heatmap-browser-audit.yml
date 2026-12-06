@@ -1,0 +1,47 @@
+name: Heatmap browser parity (23 cabinets)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'shared/student-dashboard/**'
+      - 'students/**'
+      - 'scripts/heatmap-browser-audit.mjs'
+      - '.github/workflows/heatmap-browser-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium harness
+        run: |
+          npm install --no-save --no-audit --no-fund --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify every canonical skill in each cabinet
+        env:
+          HEATMAP_SHARD: ${{ matrix.shard }}
+          HEATMAP_SHARDS: '4'
+          HEATMAP_SCREENSHOTS: '1'
+        run: node scripts/heatmap-browser-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: heatmap-browser-shard-${{ matrix.shard }}
+          path: heatmap-browser-report/
+          if-no-files-found: warn
+  parity-gate:
+    if: always()
+    runs-on: ubuntu-latest
+    needs: [browser]
+    steps:
+      - run: test "${{ needs.browser.result }}" = success
