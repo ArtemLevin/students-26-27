@@ -466,7 +466,7 @@
   }
 
   render();
-  Promise.all([import('./lesson-registry.js?v=20261204-audit1'), import('../../../shared/student-dashboard/learning-coverage.js')])
+  Promise.all([import('./lesson-registry.js?v=20261206'), import('../../../shared/student-dashboard/learning-coverage.js')])
     .then(([{LESSONS},{cumulativeCoverage}]) => {
       coverageById = cumulativeCoverage(LESSONS, {knownIds:new Set(itemById.keys())}).byId;
       render();

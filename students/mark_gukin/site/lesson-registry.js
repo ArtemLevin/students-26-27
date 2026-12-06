@@ -4,6 +4,100 @@ export const ARCHIVE_PAGE_SIZE=10;
 const MONTHS_GENITIVE=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 
 export const LESSONS=[
+{
+  "date": "2026-12-06",
+  "ktpRefs": [],
+  "href": "06.12.26.html",
+  "title": "Исследование функций: экстремумы",
+  "navTitle": "Исследование функций: экстремумы",
+  "navSubtitle": "Точки максимума и минимума, наибольшее и наименьшее значения на отрезке, знаки производной, дробные, степенные и тригонометрические функции.",
+  "summary": "Точки максимума и минимума, наибольшее и наименьшее значения на отрезке, знаки производной, дробные, степенные и тригонометрические функции.",
+  "topics": [
+    "Точки максимума и минимума и знаки производной",
+    "Наибольшее и наименьшее значения на отрезке",
+    "Производная частного и ОДЗ",
+    "Степенные функции с корнем",
+    "Тригонометрические функции"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege09_05",
+      "evidenceAnchor": "signs",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_06",
+      "evidenceAnchor": "signs",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_10",
+      "evidenceAnchor": "interval",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_11",
+      "evidenceAnchor": "interval",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_12",
+      "evidenceAnchor": "power",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_13",
+      "evidenceAnchor": "quotient",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege12_01",
+      "evidenceAnchor": "quotient",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege07_03",
+      "evidenceAnchor": "signs",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege07_04",
+      "evidenceAnchor": "quotient",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege07_15",
+      "evidenceAnchor": "trig",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege07_09",
+      "evidenceAnchor": "trig",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege08_03",
+      "evidenceAnchor": "power",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege08_12",
+      "evidenceAnchor": "trig",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege08_16",
+      "evidenceAnchor": "quotient",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "06.12.26.html",
+    "pdf": "../pdf_docs/06.12.26.pdf",
+    "tex": "../tex_docs/06.12.26.tex",
+    "lab": "06.12.26-lab.html"
+  }
+},
   {
   "date": "2026-12-03",
   "ktpRefs": [],
