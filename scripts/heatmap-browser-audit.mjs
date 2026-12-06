@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
 import {chromium} from 'playwright';
+import {pathToFileURL} from 'node:url';
 const ids=['anna_bannova','anna_trapeznikova','daniil_khriastov','denis_ermolaev','ekaterina','ekaterina_gnedkova','filipp_luzianin','jaroslav_gavrilov','jaroslav_vereschagin','kirill_zinoviev','mark_gukin','matvey_gorbachev','nadya_klimenko','nastya_pavlova','nikol_sarkisyants','sofya_kalney','sofya_khomenko','sofya_luzianina','timofey','volodia_khachaturian','volodia_khachaturian_math','xenia_klykova','xenia_vasilchenko'];
 const rank={historical:1,touched:2,practiced:3,assessed:4};
 const valid=o=>o&&typeof o.competencyId==='string'&&['touched','practiced','assessed'].includes(o.relation)&&typeof o.evidenceAnchor==='string'&&/^[A-Za-z][A-Za-z0-9_-]*$/.test(o.evidenceAnchor);
@@ -23,7 +24,7 @@ try{
  for(const student of ids.filter((_,i)=>i%shards===shard)){
   const report={student,status:'failed',errors:[],pageErrors:[]};reports.push(report);
   const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
-  const page=await context.newPage();page.on('pageerror',e=>report.pageErrors.push(String(e)));
+  const page=await context.newPage();page.on('pageerror',e=>report.pageErrors.push(String(e)));page.on('console',m=>{if(m.type()==='error'&&m.text().includes('Atlas learning coverage:'))report.errors.push(m.text());});
   try{
    const base='students/'+student+'/';
    const contract=JSON.parse(await fs.readFile(base+'student-contract.json','utf8'));
@@ -56,6 +57,7 @@ try{
    const native=student==='sofya_luzianina'||await page.locator('[data-map-mode="coverage"]').count()>0&&await page.locator('#radialMap').count()>0;
    report.lessons=metadata.length;report.catalog=known.size;report.canonicalCovered=canonicalExpected.size;report.coveredIncludingLegacy=expected.size;report.native=native;
    const unified=await page.locator('script[data-heatmap-version="2"]').count()>0;
+   assert.ok(unified,'cabinet missing explicit Heatmap 2.0 adapter');
    if(unified){
     await page.waitForFunction(()=>['ready','error'].includes(document.querySelector('atlas-learning-coverage')?.dataset.status),{},{timeout:30000});
     assert.equal(await host.getAttribute('data-status'),'ready','unified component did not load');
@@ -64,10 +66,18 @@ try{
     assert.equal(await host.getAttribute('data-view'),'radial');
     assert.equal(await host.getAttribute('data-legacy-active'),'false');
     assert.equal(await page.locator('#map > atlas-learning-coverage').count(),1,'original navigation anchor lost');
-    const old=page.locator('#map > [data-heatmap-legacy-hidden]');
+    const old=page.locator('#map > [data-heatmap-legacy-hidden], #catalog > [data-heatmap-legacy-hidden]');
+    const extraCatalog=await page.locator('script[data-legacy-catalog="#catalog"]').count()>0;
+    if(extraCatalog){
+      assert.ok(await page.locator('#catalog > [data-heatmap-legacy-hidden]').count()>0,'standalone catalog still visible');
+      await page.locator('[data-heatmap-catalog-link]').click();
+      assert.equal(await host.getAttribute('data-view'),'matrix','catalog navigation did not open matrix');
+      await host.locator('[data-heatmap-view="radial"]').click();
+    }
     assert.ok(await old.count()>0,'legacy projection not suppressed');
     assert.ok(await old.evaluateAll(nodes=>nodes.every(n=>n.hidden&&n.inert&&getComputedStyle(n).display==='none')),'duplicate legacy projection is visible');
-    const mastery=JSON.parse(await fs.readFile(base+contract.competencies.mastery,'utf8'));
+    const masteryPath=base+contract.competencies.mastery;
+    const mastery=masteryPath.endsWith('.json')?JSON.parse(await fs.readFile(masteryPath,'utf8')):{levels:(await import(pathToFileURL(path.resolve(masteryPath)).href)).mastery};
     const expectedMastery=new Map(Object.entries(mastery.levels).map(([id,e])=>[id,String(e.level)]));
     for(const mode of ['coverage','mastery']){
      await host.locator('[data-heatmap-mode="'+mode+'"]').click();
@@ -144,8 +154,9 @@ try{
    const overflow=await page.evaluate(()=>({document:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
    report.mobileOverflow=overflow.document-overflow.viewport;
    if(unified){
+    await page.waitForFunction(()=>{const h=document.querySelector('atlas-learning-coverage'),f=h?.shadowRoot?.querySelector('.frame'),svg=h?.shadowRoot?.querySelector('svg');return innerWidth===390&&f?.getBoundingClientRect().width>0&&svg?.getBoundingClientRect().width>0;},{},{timeout:5000});
     const bounds=await host.evaluate(h=>{const r=h.shadowRoot.querySelector('.frame').getBoundingClientRect();const s=h.shadowRoot.querySelector('svg').getBoundingClientRect();return {width:r.width,svgWidth:s.width,scroll:h.shadowRoot.querySelector('.frame').scrollWidth}});
-    assert.ok(bounds.svgWidth<=bounds.width+2&&bounds.scroll<=bounds.width+2,'unified component overflows '+JSON.stringify(bounds));
+    assert.ok(bounds.width>0&&bounds.svgWidth>0&&bounds.svgWidth<=bounds.width+2&&bounds.scroll<=bounds.width+2,'unified component overflows '+JSON.stringify(bounds));
    }else if(!native){
     const comparison=await host.evaluate(h=>{
       const radial=h.shadowRoot.querySelector('.radial-coverage');

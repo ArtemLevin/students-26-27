@@ -209,7 +209,9 @@ export function mountUnifiedHeatmap(host,marker){
  const selector=marker.dataset.legacyMap;
  const target=selector&&document.querySelector(selector);
  if(!target||target===host||target.contains(host))throw Error('Не найдена исходная секция карты');
- const old=[...target.children],original=old.map(n=>({n,hidden:n.hidden,inert:n.inert,display:n.style.getPropertyValue('display'),priority:n.style.getPropertyPriority('display')}));
+ const extra=marker.dataset.legacyCatalog?document.querySelector(marker.dataset.legacyCatalog):null;
+ if(extra&&(extra===target||target.contains(extra)||extra.contains(target)))throw Error('Некорректная дополнительная секция каталога');
+ const old=[...target.children,...(extra?[...extra.children]:[])],original=old.map(n=>({n,hidden:n.hidden,inert:n.inert,display:n.style.getPropertyValue('display'),priority:n.style.getPropertyPriority('display')}));
  const labelledby=target.getAttribute('aria-labelledby'),label=target.getAttribute('aria-label');
  const toolbar=el('div',null,{'data-heatmap-switcher':'','style':'display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:.6rem 0'});
  const toggle=el('button','Предыдущая версия карты',{type:'button','data-heatmap-legacy-toggle':'','aria-pressed':'false',style:'font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:3px;padding:.5rem .75rem;min-height:44px;cursor:pointer'});
@@ -223,6 +225,9 @@ export function mountUnifiedHeatmap(host,marker){
  if(links.childElementCount)toolbar.append(links);
  const style=el('style','[data-heatmap-legacy-hidden],[data-heatmap-unified-hidden]{display:none!important}');
  target.prepend(style,toolbar,host);
+ const catalogLink=extra?el('a','Открыть матричный вид единой карты',{href:'#map','data-heatmap-catalog-link':''}):null;
+ const extraLabel=extra?.getAttribute('aria-labelledby');
+ if(catalogLink){extra.prepend(catalogLink);catalogLink.addEventListener('click',()=>{host.shadowRoot.querySelector('[data-heatmap-view="matrix"]')?.click();});}
  function setLegacy(legacy){
   for(const {n,hidden,inert,display,priority} of original){
    n.toggleAttribute('data-heatmap-legacy-hidden',!legacy);
@@ -233,6 +238,7 @@ export function mountUnifiedHeatmap(host,marker){
   host.toggleAttribute('data-heatmap-unified-hidden',legacy);host.inert=legacy;
   if(legacy){if(labelledby)target.setAttribute('aria-labelledby',labelledby);else target.removeAttribute('aria-labelledby');if(label)target.setAttribute('aria-label',label);else target.removeAttribute('aria-label');}
   else {target.removeAttribute('aria-labelledby');target.setAttribute('aria-label','Карта компетенций');}
+  if(extra){catalogLink.hidden=legacy;if(legacy){if(extraLabel)extra.setAttribute('aria-labelledby',extraLabel);extra.removeAttribute('aria-label');}else {extra.removeAttribute('aria-labelledby');extra.setAttribute('aria-label','Переход к каталогу компетенций');}}
   links.hidden=legacy;toggle.setAttribute('aria-pressed',String(legacy));toggle.textContent=legacy?'Вернуться к единой карте':'Предыдущая версия карты';host.dataset.legacyActive=String(legacy);
  }
  toggle.addEventListener('click',()=>setLegacy(toggle.getAttribute('aria-pressed')!=='true'));
