@@ -3,6 +3,107 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-05",
+  "ktpRefs": [],
+  "href": "05.12.26.html",
+  "title": "Трапеция: дополнительные построения и метод равенства площадей",
+  "navTitle": "Трапеция: дополнительные построения и метод равенства площадей",
+  "navSubtitle": "Параллельный перенос боковой стороны и диагонали, формула Герона, перпендикулярные диагонали, две конфигурации вписанной трапеции и 10 задач.",
+  "summary": "Параллельный перенос боковой стороны и диагонали, формула Герона, перпендикулярные диагонали, две конфигурации вписанной трапеции и 10 задач.",
+  "topics": [
+    "Параллельный перенос боковой стороны",
+    "Формула Герона и равенство площадей",
+    "Параллельный перенос диагонали",
+    "Перпендикулярные диагонали",
+    "Вписанная трапеция: две конфигурации"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t1_trapezoid",
+      "evidenceAnchor": "diagonals",
+      "relation": "practiced",
+      "label": "Дополнительные построения в трапеции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_areas",
+      "evidenceAnchor": "heron",
+      "relation": "practiced",
+      "label": "Формула Герона и равенство площадей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_parallelogram",
+      "evidenceAnchor": "sides",
+      "relation": "touched",
+      "label": "Обоснование вспомогательного параллелограмма",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_general",
+      "evidenceAnchor": "heron",
+      "relation": "touched",
+      "label": "Треугольник по трём сторонам",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_right",
+      "evidenceAnchor": "perpendicular",
+      "relation": "touched",
+      "label": "Прямоугольный треугольник и медиана к гипотенузе",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_isosceles",
+      "evidenceAnchor": "perpendicular",
+      "relation": "touched",
+      "label": "Равнобедренный прямоугольный треугольник",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_medians",
+      "evidenceAnchor": "perpendicular",
+      "relation": "touched",
+      "label": "Высота и медиана к гипотенузе",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_tangent",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Расстояние от центра окружности до хорды",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t17_quads",
+      "evidenceAnchor": "diagonals",
+      "relation": "practiced",
+      "label": "Перенос диагонали и равенство площадей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t17_out_quads",
+      "evidenceAnchor": "circle",
+      "relation": "practiced",
+      "label": "Две конфигурации вписанной трапеции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t17_circle_quad_mix",
+      "evidenceAnchor": "circle",
+      "relation": "practiced",
+      "label": "Радиусы, хорды и высота трапеции",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "05.12.26.html",
+    "pdf": "../pdf_docs/05.12.26.pdf",
+    "tex": "../tex_docs/05.12.26.tex",
+    "lab": "05.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-04",
   "ktpRefs": [],
   "href": "04.12.26.html",
