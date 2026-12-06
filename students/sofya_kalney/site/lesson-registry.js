@@ -3,6 +3,227 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-06",
+  "ktpRefs": [],
+  "href": "06.12.26.html",
+  "title": "Диагностический вариант ОГЭ: прикладные задачи, алгебра и геометрия",
+  "navTitle": "Диагностический вариант ОГЭ: прикладные задачи, алгебра и геометрия",
+  "navSubtitle": "Маркировка шин, проценты, неравенства, движение, кусочные функции и геометрические доказательства. Разборы, 10 задач и цифровая лаборатория. София Кальней · 6 декабря 2026.",
+  "summary": "Маркировка шин, проценты, неравенства, движение, кусочные функции и геометрические доказательства. Разборы, 10 задач и цифровая лаборатория. София Кальней · 6 декабря 2026.",
+  "topics": [
+    "Маркировка шин и процентное изменение",
+    "Вычисления и системы неравенств",
+    "Метод интервалов",
+    "Движение",
+    "Кусочно заданные функции",
+    "Биссектрисы трапеции и вписанный четырёхугольник"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_1_3_1",
+      "evidenceAnchor": "tires",
+      "relation": "touched",
+      "label": "Расшифровка маркировки шины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_1_3_2",
+      "evidenceAnchor": "tire-table",
+      "relation": "touched",
+      "label": "Выбор ширины по таблице",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_1_3_3",
+      "evidenceAnchor": "tires",
+      "relation": "touched",
+      "label": "Дюймы и миллиметры",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_2_3_2",
+      "evidenceAnchor": "tires",
+      "relation": "touched",
+      "label": "Высота боковины как доля ширины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_3_3_1",
+      "evidenceAnchor": "tires",
+      "relation": "touched",
+      "label": "Формула внешнего диаметра",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_3_3_3",
+      "evidenceAnchor": "tires",
+      "relation": "touched",
+      "label": "Перевод посадочного диаметра",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_5_3_1",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Пробег за один оборот",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_5_3_2",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Процентное изменение пробега",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_3_3_4",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Округление процентов в конце",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_3_1",
+      "evidenceAnchor": "systems",
+      "relation": "practiced",
+      "label": "Решение отдельных неравенств системы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_3_3",
+      "evidenceAnchor": "systems",
+      "relation": "touched",
+      "label": "Изображение пересечения лучей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_3_4",
+      "evidenceAnchor": "systems",
+      "relation": "touched",
+      "label": "Запись пересечения решений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_14_3_1",
+      "evidenceAnchor": "halving",
+      "relation": "touched",
+      "label": "Последовательное уменьшение вдвое",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_2",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced",
+      "label": "ОДЗ дробного неравенства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_3",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced",
+      "label": "Приведение к одной дроби",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_2_4",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced",
+      "label": "Метод интервалов и расстановка знаков",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_2_1",
+      "evidenceAnchor": "motion",
+      "relation": "practiced",
+      "label": "Выбор неизвестной скорости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_2_2",
+      "evidenceAnchor": "motion",
+      "relation": "practiced",
+      "label": "Таблица скорости, пути и времени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_2_3",
+      "evidenceAnchor": "motion",
+      "relation": "practiced",
+      "label": "Составление уравнения по времени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_2_4",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Проверка физического смысла корня",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_1",
+      "evidenceAnchor": "piecewise",
+      "relation": "touched",
+      "label": "Построение двух ветвей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_2",
+      "evidenceAnchor": "piecewise",
+      "relation": "touched",
+      "label": "Ограничения ветвей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_3",
+      "evidenceAnchor": "piecewise",
+      "relation": "touched",
+      "label": "Закрашенная и выколотая точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_3_5",
+      "evidenceAnchor": "piecewise",
+      "relation": "touched",
+      "label": "Пересечения с прямой y=m",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_3_2",
+      "evidenceAnchor": "trapezoid",
+      "relation": "touched",
+      "label": "Биссектрисы односторонних углов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_3_3",
+      "evidenceAnchor": "trapezoid",
+      "relation": "practiced",
+      "label": "Прямой угол и теорема Пифагора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_4_2",
+      "evidenceAnchor": "cyclic",
+      "relation": "touched",
+      "label": "Признак подобия двух треугольников",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_4_4",
+      "evidenceAnchor": "cyclic",
+      "relation": "touched",
+      "label": "Аргументация через противоположные углы",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "06.12.26.html",
+    "pdf": "../pdf_docs/06.12.26.pdf",
+    "tex": "../tex_docs/06.12.26.tex",
+    "lab": "06.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-29",
   "ktpRefs": [],
   "href": "29.11.26.html",
