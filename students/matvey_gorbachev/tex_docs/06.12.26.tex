@@ -1,0 +1,370 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{russian.ldf}{\usepackage[russian]{babel}}{}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[a4paper,left=20mm,right=20mm,top=23mm,bottom=20mm,headheight=25pt]{geometry}
+\usepackage{microtype,xcolor,tikz,tkz-euclide,booktabs,tabularx,array,enumitem,fancyhdr,setspace,titlesec}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\arctg}{arctg}
+\DeclareMathOperator{\arccosinus}{arccos}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\onehalfspacing
+\color{textgray}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Тригонометрические уравнения}
+\fancyhead[R]{\small Матвей Горбачев}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height\headrulewidth\hfill}}
+\titleformat{\section}{\Large\color{darkaccent}\normalfont}{\thesection.}{0.5em}{}[\vspace{3pt}{\color{accent}\titlerule[0.4pt]}]
+\titlespacing*{\section}{0pt}{4pt}{12pt}
+\newcommand{\key}[1]{\par\medskip\textcolor{darkaccent}{\textbf{#1}}\par\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\kk}{\quad k\in\Z}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=4pt,topsep=4pt}
+\tikzset{flowstart/.style={ellipse,draw=accent,thick,align=center,minimum width=36mm,minimum height=10mm,font=\small},flowstep/.style={rounded corners=2pt,draw=accent!75!black,align=center,text width=66mm,minimum height=13mm,inner sep=5pt,font=\small},flowdecision/.style={diamond,aspect=2.3,draw=accent!75!black,align=center,inner sep=1pt,font=\small},flowarrow/.style={-{Stealth[length=2.4mm]},draw=darkaccent,semithick}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{28mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{14mm}
+{\huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Тригонометрические уравнения:\par однородные и комбинированные\par}
+\vspace{15mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\large Матвей Горбачев\par}
+\vspace{8mm}
+6 декабря 2026 г.\par
+\vspace{16mm}
+{\small Лёвин Артём Александрович\par эксклюзивно для Матвея Горбачева\par}
+\vspace{18mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\fill[darkaccent] (6,0) circle (1.1pt);
+\end{tikzpicture}
+\vspace{5mm}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Формулы, которые запускают решение}
+Главная цель — привести уравнение к знакомому алгебраическому виду, решить его и вернуться к тригонометрической переменной. Следите за аргументами, функциями и ограничениями.
+\key{Основное тождество и двойной угол}
+\[
+\sin^2 x+\cos^2 x=1,\qquad
+\sin 2x=2\sin x\cos x,
+\]
+\[
+\cos 2x=\cos^2 x-\sin^2 x=1-2\sin^2 x=2\cos^2 x-1.
+\]
+\key{Понижение степени и формулы приведения}
+\[
+\sin^2 u=\frac{1-\cos 2u}{2},\qquad
+\cos^2 u=\frac{1+\cos 2u}{2},\qquad
+\cos\left(\frac\pi2+x\right)=-\sin x.
+\]
+\key{Базовые уравнения и диапазоны значений}
+В каждой формуле ниже $k\in\Z$; угол измеряется в радианах.
+\begin{align*}
+\tg u=a&\iff u=\arctg a+\pi k, &&a\in\mathbb R,\\
+\cos u=a&\iff u=\pm\arccos a+2\pi k, &&|a|\le 1,\\
+\sin u=1&\iff u=\tfrac\pi2+2\pi k,\\
+\sin u=-1&\iff u=-\tfrac\pi2+2\pi k.
+\end{align*}
+При $|a|>1$ уравнения $\cos u=a$ и $\sin u=a$ решений не имеют. Для квадрата синуса или косинуса диапазон уже: $[0;1]$.
+\key{Самопроверка}
+\begin{itemize}
+\item У синуса двойного угла обязательно есть множитель $2$.
+\item При делении аргумента на число делится и вся периодическая часть формулы.
+\item Если есть повторяющееся выражение, рассмотрите замену переменной и её диапазон.
+\end{itemize}
+\clearpage
+\section{Однородные уравнения второй степени}
+Уравнение вида
+\[
+A\sin^2 x+B\sin x\cos x+C\cos^2 x=0
+\]
+называют однородным второй степени относительно $\sin x$ и $\cos x$. Каждое слагаемое имеет суммарную степень два.
+\key{Пример 1. Как получить однородное уравнение}
+Решите $24\sin 2x-7\cos 2x=15$.
+
+Применяем формулы двойного угла и заменяем число $15$ на $15(\sin^2 x+\cos^2 x)$:
+\begin{align*}
+48\sin x\cos x-7(\cos^2 x-\sin^2 x)
+ &=15(\sin^2 x+\cos^2 x),\\
+48\sin x\cos x-22\cos^2 x-8\sin^2 x&=0,\\
+4\sin^2 x-24\sin x\cos x+11\cos^2 x&=0.
+\end{align*}
+\key{Способ 1. Деление на квадрат косинуса}
+При $\cos x=0$ имеем $\sin^2 x=1$. Левая часть последнего уравнения равна $4\ne0$, поэтому таких корней нет. Теперь можно делить на $\cos^2 x$:
+\[
+4\tg^2 x-24\tg x+11=0.
+\]
+Пусть $t=\tg x$. Тогда
+\[
+4t^2-24t+11=0,\qquad D=24^2-4\cdot4\cdot11=400,
+\]
+\[
+t_{1,2}=\frac{24\pm20}{8},\qquad t_1=\frac{11}{2},\quad t_2=\frac12.
+\]
+Возвращаемся к $x$:
+\[
+\boxed{x=\arctg\frac{11}{2}+\pi k\quad\text{или}\quad x=\arctg\frac12+\pi k,\quad k\in\Z.}
+\]
+Деление выполнено только после проверки нулевого знаменателя, поэтому все переходы равносильны.
+\clearpage
+\section{Второй способ: две переменные}
+Этот подход полезен при наличии параметров: можно изучать квадратное уравнение относительно одной переменной, сохраняя другую в коэффициентах.
+\key{Пример 1 (продолжение)}
+Положим $u=\sin x$, $v=\cos x$. Тогда $u^2+v^2=1$ и
+\[
+4u^2-24vu+11v^2=0.
+\]
+Считаем дискриминант квадратного уравнения относительно $u$:
+\[
+D=(-24v)^2-4\cdot4\cdot11v^2=400v^2,
+\qquad \sqrt D=20|v|.
+\]
+Формула корней даёт
+\[
+u=\frac{24v\pm20|v|}{8}.
+\]
+Для $v\ge0$ это $u=11v/2$ или $u=v/2$. Для $v<0$ те же два значения меняются местами. Следовательно,
+\[
+u=\frac{11}{2}v\quad\text{или}\quad u=\frac12v.
+\]
+После обратной замены получаем $\sin x=\frac{11}{2}\cos x$ или $\sin x=\frac12\cos x$. При $\cos x=0$ обе ветви требовали бы $\sin x=0$, что невозможно. Значит, можно разделить на $\cos x$ и получить те же серии корней.
+\key{Проверка разложением на множители}
+\[
+4u^2-24uv+11v^2=(2u-v)(2u-11v).
+\]
+Это ещё один способ убедиться, что найдены обе ветви.
+\key{Если коэффициент при квадрате синуса равен нулю}
+Например, $\sin x\cos x-2\cos^2 x=0$ равносильно
+\[
+\cos x(\sin x-2\cos x)=0.
+\]
+Отсюда $x=\frac\pi2+\pi k$ или $x=\arctg 2+\pi k$, $k\in\Z$.
+Если сразу разделить на $\cos^2 x$, первая серия будет потеряна.
+\clearpage
+\section*{Алгоритм: однородное уравнение}
+\vspace{9mm}
+\begin{center}
+\begin{tikzpicture}[node distance=10mm]
+\node[flowstart] (start) {Начало};
+\node[flowstep,below=of start,text width=105mm] (norm) {Приведите уравнение к виду\\ $A\sin^2 x+B\sin x\cos x+C\cos^2 x=0$};
+\node[flowdecision,below=of norm] (test) {$A=0$?};
+\node[flowstep,below left=13mm and 3mm of test,text width=59mm] (yes) {Сохраните серию\\ $x=\pi/2+\pi k$};
+\node[flowstep,below right=13mm and 3mm of test,text width=59mm] (no) {При $\cos x=0$\\решений нет};
+\coordinate (mid) at ($(yes.south)!0.5!(no.south)$);
+\node[flowstep,below=14mm of mid,text width=91mm] (divide) {Рассмотрите оставшиеся значения\\ $\cos x\ne0$ и разделите на $\cos^2 x$};
+\node[flowstep,below=of divide,text width=91mm] (sub) {Положите $t=\tg x$; решите\\ $At^2+Bt+C=0$ (с учётом степени)};
+\node[flowstep,below=of sub,text width=91mm] (back) {Для каждого действительного $t$\\ запишите $x=\arctg t+\pi k$;\\ при тождестве подходят все $\cos x\ne0$};
+\node[flowstart,below=of back,text width=65mm] (end) {Объедините серии\\ ($k\in\Z$)};
+\draw[flowarrow] (start)--(norm);
+\draw[flowarrow] (norm)--(test);
+\draw[flowarrow] (test.west)-|node[pos=.25,above]{\small да}(yes.north);
+\draw[flowarrow] (test.east)-|node[pos=.25,above]{\small нет}(no.north);
+\draw[flowarrow] (yes.south)|-(divide.west);
+\draw[flowarrow] (no.south)|-(divide.east);
+\draw[flowarrow] (divide)--(sub);
+\draw[flowarrow] (sub)--(back);
+\draw[flowarrow] (back)--(end);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section{Показательные уравнения с тригонометрией}
+Повторяющийся показатель удобно заменить одной переменной. Для $t=\sin^2(mx)$ или $t=\cos^2(mx)$ имеем $t\in[0;1]$.
+\key{Пример 2. Замена и общая степень}
+\[
+3^{\sin^2 3x}+3^{\sin^2 3x+2}=5^{\sin^2 3x}+5^{\sin^2 3x+1}.
+\]
+Пусть $t=\sin^2 3x$. Раскладываем степени по правилу $a^{t+n}=a^t a^n$:
+\begin{align*}
+3^t+9\cdot3^t&=5^t+5\cdot5^t,\\
+10\cdot3^t&=6\cdot5^t,\\
+\left(\frac35\right)^t&=\frac35=\left(\frac35\right)^1.
+\end{align*}
+Деление на $5^t$ допустимо, поскольку $5^t>0$. Основание $3/5$ положительно и отлично от единицы, поэтому $t=1$. Это значение принадлежит $[0;1]$.
+\key{Два варианта обратной замены}
+Первый: $\sin^2 3x=1\iff\sin 3x=1$ или $\sin 3x=-1$.
+\[
+x=\frac\pi6+\frac{2\pi k}{3}\quad\text{или}\quad x=-\frac\pi6+\frac{2\pi k}{3}\kk.
+\]
+Второй: применяем понижение степени:
+\[
+\frac{1-\cos6x}{2}=1\iff\cos6x=-1\iff 6x=\pi+2\pi k.
+\]
+\[
+\boxed{x=\frac\pi6+\frac{\pi k}{3},\quad k\in\Z.}
+\]
+Обе записи описывают одно множество. Вторая форма удобнее для дальнейшего отбора корней. В общем случае $\sin^2 u=t$ переходит в $\cos2u=1-2t$, а $\cos^2 u=t$ — в $\cos2u=2t-1$.
+\clearpage
+\section{Равносильные переходы с квадратными корнями}
+Квадратный корень в действительных числах определён при неотрицательном подкоренном выражении и сам принимает неотрицательные значения.
+\key{Случай 1. Корень равен корню}
+\[
+\sqrt{f(x)}=\sqrt{g(x)}\iff
+\begin{cases}f(x)=g(x),\\g(x)\ge0.\end{cases}
+\]
+Можно вместо $g(x)\ge0$ использовать $f(x)\ge0$: при равенстве подкоренных выражений второе условие выполняется автоматически. Выбирайте более простое ограничение. Все выражения должны быть определены.
+\key{Случай 2. Корень равен выражению}
+\[
+\sqrt{f(x)}=g(x)\iff
+\begin{cases}f(x)=g^2(x),\\g(x)\ge0.\end{cases}
+\]
+Условие $f(x)\ge0$ следует из равенства квадрату. Знак правой части принципиален.
+\key{Пример 3. Почему важен знак правой части}
+Решим $\sqrt{1+\cos x}=\sin x$. Получаем систему
+\[
+\begin{cases}1+\cos x=\sin^2 x,\\\sin x\ge0.\end{cases}
+\]
+По основному тождеству $1+\cos x=1-\cos^2 x$, откуда
+\[
+\cos x(\cos x+1)=0.
+\]
+При $\cos x=0$ подходят только углы с $\sin x=1$; при $\cos x=-1$ синус равен нулю, что также допустимо.
+\[
+\boxed{x=\frac\pi2+2\pi k\quad\text{или}\quad x=\pi+2\pi k,\quad k\in\Z.}
+\]
+Можно проверять ограничение подстановкой найденных серий или на тригонометрической окружности. Отдельно решать сложное неравенство заранее необязательно.
+\clearpage
+\section{Группировка и отбор на окружности}
+\key{Пример 4. Корни, многочлен и ограничение}
+\[
+\sqrt{2\cos^3 x-\sin^2 x-2\cos x-\sin x}
+=\sqrt{\cos(\pi/2+x)}.
+\]
+Так как $\cos(\pi/2+x)=-\sin x$, после равносильного перехода получаем
+\[
+\begin{cases}2\cos^3 x-\sin^2 x-2\cos x=0,\\\sin x\le0.\end{cases}
+\]
+Заменяем $\sin^2 x$ на $1-\cos^2 x$, затем вводим $t=\cos x\in[-1;1]$:
+\begin{align*}
+2t^3+t^2-2t-1&=0,\\
+t^2(2t+1)-(2t+1)&=0,\\
+(2t+1)(t^2-1)&=0,\\
+t=-\tfrac12,\quad t=1,\quad t=-1.&
+\end{align*}
+Обратите внимание: при группировке знак минус перед $2t+1$ сохраняется для обоих слагаемых.
+\key{Отбор корней по условию $\sin x\le0$}
+\begin{center}
+\begin{minipage}{0.40\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.65]
+\tkzDefPoint(0,0){O}\tkzDefPoint(1,0){A}\tkzDefPoint(-1,0){B}
+\tkzDefPoint(-0.5,0.8660254038){P}\tkzDefPoint(-0.5,-0.8660254038){Q}
+\fill[accent!12] (-1,0) arc[start angle=180,end angle=360,radius=1]--cycle;
+\draw[->,gray] (-1.28,0)--(1.37,0) node[right]{$\cos x$};
+\draw[->,gray] (0,-1.23)--(0,1.27) node[above]{$\sin x$};
+\tkzDrawCircle[color=gray](O,A)
+\draw[accent,very thick] (-1,0) arc[start angle=180,end angle=360,radius=1];
+\draw[dashed,gray] (P)--(Q);
+\tkzDrawPoints[color=accent,fill=accent,size=5](A,B,Q)
+\tkzDrawPoint[color=gray,fill=white,size=5](P)
+\tkzLabelPoints[above left](P)
+\tkzLabelPoints[below left](Q)
+\node[above right] at (A) {$0$};
+\node[above left] at (B) {$\pi$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.54\linewidth}\small
+Нижняя полуокружность вместе с концами диаметра задаёт условие $\sin x\le0$.
+
+$\cos x=1$ и $\cos x=-1$: обе серии подходят.
+
+$\cos x=-1/2$: точка $P$ ($2\pi/3$) исключается; точка $Q$ ($4\pi/3$) подходит.
+\end{minipage}
+\end{center}
+\[
+\boxed{x=\pi k\quad\text{или}\quad x=\frac{4\pi}{3}+2\pi k,\quad k\in\Z.}
+\]
+\clearpage
+\section*{Алгоритм: замена и отбор корней}
+\vspace{8mm}
+\begin{center}
+\begin{tikzpicture}[node distance=10mm]
+\node[flowstart] (s) {Начало};
+\node[flowdecision,below=of s] (kind) {Есть корень?};
+\node[flowstep,below left=13mm and 0mm of kind,text width=68mm] (rad) {Запишите равносильную систему; сохраните ограничение на знак};
+\node[flowstep,below right=13mm and 0mm of kind,text width=68mm] (pow) {Для степеней выделите повторяющийся показатель};
+\coordinate (m) at ($(rad.south)!0.5!(pow.south)$);
+\node[flowstep,below=15mm of m,text width=101mm] (replace) {Приведите к одной функции; введите $t$ и установите диапазон его значений};
+\node[flowstep,below=of replace,text width=101mm] (solve) {Решите полученное алгебраическое или показательное уравнение относительно $t$};
+\node[flowstep,below=of solve,text width=101mm] (range) {Исключите значения $t$ вне диапазона. Для допустимых $t$ выполните обратную замену};
+\node[flowstep,below=of range,text width=101mm] (filter) {Найдите все серии $x$ и отберите те значения, которые удовлетворяют сохранённым ограничениям};
+\node[flowstart,below=of filter,text width=68mm] (e) {Запишите полный ответ\\ (или $\emptyset$, если корней нет)};
+\draw[flowarrow] (s)--(kind);
+\draw[flowarrow] (kind.west)-|node[pos=.25,above]{\small да}(rad.north);
+\draw[flowarrow] (kind.east)-|node[pos=.25,above]{\small нет}(pow.north);
+\draw[flowarrow] (rad.south)|-(replace.west);
+\draw[flowarrow] (pow.south)|-(replace.east);
+\draw[flowarrow] (replace)--(solve);
+\draw[flowarrow] (solve)--(range);
+\draw[flowarrow] (range)--(filter);
+\draw[flowarrow] (filter)--(e);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section*{Тренировочный блок}
+Решите уравнения в действительных числах. Во всех ответах параметр $k$ принимает целые значения. Укажите существенные ограничения. В заданиях 3 и 5 примените оба способа решения однородных уравнений.
+\key{Базовый и средний уровни}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=7pt]
+\item $\sin^2 5x=1$.
+\item $\cos^2 2x=\dfrac12$.
+\item $2\sin^2 x-5\sin x\cos x+2\cos^2 x=0$.
+\item $5\sin 2x-3\cos 2x=3$.
+\item $12\sin 2x-5\cos 2x=13$.
+\end{enumerate}
+\key{Уровень выше среднего}
+\begin{enumerate}[label=\textbf{\arabic*.},start=6,itemsep=9pt]
+\item $2^{\sin^2 2x+1}+2^{\sin^2 2x+2}=3^{\sin^2 2x}+3^{\sin^2 2x+1}$.
+\item $2^{\cos^2 3x}+2^{\cos^2 3x+3}=3^{\cos^2 3x}+3^{\cos^2 3x+1}$.
+\item $\sqrt{1-\cos x}=\sin x$.
+\item $\sqrt{2\cos^2 x-\sin x-1}=\sqrt{\cos(\pi/2+x)}$.
+\end{enumerate}
+\key{Сложный уровень}
+\begin{enumerate}[label=\textbf{\arabic*.},start=10]
+\item $\sqrt{2\cos^3 x-\cos^2 x-2\cos x+1-\sin x}=\sqrt{-\sin x}$.
+\end{enumerate}
+\clearpage
+\section*{Ответы}
+Во всех сериях $k\in\Z$.
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabularx}{\linewidth}{@{}c X@{}}
+\toprule
+№ & Ответ\\
+\midrule
+1 & $x=\dfrac\pi{10}+\dfrac{\pi k}{5}$\\
+2 & $x=\dfrac\pi8+\dfrac{\pi k}{4}$\\
+3 & $x=\arctg 2+\pi k$ или $x=\arctg\dfrac12+\pi k$\\
+4 & $x=\dfrac\pi2+\pi k$ или $x=\arctg\dfrac35+\pi k$\\
+5 & $x=\arctg\dfrac32+\pi k$\\
+6 & $x=\dfrac\pi4+\dfrac{\pi k}{2}$\\
+7 & $\emptyset$\\
+8 & $x=2\pi k$ или $x=\dfrac\pi2+2\pi k$\\
+9 & $x=\dfrac{5\pi}4+2\pi k$ или $x=\dfrac{7\pi}4+2\pi k$\\
+10 & $x=\pi k$ или $x=\dfrac{5\pi}3+2\pi k$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\key{Итоговая памятка}
+\begin{itemize}
+\item Проверьте случай нулевого знаменателя до деления на $\cos^2 x$.
+\item Помните: $\sqrt{v^2}=|v|$. При замене используйте допустимый диапазон.
+\item Понижение степени помогает компактно записывать серии корней.
+\item При квадратных корнях сохраняйте условие неотрицательности; при отборе учитывайте границы полуокружности.
+\end{itemize}
+\end{document}
