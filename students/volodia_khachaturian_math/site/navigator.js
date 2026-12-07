@@ -220,7 +220,7 @@ async function boot(){
   }
   try{
     if(!state.contract){renderLessons([]);q('planningText').textContent='Маршрут недоступен до восстановления данных.';return;}
-    const registry=await import(basePath(state.contract.lessons.registry));
+    const registry=await import(basePath(state.contract.lessons.registry)+'?v=20261207');
     const lessons=Array.isArray(registry.LESSONS)?registry.LESSONS:[];
     renderLessons(lessons);applyEvidence(lessons);
     const plan=await readJson(basePath(state.contract.planning.plan));
