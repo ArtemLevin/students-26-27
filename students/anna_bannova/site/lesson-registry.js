@@ -73,6 +73,70 @@ export const LESSONS=[
   }
 },
   {
+  "date": "2026-12-04",
+  "ktpRefs": [
+    "ktp-014",
+    "ktp-020"
+  ],
+  "href": "04.12.26.html",
+  "title": "Матрицы и определители",
+  "navTitle": "Матрицы и определители",
+  "navSubtitle": "Транспонирование, определители второго и третьего порядков, миноры, площадь параллелограмма, уравнения и неравенства с определителями.",
+  "summary": "Транспонирование, определители второго и третьего порядков, миноры, площадь параллелограмма, уравнения и неравенства с определителями.",
+  "topics": [
+    "матрицы: размеры и индексы",
+    "транспонирование квадратных и прямоугольных матриц",
+    "определители 2×2 и 3×3",
+    "миноры и алгебраические дополнения",
+    "координаты векторов и площадь параллелограмма",
+    "линейные и квадратные уравнения с определителями",
+    "квадратные неравенства и метод интервалов"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "vec_01",
+      "evidenceAnchor": "vectors",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "vec_03",
+      "evidenceAnchor": "vectors",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "expr_01",
+      "evidenceAnchor": "minors",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_01",
+      "evidenceAnchor": "det2",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "minors",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ineq_02",
+      "evidenceAnchor": "intervals",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ineq_03",
+      "evidenceAnchor": "intervals",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "04.12.26.html",
+    "pdf": "../pdf_docs/04.12.26.pdf",
+    "tex": "../tex_docs/04.12.26.tex",
+    "lab": "04.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-02",
   "ktpRefs": [
     "ktp-007"
