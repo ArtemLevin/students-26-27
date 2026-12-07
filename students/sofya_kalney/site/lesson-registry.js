@@ -224,6 +224,100 @@ export const LESSONS=[
   }
 },
 {
+  "date": "2026-12-05",
+  "ktpRefs": [],
+  "href": "05.12.26.html",
+  "title": "Окружность и касательные в геометрических задачах",
+  "navTitle": "Окружность и касательные в геометрических задачах",
+  "navSubtitle": "Радиусы к точкам касания, два расположения окружностей, биссектрисы, три касательные, метрические соотношения и вписанная окружность. 10 задач и цифровая лаборатория. София Кальней · 5 декабря 2026.",
+  "summary": "Радиусы к точкам касания, два расположения окружностей, биссектрисы, три касательные, метрические соотношения и вписанная окружность. 10 задач и цифровая лаборатория. София Кальней · 5 декабря 2026.",
+  "topics": [
+    "Радиус и касательная",
+    "Две окружности и общая касательная",
+    "Биссектрисы и три касательные",
+    "Высота к гипотенузе",
+    "Вписанная окружность в прямоугольном треугольнике"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_16_2_1",
+      "evidenceAnchor": "tangent",
+      "relation": "touched",
+      "label": "Перпендикулярность радиуса касательной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_2_2",
+      "evidenceAnchor": "two-circles",
+      "relation": "practiced",
+      "label": "Расстояние между центрами в двух конфигурациях",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_2_3",
+      "evidenceAnchor": "equal-tangents",
+      "relation": "touched",
+      "label": "Равенство отрезков касательных из одной точки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_1",
+      "evidenceAnchor": "tangent",
+      "relation": "practiced",
+      "label": "Теорема Пифагора для касательной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_2",
+      "evidenceAnchor": "height",
+      "relation": "touched",
+      "label": "Высота и проекции катетов на гипотенузу",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_3",
+      "evidenceAnchor": "height",
+      "relation": "touched",
+      "label": "Метрические соотношения прямоугольного треугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_4",
+      "evidenceAnchor": "three-tangents",
+      "relation": "practiced",
+      "label": "Площадь по гипотенузе и высоте",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_3_1",
+      "evidenceAnchor": "parallel",
+      "relation": "touched",
+      "label": "Угол между биссектрисами при параллельных касательных",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_3_2",
+      "evidenceAnchor": "three-tangents",
+      "relation": "practiced",
+      "label": "Связь радиуса и двух отрезков касательных",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_3_3",
+      "evidenceAnchor": "incircle",
+      "relation": "touched",
+      "label": "Длины катетов через радиус и касательные",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "05.12.26.html",
+    "pdf": "../pdf_docs/05.12.26.pdf",
+    "tex": "../tex_docs/05.12.26.tex",
+    "lab": "05.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-29",
   "ktpRefs": [],
   "href": "29.11.26.html",
