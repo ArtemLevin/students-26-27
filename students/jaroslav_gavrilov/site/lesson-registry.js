@@ -5,6 +5,118 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-07",
+  "ktpRefs": [
+    "ktp-007",
+    "ktp-008",
+    "ktp-022",
+    "ktp-023",
+    "ktp-028",
+    "ktp-029"
+  ],
+  "href": "07.12.26.html",
+  "title": "Текстовые задачи. Векторы на плоскости",
+  "navTitle": "Текстовые задачи. Векторы на плоскости",
+  "navSubtitle": "7 декабря 2026 года: совместная работа, движение по реке, баланс массы и два опыта смешивания; координаты, длина, линейные операции, скалярное произведение и угол между векторами. 10 тренировочных задач.",
+  "summary": "7 декабря 2026 года: совместная работа, движение по реке, баланс массы и два опыта смешивания; координаты, длина, линейные операции, скалярное произведение и угол между векторами. 10 тренировочных задач.",
+  "topics": [
+    "Табличный метод: работа и движение по реке",
+    "Растворы, баланс массы и два опыта смешивания",
+    "Координаты вектора и его длина",
+    "Сложение, вычитание и умножение на число",
+    "Скалярное произведение и угол между векторами",
+    "10 тренировочных задач"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege11_07",
+      "evidenceAnchor": "work",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_08",
+      "evidenceAnchor": "work",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_05",
+      "evidenceAnchor": "river",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_12",
+      "evidenceAnchor": "mix",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege10_04",
+      "evidenceAnchor": "concentration",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_17",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_18",
+      "evidenceAnchor": "scenarios",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_19",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege11_20",
+      "evidenceAnchor": "check",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege02_01",
+      "evidenceAnchor": "coordinates",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege02_02",
+      "evidenceAnchor": "length",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege02_03",
+      "evidenceAnchor": "sum",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege02_04",
+      "evidenceAnchor": "operations",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege02_05",
+      "evidenceAnchor": "scalar",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege02_08",
+      "evidenceAnchor": "dot",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege02_09",
+      "evidenceAnchor": "angle",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "07.12.26.html",
+    "pdf": "../pdf_docs/07.12.26.pdf",
+    "tex": "../tex_docs/07.12.26.tex",
+    "lab": "07.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-03",
   "ktpRefs": [
     "ktp-022",
