@@ -1,0 +1,230 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[left=20mm,right=20mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{microtype,xcolor,tikz,booktabs,tabularx,enumitem,fancyhdr,setspace}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=6pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.25}
+\onehalfspacing
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Вероятность и алгебраические преобразования}
+\fancyhead[R]{\small Анастасия Павлова}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\topic}[1]{\section*{\textcolor{darkaccent}{#1}}}
+\newcommand{\idea}[1]{\textcolor{darkaccent}{\textbf{#1}}}
+\newcommand{\ex}[1]{\par\medskip\textbf{#1}\par}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{13mm}
+{\huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Теория вероятностей\par Алгебраические преобразования\par и иррациональные уравнения\par}
+\vspace{13mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\large Анастасия Павлова\par}
+\vspace{8mm}
+7 декабря 2026 г.\par
+\vspace{13mm}
+{\small Лёвин Артём Александрович\par эксклюзивно для Анастасии Павловой\par}
+\vspace{15mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\end{tikzpicture}
+\vspace{4mm}
+\end{titlepage}
+\setcounter{page}{1}
+\begingroup
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\topic{1. Классическая вероятность}
+Если все элементарные исходы равновозможны, то вероятность события $A$ равна
+\[ P(A)=\frac{m}{n},\]
+где $n$ --- число всех исходов, $m$ --- число благоприятных исходов.
+\ex{Пример 1. Выбор предмета}
+Из 100 пуговиц 36 и 18 относятся к двум различным цветам, остальные поровну распределены между красным и ещё одним цветом. Найдём вероятность выбора красной пуговицы или пуговицы из группы в 18 штук.
+\[100-36-18=46,\qquad 46:2=23,\qquad P=\frac{23+18}{100}=0,41.\]
+Складывать количества можно, поскольку группы не пересекаются.
+\ex{Пример 2. Три броска монеты}
+При трёх независимых бросках симметричной монеты есть $2^3=8$ равновозможных последовательностей. Решка ни разу не выпадет только в исходе ООО (три орла). Вероятность равна $1/8=0,125$.
+\topic{2. Круги Эйлера и объединение событий}
+Пусть $A$ --- кофе закончится в первом автомате, $B$ --- во втором. Известно: $P(A)=P(B)=0,35$, $P(A\cap B)=0,16$.
+\begin{center}
+\begin{tikzpicture}[scale=.77]
+\draw[gray] (-4,-1.8) rectangle (4,1.9);
+\fill[accent!12] (-1.05,0) circle (1.45);
+\fill[blue!9] (1.05,0) circle (1.45);
+\begin{scope}\clip (-1.05,0) circle (1.45);\fill[accent!30] (1.05,0) circle (1.45);\end{scope}
+\draw[accent,thick] (-1.05,0) circle (1.45);
+\draw[blue!50!black,thick] (1.05,0) circle (1.45);
+\node at (-1.45,.95) {$A$};\node at (1.45,.95) {$B$};
+\node at (-1.35,0) {$0,19$};\node at (0,0) {$0,16$};\node at (1.35,0) {$0,19$};
+\node[anchor=east] at (3.85,-1.5) {$0,46$};
+\node[anchor=west] at (-3.85,1.6) {$\Omega$};
+\end{tikzpicture}\par
+{\small Схема условная; площади областей не выполнены в масштабе.}
+\end{center}
+При сложении $P(A)+P(B)$ пересечение учтено дважды. В общем случае
+\[P(A\cup B)=P(A)+P(B)-P(A\cap B).\]
+В нашем примере
+\[ P(A\cup B)=0,35+0,35-0,16=0,54.\]
+Кофе останется в обоих автоматах, если не произойдёт ни $A$, ни $B$:
+\[ P(\overline{A\cup B})=1-0,54=\boxed{0,46}.\]
+\endgroup
+\clearpage
+\topic{3. Формула Бернулли}
+Формула применима к $n$ независимым испытаниям с одинаковой вероятностью успеха $p$. Вероятность ровно $k$ успехов ($0\le k\le n$):
+\[ P_n(k)=\frac{n!}{k!(n-k)!}\,p^k(1-p)^{n-k}.\]
+Множитель перед степенями учитывает количество способов выбрать $k$ успешных испытаний из $n$. Здесь $q=1-p$ --- вероятность неуспеха, $n!=1\cdot2\cdots n$, $0!=1$.
+\ex{Пример 3. Сравнение вероятностей}
+Мастер обслуживает шесть станков. Вероятность поломки каждого за день равна $1/3$. Считаем поломки независимыми. Во сколько раз вероятность ровно двух поломок больше вероятности ровно трёх?
+\[P_6(2)=\frac{6!}{2!4!}\left(\frac13\right)^2\left(\frac23\right)^4,
+\qquad P_6(3)=\frac{6!}{3!3!}\left(\frac13\right)^3\left(\frac23\right)^3.\]
+Требуется отношение. Сначала сокращаем общие множители, затем считаем:
+\begin{align*}
+\frac{P_6(2)}{P_6(3)}&=\frac{6!\cdot 2^4}{2!4!\cdot3^6}\cdot\frac{3!3!\cdot3^6}{6!\cdot2^3}\\
+&=\frac{2\cdot3!\cdot3!}{2!4!}
+=\frac{2\cdot3\cdot2!\cdot3!}{2!\cdot4\cdot3!}=\frac32=\boxed{1,5}.
+\end{align*}
+\idea{Короткий способ самопроверки.} При $0<p<1$ и $0\le k<n$ из формулы Бернулли следует
+\[\frac{P_n(k)}{P_n(k+1)}=\frac{k+1}{n-k}\cdot\frac{1-p}{p}.\]
+В примере это $\dfrac34\cdot2=\dfrac32$.
+\par\medskip
+\idea{Проверьте перед расчётом:}
+\begin{itemize}
+\item Сколько всего испытаний? Какое количество успехов требуется: ровно 3 из 5 или 4 из 5?
+\item Вероятности успеха и неуспеха в сумме дают единицу.
+\item Если спрашивают «во сколько раз», запишите отношение в нужном порядке.
+\item Не раскрывайте все факториалы, пока можно сократить общие множители.
+\end{itemize}
+\clearpage
+\topic{4. Разность квадратов}
+\[(a-b)^2=a^2-2ab+b^2,\qquad a^2-b^2=(a-b)(a+b).\]
+Если в уравнении равны квадраты двух выражений, полезно сразу перенести одну часть и применить разность квадратов:
+\[A^2=B^2\iff (A-B)(A+B)=0\iff A=B\ \text{или}\ A=-B.\]
+Произведение равно нулю, когда хотя бы один множитель равен нулю. Раскрывать произведение обратно обычно не требуется.
+\ex{Пример 4. Линейные выражения}
+\begin{align*}
+(3x-11)^2&=(3x-7)^2;\\
+\bigl((3x-11)-(3x-7)\bigr)\bigl((3x-11)+(3x-7)\bigr)&=0;\\
+-4(6x-18)&=0;\qquad x=3.
+\end{align*}
+Проверка: при $x=3$ значения выражений равны $-2$ и $2$, их квадраты равны.
+\ex{Пример 5. Квадратные трёхчлены}
+\[(x^2-x-6)^2=(x^2-3x-4)^2.\]
+Обозначим $A=x^2-x-6$, $B=x^2-3x-4$. Тогда
+\[ A-B=2x-2,\qquad A+B=2x^2-4x-10.\]
+\[(2x-2)(2x^2-4x-10)=0.\]
+Первый множитель: $2x-2=0\iff x=1$.
+
+Второй множитель: $x^2-2x-5=0$. Дискриминант $D=4+20=24$.
+\[ x_{1,2}=\frac{2\pm\sqrt{24}}2=\frac{2\pm2\sqrt6}2=1\pm\sqrt6.\]
+\idea{Ответ:} $1;\ 1-\sqrt6;\ 1+\sqrt6$.
+\par\medskip
+\idea{Контроль записи.} При вычитании целого многочлена заключайте его в скобки и меняйте знак каждого слагаемого. После вычисления дискриминанта упрощайте корень и сокращайте общий множитель числителя и знаменателя.
+\clearpage
+\topic{5. Иррациональные уравнения}
+Арифметический квадратный корень неотрицателен. Для действительных выражений $f(x),g(x)$ справедлив равносильный переход:
+\[\sqrt{f(x)}=g(x)\iff
+\begin{cases}g(x)\ge0,\\ f(x)=g^2(x).\end{cases}\]
+Учитывайте также исходную область определения самих выражений. Отдельное условие $f(x)\ge0$ следует из равенства $f(x)=g^2(x)$.
+\ex{Пример 6. Оба корня проходят фильтр}
+\[\sqrt{-72-17x}=-x\iff
+\begin{cases}-x\ge0,\\ -72-17x=(-x)^2.\end{cases}\]
+\[x^2+17x+72=0\iff(x+8)(x+9)=0.\]
+Кандидаты: $-8$ и $-9$. Оба удовлетворяют $x\le0$. Подстановка в исходное уравнение даёт $\sqrt{64}=8$ и $\sqrt{81}=9$ соответственно. Если требуется меньший корень, ответ $\boxed{-9}$.
+\ex{Пример 7. Один кандидат исключается}
+\[\sqrt{x+6}=-x\iff\begin{cases}x\le0,\\ x^2-x-6=0.\end{cases}\]
+\[(x-3)(x+2)=0\quad\Rightarrow\quad x=3\ \text{или}\ x=-2.\]
+Число 3 не удовлетворяет $x\le0$. Число $-2$ подходит: $\sqrt4=2$. Ответ: $-2$.
+\topic{6. Преобразование квадратных корней}
+Для $a,b\ge0$ справедливо $\sqrt{ab}=\sqrt a\sqrt b$. Вынесение полного квадрата: $\sqrt{c^2b}=|c|\sqrt b$ при $b\ge0$.
+\[ (\sqrt{54}-\sqrt{24})\sqrt6=(3\sqrt6-2\sqrt6)\sqrt6=6.\]
+Сначала выделите квадратный множитель, затем приведите подобные радикалы. Не смешивайте $(-x)^2=x^2$ и $-x^2=-(x^2)$; это разные выражения.
+\clearpage
+\thispagestyle{plain}
+\begin{center}
+{\Large\color{darkaccent} Алгоритм: уравнение $\sqrt{f(x)}=g(x)$\par}
+\vspace{12mm}
+\begin{tikzpicture}[node distance=10mm,>=Stealth,
+start/.style={ellipse,draw=accent,thick,minimum width=35mm,minimum height=10mm,align=center},
+actionnode/.style={rectangle,rounded corners=2pt,draw=accent,thick,text width=94mm,minimum height=12mm,align=center,inner sep=5pt},
+cond/.style={diamond,aspect=2.6,draw=accent,thick,align=center,text width=32mm,inner sep=1pt},
+arr/.style={->,thick,draw=darkaccent}]
+\node[start] (s) {Начало};
+\node[actionnode,below=of s] (d) {Запишите ОДЗ исходных выражений и условие $g(x)\ge0$};
+\node[actionnode,below=of d] (sq) {Решите уравнение $f(x)=g^2(x)$};
+\node[cond,below=of sq] (c) {Есть кандидаты?};
+\node[actionnode,below=of c] (filter) {Оставьте только кандидатов из ОДЗ, для которых $g(x)\ge0$};
+\node[actionnode,below=of filter] (out) {Запишите все оставшиеся корни (или нужный корень по условию); если их нет --- решений нет};
+\node[start,below=of out] (end) {Конец};
+\node[actionnode,text width=25mm,minimum height=10mm,right=16mm of c] (none) {Решений нет};
+\draw[arr] (s)--(d);\draw[arr] (d)--(sq);\draw[arr] (sq)--(c);
+\draw[arr] (c)--node[left]{\small да}(filter);
+\draw[arr] (c)--node[above]{\small нет}(none);
+\draw[arr] (filter)--(out);\draw[arr] (out)--(end);
+\draw[arr] (none.south) |- (end.east);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{Тренировочный блок}
+Выполняйте задания последовательно. В вероятностных задачах указывайте смысл событий и формулу; в уравнениях записывайте все необходимые ограничения.
+\begin{enumerate}[label=\arabic*.]
+\item В коробке 80 пуговиц: 24 белые, 16 зелёных, остальные поровну красные и синие. Найдите вероятность того, что случайно выбранная пуговица красная или зелёная.
+\item Симметричную монету бросают четыре раза независимо. Найдите вероятность того, что решка ни разу не выпадет.
+\item Вероятности того, что в первом и втором автоматах закончится кофе, равны $0,4$ и $0,3$. Вероятность того, что кофе закончится в обоих, равна $0,12$. Найдите вероятность, что кофе останется в обоих автоматах. Постройте круги Эйлера.
+\item Вероятность успеха в каждом из пяти независимых испытаний равна $0,2$. Найдите вероятность ровно двух успехов.
+\item Пять станков работают независимо. Вероятность поломки каждого за день равна $1/4$. Во сколько раз вероятность ровно двух поломок больше вероятности ровно трёх?
+\item Вычислите: $(\sqrt{75}-\sqrt{27})\sqrt3$.
+\item Решите уравнение: $(4x-5)^2=(4x+7)^2$.
+\item Решите уравнение: $\sqrt{x+12}=-x$.
+\item Найдите меньший корень уравнения $\sqrt{-30-11x}=-x$, если корней несколько.
+\item Решите уравнение: $(x^2-x-5)^2=(x^2-3x+1)^2$.
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+№ & Ответ\\\midrule
+1 & $0,45$\\
+2 & $1/16=0,0625$\\
+3 & $0,42$\\
+4 & $0,2048$\\
+5 & В 3 раза\\
+6 & $6$\\
+7 & $-\dfrac14$\\
+8 & $-3$\\
+9 & $-6$\\
+10 & $3;\ 1-\sqrt3;\ 1+\sqrt3$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{8mm}
+\topic{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{.37\linewidth}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие\\\midrule
+Равновозможные исходы & Разделите число благоприятных исходов на общее число исходов.\\
+Два пересекающихся события & Вычтите пересечение один раз из суммы вероятностей.\\
+Ровно $k$ успехов из $n$ & Проверьте независимость и примените формулу Бернулли.\\
+Равенство квадратов & Используйте разность квадратов и нулевое произведение.\\
+Корень равен выражению & Запишите условие неотрицательности правой части, затем возведите в квадрат.\\
+Сумма или разность радикалов & Вынесите полные квадраты и приведите подобные.\\
+\bottomrule
+\end{tabularx}
+\end{document}
