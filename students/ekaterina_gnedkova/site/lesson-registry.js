@@ -5,6 +5,100 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-05",
+  "ktpRefs": [],
+  "href": "05.12.26.html",
+  "title": "Дробно-линейная функция, метод интервалов и стереометрия",
+  "navTitle": "Дробно-линейная функция, метод интервалов и стереометрия",
+  "navSubtitle": "Восстановление гиперболы по асимптотам и точке, знаки дробно-рациональной функции, объём, площадь и диагонали параллелепипеда и куба. Материал занятия 4 декабря; 10 задач и цифровая лаборатория.",
+  "summary": "Восстановление гиперболы по асимптотам и точке, знаки дробно-рациональной функции, объём, площадь и диагонали параллелепипеда и куба. Материал занятия 4 декабря; 10 задач и цифровая лаборатория.",
+  "topics": [
+    "Дробно-линейная функция и асимптоты",
+    "Область определения и множество значений",
+    "Метод интервалов и ОДЗ",
+    "Прямоугольный параллелепипед: объём, площадь, диагонали",
+    "Куб"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_12_001",
+      "evidenceAnchor": "graphs",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_12_002",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_12_003",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_12_004",
+      "evidenceAnchor": "graphs",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_12_005",
+      "evidenceAnchor": "graphs",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_12_018",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_16_004",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_16_005",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_16_017",
+      "evidenceAnchor": "graphs",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_16_018",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_001",
+      "evidenceAnchor": "cube",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_002",
+      "evidenceAnchor": "solid",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_010",
+      "evidenceAnchor": "solid",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_011",
+      "evidenceAnchor": "solid",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "05.12.26.html",
+    "pdf": "../pdf_docs/05.12.26.pdf",
+    "tex": "../tex_docs/05.12.26.tex",
+    "lab": "05.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-11",
   "ktpRefs": [],
   "href": "11.11.26.html",
