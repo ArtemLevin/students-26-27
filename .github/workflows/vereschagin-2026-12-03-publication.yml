@@ -90,9 +90,17 @@ jobs:
                 await page.locator('#reset').click();
                 assert.match(await page.locator('#result').textContent(),result);
               }
+              // The dashboard must follow the latest canonical lesson, while the historical lesson remains archived.
+              const registry=await import('./students/jaroslav_vereschagin/site/lesson-registry.js');
+              const latest=[...registry.LESSONS].sort((a,b)=>b.date.localeCompare(a.date))[0];
+              assert.ok(latest.date>='2026-12-03');
               await page.goto(base+'index.html');
-              await page.waitForFunction(()=>document.querySelector('.start-card strong')?.textContent.includes('Текстовые задачи: растворы и движение'));
-              assert.equal(await page.locator('.start-card a[href="03.12.26.html"]').count(),1);
+              await page.waitForFunction(title=>document.querySelector('.start-card strong')?.textContent===title,latest.navTitle||latest.title);
+              assert.equal(await page.locator('.start-card a[href="'+latest.href+'"]').count(),1);
+              await page.goto(base+'archive.html');
+              await page.locator('.archive-tile-main[href="03.12.26.html"]').waitFor({state:'visible'});
+              assert.equal(await page.locator('.archive-tile-main[href="03.12.26.html"]').count(),1);
+              assert.equal(await page.locator('.archive-tile-main[href="'+latest.href+'"]').count(),1);
               for(const link of ['../pdf_docs/03.12.26.pdf','../tex_docs/03.12.26.tex','03.12.26-lab.html'])assert.ok((await page.request.get(new URL(link,base).href)).ok(),link);
               assert.deepEqual(errors,[]);
               console.log('VERESCHAGIN_DEC03_BROWSER_PASS');
