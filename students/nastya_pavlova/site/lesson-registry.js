@@ -5,6 +5,143 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-07",
+  "ktpRefs": [],
+  "href": "07.12.26.html",
+  "title": "Теория вероятностей, алгебраические преобразования и иррациональные уравнения",
+  "navTitle": "Теория вероятностей, алгебраические преобразования и иррациональные уравнения",
+  "navSubtitle": "Классическая вероятность, круги Эйлера, схема Бернулли, разность квадратов, отбор корней и преобразование радикалов. Десять задач для закрепления.",
+  "summary": "Классическая вероятность, круги Эйлера, схема Бернулли, разность квадратов, отбор корней и преобразование радикалов. Десять задач для закрепления.",
+  "topics": [
+    "Классическая вероятность",
+    "Круги Эйлера и объединение событий",
+    "Формула Бернулли",
+    "Разность квадратов",
+    "Иррациональные уравнения",
+    "Преобразование квадратных корней"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "prob_01",
+      "evidenceAnchor": "classical",
+      "relation": "practiced",
+      "label": "Классическая вероятность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "prob_02",
+      "evidenceAnchor": "classical",
+      "relation": "practiced",
+      "label": "Равновозможные исходы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "prob_03",
+      "evidenceAnchor": "classical",
+      "relation": "practiced",
+      "label": "Подсчёт благоприятных исходов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "prob_06",
+      "evidenceAnchor": "classical",
+      "relation": "practiced",
+      "label": "Испытание с монетой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "prob_08",
+      "evidenceAnchor": "classical",
+      "relation": "practiced",
+      "label": "Случайный выбор объекта",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "prob_04",
+      "evidenceAnchor": "euler",
+      "relation": "practiced",
+      "label": "Противоположное событие",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_04",
+      "evidenceAnchor": "euler",
+      "relation": "practiced",
+      "label": "Вероятность объединения событий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_07",
+      "evidenceAnchor": "bernoulli",
+      "relation": "practiced",
+      "label": "Три и более независимых испытания",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_08",
+      "evidenceAnchor": "bernoulli",
+      "relation": "practiced",
+      "label": "Схема Бернулли для малого числа испытаний",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "squares",
+      "relation": "practiced",
+      "label": "Квадратное уравнение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_18",
+      "evidenceAnchor": "squares",
+      "relation": "practiced",
+      "label": "Разложение уравнения на множители",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_07",
+      "evidenceAnchor": "radical",
+      "relation": "practiced",
+      "label": "Иррациональное уравнение с одним радикалом",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_21",
+      "evidenceAnchor": "radical",
+      "relation": "practiced",
+      "label": "Отбор корней по ОДЗ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_22",
+      "evidenceAnchor": "radical",
+      "relation": "practiced",
+      "label": "Проверка полученных корней",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_15",
+      "evidenceAnchor": "roots",
+      "relation": "practiced",
+      "label": "Упрощение выражений с корнями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_16",
+      "evidenceAnchor": "roots",
+      "relation": "practiced",
+      "label": "Вынесение множителя из-под корня",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "07.12.26.html",
+    "pdf": "../pdf_docs/07.12.26.pdf",
+    "tex": "../tex_docs/07.12.26.tex",
+    "lab": "07.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-03",
   "ktpRefs": [],
   "href": "03.12.26.html",
