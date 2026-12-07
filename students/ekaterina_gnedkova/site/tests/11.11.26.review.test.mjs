@@ -75,7 +75,17 @@ test('New canonical lesson metadata, evidence and dashboard links',()=>{
   }
  assert.ok(meta.outcomes.every(x=>x.masteryClaim===null));
  assert.equal(intent.ktpMatches.length,0);
- assert.ok(index.includes('Последнее занятие · 11.11.26'));
+ // The latest lesson changes on every publication; historical lesson checks remain fixed.
+ const records=fs.readdirSync(path.join(site,'data/lessons'))
+   .filter(name=>name.endsWith('.lesson.json'))
+   .map(name=>JSON.parse(fs.readFileSync(path.join(site,'data/lessons',name),'utf8')))
+   .sort((a,b)=>b.date.localeCompare(a.date));
+ assert.ok(records.length>0,'Missing canonical lesson metadata');
+ const latest=records[0];
+ const [year,month,day]=latest.date.split('-');
+ const latestDate=day+'.'+month+'.'+year.slice(-2);
+ assert.ok(index.includes('Последнее занятие · '+latestDate),'Latest date must match canonical metadata');
+ assert.ok(index.includes('href="'+latest.materials.html+'">Открыть занятие '+latestDate),'Latest lesson CTA must match canonical metadata');
  assert.ok(index.includes('href="11.11.26.html"'));
  assert.ok(index.includes('href="06.11.26.html"'));
  assert.ok(map.includes("date:'11.11.26'"));
