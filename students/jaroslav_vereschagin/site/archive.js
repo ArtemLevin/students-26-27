@@ -1,4 +1,4 @@
-import {LESSONS as PUBLISHED} from './lesson-registry.js?v=20261207';
+import {LESSONS as PUBLISHED} from './lesson-registry.js';
 // The student publication registry is the sole source of archived lessons.
 export const LESSONS=[...new Map(PUBLISHED.map(item=>[item.date,item])).values()].sort((a,b)=>b.date.localeCompare(a.date));
 

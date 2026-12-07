@@ -118,7 +118,7 @@
   // Coverage is distinct from diagnostic mastery. Read canonical lesson evidence
   // after freezing the historical baseline so guided practice never raises levels.
   try {
-    const { LESSONS } = await import('./lesson-registry.js?v=20261207');
+    const { LESSONS } = await import('./lesson-registry.js');
     for (const lesson of LESSONS) {
       const [y, m, d] = lesson.date.split('-');
       const date = d + '.' + m + '.' + y.slice(-2);
