@@ -5,6 +5,82 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-07",
+  "ktpRefs": [],
+  "href": "07.12.26.html",
+  "title": "Текстовые задачи: движение, средняя скорость и производительность",
+  "navTitle": "Текстовые задачи: движение, средняя скорость и производительность",
+  "navSubtitle": "Табличный метод, построчная самопроверка М–З–С, средняя скорость, полный обгон, совместная работа и разность времён наполнения. 10 задач Пути А.",
+  "summary": "Табличный метод, построчная самопроверка М–З–С, средняя скорость, полный обгон, совместная работа и разность времён наполнения. 10 задач Пути А.",
+  "topics": [
+    "Выбор неизвестной, единицы и самопроверка М–З–С",
+    "Разбавление растворов",
+    "Движение с задержкой старта и относительная скорость",
+    "Средняя скорость и сложные дроби",
+    "Обгон протяжённых тел",
+    "Совместная работа и трубы",
+    "10 задач Пути А"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_21_2_1",
+      "evidenceAnchor": "motion",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_21_2_2",
+      "evidenceAnchor": "motion",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_21_2_3",
+      "evidenceAnchor": "motion",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_21_2_4",
+      "evidenceAnchor": "check",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_21_4_1",
+      "evidenceAnchor": "pipes",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_21_4_2",
+      "evidenceAnchor": "work",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_21_4_3",
+      "evidenceAnchor": "pipes",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_21_4_4",
+      "evidenceAnchor": "work",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_21_1_4",
+      "evidenceAnchor": "mix",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_12_1_2",
+      "evidenceAnchor": "motion",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "07.12.26.html",
+    "pdf": "../pdf_docs/07.12.26.pdf",
+    "tex": "../tex_docs/07.12.26.tex",
+    "lab": "07.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-03",
   "ktpRefs": [],
   "href": "03.12.26.html",
