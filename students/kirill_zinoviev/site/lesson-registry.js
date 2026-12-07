@@ -204,6 +204,115 @@ export const LESSONS=[
   }
 },
 {
+  "date": "2026-12-05",
+  "ktpRefs": [],
+  "href": "05.12.26.html",
+  "title": "Одночлены: стандартный вид, умножение и возведение в степень",
+  "navTitle": "Одночлены: стандартный вид, умножение и возведение в степень",
+  "navSubtitle": "Стандартный вид и коэффициент одночлена, умножение, степень произведения, знак и скобки. 10 заданий по пути А и лаборатория степенных преобразований.",
+  "summary": "Стандартный вид и коэффициент одночлена, умножение, степень произведения, знак и скобки. 10 заданий по пути А и лаборатория степенных преобразований.",
+  "topics": [
+    "стандартный вид одночлена",
+    "коэффициент одночлена",
+    "умножение одночленов",
+    "степень произведения и степень степени",
+    "чётность показателя и знак",
+    "10 заданий по пути А"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "monomials_1",
+      "evidenceAnchor": "standard",
+      "relation": "practiced",
+      "label": "Распознавать одночлен",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "monomials_2",
+      "evidenceAnchor": "standard",
+      "relation": "practiced",
+      "label": "Приводить одночлен к стандартному виду",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "monomials_3",
+      "evidenceAnchor": "standard",
+      "relation": "touched",
+      "label": "Находить коэффициент одночлена",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "monomials_5",
+      "evidenceAnchor": "multiply",
+      "relation": "practiced",
+      "label": "Умножать одночлены",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "monomials_6",
+      "evidenceAnchor": "power",
+      "relation": "practiced",
+      "label": "Возводить одночлен в степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "monomials_7",
+      "evidenceAnchor": "sign",
+      "relation": "practiced",
+      "label": "Определять знак одночлена",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_1",
+      "evidenceAnchor": "meaning",
+      "relation": "touched",
+      "label": "Понимать основание и показатель степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_5",
+      "evidenceAnchor": "multiply",
+      "relation": "practiced",
+      "label": "Умножать степени с одинаковыми основаниями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_7",
+      "evidenceAnchor": "power",
+      "relation": "touched",
+      "label": "Возводить степень в степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_8",
+      "evidenceAnchor": "power",
+      "relation": "touched",
+      "label": "Возводить произведение в степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_3",
+      "evidenceAnchor": "sign",
+      "relation": "practiced",
+      "label": "Вычислять степень отрицательного числа в скобках",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_4",
+      "evidenceAnchor": "sign",
+      "relation": "touched",
+      "label": "Учитывать чётность показателя при определении знака",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "05.12.26.html",
+    "pdf": "../pdf_docs/05.12.26.pdf",
+    "tex": "../tex_docs/05.12.26.tex",
+    "lab": "05.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-29",
   "ktpRefs": [],
   "href": "29.11.26.html",

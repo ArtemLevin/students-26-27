@@ -5,6 +5,113 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-05",
+  "ktpRefs": [],
+  "href": "05.12.26.html",
+  "title": "Квадратные корни: сравнение и преобразования",
+  "navTitle": "Квадратные корни: сравнение и преобразования",
+  "navSubtitle": "Екатерина Скелли · 5 декабря 2026 · сравнение корней, неравенства, расстояния, вложенные радикалы, сопряжённые выражения, большие числа и 10 задач.",
+  "summary": "Екатерина Скелли · 5 декабря 2026 · сравнение корней, неравенства, расстояния, вложенные радикалы, сопряжённые выражения, большие числа и 10 задач.",
+  "topics": [
+    "свойства арифметического квадратного корня",
+    "сравнение выражений с корнями",
+    "линейные неравенства с иррациональными коэффициентами",
+    "расстояния между иррациональными числами",
+    "сравнение выражений с параметром",
+    "двойные радикалы и выделение полного квадрата",
+    "сопряжённые выражения и рационализация знаменателя",
+    "извлечение корней из больших чисел"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "alg_roots_01",
+      "evidenceAnchor": "rules",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_roots_02",
+      "evidenceAnchor": "rules",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_roots_06",
+      "evidenceAnchor": "rules",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_roots_08",
+      "evidenceAnchor": "large",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_roots_09",
+      "evidenceAnchor": "compare",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_roots_10",
+      "evidenceAnchor": "compare",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_01",
+      "evidenceAnchor": "distance",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_02",
+      "evidenceAnchor": "inequality",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_03",
+      "evidenceAnchor": "inequality",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_04",
+      "evidenceAnchor": "inequality",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_ineq_05",
+      "evidenceAnchor": "inequality",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_06",
+      "evidenceAnchor": "inequality",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_12",
+      "evidenceAnchor": "membership",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_powers_05",
+      "evidenceAnchor": "large",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_powers_06",
+      "evidenceAnchor": "large",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_fractions_02",
+      "evidenceAnchor": "rationalize",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "05.12.26.html",
+    "pdf": "../pdf_docs/05.12.26.pdf",
+    "tex": "../tex_docs/05.12.26.tex",
+    "lab": "05.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-28",
   "ktpRefs": [],
   "href": "28.11.26.html",
