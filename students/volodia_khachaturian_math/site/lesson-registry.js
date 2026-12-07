@@ -1,4 +1,89 @@
 export const LESSONS=[
+{
+  "date": "2026-12-07",
+  "ktpRefs": [],
+  "href": "07.12.26.html",
+  "title": "Метод интервалов и кратность корней",
+  "navTitle": "Метод интервалов и кратность корней",
+  "navSubtitle": "Целые рациональные неравенства: нормализация, расстановка знаков, чётная и нечётная кратности, изолированные решения. Семь примеров, лаборатория и 30 задач на 8–13 декабря.",
+  "summary": "Целые рациональные неравенства: нормализация, расстановка знаков, чётная и нечётная кратности, изолированные решения. Семь примеров, лаборатория и 30 задач на 8–13 декабря.",
+  "topics": [
+    "метод интервалов",
+    "целые рациональные неравенства",
+    "нормализация",
+    "разложение на множители",
+    "калибровка числовой оси",
+    "кратность корней",
+    "изолированные корни",
+    "объединение интервалов"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "common-factor",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_1_3",
+      "evidenceAnchor": "four-factors",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_2_2",
+      "evidenceAnchor": "quadratic",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_2_3",
+      "evidenceAnchor": "quadratic",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_2_1",
+      "evidenceAnchor": "prepare",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_2_2",
+      "evidenceAnchor": "quadratic",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_2_3",
+      "evidenceAnchor": "quadratic",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_2_4",
+      "evidenceAnchor": "quadratic",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_2_1",
+      "evidenceAnchor": "algorithm",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_2_3",
+      "evidenceAnchor": "prepare",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_2_4",
+      "evidenceAnchor": "multiplicity",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_2_5",
+      "evidenceAnchor": "notation",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "07.12.26.html",
+    "lab": "07.12.26-lab.html"
+  }
+},
   {
   "date": "2026-11-30",
   "ktpRefs": [],
