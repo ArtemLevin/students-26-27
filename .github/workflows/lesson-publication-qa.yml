@@ -20,9 +20,6 @@ jobs:
     name: Lesson contract and browser fixtures
     runs-on: ubuntu-24.04
     timeout-minutes: 12
-    env:
-      PLAYWRIGHT_MODULE: ${{ runner.temp }}/lesson-qa/node_modules/playwright/index.mjs
-      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/lesson-qa-browsers
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,9 +34,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Configure the browser harness paths
+        run: |
+          echo "PLAYWRIGHT_MODULE=$RUNNER_TEMP/lesson-qa/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
+          echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/lesson-qa-browsers" >> "$GITHUB_ENV"
       - uses: actions/cache@v4
         with:
-          path: ${{ env.PLAYWRIGHT_BROWSERS_PATH }}
+          path: ${{ runner.temp }}/lesson-qa-browsers
           key: lesson-qa-chromium-${{ runner.os }}-${{ runner.arch }}-playwright-1.56.1
       - name: Install Chromium harness
         run: |
