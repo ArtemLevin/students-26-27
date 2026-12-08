@@ -35,11 +35,18 @@ jobs:
       - run: node --test pipeline/student/publish/mathml-css-guard.test.mjs
       - name: Audit every student HTML and stylesheet
         run: node pipeline/student/publish/mathml-css-guard.mjs --gate
+      # Diagnostic report delivery only: test exit codes remain mandatory.
       - uses: actions/upload-artifact@v4
+        id: upload_report
         if: always()
+        continue-on-error: true
         with:
           name: mathml-static-inventory
+          if-no-files-found: error
           path: mathml-audit/static.json
+      - name: Report diagnostic upload failure
+        if: always() && steps.upload_report.outcome == 'failure'
+        run: echo '::warning::MathML diagnostic upload failed; functional test exit status is unchanged.'
   browser:
     name: MathML browser shard ${{ matrix.shard }}
     runs-on: ubuntu-24.04
@@ -66,8 +73,15 @@ jobs:
           /tmp/mathml-browser/node_modules/.bin/playwright install --with-deps chromium
       - name: Check native MathML in student pages
         run: node pipeline/student/publish/mathml-layout.browser.mjs
+      # Diagnostic report delivery only: test exit codes remain mandatory.
       - uses: actions/upload-artifact@v4
+        id: upload_report
         if: always()
+        continue-on-error: true
         with:
           name: mathml-browser-${{ matrix.shard }}
+          if-no-files-found: error
           path: mathml-audit/browser-*.json
+      - name: Report diagnostic upload failure
+        if: always() && steps.upload_report.outcome == 'failure'
+        run: echo '::warning::MathML diagnostic upload failed; functional test exit status is unchanged.'

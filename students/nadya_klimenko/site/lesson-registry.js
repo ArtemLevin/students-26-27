@@ -5,6 +5,70 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
   {
+  "date": "2026-12-08",
+  "ktpRefs": [],
+  "href": "08.12.26.html",
+  "title": "Решение многокомпонентных уравнений",
+  "navTitle": "Решение многокомпонентных уравнений",
+  "navSubtitle": "Компоненты действий, вложенные контуры, скобки, дроби и уравнения с неизвестным в обеих частях. Пять упражнений повышенной сложности.",
+  "summary": "Компоненты действий, вложенные контуры, скобки, дроби и уравнения с неизвестным в обеих частях. Пять упражнений повышенной сложности.",
+  "topics": [
+    "Правила нахождения неизвестного компонента",
+    "Метод вложенных контуров",
+    "Подобные слагаемые и раскрытие скобок",
+    "Уравнения с обыкновенными дробями двумя способами",
+    "Неизвестное в обеих частях и проверка"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "alg_11",
+      "evidenceAnchor": "components",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_04",
+      "evidenceAnchor": "brackets",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_05",
+      "evidenceAnchor": "brackets",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "frac_09",
+      "evidenceAnchor": "fractions",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "frac_11",
+      "evidenceAnchor": "fractions",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "dec_06",
+      "evidenceAnchor": "components",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_13",
+      "evidenceAnchor": "both",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_14",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "08.12.26.html",
+    "pdf": "../pdf_docs/08.12.26.pdf",
+    "tex": "../tex_docs/08.12.26.tex",
+    "lab": "08.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-01",
   "ktpRefs": [],
   "href": "01.12.26.html",
