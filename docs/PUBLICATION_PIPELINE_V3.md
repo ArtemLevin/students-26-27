@@ -26,7 +26,7 @@
 | PUB-CI-00 | План, baseline, журнал, границы параллельной recovery | — | DONE — #953 |
 | PUB-CI-01A | Fail-closed dashboard gate, диагностические MathML uploads, scope для fs | 00 | DONE — #953 |
 | PUB-CI-01B | Chromium cleanup, классификация retry, полный реестр artifact producers/consumers | 01A | IN PROGRESS — #954 merged, fixture under review, retry controller pending |
-| PUB-CI-02 | Impact manifest + shadow mode; динамические матрицы | 01A | TODO |
+| PUB-CI-02 | Impact manifest + shadow mode; динамические матрицы | 01A | IN REVIEW — shadow manifest; матрицы ожидают проверки покрытия |
 | PUB-CI-03 | Universal date-aware publication QA, единый browser harness | 02 | TODO |
 | PUB-CI-04 | Единый агрегированный gate, release orchestration, auto-merge | 02,03 | TODO |
 | PUB-CI-05 | Deployment verification, atomic activation + rollback | 04 | TODO |
@@ -50,6 +50,10 @@
 - Shadow mode: вывод нового manifest в summary при сохранении старого CI. Fixture corpus: локальный урок, материалы, локальный CSS/JS, shared runtime, schema, multi-student, delete/rename, no base, unknown, migration, CI; любые расхождения анализировать.
 - Динамические dashboard/Heatmap/MathML matrices только после shadow proof; при пустой выборке явный planned skip, при shared change full. MathML уже умеет выбирать impacted pages — переиспользовать до allocation.
 - Acceptance: минимум 10 репрезентативных PR, без false-negative required checks; branch policy ещё не меняется. Full regression регулярно и на shared changes; сохранить исторические suites.
+
+Первый срез запускает отдельный read-only workflow `Publication impact shadow` на PR и push в main. Он пишет manifest v1 в лог и сводку в GitHub Actions. Manifest содержит исходный base и фактическую базу сравнения, HEAD, new/old paths, типы изменений, кабинеты из Git-деревьев и контрактов, распознанные даты, подсистемы, рекомендуемые группы проверок и причины пропусков. Название `specialized` в manifest означает сохранение применимых dated suites по их нынешним правилам. Сценарий с именованным материалом получает дату, материал без распознаваемой даты сохраняет полный набор проверок кабинета. Изменения кабинета и полный fallback сохраняют все группы. Рекомендации о пропусках есть только для пустого diff и двух явно перечисленных документов программы. Существующие jobs и gate остаются источником решения о merge.
+
+Предварительный ретроспективный прогон (2026-12-08) использовал 12 реальных base/head из #953, #952, #950, #949, #947, #946, #945, #944, #943, #942, #939 и #938. Сверены фактические workflow runs на каждом HEAD. Три PR потребовали полного scope, девять дали scope кабинетов. Разница с Dashboard зафиксирована у #945 и #938: только материалы, legacy Dashboard light (48040434253, 48040086710), новый manifest сохраняет dashboard, Heatmap и проверки урока. Replay проверяет разбор diff и предложения групп. Эквивалентность динамических browser matrices требует отдельного прогона и сравнения покрытия до включения. Тесты дополнительно покрывают Git merge-base, push before, rename/copy/delete, устаревшие кабинеты и некорректный SHA.
 
 ### PUB-CI-03 — universal publication QA
 
