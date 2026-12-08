@@ -6,6 +6,7 @@ import path from 'node:path';
 import http from 'node:http';
 import {spawn,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {stopBrowserChild,removeBrowserProfile} from '../../../../scripts/ci/chromium-cleanup.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../../');
 const chrome=['google-chrome','google-chrome-stable','chromium','chromium-browser'].map(n=>spawnSync('which',[n],{encoding:'utf8'})).find(r=>r.status===0)?.stdout.trim();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -19,7 +20,7 @@ test('New probability lesson and lab browser release',async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const profile=fs.mkdtempSync(path.join(os.tmpdir(),'probability-browser-'));
  const proc=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-first-run','--no-zygote','--disable-extensions','--remote-debugging-port=0','--user-data-dir='+profile],{stdio:'ignore'});
- let ws,serial=0;const pending=new Map(),errors=[],failed=[];
+ let ws,serial=0,primaryError;const pending=new Map(),errors=[],failed=[];
  try{
   let port;for(let i=0;i<300;i++){const f=path.join(profile,'DevToolsActivePort');if(fs.existsSync(f)){port=Number(fs.readFileSync(f,'utf8').split('\n')[0]);break;}if(proc.exitCode!==null)throw Error('Chromium exited');await sleep(100);}
   assert.ok(port,'DevTools port unavailable');
@@ -56,5 +57,24 @@ test('New probability lesson and lab browser release',async()=>{
    }
   }
   assert.deepEqual(errors,[],'JS exceptions');assert.deepEqual(failed,[],'network failures');
- }finally{try{ws?.close()}catch{}proc.kill('SIGKILL');server.close();fs.rmSync(profile,{force:true,recursive:true});}
+ }catch(error){
+  primaryError=error;
+  throw error;
+ }finally{
+  const cleanupErrors=[];
+  try{ws?.close();}catch(error){cleanupErrors.push(error);}
+  try{
+   await stopBrowserChild(proc);
+   await removeBrowserProfile(profile);
+  }catch(error){cleanupErrors.push(error);}
+  try{
+   await new Promise((resolve,reject)=>{
+    server.close(error=>error?reject(error):resolve());
+    server.closeAllConnections();
+   });
+  }catch(error){cleanupErrors.push(error);}
+  if(cleanupErrors.length){
+   throw new AggregateError(primaryError?[primaryError,...cleanupErrors]:cleanupErrors,'Probability browser QA cleanup failed');
+  }
+ }
 },{timeout:90000});
