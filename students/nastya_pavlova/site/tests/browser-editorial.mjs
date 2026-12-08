@@ -144,6 +144,10 @@ try{
   const mathAudit=await evaluate("(()=>{const nodes=[...document.querySelectorAll('math')];return {count:nodes.length,namespace:nodes.every(m=>m.namespaceURI==='http://www.w3.org/1998/Math/MathML'),equations:document.querySelectorAll('.eq math[display=block]').length,fractions:document.querySelectorAll('mfrac').length,legacy:document.querySelectorAll('sup,sub').length,tableMath:document.querySelectorAll('.reading-table math').length}})()");
   assert.ok(mathAudit.count>=65&&mathAudit.namespace&&mathAudit.fractions>=4,'Native lesson MathML contract '+JSON.stringify(mathAudit));
   assert.equal(mathAudit.equations,12);assert.equal(mathAudit.legacy,0);assert.ok(mathAudit.tableMath>=12);
+  // MathML scripts require two children; verify the exact original indices and powers in reading order.
+  const scriptAudit=await evaluate("(()=>[...document.querySelectorAll('math msup,math msub')].map(e=>({arity:e.children.length,script:e.children[1]?.textContent})))()");
+  assert.ok(scriptAudit.every(e=>e.arity===2),'MathML script arity regression');
+  assert.deepEqual(scriptAudit.map(e=>e.script),["3","2","1","2","2","n","n","3","3","3","3","3","2","3","n","1","2","n","0","j","j−1","j","n","2","2","2","3","2","3","2","3","2","3","2","n","n−1","3","2","3","2","j","j−1","n"],'Original mathematical exponent/subscript parity');
   await evaluate("document.querySelector('#themeToggle').click()");
   assert.ok(await evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2"),'22 October lesson dark overflow at '+w);
   await navigate('22.10.26-lab.html',w,h);
