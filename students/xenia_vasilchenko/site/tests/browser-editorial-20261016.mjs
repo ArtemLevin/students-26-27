@@ -94,7 +94,13 @@ try{
     assert.equal(home.lessons,LESSONS[0].navTitle||LESSONS[0].title,JSON.stringify(home));
     assert.ok(home.skills>=200,'Skill map not loaded '+JSON.stringify(home));
     assert.equal(Number(home.stat),home.skills,'Real skill total mismatch');
-    assert.equal(home.practice,LESSONS[0].date==='2026-10-15'?'15.10.26.html#practice':LESSONS[0].href);
+    const latest=LESSONS[0];
+    const hasPracticeAnchor=['2026-10-15','2026-12-08'].includes(latest.date);
+    assert.equal(home.practice,latest.href+(hasPracticeAnchor?'#practice':''));
+    if(hasPracticeAnchor){
+      const targetFile=path.join(root,'students/xenia_vasilchenko/site',latest.href);
+      assert.match(fs.readFileSync(targetFile,'utf8'),/\bid=["']practice["']/, 'Latest practice link must point to a real section');
+    }
     const personal=await run("document.querySelector('#latestLessonStatus')?.textContent");
     assert.ok(!/\b(?:[a-z]+_\d+|t19_divisibility)\b/i.test(personal),'Raw internal skill IDs');
     if(w<=390){
