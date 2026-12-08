@@ -6,6 +6,7 @@ import os from 'node:os';
 import http from 'node:http';
 import {spawn,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {stopBrowserChild,removeBrowserProfile} from '../../../../scripts/ci/chromium-cleanup.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../..');
 const chrome=['google-chrome','google-chrome-stable','chromium','chromium-browser'].map(name=>spawnSync('which',[name],{encoding:'utf8'})).find(r=>r.status===0)?.stdout.trim();
@@ -24,7 +25,7 @@ const origin='http://127.0.0.1:'+server.address().port;
 const profile=fs.mkdtempSync(path.join(os.tmpdir(),'timofey-evidence-'));
 const chromeProcess=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-first-run','--disable-extensions','--remote-debugging-port=0','--user-data-dir='+profile],{stdio:'ignore'});
 const pause=ms=>new Promise(ok=>setTimeout(ok,ms));
-let socket,seq=0;const pending=new Map(),failures=[];
+let socket,seq=0,primaryError;const pending=new Map(),failures=[];
 try{
  let port=0;
  for(let i=0;i<300;i++){
@@ -91,8 +92,21 @@ try{
   await until(defaultCheck);
  }
  console.log('PASS: all 12 July evidence anchors');
+}catch(error){
+ primaryError=error;
+ throw error;
 }finally{
- socket?.close();chromeProcess.kill('SIGTERM');server.closeAllConnections();await new Promise(ok=>server.close(ok));
- for(let i=0;i<50&&chromeProcess.exitCode===null&&chromeProcess.signalCode===null;i++)await pause(100);
- fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200});
+ const cleanupErrors=[];
+ try{socket?.close();}catch(error){cleanupErrors.push(error);}
+ try{
+  await stopBrowserChild(chromeProcess);
+  await removeBrowserProfile(profile);
+ }catch(error){cleanupErrors.push(error);}
+ try{
+  await new Promise((ok,no)=>{
+   server.close(error=>error?no(error):ok());
+   server.closeAllConnections();
+  });
+ }catch(error){cleanupErrors.push(error);}
+ if(cleanupErrors.length)throw new AggregateError(primaryError?[primaryError,...cleanupErrors]:cleanupErrors,'Browser QA cleanup failed (primary error preserved when present)');
 }
