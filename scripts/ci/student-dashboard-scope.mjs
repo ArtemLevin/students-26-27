@@ -21,6 +21,7 @@ const EXACT_PATHS=new Set([
   'scripts/ci/test-merge-gate.mjs'
 ]);
 const PREFIXES=[
+  'scripts/ci/',
   'shared/student-dashboard/',
   'shared/practice/',
   'pipeline/practice/',
