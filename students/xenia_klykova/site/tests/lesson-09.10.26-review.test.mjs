@@ -29,7 +29,10 @@ test('canonical registry always controls latest lesson order',()=>{
   assert.equal(composed.length,LESSONS.length);
   assert.equal(new Set(composed.map(x=>x.date)).size,composed.length);
   assert.ok(dashboard.includes('composeLessons(BASE_LESSONS,LEGACY_SNAPSHOTS)'));
-  assert.match(homepage,/dashboard\.js\?v=\d{8}-\d+/, 'homepage imports a versioned dashboard');
+  // Match the publisher's date-based cache key, optionally followed by a revision.
+  const cacheDate=LESSONS[0].date.replaceAll('-','');
+  const dashboardVersion=homepage.match(/<script\b[^>]*\bsrc=["'](?:\.\/)?dashboard\.js\?v=(\d{8})(?:-\d+)?["']/)?.[1];
+  assert.equal(dashboardVersion,cacheDate,'homepage dashboard cache date must match newest canonical lesson');
 });
 
 test('exact evidence anchors and practice dispositions are consistent',()=>{
@@ -160,7 +163,8 @@ test('monthly tile archive is data-driven, safe and reachable',()=>{
   for(const id of ['archiveRoot','archiveSearch','archiveMonths','archiveTotal','archiveMonthTotal','archiveTheme','archiveEmpty']){
     assert.ok(archivePage.includes('id="'+id+'"'),'archive page missing '+id);
   }
-  assert.match(archivePage, /archive\.js\?v=20\d{6}-\d+/, 'archive module must have a dated cache-busting version');
+  const archiveVersion=archivePage.match(/<script\b[^>]*\bsrc=["'](?:\.\/)?archive\.js\?v=(\d{8})(?:-\d+)?["']/)?.[1];
+  assert.equal(archiveVersion,LESSONS[0].date.replaceAll('-',''),'archive module cache date must match newest canonical lesson');
   assert.ok(archivePage.includes('archive.css?v=20261016-2'));
   assert.ok(archivePage.includes('href="index.html"'));
   const ids=[...archivePage.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
