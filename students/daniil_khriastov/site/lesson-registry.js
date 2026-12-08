@@ -1,5 +1,74 @@
 export const LESSONS=[
 {
+  "date": "2026-11-20",
+  "ktpRefs": [],
+  "href": "20.11.26.html",
+  "title": "Логарифмы. В действии.",
+  "navTitle": "Логарифмы. В действии.",
+  "navSubtitle": "Даниил Хрястов. Логарифмы: уравнения, графики и прикладные задачи. Первые шаги в тригонометрии. 10 тренировочных задач.",
+  "summary": "Даниил Хрястов. Логарифмы: уравнения, графики и прикладные задачи. Первые шаги в тригонометрии. 10 тренировочных задач.",
+  "topics": [
+    "Логарифмы с разными основаниями и перевод в показательную форму",
+    "ОДЗ и отбор корней логарифмических уравнений",
+    "Логарифмические модели температуры и работы при сжатии газа",
+    "Графики логарифмических функций и сдвиги по осям",
+    "Таблица тригонометрических функций для пяти стандартных углов",
+    "Тренировочный блок: десять задач"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "expr_17",
+      "evidenceAnchor": "foundation",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_10",
+      "evidenceAnchor": "equations",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "equations",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calc_07",
+      "evidenceAnchor": "applications",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_08",
+      "evidenceAnchor": "applications",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "func_14",
+      "evidenceAnchor": "graphs",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "func_17",
+      "evidenceAnchor": "graphs",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "func_15",
+      "evidenceAnchor": "trig",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_06",
+      "evidenceAnchor": "trig",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "20.11.26.html",
+    "pdf": "../pdf_docs/20.11.26.pdf",
+    "tex": "../tex_docs/20.11.26.tex"
+  }
+},
+{
   "date": "2026-11-13",
   "ktpRefs": [],
   "href": "13.11.26.html",

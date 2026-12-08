@@ -41,6 +41,9 @@ jobs:
           }
           JS
           git status --short
+          # Re-running the publisher on its committed outputs must leave the checkout unchanged.
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=all)"
       - name: Verify published student and platform
         run: |
           node scripts/student.mjs validate daniil_khriastov
