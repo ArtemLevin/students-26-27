@@ -4,6 +4,73 @@ export const ARCHIVE_PAGE_SIZE=10;
 const MONTHS_GENITIVE=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 
 export const LESSONS=[
+{
+  "date": "2026-12-07",
+  "ktpRefs": [],
+  "href": "07.12.26.html",
+  "title": "Уравнения повышенной сложности: замена переменной, дроби и радикалы",
+  "navTitle": "Уравнения повышенной сложности: замена переменной, дроби и радикалы",
+  "navSubtitle": "Ксения Клыкова · 7 декабря 2026: сложная замена, обратная подстановка, квадратные уравнения, разность квадратов, ОДЗ и вложенные радикалы.",
+  "summary": "Ксения Клыкова · 7 декабря 2026: сложная замена, обратная подстановка, квадратные уравнения, разность квадратов, ОДЗ и вложенные радикалы.",
+  "topics": [
+    "Замена переменной и обратная подстановка",
+    "Квадратные уравнения: Виет и дискриминант",
+    "Рациональные уравнения и ОДЗ",
+    "Разность квадратов",
+    "Вложенные радикалы и модуль",
+    "Отбор корней и пересечение множеств"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t13_rational",
+      "evidenceAnchor": "substitution",
+      "relation": "touched",
+      "label": "Рациональные уравнения с заменой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "quadratic",
+      "relation": "touched",
+      "label": "Квадратные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_factor",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Разложение на множители",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_irrational",
+      "evidenceAnchor": "radicals",
+      "relation": "touched",
+      "label": "Вложенные радикалы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_equivalence",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Равносильность и ОДЗ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_selection",
+      "evidenceAnchor": "selection",
+      "relation": "touched",
+      "label": "Отбор корней",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "07.12.26.html",
+    "pdf": "../pdf_docs/07.12.26.pdf",
+    "tex": "../tex_docs/07.12.26.tex",
+    "lab": "07.12.26-lab.html"
+  }
+},
   {
   "date": "2026-11-28",
   "ktpRefs": [],
