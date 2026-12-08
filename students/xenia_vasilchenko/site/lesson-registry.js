@@ -5,6 +5,114 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-08",
+  "ktpRefs": [],
+  "href": "08.12.26.html",
+  "title": "Уравнения: обратные действия, дроби и текстовые задачи",
+  "navTitle": "Уравнения: обратные действия, дроби и текстовые задачи",
+  "navSubtitle": "8 декабря: четыре базовые формы уравнений, внешнее действие, составные выражения, обыкновенные и десятичные дроби, подобные слагаемые и текстовые задачи. Путь А: 10 заданий.",
+  "summary": "8 декабря: четыре базовые формы уравнений, внешнее действие, составные выражения, обыкновенные и десятичные дроби, подобные слагаемые и текстовые задачи. Путь А: 10 заданий.",
+  "topics": [
+    "Четыре базовых вида уравнений",
+    "Внешнее действие, скобки и дробная черта",
+    "Обыкновенные и десятичные дроби",
+    "Подобные слагаемые и многошаговые уравнения",
+    "Текстовая задача: таблица и уравнение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "eq_01",
+      "evidenceAnchor": "forms",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_03",
+      "evidenceAnchor": "forms",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_04",
+      "evidenceAnchor": "forms",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_05",
+      "evidenceAnchor": "forms",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_06",
+      "evidenceAnchor": "forms",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_07",
+      "evidenceAnchor": "forms",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_08",
+      "evidenceAnchor": "layers",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_17",
+      "evidenceAnchor": "sequence",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_11",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_12",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_03",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "dec_09",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_09",
+      "evidenceAnchor": "sequence",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_11",
+      "evidenceAnchor": "word",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_02",
+      "evidenceAnchor": "word",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_04",
+      "evidenceAnchor": "word",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_16",
+      "evidenceAnchor": "word",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "08.12.26.html",
+    "pdf": "../pdf_docs/08.12.26.pdf",
+    "tex": "../tex_docs/08.12.26.tex"
+  }
+},
+{
   "date": "2026-12-01",
   "ktpRefs": [],
   "href": "01.12.26.html",
