@@ -16,7 +16,9 @@ export function changedPaths(root){
 }
 
 export function assertRegistryPreserved(before,after,lessonDate){
-  const old=parseLessonRegistrySource(before),next=parseLessonRegistrySource(after);
+  // Registry parsing uses a VM realm; normalize JSON records before strict structural comparison.
+  const normalize=source=>JSON.parse(JSON.stringify(parseLessonRegistrySource(source)));
+  const old=normalize(before),next=normalize(after);
   assert.equal(next.filter(x=>x.date===lessonDate).length,1,'Missing or duplicate recovered lesson');
   assert.equal(next.length,old.length+(old.some(x=>x.date===lessonDate)?0:1),'Unexpected registry record count');
   for(const record of old)assert.deepEqual(next.find(x=>x.date===record.date),record,'Changed historical registry record: '+record.date);
