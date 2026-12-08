@@ -25,9 +25,9 @@
 |---|---|---|---|
 | PUB-CI-00 | План, baseline, журнал, границы параллельной recovery | — | DONE — #953 |
 | PUB-CI-01A | Fail-closed dashboard gate, диагностические MathML uploads, scope для fs | 00 | DONE — #953 |
-| PUB-CI-01B | Chromium cleanup, классификация retry, полный реестр artifact producers/consumers | 01A | IN REVIEW — #954 and #955 merged, bounded Heatmap retry proposed |
-| PUB-CI-02 | Impact manifest + shadow mode; динамические матрицы | 01A | TODO |
-| PUB-CI-03 | Universal date-aware publication QA, единый browser harness | 02 | TODO |
+| PUB-CI-01B | Chromium cleanup, классификация retry, полный реестр artifact producers/consumers | 01A | DONE — #954, #955, #956 merged; live retry evidence pending |
+| PUB-CI-02 | Impact manifest + shadow mode; динамические матрицы | 01A | SHADOW ACTIVE — #957 merged, матрицы ожидают проверки покрытия |
+| PUB-CI-03 | Universal date-aware publication QA, единый browser harness | 02 | IN REVIEW — пилот #958 |
 | PUB-CI-04 | Единый агрегированный gate, release orchestration, auto-merge | 02,03 | TODO |
 | PUB-CI-05 | Deployment verification, atomic activation + rollback | 04 | TODO |
 | PUB-CI-06 | Prompt integration, rollout, handover | 04,05 | TODO |
@@ -51,6 +51,10 @@
 - Динамические dashboard/Heatmap/MathML matrices только после shadow proof; при пустой выборке явный planned skip, при shared change full. MathML уже умеет выбирать impacted pages — переиспользовать до allocation.
 - Acceptance: минимум 10 репрезентативных PR, без false-negative required checks; branch policy ещё не меняется. Full regression регулярно и на shared changes; сохранить исторические suites.
 
+Первый срез запускает отдельный read-only workflow `Publication impact shadow` на PR и push в main. Он пишет manifest v1 в лог и сводку в GitHub Actions. Manifest содержит исходный base и фактическую базу сравнения, HEAD, new/old paths, типы изменений, кабинеты из Git-деревьев и контрактов, распознанные даты, подсистемы, рекомендуемые группы проверок и причины пропусков. Название `specialized` в manifest означает сохранение применимых dated suites по их нынешним правилам. Сценарий с именованным материалом получает дату, материал без распознаваемой даты сохраняет полный набор проверок кабинета. Изменения кабинета и полный fallback сохраняют все группы. Рекомендации о пропусках есть только для пустого diff и двух явно перечисленных документов программы. Существующие jobs и gate остаются источником решения о merge.
+
+Предварительный ретроспективный прогон (2026-12-08) использовал 12 реальных base/head из #953, #952, #950, #949, #947, #946, #945, #944, #943, #942, #939 и #938. Сверены фактические workflow runs на каждом HEAD. Три PR потребовали полного scope, девять дали scope кабинетов. Разница с Dashboard зафиксирована у #945 и #938: только материалы, legacy Dashboard light (48040434253, 48040086710), новый manifest сохраняет dashboard, Heatmap и проверки урока. Replay проверяет разбор diff и предложения групп. Эквивалентность динамических browser matrices требует отдельного прогона и сравнения покрытия до включения. Тесты дополнительно покрывают Git merge-base, push before, rename/copy/delete, устаревшие кабинеты и некорректный SHA.
+
 ### PUB-CI-03 — universal publication QA
 
 Параметризованный scripts/ci/lesson-browser-qa.mjs --student STUDENT --date YYYY-MM-DD. Использовать metadata/contract и reviewed intent. Generic checks: materials, registry parity, unique dates/IDs, anchors, MathML, network/console, responsive, themes, keyboard/focus. Интерактивность требует явных проверяемых сценариев из manifest (не угадывать selectors или ответы). Если нет сценария для уникальной lab, блокировать заявленную проверку до подготовки сценария. Единый pinned Playwright harness/cache; не пропускать браузер при отсутствии зависимости. Перенести dated workflow в fixtures/scheduled regression только после эквивалентности покрытия; не удалять при первом переходе. Verify publisher dry-run/apply/replay в disposable checkout, dry-run executable=true, no unresolved reviewItems/conflicts, явная политика warnings; idempotency, protected-data checks; Stage 04 только если применим и reviewed. Acceptance: два разных ученика, минимум один урок с lab и один без, позитивный/негативный browser fixture, no data mutations in CI, evidence/mastery guard.
@@ -60,6 +64,8 @@
 Пилот (2026-12-08) локально проверен с Playwright 1.56.1. `jaroslav_gavrilov/2026-12-03` включает reviewed intent, страницу, лабораторию и шесть сценариев. `xenia_vasilchenko/2026-12-08` включает страницу и сценарий клавиатурной навигации. У этого исторического урока файл reviewed intent не найден, режим `--require-intent` доступен для новых публикаций. Синтетическая проверка ловит дубликат ID и сломанный MathML. Canonical dry-run, apply и replay на Ярославе прошли в отдельном checkout, включая общий dashboard inventory. Рабочее дерево осталось чистым после повторов.
 
 На PR #958 пилот GitHub Actions 48111600436 прошёл. Dashboard run 48111601002 остановился на ENOTEMPTY при очистке закрывающегося Chromium в существующем тесте от 11.11.26. Тест теперь использует общий bounded cleanup из #954 и сохраняет исходную ошибку, если teardown тоже упал. Сценарий Екатерины проверен локально. Ожидается CI исправленного HEAD.
+
+Исправленный PR #958 на head 5f9720840df5ea953d80a4b74860b850b9b73bcf прошёл Dashboard 48113085174, Heatmap 48113085134, MathML 48113085144 и Lesson QA 48113085291. После интеграции #957 ветка обновлена от актуальной main для окончательной совместной проверки.
 
 ### PUB-CI-04 — orchestration + unified gate
 
@@ -91,5 +97,9 @@
 | 2026-12-08 | Diagnostic upload fixture proposed | Real upload-artifact action against an intentionally missing synthetic file. Require both the passing and failing functional cases to preserve their original status. Live retry controller pending. |
 | 2026-12-08 | Diagnostic upload fixture merged and verified | PR #955, head 0a4cf6c8b38dd124cd799220ce75277497fad5d6, merge 8734b5af0266bf25d19787e55c5cea9d951a9597. Fixture run 48106866162 PASS (the intentional negative job failed, fixture gate PASS), dashboard 48106865963 light gate PASS, MathML 48106865986 (7/7). Both changed paths verified in main. |
 | 2026-12-08 | Heatmap retry executor proposed | Trusted default-branch workflow, only same-repository open PRs and an unchanged Heatmap workflow. Validate run attempt, PR base/head, job and functional results, time-scoped ArtifactService error. Re-run failed jobs and dependent gate, 30/60 s backoff, no token/log disclosure, no merge permissions. Tests cover eligibility, cancellation, mixed failures, stale inputs and retry budget. Live network timeout exercise pending an eligible incident. |
+| 2026-12-08 | Heatmap retry executor merged and verified | PR #956, head 2515d4d5cf8e6de8e7dc6576360c02b481fadaef, merge 0290ad8b1a96c2e70b6a44953ad7d584f9a6835a. Dashboard 48109084483 (23/23, merge gate PASS), MathML 48109084536 (7/7). All changed paths verified in main. First eligible live retry remains to be observed. |
+| 2026-12-08 | PUB-CI-02 shadow workflow proposed | PR #957, initial head 7d68c9439559d22f81e056479459f50564f4dcd5, shadow run 48109284518 PASS and dashboard 48109284196 PASS. Compare against freshly merged 01B and verify refreshed HEAD before merge. |
+| 2026-12-08 | PUB-CI-02 shadow merged and verified | PR #957, head 708e09d9b085465fe86d7ead3ed6c9ae09c4f098, merge 57ea7404b92b4bf80485d99b2182d25a0c894f57. Dashboard 48112903371 (23/23), MathML 48112903170 (7/7), shadow 48112903172 PASS. Main verified and push shadow 48115763798 PASS. |
+| 2026-12-08 | Heatmap retry workflow observed on main | Run 48113694610 correctly skipped on successful Heatmap parity. A live eligible rerun has not occurred. |
 
 При каждой итерации добавлять строку: точный PR/head, фактические команды/CI, PASS/FAIL/SKIPPED, blockers, merge SHA и результат проверки main. Обновлять статусы только по доказательствам; фиксировать decisions, не удалять историю.
