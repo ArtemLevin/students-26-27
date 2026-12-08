@@ -1,0 +1,253 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=23mm,headheight=16pt]{geometry}
+\usepackage{microtype,xcolor,booktabs,tabularx,enumitem,fancyhdr,setspace,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=*}
+\onehalfspacing
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Уравнения повышенной сложности}
+\fancyhead[R]{\small Ксения Клыкова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\key}[1]{\textcolor{darkaccent}{\textbf{#1}}}
+\newcommand{\topic}[1]{\section*{\color{darkaccent}#1}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{29mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{14mm}
+{\huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Уравнения повышенной сложности:\\[3pt] замена переменной, дроби и радикалы\par}
+\vspace{12mm}
+{\large Алгебра. Комплексное повторение\par}
+\vfill
+{\large Ксения Клыкова\par}
+\vspace{9mm}
+7 декабря 2026 г.\par
+\vspace{15mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Ксении Клыковой\par}
+\vspace{16mm}
+\begin{tikzpicture}
+\draw[accent,line width=.65pt] (0,0) .. controls (2,0.65) and (4,-.65) .. (6,0) .. controls (8,.65) and (10,-.65) .. (12,0);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\topic{1. Как распознать сложную замену}
+Главная идея: найти повторяющийся фрагмент и выразить через новую переменную остальные части уравнения. Иногда для этого требуется формула сокращённого умножения.
+
+Если $t=A-B$, то
+\[t^2=(A-B)^2=A^2-2AB+B^2,\qquad
+\boxed{A^2+B^2=t^2+2AB}.\]
+Если произведение $AB$ постоянно, сумма квадратов выражается только через $t$. Все ограничения исходных выражений сохраняются.
+
+\key{Пример 1. Замена целого выражения}
+\[
+\frac{9}{(x+1)^2}+\frac{(x+1)^2}{16}
+=3\left(\frac{3}{x+1}-\frac{x+1}{4}\right)-\frac12.
+\]
+ОДЗ: $x\ne-1$. Введём обозначение
+\[t=\frac{3}{x+1}-\frac{x+1}{4}.\]
+Возведём \emph{равенство, задающее замену}, в квадрат:
+\begin{align*}
+t^2&=\frac{9}{(x+1)^2}-2\cdot\frac{3}{x+1}\cdot\frac{x+1}{4}
++\frac{(x+1)^2}{16}\\
+&=\frac{9}{(x+1)^2}-\frac32+\frac{(x+1)^2}{16}.
+\end{align*}
+Теперь выразим нужную сумму квадратов:
+\[\frac{9}{(x+1)^2}+\frac{(x+1)^2}{16}=t^2+\frac32.\]
+Подставляем в исходное уравнение и приводим подобные:
+\[t^2+\frac32=3t-\frac12
+\iff t^2-3t+2=0\iff(t-1)(t-2)=0.\]
+Получили $t=1$ или $t=2$. Это промежуточный результат: требуется вернуться к переменной $x$.
+
+\key{Контроль знака.} При переносе $-2AB$ вправо получается $+2AB$.
+\clearpage
+\topic{2. Обратная замена и квадратное уравнение}
+Для каждого значения $t$ решаем исходное равенство, задающее замену. Обозначим $k=x+1$, где $k\ne0$:
+\[\frac{3}{k}-\frac{k}{4}=t
+\iff \frac{12-k^2}{4k}=t
+\iff k^2+4tk-12=0.\]
+Умножение на $4k$ равносильно при $k\ne0$.
+
+\key{Ветвь 1: $t=1$.}
+\[k^2+4k-12=0\iff(k-2)(k+6)=0.\]
+Отсюда $k=2$ или $k=-6$. Поскольку $x=k-1$, получаем $x=1$ или $x=-7$.
+
+\key{Ветвь 2: $t=2$.}
+\[k^2+8k-12=0,\qquad D=8^2-4\cdot1\cdot(-12)=112.\]
+\[\sqrt{112}=\sqrt{16\cdot7}=4\sqrt7,\qquad
+k_{1,2}=\frac{-8\pm4\sqrt7}{2}=-4\pm2\sqrt7.\]
+Следовательно, $x=-5\pm2\sqrt7$. Все четыре значения удовлетворяют ОДЗ и соответствующей ветви замены.
+\[
+\boxed{x\in\{-7,\,1,\,-5-2\sqrt7,\,-5+2\sqrt7\}}.
+\]
+\key{Как выбирать способ решения квадратного уравнения}
+
+Для $az^2+bz+c=0$, $a\ne0$, теорема Виета при наличии действительных корней даёт
+\[z_1+z_2=-\frac ba,\qquad z_1z_2=\frac ca.\]
+При $a=1$ начните с пар множителей числа $c$, затем проверьте сумму $-b$. Если пара быстро не находится, используйте дискриминант:
+\[D=b^2-4ac,\qquad z_{1,2}=\frac{-b\pm\sqrt D}{2a}\quad(D\ge0).\]
+При $D=0$ корень один; при $D<0$ действительных корней нет. Для неприведённых уравнений удобно сразу вычислять дискриминант.
+\clearpage
+\topic{3. Одинаковые знаменатели и разность квадратов}
+Если $Q(x)\ne0$, то
+\[\frac{F(x)}{Q(x)}=\frac{G(x)}{Q(x)}\iff F(x)=G(x).\]
+Сначала запишите ограничения: после избавления от знаменателя они сохраняются.
+
+\key{Пример 2. Сведение к произведению}
+\[\frac{(x^2-x-12)^2}{x+\sqrt{13}}=
+\frac{(2x^2+x-27)^2}{x+\sqrt{13}}.\]
+ОДЗ: $x\ne-\sqrt{13}$. При этом ограничении равенство равносильно уравнению
+\[(x^2-x-12)^2-(2x^2+x-27)^2=0.\]
+Используем $A^2-B^2=(A-B)(A+B)$. В разности обязательно сохраняем скобки вокруг вычитаемого выражения:
+\begin{align*}
+A-B&=x^2-x-12-(2x^2+x-27)\\
+&=-x^2-2x+15,\\
+A+B&=x^2-x-12+(2x^2+x-27)\\
+&=3x^2-39.
+\end{align*}
+\[(-x^2-2x+15)(3x^2-39)=0.\]
+Произведение равно нулю, если хотя бы один множитель равен нулю:
+\[\left[\begin{aligned}
+x^2+2x-15&=0,\\
+x^2-13&=0.
+\end{aligned}\right.\quad\Longrightarrow\quad
+\left[\begin{aligned}x&=-5,\;3,\\x&=\pm\sqrt{13}.\end{aligned}\right.\]
+Исключаем $-\sqrt{13}$ по ОДЗ. Остальные корни дают равенство числителей при ненулевом знаменателе.
+\[\boxed{x\in\{-5,3,\sqrt{13}\}}.\]
+\key{Порядок действий.} Проверьте ОДЗ, найдите общий знаменатель, затем ищите общий множитель или формулу сокращённого умножения. Не раскрывайте квадраты многочленов без необходимости.
+\clearpage
+\topic{4. Вложенные радикалы: от корня к модулю}
+\key{Пример 3.} Решите уравнение
+\[\sqrt{x+4\sqrt{x-4}}+\sqrt{x-4\sqrt{x-4}}=4.\]
+Внутренний корень требует $x\ge4$. Вводим $t=\sqrt{x-4}\ge0$, тогда $x=t^2+4$. Подкоренные выражения становятся полными квадратами:
+\[\sqrt{t^2+4t+4}+\sqrt{t^2-4t+4}=4
+\iff \sqrt{(t+2)^2}+\sqrt{(t-2)^2}=4.\]
+Оба внешних корня определены при всех $t\ge0$, поскольку под ними квадраты.
+\[\sqrt{u^2}=|u|,\qquad |u|=\begin{cases}u,&u\ge0,\\-u,&u<0.\end{cases}\]
+Таким образом, $|t+2|+|t-2|=4$. Поскольку $t\ge0$, имеем $t+2>0$. Остаётся
+\[t+2+|t-2|=4\iff|t-2|=2-t.\]
+\key{Случай 1: $t\ge2$.} Получаем $t-2=2-t$, откуда $t=2$. Ограничение соблюдено.
+
+\key{Случай 2: $0\le t<2$.} Получаем $2-t=2-t$. Это тождество, поэтому подходит каждое значение из рассматриваемого промежутка.
+
+Объединяем: $t\in[0;2]$. Возвращаемся к $x$:
+\[0\le\sqrt{x-4}\le2\iff 0\le x-4\le4\iff x\in[4;8].\]
+Возведение в квадрат здесь равносильно: все сравниваемые величины неотрицательны.
+
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=1cm]
+\draw[-{Stealth[length=2mm]},gray] (-.7,0)--(5.5,0) node[right]{$x$};
+\draw[accent,line width=2pt] (0,0)--(4,0);
+\foreach \i in {0,4}{\fill[darkaccent] (\i,0) circle (2.4pt);}
+\node[below] at (0,0){$4$};\node[below] at (4,0){$8$};
+\node[above,text=darkaccent] at (2,0){все решения};
+\end{tikzpicture}
+\end{center}
+Если дополнительно требуется найти решения на отрезке $[2\sqrt3+1;10]$, пересекаем его с $[4;8]$:
+\[\boxed{x\in[2\sqrt3+1;8]}.\]
+\clearpage
+\topic{5. Алгоритм: замена переменной}
+\vspace{8mm}
+\begin{center}
+\begin{tikzpicture}[
+start/.style={ellipse,draw=accent,minimum width=36mm,minimum height=10mm,align=center},
+actionnode/.style={rectangle,rounded corners=2pt,draw=accent,text width=99mm,align=center,inner sep=5pt},
+arr/.style={-{Stealth[length=2.6mm]},draw=darkaccent,thick},node distance=6mm]
+\node[start] (s){Исходное уравнение};
+\node[actionnode,below=of s] (a){Запишите ОДЗ исходной переменной $x$};
+\node[actionnode,below=of a] (b){Выделите фрагмент для замены $t=f(x)$; учтите ограничения на $t$};
+\node[actionnode,below=of b] (c){Выразите остальные фрагменты через $t$; используйте формулы сокращённого умножения};
+\node[actionnode,below=of c] (d){Решите полученное уравнение относительно $t$; учтите все случаи и ограничения};
+\node[actionnode,below=of d] (e){Для всех допустимых $t$ выполните обратную замену $t=f(x)$};
+\node[actionnode,below=of e] (f){Решите полученные уравнения или неравенства по $x$; пересеките с исходной ОДЗ};
+\node[actionnode,below=of f] (g){Проверьте равносильность переходов и полноту ответа; при необходимости подставьте корни};
+\node[start,below=of g] (h){Ответ};
+\foreach \u/\v in {s/a,a/b,b/c,c/d,d/e,e/f,f/g,g/h}{\draw[arr] (\u)--(\v);}
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{6. Самопроверка перед записью ответа}
+\begin{tabularx}{\linewidth}{@{}p{.36\linewidth}X@{}}
+\toprule
+\textbf{Сигнал в задаче}&\textbf{Что следует сделать}\\\midrule
+Повторяется сложное выражение&Ввести замену и выразить через неё другие части.\\[4pt]
+Квадрат разности&Учесть удвоенное произведение $-2AB$; при выражении суммы квадратов прибавить $2AB$.\\[4pt]
+Квадратное уравнение&Проверить оба условия Виета или использовать дискриминант.\\[4pt]
+Одинаковые знаменатели&Записать ОДЗ, затем приравнять числители.\\[4pt]
+Разность квадратов&Разложить на множители, рассмотреть обе ветви.\\[4pt]
+Корень из квадрата&Использовать $\sqrt{u^2}=|u|$.\\[4pt]
+Модуль&Определить знак подмодульного выражения на каждом промежутке.\\[4pt]
+Тождество в одной ветви&Включить весь допустимый для этой ветви промежуток.\\[4pt]
+Отрезок в условии&Пересечь полное множество решений с указанным отрезком.\\\bottomrule
+\end{tabularx}
+
+\vspace{5mm}
+\key{Полезное обобщение}
+
+Для $t\ge0$ и $a>0$ из определения модуля следует:
+\[|t+a|+|t-a|=\begin{cases}2a,&0\le t\le a,\\2t,&t>a.\end{cases}\]
+Поэтому уравнение с такой левой частью может иметь целый отрезок решений, единственное решение или не иметь решений. Это удобно использовать после преобразования вложенных радикалов.
+\clearpage
+\topic{Тренировочный блок}
+Выполняйте равносильные преобразования, фиксируйте ОДЗ и возвращайтесь к исходной переменной. Уровень сложности постепенно повышается.
+
+\key{Средний уровень}
+\begin{enumerate}[itemsep=6pt,label=\arabic*.]
+\item Пусть $t=\dfrac{8}{x-2}-\dfrac{x-2}{2}$, $x\ne2$. Выразите через $t$ сумму $\dfrac{64}{(x-2)^2}+\dfrac{(x-2)^2}{4}$.
+\item Решите уравнение $2t^2-t-6=0$.
+\item Решите уравнение $\dfrac{6}{x+1}-\dfrac{x+1}{2}=2$.
+\end{enumerate}
+\key{Уровень выше среднего}
+\begin{enumerate}[itemsep=6pt,label=\arabic*.,start=4]
+\item Решите $\dfrac{(x^2-4)^2}{x-\sqrt3}=\dfrac{(2x^2-7)^2}{x-\sqrt3}$.
+\item Решите $|t+3|+|t-3|=6$ при $t\ge0$.
+\item Решите $\sqrt{x+6\sqrt{x-9}}+\sqrt{x-6\sqrt{x-9}}=6$.
+\item Решите уравнение
+\[\frac{16}{(x-1)^2}+\frac{(x-1)^2}{4}
+=3\left(\frac4{x-1}-\frac{x-1}{2}\right)+2.\]
+\end{enumerate}
+\key{Сложный уровень}
+\begin{enumerate}[itemsep=6pt,label=\arabic*.,start=8]
+\item Решите $\dfrac{(x^2-x-6)^2}{x+4}=\dfrac{(2x^2+x-14)^2}{x+4}$.
+\item Решите $\sqrt{x+4\sqrt{x-4}}+\sqrt{x-4\sqrt{x-4}}=10$.
+\item Найдите все решения уравнения, принадлежащие отрезку $[20;40]$:
+\[\sqrt{x+8\sqrt{x-16}}+\sqrt{x-8\sqrt{x-16}}=8.\]
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}r X@{}}
+\toprule
+\textbf{№}&\textbf{Ответ}\\\midrule
+1&$t^2+8$\\
+2&$t\in\{-\frac32;2\}$\\
+3&$x\in\{-7;1\}$\\
+4&$x\in\{-\sqrt3;-\sqrt{\frac{11}{3}};\sqrt{\frac{11}{3}}\}$\\
+5&$t\in[0;3]$\\
+6&$x\in[9;18]$\\
+7&$x\in\{-3;3;-1-2\sqrt3;-1+2\sqrt3\}$\\
+8&$x\in\{2;-\sqrt{\frac{20}{3}};\sqrt{\frac{20}{3}}\}$\\
+9&$x=29$\\
+10&$x\in[20;32]$\\\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{8mm}
+\key{Итоговая памятка}
+
+Замена считается завершённой, когда получено полное множество решений исходного уравнения с учётом всех ограничений. Особое внимание уделяйте знаку при выражении суммы квадратов, обеим ветвям обратной замены и случаям, в которых уравнение превращается в тождество.
+\end{document}
