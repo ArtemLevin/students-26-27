@@ -1,0 +1,90 @@
+name: Diagnostic artifact failure fixture
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/diagnostic-artifact-fixture.yml'
+      - '.github/workflows/mathml-layout-regression.yml'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  successful-check:
+    name: Passing check survives diagnostic upload failure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulate a passing functional check
+        run: 'true'
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        continue-on-error: true
+        with:
+          name: diagnostic-fixture-passing-check
+          path: ${{ runner.temp }}/diagnostic-fixture/intentional-missing.json
+          if-no-files-found: error
+      - name: Verify the upload failed without failing the job
+        if: always()
+        env:
+          OUTCOME: ${{ steps.upload.outcome }}
+          CONCLUSION: ${{ steps.upload.conclusion }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          test "$OUTCOME" = failure
+          test "$CONCLUSION" = success
+          test "$JOB_STATUS" = success
+
+  failing-check:
+    name: Failing check remains a functional failure
+    runs-on: ubuntu-latest
+    # The fixture expects this job to fail. The evidence job verifies its raw status.
+    continue-on-error: true
+    outputs:
+      functional: ${{ steps.evidence.outputs.functional }}
+      upload: ${{ steps.evidence.outputs.upload }}
+      delivery: ${{ steps.evidence.outputs.delivery }}
+      job_status: ${{ steps.evidence.outputs.job_status }}
+    steps:
+      - name: Simulate a failed functional check
+        id: functional
+        run: exit 1
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: always()
+        continue-on-error: true
+        with:
+          name: diagnostic-fixture-failing-check
+          path: ${{ runner.temp }}/diagnostic-fixture/intentional-missing.json
+          if-no-files-found: error
+      - name: Capture the fixture outcomes
+        id: evidence
+        if: always()
+        env:
+          FUNCTIONAL: ${{ steps.functional.conclusion }}
+          UPLOAD: ${{ steps.upload.outcome }}
+          DELIVERY: ${{ steps.upload.conclusion }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          printf 'functional=%s\nupload=%s\ndelivery=%s\njob_status=%s\n' \
+            "$FUNCTIONAL" "$UPLOAD" "$DELIVERY" "$JOB_STATUS" >> "$GITHUB_OUTPUT"
+
+  fixture-gate:
+    name: Diagnostic artifact fixture gate
+    runs-on: ubuntu-latest
+    needs: [successful-check, failing-check]
+    if: always()
+    steps:
+      - name: Require evidence from both fixture cases
+        env:
+          PASSING_RESULT: ${{ needs.successful-check.result }}
+          FUNCTIONAL: ${{ needs.failing-check.outputs.functional }}
+          UPLOAD: ${{ needs.failing-check.outputs.upload }}
+          DELIVERY: ${{ needs.failing-check.outputs.delivery }}
+          JOB_STATUS: ${{ needs.failing-check.outputs.job_status }}
+        run: |
+          test "$PASSING_RESULT" = success
+          test "$FUNCTIONAL" = failure
+          test "$UPLOAD" = failure
+          test "$DELIVERY" = success
+          test "$JOB_STATUS" = failure
