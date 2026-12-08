@@ -1,5 +1,69 @@
 export const LESSONS=[
 {
+  "date": "2026-12-02",
+  "ktpRefs": [],
+  "href": "02.12.26.html",
+  "title": "Тригонометрические функции и основные тождества",
+  "navTitle": "Тригонометрические функции и основные тождества",
+  "navSubtitle": "Табличные значения, тригонометрические тождества, знаки функций, восстановление значений и 10 тренировочных заданий.",
+  "summary": "Табличные значения, тригонометрические тождества, знаки функций, восстановление значений и 10 тренировочных заданий.",
+  "topics": [
+    "Табличные значения тригонометрических функций",
+    "Вычисление тригонометрических выражений",
+    "Основное тригонометрическое тождество и следствия",
+    "Знаки функций на единичной окружности",
+    "Восстановление функций по известному значению и четверти"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "trig_01",
+      "evidenceAnchor": "table",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_02",
+      "evidenceAnchor": "signs",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_03",
+      "evidenceAnchor": "signs",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_04",
+      "evidenceAnchor": "table",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_05",
+      "evidenceAnchor": "identities",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_06",
+      "evidenceAnchor": "ratios",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_16",
+      "evidenceAnchor": "recovery",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "expr_19",
+      "evidenceAnchor": "identities",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "02.12.26.html",
+    "pdf": "../pdf_docs/02.12.26.pdf",
+    "tex": "../tex_docs/02.12.26.tex",
+    "lab": "02.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-13",
   "ktpRefs": [],
   "href": "13.11.26.html",
