@@ -23,9 +23,9 @@
 
 | ID | Содержание | Зависит | Статус |
 |---|---|---|---|
-| PUB-CI-00 | План, baseline, журнал, границы параллельной recovery | — | IN REVIEW (этот PR) |
-| PUB-CI-01A | Fail-closed dashboard gate, диагностические MathML uploads, scope для fs | 00 | IN REVIEW (этот PR) |
-| PUB-CI-01B | Chromium cleanup, классификация retry, полный реестр artifact producers/consumers | 01A | TODO |
+| PUB-CI-00 | План, baseline, журнал, границы параллельной recovery | — | DONE — #953 |
+| PUB-CI-01A | Fail-closed dashboard gate, диагностические MathML uploads, scope для fs | 00 | DONE — #953 |
+| PUB-CI-01B | Chromium cleanup, классификация retry, полный реестр artifact producers/consumers | 01A | IN REVIEW — teardown + inventory + retry classifier | 
 | PUB-CI-02 | Impact manifest + shadow mode; динамические матрицы | 01A | TODO |
 | PUB-CI-03 | Universal date-aware publication QA, единый browser harness | 02 | TODO |
 | PUB-CI-04 | Единый агрегированный gate, release orchestration, auto-merge | 02,03 | TODO |
@@ -79,5 +79,7 @@
 | Дата UTC | Событие | Доказательство / следующая проверка |
 |---|---|---|
 | 2026-12-08 | Audit baseline + plan; PUB-CI-00/01A proposed | PR #949, runs 48075281093 / 48075281083 / 48094944638. Этот PR: gate helper/tests, fs scope, diagnostic-only MathML uploads. CI и merge ещё не подтверждены. |
- 
+| 2026-12-08 | PUB-CI-00/01A merged; main verified | PR #953, head 49c5f9e4bf14fb2e8826fc09df8e19066d5d7bd4, merge 64cb7e9c326f2200a5e1c2f3af4f980922fe47ba. Dashboard run 48096796903 (23/23), MathML 48096796997 (7/7), merge gate success; main files verified. |
+| 2026-12-08 | PUB-CI-01B proposed | Artifact transfer inventory at merged snapshot; confirmed #949 Timofey ENOTEMPTY after 12 PASS anchors; bounded teardown, retry classifier + tests. Advisory only; controller, retry integration and safe upload-failure fixture still pending. No student data changes (one existing test teardown). |
+
 При каждой итерации добавлять строку: точный PR/head, фактические команды/CI, PASS/FAIL/SKIPPED, blockers, merge SHA и результат проверки main. Обновлять статусы только по доказательствам; фиксировать decisions, не удалять историю.

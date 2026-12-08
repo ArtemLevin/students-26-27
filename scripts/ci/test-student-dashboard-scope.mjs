@@ -17,6 +17,8 @@ test('dashboard and production contract changes are heavy',()=>{
     'pipeline/fs/atomic-transaction.mjs',
     'scripts/ci/merge-gate.mjs',
     'scripts/ci/test-merge-gate.mjs',
+    'scripts/ci/chromium-cleanup.mjs',
+    'scripts/ci/retry-policy.mjs',
     'pipeline/migration/inventory-students.mjs',
     'pipeline/prompts/map_lesson_to_ktp.md',
     'pipeline/schemas/student-contract-v2.schema.json',
