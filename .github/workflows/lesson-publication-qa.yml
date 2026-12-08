@@ -1,0 +1,92 @@
+name: Lesson publication QA pilot
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/lesson-publication-qa.yml'
+      - 'scripts/ci/lesson-browser-qa.mjs'
+      - 'scripts/ci/lesson-browser-scenarios/**'
+      - 'pipeline/student/**'
+      - 'pipeline/publication-intents/jaroslav_gavrilov/2026-12-03.json'
+      - 'students/jaroslav_gavrilov/**'
+      - 'students/xenia_vasilchenko/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    name: Lesson contract and browser fixtures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PLAYWRIGHT_MODULE: ${{ runner.temp }}/lesson-qa/node_modules/playwright/index.mjs
+      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/lesson-qa-browsers
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            design-system
+            pipeline
+            scripts
+            shared
+            students/jaroslav_gavrilov
+            students/xenia_vasilchenko
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ env.PLAYWRIGHT_BROWSERS_PATH }}
+          key: lesson-qa-chromium-${{ runner.os }}-${{ runner.arch }}-playwright-1.56.1
+      - name: Install Chromium harness
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lesson-qa" --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/lesson-qa/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+      - name: Check synthetic controls and real lesson scenarios
+        run: |
+          node --test scripts/ci/lesson-browser-scenarios/browser.test.mjs
+          node scripts/ci/lesson-browser-qa.mjs --student jaroslav_gavrilov --date 2026-12-03 --require-intent
+          node scripts/ci/lesson-browser-qa.mjs --student xenia_vasilchenko --date 2026-12-08
+      - name: Verify the canonical publisher dry-run, apply and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          checkout="$RUNNER_TEMP/lesson-qa-replay"
+          plan="$RUNNER_TEMP/lesson-qa-plan.json"
+          intent=pipeline/publication-intents/jaroslav_gavrilov/2026-12-03.json
+          git worktree add --detach --no-checkout "$checkout" HEAD
+          trap 'git worktree remove --force "$checkout"' EXIT
+          # The publisher checks every cabinet index even for a single-lesson replay.
+          # Include the exact inventory inputs while keeping unrelated lesson media sparse.
+          git -C "$checkout" sparse-checkout set --no-cone --stdin <<'PATTERNS'
+          /*
+          !/*/
+          /design-system/
+          /pipeline/
+          /scripts/
+          /shared/
+          /students/jaroslav_gavrilov/
+          /students/**/index.html
+          /students/**/design.json
+          /students/**/dashboard.js
+          /students/**/lesson-registry.js
+          /students/**/competence-config.js
+          PATTERNS
+          git -C "$checkout" reset --hard HEAD
+          (
+            cd "$checkout"
+            publish=(node scripts/publish-lesson.mjs jaroslav_gavrilov 03.12.26 --intent "$intent")
+            "${publish[@]}" --dry-run > "$plan"
+            node -e '
+              const p = require(process.argv[1]);
+              const clean = values => Array.isArray(values) && values.length === 0;
+              if (p.executable !== true || !clean(p.conflicts) || !clean(p.reviewItems) ||
+                  !clean(p.warnings) || !p.masteryChanges || Object.keys(p.masteryChanges).length) process.exit(1);
+            ' "$plan"
+            "${publish[@]}"
+            "${publish[@]}"
+            test -z "$(git status --porcelain --untracked-files=all)"
+          )
