@@ -1,0 +1,80 @@
+name: Backlog recovery 758 canonical publication
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'students/daniil_khriastov/site/20.11.26.html'
+      - 'students/daniil_khriastov/site/data/publication-intents/2026-11-20.json'
+      - '.github/workflows/backlog-recovery-758.yml'
+permissions:
+  contents: read
+jobs:
+  publication-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Canonical dry-run and isolated transaction
+        run: |
+          set -euo pipefail
+          node scripts/publish-lesson.mjs daniil_khriastov 20.11.26 --intent students/daniil_khriastov/site/data/publication-intents/2026-11-20.json --dry-run > /tmp/plan-758.json
+          cat /tmp/plan-758.json
+          node -e 'const p=require("/tmp/plan-758.json");if(!p.executable||p.reviewItems.length||p.conflicts.length||Object.keys(p.ktpChanges||{}).length||Object.keys(p.masteryChanges||{}).length)process.exit(1)'
+          node scripts/publish-lesson.mjs daniil_khriastov 20.11.26 --intent students/daniil_khriastov/site/data/publication-intents/2026-11-20.json > /tmp/applied-758.json
+          cat /tmp/applied-758.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          const p=JSON.parse(fs.readFileSync('/tmp/applied-758.json','utf8'));
+          if(p.rolledBack)throw Error('Publisher rolled back');
+          for(const file of p.changedFiles){
+            if(!file.startsWith('students/daniil_khriastov/site/')||file.includes('mastery')||file.includes('competency-catalog')||file.includes('ktp-plan'))throw Error('Protected or out-of-scope write: '+file);
+            const bytes=fs.readFileSync(file);
+            const hash=crypto.createHash('sha256').update(bytes).digest('hex');
+            const b64=bytes.toString('base64');
+            const chunks=b64.match(/.{1,6000}/g)||[''];
+            console.log('RECOVERY_FILE '+JSON.stringify({file,hash,chunks:chunks.length}));
+            chunks.forEach((value,i)=>console.log('RECOVERY_CHUNK '+JSON.stringify({file,i,value})));
+          }
+          JS
+          git status --short
+      - name: Verify published student and platform
+        run: |
+          node scripts/student.mjs validate daniil_khriastov
+          node scripts/student.mjs audit
+          node shared/practice/validate-configs.mjs
+          node shared/practice/audit-lesson-coverage.mjs
+          node scripts/sync-learning-coverage.mjs --check
+      - name: Browser harness
+        run: |
+          npm install --prefix /tmp/backlog-758-browser --no-audit --no-fund playwright@1.56.1
+          /tmp/backlog-758-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Browser smoke and layout checks
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import path from 'node:path';
+          import {pathToFileURL} from 'node:url';
+          import {chromium} from '/tmp/backlog-758-browser/node_modules/playwright/index.mjs';
+          const browser=await chromium.launch();
+          const page=await browser.newPage();
+          const errors=[];
+          page.on('pageerror',e=>errors.push(String(e)));
+          page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+          for(const [width,height] of [[375,812],[390,844],[768,1024],[1440,900]]){
+            await page.setViewportSize({width,height});
+            await page.goto(pathToFileURL(path.resolve('students/daniil_khriastov/site/20.11.26.html')).href);
+            for(const theme of ['light','dark']){
+              if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('#theme').click();
+              assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'horizontal overflow');
+              assert.ok(await page.locator('math').count()>=58);
+              assert.equal(await page.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return new Set(ids).size===ids.length}),true);
+            }
+          }
+          assert.deepEqual(errors,[]);
+          await browser.close();
+          JS
