@@ -1,4 +1,105 @@
-export const LESSONS=[
+export const LESSONS=[{
+  "date": "2026-12-08",
+  "ktpRefs": [
+    "ktp-001"
+  ],
+  "href": "08.12.26.html",
+  "title": "Наклонная плоскость: динамика и кинематика",
+  "navTitle": "Наклонная плоскость: динамика и кинематика",
+  "navSubtitle": "Силы и проекции на наклонной плоскости, трение покоя и скольжения, второй закон Ньютона, разгон, торможение и равномерный подъём.",
+  "summary": "Силы и проекции на наклонной плоскости, трение покоя и скольжения, второй закон Ньютона, разгон, торможение и равномерный подъём.",
+  "topics": [
+    "Наклонная плоскость",
+    "Проекции сил",
+    "Второй закон Ньютона",
+    "Трение покоя и скольжения",
+    "Равноускоренное движение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "phy9-kin-01-01",
+      "evidenceAnchor": "forces",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-kin-02-06",
+      "evidenceAnchor": "kinematics",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "phy9-kin-02-07",
+      "evidenceAnchor": "kinematics",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-kin-02-08",
+      "evidenceAnchor": "examples",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-01-03",
+      "evidenceAnchor": "forces",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-01-04",
+      "evidenceAnchor": "projections",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-01-05",
+      "evidenceAnchor": "projections",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-01-07",
+      "evidenceAnchor": "projections",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-02-01",
+      "evidenceAnchor": "projections",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-02-02",
+      "evidenceAnchor": "projections",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-02-04",
+      "evidenceAnchor": "friction",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-02-05",
+      "evidenceAnchor": "friction",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-02-06",
+      "evidenceAnchor": "friction",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-03-04",
+      "evidenceAnchor": "check",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-dyn-03-05",
+      "evidenceAnchor": "examples",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "08.12.26.html",
+    "pdf": "../pdf_docs/08.12.26.pdf",
+    "tex": "../tex_docs/08.12.26.tex",
+    "lab": "08.12.26-lab.html"
+  }
+},
+
 {
   "date": "2026-12-01",
   "ktpRefs": [
