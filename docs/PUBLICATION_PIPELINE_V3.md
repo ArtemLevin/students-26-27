@@ -25,7 +25,7 @@
 |---|---|---|---|
 | PUB-CI-00 | План, baseline, журнал, границы параллельной recovery | — | DONE — #953 |
 | PUB-CI-01A | Fail-closed dashboard gate, диагностические MathML uploads, scope для fs | 00 | DONE — #953 |
-| PUB-CI-01B | Chromium cleanup, классификация retry, полный реестр artifact producers/consumers | 01A | IN PROGRESS — #954 merged, fixture under review, retry controller pending |
+| PUB-CI-01B | Chromium cleanup, классификация retry, полный реестр artifact producers/consumers | 01A | DONE — #954, #955, #956 merged; live retry evidence pending |
 | PUB-CI-02 | Impact manifest + shadow mode; динамические матрицы | 01A | IN REVIEW — shadow manifest; матрицы ожидают проверки покрытия |
 | PUB-CI-03 | Universal date-aware publication QA, единый browser harness | 02 | TODO |
 | PUB-CI-04 | Единый агрегированный gate, release orchestration, auto-merge | 02,03 | TODO |
@@ -87,5 +87,9 @@
 | 2026-12-08 | PUB-CI-01B proposed | Artifact transfer inventory at merged snapshot; confirmed #949 Timofey ENOTEMPTY after 12 PASS anchors; bounded teardown, retry classifier + tests. Advisory only; controller, retry integration and safe upload-failure fixture still pending. No student data changes (one existing test teardown). |
 | 2026-12-08 | PUB-CI-01B cleanup, inventory and advisory policy merged | PR #954, head 042a7a2656e584dc785f95041c8c35cf56aac154, merge f94436d053ded04e598803cd51759e480cd7b60c. Dashboard 48103523839 (23/23, merge gate PASS), MathML 48103523998 (7/7), Heatmap 48103524048 (5/5, parity gate PASS). All 10 changed paths verified in main. |
 | 2026-12-08 | Diagnostic upload fixture proposed | Real upload-artifact action against an intentionally missing synthetic file. Require both the passing and failing functional cases to preserve their original status. Live retry controller pending. |
+| 2026-12-08 | Diagnostic upload fixture merged and verified | PR #955, head 0a4cf6c8b38dd124cd799220ce75277497fad5d6, merge 8734b5af0266bf25d19787e55c5cea9d951a9597. Fixture run 48106866162 PASS (the intentional negative job failed, fixture gate PASS), dashboard 48106865963 light gate PASS, MathML 48106865986 (7/7). Both changed paths verified in main. |
+| 2026-12-08 | Heatmap retry executor proposed | Trusted default-branch workflow, only same-repository open PRs and an unchanged Heatmap workflow. Validate run attempt, PR base/head, job and functional results, time-scoped ArtifactService error. Re-run failed jobs and dependent gate, 30/60 s backoff, no token/log disclosure, no merge permissions. Tests cover eligibility, cancellation, mixed failures, stale inputs and retry budget. Live network timeout exercise pending an eligible incident. |
+| 2026-12-08 | Heatmap retry executor merged and verified | PR #956, head 2515d4d5cf8e6de8e7dc6576360c02b481fadaef, merge 0290ad8b1a96c2e70b6a44953ad7d584f9a6835a. Dashboard 48109084483 (23/23, merge gate PASS), MathML 48109084536 (7/7). All changed paths verified in main. First eligible live retry remains to be observed. |
+| 2026-12-08 | PUB-CI-02 shadow workflow proposed | PR #957, initial head 7d68c9439559d22f81e056479459f50564f4dcd5, shadow run 48109284518 PASS and dashboard 48109284196 PASS. Compare against freshly merged 01B and verify refreshed HEAD before merge. |
 
 При каждой итерации добавлять строку: точный PR/head, фактические команды/CI, PASS/FAIL/SKIPPED, blockers, merge SHA и результат проверки main. Обновлять статусы только по доказательствам; фиксировать decisions, не удалять историю.
