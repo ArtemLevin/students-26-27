@@ -63,8 +63,14 @@ export function classifySource(existing,archived,relative){
 
 export function planSources(root,manifest){
   validateManifest(manifest);
-  const ref='refs/heads/'+manifest.archiveRef;
-  assert.equal(git(root,['rev-parse','--verify',ref+'^{commit}']).trim(),manifest.sourceSha,'Archive ref moved');
+  // actions/checkout fetches branch refs under refs/remotes/origin; a local
+  // disposable clone can also contain the explicit archive branch.
+  const refs=['refs/remotes/origin/'+manifest.archiveRef,'refs/heads/'+manifest.archiveRef];
+  const found=refs.filter(ref=>{
+    try{git(root,['show-ref','--verify','--quiet',ref]);return true;}catch{return false;}
+  });
+  assert.ok(found.length,'Archive ref is not fetched');
+  for(const ref of found)assert.equal(git(root,['rev-parse','--verify',ref+'^{commit}']).trim(),manifest.sourceSha,'Archive ref moved');
   return manifest.files.map(f=>{
     const row=git(root,['ls-tree',manifest.sourceSha,'--',f.path]).trim();
     assert.equal(row,'100644 blob '+f.blobSha+'\t'+f.path,'Archived blob/mode mismatch: '+f.path);
