@@ -1,0 +1,83 @@
+# Publication Pipeline v3 — план реализации и журнал работ
+
+Статус: IN PROGRESS | 2026-12-08 | Ответственность: репозиторий students-26-27.
+Источник истины о прогрессе: этот документ, ссылки на PR и проверяемые CI runs. Обновлять в каждом рабочем пакете; не отмечать DONE до merge и проверки main.
+
+## Цель и границы
+
+Одна команда «дополни сайт»: исходные материалы → HTML/intent → проверяемая каноническая публикация → CI → автоматический merge → подтверждённая доставка. Student Platform v2 остаётся доменным источником истины; v3 — слой orchestration, не миграция данных. Не изменять оценку mastery без assessed + exact evidence; touched/practiced не повышают уровень. Сохранять историю, стабильные IDs, KTP, существующие registry, практику, ресурсы и уникальность дат. Не обходить failing CI или branch protection. Не использовать привилегированный workflow для исполнения произвольного кода PR. Не вводить настройки/секреты в репозиторий.
+
+Программа именуется PUB-CI-xx, чтобы не пересекаться с параллельной archived-lesson recovery (#948, #951). Не переписывать и не включать в эти PR student data или recovery-проекты. Проверять актуальный main и пересечения до каждого нового PR и merge.
+
+## Подтверждённая база (2026-12-08)
+
+- main на момент создания плана: a53af511d91010164268772cbd94b7d4995a6b89; PR #949 merged=true.
+- 42 workflow-файла; 14 student dashboard matrix entries; 23 кабинета в heatmap parity; MathML 6 browser shards + static. Размер по GitHub API 1 541 339 KB (не измерение clone size).
+- PR #949 создан 13:35:54 UTC, merge 15:33:05 UTC: 117 мин 11 с. Три цикла CI; 2 устаревшие assertions, отдельный Chromium cleanup сбой и тайм-аут загрузки артефакта MathML. Последний dashboard run 48075281093: 6 мин 24 с; MathML retry 48075281083: 3 мин 06 с, задержка до повторного запуска более часа. Heatmap 48075281078 и Xenia QA 48075281125 успешно.
+- Реальные опоры: scripts/publish-lesson.mjs, scripts/student.mjs, pipeline/student/publish/{plan,transaction,verify}.mjs, pipeline/practice, scripts/ci/student-dashboard-scope.mjs, docs/CI_MERGE_GATE.md.
+- Документ CI_MERGE_GATE.md рекомендует обязательный контекст merge gate; фактически он не агрегирует отдельные MathML/Heatmap workflows. Branch API сообщает protected=false; чтение protection возвращает 403, rulesets=[]; нативный auto-merge выключен. Не считать административные настройки проверенными полностью. Требуется отдельная настройка владельцем после подтверждения полного gate.
+- Deployment run 48094944638: builder PASS, deploy to VPS SKIPPED. Не считать это подтверждённой доставкой.
+- Контролируемый fallback через GitHub connector допускается prompt, но канонический intent/publisher должен стать нормальным путём. Не выдавать fallback за реально запущенный CLI.
+
+## Рабочие пакеты и зависимости
+
+| ID | Содержание | Зависит | Статус |
+|---|---|---|---|
+| PUB-CI-00 | План, baseline, журнал, границы параллельной recovery | — | IN REVIEW (этот PR) |
+| PUB-CI-01A | Fail-closed dashboard gate, диагностические MathML uploads, scope для fs | 00 | IN REVIEW (этот PR) |
+| PUB-CI-01B | Chromium cleanup, классификация retry, полный реестр artifact producers/consumers | 01A | TODO |
+| PUB-CI-02 | Impact manifest + shadow mode; динамические матрицы | 01A | TODO |
+| PUB-CI-03 | Universal date-aware publication QA, единый browser harness | 02 | TODO |
+| PUB-CI-04 | Единый агрегированный gate, release orchestration, auto-merge | 02,03 | TODO |
+| PUB-CI-05 | Deployment verification, atomic activation + rollback | 04 | TODO |
+| PUB-CI-06 | Prompt integration, rollout, handover | 04,05 | TODO |
+
+### PUB-CI-01A — первый безопасный срез
+
+1. Сохранить название текущего merge gate и полный набор heavy jobs. Вынести оценку результатов в unit-testable helper. Scope должен завершиться успешно и выдать валидное heavy/migration_recovery. Для heavy каждый ожидаемый job обязан быть success; light — только success/skipped; failure, cancelled, missing, неизвестный результат всегда fail. Проверить несовместимый migration=true, heavy=false.
+2. Учитывать pipeline/fs/**, тестировать классификацию, включить push path filters. Новые gate scripts также классифицировать как CI changes.
+3. MathML: оставить static CSS gate и все browser assertions обязательными. Только передача вспомогательных JSON (тесты пишут результаты в лог и локальный файл) получает step-level continue-on-error и видимое warning. Не распространять на обязательный функциональный результат, на artifacts, являющиеся входом другого job, или на reviewed recovery outputs.
+4. Acceptance: unit tests heavy/light/missing/cancelled/skip; полная CI регрессия для инфраструктурного PR; сравнение diff; никаких изменений students/**. Реальный timeout не требуется искусственно вызывать в production; по отдельной безопасной fixture проверить semantics upload failure в 01B.
+
+### PUB-CI-01B — стабилизация
+
+Инвентаризировать все upload/download пары в 42 workflow-файлах, определить diagnostic vs handoff/required evidence; не ослаблять handoff. Исправить только воспроизводимый Chromium cleanup: дождаться exit/close, закрыть sockets/contexts, ограниченные retries удаления временного каталога, не проглатывать assertions. Retry policy: только однозначные infrastructure signatures (runner setup/network/artifact service), максимум 2 повторные попытки, exponential backoff; неизвестный/функциональный failure требует диагностики; не перезапускать весь workflow без необходимости. Проверить fixture tests на timeout, assertion, cancellation, mixed failure и исчерпание бюджета.
+
+### PUB-CI-02 — impact-aware CI
+
+- Новый scripts/ci/impact-classifier.mjs: нормализованный diff включая old/new paths при rename/delete, merge-base для PR, event.before для push; валидировать SHA, fail closed или full при отсутствующем base, неизвестном пути, изменениях CI/shared/contracts/pipeline. Не использовать число изменённых файлов как критерий безопасности.
+- Manifest version, base/head SHA, paths, students, dates, affected modules, required jobs, reason for each skip. Источник roster/contract, а не только hard-coded 14/23; учитывать chemistry и legacy paths. Материалы, уже связанные с уроком, проверять; удаления/переименования не считать безвредными.
+- Shadow mode: вывод нового manifest в summary при сохранении старого CI. Fixture corpus: локальный урок, материалы, локальный CSS/JS, shared runtime, schema, multi-student, delete/rename, no base, unknown, migration, CI; любые расхождения анализировать.
+- Динамические dashboard/Heatmap/MathML matrices только после shadow proof; при пустой выборке явный planned skip, при shared change full. MathML уже умеет выбирать impacted pages — переиспользовать до allocation.
+- Acceptance: минимум 10 репрезентативных PR, без false-negative required checks; branch policy ещё не меняется. Full regression регулярно и на shared changes; сохранить исторические suites.
+
+### PUB-CI-03 — universal publication QA
+
+Параметризованный scripts/ci/lesson-browser-qa.mjs --student STUDENT --date YYYY-MM-DD. Использовать metadata/contract и reviewed intent. Generic checks: materials, registry parity, unique dates/IDs, anchors, MathML, network/console, responsive, themes, keyboard/focus. Интерактивность требует явных проверяемых сценариев из manifest (не угадывать selectors или ответы). Если нет сценария для уникальной lab, блокировать заявленную проверку до подготовки сценария. Единый pinned Playwright harness/cache; не пропускать браузер при отсутствии зависимости. Перенести dated workflow в fixtures/scheduled regression только после эквивалентности покрытия; не удалять при первом переходе. Verify publisher dry-run/apply/replay в disposable checkout, dry-run executable=true, no unresolved reviewItems/conflicts, явная политика warnings; idempotency, protected-data checks; Stage 04 только если применим и reviewed. Acceptance: два разных ученика, минимум один урок с lab и один без, позитивный/негативный browser fixture, no data mutations in CI, evidence/mastery guard.
+
+### PUB-CI-04 — orchestration + unified gate
+
+- scripts/release-lesson.mjs или reusable release workflow: взять fresh main, isolated worktree/branch, validate inputs/intent, dry-run, apply, postflight, Stage 04 if applicable, scoped preflight, one atomic commit, PR. Повторный запуск идемпотентен по student/date/intent digest; stale plan — rebuild, no overwrite newer data. Connector-only fallback переносит подготовленные candidate inputs в проверяемый runner; не объявлять publish completed, если runner не выполнил publisher.
+- Единый always-reported required check на каждом PR, включая material-only/docs; объединить scoped dashboard, contract, MathML, Heatmap и lesson browser + применимые specialized checks. Validate manifest, required exact jobs and SHA, planned skips only; failure/cancel/unknown block. Shadow/new gate сначала одновременно с legacy; миграция required contexts только после эквивалентности. No bypass. Проверка актуальности base и expected head SHA; если same-student conflicts — stop/rebuild with publisher, разные — обновить ветку, повторно CI. Не force push main.
+- Native auto-merge после отдельного owner setup: Settings → Allow auto-merge; protect main, require PR, stable unified check, up-to-date branch, no bypass; проверить approvals policy и разрешения. Для personal repo использовать Auto-merge + безопасный branch updater, не обещать native Merge Queue. Использовать минимально привилегированную GitHub App для PR/update, read-only untrusted PR CI; release controller только trusted metadata, no arbitrary checkout/execution, проверенный same-repo head, ограничение scope/approved actor. Не применять pull_request_target с кодом PR. Не записывать токены в logs. Если админ-доступ недоступен, явный BLOCKED_ADMIN, не заявлять авто-merge работающим.
+- Acceptance: green pilot merges without user intervention, failing/unknown/cancelled never merges, concurrent PR test, head changes reject stale authorization, merge confirms page + metadata + registry in main. Existing recovery remains separate.
+
+### PUB-CI-05 — deployment
+
+Проверить реальную модель deployment (Pages vs VPS, ENABLE_VPS_DEPLOY, production approvals) владельцем; не раскрывать token map, secrets или URL tokens. Deploy exact merged SHA, validate builder output and allowlist, release manifest, atomic current symlink, verify HTTP status/content, material refs, post-activation smoke, rollback предыдущего release при failed health check. Избегать гонок между PR verify и prod deploy: раздельная concurrency; активировать только актуальный проверенный release, не прерывать критическую секцию. Отдельные states MERGED/DEPLOYED/NOT_DEPLOYED; skipped не PASS. Acceptance: staging successful, forced smoke failure rolls back, prod verified via safe health endpoint, no token exposure.
+
+### PUB-CI-06 — prompts and rollout
+
+Обновить pipeline/prompts/web_page_design.md и canonical material_prompts/site_addon.md (и отдельно синхронизировать проектный Google Drive после проверки источника); единый интерфейс «дополни сайт». Runbook для repair/recovery, точный machine-readable отчет: student/date, intent hash, preflight, applicable jobs, PR/head/merge SHA, deployment SHA/state, blockers. Pilot на Ксении и ещё одном кабинете, затем контролируемый rollout. Не отменять проверку учебного содержания, evidence и ручной review, когда требуется.
+
+## Метрики и критерии завершения
+
+Измерять per release: queued-to-start, runtime, time-to-green, green-to-merge, merge-to-deploy, number of attempts/failed jobs, runner-minutes, false-negative scope, manual interventions. Baseline #949 не является репрезентативным p95; собрать >=10 типовых PR (и >=2 shared changes). SLO обычного чистого PR 5–10 мин до merge; оценивать p50/p95 отдельно, цель 0 ручных операций при green, 0 bypass, 0 потерь данных; не гарантировать при реальных ошибках, infrastructure outage или approvals. Доставка подтверждается только успешным smoke. Rollback каждого WP: revert своего PR, сохранить stable gate and old coverage; не откатывать чужие commits или student data.
+
+## Журнал
+
+| Дата UTC | Событие | Доказательство / следующая проверка |
+|---|---|---|
+| 2026-12-08 | Audit baseline + plan; PUB-CI-00/01A proposed | PR #949, runs 48075281093 / 48075281083 / 48094944638. Этот PR: gate helper/tests, fs scope, diagnostic-only MathML uploads. CI и merge ещё не подтверждены. |
+ 
+При каждой итерации добавлять строку: точный PR/head, фактические команды/CI, PASS/FAIL/SKIPPED, blockers, merge SHA и результат проверки main. Обновлять статусы только по доказательствам; фиксировать decisions, не удалять историю.

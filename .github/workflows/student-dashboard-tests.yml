@@ -16,6 +16,7 @@ on:
       - 'pipeline/practice/**'
       - 'pipeline/lessons/**'
       - 'pipeline/student/**'
+      - 'pipeline/fs/**'
       - 'pipeline/migration/**'
       - 'pipeline/prompts/web_page_design.md'
       - 'pipeline/prompts/extract_lesson_evidence.md'
@@ -29,6 +30,8 @@ on:
       - 'scripts/student.mjs'
       - 'scripts/ci/student-dashboard-scope.mjs'
       - 'scripts/ci/test-student-dashboard-scope.mjs'
+      - 'scripts/ci/merge-gate.mjs'
+      - 'scripts/ci/test-merge-gate.mjs'
       - 'SITE_GENERATION_PROMPT.md'
       - '.github/workflows/student-dashboard-tests.yml'
 
@@ -56,7 +59,7 @@ jobs:
       - name: Verify change classifier
         run: |
           node --check scripts/ci/student-dashboard-scope.mjs
-          node --test scripts/ci/test-student-dashboard-scope.mjs
+          node --test scripts/ci/test-student-dashboard-scope.mjs scripts/ci/test-merge-gate.mjs
       - name: Classify changed paths
         id: scope
         shell: bash
@@ -491,40 +494,13 @@ jobs:
       - stage-04
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Enforce required job results
-        shell: bash
         env:
-          SCOPE: ${{ needs.scope.result }}
-          PRODUCTION: ${{ needs.production-workflow.result }}
-          STUDENT_CONTRACT: ${{ needs.student-contract.result }}
-          ATLAS: ${{ needs.atlas-contract.result }}
-          DASHBOARD: ${{ needs.dashboard.result }}
-          INVENTORY: ${{ needs.index-inventory.result }}
-          PRACTICE: ${{ needs.practice.result }}
-          COVERAGE: ${{ needs.practice-coverage.result }}
-          STAGE04: ${{ needs.stage-04.result }}
-        run: |
-          if [ "$SCOPE" != "success" ]; then
-            echo "change scope failed: $SCOPE"
-            exit 1
-          fi
-          for item in \
-            "production workflow contract=$PRODUCTION" \
-            "student platform v2 contract=$STUDENT_CONTRACT" \
-            "LEVIN / ATLAS contract=$ATLAS" \
-            "dashboard matrix=$DASHBOARD" \
-            "index inventory=$INVENTORY" \
-            "shared practice engine=$PRACTICE" \
-            "practice coverage audit=$COVERAGE" \
-            "post-lesson Stage 04=$STAGE04"
-          do
-            result="${item#*=}"
-            case "$result" in
-              success|skipped) ;;
-              *)
-                echo "required job did not pass: $item"
-                exit 1
-                ;;
-            esac
-          done
-          echo "merge gate passed"
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: node scripts/ci/merge-gate.mjs
