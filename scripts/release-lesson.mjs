@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { isCalendarDate } from '../pipeline/student/contract.mjs';
+import { openReleasePullRequest } from './publication-release-pr.mjs';
 
 const studentIdPattern = /^[a-z0-9]+(?:_[a-z0-9]+)*$/;
 const shaPattern = /^[a-f0-9]{40}$/;
@@ -214,7 +215,7 @@ export function prepareReleaseCommit({ root, baseSha, studentId, date, inputHash
   return { status: 'created', branch, sha, files };
 }
 
-export async function previewRelease({ repository = process.cwd(), manifestPath, validate = false, commit = false }) {
+export async function previewRelease({ repository = process.cwd(), manifestPath, validate = false, commit = false, openPr = false }) {
   const candidate = await prepareCandidate(manifestPath);
   const { studentId, date } = candidate.manifest;
   const source = git(repository, 'rev-parse', '--show-toplevel');
@@ -234,7 +235,7 @@ export async function previewRelease({ repository = process.cwd(), manifestPath,
       inputHash: candidate.inputHash, status: blockers.length ? 'blocked' : 'ready',
       blockers, preflight: dryRun, validation: null };
     // Report why the canonical publisher stopped before running any apply step.
-    if (blockers.length || (!validate && !commit)) return result;
+    if (blockers.length || (!validate && !commit && !openPr)) return result;
     const applied = canonical(root, 'scripts/publish-lesson.mjs', ...args);
     requireReady(applied);
     if (applied.rolledBack || !applied.verification) throw new Error('Canonical postflight not confirmed');
@@ -254,7 +255,7 @@ export async function previewRelease({ repository = process.cwd(), manifestPath,
     requireReady(replay);
     if (replay.changedFiles.length) throw new Error('Publication replay still proposes changes');
     result.validation = { publisher: applied.verification, stage04, browser, replayChangedFiles: replay.changedFiles };
-    if (commit) {
+    if (commit || openPr) {
       // The public branch can advance while browser tests run. Restart against its new base.
       git(source, 'fetch', '--no-tags', 'origin', 'refs/heads/main:refs/remotes/origin/main');
       if (git(source, 'rev-parse', 'refs/remotes/origin/main^{commit}') !== baseSha) {
@@ -269,6 +270,7 @@ export async function previewRelease({ repository = process.cwd(), manifestPath,
         ...candidate.files.map(entry => studentPrefix + entry.destination)];
       if (candidate.browserScenarios) declaredPaths.push(`scripts/ci/lesson-browser-scenarios/${studentId}/${date}.json`);
       result.commit = prepareReleaseCommit({ root, baseSha, studentId, date, inputHash: candidate.inputHash, declaredPaths });
+      if (openPr) result.pullRequest = await openReleasePullRequest(source, result);
     }
     return result;
   } catch (error) {
@@ -298,10 +300,10 @@ export async function previewRelease({ repository = process.cwd(), manifestPath,
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { values } = parseArgs({ options: {
-    manifest: { type: 'string' }, validate: { type: 'boolean' }, commit: { type: 'boolean' }
+    manifest: { type: 'string' }, validate: { type: 'boolean' }, commit: { type: 'boolean' }, 'open-pr': { type: 'boolean' }
   } });
   if (!values.manifest) throw new Error('--manifest is required');
-  const report = await previewRelease({ manifestPath: values.manifest, validate: values.validate, commit: values.commit });
+  const report = await previewRelease({ manifestPath: values.manifest, validate: values.validate, commit: values.commit, openPr: values['open-pr'] });
   console.log(JSON.stringify(report, null, 2));
   process.exitCode = report.status === 'ready' ? 0 : 1;
 }
