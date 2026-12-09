@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Интерактивная лаборатория по силам и ускорению на наклонной плоскости.">
+  <title>Лаборатория наклонной плоскости</title>
+  <link rel="stylesheet" href="08.12.26-lesson.css">
+  <script defer src="08.12.26-lesson.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="shell top">
+    <a href="08.12.26.html">← К уроку</a>
+    <button id="theme" type="button" aria-pressed="false">Тёмная тема</button>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <div class="shell hero-copy">
+        <div>
+          <p class="eyebrow">Лаборатория · 8 декабря 2026</p>
+          <h1>Покой или скольжение?</h1>
+          <p>Измени угол, коэффициенты трения и силу тяги. Сравни прогноз со схемой сил и знаком ускорения.</p>
+        </div>
+        <aside class="hero-aside"><strong>Ось <i>Ox</i> направлена вверх.</strong><p><i>g</i> = 10 м/с². Тяга направлена вверх вдоль плоскости. Ускорение вычисляется для начального режима движения.</p></aside>
+      </div>
+    </div>
+    <div class="shell lab-grid" id="experiment">
+      <section id="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">Настройка опыта</h2>
+        <div class="preset" aria-label="Готовые опыты">
+          <button type="button" id="preset-rest">Удержать брусок</button>
+          <button type="button" id="preset-slip">Сорвать с места</button>
+          <button type="button" id="preset-up">Толкнуть вверх</button>
+          <button type="button" id="preset-pull">Равномерно тянуть вверх</button>
+          <button type="button" id="preset-task-nine">Проверить задачу 9</button>
+        </div>
+        <fieldset>
+          <legend>Брусок, склон и тяга</legend>
+          <div class="control"><label for="mass">Масса бруска</label><output id="mass-value" for="mass">2 кг</output><input id="mass" type="range" min="0.5" max="25" step="0.5" value="2"></div>
+          <div class="control"><label for="angle">Угол наклона</label><output id="angle-value" for="angle">30°</output><input id="angle" type="range" min="0" max="60" step="any" value="30"></div>
+          <div class="control"><label for="static-coefficient">Коэффициент покоя μ₀</label><output id="static-value" for="static-coefficient">0,65</output><input id="static-coefficient" type="range" min="0" max="1" step="0.05" value="0.65"></div>
+          <div class="control"><label for="kinetic-coefficient">Коэффициент скольжения μ</label><output id="kinetic-value" for="kinetic-coefficient">0,20</output><input id="kinetic-coefficient" type="range" min="0" max="0.65" step="0.05" value="0.20"></div>
+          <div class="control"><label for="traction">Тяга вверх вдоль склона</label><output id="traction-value" for="traction">0,00 Н</output><input id="traction" type="range" min="0" max="40" step="any" value="0"></div>
+          <label for="initial-motion">Начальное состояние</label>
+          <select id="initial-motion"><option value="rest">Брусок отпускают из покоя</option><option value="down">Брусок уже скользит вниз</option><option value="up">Брусок уже скользит вверх</option></select>
+        </fieldset>
+        <fieldset>
+          <legend>Прогноз</legend>
+          <form id="prediction">
+            <label for="prediction-choice">Куда направлено ускорение?</label>
+            <select id="prediction-choice"><option value="">Выбери ответ</option><option value="rest">Ускорение равно нулю</option><option value="down">Вниз по склону</option><option value="up">Вверх по склону</option></select>
+            <p><button id="check-prediction" type="submit">Проверить прогноз</button></p>
+            <p id="prediction-result" role="status"></p>
+          </form>
+        </fieldset>
+      </section>
+      <section aria-labelledby="diagram-title">
+        <h2 id="diagram-title">Схема сил</h2>
+        <figure class="graphic">
+          <canvas id="diagram" width="520" height="340" role="img" aria-describedby="diagram-description">Вертикальная сила тяжести, нормальная реакция, тяга и трение вдоль опоры.</canvas>
+          <figcaption class="subtle" id="diagram-description">Направления стрелок следуют модели. Их длины условны.</figcaption>
+        </figure>
+        <section class="measurements" aria-labelledby="measurements-title">
+          <h3 id="measurements-title">Показания</h3>
+          <p><strong id="regime">Покой</strong></p>
+          <dl class="readings">
+            <div><dt>Вдоль склона по тяжести</dt><dd id="parallel">10,00 Н</dd></div>
+            <div><dt>Реакция опоры</dt><dd id="normal">17,32 Н</dd></div>
+            <div><dt>Предел трения покоя</dt><dd id="threshold">11,26 Н</dd></div>
+            <div><dt>Тяга вверх вдоль склона</dt><dd id="traction-result">0,00 Н</dd></div>
+            <div><dt>Трение, проекция на Ox</dt><dd id="friction-result">+10,00 Н</dd></div>
+            <div><dt>Ускорение, проекция на Ox</dt><dd id="acceleration">0,00 м/с²</dd></div>
+          </dl>
+          <p id="explanation" class="subtle">Трение покоя уравновешивает составляющую силы тяжести вдоль склона.</p>
+        </section>
+      </section>
+    </div>
+  </main>
+  <footer class="shell">Лёвин Артём Александрович · эксклюзивно для Филиппа Лузянина</footer>
+</body>
+</html>
