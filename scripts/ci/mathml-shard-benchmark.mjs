@@ -5,7 +5,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mathmlBrowserPlan } from '../../pipeline/student/publish/mathml-browser-plan.mjs';
+import { mathmlBrowserDiffPlan, mathmlBrowserPlan } from '../../pipeline/student/publish/mathml-browser-plan.mjs';
 import { audit, changedPaths } from '../../pipeline/student/publish/mathml-css-guard.mjs';
 
 const cases = {
@@ -30,6 +30,22 @@ export function benchmarkMatrix(plans) {
       ...(plan.proposedShards.includes(shard) ? [{ ...input, arm: 'reduced' }] : [])
     ];
   }));
+}
+
+export function benchmarkDiffMatrix(id, proposedShards, reports) {
+  const full = Array.from({ length: shardCount }, (_, shard) => {
+    const task = reports.find(({ task }) => task.case === id && task.arm === 'full' && task.shard === shard)?.task;
+    assert.ok(task && Number.isSafeInteger(task.pages) && task.pages >= 0 &&
+      /^[a-f0-9]{64}$/.test(task.digest), 'Missing full-matrix page evidence: ' + shard);
+    return task;
+  });
+  const controlOnly = proposedShards.length === 1 && proposedShards[0] === 0;
+  if (controlOnly) {
+    assert.ok(full.every(task => !task.pages), 'Git diff proposed a control shard for a scope with pages');
+  } else {
+    assert.deepEqual(proposedShards, full.map(task => task.shard), 'Invalid Git diff shard schedule');
+  }
+  return [...full, ...proposedShards.map(shard => ({ ...full[shard], arm: 'reduced' }))];
 }
 
 export function compareBenchmark(matrix, reports, plans) {
@@ -81,13 +97,26 @@ export function compareBenchmark(matrix, reports, plans) {
   return result;
 }
 
-async function withCase(id, run) {
-  const snapshot = cases[id];
+function fetchCase(id, metadataOnly = false) {
   assert.ok(Object.hasOwn(cases, id), 'Unknown benchmark case');
+  const snapshot = cases[id];
   const source = process.cwd();
-  git(source, 'fetch', '--depth=1', '--no-tags', 'origin', 'refs/pull/' + snapshot.pr + '/head');
+  const options = ['--depth=1', '--no-tags', '--no-recurse-submodules'];
+  if (metadataOnly) options.push('--filter=blob:none');
+  git(source, 'fetch', ...options, 'origin', 'refs/pull/' + snapshot.pr + '/head');
   assert.equal(git(source, 'rev-parse', 'FETCH_HEAD'), snapshot.head, 'Benchmark PR head moved');
-  git(source, 'fetch', '--depth=1', '--no-tags', 'origin', snapshot.base);
+  git(source, 'fetch', ...options, 'origin', snapshot.base);
+  return snapshot;
+}
+
+function diffPlan(root, { base, head }) {
+  const changed = changedPaths(root, base, { head, includeRenameSources: true });
+  return mathmlBrowserDiffPlan({ changed, shardCount });
+}
+
+async function withCase(id, run) {
+  const source = process.cwd();
+  const snapshot = fetchCase(id);
   const target = await fs.mkdtemp(path.join(os.tmpdir(), 'mathml-benchmark-'));
   git(source, 'worktree', 'add', '--quiet', '--detach', '--no-checkout', target, snapshot.head);
   try {
@@ -109,20 +138,26 @@ async function writeReport(file, data) {
 
 async function main(mode) {
   const id = process.env.BENCHMARK_CASE;
+  const method = process.env.BENCHMARK_PLANNER || 'inventory';
+  assert.ok(['inventory', 'diff'].includes(method), 'Unknown MathML planning method');
   const started = process.env.BENCHMARK_STARTED_MS ? Number(process.env.BENCHMARK_STARTED_MS) : Date.now();
   if (mode === 'plan') {
-    const plan = await withCase(id, ({ plan }) => plan);
-    const matrix = benchmarkMatrix([{ id, plan }]);
+    const plan = method === 'diff'
+      ? diffPlan(process.cwd(), fetchCase(id, true))
+      : await withCase(id, ({ plan }) => plan);
+    const matrix = method === 'inventory' ? benchmarkMatrix([{ id, plan }]) : null;
     const plans = { [id]: { started, finished: Date.now() } };
-    await writeReport('plan.json', { matrix, plans });
+    const input = { method, proposedShards: plan.proposedShards, matrix, plans };
+    await writeReport('plan.json', input);
     if (process.env.GITHUB_OUTPUT) {
-      await fs.appendFile(process.env.GITHUB_OUTPUT, 'shards=' + JSON.stringify(plan.proposedShards) + '\n');
+      await fs.appendFile(process.env.GITHUB_OUTPUT, 'shards=' + JSON.stringify(input.proposedShards) + '\n');
     }
-    console.log(JSON.stringify({ case: id, snapshot: cases[id], proposedShards: plan.proposedShards, matrix, plans }, null, 2));
+    console.log(JSON.stringify({ case: id, snapshot: cases[id], ...input }, null, 2));
   } else if (mode === 'run') {
     const arm = process.env.BENCHMARK_ARM;
     const shard = Number(process.env.BENCHMARK_SHARD);
     const report = await withCase(id, async ({ target, plan, snapshot }) => {
+      if (method === 'diff') plan.proposedShards = diffPlan(target, snapshot).proposedShards;
       const task = benchmarkMatrix([{ id, plan }]).find(item => item.arm === arm && item.shard === shard);
       assert.ok(task, 'Worker and planner disagree about selected pages');
       execFileSync(process.execPath, [browserScript], {
@@ -139,11 +174,13 @@ async function main(mode) {
     });
     await writeReport('report-' + taskKey(report.task) + '.json', report);
   } else if (mode === 'compare') {
-    const { matrix, plans } = JSON.parse(await fs.readFile(path.join(output, 'plan.json'), 'utf8'));
+    const input = JSON.parse(await fs.readFile(path.join(output, 'plan.json'), 'utf8'));
+    assert.equal(input.method, method, 'Planner and comparison method differ');
     const reportsPath = path.join(output, 'reports');
     const files = await fs.readdir(reportsPath);
     const reports = await Promise.all(files.map(async file => JSON.parse(await fs.readFile(path.join(reportsPath, file), 'utf8'))));
-    const summary = compareBenchmark(matrix, reports, plans);
+    const matrix = method === 'diff' ? benchmarkDiffMatrix(id, input.proposedShards, reports) : input.matrix;
+    const summary = compareBenchmark(matrix, reports, input.plans);
     await writeReport('summary.json', summary);
     console.log(JSON.stringify(summary, null, 2));
     if (process.env.GITHUB_STEP_SUMMARY) {
