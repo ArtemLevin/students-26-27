@@ -5,6 +5,71 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
   {
+    "date": "2026-12-08",
+    "ktpRefs": [],
+    "href": "08.12.26.html",
+    "title": "Текстовые задачи на движение: догонка и сравнение времени",
+    "navTitle": "Текстовые задачи на движение: догонка и сравнение времени",
+    "navSubtitle": "Табличный метод: движение вдогонку, удаление, разворот, одинаковый путь и неодновременный выезд. Согласование единиц, дробно-рациональные уравнения, 10 тренировочных задач.",
+    "summary": "Табличный метод: движение вдогонку, удаление, разворот, одинаковый путь и неодновременный выезд. Согласование единиц, дробно-рациональные уравнения, 10 тренировочных задач.",
+    "topics": [
+      "Таблица скорость–время–путь",
+      "Перевод единиц измерения",
+      "Движение вдогонку",
+      "Встреча после разворота",
+      "Разность времени на одинаковом пути",
+      "Неодновременный выезд"
+    ],
+    "outcomes": [
+      {
+        "competencyId": "oge_12_03",
+        "evidenceAnchor": "foundation",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_12_11",
+        "evidenceAnchor": "units",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_01",
+        "evidenceAnchor": "algorithm",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_03",
+        "evidenceAnchor": "catchup",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_02",
+        "evidenceAnchor": "turn",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_12",
+        "evidenceAnchor": "delay",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_13",
+        "evidenceAnchor": "same-route",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_14",
+        "evidenceAnchor": "errors",
+        "relation": "touched"
+      }
+    ],
+    "materials": {
+      "html": "08.12.26.html",
+      "pdf": "../pdf_docs/08.12.26.pdf",
+      "tex": "../tex_docs/08.12.26.tex",
+      "lab": "08.12.26-lab.html"
+    }
+  },
+  {
     "date": "2026-12-06",
     "ktpRefs": [],
     "href": "06.12.26.html",
