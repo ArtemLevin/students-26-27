@@ -5,7 +5,7 @@ import {once} from 'node:events';
 import {mkdtemp,writeFile,mkdir,access,rm} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import {stopBrowserChild,removeBrowserProfile} from './chromium-cleanup.mjs';
+import {stopBrowserChild,removeBrowserProfile,waitForDevToolsPort} from './chromium-cleanup.mjs';
 
 test('owned process is stopped before private profile deletion',async()=>{
   const profile=await mkdtemp(path.join(os.tmpdir(),'ci-browser-test-'));
@@ -34,4 +34,20 @@ test('TERM-resistant child escalates to KILL', {skip:process.platform==='win32'}
   } finally {
     if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');
   }
+});
+
+test('DevTools waits for a complete and valid first line', async t => {
+  const profile = await mkdtemp(path.join(os.tmpdir(), 'chrome-port-fixture-'));
+  t.after(() => rm(profile, {recursive: true, force: true}));
+  const activePortPath = path.join(profile, 'DevToolsActivePort');
+  const child = {exitCode: null, signalCode: null};
+  const once = {attempts: 1, intervalMs: 0};
+  await assert.rejects(waitForDevToolsPort(child, profile, once), /DevTools port unavailable/);
+  for (const partial of ['', '432', '65536\n']) {
+    await writeFile(activePortPath, partial);
+    await assert.rejects(waitForDevToolsPort(child, profile, once), /DevTools port unavailable/);
+  }
+  await writeFile(activePortPath, '43210\n/devtools/browser/example');
+  assert.equal(await waitForDevToolsPort(child, profile, once), 43210);
+  await assert.rejects(waitForDevToolsPort({exitCode: 1, signalCode: null}, profile, once), /Chrome terminated/);
 });
