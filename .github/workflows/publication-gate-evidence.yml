@@ -1,0 +1,50 @@
+name: Publication gate evidence
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number
+        required: true
+        type: string
+      head_sha:
+        description: Reviewed pull request head SHA
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+jobs:
+  evidence:
+    if: github.ref == 'refs/heads/main'
+    name: Verify publication CI evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Load the expected PR revision without checking it out
+        env:
+          PR_NUMBER: ${{ inputs.pr_number }}
+        run: |
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          git fetch origin "+refs/pull/$PR_NUMBER/head:refs/remotes/origin/publication-gate-pr"
+      - name: Install the YAML parser
+        run: npm install --prefix "$RUNNER_TEMP/publication-gate" --no-audit --no-fund yaml@2.8.2
+      - name: Verify all applicable workflows and exact attempt jobs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          HEAD_SHA: ${{ inputs.head_sha }}
+        run: |
+          PUBLICATION_YAML_MODULE="$RUNNER_TEMP/publication-gate/node_modules/yaml/dist/index.js" \
+            node scripts/ci/publication-gate-evidence.mjs --pr "$PR_NUMBER" --head "$HEAD_SHA"
