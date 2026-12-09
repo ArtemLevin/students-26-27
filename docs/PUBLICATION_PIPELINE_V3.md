@@ -27,8 +27,8 @@
 | PUB-CI-01A | Fail-closed dashboard gate, диагностические MathML uploads, scope для fs | 00 | DONE — #953 |
 | PUB-CI-01B | Chromium cleanup, классификация retry, полный реестр artifact producers/consumers | 01A | DONE — #954, #955, #956 merged; live retry evidence pending |
 | PUB-CI-02 | Impact manifest + shadow mode; динамические матрицы | 01A | SHADOW ACTIVE — #957 merged, матрицы ожидают проверки покрытия |
-| PUB-CI-03 | Universal date-aware publication QA, единый browser harness | 02 | IN REVIEW — пилот #958 |
-| PUB-CI-04 | Единый агрегированный gate, release orchestration, auto-merge | 02,03 | TODO |
+| PUB-CI-03 | Universal date-aware publication QA, единый browser harness | 02 | PILOT MERGED — #958 |
+| PUB-CI-04 | Единый агрегированный gate, release orchestration, auto-merge | 02,03 | IN PROGRESS — #959 merged, release preflight #960 |
 | PUB-CI-05 | Deployment verification, atomic activation + rollback | 04 | TODO |
 | PUB-CI-06 | Prompt integration, rollout, handover | 04,05 | TODO |
 
@@ -75,6 +75,14 @@
 - Native auto-merge после отдельного owner setup: Settings → Allow auto-merge; protect main, require PR, stable unified check, up-to-date branch, no bypass; проверить approvals policy и разрешения. Для personal repo использовать Auto-merge + безопасный branch updater, не обещать native Merge Queue. Использовать минимально привилегированную GitHub App для PR/update, read-only untrusted PR CI; release controller только trusted metadata, no arbitrary checkout/execution, проверенный same-repo head, ограничение scope/approved actor. Не применять pull_request_target с кодом PR. Не записывать токены в logs. Если админ-доступ недоступен, явный BLOCKED_ADMIN, не заявлять авто-merge работающим.
 - Acceptance: green pilot merges without user intervention, failing/unknown/cancelled never merges, concurrent PR test, head changes reject stale authorization, merge confirms page + metadata + registry in main. Existing recovery remains separate.
 
+Первый срез общего gate собирает свидетельства в режиме чтения. `scripts/ci/publication-gate-evidence.mjs` читает pull_request filters из Git-дерева актуального base, учитывает оба пути rename через add/delete и сверяет применимые workflow и фактические GitHub Actions jobs с тем же PR, base, head и номером попытки. Отсутствие результата, новое состояние в ходе проверки и неизвестные статусы блокируют положительный вывод. Dashboard использует действующий merge gate, MathML и Heatmap требуют имена всех шардов. Наблюдаемые специализированные CI тоже входят в проверку. Допустимые исключения ограничены существующим light gate, ожидаемым результатом отрицательной диагностической fixture и пропуском VPS deploy на PR.
+
+Read-only запуск `Publication gate evidence` собирает метаданные кодом из main и загружает Git-объекты PR без checkout исходной ветки. Первые прогоны CLI на #957 (708e09d9b085465fe86d7ead3ed6c9ae09c4f098) и #958 (5f9720840df5ea953d80a4b74860b850b9b73bcf) вернули pending, пока MathML ещё работал. Для автоматической интеграции остаются единый required context, release orchestration, прогоны эквивалентности и настройка репозитория. Текущий срез предназначен для проверки свидетельств CI.
+
+Положительный прогон CLI на #958 (head 731f29f34940ae744d850612feac561263fdb650, base 57ea7404b92b4bf80485d99b2182d25a0c894f57) подтвердил все пять workflow и вернул success. Этот PR менял workflow, поэтому automationEligible=false.
+
+Проверка также читает живые Git refs main и исходной ветки до и после сбора CI. Несовпадение с PR API блокирует положительный результат.
+
 ### PUB-CI-05 — deployment
 
 Проверить реальную модель deployment (Pages vs VPS, ENABLE_VPS_DEPLOY, production approvals) владельцем; не раскрывать token map, secrets или URL tokens. Deploy exact merged SHA, validate builder output and allowlist, release manifest, atomic current symlink, verify HTTP status/content, material refs, post-activation smoke, rollback предыдущего release при failed health check. Избегать гонок между PR verify и prod deploy: раздельная concurrency; активировать только актуальный проверенный release, не прерывать критическую секцию. Отдельные states MERGED/DEPLOYED/NOT_DEPLOYED; skipped не PASS. Acceptance: staging successful, forced smoke failure rolls back, prod verified via safe health endpoint, no token exposure.
@@ -102,5 +110,9 @@
 | 2026-12-08 | PUB-CI-02 shadow workflow proposed | PR #957, initial head 7d68c9439559d22f81e056479459f50564f4dcd5, shadow run 48109284518 PASS and dashboard 48109284196 PASS. Compare against freshly merged 01B and verify refreshed HEAD before merge. |
 | 2026-12-08 | PUB-CI-02 shadow merged and verified | PR #957, head 708e09d9b085465fe86d7ead3ed6c9ae09c4f098, merge 57ea7404b92b4bf80485d99b2182d25a0c894f57. Dashboard 48112903371 (23/23), MathML 48112903170 (7/7), shadow 48112903172 PASS. Main verified and push shadow 48115763798 PASS. |
 | 2026-12-08 | Heatmap retry workflow observed on main | Run 48113694610 correctly skipped on successful Heatmap parity. A live eligible rerun has not occurred. |
+| 2026-12-08 | PUB-CI-03 pilot merged and verified | PR #958, head 731f29f34940ae744d850612feac561263fdb650, merge a1e70731b2df17d98e8c08541cb330c660dbbdca. Dashboard 48116412659 (23/23), Heatmap 48116412596 (5/5), MathML 48116412751 (7/7), lesson QA 48116412666 and shadow 48116412622 PASS. All seven changed paths verified in main. |
+| 2026-12-08 | PUB-CI-04 evidence and release preparation proposed | #959 initial head 87cf219a14c9ff0ef7f430d231da82b19932e22e passed Dashboard 48115219829 and MathML 48115219751. Gate CLI verified all five #958 workflows. #960 head 53a5fdf06d9a7796f80804b9bf0ef00ef7e18e69 passed local canonical dry-run, apply/postflight, six browser scenarios and no-op replay against main a1e70731b2df17d98e8c08541cb330c660dbbdca. Stage 04 was disabled by the pilot contract. |
+| 2026-12-09 | PUB-CI-04 read-only evidence merged and verified | PR #959, head e460de8a368a8dd35f5a7b962fb5e97e7d731b6a, merge 8a92de87c698ff4224529fca6b1e17b2a28e1a8b. Dashboard 48238123912 (23/23), MathML 48238123820 (7/7), shadow 48238123837 PASS. CLI confirmed all three workflows and compared PR data to live refs. |
+| 2026-12-09 | Release-preflight validation expanded | PR #960. Two isolated active Stage 04 replays returned noop with successful browser QA (Хачатурян 10.10.26, Клыкова 22.10.26). A historic lesson Клыкова 17.10.26 failed on horizontal overflow at 390 px. Кальней 06.12.26 returned blocked before apply due to two canonical warnings. Stage 04 mastery requires reviewed exact assessed/apply evidence at the same competency and anchor. |
 
 При каждой итерации добавлять строку: точный PR/head, фактические команды/CI, PASS/FAIL/SKIPPED, blockers, merge SHA и результат проверки main. Обновлять статусы только по доказательствам; фиксировать decisions, не удалять историю.
