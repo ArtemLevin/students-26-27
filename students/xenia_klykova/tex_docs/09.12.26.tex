@@ -1,0 +1,266 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,margin=21mm,headheight=26pt,headsep=7mm]{geometry}
+\usepackage{microtype,booktabs,tabularx,enumitem,parskip,fancyhdr,setspace,xcolor,tikz,titlesec}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=5pt,topsep=4pt}
+\titleformat{\section}{\large\color{darkaccent}}{\thesection.}{0.5em}{}[\vspace{2pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{11pt}{6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Остатки и признаки делимости}
+\fancyhead[R]{\small Ксения Клыкова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\idea}[1]{\par\textcolor{darkaccent}{\textbf{#1}}\par}
+\newcommand{\congmod}[3]{#1\equiv #2\pmod{#3}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{15mm}
+{\huge Чек-лист\par}
+\vspace{11mm}
+{\LARGE\color{accent} Остатки и признаки делимости\\[3pt] Олимпиадные методы\par}
+\vspace{15mm}
+{\large Десятичная запись числа и повторяющиеся блоки\par}
+\vfill
+{\large Ксения Клыкова\par}
+\vspace{8mm}
+{9 декабря 2026 г.\par}
+\vspace{16mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Ксении Клыковой\par}
+\vspace{15mm}
+\begin{tikzpicture}
+\draw[accent,line width=.7pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Десятичная запись и арифметика остатков}
+Каждая цифра числа имеет свой разряд. Например,
+\[1234=1\cdot10^3+2\cdot10^2+3\cdot10+4\cdot10^0.\]
+В общем виде для цифр $d_k,\ldots,d_0$:
+\[n=d_k10^k+d_{k-1}10^{k-1}+\dots+d_1\cdot10+d_0.\]
+При делении целого числа $n$ на натуральное $m>1$ имеем $n=mq+r$, где $0\le r<m$. Запись $\congmod{n}{s}{m}$ означает, что $n-s$ кратно $m$; такие числа имеют одинаковый остаток.
+\idea{Основной приём}
+В сумме, разности и произведении можно заменять числа другими числами с тем же остатком. Например, $\congmod{10}{-1}{11}$, поскольку $10-(-1)=11$. Число $-1$ удобно для вычислений; обычный неотрицательный остаток здесь равен $10$.
+\section{Почему работают признаки делимости на 3, 9 и 11}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lrrrr}
+\toprule
+Модуль & $10^0$ & $10^1$ & $10^2$ & $10^3$\\
+\midrule
+3 & 1 & 1 & 1 & 1\\
+9 & 1 & 1 & 1 & 1\\
+11 & 1 & $-1$ & 1 & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+В таблице приведены удобные представители остатков. Для 3 и 9 число $10\equiv1$, поэтому $10^j\equiv1$ при любом целом $j\ge0$. Для 11 число $10\equiv-1$, поэтому $10^j\equiv(-1)^j$.
+\idea{Пример: число 1234}
+Сумма цифр $1+2+3+4=10$. Остатки при делении на 3 и 9 равны соответственно 1 и 1. Для 11 чередуем знаки, начиная с плюса у последней цифры:
+\[1234\equiv4-3+2-1=2\pmod{11}.\]
+\clearpage
+\section{Признаки делимости и последние цифры}
+Число делится на $m$ тогда и только тогда, когда его остаток равен нулю. Запись $m\mid n$ означает, что $m$ делит $n$ без остатка.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Делитель & Условие делимости\\
+\midrule
+3 или 9 & Сумма цифр кратна соответствующему делителю.\\
+11 & Знакочередующаяся сумма цифр кратна 11.\\
+4 & Число из двух последних цифр кратно 4.\\
+8 & Число из трёх последних цифр кратно 8.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\idea{Пример 1. Симметричное число}
+Для $12344321$ получаем $1-2+3-4+4-3+2-1=0$. Значит, число делится на 11.
+\idea{Пример 2. Деление на 4 и на 8}
+Рассмотрим число $12356$. Выделим последние две цифры:
+\[12356=123\cdot100+56.\]
+Поскольку $100$ кратно 4, остаток совпадает с остатком от деления $56$ на 4, то есть равен нулю. Выделим три последние цифры:
+\[12356=12\cdot1000+356.\]
+Так как $1000$ кратно 8, достаточно разделить $356$ на 8. Получаем $356=8\cdot44+4$. Остаток равен 4.
+\idea{Почему это работает даже для очень больших чисел?}
+Если $n=10^kA+B$, где $B$ --- число из последних $k$ цифр, и $m\mid10^k$, то
+\[\congmod{n}{B}{m}.\]
+Например, любое натуральное число, оканчивающееся на 24, кратно 4. Проверять остальные цифры не требуется.
+\clearpage
+\section{Делимость на 7: трёхзначные блоки}
+Поскольку $1001=7\cdot143$, имеем $\congmod{1000}{-1}{7}$. Разобьём число справа на блоки по три цифры. Если $n=1000A+B$, то
+\[\congmod{n}{B-A}{7}.\]
+Если блоков несколько, чередуем их знаки от правого блока: плюс, минус, плюс и далее. Это сохраняет остаток, потому что $1000^j\equiv(-1)^j\pmod7$.
+\idea{Пример 3. Два блока}
+\[123456=123\cdot1000+456\equiv456-123=333\pmod7.\]
+Так как $333=7\cdot47+4$, остаток равен 4.
+\idea{Пример 4. Три блока}
+\begin{center}
+\begin{tikzpicture}[font=\large]
+\node (a) at (-3,0) {$98$};\node (b) at (0,0) {$654$};\node (c) at (3,0) {$321$};
+\draw[accent,thick] (-3.65,-.35)--(-2.35,-.35);
+\draw[accent,thick] (-.75,-.35)--(.75,-.35);
+\draw[accent,thick] (2.25,-.35)--(3.75,-.35);
+\node[darkaccent] at (-3,-.85) {$+$};\node[darkaccent] at (0,-.85) {$-$};\node[darkaccent] at (3,-.85) {$+$};
+\end{tikzpicture}
+\end{center}
+\[98654321\equiv321-654+98=-235\pmod7.\]
+Поскольку $-235=-34\cdot7+3$, обычный остаток равен 3.
+\idea{Проверяйте себя}
+\begin{itemize}
+\item Разбивайте число справа; внутренние блоки содержат по три цифры (в том числе нули).
+\item Начинайте чередование с плюса у правого блока.
+\item Если получена отрицательная сумма, прибавьте подходящее кратное делителя, чтобы остаток принадлежал диапазону $0,\ldots,m-1$.
+\end{itemize}
+\clearpage
+\section{Как самостоятельно вывести признак делимости}
+Пусть $n=10a+b$, где $b$ --- последняя цифра, $a$ --- оставшаяся часть числа. Ищем целое число $c$, для которого $10c\equiv1$ или $10c\equiv-1\pmod m$. Это возможно, когда $\gcd(10,m)=1$, то есть 10 и $m$ взаимно просты.
+\[cn=10ca+cb.\]
+Если $10c\equiv1$, то $cn\equiv a+cb$; если $10c\equiv-1$, то $cn\equiv-a+cb$ (все сравнения по модулю $m$). Из условия $10c\equiv\pm1\pmod m$ следует, что $c$ взаимно просто с $m$. Поэтому $m\mid cn$ равносильно $m\mid n$: делимость сохраняется в обе стороны.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Делитель & Выбор $c$ & Остаток $10c$ & Проверяемое число\\
+\midrule
+13 & 4 & $40\equiv1$ & $a+4b$\\
+17 & 5 & $50\equiv-1$ & $a-5b$\\
+19 & 2 & $20\equiv1$ & $a+2b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\idea{Пример 5. Делимость на 13}
+\[1599\longrightarrow159+4\cdot9=195\longrightarrow19+4\cdot5=39.\]
+Число $39=13\cdot3$, следовательно, $1599$ кратно 13.
+\idea{Пример 6. Делимость на 17}
+\[2363\longrightarrow236-5\cdot3=221\longrightarrow22-5\cdot1=17.\]
+Число $17$ кратно 17, следовательно, $2363$ кратно 17.
+\idea{Важное различие}
+Эти преобразования сохраняют условие кратности, однако обычный ненулевой остаток может измениться. Например, $14\equiv1\pmod{13}$, а $1+4\cdot4=17\equiv4\pmod{13}$. Для точного остатка исходного числа учитывайте множитель $c$ и возможную смену знака. Если $10c\equiv1$, то $n\equiv10(a+cb)\pmod m$; если $10c\equiv-1$, то $n\equiv10(a-cb)\pmod m$.
+\clearpage
+\begin{center}
+{\Large\color{darkaccent} Алгоритм: вывод признака делимости\par}
+\vspace{8mm}
+\begin{tikzpicture}[
+font=\small,node distance=7mm,
+start/.style={ellipse,draw=accent,minimum height=10mm,align=center,text width=65mm},
+flowstep/.style={rectangle,rounded corners=2pt,draw=accent,align=center,text width=91mm,minimum height=12mm,inner sep=5pt},
+check/.style={diamond,aspect=2.8,draw=accent,align=center,inner sep=2pt,text width=50mm},
+arr/.style={-{Stealth[length=2.5mm]},thick,draw=darkaccent}]
+\node[start] (s) {Делитель $m>1$, число $n\ge0$};
+\node[check,below=of s] (g) {$\gcd(10,m)=1$?};
+\node[flowstep,below=of g] (c) {Подберите $c$: $10c\equiv1$ или $-1\pmod m$};
+\node[flowstep,below=of c] (d) {Запишите $n=10a+b$};
+\node[flowstep,below=of d] (t) {Если $10c\equiv1$, положите $T=a+cb$;\\если $10c\equiv-1$, положите $T=a-cb$};
+\node[check,below=of t] (q) {Легко проверить $m\mid T$ или $|T|\ge n$?};
+\node[flowstep,below=of q] (f) {Проверьте кратность $T$ делителю $m$};
+\node[start,below=of f] (e) {Ответ о делимости исходного числа};
+\node[rectangle,rounded corners=2pt,draw=accent,align=center,text width=31mm,inner sep=4pt,right=12mm of g] (alt) {Используйте другой способ};
+\node[rectangle,rounded corners=2pt,draw=accent,align=center,text width=27mm,inner sep=4pt,right=9mm of q] (r) {Замените $n$ на $|T|$};
+\draw[arr] (s)--(g);
+\draw[arr] (g)--node[left]{да}(c);
+\draw[arr] (g)--node[above]{нет}(alt);
+\draw[arr] (c)--(d);\draw[arr] (d)--(t);\draw[arr] (t)--(q);
+\draw[arr] (q)--node[left]{да}(f);\draw[arr] (f)--(e);
+\draw[arr] (q)--node[above]{нет}(r);
+\draw[arr] (r.east)--++(3mm,0)|-(d.east);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section{Числа с повторяющимися блоками}
+Пусть $A$ --- двузначное натуральное число. Приписывание ещё одного такого же блока справа означает умножение на $100$ и прибавление $A$.
+\[1212=12\cdot100+12=12\cdot101.\]
+В дальнейшем обозначим весь повторяющийся блок через $A$ (например, $A=56$). Для двух, трёх и четырёх повторений:
+\begin{align*}
+N_2&=A(100+1)=101A,\\
+N_3&=A(10000+100+1)=10101A,\\
+N_4&=A(10^6+10^4+10^2+1)=1010101A.
+\end{align*}
+\idea{Пример 7. Общие делители}
+\[565656=56\cdot10101,\qquad10101=3\cdot7\cdot13\cdot37.\]
+Любое число, состоящее из трёх одинаковых двузначных блоков, кратно каждому из чисел $3,7,13,37$. Оно составное, так как оба множителя больше единицы.
+\idea{Пример 8. Повторение трёхзначного блока}
+\[123123=123(1000+1)=123\cdot1001.\]
+Поскольку $1001=7\cdot11\cdot13$, число кратно 7, 11 и 13.
+\section{Типичные ошибки}
+\begin{itemize}
+\item Не складывайте показатели в сумме степеней: $10^6+10^4+10^2+1\ne10^{12}$. Правило сложения показателей действует при умножении степеней одного основания.
+\item При делении на 11 и 7 учитывайте направление чередования знаков.
+\item При выводе признака для 17 помните: $50=3\cdot17-1$, поэтому используется $a-5b$.
+\item Для доказательства составности предъявите разложение на два целых множителя, каждый из которых больше единицы.
+\end{itemize}
+\clearpage
+\section*{Тренировочный блок}
+Выполняйте преобразования через остатки и разрядную запись. В заданиях на доказательство обоснуйте каждый существенный переход.
+\idea{Базовый и средний уровни}
+\begin{enumerate}
+\item Найдите остатки от деления числа $58324$ на 3 и на 9.
+\item Найдите остаток от деления числа $72518$ на 11, используя чередование знаков.
+\item Найдите остатки от деления числа $314724$ на 4 и на 8. Какие цифры необходимо рассмотреть в каждом случае?
+\item Найдите остаток от деления числа $8235461$ на 7 методом трёхзначных блоков.
+\item Проверьте делимость числа $2873$ на 13 с помощью отсечения последней цифры.
+\end{enumerate}
+\idea{Уровень выше среднего}
+\begin{enumerate}[resume]
+\item Проверьте делимость числа $3519$ на 17, последовательно уменьшая число с помощью соответствующего признака.
+\item Самостоятельно выведите признак делимости на 19 для числа $n=10a+b$. Примените его к числу $7429$.
+\item Найдите все цифры $x$, при которых пятизначное число $\overline{63x82}$ кратно 11.
+\end{enumerate}
+\idea{Олимпиадный уровень}
+\begin{enumerate}[resume]
+\item Докажите, что число $474747$ кратно каждому из чисел $3,7,13,37$, не выполняя деление столбиком.
+\item Докажите, что любое восьмизначное число из четырёх одинаковых двузначных блоков кратно $101$ и $10001$. Объясните, почему оно составное.
+\end{enumerate}
+\clearpage
+\section*{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{}rX@{}}
+\toprule
+№ & Ответ\\
+\midrule
+1 & На 3: $1$; на 9: $4$.\\
+2 & $6$.\\
+3 & На 4: $0$ (24); на 8: $4$ (724).\\
+4 & $3$.\\
+5 & Делится на 13.\\
+6 & Делится на 17.\\
+7 & $19\mid n\iff19\mid(a+2b)$; $7429$ делится на 19.\\
+8 & $x=3$.\\
+9 & $474747=47\cdot3\cdot7\cdot13\cdot37$.\\
+10 & $N=101\cdot10001\cdot A$, где $10\le A\le99$; число составное.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{7mm}
+\begin{center}{\large\color{darkaccent} Итоговая памятка}\end{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Сигнал в задаче & Полезное действие\\
+\midrule
+Деление на 3 или 9 & Сложите цифры.\\
+Деление на 11 & Чередуйте знаки цифр справа.\\
+Деление на 4 или 8 & Выделите последние две или три цифры.\\
+Деление на 7 & Чередуйте знаки трёхзначных блоков.\\
+Новый делитель & Найдите $c$ с $10c\equiv\pm1$ по нужному модулю.\\
+Повторяющийся блок & Вынесите общий множитель, соответствующий блоку.\\
+\bottomrule
+\end{tabularx}
+\end{document}
