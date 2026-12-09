@@ -1,0 +1,278 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{microtype,xcolor,tikz,tkz-euclide,tabularx,booktabs,enumitem,parskip,fancyhdr,setspace}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\usepackage[colorlinks=true,linkcolor=darkaccent]{hyperref}
+\onehalfspacing
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=8pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small\color{darkaccent}Наклонная плоскость}\fancyhead[R]{\small Филипп Лузянин}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\unit}[1]{\,\text{#1}}
+\newcommand{\tr}{F_{\text{тр}}}
+\newcommand{\ty}{F_{\text{т}}}
+\newcommand{\ms}{\unit{м/с}}
+\newcommand{\acc}{\unit{м/с$^2$}}
+\newcommand{\N}{\unit{Н}}
+\newcommand{\m}{\unit{м}}
+\newcommand{\ex}[1]{\par\medskip\textbf{\color{darkaccent}#1}\par}
+\newcommand{\topic}[1]{\section{\texorpdfstring{\color{darkaccent}#1}{#1}}}
+\begin{document}
+\hypersetup{pageanchor=false}\begin{titlepage}
+\centering
+\vspace*{18mm}
+{\Large\color{darkaccent} ФИЗИКА\par}
+\vspace{13mm}
+{\Huge Чек-лист\par}
+\vspace{9mm}
+{\LARGE\color{accent} Наклонная плоскость:\\ динамика и кинематика\par}
+\vspace{14mm}
+{\large Второй закон Ньютона. Силы трения.\\ Равноускоренное движение\par}
+\vfill
+{\Large Филипп Лузянин\par}
+\vspace{7mm}
+{8 декабря 2026 г.\par}
+\vspace{14mm}
+{\small Лёвин Артём Александрович\\ эксклюзивно для Филиппа Лузянина\par}
+\vspace{17mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,0.8) and (4,-.8) .. (6,0) .. controls (8,.8) and (10,-.8) .. (12,0);
+\fill[darkaccent] (6,0) circle (1.3pt);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}\hypersetup{pageanchor=true}
+\topic{Силы и выбор осей}
+Цель: научиться составлять уравнения движения тела на наклонной плоскости, определять ускорение и связывать его с пройденным расстоянием, скоростью или временем.
+
+Пусть плоскость образует угол $\alpha$ с горизонтом. Выберите ось $Ox$ вдоль плоскости, ось $Oy$ --- перпендикулярно ей наружу. На рисунке положительное направление $Ox$ выбрано вверх по склону; тело движется вверх, сила тяги параллельна плоскости.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.05, every node/.style={font=\small}]
+% Геометрия склона: точный угол 30 градусов, центр тела на нормали к опоре.
+\tkzDefPoint(0,0){A}\tkzDefPoint(8,0){B}\tkzDefPoint(8,4.618802){C}
+\tkzDrawSegments[gray,line width=.8pt](A,B B,C A,C)
+\tkzMarkAngle[size=.9,color=accent](B,A,C)\tkzLabelAngle[pos=1.25](B,A,C){$\alpha$}
+\coordinate (P) at ($(A)!0.5!(C)$);
+\begin{scope}[shift={(P)},rotate=30]
+\draw[fill=white,draw=darkaccent,thick] (-.7,0) rectangle (.7,.7);
+\coordinate (O) at (0,.35);
+\draw[->,gray!85,densely dashed] (O)--++(3.2,0) node[right]{$x$};
+\draw[->,gray!85,densely dashed] (O)--++(0,3) node[above]{$y$};
+\draw[->,accent,very thick] (O)--++(0,2.1) node[left]{$\vec N$};
+\draw[->,accent,very thick] (O)--++(2.4,0) node[above]{$\vec F_{\text{т}}$};
+\draw[->,accent,very thick] (O)--++(-1.8,0) node[above left]{$\vec F_{\text{тр}}$};
+\draw[->,darkaccent] (1,1.05)--(2.25,1.05) node[above]{$\vec v$};
+\end{scope}
+\draw[->,black,very thick] (O)--++(0,-2.5) node[below]{$m\vec g$};
+\fill (O) circle (1.4pt);
+\end{tikzpicture}
+\par\small Схема сил при движении вверх по склону. Длины стрелок условны.
+\end{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Сила & Направление и смысл\\\midrule
+$m\vec g$ & Вертикально вниз, независимо от наклона опоры.\\
+$\vec N$ & Перпендикулярно поверхности, от неё.\\
+$\vec F_{\text{тр}}$ & При скольжении противоположно скорости относительно опоры.\\
+$\vec F_{\text{т}}$ & Вдоль направления тяги, заданного условием.\\\bottomrule
+\end{tabularx}
+\clearpage
+\topic{Проекции и второй закон Ньютона}
+Вектор силы тяжести раскладывается на две взаимно перпендикулярные составляющие. При выбранных осях ($Ox$ вверх, $Oy$ наружу):
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+\coordinate (O) at (0,0);\coordinate (G) at (0,-3.6);
+\coordinate (X) at (-1.558846,-.9);\coordinate (Y) at (1.558846,-2.7);
+\draw[->,gray,dashed] (O)--(2.6,1.5011) node[right]{$x$};
+\draw[->,gray,dashed] (O)--(-1.3,2.2517) node[above]{$y$};
+\draw[->,accent,thick] (O)--(X) node[midway,above left]{$mg\sin\alpha$};
+\draw[->,accent,thick] (O)--(Y) node[midway,right]{$mg\cos\alpha$};
+\draw[dashed,gray] (X)--(G)--(Y);
+\draw[->,black,very thick] (O)--(G) node[below]{$mg$};
+\tkzMarkAngle[size=.75,color=darkaccent](G,O,Y)\tkzLabelAngle[pos=1.12](G,O,Y){$\alpha$}
+\tkzMarkRightAngle[size=.22](O,X,G)
+\end{tikzpicture}
+\end{center}
+Составляющая вдоль склона лежит напротив угла $\alpha$ в прямоугольном треугольнике, поэтому содержит синус. Нормальная составляющая прилежит к углу, поэтому содержит косинус:
+\[ (mg)_x=-mg\sin\alpha,\qquad (mg)_y=-mg\cos\alpha. \]
+
+Второй закон Ньютона: $\sum \vec F=m\vec a$. Запишите его отдельно для каждой оси. Для скольжения вверх под действием параллельной тяги:
+\begin{align*}
+Ox:&\quad \ty-\tr-mg\sin\alpha=ma_x,\\
+Oy:&\quad N-mg\cos\alpha=0.
+\end{align*}
+При движении по прямой неподвижной плоскости без отрыва $a_y=0$. Если иных сил с нормальной составляющей нет, $N=mg\cos\alpha$.
+
+\textbf{Проверка формулы.} На горизонтальной поверхности ($\alpha=0$) продольная составляющая тяжести равна нулю, нормальная равна $mg$. При увеличении угла продольная составляющая растёт.
+\clearpage
+\topic{Трение покоя и трение скольжения}
+\textbf{При скольжении} в школьной модели сухого трения:
+\[\tr=\mu N,\]
+где $\mu$ --- коэффициент трения скольжения. На гладкой плоскости трением пренебрегают, $\tr=0$.
+
+\textbf{При покое} сила трения принимает величину, необходимую для равновесия, в пределах максимально возможной:
+\[0\le F_{\text{тр.пок}}\le\mu_0N.\]
+Здесь $\mu_0$ --- коэффициент трения покоя. Равенство $F_{\text{тр.пок}}=\mu_0N$ выполняется на пределе покоя. При отсутствии тяги тело стремится соскользнуть вниз, поэтому трение покоя направлено вверх.
+\ex{Пример 1. Брусок находится в покое}
+Масса бруска $200\unit{г}$, угол наклона $30^\circ$, коэффициент трения покоя $0,6$. Определите силу трения. Примем $g=10\acc$.
+
+Переведём массу в СИ: $m=0,2\unit{кг}$. Ось $Ox$ направим вверх. По обеим осям ускорение равно нулю:
+\begin{align*}
+\tr-mg\sin30^\circ&=0,\\
+N-mg\cos30^\circ&=0.
+\end{align*}
+Следовательно,
+\[\tr=0,2\cdot10\cdot\tfrac12=1\N,\qquad N=\sqrt3\N.\]
+Проверим, способно ли трение удержать брусок:
+\[\mu_0N=0,6\sqrt3\N\approx1,04\N>1\N.\]
+Покой возможен. \textbf{Ответ: $1\N$, вверх вдоль плоскости.}
+
+\textbf{Полезное условие.} Без тяги покой возможен, если $mg\sin\alpha\le\mu_0mg\cos\alpha$, то есть $\sin\alpha\le\mu_0\cos\alpha$.
+\clearpage
+\topic{Ускорение и кинематические формулы}
+На гладком склоне без тяги направим $Ox$ вниз. Тогда
+\[mg\sin\alpha=ma_x\quad\Rightarrow\quad a_x=g\sin\alpha.\]
+Если тело скользит вниз по шероховатому склону, то $ma_x=mg\sin\alpha-\mu mg\cos\alpha$. При движении вверх трение также направлено вниз, поэтому при оси вверх и отсутствии тяги $a_x=-g(\sin\alpha+\mu\cos\alpha)$.
+
+При постоянном ускорении обозначим проекции начальной и конечной скорости через $v_0$ и $v$, а перемещение вдоль оси через $s_x$. Три формулы для перемещения:
+\begin{align*}
+s_x&=v_0t+\frac{a_xt^2}{2},\\
+s_x&=\frac{v^2-v_0^2}{2a_x}\quad(a_x\ne0),\\
+s_x&=\frac{v_0+v}{2}\,t.
+\end{align*}
+Также $v=v_0+a_xt$. Выбирайте формулу, в которой все величины, кроме искомой, известны или уже найдены. При движении без смены направления путь $s=|s_x|$.
+\ex{Пример 2. Спуск лыжника}
+На гладком склоне с углом $30^\circ$ скорость лыжника увеличилась с $2\ms$ до $12\ms$. Найдите путь. Ось направим вниз, $g=10\acc$.
+\[a_x=10\sin30^\circ=5\acc.\]
+Время движения неизвестно, поэтому используем формулу с квадратами скоростей:
+\[s=\frac{12^2-2^2}{2\cdot5}=\frac{140}{10}=14\m.\]
+\textbf{Ответ: $14\m$.}
+\clearpage
+\topic{Подъём, остановка и равномерное движение}
+\ex{Пример 3. Остановка на гладком склоне}
+Тело скользит вверх по гладкой плоскости с углом $30^\circ$ и до остановки проходит $40\unit{см}$. Найдите начальную скорость. Моделируем тело как материальную точку; вращение не учитываем.
+
+Выберем $Ox$ вверх, тогда $a_x=-g\sin30^\circ=-5\acc$. В момент остановки $v=0$, а $s_x=0,4\m$:
+\[0-v_0^2=2\cdot(-5)\cdot0,4=-4,\qquad v_0=2\ms.\]
+Скорость в ответе берём положительной, поскольку направление начального движения задано. \textbf{Ответ: $2\ms$.}
+\ex{Пример 4. Определение коэффициента трения}
+Бревно массой $100\unit{кг}$ равномерно втягивают вверх по плоскости с углом $45^\circ$. Сила тяги $850\N$ направлена вдоль плоскости. Найдите коэффициент трения скольжения при $g=10\acc$.
+
+Скорость постоянна, следовательно, $a_x=0$. Ось $Ox$ направим вверх:
+\begin{align*}
+\ty-\tr-mg\sin45^\circ&=0,\\
+N-mg\cos45^\circ&=0.
+\end{align*}
+Подставляем $\tr=\mu N$ и выражаем неизвестный коэффициент:
+\begin{align*}
+\ty-mg\sin\alpha&=\mu mg\cos\alpha,\\
+\mu&=\frac{\ty-mg\sin\alpha}{mg\cos\alpha}\\
+&=\frac{850-500\sqrt2}{500\sqrt2}\approx0,20.
+\end{align*}
+\textbf{Ответ: $\mu\approx0,20$.} Коэффициент трения безразмерный.
+\clearpage
+\topic{Самопроверка перед ответом}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}X@{}}
+\toprule
+Сигнал в условии & Что необходимо проверить\\\midrule
+Тело движется вверх & Трение скольжения направлено вниз. Ускорение может быть направлено как вверх, так и вниз.\\[4pt]
+Тело покоится & Ускорение равно нулю. Найдите необходимое трение из баланса сил и проверьте его предельное значение.\\[4pt]
+Движение равномерное & Ускорение равно нулю, даже если скорость отлична от нуля.\\[4pt]
+Плоскость гладкая & Силой трения пренебрегают.\\[4pt]
+Тело тормозит & При положительном направлении оси вдоль скорости проекция ускорения отрицательна.\\[4pt]
+Нужно найти путь & Уточните, меняет ли тело направление, и выберите подходящую формулу кинематики.\\\bottomrule
+\end{tabularx}
+\medskip
+\textbf{Типичные ошибки}
+\begin{itemize}
+\item Путать $mg\sin\alpha$ и $mg\cos\alpha$. Продольная составляющая содержит синус, нормальная --- косинус.
+\item Приписывать силе реакции опоры величину $mg$ на наклонной плоскости.
+\item Автоматически считать трение покоя равным $\mu_0N$.
+\item Пропускать проекцию второго закона Ньютона на $Oy$.
+\item Записывать ускорение положительным независимо от направления оси.
+\item Подставлять сантиметры или граммы без перевода в СИ.
+\item Считать, что $v=0$ в момент остановки означает $a=0$.
+\end{itemize}
+\clearpage
+\section*{\color{darkaccent}Алгоритм: решение задачи на наклонную плоскость}
+\vfill
+\begin{center}
+\begin{tikzpicture}[>=Stealth, node distance=8mm, font=\small,
+flowstart/.style={ellipse,draw=darkaccent,minimum width=30mm,minimum height=8mm,align=center},
+flowstep/.style={rectangle,rounded corners=2pt,draw=accent,minimum height=12mm,text width=100mm,align=center,inner sep=4pt},
+flowbranch/.style={rectangle,rounded corners=2pt,draw=accent,text width=60mm,minimum height=23mm,align=center,inner sep=4pt},
+flowchoice/.style={diamond,aspect=3,draw=darkaccent,align=center,inner sep=1pt,text width=32mm},
+arr/.style={->,line width=.7pt,draw=darkaccent}]
+\node[flowstart] (s) {Начало};
+\node[flowstep,below=of s] (d) {Запишите данные в СИ. Изобразите силы и выберите оси $Ox$, $Oy$.};
+\node[flowstep,below=of d] (p) {Найдите проекции сил. Запишите $\sum F_x=ma_x$, $\sum F_y=0$; выразите $N$.};
+\node[flowchoice,below=of p] (q) {Тело в покое?};
+\node[flowbranch,below left=12mm and 3mm of q] (st) {Положите $a_x=0$. Найдите необходимое трение из баланса и сравните с $\mu_0N$.};
+\node[flowbranch,below right=12mm and 3mm of q] (sl) {При скольжении $\tr=\mu N$; на гладкой плоскости $\tr=0$. Определите $a_x$.};
+\node[flowstep,below=51mm of q] (k) {Если изначальный покой возможен, используйте равновесие. Если покой невозможен, определите направление скольжения и пересчитайте ускорение. При движении используйте кинематику.};
+\node[flowstep,below=of k] (v) {Проверьте знаки, единицы, направление сил и физический смысл результата.};
+\node[flowstart,below=of v] (e) {Ответ};
+\draw[arr] (s)--(d);\draw[arr] (d)--(p);\draw[arr] (p)--(q);
+\draw[arr] (q.west)-|node[pos=.25,above]{да}(st.north);
+\draw[arr] (q.east)-|node[pos=.25,above]{нет}(sl.north);
+\draw[arr] (st.south)|-([xshift=-22mm,yshift=3.5mm]k.north)--([xshift=-22mm]k.north);
+\draw[arr] (sl.south)|-([xshift=22mm,yshift=3.5mm]k.north)--([xshift=22mm]k.north);
+\draw[arr] (k)--(v);\draw[arr] (v)--(e);
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\section*{\color{darkaccent}Тренировочный блок}
+В каждом задании изображайте действующие силы, выбирайте оси и записывайте уравнения второго закона Ньютона по обеим осям. Считайте $g=10\acc$. Сопротивлением воздуха пренебрегайте. Плоскости неподвижны, тела моделируются материальными точками. Если указан угол $37^\circ$, используйте приближённые значения $\sin37^\circ\approx0,6$, $\cos37^\circ\approx0,8$.
+\subsection*{Средний уровень}
+\begin{enumerate}
+\item Брусок массой $4\unit{кг}$ скользит вниз по гладкой наклонной плоскости, образующей с горизонтом угол $30^\circ$. Определите модули составляющих силы тяжести вдоль и перпендикулярно плоскости, а также силу реакции опоры. Дополнительных сил с нормальной составляющей нет.
+\item Брусок массой $6\unit{кг}$ лежит на шероховатой плоскости с углом наклона $30^\circ$. Коэффициент трения покоя равен $0,7$. Проверьте, может ли брусок оставаться в покое без внешней тяги. Если может, найдите величину и направление силы трения покоя.
+\item С вершины гладкой наклонной плоскости с углом $30^\circ$ начинает скользить брусок массой $5\unit{кг}$. Найдите ускорение бруска и силу реакции опоры.
+\item Брусок массой $5\unit{кг}$ скользит вниз по шероховатой плоскости под углом $37^\circ$ к горизонту. Коэффициент трения скольжения равен $0,25$. Определите силу трения и ускорение бруска.
+\end{enumerate}
+\subsection*{Уровень выше среднего}
+\begin{enumerate}[resume]
+\item Лыжник скользит вниз по прямому склону с углом наклона $30^\circ$. На некотором участке его скорость увеличивается с $3\ms$ до $13\ms$. Считайте склон гладким. Какое расстояние лыжник проходит на этом участке?
+\end{enumerate}
+\clearpage
+\section*{\color{darkaccent}Тренировочный блок (продолжение)}
+\begin{enumerate}[resume]
+\item Брусок толчком направили вверх по гладкой наклонной плоскости с углом $30^\circ$. До первой остановки он прошёл $90\unit{см}$. Определите начальную скорость бруска и время движения до остановки.
+\item Ящик массой $10\unit{кг}$ равномерно перемещают вверх по шероховатой наклонной плоскости под углом $30^\circ$ к горизонту. Коэффициент трения скольжения равен $0,2$. Найдите величину силы тяги, если она направлена вдоль плоскости.
+\item Груз массой $20\unit{кг}$ равномерно втягивают вверх по наклонному помосту, образующему угол $37^\circ$ с горизонтом. Натяжение троса, параллельного помосту, равно $180\N$. Определите коэффициент трения скольжения между грузом и помостом.
+\end{enumerate}
+\subsection*{Сложный уровень}
+\begin{enumerate}[resume]
+\item Брусок массой $8\unit{кг}$ уже скользит вверх по плоскости с углом наклона $37^\circ$ со скоростью $2\ms$. К нему приложена постоянная сила тяги $96\N$, направленная вверх вдоль плоскости. Коэффициент трения скольжения равен $0,25$. Найдите ускорение, скорость и расстояние, пройденное за следующие $3\unit{с}$.
+\item Брусок массой $4\unit{кг}$ после толчка движется вверх по шероховатой плоскости с углом $37^\circ$ с начальной скоростью $12\ms$. Коэффициент трения скольжения равен $0,25$, коэффициент трения покоя --- $0,7$. После толчка внешней тяги нет. Определите ускорение при подъёме, время до первой остановки и пройденное расстояние. Проверьте, останется ли брусок в покое после остановки.
+\end{enumerate}
+\clearpage
+\section*{\color{darkaccent}Ответы}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}rX@{}}
+\toprule
+№ & Ответ\\\midrule
+1 & $20\N$; $20\sqrt3\N$; $N=20\sqrt3\N$.\\
+2 & Покой возможен; $30\N$, вверх по склону.\\
+3 & $5\acc$ вниз; $N=25\sqrt3\N$.\\
+4 & $10\N$ вверх; $4\acc$ вниз.\\
+5 & $16\m$.\\
+6 & $3\ms$; $0,6\unit{с}$.\\
+7 & $(50+10\sqrt3)\N\approx67,3\N$.\\
+8 & $\mu\approx0,375$.\\
+9 & $4\acc$ вверх; $14\ms$; $24\m$.\\
+10 & $8\acc$ вниз; $1,5\unit{с}$; $9\m$; брусок начнёт скользить вниз.\\\bottomrule
+\end{tabularx}
+\par\vspace{8mm}
+\textbf{Итоговая памятка.} Сначала силы и оси, затем проекции второго закона Ньютона, после этого --- трение и кинематические формулы. Проверяйте направление ускорения независимо от направления скорости.
+\end{document}

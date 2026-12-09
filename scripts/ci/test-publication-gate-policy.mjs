@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { combineJobAttempts, evaluatePublicationGate } from './publication-gate-policy.mjs';
-import { expectedPullRequestWorkflows } from './publication-gate-evidence.mjs';
+import { assertCurrentRefs, expectedPullRequestWorkflows } from './publication-gate-evidence.mjs';
 
 const dashboard = '.github/workflows/student-dashboard-tests.yml';
 const mathml = '.github/workflows/mathml-layout-regression.yml';
@@ -106,4 +106,19 @@ test('a successful focused retry retains the successful sibling jobs from prior 
   input.jobSnapshots.set(12, combineJobAttempts(heatmapRun, [first, second]));
   assert.equal(evaluatePublicationGate(input).status, 'success');
   assert.throws(() => combineJobAttempts(heatmapRun, [second]), /Missing workflow attempt history/);
+});
+
+test('verifies live branch refs independently of the PR projection', async () => {
+  const pr = { head: { ref: 'infra/publication' } };
+  const makeRef = (ref, sha) => ({ ref: 'refs/heads/' + ref, object: { type: 'commit', sha } });
+  const refs = {
+    '/git/ref/heads/main': makeRef('main', identity.baseSha),
+    '/git/ref/heads/infra/publication': makeRef('infra/publication', identity.headSha)
+  };
+  const github = async route => refs[route];
+  await assertCurrentRefs(github, pr, identity);
+  refs['/git/ref/heads/infra/publication'].object.sha = 'c'.repeat(40);
+  await assert.rejects(assertCurrentRefs(github, pr, identity), /live branch/);
+  refs['/git/ref/heads/main'].object.sha = 'd'.repeat(40);
+  await assert.rejects(assertCurrentRefs(github, pr, identity), /live main branch/);
 });

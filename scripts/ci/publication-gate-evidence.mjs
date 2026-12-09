@@ -104,9 +104,28 @@ function pullIdentity(pr, prNumber, expectHead) {
   return { repoId: pr.base.repo.id, prNumber, baseRef: branchName, baseSha: pr.base.sha, headSha: expectHead };
 }
 
+export async function assertCurrentRefs(github, pr, identity) {
+  const branch = pr.head?.ref;
+  if (typeof branch !== 'string' || !branch || branch.split('/').some(part => !part)) {
+    throw new Error('Missing PR head branch');
+  }
+  const route = ref => '/git/ref/heads/' + ref.split('/').map(encodeURIComponent).join('/');
+  const [base, head] = await Promise.all([github(route(identity.baseRef)), github(route(branch))]);
+  if (base.ref !== 'refs/heads/' + identity.baseRef || base.object?.type !== 'commit' ||
+      base.object.sha !== identity.baseSha) {
+    throw new Error('PR base does not match the live main branch');
+  }
+  if (head.ref !== 'refs/heads/' + branch || head.object?.type !== 'commit' ||
+      head.object.sha !== identity.headSha) {
+    throw new Error('PR head does not match its live branch');
+  }
+}
+
 async function collect(repository, prNumber, head, parse) {
   const github = api(repository, process.env.GITHUB_TOKEN);
-  const identity = pullIdentity(await github('/pulls/' + prNumber), prNumber, head);
+  const pr = await github('/pulls/' + prNumber);
+  const identity = pullIdentity(pr, prNumber, head);
+  await assertCurrentRefs(github, pr, identity);
   const { expectedPaths, workflowChanged } = evidencePlan(identity, parse);
   const { workflow_runs: runs } = await github(`/actions/runs?head_sha=${head}&event=pull_request&per_page=100`);
   if (!Array.isArray(runs)) throw new Error('Invalid Actions run response');
@@ -132,6 +151,7 @@ async function collect(repository, prNumber, head, parse) {
   if (!Array.isArray(currentRuns.workflow_runs) || revision(currentRuns.workflow_runs) !== revision(runs)) {
     throw new Error('CI evidence changed during verification');
   }
+  await assertCurrentRefs(github, currentPr, identity);
   const result = evaluatePublicationGate({ identity, expectedPaths, runs, jobSnapshots: new Map(snapshots) });
   return {
     ...result,
