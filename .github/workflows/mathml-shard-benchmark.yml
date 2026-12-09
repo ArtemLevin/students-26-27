@@ -1,0 +1,105 @@
+name: MathML shard benchmark
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mathml-shard-benchmark.yml'
+      - 'scripts/ci/mathml-shard-benchmark.mjs'
+      - 'scripts/ci/test-mathml-shard-benchmark.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: Plan both MathML benchmark matrices
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            pipeline/student/publish
+            scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/ci/test-mathml-shard-benchmark.mjs
+      - name: Plan the fixed documentation and lesson revisions
+        id: plan
+        run: node scripts/ci/mathml-shard-benchmark.mjs plan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathml-benchmark-plan
+          path: mathml-benchmark/plan.json
+          if-no-files-found: error
+
+  browser:
+    name: Benchmark ${{ matrix.case }} / ${{ matrix.arm }} / shard ${{ matrix.shard }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Start measuring runner time
+        run: echo "BENCHMARK_STARTED_MS=$(date +%s%3N)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            pipeline/student/publish
+            scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium browser harness
+        run: |
+          npm install --prefix /tmp/mathml-browser --no-audit --no-fund playwright@1.56.1
+          /tmp/mathml-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Run and measure the planned shard
+        env:
+          BENCHMARK_TASK: ${{ toJSON(matrix) }}
+          PLAYWRIGHT_MODULE: /tmp/mathml-browser/node_modules/playwright/index.mjs
+        run: node scripts/ci/mathml-shard-benchmark.mjs run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathml-benchmark-report-${{ matrix.case }}-${{ matrix.arm }}-${{ matrix.shard }}
+          path: mathml-benchmark/report-*.json
+          if-no-files-found: error
+
+  compare:
+    name: Compare MathML coverage and elapsed time
+    needs: [plan, browser]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            pipeline/student/publish
+            scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mathml-benchmark-plan
+          path: mathml-benchmark
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mathml-benchmark-report-*
+          path: mathml-benchmark/reports
+          merge-multiple: true
+      - run: node scripts/ci/mathml-shard-benchmark.mjs compare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathml-benchmark-results
+          path: mathml-benchmark/summary.json
+          if-no-files-found: error
