@@ -7,7 +7,14 @@ on:
       - '.github/workflows/mathml-shard-benchmark-case.yml'
       - 'scripts/ci/mathml-shard-benchmark.mjs'
       - 'scripts/ci/test-mathml-shard-benchmark.mjs'
+      - 'pipeline/student/publish/mathml-browser-plan.mjs'
   workflow_dispatch:
+    inputs:
+      planner:
+        description: Planning method
+        type: choice
+        default: diff
+        options: [diff, inventory]
 
 permissions:
   contents: read
@@ -19,7 +26,8 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        case: [docs, materials, lesson, mixed, cross-cabinet]
+        case: ${{ fromJSON(inputs.planner == 'inventory' && '["docs","materials","lesson","mixed","cross-cabinet"]' || '["docs","materials","lesson"]') }}
     uses: ./.github/workflows/mathml-shard-benchmark-case.yml
     with:
       case: ${{ matrix.case }}
+      planner: ${{ inputs.planner || 'diff' }}

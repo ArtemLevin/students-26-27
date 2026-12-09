@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { benchmarkMatrix, compareBenchmark } from './mathml-shard-benchmark.mjs';
+import { benchmarkDiffMatrix, benchmarkMatrix, compareBenchmark } from './mathml-shard-benchmark.mjs';
 
 const plan = {
   shards: [['students/first/site/lesson.html'], ['students/second/site/lesson.html'], [], [], [], []],
@@ -44,4 +44,15 @@ test('rejects inconsistent timing between the planner and short matrix', () => {
   assert.throws(() => compareBenchmark(matrix, reports, {}), /Missing planner timing/);
   assert.throws(() => compareBenchmark(matrix, reports, { lesson: { started: 900, finished: 1300 } }),
     /before planning finished/);
+});
+
+test('validates the Git-only schedule against the browser reports and protects nonempty scope', () => {
+  const full = reports.filter(row => row.task.arm === 'full');
+  assert.throws(() => benchmarkDiffMatrix('lesson', [0], full), /scope with pages/);
+  assert.throws(() => benchmarkDiffMatrix('lesson', [0, 1], full), /Invalid Git diff shard schedule/);
+  assert.throws(() => benchmarkDiffMatrix('lesson', [0, 1, 2, 3, 4, 5], full.slice(1)), /Missing full-matrix page evidence/);
+  const expanded = benchmarkDiffMatrix('lesson', [0, 1, 2, 3, 4, 5], full);
+  const result = compareBenchmark(expanded, expanded.map(reportFor), planner);
+  assert.equal(result.lesson.reduced.checks, 8);
+  assert.equal(result.lesson.reduced.jobs, 6);
 });

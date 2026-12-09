@@ -124,9 +124,13 @@ export function audit(root=process.cwd()){
   }
   return {files:files.length,students:[...new Set(files.filter(f=>f.startsWith('students/')).map(f=>f.split('/')[1]))].length,mathPages:pages,findings};
 }
-export function changedPaths(root,base){
-  if(!base||! /^[0-9a-f]{40}$/i.test(base))return null;
-  try{return new Set(execFileSync('git',['diff','--name-only','-z',base,'HEAD'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean));}catch{return null;}
+export function changedPaths(root,base,{head='HEAD',includeRenameSources=false}={}){
+  const sha=/^[0-9a-f]{40}$/i;
+  if(!sha.test(base??'')||(head!=='HEAD'&&!sha.test(head)))return null;
+  try{
+    const options=includeRenameSources?['--no-renames']:[];
+    return new Set(execFileSync('git',['diff','--name-only','-z',...options,base,head,'--'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean));
+  }catch{return null;}
 }
 function main(){
   const root=process.cwd(),result=audit(root);
