@@ -5,6 +5,58 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-09",
+  "ktpRefs": [],
+  "href": "09.12.26.html",
+  "title": "Остатки и признаки делимости. Олимпиадные методы",
+  "navTitle": "Остатки и признаки делимости. Олимпиадные методы",
+  "navSubtitle": "Ксения Клыкова · 9 декабря 2026: разрядная запись, арифметика остатков, признаки делимости, трёхзначные блоки и доказательство составности.",
+  "summary": "Ксения Клыкова · 9 декабря 2026: разрядная запись, арифметика остатков, признаки делимости, трёхзначные блоки и доказательство составности.",
+  "topics": [
+    "Десятичная запись и арифметика остатков",
+    "Признаки делимости на 3, 4, 8, 9 и 11",
+    "Трёхзначные блоки и делимость на 7",
+    "Вывод признаков делимости на 13, 17 и 19",
+    "Повторяющиеся блоки и составные числа"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t19_remainders",
+      "evidenceAnchor": "remainders",
+      "relation": "touched",
+      "label": "Остатки и сравнения по модулю",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_digits",
+      "evidenceAnchor": "digits",
+      "relation": "touched",
+      "label": "Разрядная запись и последние цифры",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_divisibility",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Признаки делимости и трёхзначные блоки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_primes",
+      "evidenceAnchor": "repeat",
+      "relation": "touched",
+      "label": "Разложение повторяющихся блоков",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "09.12.26.html",
+    "pdf": "../pdf_docs/09.12.26.pdf",
+    "tex": "../tex_docs/09.12.26.tex",
+    "lab": "09.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-07",
   "ktpRefs": [],
   "href": "07.12.26.html",
