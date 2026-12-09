@@ -6,29 +6,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { isCalendarDate } from '../pipeline/student/contract.mjs';
-import { openReleasePullRequest } from './publication-release-pr.mjs';
+import { openReleasePullRequest, waitForReleaseCI } from './publication-release-pr.mjs';
+import { collectPublicationEvidence } from './ci/publication-gate-evidence.mjs';
+import { allowedReleaseAsset } from './ci/publication-release-scope.mjs';
 
 const studentIdPattern = /^[a-z0-9]+(?:_[a-z0-9]+)*$/;
 const shaPattern = /^[a-f0-9]{40}$/;
-const assets = new Map([
-  ['site', ['html', 'css', 'js']],
-  ['pdf_docs', ['pdf']],
-  ['tex_docs', ['tex']],
-  ['images', ['png', 'jpg', 'jpeg', 'webp']],
-  ['review_docs', ['pdf', 'tex']]
-]);
 const digest = value => createHash('sha256').update(value).digest('hex');
-
-function allowedAsset(relative, date) {
-  if (relative === `site/data/practice-publications/${date}.json`) return true;
-  const [year, month, day] = date.split('-');
-  const filenamePrefix = `${day}.${month}.${year.slice(-2)}`;
-  const [folder, filename, extra] = relative.split('/');
-  if (extra || !filename?.startsWith(filenamePrefix)) return false;
-  const suffix = filename.slice(filenamePrefix.length);
-  const match = suffix.match(/^(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?\.([a-z0-9]+)$/);
-  return Boolean(match && assets.get(folder)?.includes(match[1]));
-}
 
 function readArgs(manifest) {
   const keys = new Set(['version', 'studentId', 'date', 'intent', 'files', 'stage04', 'browserScenarios']);
@@ -42,7 +26,7 @@ function readArgs(manifest) {
   for (const entry of manifest.files) {
     if (!entry || Object.keys(entry).some(key => !['source', 'destination', 'replaceFrom'].includes(key)) ||
         typeof entry.source !== 'string' || typeof entry.destination !== 'string' ||
-        !allowedAsset(entry.destination, manifest.date) || seen.has(entry.destination) ||
+        !allowedReleaseAsset(entry.destination, manifest.date) || seen.has(entry.destination) ||
         (entry.replaceFrom !== undefined && !/^[a-f0-9]{64}$/.test(entry.replaceFrom))) {
       throw new Error('Invalid or duplicate release asset');
     }
@@ -215,8 +199,9 @@ export function prepareReleaseCommit({ root, baseSha, studentId, date, inputHash
   return { status: 'created', branch, sha, files };
 }
 
-export async function previewRelease({ repository = process.cwd(), manifestPath, validate = false, commit = false, openPr = false }) {
+export async function previewRelease({ repository = process.cwd(), manifestPath, validate = false, commit = false, openPr = false, waitCi = false }) {
   const candidate = await prepareCandidate(manifestPath);
+  const parse = waitCi ? (await import(process.env.PUBLICATION_YAML_MODULE || 'yaml')).parse : null;
   const { studentId, date } = candidate.manifest;
   const source = git(repository, 'rev-parse', '--show-toplevel');
   git(source, 'fetch', '--no-tags', 'origin', 'refs/heads/main:refs/remotes/origin/main');
@@ -235,7 +220,7 @@ export async function previewRelease({ repository = process.cwd(), manifestPath,
       inputHash: candidate.inputHash, status: blockers.length ? 'blocked' : 'ready',
       blockers, preflight: dryRun, validation: null };
     // Report why the canonical publisher stopped before running any apply step.
-    if (blockers.length || (!validate && !commit && !openPr)) return result;
+    if (blockers.length || (!validate && !commit && !openPr && !waitCi)) return result;
     const applied = canonical(root, 'scripts/publish-lesson.mjs', ...args);
     requireReady(applied);
     if (applied.rolledBack || !applied.verification) throw new Error('Canonical postflight not confirmed');
@@ -255,7 +240,7 @@ export async function previewRelease({ repository = process.cwd(), manifestPath,
     requireReady(replay);
     if (replay.changedFiles.length) throw new Error('Publication replay still proposes changes');
     result.validation = { publisher: applied.verification, stage04, browser, replayChangedFiles: replay.changedFiles };
-    if (commit || openPr) {
+    if (commit || openPr || waitCi) {
       // The public branch can advance while browser tests run. Restart against its new base.
       git(source, 'fetch', '--no-tags', 'origin', 'refs/heads/main:refs/remotes/origin/main');
       if (git(source, 'rev-parse', 'refs/remotes/origin/main^{commit}') !== baseSha) {
@@ -270,7 +255,12 @@ export async function previewRelease({ repository = process.cwd(), manifestPath,
         ...candidate.files.map(entry => studentPrefix + entry.destination)];
       if (candidate.browserScenarios) declaredPaths.push(`scripts/ci/lesson-browser-scenarios/${studentId}/${date}.json`);
       result.commit = prepareReleaseCommit({ root, baseSha, studentId, date, inputHash: candidate.inputHash, declaredPaths });
-      if (openPr) result.pullRequest = await openReleasePullRequest(source, result);
+      if (openPr || waitCi) result.pullRequest = await openReleasePullRequest(source, result);
+      if (waitCi && result.pullRequest.status !== 'noop') {
+        result.ci = await waitForReleaseCI({ pullRequest: result.pullRequest,
+          collect: args => collectPublicationEvidence({ ...args, parse, root: source }) });
+        result.status = result.ci.status === 'success' ? 'ready' : result.ci.status;
+      }
     }
     return result;
   } catch (error) {
@@ -300,10 +290,10 @@ export async function previewRelease({ repository = process.cwd(), manifestPath,
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { values } = parseArgs({ options: {
-    manifest: { type: 'string' }, validate: { type: 'boolean' }, commit: { type: 'boolean' }, 'open-pr': { type: 'boolean' }
+    manifest: { type: 'string' }, validate: { type: 'boolean' }, commit: { type: 'boolean' }, 'open-pr': { type: 'boolean' }, 'wait-ci': { type: 'boolean' }
   } });
   if (!values.manifest) throw new Error('--manifest is required');
-  const report = await previewRelease({ manifestPath: values.manifest, validate: values.validate, commit: values.commit, openPr: values['open-pr'] });
+  const report = await previewRelease({ manifestPath: values.manifest, validate: values.validate, commit: values.commit, openPr: values['open-pr'], waitCi: values['wait-ci'] });
   console.log(JSON.stringify(report, null, 2));
   process.exitCode = report.status === 'ready' ? 0 : 1;
 }

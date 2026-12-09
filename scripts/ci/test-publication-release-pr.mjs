@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { openReleasePullRequest } from '../publication-release-pr.mjs';
+import { openReleasePullRequest, waitForReleaseCI } from '../publication-release-pr.mjs';
 
 const repository = 'example/students';
 const baseSha = 'a'.repeat(40);
@@ -36,7 +36,7 @@ function fixture() {
 test('publishes the pinned commit once and reuses the same pull request', async () => {
   const state = fixture();
   const first = await openReleasePullRequest('/', release, state.remote);
-  assert.deepEqual(first, { status: 'opened', sha, baseSha, number: 39, url: 'https://github.com/example/students/pull/39' });
+  assert.deepEqual(first, { status: 'opened', sha, baseSha, repository, number: 39, url: 'https://github.com/example/students/pull/39' });
   assert.deepEqual(state.calls[0], ['push', remoteRef, sha]);
   assert.equal(state.calls[1][1].head, branch);
   assert.match(state.calls[1][1].body, new RegExp(inputHash));
@@ -86,4 +86,42 @@ test('no-op and invalid validation results send no requests', async () => {
   await assert.rejects(openReleasePullRequest('/', { ...release, validation: null }), /validated release/);
   await assert.rejects(openReleasePullRequest('/', { ...release, commit: { ...release.commit, branch: 'main' } }),
     /exact validated candidate commit/);
+});
+
+test('waits on the same release PR until its checks pass and refuses mismatched evidence', async () => {
+  const pullRequest = { repository, number: 39, sha, baseSha };
+  const identity = { prNumber: 39, headSha: sha, baseSha };
+  const results = [{ status: 'pending', identity }, { status: 'success', identity }];
+  let now = 0;
+  const settings = { pullRequest, timeoutMs: 100, pollMs: 10,
+    clock: () => now, wait: async ms => { now += ms; } };
+  const value = await waitForReleaseCI({ ...settings, collect: async input => {
+    assert.deepEqual(input, { repository, prNumber: 39, head: sha });
+    return results.shift();
+  } });
+  assert.equal(value.status, 'success');
+  assert.equal(now, 10);
+  const mismatch = await waitForReleaseCI({ ...settings, collect: async () => ({
+    status: 'success', identity: { ...identity, baseSha: sha }
+  }) });
+  assert.equal(mismatch.status, 'blocked');
+});
+
+test('distinguishes failure from waiting too long and re-observes evidence changing during a read', async () => {
+  const pullRequest = { repository, number: 39, sha, baseSha };
+  const identity = { prNumber: 39, headSha: sha, baseSha };
+  let now = 0;
+  let attempts = 0;
+  const settings = { pullRequest, timeoutMs: 25, pollMs: 10,
+    clock: () => now, wait: async ms => { now += ms; } };
+  const pending = await waitForReleaseCI({ ...settings, collect: async () => {
+    attempts++;
+    if (attempts === 1) throw Object.assign(new Error('race'), { code: 'CI_EVIDENCE_CHANGED' });
+    return { status: 'pending', identity, checks: [{ status: 'pending' }] };
+  } });
+  assert.deepEqual(pending, { status: 'pending', reason: 'ci-timeout', checks: [{ status: 'pending' }] });
+  assert.equal(attempts, 3);
+  assert.equal(now, 25);
+  const failure = { status: 'blocked', identity, checks: [{ status: 'failure' }] };
+  assert.deepEqual(await waitForReleaseCI({ ...settings, collect: async () => failure }), failure);
 });
