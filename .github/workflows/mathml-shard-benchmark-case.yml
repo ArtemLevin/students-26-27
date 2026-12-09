@@ -1,0 +1,128 @@
+name: Compare one MathML benchmark case
+
+on:
+  workflow_call:
+    inputs:
+      case:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  BENCHMARK_CASE: ${{ inputs.case }}
+
+jobs:
+  plan:
+    name: Plan the shortened matrix
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - name: Start measuring planner time
+        run: echo "BENCHMARK_STARTED_MS=$(date +%s%3N)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            pipeline/student/publish
+            scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/ci/test-mathml-shard-benchmark.mjs
+      - name: Plan the fixed revisions
+        id: plan
+        run: node scripts/ci/mathml-shard-benchmark.mjs plan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathml-benchmark-plan-${{ inputs.case }}
+          path: mathml-benchmark/plan.json
+          if-no-files-found: error
+          overwrite: true
+
+  full:
+    name: Full / shard ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    env:
+      BENCHMARK_ARM: full
+      BENCHMARK_SHARD: ${{ matrix.shard }}
+      PLAYWRIGHT_MODULE: /tmp/mathml-browser/node_modules/playwright/index.mjs
+    steps: &browser_steps
+      - name: Start measuring runner time
+        run: echo "BENCHMARK_STARTED_MS=$(date +%s%3N)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            pipeline/student/publish
+            scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium browser harness
+        run: |
+          npm install --prefix /tmp/mathml-browser --no-audit --no-fund playwright@1.56.1
+          /tmp/mathml-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Run and measure the planned shard
+        run: node scripts/ci/mathml-shard-benchmark.mjs run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathml-benchmark-report-${{ inputs.case }}-${{ env.BENCHMARK_ARM }}-${{ matrix.shard }}
+          path: mathml-benchmark/report-*.json
+          if-no-files-found: error
+          overwrite: true
+
+  reduced:
+    name: Reduced / shard ${{ matrix.shard }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    env:
+      BENCHMARK_ARM: reduced
+      BENCHMARK_SHARD: ${{ matrix.shard }}
+      PLAYWRIGHT_MODULE: /tmp/mathml-browser/node_modules/playwright/index.mjs
+    steps: *browser_steps
+
+  compare:
+    name: Compare coverage and time including planning
+    needs: [plan, full, reduced]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            pipeline/student/publish
+            scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mathml-benchmark-plan-${{ inputs.case }}
+          path: mathml-benchmark
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mathml-benchmark-report-${{ inputs.case }}-*
+          path: mathml-benchmark/reports
+          merge-multiple: true
+      - run: node scripts/ci/mathml-shard-benchmark.mjs compare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathml-benchmark-results-${{ inputs.case }}
+          path: mathml-benchmark/summary.json
+          if-no-files-found: error
+          overwrite: true
