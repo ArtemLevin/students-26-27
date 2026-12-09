@@ -4,18 +4,17 @@ import path from 'node:path';
 import http from 'node:http';
 import assert from 'node:assert/strict';
 import {audit,changedPaths} from './mathml-css-guard.mjs';
+import {mathmlBrowserPlan} from './mathml-browser-plan.mjs';
 
 const root=process.cwd();
 const playwright=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const changed=changedPaths(root,process.env.MATHML_BASE_SHA);
 const {mathPages}=audit(root);
-const scope=[...(changed||[])];
-const full=process.argv.includes('--all')||!changed||scope.some(f=>f.startsWith('pipeline/student/publish/')||f==='.github/workflows/mathml-layout-regression.yml'||(/^(shared|design-system)\//.test(f)&&/\.(css|js|mjs)$/i.test(f)));
-const impactedStudents=new Set(scope.filter(f=>/^students\/[^/]+\//.test(f)&&/\.(css|js|mjs)$/i.test(f)&&!f.includes('/tests/')&&!f.endsWith('/lesson-registry.js')).map(f=>f.split('/')[1]));
-const changedHtml=scope.filter(f=>/^students\/[^/]+\//.test(f)&&/\.html$/i.test(f)&&fs.existsSync(path.join(root,f)));
-const candidates=[...new Set([...mathPages.filter(f=>full||changed?.has(f)||impactedStudents.has(f.split('/')[1])),...changedHtml])].sort();
 const shard=Number(process.env.MATHML_SHARD||0),total=Number(process.env.MATHML_SHARDS||1);
-const files=candidates.filter((_,i)=>i%total===shard);
+const {full,shards}=mathmlBrowserPlan({
+  root,changed,mathPages,forceFull:process.argv.includes('--all'),shardCount:total
+});
+const files=shards[shard]??[];
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2'};
 const server=http.createServer((req,res)=>{
   let target;try{target=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));}catch{res.writeHead(400).end();return;}

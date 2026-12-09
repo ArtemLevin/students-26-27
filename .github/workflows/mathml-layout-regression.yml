@@ -25,6 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       MATHML_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+      MATHML_SHARDS: '6'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,9 +33,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test pipeline/student/publish/mathml-css-guard.test.mjs
+      - run: node --test pipeline/student/publish/mathml-css-guard.test.mjs pipeline/student/publish/mathml-browser-plan.test.mjs
       - name: Audit every student HTML and stylesheet
-        run: node pipeline/student/publish/mathml-css-guard.mjs --gate
+        run: node pipeline/student/publish/mathml-css-guard.mjs --gate --browser-plan
       # Diagnostic report delivery only: test exit codes remain mandatory.
       - uses: actions/upload-artifact@v4
         id: upload_report
