@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
+import {mathmlBrowserPlan} from './mathml-browser-plan.mjs';
 
 const MATH_TAGS='math|mrow|mi|mn|mo|mtext|mspace|mfrac|msqrt|mroot|msup|msub|msubsup|mover|munder|munderover|mpadded|mphantom|mmultiscripts|semantics';
 const tag=new RegExp('(?:^|[\\s>+~|,(])(?:'+MATH_TAGS+')(?=$|[\\s.#:\\[>+~,)])','i');
@@ -130,9 +131,22 @@ export function changedPaths(root,base){
 function main(){
   const root=process.cwd(),result=audit(root);
   const blocking=result.findings;
+  const summary={files:result.files,students:result.students,mathPages:result.mathPages.length,findings:result.findings,blocking};
+  const report={...result,blocking};
+  if(process.argv.includes('--browser-plan')){
+    const plan=mathmlBrowserPlan({
+      root,changed:changedPaths(root,process.env.MATHML_BASE_SHA),mathPages:result.mathPages,
+      shardCount:Number(process.env.MATHML_SHARDS||6)
+    });
+    const browserPlan={
+      mode:'shadow',full:plan.full,shardFileCounts:plan.shards.map(files=>files.length),proposedShards:plan.proposedShards
+    };
+    report.browserPlan=browserPlan;
+    summary.browserPlan=browserPlan;
+  }
   fs.mkdirSync('mathml-audit',{recursive:true});
-  fs.writeFileSync('mathml-audit/static.json',JSON.stringify({...result,blocking},null,2)+'\n');
-  console.log(JSON.stringify({files:result.files,students:result.students,mathPages:result.mathPages.length,findings:result.findings,blocking},null,2));
+  fs.writeFileSync('mathml-audit/static.json',JSON.stringify(report,null,2)+'\n');
+  console.log(JSON.stringify(summary,null,2));
   if(process.argv.includes('--gate')&&blocking.length)process.exitCode=1;
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))main();
