@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { previewRelease } from '../release-lesson.mjs';
+import { previewRelease, publicationBlockers, verifyStage04Mastery } from '../release-lesson.mjs';
 
 const valid = { version: 1, studentId: 'example', date: '2026-12-03', intent: 'intent.json', files: [] };
 
@@ -44,4 +44,30 @@ test('rejects outputs outside the student and date scope and duplicates', async 
 test('rejects candidate paths escaping the manifest directory', async t => {
   const manifestPath = await tempManifest(t, { ...valid, intent: '../intent.json' });
   await assert.rejects(previewRelease({ manifestPath, repository: '/' }), /Input files must be relative/);
+});
+
+test('Stage 04 levels require the same reviewed exact assessed competency and anchor', () => {
+  const outcome = { competencyId: 'math.example', evidenceAnchor: 'assessment', confidence: 'exact' };
+  const reviewed = { ...outcome, relation: 'assessed', decision: 'apply' };
+  verifyStage04Mastery({ outcomes: [{ ...outcome, level: 2 }] }, { outcomes: [reviewed] });
+  verifyStage04Mastery({ outcomes: [outcome] }, { outcomes: [] });
+  for (const record of [
+    { ...reviewed, relation: 'practiced' }, { ...reviewed, relation: 'touched' },
+    { ...reviewed, confidence: 'probable' }, { ...reviewed, decision: 'review' },
+    { ...reviewed, evidenceAnchor: 'another-task' }
+  ]) {
+    assert.throws(() => verifyStage04Mastery({ outcomes: [{ ...outcome, level: 2 }] },
+      { outcomes: [record] }), /reviewed exact assessed evidence/);
+  }
+  assert.throws(() => verifyStage04Mastery({ outcomes: [{ ...outcome, level: 2, confidence: 'high' }] },
+    { outcomes: [reviewed] }), /reviewed exact assessed evidence/);
+});
+
+test('publisher preflight is ready only when the canonical plan is explicit and clear', () => {
+  const ready = { executable: true, reviewItems: [], conflicts: [], warnings: [] };
+  assert.deepEqual(publicationBlockers(ready), []);
+  assert.deepEqual(publicationBlockers({
+    ...ready, executable: false, warnings: ['review this'], reviewItems: [{ id: 'item' }]
+  }), ['Canonical plan is not executable', 'Canonical plan has reviewItems', 'Canonical plan has warnings']);
+  assert.deepEqual(publicationBlockers({ ...ready, conflicts: null }), ['Invalid canonical plan field: conflicts']);
 });

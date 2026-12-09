@@ -138,9 +138,32 @@ function canonical(root, script, ...args) {
   return JSON.parse(exec(root, process.execPath, [script, ...args]));
 }
 
+export function verifyStage04Mastery(analysis, reviewedIntent) {
+  const assessed = new Set((reviewedIntent.outcomes ?? []).filter(outcome =>
+    outcome.relation === 'assessed' && outcome.confidence === 'exact' && outcome.decision === 'apply'
+  ).map(outcome => JSON.stringify([outcome.competencyId, outcome.evidenceAnchor])));
+  for (const outcome of analysis.outcomes ?? []) {
+    if (outcome.level === undefined) continue;
+    const evidence = JSON.stringify([outcome.competencyId, outcome.evidenceAnchor]);
+    if (outcome.confidence !== 'exact' || !assessed.has(evidence)) {
+      throw new Error('Stage 04 mastery changes require reviewed exact assessed evidence');
+    }
+  }
+}
+
+export function publicationBlockers(plan) {
+  const blockers = [];
+  if (plan?.executable !== true) blockers.push('Canonical plan is not executable');
+  for (const field of ['reviewItems', 'conflicts', 'warnings']) {
+    if (!Array.isArray(plan?.[field])) blockers.push(`Invalid canonical plan field: ${field}`);
+    else if (plan[field].length) blockers.push(`Canonical plan has ${field}`);
+  }
+  return blockers;
+}
+
 function requireReady(plan) {
-  if (plan.executable !== true || ['reviewItems', 'conflicts', 'warnings'].some(field =>
-    !Array.isArray(plan[field]) || plan[field].length > 0)) throw new Error('Canonical publisher requires review');
+  const blockers = publicationBlockers(plan);
+  if (blockers.length) throw new Error(blockers.join(', '));
 }
 
 export async function previewRelease({ repository = process.cwd(), manifestPath, validate = false }) {
@@ -158,10 +181,12 @@ export async function previewRelease({ repository = process.cwd(), manifestPath,
     const intent = await writeCandidate(root, candidate);
     const args = [studentId, date, '--intent', intent];
     const dryRun = canonical(root, 'scripts/publish-lesson.mjs', ...args, '--dry-run');
-    requireReady(dryRun);
+    const blockers = publicationBlockers(dryRun);
     const result = { student: studentId, date, baseSha, intentHash: candidate.intentHash,
-      inputHash: candidate.inputHash, preflight: dryRun, validation: null };
-    if (!validate) return result;
+      inputHash: candidate.inputHash, status: blockers.length ? 'blocked' : 'ready',
+      blockers, preflight: dryRun, validation: null };
+    // Report why the canonical publisher stopped before running any apply step.
+    if (blockers.length || !validate) return result;
     const applied = canonical(root, 'scripts/publish-lesson.mjs', ...args);
     requireReady(applied);
     if (applied.rolledBack || !applied.verification) throw new Error('Canonical postflight not confirmed');
@@ -169,6 +194,7 @@ export async function previewRelease({ repository = process.cwd(), manifestPath,
     let stage04 = null;
     if (contract.practice.config !== null) {
       if (!candidate.stage04) throw new Error('This cabinet needs a reviewed Stage 04 result');
+      verifyStage04Mastery(JSON.parse(candidate.stage04.toString('utf8')), JSON.parse(candidate.intent.toString('utf8')));
       const analysis = path.join(temp, 'stage-04.json');
       await fs.writeFile(analysis, candidate.stage04);
       stage04 = canonical(root, 'pipeline/practice/run-stage-04.mjs',
@@ -211,5 +237,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     manifest: { type: 'string' }, validate: { type: 'boolean' }
   } });
   if (!values.manifest) throw new Error('--manifest is required');
-  console.log(JSON.stringify(await previewRelease({ manifestPath: values.manifest, validate: values.validate }), null, 2));
+  const report = await previewRelease({ manifestPath: values.manifest, validate: values.validate });
+  console.log(JSON.stringify(report, null, 2));
+  process.exitCode = report.status === 'ready' ? 0 : 1;
 }
