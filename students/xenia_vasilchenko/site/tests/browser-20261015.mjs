@@ -5,6 +5,7 @@ import path from 'node:path';
 import http from 'node:http';
 import {spawn,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {waitForDevToolsPort} from '../../../../scripts/ci/chromium-cleanup.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../../');
 const chrome=['google-chrome','google-chrome-stable','chromium','chromium-browser']
   .map(n=>spawnSync('which',[n],{encoding:'utf8'})).find(x=>x.status===0)?.stdout.trim();
@@ -29,14 +30,7 @@ const chromeProcess=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let ws;const pending=new Map();let serial=0;const jsErrors=[],badRequests=[];
 try{
-  let port=0;
-  for(let i=0;i<150;i++){
-    const active=path.join(profile,'DevToolsActivePort');
-    if(fs.existsSync(active)){port=Number(fs.readFileSync(active,'utf8').split('\n')[0]);break;}
-    if(chromeProcess.exitCode!==null)throw Error('Chrome terminated');
-    await sleep(100);
-  }
-  if(!port)throw Error('DevTools port unavailable');
+  const port=await waitForDevToolsPort(chromeProcess,profile);
   const tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
   const target=tabs.find(x=>x.type==='page');
   assert.ok(target,'Page target missing');
