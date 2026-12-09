@@ -10,7 +10,10 @@ import { audit, changedPaths } from '../../pipeline/student/publish/mathml-css-g
 
 const cases = {
   docs: { pr: 974, base: '862c1041186ea5498eadb04b9da838665c9d1779', head: '22dcddb50e35f3b4c496d5cfa09034c3b16eb461' },
-  lesson: { pr: 946, base: 'd769df62bca9c68acb30b92f8db50c62455bff43', head: '169a822e6b2adde06b37737828b82b049fdc5c84' }
+  materials: { pr: 945, base: 'd769df62bca9c68acb30b92f8db50c62455bff43', head: 'b47f252a4497b6d1e850b340f030a645849071ed' },
+  lesson: { pr: 946, base: 'd769df62bca9c68acb30b92f8db50c62455bff43', head: '169a822e6b2adde06b37737828b82b049fdc5c84' },
+  mixed: { pr: 952, base: 'a53af511d91010164268772cbd94b7d4995a6b89', head: '120b6df3292183e3adab82c73658961f39956353' },
+  'cross-cabinet': { pr: 942, base: 'c68640cafd244948b60e5721fb50e16d7a22b066', head: '02170773322a667b0325f1a014d41d2a950f65ac' }
 };
 const shardCount = 6;
 const output = 'mathml-benchmark';
@@ -29,7 +32,7 @@ export function benchmarkMatrix(plans) {
   }));
 }
 
-export function compareBenchmark(matrix, reports) {
+export function compareBenchmark(matrix, reports, plans) {
   assert.ok(matrix.length > 0, 'No benchmark cases');
   const expected = new Map(matrix.map(task => [taskKey(task), task]));
   assert.equal(expected.size, matrix.length, 'Duplicate benchmark task');
@@ -52,13 +55,28 @@ export function compareBenchmark(matrix, reports) {
     const pageShards = rows => rows.filter(row => row.task.pages)
       .map(row => [row.task.shard, row.task.digest]).sort((a, b) => a[0] - b[0]);
     assert.deepEqual(pageShards(reduced), pageShards(full), 'Reduced matrix changed page coverage: ' + id);
-    const totals = rows => ({
-      jobs: rows.length, pages: rows.reduce((sum, row) => sum + row.task.pages, 0),
-      checks: rows.reduce((sum, row) => sum + row.checks, 0),
-      runnerMs: rows.reduce((sum, row) => sum + row.finished - row.started, 0),
-      windowMs: Math.max(...rows.map(row => row.finished)) - Math.min(...rows.map(row => row.started))
-    });
-    result[id] = { full: totals(full), reduced: totals(reduced) };
+    const plan = plans[id];
+    assert.ok(Number.isSafeInteger(plan?.started) && Number.isSafeInteger(plan.finished) &&
+      plan.finished >= plan.started, 'Missing planner timing: ' + id);
+    const firstStarted = rows => Math.min(...rows.map(row => row.started));
+    const firstFull = firstStarted(full);
+    const commonStart = Math.min(plan.started, firstFull);
+    assert.ok(firstStarted(reduced) >= plan.finished, 'Reduced matrix started before planning finished: ' + id);
+    const totals = rows => {
+      const finish = Math.max(...rows.map(row => row.finished));
+      return {
+        jobs: rows.length, pages: rows.reduce((sum, row) => sum + row.task.pages, 0),
+        checks: rows.reduce((sum, row) => sum + row.checks, 0),
+        runnerMs: rows.reduce((sum, row) => sum + row.finished - row.started, 0),
+        windowMs: finish - firstStarted(rows),
+        finishFromStartMs: finish - commonStart
+      };
+    };
+    result[id] = {
+      planMs: plan.finished - plan.started,
+      fullStartedBeforePlanFinished: firstFull < plan.finished,
+      full: totals(full), reduced: totals(reduced)
+    };
   }
   return result;
 }
@@ -90,49 +108,54 @@ async function writeReport(file, data) {
 }
 
 async function main(mode) {
+  const id = process.env.BENCHMARK_CASE;
+  const started = process.env.BENCHMARK_STARTED_MS ? Number(process.env.BENCHMARK_STARTED_MS) : Date.now();
   if (mode === 'plan') {
-    const plans = [];
-    for (const id of Object.keys(cases)) await withCase(id, ({ plan }) => plans.push({ id, plan }));
-    const matrix = benchmarkMatrix(plans);
-    await writeReport('plan.json', matrix);
+    const plan = await withCase(id, ({ plan }) => plan);
+    const matrix = benchmarkMatrix([{ id, plan }]);
+    const plans = { [id]: { started, finished: Date.now() } };
+    await writeReport('plan.json', { matrix, plans });
     if (process.env.GITHUB_OUTPUT) {
-      await fs.appendFile(process.env.GITHUB_OUTPUT, 'matrix=' + JSON.stringify({ include: matrix }) + '\n');
+      await fs.appendFile(process.env.GITHUB_OUTPUT, 'shards=' + JSON.stringify(plan.proposedShards) + '\n');
     }
-    console.log(JSON.stringify({ cases, matrix }, null, 2));
+    console.log(JSON.stringify({ case: id, snapshot: cases[id], proposedShards: plan.proposedShards, matrix, plans }, null, 2));
   } else if (mode === 'run') {
-    const task = JSON.parse(process.env.BENCHMARK_TASK);
-    const started = process.env.BENCHMARK_STARTED_MS ? Number(process.env.BENCHMARK_STARTED_MS) : Date.now();
-    const report = await withCase(task.case, async ({ target, plan, snapshot }) => {
-      const expected = benchmarkMatrix([{ id: task.case, plan }]).find(item => taskKey(item) === taskKey(task));
-      assert.deepEqual(task, expected, 'Worker and planner disagree about selected pages');
+    const arm = process.env.BENCHMARK_ARM;
+    const shard = Number(process.env.BENCHMARK_SHARD);
+    const report = await withCase(id, async ({ target, plan, snapshot }) => {
+      const task = benchmarkMatrix([{ id, plan }]).find(item => item.arm === arm && item.shard === shard);
+      assert.ok(task, 'Worker and planner disagree about selected pages');
       execFileSync(process.execPath, [browserScript], {
         cwd: target, stdio: 'inherit',
-        env: { ...process.env, MATHML_BASE_SHA: snapshot.base, MATHML_SHARD: String(task.shard),
+        env: { ...process.env, MATHML_BASE_SHA: snapshot.base, MATHML_SHARD: String(shard),
           MATHML_SHARDS: String(shardCount) }
       });
-      const file = path.join(target, 'mathml-audit', 'browser-' + task.shard + '.json');
+      const file = path.join(target, 'mathml-audit', 'browser-' + shard + '.json');
       const browser = JSON.parse(await fs.readFile(file, 'utf8'));
       assert.equal(browser.files, task.pages);
       assert.equal(browser.checks, task.pages * 4);
       assert.deepEqual(browser.blocking, []);
       return { task, checks: browser.checks, started, finished: Date.now() };
     });
-    await writeReport('report-' + taskKey(task) + '.json', report);
+    await writeReport('report-' + taskKey(report.task) + '.json', report);
   } else if (mode === 'compare') {
-    const matrix = JSON.parse(await fs.readFile(path.join(output, 'plan.json'), 'utf8'));
+    const { matrix, plans } = JSON.parse(await fs.readFile(path.join(output, 'plan.json'), 'utf8'));
     const reportsPath = path.join(output, 'reports');
     const files = await fs.readdir(reportsPath);
     const reports = await Promise.all(files.map(async file => JSON.parse(await fs.readFile(path.join(reportsPath, file), 'utf8'))));
-    const summary = compareBenchmark(matrix, reports);
+    const summary = compareBenchmark(matrix, reports, plans);
     await writeReport('summary.json', summary);
     console.log(JSON.stringify(summary, null, 2));
     if (process.env.GITHUB_STEP_SUMMARY) {
       const seconds = ms => (ms / 1000).toFixed(1);
       const lines = ['## MathML shard benchmark', '',
-        '| Case | Arm | Jobs | Pages | Checks | Runner seconds | Parallel window (s) |',
-        '|---|---|---:|---:|---:|---:|---:|'];
-      for (const [id, arms] of Object.entries(summary)) for (const [arm, data] of Object.entries(arms)) {
-        lines.push(`| ${id} | ${arm} | ${data.jobs} | ${data.pages} | ${data.checks} | ${seconds(data.runnerMs)} | ${seconds(data.windowMs)} |`);
+        '| Case | Arm | Jobs | Pages | Checks | Runner seconds | Parallel window (s) | Finish including planning (s) |',
+        '|---|---|---:|---:|---:|---:|---:|---:|'];
+      for (const [id, { full, reduced, planMs, fullStartedBeforePlanFinished }] of Object.entries(summary)) {
+        for (const [arm, data] of Object.entries({ full, reduced })) {
+          lines.push(`| ${id} | ${arm} | ${data.jobs} | ${data.pages} | ${data.checks} | ${seconds(data.runnerMs)} | ${seconds(data.windowMs)} | ${seconds(data.finishFromStartMs)} |`);
+        }
+        lines.push('', `Planner for ${id}: ${seconds(planMs)} s. Full arm overlapped planning: ${fullStartedBeforePlanFinished}.`);
       }
       await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
     }
