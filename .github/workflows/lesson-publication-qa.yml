@@ -5,9 +5,12 @@ on:
     paths:
       - '.github/workflows/lesson-publication-qa.yml'
       - 'scripts/ci/lesson-browser-qa.mjs'
+      - 'scripts/ci/publication-candidate-browser-qa.mjs'
+      - 'scripts/ci/test-publication-candidate-browser-qa.mjs'
+      - 'scripts/ci/publication-release-scope.mjs'
       - 'scripts/ci/lesson-browser-scenarios/**'
       - 'pipeline/student/**'
-      - 'pipeline/publication-intents/jaroslav_gavrilov/2026-12-03.json'
+      - 'pipeline/publication-intents/**'
       - 'students/jaroslav_gavrilov/**'
       - 'students/xenia_vasilchenko/**'
   workflow_dispatch:
@@ -24,6 +27,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: ${{ startsWith(github.head_ref, 'publication/') && github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
           sparse-checkout: |
             design-system
             pipeline
@@ -48,7 +53,7 @@ jobs:
           "$RUNNER_TEMP/lesson-qa/node_modules/.bin/playwright" install --with-deps chromium --only-shell
       - name: Check synthetic controls and real lesson scenarios
         run: |
-          node --test scripts/ci/lesson-browser-scenarios/browser.test.mjs
+          node --test scripts/ci/lesson-browser-scenarios/browser.test.mjs scripts/ci/test-publication-candidate-browser-qa.mjs
           node scripts/ci/lesson-browser-qa.mjs --student jaroslav_gavrilov --date 2026-12-03 --require-intent
           node scripts/ci/lesson-browser-qa.mjs --student xenia_vasilchenko --date 2026-12-08
       - name: Verify the canonical publisher dry-run, apply and replay
@@ -91,3 +96,11 @@ jobs:
             "${publish[@]}"
             test -z "$(git status --porcelain --untracked-files=all)"
           )
+
+      - name: Run browser scenarios for the candidate lesson
+        if: startsWith(github.head_ref, 'publication/')
+        env:
+          PUBLICATION_PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+          PUBLICATION_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUBLICATION_PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/ci/publication-candidate-browser-qa.mjs

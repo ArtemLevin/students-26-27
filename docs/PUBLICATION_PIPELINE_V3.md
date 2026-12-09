@@ -67,6 +67,8 @@ Read-only запуск `Publication gate evidence` собирает метада
 
 Проверка также читает живые Git refs main и исходной ветки до и после сбора CI. Несовпадение с PR API блокирует положительный результат.
 
+В workflow `Lesson publication QA pilot` релизная ветка `publication/…` передаёт точные HEAD и base в `scripts/ci/publication-candidate-browser-qa.mjs`. Скрипт проверяет один commit над переданной базой, наличие изменения reviewed intent для даты в имени ветки и запускает общий браузерный QA именно для этого урока. Исторические контрольные уроки и синтетические сценарии также выполняются.
+
 ### PUB-CI-05 — deployment
 
 Проверить реальную модель deployment (Pages vs VPS, ENABLE_VPS_DEPLOY, production approvals) владельцем; не раскрывать token map, secrets или URL tokens. Deploy exact merged SHA, validate builder output and allowlist, release manifest, atomic current symlink, verify HTTP status/content, material refs, post-activation smoke, rollback предыдущего release при failed health check. Избегать гонок между PR verify и prod deploy: раздельная concurrency; активировать только актуальный проверенный release, не прерывать критическую секцию. Отдельные states MERGED/DEPLOYED/NOT_DEPLOYED; skipped не PASS. Acceptance: staging successful, forced smoke failure rolls back, prod verified via safe health endpoint, no token exposure.
