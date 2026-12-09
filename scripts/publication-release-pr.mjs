@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { setTimeout as delay } from 'node:timers/promises';
 
 const shaPattern = /^[a-f0-9]{40}$/;
 const inputPattern = /^[a-f0-9]{64}$/;
@@ -80,7 +81,7 @@ function checkPull(pull, release, repository, status) {
     throw new Error(`GitHub PR #${pull.number} has an advanced base. Revalidate before continuing.`);
   }
   return { status, number: pull.number, url: `https://github.com/${repository}/pull/${pull.number}`,
-    sha: pull.head.sha, baseSha: pull.base.sha };
+    sha: pull.head.sha, baseSha: pull.base.sha, repository };
 }
 
 export async function openReleasePullRequest(root, release, remote) {
@@ -147,4 +148,32 @@ export async function openReleasePullRequest(root, release, remote) {
     throw new Error(`GitHub PR #${outcome.number} was opened and needs revalidation. ${error.message}`, { cause: error });
   }
   return outcome;
+}
+
+export async function waitForReleaseCI({
+  pullRequest, collect, timeoutMs = 30 * 60_000, pollMs = 20_000, clock = Date.now, wait = delay
+}) {
+  const deadline = clock() + timeoutMs;
+  let latest = null;
+  do {
+    try {
+      latest = await collect({
+        repository: pullRequest.repository, prNumber: pullRequest.number, head: pullRequest.sha
+      });
+    } catch (error) {
+      if (error.code !== 'CI_EVIDENCE_CHANGED') return { status: 'blocked', error: error.message };
+    }
+    if (latest) {
+      if (latest.identity?.prNumber !== pullRequest.number || latest.identity?.headSha !== pullRequest.sha ||
+          latest.identity?.baseSha !== pullRequest.baseSha) {
+        return { status: 'blocked', error: 'CI results do not match the reviewed release PR, HEAD and base' };
+      }
+      if (latest.status === 'success' || latest.status === 'blocked') return latest;
+      if (latest.status !== 'pending') return { status: 'blocked', error: 'Unknown CI result' };
+    }
+    const remaining = deadline - clock();
+    if (remaining <= 0) break;
+    await wait(Math.min(pollMs, remaining));
+  } while (clock() < deadline);
+  return { status: 'pending', reason: 'ci-timeout', checks: latest?.checks ?? [] };
 }

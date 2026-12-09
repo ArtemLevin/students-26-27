@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { combineJobAttempts, evaluatePublicationGate } from './publication-gate-policy.mjs';
+import { parseReleaseBranch, qualifyReleaseScope } from './publication-release-scope.mjs';
 
 const workflowDirectory = '.github/workflows';
 const shaPattern = /^[a-f0-9]{40}$/;
@@ -59,20 +60,21 @@ export function expectedPullRequestWorkflows(definitions, paths, baseRef) {
   }).map(definition => definition.path).sort();
 }
 
-function git(args) {
-  return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 8 * 1024 * 1024 });
+function git(root, args) {
+  return execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 8 * 1024 * 1024 });
 }
 
-function evidencePlan({ baseSha, headSha }, parse) {
-  const sources = git(['ls-tree', '-r', '-z', '--name-only', baseSha, '--', workflowDirectory])
+function evidencePlan(root, { baseSha, headSha }, parse) {
+  const sources = git(root, ['ls-tree', '-r', '-z', '--name-only', baseSha, '--', workflowDirectory])
     .split('\0').filter(file => /\.ya?ml$/.test(file));
-  const bases = git(['merge-base', '--all', baseSha, headSha]).trim().split('\n');
+  const bases = git(root, ['merge-base', '--all', baseSha, headSha]).trim().split('\n');
   if (bases.length !== 1 || !shaPattern.test(bases[0])) throw new Error('Cannot determine a unique PR merge-base');
-  const files = git(['diff', '--name-only', '-z', '--no-renames', bases[0], headSha, '--']).split('\0').filter(Boolean);
+  const files = git(root, ['diff', '--name-only', '-z', '--no-renames', bases[0], headSha, '--']).split('\0').filter(Boolean);
   return {
+    files,
     workflowChanged: files.some(file => file.startsWith(workflowDirectory + '/')),
     expectedPaths: expectedPullRequestWorkflows(sources.map(path => ({
-      path, on: parse(git(['show', `${baseSha}:${path}`])).on
+      path, on: parse(git(root, ['show', `${baseSha}:${path}`])).on
     })), files, branchName)
   };
 }
@@ -121,12 +123,32 @@ export async function assertCurrentRefs(github, pr, identity) {
   }
 }
 
-async function collect(repository, prNumber, head, parse) {
-  const github = api(repository, process.env.GITHUB_TOKEN);
+function releaseScopeEvidence(root, pr, identity, files, allowedActor) {
+  const branch = pr.head.ref;
+  const candidate = parseReleaseBranch(branch);
+  const scope = { branch, actor: pr.user?.login, allowedActor, ...identity };
+  if (!candidate || !allowedActor) return qualifyReleaseScope(scope);
+  const { studentId, date } = candidate;
+  const { baseSha, headSha } = identity;
+  try {
+    const contract = JSON.parse(git(root, ['show', `${baseSha}:students/${studentId}/student-contract.json`]));
+    const intentSource = git(root, ['show', `${headSha}:pipeline/publication-intents/${studentId}/${date}.json`]);
+    const fileModes = new Map(git(root, ['--literal-pathspecs', 'ls-tree', '-r', '-z', headSha, '--', ...files]).split('\0').filter(Boolean)
+      .map(row => [row.slice(row.indexOf('\t') + 1), row.split(' ')[0]]));
+    return qualifyReleaseScope({ ...scope, body: pr.body, changedFiles: files, fileModes, contract, intentSource,
+      parents: git(root, ['show', '-s', '--format=%P', headSha]).trim(),
+      message: git(root, ['show', '-s', '--format=%B', headSha]) });
+  } catch {
+    return { eligible: false, reason: 'release-evidence-unavailable' };
+  }
+}
+
+export async function collectPublicationEvidence({ repository, prNumber, head, parse, root = process.cwd() }) {
+  const github = api(repository, process.env.GH_TOKEN || process.env.GITHUB_TOKEN);
   const pr = await github('/pulls/' + prNumber);
   const identity = pullIdentity(pr, prNumber, head);
   await assertCurrentRefs(github, pr, identity);
-  const { expectedPaths, workflowChanged } = evidencePlan(identity, parse);
+  const { expectedPaths, workflowChanged, files } = evidencePlan(root, identity, parse);
   const { workflow_runs: runs } = await github(`/actions/runs?head_sha=${head}&event=pull_request&per_page=100`);
   if (!Array.isArray(runs)) throw new Error('Invalid Actions run response');
   const snapshots = await Promise.all(runs.filter(run => run.head_sha === head && run.status === 'completed' &&
@@ -149,15 +171,17 @@ async function collect(repository, prNumber, head, parse) {
   const revision = items => JSON.stringify(items.map(run =>
     [run.id, run.run_attempt, run.status, run.conclusion]).sort((a, b) => a[0] - b[0]));
   if (!Array.isArray(currentRuns.workflow_runs) || revision(currentRuns.workflow_runs) !== revision(runs)) {
-    throw new Error('CI evidence changed during verification');
+    throw Object.assign(new Error('CI evidence changed during verification'), { code: 'CI_EVIDENCE_CHANGED' });
   }
   await assertCurrentRefs(github, currentPr, identity);
   const result = evaluatePublicationGate({ identity, expectedPaths, runs, jobSnapshots: new Map(snapshots) });
+  const releaseScope = releaseScopeEvidence(root, currentPr, identity, files, process.env.PUBLICATION_RELEASE_ACTOR);
   return {
     ...result,
     identity,
     workflowChanged,
-    automationEligible: result.status === 'success' && !workflowChanged && currentPr.mergeable === true
+    releaseScope,
+    automationEligible: result.status === 'success' && !workflowChanged && releaseScope.eligible && currentPr.mergeable === true
   };
 }
 
@@ -172,7 +196,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       throw new Error('Expected --pr NUMBER and --head SHA');
     }
     const { parse } = await import(process.env.PUBLICATION_YAML_MODULE || 'yaml');
-    const evidence = await collect(repository, prNumber, values.head, parse);
+    const evidence = await collectPublicationEvidence({ repository, prNumber, head: values.head, parse });
     console.log(JSON.stringify(evidence, null, 2));
     process.exitCode = evidence.status === 'success' ? 0 : 1;
   } catch (error) {
