@@ -166,7 +166,55 @@ function requireReady(plan) {
   if (blockers.length) throw new Error(blockers.join(', '));
 }
 
-export async function previewRelease({ repository = process.cwd(), manifestPath, validate = false }) {
+export function prepareReleaseCommit({ root, baseSha, studentId, date, inputHash, declaredPaths }) {
+  if (!shaPattern.test(baseSha) || !studentIdPattern.test(studentId) || !isCalendarDate(date) ||
+      !/^[a-f0-9]{64}$/.test(inputHash) || git(root, 'rev-parse', 'HEAD') !== baseSha) {
+    throw new Error('Release commit requires its validated base and identity');
+  }
+  const baseTree = git(root, 'rev-parse', baseSha + '^{tree}');
+  if (git(root, 'write-tree') !== baseTree) throw new Error('Release checkout index must be clean');
+  const splitPaths = output => output.split('\0').filter(Boolean);
+  const changes = splitPaths(exec(root, 'git', ['diff', '--name-only', '--no-renames', '-z', baseSha, '--']));
+  const added = splitPaths(exec(root, 'git', ['ls-files', '--others', '--exclude-standard', '-z']));
+  const files = [...new Set([...changes, ...added])].sort();
+  const allowed = new Set(declaredPaths);
+  if (files.some(file => !allowed.has(file))) throw new Error('Unexpected release checkout changes');
+  const removed = git(root, 'diff', '--diff-filter=D', '--name-only', '--no-renames', baseSha, '--');
+  if (removed) throw new Error('Release commit cannot delete files');
+  if (!files.length) return { status: 'noop', branch: null, sha: null, files };
+
+  git(root, '--literal-pathspecs', 'add', '--', ...files);
+  const tree = git(root, 'write-tree');
+  if (tree === baseTree) return { status: 'noop', branch: null, sha: null, files: [] };
+  const branch = `publication/${studentId}/${date}-${inputHash.slice(0, 12)}-${baseSha.slice(0, 12)}`;
+  const ref = 'refs/heads/' + branch;
+  const resolveExisting = () => git(root, 'for-each-ref', '--format=%(refname) %(objectname)', ref)
+    .split('\n').find(line => line.startsWith(ref + ' '))?.slice(ref.length + 1);
+  const assertEquivalent = sha => {
+    if (git(root, 'show', '-s', '--format=%P %T', sha) !== `${baseSha} ${tree}`) {
+      throw new Error('Release branch already contains a different candidate');
+    }
+    return { status: 'existing', branch, sha, files };
+  };
+  const existing = resolveExisting();
+  if (existing) return assertEquivalent(existing);
+
+  git(root, 'commit', '-m', `Publish lesson for ${studentId} on ${date}`, '-m', `Publication input SHA-256: ${inputHash}`);
+  const sha = git(root, 'rev-parse', 'HEAD');
+  if (git(root, 'show', '-s', '--format=%P %T', sha) !== `${baseSha} ${tree}`) {
+    throw new Error('Release commit differs from the verified staged tree');
+  }
+  try {
+    git(root, 'update-ref', ref, sha, '0'.repeat(40));
+  } catch (error) {
+    const concurrent = resolveExisting();
+    if (concurrent) return assertEquivalent(concurrent);
+    throw error;
+  }
+  return { status: 'created', branch, sha, files };
+}
+
+export async function previewRelease({ repository = process.cwd(), manifestPath, validate = false, commit = false }) {
   const candidate = await prepareCandidate(manifestPath);
   const { studentId, date } = candidate.manifest;
   const source = git(repository, 'rev-parse', '--show-toplevel');
@@ -186,7 +234,7 @@ export async function previewRelease({ repository = process.cwd(), manifestPath,
       inputHash: candidate.inputHash, status: blockers.length ? 'blocked' : 'ready',
       blockers, preflight: dryRun, validation: null };
     // Report why the canonical publisher stopped before running any apply step.
-    if (blockers.length || !validate) return result;
+    if (blockers.length || (!validate && !commit)) return result;
     const applied = canonical(root, 'scripts/publish-lesson.mjs', ...args);
     requireReady(applied);
     if (applied.rolledBack || !applied.verification) throw new Error('Canonical postflight not confirmed');
@@ -206,6 +254,22 @@ export async function previewRelease({ repository = process.cwd(), manifestPath,
     requireReady(replay);
     if (replay.changedFiles.length) throw new Error('Publication replay still proposes changes');
     result.validation = { publisher: applied.verification, stage04, browser, replayChangedFiles: replay.changedFiles };
+    if (commit) {
+      // The public branch can advance while browser tests run. Restart against its new base.
+      git(source, 'fetch', '--no-tags', 'origin', 'refs/heads/main:refs/remotes/origin/main');
+      if (git(source, 'rev-parse', 'refs/remotes/origin/main^{commit}') !== baseSha) {
+        throw new Error('Main advanced during validation. Rebuild the release from the current base.');
+      }
+      const studentPrefix = `students/${studentId}/`;
+      const canonicalWrites = [...applied.changedFiles, ...(stage04?.changedFiles ?? [])];
+      if (canonicalWrites.some(file => typeof file !== 'string' || !file.startsWith(studentPrefix))) {
+        throw new Error('Canonical publication proposes changes outside the student directory');
+      }
+      const declaredPaths = [intent, ...canonicalWrites,
+        ...candidate.files.map(entry => studentPrefix + entry.destination)];
+      if (candidate.browserScenarios) declaredPaths.push(`scripts/ci/lesson-browser-scenarios/${studentId}/${date}.json`);
+      result.commit = prepareReleaseCommit({ root, baseSha, studentId, date, inputHash: candidate.inputHash, declaredPaths });
+    }
     return result;
   } catch (error) {
     primaryError = error;
@@ -234,10 +298,10 @@ export async function previewRelease({ repository = process.cwd(), manifestPath,
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { values } = parseArgs({ options: {
-    manifest: { type: 'string' }, validate: { type: 'boolean' }
+    manifest: { type: 'string' }, validate: { type: 'boolean' }, commit: { type: 'boolean' }
   } });
   if (!values.manifest) throw new Error('--manifest is required');
-  const report = await previewRelease({ manifestPath: values.manifest, validate: values.validate });
+  const report = await previewRelease({ manifestPath: values.manifest, validate: values.validate, commit: values.commit });
   console.log(JSON.stringify(report, null, 2));
   process.exitCode = report.status === 'ready' ? 0 : 1;
 }
