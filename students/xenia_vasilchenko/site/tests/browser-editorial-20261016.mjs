@@ -95,7 +95,7 @@ try{
     assert.ok(home.skills>=200,'Skill map not loaded '+JSON.stringify(home));
     assert.equal(Number(home.stat),home.skills,'Real skill total mismatch');
     const latest=LESSONS[0];
-    const hasPracticeAnchor=['2026-10-15','2026-12-08'].includes(latest.date);
+    const hasPracticeAnchor=['2026-10-15','2026-12-08','2026-12-10'].includes(latest.date);
     assert.equal(home.practice,latest.href+(hasPracticeAnchor?'#practice':''));
     if(hasPracticeAnchor){
       const targetFile=path.join(root,'students/xenia_vasilchenko/site',latest.href);
