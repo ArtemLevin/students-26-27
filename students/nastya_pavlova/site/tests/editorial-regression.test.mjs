@@ -31,8 +31,10 @@ test('archive derives lesson cards and recent lesson from Nastya canonical regis
  assert.ok(LESSONS.length>1);
  assert.equal(LESSONS[0].date,[...LESSONS].map(x=>x.date).sort().at(-1),'Registry must expose newest lesson first');
  assert.ok(LESSONS.every(x=>x.href.startsWith(x.date.split('-').reverse().map((x,i)=>i===2?x.slice(-2):x).join('.') )));
- assert.match(script,/import \{LESSONS\} from '\.\/lesson-registry\.js'/);
- assert.match(arcJs,/import \{LESSONS\} from '\.\/lesson-registry\.js'/);
+ // A date-versioned URL still imports the same canonical local registry.
+ const canonicalRegistryImport=/^import \{LESSONS\} from '\.\/lesson-registry\.js(?:\?v=\d{8})?';$/m;
+ assert.match(script,canonicalRegistryImport);
+ assert.match(arcJs,canonicalRegistryImport);
  assert.doesNotMatch(arcJs,/xenia_klykova|LESSON_0710|composeLessons/);
  assert.match(arcJs,/groupLessonsByMonth/);
  assert.match(arcJs,/equalizeTiles/);

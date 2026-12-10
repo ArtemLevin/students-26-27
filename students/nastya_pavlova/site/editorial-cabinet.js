@@ -1,5 +1,5 @@
 /* Editorial presentation adapter — no writes to mastery, practice or registry. */
-import {LESSONS} from './lesson-registry.js';
+import {LESSONS} from './lesson-registry.js?v=20261210';
 
 const $=id=>document.getElementById(id);
 const safeRelative=value=>{
