@@ -1,12 +1,11 @@
 name: MathML inline shard benchmark
 
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/mathml-inline-shard-benchmark.yml'
-      - 'scripts/ci/mathml-inline-shard-benchmark.mjs'
-      - 'scripts/ci/test-mathml-inline-shard-benchmark.mjs'
-  workflow_dispatch:
+  workflow_call:
+    inputs:
+      sample:
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -51,7 +50,7 @@ jobs:
         run: node scripts/ci/mathml-inline-shard-benchmark.mjs run
       - uses: actions/upload-artifact@v4
         with:
-          name: mathml-inline-report-${{ matrix.case }}-${{ matrix.arm }}-${{ matrix.shard }}
+          name: mathml-inline-${{ inputs.sample }}-report-${{ matrix.case }}-${{ matrix.arm }}-${{ matrix.shard }}
           path: mathml-inline-benchmark/report.json
           if-no-files-found: error
           overwrite: true
@@ -74,12 +73,12 @@ jobs:
       - run: node --test scripts/ci/test-mathml-inline-shard-benchmark.mjs
       - uses: actions/download-artifact@v4
         with:
-          pattern: mathml-inline-report-*
+          pattern: mathml-inline-${{ inputs.sample }}-report-*
           path: mathml-inline-benchmark/reports
       - run: node scripts/ci/mathml-inline-shard-benchmark.mjs compare
       - uses: actions/upload-artifact@v4
         with:
-          name: mathml-inline-results
+          name: mathml-inline-${{ inputs.sample }}-results
           path: mathml-inline-benchmark/summary.json
           if-no-files-found: error
           overwrite: true
