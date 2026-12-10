@@ -1,4 +1,4 @@
-import {LESSONS,getLatestLesson,formatLongDateRu} from './lesson-registry.js?v=20261210-1';
+import {LESSONS,getLatestLesson,formatLongDateRu} from './lesson-registry.js?v=20261210-2';
 
 /* Presentation adapter only: preserves Matvey's canonical lessons and mastery. */
 const find=id=>document.getElementById(id);
