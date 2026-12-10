@@ -5,6 +5,115 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-10",
+  "ktpRefs": [],
+  "href": "10.12.26.html",
+  "title": "Логарифмические и показательные уравнения повышенной сложности",
+  "navTitle": "Логарифмические и показательные уравнения повышенной сложности",
+  "navSubtitle": "Переход к общему основанию, замена переменной, логарифмирование, модуль и точный отбор корней по ОДЗ. Четыре разобранных примера и десять заданий с ответами.",
+  "summary": "Переход к общему основанию, замена переменной, логарифмирование, модуль и точный отбор корней по ОДЗ. Четыре разобранных примера и десять заданий с ответами.",
+  "topics": [
+    "Переход к новому основанию логарифма",
+    "Логарифмические уравнения методом замены",
+    "Показательные уравнения методом замены",
+    "Чётная степень и модуль",
+    "Комбинированные уравнения и отбор корней"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "powers_19",
+      "evidenceAnchor": "base",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_18",
+      "evidenceAnchor": "base",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_20",
+      "evidenceAnchor": "log-equation",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_16",
+      "evidenceAnchor": "log-equation",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_17",
+      "evidenceAnchor": "log-equation",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "powers_03",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_07",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_14",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_14",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_15",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_08",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_07",
+      "evidenceAnchor": "modulus",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_18",
+      "evidenceAnchor": "modulus",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_10",
+      "evidenceAnchor": "selection",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_05",
+      "evidenceAnchor": "selection",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_20",
+      "evidenceAnchor": "selection",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_19",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "10.12.26.html",
+    "pdf": "../pdf_docs/10.12.26.pdf",
+    "tex": "../tex_docs/10.12.26.tex",
+    "lab": "10.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-06",
   "ktpRefs": [],
   "href": "06.12.26.html",
