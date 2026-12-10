@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Условная вероятность, физический смысл производной, степени логарифмов, площади и объёмы тел. Десять задач с ответами.">
+<title>Условная вероятность, производная, логарифмы и стереометрия · Николь Саркисьянц · 09.12.2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23783849'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --ground: #f5f1ed;
+    --paper: #fffcf8;
+    --ink: #252227;
+    --muted: #625a62;
+    --rule: #cfc4c9;
+    --accent: #783849;
+    --accent-soft: #efe3e7;
+    --accent-ink: #fffafc;
+    --signal: #176466;
+    --focus: #8d521b;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #19181c;
+    --paper: #26242b;
+    --ink: #f7eef2;
+    --muted: #cdc0c7;
+    --rule: #655963;
+    --accent: #f2b4c6;
+    --accent-soft: #433139;
+    --accent-ink: #301222;
+    --signal: #94dad4;
+    --focus: #ffd38b;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+  .frame { width: min(65rem, calc(100% - 2rem)); margin-inline: auto; }
+  a { color: var(--signal); text-underline-offset: .2em; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid var(--focus); outline-offset: 3px;
+  }
+  .skip { position: absolute; z-index: 1; inset: .5rem auto auto .5rem; transform: translateY(-160%); background: var(--paper); padding: .6rem; }
+  .skip:focus { transform: none; }
+  .topbar, .actions, .route, .lab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+  .topbar { justify-content: space-between; padding: .8rem 0; border-bottom: 1px solid var(--rule); }
+  .topbar a, .actions a, .route a { display: inline-flex; align-items: center; min-height: 44px; }
+  .action, button, select {
+    font: inherit; color: var(--ink); background: var(--paper);
+    border: 1px solid var(--rule); border-radius: .2rem; min-height: 44px; padding: .4rem .65rem;
+  }
+  button { cursor: pointer; }
+  button:hover, summary:hover { background: var(--accent-soft); }
+  .primary { padding: .45rem .8rem; background: var(--accent); color: var(--accent-ink); border-radius: .2rem; font-weight: 650; }
+  .masthead { padding: clamp(2rem, 6vw, 4.25rem) 0 1.7rem; }
+  .kicker { font: .85rem/1.5 ui-monospace, monospace; color: var(--accent); }
+  h1, h2, h3 { line-height: 1.16; }
+  h1 { max-width: 24ch; margin: .55rem 0 1rem; font-size: clamp(2rem, 5vw, 3.75rem); letter-spacing: -.025em; }
+  h2 { margin: 0 0 .85rem; font-size: clamp(1.46rem, 3vw, 2.15rem); color: var(--accent); }
+  h3 { margin: 1.15rem 0 .45rem; font-size: 1.14rem; }
+  p { margin: .45rem 0 .85rem; }
+  .lead { max-width: 54ch; color: var(--muted); font-size: 1.13rem; }
+  .route { border-block: 1px solid var(--rule); padding: .35rem 0; font-size: .92rem; }
+  section { padding: clamp(1.5rem, 4vw, 2.5rem) 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
+  .formula { min-width: 0; overflow-x: auto; background: var(--paper); border-inline-start: 3px solid var(--signal); margin: .7rem 0; padding: .5rem .85rem; }
+  .examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1.5rem; align-items: start; }
+  .examples > * { min-width: 0; }
+  figure { margin: .7rem 0; border: 1px solid var(--rule); background: var(--paper); padding: .75rem; }
+  figure svg, figure img { display: block; width: 100%; height: auto; }
+  figure svg { max-height: 14rem; }
+  figcaption, .note { color: var(--muted); }
+  .diagram, .highlight, .cut { stroke-width: 2; stroke-linejoin: round; }
+  .diagram { fill: none; stroke: var(--ink); }
+  .highlight { fill: none; stroke: var(--accent); stroke-width: 3; }
+  .cut { fill: var(--accent-soft); stroke: var(--accent); }
+  .hidden-edge { stroke-dasharray: 6 5; }
+  svg text { fill: var(--ink); font: 15px system-ui, sans-serif; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th, td { padding: .45rem .65rem; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+  .table-wrap { min-width: 0; overflow-x: auto; margin: .8rem 0; }
+  details { margin: .55rem 0; padding: 0 .45rem; border-left: 2px solid var(--rule); }
+  summary { min-height: 44px; padding: .5rem; color: var(--signal); cursor: pointer; }
+  .practice, .checklist { padding-inline-start: 1.5rem; }
+  .practice > li { padding: .65rem .15rem; border-bottom: 1px solid var(--rule); }
+  .practice > li:last-child { border-bottom: 0; }
+  .checklist label { display: flex; align-items: flex-start; gap: .7rem; min-height: 44px; padding: .35rem 0; }
+  input[type="checkbox"] { margin-top: .3rem; width: 1.1rem; height: 1.1rem; accent-color: var(--accent); flex: none; }
+  .quick-check { margin-top: 1.1rem; }
+  .quick-check label { display: block; font-weight: 650; margin-bottom: .35rem; }
+  select { max-width: 100%; }
+  .quick-check p { min-height: 1.6em; }
+  output { color: var(--signal); font-weight: 700; }
+  .lab-controls { align-items: end; padding: .7rem 0; }
+  .lab-controls label { display: block; font-weight: 650; }
+  .lab-controls select { display: block; margin-top: .3rem; }
+  .readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin-block: 1rem; }
+  .readout div { border-block-start: 2px solid var(--rule); padding: .55rem 0; }
+  .readout dd { margin: .15rem 0 0; font: 700 clamp(1rem, 3.25vw, 1.5rem)/1.4 ui-monospace, monospace; }
+  .lab-table tr[data-selected] { background: var(--accent-soft); }
+  .lab-table .weight { width: 31%; }
+  .lab-table meter { display: block; width: min(100%, 12rem); height: .85rem; accent-color: var(--signal); }
+  footer { padding: 1.5rem 0; color: var(--muted); font-size: .9rem; }
+  @media (max-width: 650px) {
+    .frame { width: calc(100% - 1.4rem); }
+    .examples { grid-template-columns: minmax(0, 1fr); }
+    .route { gap: .1rem .7rem; }
+    th, td { padding-inline: .35rem; }
+    .lab-table .weight { width: auto; }
+  }
+  @media print {
+    :root, :root[data-theme="dark"] { color-scheme: light; --ground: #fff; --paper: #fff; --ink: #111; --muted: #333; --rule: #aaa; --accent: #222; --signal: #222; --accent-soft: #eee; }
+    .frame { width: 100%; }
+    .topbar, .actions, .route, .skip, .lab-controls, .quick-check { display: none; }
+    section { padding-block: 1rem; }
+    .masthead { padding-top: 0; }
+    figure, .formula, tr { break-inside: avoid; }
+    details::details-content { content-visibility: visible; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">К содержанию</a>
+<div class="frame">
+<header class="topbar">
+  <a href="index.html">← Кабинет</a>
+  <button id="theme" type="button" aria-pressed="false">Тёмная тема</button>
+</header>
+<main id="content" tabindex="-1">
+<header class="masthead">
+  <p class="kicker"><time datetime="2026-12-09">9 декабря 2026</time> · Николь Саркисьянц · Профильный ЕГЭ</p>
+  <h1>Условная вероятность, производная, логарифмы и стереометрия</h1>
+  <p class="lead">Четыре темы для повторения и десять задач с ответами. Начните с того раздела, в котором хотите проверить свой способ решения.</p>
+  <div class="actions">
+    <a class="primary" href="09.12.26-lab.html">Открыть цифровую лабораторию</a>
+    <a href="../pdf_docs/09.12.26.pdf">Чек-лист PDF</a>
+    <a href="../tex_docs/09.12.26.tex">Исходник LaTeX</a>
+    <a href="#poster">Постер</a>
+  </div>
+</header>
+<nav class="route" aria-label="Разделы занятия">
+  <a href="#probability">Вероятность</a>
+  <a href="#derivative">Производная</a>
+  <a href="#logarithms">Логарифмы</a>
+  <a href="#prism">Стереометрия</a>
+  <a href="#practice">Задачи</a>
+  <a href="#review">Самопроверка</a>
+</nav>
+<section id="probability">
+  <h2>Условная вероятность</h2>
+  <p>Если известно, что событие <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math> произошло, знаменатель учитывает все исходы, удовлетворяющие <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math>. Числитель учитывает исходы, в которых одновременно произошли <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math>.</p>
+  <div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow></math></div>
+  <p id="probability-paths">Каждая конкретная последовательность из <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> независимых бросков правильного кубика имеет вероятность <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup></math>. Вероятности несовместных последовательностей складываются.</p>
+  <h3>Сумма очков впервые достигла четырёх</h3>
+  <p>Кубик бросают десять раз. Известно, что накопленная сумма стала равна четырём. Найдём вероятность, что это произошло ровно после второго броска. Сумма строго растёт, и следующие броски остаются произвольными.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Броски</th><th scope="col">Последовательности</th><th scope="col">Вероятность</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>(4)</td><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mn>6</mn></mfrac></math></td></tr>
+        <tr><th scope="row">2</th><td>(1, 3), (2, 2), (3, 1)</td><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>3</mn><mn>36</mn></mfrac></math></td></tr>
+        <tr><th scope="row">3</th><td>(1, 1, 2), (1, 2, 1), (2, 1, 1)</td><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>3</mn><mn>216</mn></mfrac></math></td></tr>
+        <tr><th scope="row">4</th><td>(1, 1, 1, 1)</td><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mn>1296</mn></mfrac></math></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details id="probability-solution">
+    <summary>Показать расчёт вероятности</summary>
+    <p>Событие <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> входит в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math>. Складываем все четыре строки, затем делим вероятность второй строки на полученную сумму.</p>
+    <div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>343</mn><mn>1296</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>3</mn><mi>/</mi><mn>36</mn></mrow><mrow><mn>343</mn><mi>/</mi><mn>1296</mn></mrow></mfrac><mo>=</mo><mfrac><mn>108</mn><mn>343</mn></mfrac><mi>.</mi></mrow></math></div>
+  </details>
+  <p><a href="09.12.26-lab.html#sum-four">Сравнить вклад каждого числа бросков в лаборатории</a></p>
+</section>
+<section id="derivative">
+  <h2>Производная в задачах на движение</h2>
+  <div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>v</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></math></div>
+  <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math> — проекция скорости, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow></math> — её модуль. Если координата задана в метрах, а время в секундах, проекция скорости измеряется в м/с, ускорение — в м/с².</p>
+  <div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>′</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mi>n</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>′</mi><mo>=</mo><mi>n</mi><msup><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>′</mi><mo>=</mo><mi>k</mi><mi>f</mi><mi>′</mi><mo>,</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>±</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>′</mi><mo>=</mo><mi>f</mi><mi>′</mi><mo>±</mo><mi>g</mi><mi>′</mi><mi>.</mi></mrow></math></div>
+  <div class="examples">
+    <div>
+      <h3>Известно время</h3>
+      <p>При <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mn>4</mn></mfrac><msup><mi>t</mi><mn>3</mn></msup><mo>+</mo><mn>7</mn><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>t</mi><mo>+</mo><mn>5</mn></mrow></math> сначала найдите производную, затем подставьте <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi><mo>=</mo><mn>4</mn></mrow></math>.</p>
+      <details><summary>Посмотреть вычисления</summary>
+        <div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mfrac><mn>3</mn><mn>4</mn></mfrac><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>14</mn><mi>t</mi><mo>−</mo><mn>2</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>12</mn><mo>+</mo><mn>56</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>42</mn><mi>.</mi></mrow></math></div>
+        <p id="acceleration-example">Проекция скорости равна 42 м/с. Из <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mfrac><mn>3</mn><mn>2</mn></mfrac><mi>t</mi><mo>+</mo><mn>14</mn></mrow></math> получаем <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>8</mn></mrow></math> м/с².</p>
+      </details>
+    </div>
+    <div>
+      <h3>Известна проекция скорости</h3>
+      <p>При <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><mi>t</mi><mo>+</mo><mn>1</mn></mrow></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math> найдите момент, когда проекция скорости равна 9 м/с.</p>
+      <details><summary>Посмотреть вычисления</summary>
+        <div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mo>,</mo><mspace width="2.0em"></mspace><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mo>=</mo><mn>9</mn><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn><mi>.</mi></mrow></math></div>
+        <p>Из двух корней условию <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math> удовлетворяет <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow></math> с. Если в условии задан модуль скорости, составьте уравнение <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub></mrow></math>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+<section id="logarithms">
+  <h2>Степени логарифмов и преобразования</h2>
+  <p>Степень может относиться к аргументу, основанию или значению логарифма. Для <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>≠</mo><mn>1</mn></mrow></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>u</mi><mo>&gt;</mo><mn>0</mn></mrow></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi><mo>≠</mo><mn>0</mn></mrow></math> справедливы равенства</p>
+  <div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mo>log</mo><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>u</mi><mi>n</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>n</mi><msub><mo>log</mo><mi>a</mi></msub><mi>u</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mo>log</mo><msup><mi>a</mi><mi>m</mi></msup></msub><mi>u</mi><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><msub><mo>log</mo><mi>a</mi></msub><mi>u</mi><mi>.</mi></mrow></math></div>
+  <p>При <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>u</mi><mo>≠</mo><mn>0</mn></mrow></math> имеем <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mo>log</mo><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>u</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msub><mo>log</mo><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">|</mo><mi>u</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow></math>. Если также <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>u</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≠</mo><mn>1</mn></mrow></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow></math>, то <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mo>log</mo><msup><mi>u</mi><mn>2</mn></msup></msub><mi>b</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mo>log</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>u</mi><mo stretchy="true" form="postfix">|</mo></mrow></msub><mi>b</mi></mrow></math>.</p>
+  <details id="log-example">
+    <summary>Разобрать квадрат логарифма с основанием 4</summary>
+    <p>При <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>≠</mo><mi>−</mi><mn>6</mn></mrow></math> преобразуем логарифм и затем возводим результат в квадрат.</p>
+    <div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mo>log</mo><mn>4</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msub><mo>log</mo><mn>4</mn></msub><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>+</mo><mn>6</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>+</mo><mn>6</mn><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow></math></div>
+    <div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mo>log</mo><mn>4</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>+</mo><mn>6</mn><mo stretchy="true" form="postfix">|</mo></mrow><msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow></math></div>
+  </details>
+  <p>Для <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi><mo>≠</mo><mn>0</mn></mrow></math> и натурального <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math> степень дроби применяется к числителю и знаменателю: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>/</mi><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><mo>=</mo><msup><mi>a</mi><mi>n</mi></msup><mi>/</mi><msup><mi>b</mi><mi>n</mi></msup></mrow></math>. Например, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>4</mn><mi>/</mi><mn>9</mn></mrow></math>.</p>
+</section>
+<section id="prism">
+  <h2>Площадь поверхности прямой призмы</h2>
+  <p>Для прямой призмы высоты <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>H</mi></math> с площадью основания <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>S</mi><mrow><mi mathvariant="normal">о</mi><mi mathvariant="normal">с</mi><mi mathvariant="normal">н</mi></mrow></msub></math> и периметром основания <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>P</mi><mrow><mi mathvariant="normal">о</mi><mi mathvariant="normal">с</mi><mi mathvariant="normal">н</mi></mrow></msub></math>:</p>
+  <div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>S</mi><mrow><mi mathvariant="normal">б</mi><mi mathvariant="normal">о</mi><mi mathvariant="normal">к</mi></mrow></msub><mo>=</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">о</mi><mi mathvariant="normal">с</mi><mi mathvariant="normal">н</mi></mrow></msub><mi>H</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>S</mi><mrow><mi mathvariant="normal">п</mi><mi mathvariant="normal">о</mi><mi mathvariant="normal">л</mi><mi mathvariant="normal">н</mi></mrow></msub><mo>=</mo><msub><mi>S</mi><mrow><mi mathvariant="normal">б</mi><mi mathvariant="normal">о</mi><mi mathvariant="normal">к</mi></mrow></msub><mo>+</mo><mn>2</mn><msub><mi>S</mi><mrow><mi mathvariant="normal">о</mi><mi mathvariant="normal">с</mi><mi mathvariant="normal">н</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>V</mi><mo>=</mo><msub><mi>S</mi><mrow><mi mathvariant="normal">о</mi><mi mathvariant="normal">с</mi><mi mathvariant="normal">н</mi></mrow></msub><mi>H</mi><mi>.</mi></mrow></math></div>
+  <p>Полная поверхность включает боковые грани и оба основания. У прямой призмы боковое ребро равно высоте.</p>
+  <div class="examples">
+    <div>
+      <h3>Основание — прямоугольный треугольник</h3>
+      <p>Катеты <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><msqrt><mn>3</mn></msqrt></mrow></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn><msqrt><mn>3</mn></msqrt></mrow></math>. Высота призмы равна гипотенузе <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>5</mn><msqrt><mn>3</mn></msqrt></mrow></math>. Площадь основания 18, его периметр <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>12</mn><msqrt><mn>3</mn></msqrt></mrow></math>.</p>
+      <div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>S</mi><mrow><mi mathvariant="normal">б</mi><mi mathvariant="normal">о</mi><mi mathvariant="normal">к</mi></mrow></msub><mo>=</mo><mn>12</mn><msqrt><mn>3</mn></msqrt><mo>⋅</mo><mn>5</mn><msqrt><mn>3</mn></msqrt><mo>=</mo><mn>180</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>S</mi><mrow><mi mathvariant="normal">п</mi><mi mathvariant="normal">о</mi><mi mathvariant="normal">л</mi><mi mathvariant="normal">н</mi></mrow></msub><mo>=</mo><mn>180</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>18</mn><mo>=</mo><mn>216</mn><mi>.</mi></mrow></math></div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 310 215" role="img" aria-labelledby="triangle-caption">
+        <path class="diagram" d="M75 26V167H190Z M75 148h19v19"/>
+        <text x="192" y="185">A</text><text x="53" y="185">B</text><text x="58" y="22">C</text>
+        <text x="108" y="194">3√3</text><text x="24" y="102">4√3</text><text x="148" y="93">5√3</text>
+      </svg>
+      <figcaption id="triangle-caption">Основание призмы. Гипотенуза AC задаёт высоту призмы.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="volumes">
+  <h2>Отношения объёмов тел</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Тело</th><th scope="col">Объём</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Призма</th><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>S</mi><mrow><mi mathvariant="normal">о</mi><mi mathvariant="normal">с</mi><mi mathvariant="normal">н</mi></mrow></msub><mi>H</mi></mrow></math></td></tr>
+        <tr><th scope="row">Пирамида</th><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac><msub><mi>S</mi><mrow><mi mathvariant="normal">о</mi><mi mathvariant="normal">с</mi><mi mathvariant="normal">н</mi></mrow></msub><mi>H</mi></mrow></math></td></tr>
+        <tr><th scope="row">Цилиндр</th><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mi>H</mi></mrow></math></td></tr>
+        <tr><th scope="row">Конус</th><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mi>H</mi></mrow></math></td></tr>
+        <tr><th scope="row">Шар</th><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup></mrow></math></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Шар в цилиндре</h3>
+  <p>Радиусы равны, высота цилиндра равна <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>r</mi></mrow></math>. Отношение объёмов шара и цилиндра равно <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>2</mn><mn>3</mn></mfrac></math>. При объёме цилиндра 180 объём шара равен 120.</p>
+  <h3>Конус в шаре</h3>
+  <p>Основание — большой круг шара. Вершина находится на сфере на перпендикуляре через центр большого круга. Тогда <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>H</mi><mo>=</mo><mi>r</mi></mrow></math>, отношение объёмов конуса и шара равно <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mn>4</mn></mfrac></math>. При объёме шара 180 конус имеет объём 45.</p>
+  <p class="note">Сначала выразите объёмы через общие размеры и сократите отношение. Если известен объём исходного тела и нужна оставшаяся часть, вычтите объём отсечённого тела.</p>
+</section>
+<section id="section">
+  <h2>Сечение призмы и оставшаяся часть</h2>
+  <div class="examples">
+    <div>
+      <p>В призме <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>B</mi><mi>C</mi><msub><mi>A</mi><mn>1</mn></msub><msub><mi>B</mi><mn>1</mn></msub><msub><mi>C</mi><mn>1</mn></msub></mrow></math> плоскость через сторону <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>B</mi></mrow></math> и вершину <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>C</mi><mn>1</mn></msub></math> отсекает пирамиду <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mn>1</mn></msub><mi>A</mi><mi>B</mi><mi>C</mi></mrow></math>. У неё те же площадь основания и высота, что у исходной призмы.</p>
+      <div class="formula" id="section-volume"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><msub><mi>V</mi><mrow><mi mathvariant="normal">п</mi><mi mathvariant="normal">и</mi><mi mathvariant="normal">р</mi></mrow></msub><msub><mi>V</mi><mrow><mi mathvariant="normal">п</mi><mi mathvariant="normal">р</mi></mrow></msub></mfrac><mo>=</mo><mfrac><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac><mi>S</mi><mi>H</mi></mrow><mrow><mi>S</mi><mi>H</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>V</mi><mrow><mi mathvariant="normal">о</mi><mi mathvariant="normal">с</mi><mi mathvariant="normal">т</mi></mrow></msub><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><msub><mi>V</mi><mrow><mi mathvariant="normal">п</mi><mi mathvariant="normal">р</mi></mrow></msub><mi>.</mi></mrow></math></div>
+      <p>При объёме призмы 420 отсечённая часть имеет объём 140, оставшаяся — 280.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 310 220" role="img" aria-labelledby="section-caption">
+        <path class="cut" d="M28 178H238L110 42Z"/>
+        <path class="diagram" d="M28 178V65H238V178H28 M28 65L110 42L238 65"/>
+        <path class="diagram hidden-edge" d="M28 178L110 155L238 178 M110 155V42"/>
+        <path class="highlight" d="M28 178L110 42L238 178"/>
+        <text x="13" y="198">A</text><text x="243" y="194">B</text><text x="104" y="151">C</text>
+        <text x="9" y="60">A₁</text><text x="241" y="58">B₁</text><text x="105" y="31">C₁</text>
+      </svg>
+      <figcaption id="section-caption">Треугольное сечение ABC₁. Скрытые рёбра показаны штрихами.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="practice">
+  <h2>Десять задач для тренировки</h2>
+  <p>В вероятностных задачах кубик правильный и броски независимы. В задачах на движение время измеряется в секундах, координата — в метрах.</p>
+  <ol class="practice">
+    <li>Вычислите <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>3</mn><mn>5</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></math>.<details id="practice-1"><summary>Показать ответ</summary><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>27</mn><mn>125</mn></mfrac></math>.</p></details></li>
+    <li>Упростите <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mo>log</mo><mn>9</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></math>. Укажите ОДЗ.<details><summary>Показать ответ</summary><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mo>log</mo><mn>3</mn></msub><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">|</mo></mrow><msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>≠</mo><mn>2</mn></mrow></math>.</p></details></li>
+    <li>Точка движется по закону <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mn>3</mn></msup><mo>−</mo><mn>4</mn><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>7</mn><mi>t</mi><mo>+</mo><mn>2</mn></mrow></math>. Найдите проекцию скорости в момент <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow></math>.<details><summary>Показать ответ</summary><p>3 м/с.</p></details></li>
+    <li>Точка движется по закону <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>t</mi><mn>3</mn></msup><mo>−</mo><mn>6</mn><mi>t</mi><mo>+</mo><mn>4</mn></mrow></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>. В какой момент проекция скорости равна 48 м/с?<details><summary>Показать ответ</summary><p>3 с.</p></details></li>
+    <li>Шар вписан в цилиндр объёмом 270. Найдите объём шара.<details><summary>Показать ответ</summary><p>180.</p></details></li>
+    <li>Основание прямой призмы — прямоугольный треугольник с катетами 6 и 8. Высота призмы равна гипотенузе основания. Найдите площадь полной поверхности.<details><summary>Показать ответ</summary><p>288.</p></details></li>
+    <li>Объём шара равен 256. Основанием конуса служит большой круг этого шара, вершина конуса лежит на сфере на перпендикуляре к плоскости круга через его центр. Найдите объём конуса.<details><summary>Показать ответ</summary><p>64.</p></details></li>
+    <li>Объём треугольной призмы <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>B</mi><mi>C</mi><msub><mi>A</mi><mn>1</mn></msub><msub><mi>B</mi><mn>1</mn></msub><msub><mi>C</mi><mn>1</mn></msub></mrow></math> равен 510. Плоскость <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>B</mi><msub><mi>C</mi><mn>1</mn></msub></mrow></math> отсекает пирамиду <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mn>1</mn></msub><mi>A</mi><mi>B</mi><mi>C</mi></mrow></math>. Найдите объём оставшейся части призмы.<details><summary>Показать ответ</summary><p>340.</p></details></li>
+    <li>Кубик бросают три раза. Найдите вероятность того, что сумма очков после третьего броска равна пяти.<details><summary>Показать ответ</summary><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mn>36</mn></mfrac></math>.</p></details></li>
+    <li>Кубик бросают десять раз. Известно, что в некоторый момент накопленная сумма очков стала равна пяти. Найдите вероятность того, что к этому моменту было сделано ровно три броска.<details id="practice-10"><summary>Показать ответ</summary><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>216</mn><mn>2401</mn></mfrac></math>.</p></details> <a href="09.12.26-lab.html#sum-five">Проверить перебор в лаборатории</a></li>
+  </ol>
+</section>
+<section id="review">
+  <h2>Три прохода самопроверки</h2>
+  <ol class="checklist">
+    <li><label><input type="checkbox"> <span><strong>Знаки.</strong> Сверьте знаки производной, сложение площадей и вычитание объёмов.</span></label></li>
+    <li><label><input type="checkbox"> <span><strong>Скобки.</strong> Проверьте границы аргумента, степени, числителя и знаменателя.</span></label></li>
+    <li><label><input type="checkbox"> <span><strong>Вычисления.</strong> Проверьте подстановку, сокращение дробей и вычисление корней.</span></label></li>
+  </ol>
+  <form id="quick-check" class="quick-check">
+    <label for="quick-choice">Что учитывает знаменатель в формуле условной вероятности?</label>
+    <select id="quick-choice" required>
+      <option value="">Выберите ответ</option>
+      <option value="joint">Только исходы, в которых происходят оба события</option>
+      <option value="condition">Все исходы, удовлетворяющие известному условию</option>
+    </select>
+    <button id="submit-quick" type="submit">Проверить</button>
+    <p><output id="quick-result" aria-live="polite"></output></p>
+  </form>
+</section>
+<section id="poster">
+  <h2>Постер занятия</h2>
+  <figure>
+    <a href="../images/09.12.26.png"><img src="../images/09.12.26.png" alt="Постер по условной вероятности, производной, логарифмам и стереометрии" width="1536" height="1024" loading="lazy"></a>
+  </figure>
+</section>
+</main>
+<footer>09.12.2026 · Лёвин Артём Александрович эксклюзивно для Николь Саркисьянц</footer>
+</div>
+<script>
+(() => {
+  const themeToggle = document.getElementById('theme');
+  const themeKey = 'nikol-dashboard-theme-v1';
+
+  function applyTheme(theme) {
+    const dark = theme === 'dark';
+    document.documentElement.dataset.theme = theme;
+    themeToggle.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+    themeToggle.setAttribute('aria-pressed', String(dark));
+  }
+
+  try {
+    applyTheme(localStorage.getItem(themeKey) === 'dark' ? 'dark' : 'light');
+  } catch {
+    applyTheme('light');
+  }
+  themeToggle.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+    try { localStorage.setItem(themeKey, theme); } catch {}
+  });
+
+  const quiz = document.getElementById('quick-check');
+  const choice = document.getElementById('quick-choice');
+  const feedback = document.getElementById('quick-result');
+  quiz.addEventListener('submit', event => {
+    event.preventDefault();
+    feedback.textContent = choice.value === 'condition'
+      ? 'Верно. Знаменатель равен P(B).'
+      : 'Совместное событие учитывается в числителе. Вспомните, что известно заранее.';
+  });
+  choice.addEventListener('change', () => { feedback.textContent = ''; });
+})();
+</script>
+</body>
+</html>
