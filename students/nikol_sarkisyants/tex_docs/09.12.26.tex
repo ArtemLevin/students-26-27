@@ -1,0 +1,388 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=20mm,top=23mm,bottom=20mm,headheight=25pt]{geometry}
+\usepackage{microtype,booktabs,tabularx,enumitem,fancyhdr,setspace,xcolor,tikz,tkz-euclide}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=6pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Повторение задач ЕГЭ}
+\fancyhead[R]{\small Николь Саркисьянц}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height\headrulewidth\hfill}}
+\newcounter{topic}
+\newcommand{\topic}[1]{\refstepcounter{topic}\par\vspace{4pt}{\Large\color{darkaccent}\thetopic.\ #1}\par\vspace{6pt}{\color{accent}\hrule height .4pt}\vspace{7pt}}
+\newcommand{\subtopic}[1]{\par\medskip{\color{darkaccent}\bfseries #1}\par\smallskip}
+\newcommand{\key}[1]{\textcolor{darkaccent}{\textbf{#1}}}
+\tikzset{flowstart/.style={ellipse,draw=accent,minimum width=36mm,minimum height=9mm,align=center},flowstep/.style={rounded corners=2pt,draw=accent,text width=112mm,minimum height=13mm,inner sep=5pt,align=center},flowarrow/.style={-{Stealth[length=2.7mm]},draw=darkaccent,semithick}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{28mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{13mm}
+{\huge Чек-лист\par}
+\vspace{8mm}
+{\LARGE\color{accent} Условная вероятность, производная,\\ логарифмы и стереометрия\par}
+\vspace{13mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\large Николь Саркисьянц\par}
+\vspace{9mm}
+{\large 9 декабря 2026 г.\par}
+\vspace{15mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Николь Саркисьянц\par}
+\vspace{15mm}
+\begin{tikzpicture}
+\draw[accent,line width=.65pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\end{tikzpicture}
+\vspace{7mm}
+\end{titlepage}
+\setcounter{page}{1}
+\topic{Условная вероятность}
+Если известно, что событие $B$ произошло, вероятность события $A$ вычисляют по формуле
+\[
+ P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(B)>0.
+\]
+В числителе учитываются исходы, удовлетворяющие обоим условиям; в знаменателе --- все исходы, удовлетворяющие известному условию $B$.
+
+\subtopic{Два правила для последовательных бросков}
+При броске правильного кубика вероятность каждого конкретного числа равна $1/6$. Броски независимы, поэтому вероятность конкретной последовательности из $k$ бросков равна $(1/6)^k$. Вероятности различных несовместных последовательностей складываются.
+
+\subtopic{Пример. Накопленная сумма равна четырём}
+Правильный кубик бросают десять раз. Известно, что в некоторый момент накопленная сумма очков стала равна $4$. Найдём вероятность того, что это случилось ровно после двух бросков.
+
+Обозначим через $B$ достижение суммы $4$, через $A$ --- достижение этой суммы после второго броска. Поскольку очки при каждом броске положительны, сумма строго растёт; достичь $4$ можно только один раз, за один, два, три или четыре броска. Последующие броски произвольны.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}c X c c@{}}
+\toprule
+Броски & Последовательности & Число & Вероятность\\
+\midrule
+1 & $(4)$ & 1 & $1/6$\\
+2 & $(1,3),\ (2,2),\ (3,1)$ & 3 & $3/36$\\
+3 & $(1,1,2),\ (1,2,1),\ (2,1,1)$ & 3 & $3/216$\\
+4 & $(1,1,1,1)$ & 1 & $1/1296$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\[
+ P(B)=\frac16+\frac3{36}+\frac3{216}+\frac1{1296}=\frac{343}{1296}.
+\]
+Так как $A\subset B$, имеем $P(A\cap B)=P(A)=3/36$. Тогда
+\[
+ P(A\mid B)=\frac{3/36}{343/1296}=\frac{108}{343}.
+\]
+\key{Проверьте:} запись $(1,1,2)$ имеет вероятность $1/216$, как и $(2,1,1)$; число на грани кубика не является числителем вероятности его выпадения.
+\clearpage
+\begin{center}
+{\Large\color{darkaccent} Алгоритм: условная вероятность\\при накоплении суммы\par}
+\vspace{12mm}
+\begin{tikzpicture}[node distance=9mm]
+\node[flowstart] (start) {Начало};
+\node[flowstep,below=of start] (event) {Выделите условие $B$: сумма очков достигла заданного значения. Определите событие $A$.};
+\node[flowstep,below=of event] (list) {Переберите допустимые длины последовательностей и все упорядоченные варианты для каждой длины.};
+\node[flowstep,below=of list] (mult) {Для каждого варианта перемножьте вероятности отдельных независимых бросков: $(1/6)^k$.};
+\node[flowstep,below=of mult] (sum) {Сложите вероятности всех несовместных вариантов события $B$. Отдельно сложите варианты, удовлетворяющие и $A$, и $B$.};
+\node[flowstep,below=of sum] (divide) {Вычислите $P(A\mid B)=P(A\cap B)/P(B)$ при $P(B)>0$.};
+\node[flowstep,below=of divide] (check) {Сократите дробь. Проверьте полноту перебора и условие $0\le P(A\mid B)\le1$.};
+\node[flowstart,below=of check] (end) {Ответ};
+\foreach \a/\b in {start/event,event/list,list/mult,mult/sum,sum/divide,divide/check,check/end}{\draw[flowarrow] (\a)--(\b);}
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{Производная в задачах на движение}
+Если координата движущейся точки задана функцией $x(t)$, её проекция скорости и проекция ускорения равны
+\[
+ v(t)=x'(t),\qquad a(t)=v'(t)=x''(t).
+\]
+При движении вдоль прямой модуль скорости равен $|v(t)|$. В школьных задачах с формулировкой «скорость равна $v$» уточняйте, имеется ли в виду проекция скорости или её модуль. Если $x$ измеряется в метрах, а $t$ --- в секундах, то единицы измерения: м/с и м/с$^2$ соответственно.
+
+\subtopic{Необходимые правила дифференцирования}
+\[
+ (C)'=0,\qquad (t^n)'=nt^{n-1},\qquad
+ (kf)'=kf',\qquad (f\pm g)'=f'\pm g'.
+\]
+Для приведённых ниже многочленов $n$ --- натуральное число, $k$ и $C$ --- постоянные.
+
+\subtopic{Пример 1. Найти скорость в заданный момент}
+Пусть $x(t)=-\frac14t^3+7t^2-2t+5$. Найдём проекцию скорости при $t=4$.
+\[
+ v(t)=-\frac34t^2+14t-2,\qquad
+ v(4)=-12+56-2=42\ \text{м/с}.
+\]
+Если требуется ускорение, дифференцируем ещё раз:
+\[
+ a(t)=-\frac32t+14,\qquad a(4)=8\ \text{м/с}^2.
+\]
+\subtopic{Пример 2. Найти момент времени по скорости}
+Пусть $x(t)=t^3-3t+1$, $t\ge0$, а проекция скорости равна $9$ м/с. Тогда
+\[
+ v(t)=3t^2-3,\qquad 3t^2-3=9,\qquad t^2=4.
+\]
+Корни уравнения: $t=-2$ и $t=2$. По условию $t\ge0$, поэтому подходит $t=2$ с. Если допустимых корней несколько, учитывайте формулировку задачи. Нулевой момент допустим, когда он входит в заданный промежуток.
+
+\key{Выбор действия:} задано время --- подставьте его в производную; задана скорость --- составьте уравнение для $t$. Для заданного модуля скорости решите $|x'(t)|=v_0$.
+\clearpage
+\topic{Степени логарифмов и преобразования}
+Различайте степень аргумента, степень основания и степень значения логарифма. Для $a>0$, $a\ne1$, $u>0$ и $m\ne0$ справедливы
+\[
+ \log_a(u^n)=n\log_a u,\qquad
+ \log_{a^m}u=\frac1m\log_a u.
+\]
+Если $u$ может быть отрицательным, квадрат аргумента требует отдельного внимания:
+\[
+ \log_a(u^2)=2\log_a|u|,\qquad u\ne0.
+\]
+Аналогично при $u\ne0$, $|u|\ne1$, $b>0$:
+\[
+ \log_{u^2}b=\frac12\log_{|u|}b.
+\]
+
+\subtopic{Пример. Квадрат логарифма и переход к основанию 2}
+Упростим выражение
+\[
+ \bigl(\log_4((x+6)^2)\bigr)^2,\qquad x\ne-6.
+\]
+Сначала преобразуем один логарифм, учитывая $4=2^2$:
+\[
+ \log_4((x+6)^2)
+ =2\log_4|x+6|=2\cdot\frac12\log_2|x+6|.
+\]
+Затем возводим результат в квадрат:
+\[
+ \bigl(\log_4((x+6)^2)\bigr)^2
+ =\bigl(\log_2|x+6|\bigr)^2.
+\]
+В общем случае $\bigl(c\log_a u\bigr)^n=c^n(\log_a u)^n$ для натурального $n$. Внешняя степень применяется ко всему значению логарифма.
+
+\subtopic{Степень дроби}
+\[
+ \left(\frac ab\right)^n=\frac{a^n}{b^n},\qquad b\ne0,\quad n\in\mathbb N.
+\]
+Например, $\left(\frac23\right)^2=\frac49$. Степень применяется и к числителю, и к знаменателю.
+
+\key{Проверьте:} $\log_2(3^2)=2\log_2 3$, тогда как $(\log_2 3)^2$ означает произведение двух одинаковых логарифмов. Эти выражения в общем случае различны.
+\clearpage
+\topic{Площадь поверхности прямой призмы}
+Для прямой призмы с площадью основания $S_{\text{осн}}$, периметром основания $P_{\text{осн}}$ и высотой $H$:
+\[
+ S_{\text{бок}}=P_{\text{осн}}H,\qquad
+ S_{\text{полн}}=S_{\text{бок}}+2S_{\text{осн}},\qquad
+ V=S_{\text{осн}}H.
+\]
+Полная поверхность включает боковые грани и оба основания. У прямой призмы боковое ребро равно высоте. Для наклонной призмы формула $S_{\text{бок}}=P_{\text{осн}}H$ в общем случае неприменима.
+
+\subtopic{Пример. Треугольная призма}
+В основании прямой призмы лежит прямоугольный треугольник $ABC$ с катетами $AB=3\sqrt3$, $BC=4\sqrt3$. Высота призмы равна гипотенузе $AC$. Найдём площадь полной поверхности.
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){B}\tkzDefPoint(3,0){A}\tkzDefPoint(0,4){C}
+\tkzDrawPolygon[thick,color=accent](A,B,C)
+\tkzMarkRightAngle[size=.3](A,B,C)
+\tkzLabelPoints[right](A)\tkzLabelPoints[below left](B)\tkzLabelPoints[above](C)
+\path (A)--(B) node[midway,below] {$3\sqrt3$};
+\path (B)--(C) node[midway,left] {$4\sqrt3$};
+\path (C)--(A) node[midway,above right] {$5\sqrt3$};
+\end{tikzpicture}
+\end{center}
+\[
+ AC=\sqrt{(3\sqrt3)^2+(4\sqrt3)^2}=\sqrt{75}=5\sqrt3.
+\]
+\[
+ S_{\text{осн}}=\frac12\cdot3\sqrt3\cdot4\sqrt3=18,
+ \qquad P_{\text{осн}}=12\sqrt3.
+\]
+Из условия $H=AC=5\sqrt3$, поэтому
+\[
+ S_{\text{бок}}=12\sqrt3\cdot5\sqrt3=180,
+ \qquad S_{\text{полн}}=180+2\cdot18=216.
+\]
+\key{Проверьте:} если гипотенуза одновременно является высотой, достаточно вычислить её один раз. В формуле полной площади между боковой поверхностью и удвоенной площадью основания стоит знак плюс.
+\clearpage
+\topic{Отношения объёмов тел}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Тело & Формула объёма\\
+\midrule
+Призма & $V=S_{\text{осн}}H$\\
+Пирамида & $V=\frac13S_{\text{осн}}H$\\
+Цилиндр & $V=\pi r^2H$\\
+Конус & $V=\frac13\pi r^2H$\\
+Шар & $V=\frac43\pi r^3$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\subtopic{Шар, вписанный в цилиндр}
+Радиус основания цилиндра равен радиусу шара $r$, высота цилиндра равна диаметру $2r$. При $r>0$:
+\[
+ \frac{V_{\text{шара}}}{V_{\text{цилиндра}}}
+ =\frac{\frac43\pi r^3}{\pi r^2\cdot2r}=\frac23.
+\]
+Если объём цилиндра равен $180$, объём шара равен $\frac23\cdot180=120$.
+
+\subtopic{Конус и шар с общим радиусом основания}
+Рассмотрим конус, основание которого --- большой круг шара радиуса $r$, а вершина находится на сфере на перпендикуляре к плоскости этого круга, проведённом через центр шара. Тогда радиус основания конуса и его высота равны $r$.
+\[
+ \frac{V_{\text{конуса}}}{V_{\text{шара}}}
+ =\frac{\frac13\pi r^2\cdot r}{\frac43\pi r^3}=\frac14.
+\]
+Если объём шара равен $180$, объём конуса равен $45$.
+
+\key{Важное условие:} отношение $1/4$ справедливо именно для описанной конфигурации, где $H=r$. При другой высоте конуса отношение требуется вычислить заново.
+
+\key{Главный приём:} прежде чем искать неизвестный радиус или высоту, выразите объёмы через общие величины и разделите нужный объём на известный.
+\clearpage
+\topic{Сечение призмы и объём оставшейся части}
+Рассмотрим треугольную призму $ABCA_1B_1C_1$. Плоскость проходит через сторону $AB$ нижнего основания и противоположную вершину $C_1$ верхнего основания. Она отсекает пирамиду $C_1ABC$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(0,0){A}\tkzDefPoint(5,0){B}\tkzDefPoint(1.7,1.3){C}
+\tkzDefPoint(0,3){A1}\tkzDefPoint(5,3){B1}\tkzDefPoint(1.7,4.3){C1}
+\fill[accent!11] (A)--(B)--(C1)--cycle;
+\tkzDrawSegments[thick](A,B A,A1 B,B1 A1,B1 A1,C1 B1,C1)
+\tkzDrawSegments[dashed,color=gray](A,C B,C C,C1)
+\tkzDrawSegments[thick,color=accent](A,C1 B,C1)
+\tkzLabelPoint[below left](A){$A$}\tkzLabelPoint[below right](B){$B$}\tkzLabelPoint[below right](C){$C$}
+\tkzLabelPoint[left](A1){$A_1$}\tkzLabelPoint[right](B1){$B_1$}\tkzLabelPoint[above](C1){$C_1$}
+\end{tikzpicture}
+
+{\small Сечение $ABC_1$ выделено цветом; скрытые рёбра показаны штрихами.}
+\end{center}
+Площадь основания отсечённой пирамиды совпадает с площадью основания призмы. Высота пирамиды равна расстоянию между плоскостями оснований призмы. Обозначим общие величины через $S$ и $H$.
+\[
+ V_{\text{призмы}}=SH,\qquad V_{\text{пирамиды}}=\frac13SH.
+\]
+Следовательно,
+\[
+ \frac{V_{\text{пирамиды}}}{V_{\text{призмы}}}=\frac13,
+ \qquad V_{\text{ост}}=\frac23V_{\text{призмы}}.
+\]
+Если объём призмы равен $420$, то объём отсечённой пирамиды равен $140$, а оставшейся части --- $420-140=280$.
+
+\key{Проверьте:} какую часть требуется найти? Объём отсечённой пирамиды и объём оставшегося тела различаются. Для отношения $1/3$ необходимо совпадение площадей оснований и высот.
+\clearpage
+\begin{center}
+{\Large\color{darkaccent} Алгоритм: решение задач\\через отношение объёмов\par}
+\vspace{12mm}
+\begin{tikzpicture}[node distance=10mm]
+\node[flowstart] (start) {Начало};
+\node[flowstep,below=of start] (identify) {Определите известный объём и искомое тело. Для остатка сначала найдите объём отсечённой части.};
+\node[flowstep,below=of identify] (form) {Запишите формулы обоих объёмов и обозначьте радиусы, высоты и площади оснований.};
+\node[flowstep,below=of form] (rel) {Установите геометрические связи из условия. Выразите величины через общие параметры.};
+\node[flowstep,below=of rel] (frac) {Составьте отношение вычисляемого объёма к известному: $V_{\text{иск}}/V_{\text{изв}}$. Сократите общие ненулевые множители.};
+\node[flowstep,below=of frac] (calc) {Умножьте известный объём на полученное отношение. Если параметры остались, используйте дополнительные данные условия.};
+\node[flowstep,below=of calc] (rem) {Если требуется оставшаяся часть, вычтите объём отсечённого тела из объёма исходного.};
+\node[flowstart,below=of rem] (end) {Ответ};
+\foreach \a/\b in {start/identify,identify/form,form/rel,rel/frac,frac/calc,calc/rem,rem/end}{\draw[flowarrow] (\a)--(\b);}
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{Самопроверка: три отдельных прогона}
+После получения ответа просмотрите решение от первой строки до последней три раза. При каждом проходе сосредоточьтесь на одном типе ошибок.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Проход & Что проверить\\
+\midrule
+1. Знаки & Плюсы и минусы при преобразованиях, знак производной, сложение площадей, вычитание объёмов.\\
+2. Скобки & Степень всего выражения, границы аргумента логарифма, числителя и знаменателя.\\
+3. Вычисления & Умножение, деление, сокращение дробей, вычисление корней и подстановка значений.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\subtopic{Рабочая таблица для черновика}
+Поставьте отметку в каждой клетке после соответствующей проверки строки решения. При исправлении ошибки пересчитайте все зависимые строки и повторите проверку.
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}c c c c@{}}
+\toprule
+Строка & Знаки & Скобки & Вычисления\\
+\midrule
+1 & $\square$ & $\square$ & $\square$\\
+2 & $\square$ & $\square$ & $\square$\\
+3 & $\square$ & $\square$ & $\square$\\
+4 & $\square$ & $\square$ & $\square$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subtopic{Контроль ключевых условий}
+\begin{itemize}
+\item Условная вероятность: перебраны все варианты известного события; числитель учитывает только подходящие варианты.
+\item Производная: выяснено, что требуется --- координата, скорость, ускорение или время; проверена допустимость времени.
+\item Логарифмы: аргумент положителен, основание положительно и отлично от единицы, внешний показатель сохранён.
+\item Стереометрия: установлены реальные связи между высотами, радиусами и основаниями; правильно выбрана часть тела.
+\end{itemize}
+\clearpage
+{\Large\color{darkaccent} Тренировочный блок\par}
+\vspace{4pt}{\color{accent}\hrule height .4pt}\vspace{6pt}
+Выполните задания последовательно. В вероятностных задачах кубик правильный, броски независимы. В задачах на движение $t$ измеряется в секундах, координата --- в метрах.
+\begin{enumerate}
+\item Вычислите $\displaystyle\left(\frac35\right)^3$.
+\item Упростите $\bigl(\log_9((x-2)^2)\bigr)^2$. Укажите ОДЗ.
+\item Точка движется по закону $x(t)=t^3-4t^2+7t+2$. Найдите проекцию скорости в момент $t=2$.
+\item Точка движется по закону $x(t)=2t^3-6t+4$, $t\ge0$. В какой момент проекция скорости равна $48$ м/с?
+\item Шар вписан в цилиндр объёмом $270$. Найдите объём шара.
+\item Основание прямой призмы --- прямоугольный треугольник с катетами $6$ и $8$. Высота призмы равна гипотенузе основания. Найдите площадь полной поверхности.
+\item Объём шара равен $256$. Основанием конуса служит большой круг этого шара, вершина конуса лежит на сфере на перпендикуляре к плоскости круга через его центр. Найдите объём конуса.
+\item Объём треугольной призмы $ABCA_1B_1C_1$ равен $510$. Плоскость $ABC_1$ отсекает пирамиду $C_1ABC$. Найдите объём оставшейся части призмы.
+\item Кубик бросают три раза. Найдите вероятность того, что сумма очков после третьего броска равна $5$.
+\item Кубик бросают десять раз. Известно, что в некоторый момент накопленная сумма очков стала равна $5$. Найдите вероятность того, что к этому моменту было сделано ровно три броска.
+\end{enumerate}
+\clearpage
+{\Large\color{darkaccent} Ответы\par}
+\vspace{4pt}{\color{accent}\hrule height .4pt}\vspace{9pt}
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{.9\linewidth}{@{}c X@{}}
+\toprule
+№ & Ответ\\
+\midrule
+1 & $\dfrac{27}{125}$\\[3pt]
+2 & $\bigl(\log_3|x-2|\bigr)^2$, $x\ne2$\\
+3 & $3$ м/с\\
+4 & $3$ с\\
+5 & $180$\\
+6 & $288$\\
+7 & $64$\\
+8 & $340$\\
+9 & $\dfrac1{36}$\\[3pt]
+10 & $\dfrac{216}{2401}$\\[3pt]
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{12mm}
+{\large\color{darkaccent} Итоговая памятка\par}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth} X@{}}
+\toprule
+Сигнал в задаче & Полезное действие\\
+\midrule
+«Известно, что...» & Выделите условное событие и составьте отношение вероятностей.\\
+Скорость или ускорение & Используйте первую или вторую производную координаты.\\
+Степени логарифма & Уточните границы степени, проверьте ОДЗ.\\
+Связанные объёмы & Запишите отношение формул с общими параметрами.\\
+Получен ответ & Проведите три отдельных прогона самопроверки.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{document}
