@@ -7,14 +7,16 @@ import {audit,changedPaths} from './mathml-css-guard.mjs';
 import {mathmlBrowserPlan} from './mathml-browser-plan.mjs';
 
 const root=process.cwd();
+const student=process.env.MATHML_STUDENT||'';
 const playwright=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const changed=changedPaths(root,process.env.MATHML_BASE_SHA);
-const {mathPages}=audit(root);
+const {mathPages}=audit(root,student);
 const shard=Number(process.env.MATHML_SHARD||0),total=Number(process.env.MATHML_SHARDS||1);
 const {full,shards}=mathmlBrowserPlan({
-  root,changed,mathPages,forceFull:process.argv.includes('--all'),shardCount:total
+  root,changed,mathPages,forceFull:Boolean(student)||process.argv.includes('--all'),shardCount:total
 });
 const files=shards[shard]??[];
+if(student)assert.ok(files.every(file=>file.startsWith('students/'+student+'/')),'MathML plan left the cabinet');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2'};
 const server=http.createServer((req,res)=>{
   let target;try{target=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));}catch{res.writeHead(400).end();return;}
@@ -24,7 +26,7 @@ const server=http.createServer((req,res)=>{
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin='http://127.0.0.1:'+server.address().port;
-const report={shard,total,full,files:files.length,checks:0,mathRoots:0,findings:[],blocking:[]};
+const report={shard,total,full,student,files:files.length,checks:0,mathRoots:0,findings:[],blocking:[]};
 function inspectMath(){
   const findings=[],roots=[...document.querySelectorAll('math')];
   const structural='mrow,mi,mn,mo,mtext,mspace,mfrac,msqrt,mroot,msup,msub,msubsup,mover,munder,munderover,mpadded,mphantom,mmultiscripts,semantics';

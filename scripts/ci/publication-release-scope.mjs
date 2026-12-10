@@ -32,7 +32,7 @@ export function parseReleaseBranch(branch) {
   return { studentId, date, inputPrefix, basePrefix };
 }
 
-function allowedContractPaths(contract, date) {
+export function allowedContractPaths(contract, date) {
   if (contract.version !== 2) throw new Error('Unsupported student contract');
   const fields = [contract.planning?.state, contract.lessons?.metadataDir,
     contract.lessons?.registry, contract.competencies?.mastery, contract.practice?.config];

@@ -76,6 +76,26 @@ test('checks named shards and every observed specialized result', () => {
   assert.equal(evaluatePublicationGate(more).status, 'pending');
 });
 
+test('requires the scope and stable gates when only a cabinet browser job runs', () => {
+  const input = fixture();
+  input.jobSnapshots.set(11, snapshot(11, [
+    'MathML change scope', 'MathML CSS inventory and publication guard', 'MathML browser shard 0', 'MathML scope gate'
+  ]));
+  input.jobSnapshots.set(12,snapshot(12,['Heatmap change scope','browser (0)','parity-gate']));
+  assert.equal(evaluatePublicationGate(input).status, 'success');
+  for (const id of [11,12]) {
+    const jobs = input.jobSnapshots.get(id);
+    const gate = jobs.jobs.pop();
+    jobs.count--;
+    assert.equal(evaluatePublicationGate(input).status, 'blocked');
+    jobs.jobs.push(gate);
+    jobs.count++;
+    gate.conclusion='skipped';
+    assert.equal(evaluatePublicationGate(input).status, 'blocked');
+    gate.conclusion='success';
+  }
+});
+
 test('selects workflows using the target branch and complete changed paths', () => {
   const definitions = [
     { path: dashboard, on: { pull_request: {} } },

@@ -78,8 +78,8 @@ async function verify(root,student,{registry=null,dashboard=null}={}){
 function verifyV2Production(root,student,plan){
   const packageVerification=verifyPublishedPlan({root,plan});
   const checks=[
-    runNode(root,['design-system/test-contract.mjs']),
-    runNode(root,['shared/student-dashboard/test-index-inventory.mjs'])
+    runNode(root,['design-system/test-contract.mjs',student]),
+    runNode(root,['shared/student-dashboard/test-index-inventory.mjs',student])
   ];
   const testDir=path.join(root,'students',student,'site','tests');
   for(const name of ['student-platform-v2.test.mjs','dashboard-regression.mjs']){

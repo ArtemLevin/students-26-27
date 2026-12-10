@@ -1,0 +1,27 @@
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { loadJson, validateStudentPackage } from '../../pipeline/student/contract.mjs';
+import { loadPracticeStudentContracts } from '../../shared/practice/validate-configs.mjs';
+
+const student = process.env.CABINET_STUDENT;
+if (!/^[a-z0-9]+(?:_[a-z0-9]+)*$/.test(student ?? '')) throw new Error('Expected exactly one cabinet');
+const root = process.cwd();
+const cabinet = `students/${student}`;
+validateStudentPackage({ root, studentId: student });
+const contract = loadJson(path.join(root, cabinet, 'student-contract.json'));
+const node = (...args) => execFileSync(process.execPath, args, { stdio: 'inherit' });
+node('design-system/test-contract.mjs', student);
+node('shared/student-dashboard/test-index-inventory.mjs', student);
+if (contract.practice.config !== null) {
+  await loadPracticeStudentContracts(student, { root });
+  node('shared/practice/audit-lesson-coverage.mjs', '--student', student);
+}
+const testDir = path.join(cabinet, 'site/tests');
+if (fs.existsSync(testDir)) {
+  const tests = fs.readdirSync(testDir).filter(name => name.endsWith('.test.mjs')).sort();
+  if (tests.length) node('--test', ...tests.map(name => path.join(testDir, name)));
+  const legacyRunner = path.join(testDir, 'dashboard-regression.mjs');
+  if (fs.existsSync(legacyRunner)) node(legacyRunner);
+}
+console.log('Cabinet checked: ' + student);

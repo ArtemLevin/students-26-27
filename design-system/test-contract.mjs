@@ -3,7 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT=process.cwd();
-const STUDENTS_ROOT=path.join(ROOT,'students');
+const student=process.argv[2]||'';
+if(student)assert.match(student,/^[a-z0-9]+(?:_[a-z0-9]+)*$/,'Expected a student ID');
+const STUDENTS_ROOT=path.join(ROOT,'students',student);
 const SCHEMA_PATH=path.join(ROOT,'design-system','fingerprint.schema.json');
 const schema=JSON.parse(fs.readFileSync(SCHEMA_PATH,'utf8'));
 
