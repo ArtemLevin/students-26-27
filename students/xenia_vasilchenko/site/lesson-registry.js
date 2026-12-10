@@ -5,6 +5,115 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-10",
+  "ktpRefs": [],
+  "href": "10.12.26.html",
+  "title": "Текстовые задачи и линейные уравнения",
+  "navTitle": "Текстовые задачи и линейные уравнения",
+  "navSubtitle": "10 декабря: перевод условия в уравнение, доли и проценты, покупки, движение и связанные величины. Путь А: 10 заданий.",
+  "summary": "10 декабря: перевод условия в уравнение, доли и проценты, покупки, движение и связанные величины. Путь А: 10 заданий.",
+  "topics": [
+    "От слов к буквенным выражениям",
+    "Линейные уравнения и подобные слагаемые",
+    "Доля и целое",
+    "Цена, количество и стоимость",
+    "Скорость, время и путь",
+    "Проверка текстовой модели"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "eq_01",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_11",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_02",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_04",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_03",
+      "evidenceAnchor": "linear",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_06",
+      "evidenceAnchor": "linear",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_09",
+      "evidenceAnchor": "linear",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "frac_ops_14",
+      "evidenceAnchor": "fraction",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "frac_ops_15",
+      "evidenceAnchor": "fraction",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_18",
+      "evidenceAnchor": "fraction",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_14",
+      "evidenceAnchor": "shopping",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_10",
+      "evidenceAnchor": "shopping",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_13",
+      "evidenceAnchor": "shopping",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_13",
+      "evidenceAnchor": "motion",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_06",
+      "evidenceAnchor": "motion",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_09",
+      "evidenceAnchor": "motion",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_16",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "10.12.26.html",
+    "pdf": "../pdf_docs/10.12.26.pdf",
+    "tex": "../tex_docs/10.12.26.tex"
+  }
+},
+{
   "date": "2026-12-08",
   "ktpRefs": [],
   "href": "08.12.26.html",
