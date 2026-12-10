@@ -85,5 +85,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const plan = gitCabinetScope({ event: process.env.GITHUB_EVENT_NAME, base: process.env.CABINET_BASE_SHA,
     expectedCheckout: process.env.GITHUB_SHA, prHead: process.env.CABINET_PR_HEAD });
   console.log(JSON.stringify(plan));
-  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `student=${plan.student}\ndate=${plan.date}\n`);
+  if (process.env.GITHUB_OUTPUT) {
+    const mode = plan.student ? 'cabinet' : 'full';
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `mode=${mode}\nstudent=${plan.student}\ndate=${plan.date}\n`);
+  }
 }

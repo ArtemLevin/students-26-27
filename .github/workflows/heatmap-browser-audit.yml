@@ -16,6 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       student: ${{ steps.cabinet.outputs.student }}
+      mode: ${{ steps.cabinet.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,7 +41,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(needs.scope.outputs.student != '' && '[0]' || '[0,1,2,3]') }}
+        shard: ${{ fromJSON(needs.scope.outputs.mode == 'cabinet' && '[0]' || '[0,1,2,3]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -53,7 +54,7 @@ jobs:
       - name: Verify every canonical skill in each cabinet
         env:
           HEATMAP_SHARD: ${{ matrix.shard }}
-          HEATMAP_SHARDS: ${{ needs.scope.outputs.student != '' && '1' || '4' }}
+          HEATMAP_SHARDS: ${{ needs.scope.outputs.mode == 'cabinet' && '1' || '4' }}
           HEATMAP_STUDENT: ${{ needs.scope.outputs.student }}
           HEATMAP_SCREENSHOTS: '1'
         run: node scripts/heatmap-browser-audit.mjs
@@ -71,4 +72,12 @@ jobs:
       - env:
           SCOPE_RESULT: ${{ needs.scope.result }}
           BROWSER_RESULT: ${{ needs.browser.result }}
-        run: test "$SCOPE_RESULT:$BROWSER_RESULT" = success:success
+          SCOPE_MODE: ${{ needs.scope.outputs.mode }}
+          CABINET_STUDENT: ${{ needs.scope.outputs.student }}
+        run: |
+          test "$SCOPE_RESULT:$BROWSER_RESULT" = success:success || exit 1
+          case "$SCOPE_MODE" in
+            full) test -z "$CABINET_STUDENT" ;;
+            cabinet) test -n "$CABINET_STUDENT" ;;
+            *) exit 1 ;;
+          esac

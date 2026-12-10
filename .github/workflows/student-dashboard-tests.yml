@@ -47,6 +47,7 @@ jobs:
       heavy: ${{ steps.scope.outputs.heavy }}
       migration_recovery: ${{ steps.scope.outputs.migration_recovery }}
       student: ${{ steps.cabinet.outputs.student }}
+      mode: ${{ steps.cabinet.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,7 +62,7 @@ jobs:
           CABINET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: node scripts/ci/lesson-cabinet-scope.mjs
       - name: Verify change classifier
-        if: steps.cabinet.outputs.student == ''
+        if: steps.cabinet.outputs.mode == 'full'
         run: |
           node --check scripts/ci/student-dashboard-scope.mjs
           node --test scripts/ci/test-*.mjs
@@ -84,7 +85,7 @@ jobs:
   production-workflow:
     name: production workflow contract
     needs: scope
-    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.student == ''
+    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -103,7 +104,7 @@ jobs:
   student-contract:
     name: student platform v2 contract
     needs: scope
-    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.student == ''
+    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -199,7 +200,7 @@ jobs:
   atlas-contract:
     name: LEVIN / ATLAS contract
     needs: scope
-    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.student == ''
+    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -218,7 +219,7 @@ jobs:
   dashboard:
     name: dashboard / ${{ matrix.student }}
     needs: scope
-    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.student == ''
+    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -391,7 +392,7 @@ jobs:
   index-inventory:
     name: index inventory
     needs: scope
-    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.student == ''
+    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -410,7 +411,7 @@ jobs:
   practice:
     name: shared practice engine
     needs: scope
-    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.student == ''
+    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -429,7 +430,7 @@ jobs:
   practice-coverage:
     name: practice coverage audit
     needs: scope
-    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.student == ''
+    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -469,7 +470,7 @@ jobs:
   stage-04:
     name: post-lesson Stage 04
     needs: scope
-    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.student == ''
+    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -487,7 +488,7 @@ jobs:
   cabinet:
     name: Verify the affected student cabinet
     needs: scope
-    if: needs.scope.outputs.student != ''
+    if: needs.scope.outputs.mode == 'cabinet'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

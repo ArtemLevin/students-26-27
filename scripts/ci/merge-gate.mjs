@@ -15,18 +15,22 @@ export function evaluateMergeGate(needs) {
   const scope = needs.scope;
   const heavy = scope?.outputs?.heavy;
   const migration = scope?.outputs?.migration_recovery;
+  const mode = scope?.outputs?.mode;
   const student = scope?.outputs?.student;
   if (scope?.result !== 'success') errors.push('change scope did not succeed');
   if (!['true','false'].includes(heavy)) errors.push('invalid heavy output');
   if (!['true','false'].includes(migration)) errors.push('invalid migration_recovery output');
-  if (typeof student !== 'string' || (student && !/^[a-z0-9]+(?:_[a-z0-9]+)*$/.test(student))) errors.push('invalid student output');
   if (migration === 'true' && heavy !== 'true') errors.push('migration recovery requires heavy checks');
-  if (student && (heavy !== 'true' || migration !== 'false')) errors.push('inconsistent cabinet scope');
+  if (!['full','cabinet'].includes(mode)) errors.push('invalid scope mode');
+  const scoped = mode === 'cabinet';
+  if (scoped && (!/^[a-z0-9]+(?:_[a-z0-9]+)*$/.test(student ?? '') ||
+      heavy !== 'true' || migration !== 'false')) errors.push('inconsistent cabinet scope');
+  if (!scoped && student) errors.push('unexpected cabinet for full scope');
   const cabinet = needs.cabinet?.result;
-  if (cabinet !== (student ? 'success' : 'skipped')) errors.push('cabinet: ' + (cabinet ?? 'missing'));
+  if (cabinet !== (scoped ? 'success' : 'skipped')) errors.push('cabinet: ' + (cabinet ?? 'missing'));
   for (const id of HEAVY_JOBS) {
     const actual = needs[id]?.result;
-    const allowed = student ? ['skipped'] : heavy === 'false' ? ['success','skipped'] : ['success'];
+    const allowed = scoped ? ['skipped'] : heavy === 'false' ? ['success','skipped'] : ['success'];
     if (!allowed.includes(actual)) errors.push(id + ': ' + (actual ?? 'missing') + '; expected ' + allowed.join(' or '));
   }
   return {ok:errors.length === 0, errors};

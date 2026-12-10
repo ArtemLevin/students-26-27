@@ -25,6 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       student: ${{ steps.cabinet.outputs.student }}
+      mode: ${{ steps.cabinet.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,7 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       MATHML_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-      MATHML_SHARDS: ${{ needs.scope.outputs.student != '' && '1' || '6' }}
+      MATHML_SHARDS: ${{ needs.scope.outputs.mode == 'cabinet' && '1' || '6' }}
       MATHML_STUDENT: ${{ needs.scope.outputs.student }}
     steps:
       - uses: actions/checkout@v4
@@ -80,11 +81,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(needs.scope.outputs.student != '' && '[0]' || '[0,1,2,3,4,5]') }}
+        shard: ${{ fromJSON(needs.scope.outputs.mode == 'cabinet' && '[0]' || '[0,1,2,3,4,5]') }}
     env:
       MATHML_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
       MATHML_SHARD: ${{ matrix.shard }}
-      MATHML_SHARDS: ${{ needs.scope.outputs.student != '' && '1' || '6' }}
+      MATHML_SHARDS: ${{ needs.scope.outputs.mode == 'cabinet' && '1' || '6' }}
       MATHML_STUDENT: ${{ needs.scope.outputs.student }}
       PLAYWRIGHT_MODULE: /tmp/mathml-browser/node_modules/playwright/index.mjs
     steps:
@@ -124,4 +125,12 @@ jobs:
           SCOPE_RESULT: ${{ needs.scope.result }}
           CSS_RESULT: ${{ needs.static.result }}
           BROWSER_RESULT: ${{ needs.browser.result }}
-        run: test "$SCOPE_RESULT:$CSS_RESULT:$BROWSER_RESULT" = success:success:success
+          SCOPE_MODE: ${{ needs.scope.outputs.mode }}
+          CABINET_STUDENT: ${{ needs.scope.outputs.student }}
+        run: |
+          test "$SCOPE_RESULT:$CSS_RESULT:$BROWSER_RESULT" = success:success:success || exit 1
+          case "$SCOPE_MODE" in
+            full) test -z "$CABINET_STUDENT" ;;
+            cabinet) test -n "$CABINET_STUDENT" ;;
+            *) exit 1 ;;
+          esac
