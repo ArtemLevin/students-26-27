@@ -5,6 +5,93 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-09",
+  "ktpRefs": [],
+  "href": "09.12.26.html",
+  "title": "Условная вероятность, производная, логарифмы и стереометрия",
+  "navTitle": "Условная вероятность, производная, логарифмы и стереометрия",
+  "navSubtitle": "Условная вероятность, физический смысл производной, степени логарифмов, площади и объёмы тел. Десять задач с ответами.",
+  "summary": "Условная вероятность, физический смысл производной, степени логарифмов, площади и объёмы тел. Десять задач с ответами.",
+  "topics": [
+    "Условная вероятность",
+    "Производная в задачах на движение",
+    "Степени логарифмов",
+    "Площадь поверхности прямой призмы",
+    "Отношения объёмов и сечения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t5_conditional",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Условная вероятность при достижении суммы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_product",
+      "evidenceAnchor": "probability-paths",
+      "relation": "touched",
+      "label": "Вероятность последовательности бросков",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_physical",
+      "evidenceAnchor": "derivative",
+      "relation": "touched",
+      "label": "Проекция скорости по координате",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_second_derivative",
+      "evidenceAnchor": "acceleration-example",
+      "relation": "touched",
+      "label": "Проекция ускорения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_var",
+      "evidenceAnchor": "logarithms",
+      "relation": "touched",
+      "label": "Степень логарифма с переменной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_surface",
+      "evidenceAnchor": "prism",
+      "relation": "touched",
+      "label": "Полная поверхность прямой призмы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_combo",
+      "evidenceAnchor": "volumes",
+      "relation": "touched",
+      "label": "Отношения объёмов шара, цилиндра и конуса",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t14_prism_section",
+      "evidenceAnchor": "section",
+      "relation": "touched",
+      "label": "Треугольное сечение призмы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t14_volume",
+      "evidenceAnchor": "section-volume",
+      "relation": "touched",
+      "label": "Объём части призмы",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "09.12.26.html",
+    "pdf": "../pdf_docs/09.12.26.pdf",
+    "tex": "../tex_docs/09.12.26.tex",
+    "lab": "09.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-03",
   "ktpRefs": [],
   "href": "03.12.26.html",
