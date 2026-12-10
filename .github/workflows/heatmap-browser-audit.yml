@@ -11,13 +11,36 @@ on:
 permissions:
   contents: read
 jobs:
+  scope:
+    name: Heatmap change scope
+    runs-on: ubuntu-latest
+    outputs:
+      student: ${{ steps.cabinet.outputs.student }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            scripts/ci
+            pipeline/student
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Select a cabinet from the tested revision
+        id: cabinet
+        env:
+          CABINET_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CABINET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/lesson-cabinet-scope.mjs
+
   browser:
+    needs: scope
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: ${{ fromJSON(needs.scope.outputs.student != '' && '[0]' || '[0,1,2,3]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,7 +53,8 @@ jobs:
       - name: Verify every canonical skill in each cabinet
         env:
           HEATMAP_SHARD: ${{ matrix.shard }}
-          HEATMAP_SHARDS: '4'
+          HEATMAP_SHARDS: ${{ needs.scope.outputs.student != '' && '1' || '4' }}
+          HEATMAP_STUDENT: ${{ needs.scope.outputs.student }}
           HEATMAP_SCREENSHOTS: '1'
         run: node scripts/heatmap-browser-audit.mjs
       - uses: actions/upload-artifact@v4
@@ -42,6 +66,9 @@ jobs:
   parity-gate:
     if: always()
     runs-on: ubuntu-latest
-    needs: [browser]
+    needs: [scope, browser]
     steps:
-      - run: test "${{ needs.browser.result }}" = success
+      - env:
+          SCOPE_RESULT: ${{ needs.scope.result }}
+          BROWSER_RESULT: ${{ needs.browser.result }}
+        run: test "$SCOPE_RESULT:$BROWSER_RESULT" = success:success

@@ -114,12 +114,18 @@ export function walk(root,dir){
     return x.isFile()?[f.replaceAll('\\','/')]:[];
   });
 }
-export function audit(root=process.cwd()){
-  const files=['students','shared','design-system','pipeline/relevant_docs'].flatMap(dir=>walk(root,dir)).filter(x=>/\.(html|css)$/i.test(x)).sort();
+export function audit(root=process.cwd(),student=''){
+  const dirs=['students','shared','design-system','pipeline/relevant_docs'];
+  if(student){
+    if(!/^[a-z0-9]+(?:_[a-z0-9]+)*$/.test(student))throw new Error('Invalid MathML cabinet');
+    dirs.splice(0,dirs.length,'students/'+student);
+    if(!fs.existsSync(path.join(root,dirs[0],'site','index.html')))throw new Error('MathML cabinet is absent');
+  }
+  const files=dirs.flatMap(dir=>walk(root,dir)).filter(x=>/\.(html|css)$/i.test(x)).sort();
   const findings=[],pages=[];
   for(const f of files){
     const source=read(root,f);
-    findings.push(...(/\.css$/i.test(f)?scanCss(source,f):scanHtml(source,f)));
+    findings.push(...(/\.css$/i.test(f)?scanCss(source,f):student?scanLesson(root,f):scanHtml(source,f)));
     if(f.startsWith('students/')&&/\.html$/i.test(f)&&mathStart.test(source))pages.push(f);
   }
   return {files:files.length,students:[...new Set(files.filter(f=>f.startsWith('students/')).map(f=>f.split('/')[1]))].length,mathPages:pages,findings};
@@ -133,13 +139,13 @@ export function changedPaths(root,base,{head='HEAD',includeRenameSources=false}=
   }catch{return null;}
 }
 function main(){
-  const root=process.cwd(),result=audit(root);
+  const root=process.cwd(),student=process.env.MATHML_STUDENT||'',result=audit(root,student);
   const blocking=result.findings;
-  const summary={files:result.files,students:result.students,mathPages:result.mathPages.length,findings:result.findings,blocking};
-  const report={...result,blocking};
+  const summary={files:result.files,students:result.students,student,mathPages:result.mathPages.length,findings:result.findings,blocking};
+  const report={...result,student,blocking};
   if(process.argv.includes('--browser-plan')){
     const plan=mathmlBrowserPlan({
-      root,changed:changedPaths(root,process.env.MATHML_BASE_SHA),mathPages:result.mathPages,
+      root,changed:changedPaths(root,process.env.MATHML_BASE_SHA),mathPages:result.mathPages,forceFull:Boolean(student),
       shardCount:Number(process.env.MATHML_SHARDS||6)
     });
     const browserPlan={

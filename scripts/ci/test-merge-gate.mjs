@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {HEAVY_JOBS,evaluateMergeGate} from './merge-gate.mjs';
 
 const fixture = (heavy='true', result='success') => ({
-  scope:{result:'success', outputs:{heavy,migration_recovery:'false'}},
+  scope:{result:'success', outputs:{heavy,migration_recovery:'false',student:''}},
+  cabinet:{result:'skipped'},
   ...Object.fromEntries(HEAVY_JOBS.map(id=>[id,{result}]))
 });
 test('heavy requires every expected job to succeed',()=>{
@@ -30,7 +31,7 @@ test('scope must pass and emit valid outputs; migration cannot be light',()=>{
     const needs=fixture(); needs.scope.result=result;
     assert.equal(evaluateMergeGate(needs).ok,false);
   }
-  for (const key of ['heavy','migration_recovery']) {
+  for (const key of ['heavy','migration_recovery','student']) {
     const needs=fixture(); delete needs.scope.outputs[key];
     assert.equal(evaluateMergeGate(needs).ok,false);
   }
@@ -39,4 +40,15 @@ test('scope must pass and emit valid outputs; migration cannot be light',()=>{
   const valid=fixture(); valid.scope.outputs.migration_recovery='true';
   assert.equal(evaluateMergeGate(valid).ok,true);
   assert.equal(evaluateMergeGate(null).ok,false);
+});
+
+test('a scoped publication requires a successful cabinet job and explicit skips for global jobs',()=>{
+  const needs=fixture('true','skipped');
+  needs.scope.outputs.student='nikol_sarkisyants';
+  needs.cabinet.result='success';
+  assert.equal(evaluateMergeGate(needs).ok,true);
+  for (const result of ['skipped','failure','cancelled',undefined]) {
+    assert.equal(evaluateMergeGate({...needs,cabinet:{result}}).ok,false);
+  }
+  assert.equal(evaluateMergeGate({...needs,dashboard:{result:'success'}}).ok,false);
 });

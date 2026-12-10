@@ -10,7 +10,9 @@ function walk(dir){
 }
 
 const root=process.cwd();
-const indexes=walk(path.join(root,'students')).filter(file=>path.basename(file)==='index.html').map(file=>path.relative(root,file).replaceAll('\\','/')).sort();
+const student=process.argv[2]||'';
+if(student)assert.match(student,/^[a-z0-9]+(?:_[a-z0-9]+)*$/,'Expected a student ID');
+const indexes=walk(path.join(root,'students',student)).filter(file=>path.basename(file)==='index.html').map(file=>path.relative(root,file).replaceAll('\\','/')).sort();
 assert.ok(indexes.length>0,'No student index entry points found');
 
 const siteIndexes=indexes.filter(file=>file.endsWith('/site/index.html'));
@@ -55,8 +57,9 @@ for(const file of sharedDashboardPaths){
   }
 }
 
-const ekaterina=fs.readFileSync(path.join(root,'students/ekaterina_gnedkova/site/index.html'),'utf8');
-for(const token of [
+if(!student||student==='ekaterina_gnedkova'){
+  const ekaterina=fs.readFileSync(path.join(root,'students/ekaterina_gnedkova/site/index.html'),'utf8');
+  for(const token of [
   'class="skip"',
   'href="#content"',
   'id="radialMap"',
@@ -76,19 +79,22 @@ for(const token of [
   'competency-map-data.js',
   'competency-map.js',
   'competency-map.css'
-])assert.ok(ekaterina.includes(token),`ekaterina index: missing ${token}`);
+  ])assert.ok(ekaterina.includes(token),`ekaterina index: missing ${token}`);
+}
 
 for(const file of adapterPaths){
   const html=fs.readFileSync(path.join(root,file),'utf8');
   for(const token of ['id="practiceSection"','id="practiceRoot"','shared/practice/practice.css'])assert.ok(html.includes(token),`${file}: missing ${token}`);
 }
 
-const redirect=fs.readFileSync(path.join(root,'students/volodia_khachaturian/index.html'),'utf8');
-assert.ok(redirect.includes('url=site/index.html'));
-assert.ok(redirect.includes("'#competency-map':'#map'"));
-assert.ok(redirect.includes("'#practice':'#practiceSection'"));
-assert.ok(redirect.includes('site/index.html#practiceSection'));
-assert.ok(redirect.includes('location.replace'));
+if(!student||student==='volodia_khachaturian'){
+  const redirect=fs.readFileSync(path.join(root,'students/volodia_khachaturian/index.html'),'utf8');
+  assert.ok(redirect.includes('url=site/index.html'));
+  assert.ok(redirect.includes("'#competency-map':'#map'"));
+  assert.ok(redirect.includes("'#practice':'#practiceSection'"));
+  assert.ok(redirect.includes('site/index.html#practiceSection'));
+  assert.ok(redirect.includes('location.replace'));
+}
 
 for(const file of chemistryPaths){
   const chemistry=fs.readFileSync(path.join(root,file),'utf8');

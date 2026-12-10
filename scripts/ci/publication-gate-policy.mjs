@@ -3,6 +3,8 @@ const completed = 'completed';
 const dashboardPath = '.github/workflows/student-dashboard-tests.yml';
 const deployPath = '.github/workflows/deploy-student-static.yml';
 const fixturePath = '.github/workflows/diagnostic-artifact-fixture.yml';
+const mathmlPath = '.github/workflows/mathml-layout-regression.yml';
+const heatmapPath = '.github/workflows/heatmap-browser-audit.yml';
 
 const requiredJobs = {
   [dashboardPath]: ['change scope', 'merge gate'],
@@ -11,16 +13,26 @@ const requiredJobs = {
     'Passing check survives diagnostic upload failure', 'Failing check remains a functional failure',
     'Diagnostic artifact fixture gate'
   ],
-  '.github/workflows/mathml-layout-regression.yml': [
+  [mathmlPath]: [
     'MathML CSS inventory and publication guard',
     ...Array.from({ length: 6 }, (_, index) => `MathML browser shard ${index}`)
   ],
-  '.github/workflows/heatmap-browser-audit.yml': [
+  [heatmapPath]: [
     ...Array.from({ length: 4 }, (_, index) => `browser (${index})`), 'parity-gate'
   ],
   '.github/workflows/lesson-publication-qa.yml': ['Lesson contract and browser fixtures'],
   '.github/workflows/publication-impact-shadow.yml': ['Impact manifest (shadow)']
 };
+
+function expectedJobs(path, names) {
+  if (path === mathmlPath && (names.has('MathML change scope') || names.has('MathML scope gate'))) {
+    return ['MathML change scope', 'MathML CSS inventory and publication guard', 'MathML browser shard 0', 'MathML scope gate'];
+  }
+  if (path === heatmapPath && names.has('Heatmap change scope')) {
+    return ['Heatmap change scope', 'browser (0)', 'parity-gate'];
+  }
+  return requiredJobs[path] ?? [];
+}
 
 function expectedConclusion(path, job) {
   if (path === dashboardPath && job.conclusion === 'skipped' && !requiredJobs[dashboardPath].includes(job.name)) {
@@ -46,7 +58,7 @@ function evaluateJobs(path, run, snapshot) {
   const names = new Set(snapshot.jobs.map(job => job.name));
   const issues = [];
   if (names.size !== snapshot.jobs.length) issues.push('duplicate job names');
-  for (const name of requiredJobs[path] ?? []) {
+  for (const name of expectedJobs(path, names)) {
     if (!names.has(name)) issues.push(`missing job: ${name}`);
   }
   for (const job of snapshot.jobs) {

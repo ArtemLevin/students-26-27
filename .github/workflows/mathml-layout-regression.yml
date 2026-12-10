@@ -20,12 +20,36 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  scope:
+    name: MathML change scope
+    runs-on: ubuntu-latest
+    outputs:
+      student: ${{ steps.cabinet.outputs.student }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            scripts/ci
+            pipeline/student
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Select a cabinet from the tested revision
+        id: cabinet
+        env:
+          CABINET_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CABINET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/lesson-cabinet-scope.mjs
+
   static:
     name: MathML CSS inventory and publication guard
+    needs: scope
     runs-on: ubuntu-latest
     env:
       MATHML_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-      MATHML_SHARDS: '6'
+      MATHML_SHARDS: ${{ needs.scope.outputs.student != '' && '1' || '6' }}
+      MATHML_STUDENT: ${{ needs.scope.outputs.student }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,7 +58,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test pipeline/student/publish/mathml-css-guard.test.mjs pipeline/student/publish/mathml-browser-plan.test.mjs
-      - name: Audit every student HTML and stylesheet
+      - name: Audit HTML and stylesheets in the planned scope
         run: node pipeline/student/publish/mathml-css-guard.mjs --gate --browser-plan
       # Diagnostic report delivery only: test exit codes remain mandatory.
       - uses: actions/upload-artifact@v4
@@ -50,16 +74,18 @@ jobs:
         run: echo '::warning::MathML diagnostic upload failed; functional test exit status is unchanged.'
   browser:
     name: MathML browser shard ${{ matrix.shard }}
+    needs: scope
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5]
+        shard: ${{ fromJSON(needs.scope.outputs.student != '' && '[0]' || '[0,1,2,3,4,5]') }}
     env:
       MATHML_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
       MATHML_SHARD: ${{ matrix.shard }}
-      MATHML_SHARDS: 6
+      MATHML_SHARDS: ${{ needs.scope.outputs.student != '' && '1' || '6' }}
+      MATHML_STUDENT: ${{ needs.scope.outputs.student }}
       PLAYWRIGHT_MODULE: /tmp/mathml-browser/node_modules/playwright/index.mjs
     steps:
       - uses: actions/checkout@v4
@@ -86,3 +112,16 @@ jobs:
       - name: Report diagnostic upload failure
         if: always() && steps.upload_report.outcome == 'failure'
         run: echo '::warning::MathML diagnostic upload failed; functional test exit status is unchanged.'
+
+
+  scope-gate:
+    name: MathML scope gate
+    if: always()
+    runs-on: ubuntu-latest
+    needs: [scope, static, browser]
+    steps:
+      - env:
+          SCOPE_RESULT: ${{ needs.scope.result }}
+          CSS_RESULT: ${{ needs.static.result }}
+          BROWSER_RESULT: ${{ needs.browser.result }}
+        run: test "$SCOPE_RESULT:$CSS_RESULT:$BROWSER_RESULT" = success:success:success
