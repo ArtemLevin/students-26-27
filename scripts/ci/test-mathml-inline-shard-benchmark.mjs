@@ -34,3 +34,11 @@ test('rejects stale checkout evidence, a missing control and pages in omitted sh
   altered[5] = { ...altered[5], pages: 1, checks: 4 };
   assert.throws(() => compareInlineReports(altered, fixtures), /Skipped shard contains pages/);
 });
+
+test('binds a live comparison to the exact pull request and its head', () => {
+  const live = { pr: 967, prHead: 'd'.repeat(40), ...fixtures.docs };
+  const samples = reports.map(row => ({ ...row, pr: live.pr, prHead: live.prHead }));
+  assert.equal(compareInlineReports(samples, { docs: live }).docs.inline.chromiumJobs, 1);
+  samples[7].prHead = base;
+  assert.throws(() => compareInlineReports(samples, { docs: live }), /Unexpected PR head/);
+});
