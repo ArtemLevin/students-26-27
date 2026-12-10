@@ -1,4 +1,78 @@
-export const LESSONS=[];
+export const LESSONS=[
+  {
+    "date": "2026-12-10",
+    "ktpRefs": [],
+    "href": "10.12.26.html",
+    "title": "Пропорции. Прямая и обратная пропорциональность",
+    "navTitle": "Пропорции. Прямая и обратная пропорциональность",
+    "navSubtitle": "Основное свойство пропорции, неизвестный член, дробные данные и текстовые задачи на прямую и обратную зависимость.",
+    "summary": "Основное свойство пропорции, неизвестный член, дробные данные и текстовые задачи на прямую и обратную зависимость.",
+    "topics": [
+      "Отношения и основное свойство пропорции",
+      "Неизвестный член и дробные данные",
+      "Составление пропорций",
+      "Прямая и обратная пропорциональность"
+    ],
+    "outcomes": [
+      {
+        "competencyId": "m6_ratio_01",
+        "evidenceAnchor": "ratio",
+        "relation": "touched"
+      },
+      {
+        "competencyId": "m6_ratio_02",
+        "evidenceAnchor": "cross",
+        "relation": "touched"
+      },
+      {
+        "competencyId": "m6_ratio_03",
+        "evidenceAnchor": "check",
+        "relation": "touched"
+      },
+      {
+        "competencyId": "m6_ratio_04",
+        "evidenceAnchor": "unknown",
+        "relation": "touched"
+      },
+      {
+        "competencyId": "m6_ratio_05",
+        "evidenceAnchor": "fractions",
+        "relation": "touched"
+      },
+      {
+        "competencyId": "m6_ratio_06",
+        "evidenceAnchor": "compose",
+        "relation": "touched"
+      },
+      {
+        "competencyId": "m6_ratio_07",
+        "evidenceAnchor": "direct",
+        "relation": "touched"
+      },
+      {
+        "competencyId": "m6_ratio_08",
+        "evidenceAnchor": "inverse",
+        "relation": "touched"
+      },
+      {
+        "competencyId": "m6_ratio_09",
+        "evidenceAnchor": "direct-task",
+        "relation": "touched"
+      },
+      {
+        "competencyId": "m6_ratio_10",
+        "evidenceAnchor": "inverse-task",
+        "relation": "touched"
+      }
+    ],
+    "materials": {
+      "html": "10.12.26.html",
+      "pdf": "../pdf_docs/10.12.26.pdf",
+      "tex": "../tex_docs/10.12.26.tex",
+      "lab": "10.12.26-lab.html"
+    }
+  }
+];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}
 export function sortedLessons(lessons=LESSONS){return [...lessons].sort(compareLessonsNewestFirst);}
