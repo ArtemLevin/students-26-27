@@ -437,7 +437,8 @@ try{
  html=html.replace(/<section class="la-notes">[\s\S]*?<\/section>/,'<section class="la-notes" id="materials"><div><h2>Учебные материалы</h2></div><p>10.12.26 · Пропорции, прямая и обратная пропорциональность — <a href="../pdf_docs/10.12.26.pdf">PDF</a> · <a href="../tex_docs/10.12.26.tex">TeX</a>.</p><p>Материал имеется в репозитории; оценка освоения пока не подтверждена.</p></section>');
  html=html.replace('data-atlas-learning-coverage data-contract=','data-atlas-learning-coverage data-heatmap-version="2" data-legacy-map="#map" data-contract=');
  html=html.replace('</body>','<script type="module" src="curriculum-fallback.js"></script>\n</body>');
- fs.writeFileSync(index,html);
+ // Strip trailing horizontal whitespace introduced when removing scaffold blocks.
+ fs.writeFileSync(index,html.replace(/[ \t]+$/gm,''));
  fs.writeFileSync(path.join(site,'curriculum-fallback.js'),`// Read the same canonical catalog for a textual fallback; never write mastery.
 const host=document.getElementById('curriculumFallback');
 try {
