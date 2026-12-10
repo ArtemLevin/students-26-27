@@ -1,0 +1,85 @@
+name: MathML inline shard benchmark
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mathml-inline-shard-benchmark.yml'
+      - 'scripts/ci/mathml-inline-shard-benchmark.mjs'
+      - 'scripts/ci/test-mathml-inline-shard-benchmark.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    name: Inline benchmark ${{ matrix.case }} / ${{ matrix.arm }} / shard ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [docs, materials, lesson]
+        arm: [full, inline]
+        shard: [0, 1, 2, 3, 4, 5]
+    env:
+      BENCHMARK_CASE: ${{ matrix.case }}
+      BENCHMARK_ARM: ${{ matrix.arm }}
+      MATHML_SHARD: ${{ matrix.shard }}
+      PLAYWRIGHT_MODULE: /tmp/mathml-browser/node_modules/playwright/index.mjs
+    steps:
+      - name: Start measuring runner time
+        run: echo "BENCHMARK_STARTED_MS=$(date +%s%3N)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            pipeline/student/publish
+            scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare the exact checkout and decide in this shard
+        id: preflight
+        run: node scripts/ci/mathml-inline-shard-benchmark.mjs prepare
+      - name: Install Chromium browser harness
+        if: steps.preflight.outputs.run_browser != 'false'
+        run: |
+          npm install --prefix /tmp/mathml-browser --no-audit --no-fund playwright@1.56.1
+          /tmp/mathml-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Run the shard or record the proven empty scope
+        run: node scripts/ci/mathml-inline-shard-benchmark.mjs run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathml-inline-report-${{ matrix.case }}-${{ matrix.arm }}-${{ matrix.shard }}
+          path: mathml-inline-benchmark/report.json
+          if-no-files-found: error
+          overwrite: true
+
+  compare:
+    name: Compare inline benchmark coverage and elapsed time
+    needs: browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            pipeline/student/publish
+            scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/ci/test-mathml-inline-shard-benchmark.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mathml-inline-report-*
+          path: mathml-inline-benchmark/reports
+      - run: node scripts/ci/mathml-inline-shard-benchmark.mjs compare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathml-inline-results
+          path: mathml-inline-benchmark/summary.json
+          if-no-files-found: error
+          overwrite: true
