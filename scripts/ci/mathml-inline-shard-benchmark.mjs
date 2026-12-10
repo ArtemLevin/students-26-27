@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { audit, changedPaths } from '../../pipeline/student/publish/mathml-css-guard.mjs';
 import { mathmlBrowserDiffPlan, mathmlBrowserPlan } from '../../pipeline/student/publish/mathml-browser-plan.mjs';
+import { fetchLiveSnapshot, parseLiveSnapshot } from './mathml-shadow-snapshot.mjs';
 
 export const inlineCases = {
   docs: { pr: 974, base: '862c1041186ea5498eadb04b9da838665c9d1779', head: '22dcddb50e35f3b4c496d5cfa09034c3b16eb461', chromium: 1 },
@@ -41,9 +42,13 @@ async function writeReport(file, data) {
 
 async function prepare(input, snapshot) {
   const source = process.cwd();
-  git(source, 'fetch', '--depth=1', '--filter=blob:none', '--no-tags', 'origin', 'refs/pull/' + snapshot.pr + '/head');
-  assert.equal(git(source, 'rev-parse', 'FETCH_HEAD'), snapshot.head, 'Benchmark PR head moved');
-  git(source, 'fetch', '--depth=1', '--filter=blob:none', '--no-tags', 'origin', snapshot.base);
+  if (snapshot.prHead) {
+    fetchLiveSnapshot(source, snapshot);
+  } else {
+    git(source, 'fetch', '--depth=1', '--filter=blob:none', '--no-tags', 'origin', 'refs/pull/' + snapshot.pr + '/head');
+    assert.equal(git(source, 'rev-parse', 'FETCH_HEAD'), snapshot.head, 'Benchmark PR head moved');
+    git(source, 'fetch', '--depth=1', '--filter=blob:none', '--no-tags', 'origin', snapshot.base);
+  }
   const target = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()), 'mathml-inline-'));
   git(source, 'worktree', 'add', '--quiet', '--detach', '--no-checkout', target, snapshot.head);
   try {
@@ -54,7 +59,7 @@ async function prepare(input, snapshot) {
     if (process.env.GITHUB_OUTPUT) {
       await fs.appendFile(process.env.GITHUB_OUTPUT, 'run_browser=' + decision.runBrowser + '\n');
     }
-    console.log(JSON.stringify({ ...input, ...decision, base: snapshot.base }));
+    console.log(JSON.stringify({ ...input, ...decision, base: snapshot.base, pr: snapshot.pr, prHead: snapshot.prHead }));
   } catch (error) {
     git(source, 'worktree', 'remove', '--force', target);
     throw error;
@@ -88,7 +93,7 @@ async function run(input, snapshot) {
       assert.deepEqual(report.blocking, []);
       checks = report.checks;
     }
-    await writeReport('report.json', { ...input, ...decision, base: snapshot.base,
+    await writeReport('report.json', { ...input, ...decision, base: snapshot.base, pr: snapshot.pr, prHead: snapshot.prHead,
       pages: files.length, digest: digest(files), checks, finished: Date.now() });
   } finally {
     git(process.cwd(), 'worktree', 'remove', '--force', target);
@@ -104,6 +109,10 @@ export function compareInlineReports(reports, cases = inlineCases) {
     const [report] = matches;
     assert.equal(report.checkoutHead, cases[id].head, 'Unexpected checkout');
     assert.equal(report.base, cases[id].base, 'Unexpected comparison base');
+    if (cases[id].prHead) {
+      assert.equal(report.pr, cases[id].pr, 'Unexpected pull request');
+      assert.equal(report.prHead, cases[id].prHead, 'Unexpected PR head');
+    }
     assert.ok(Number.isSafeInteger(report.pages) && report.pages >= 0);
     assert.equal(report.checks, report.pages * 4, 'Incomplete page checks');
     assert.match(report.digest, /^[0-9a-f]{64}$/);
@@ -138,17 +147,21 @@ export function compareInlineReports(reports, cases = inlineCases) {
 }
 
 async function main(mode) {
+  const live = process.env.MATHML_SHADOW_PR ? parseLiveSnapshot(process.env) : null;
+  const cases = live ? { ['pr-' + live.pr]: live } : inlineCases;
   if (mode === 'compare') {
     const root = path.join(output, 'reports');
     const folders = await fs.readdir(root);
     const reports = await Promise.all(folders.map(async name =>
       JSON.parse(await fs.readFile(path.join(root, name, 'report.json'), 'utf8'))));
-    const summary = compareInlineReports(reports);
-    await writeReport('summary.json', summary);
-    console.log(JSON.stringify(summary, null, 2));
+    const summary = compareInlineReports(reports, cases);
+    const record = live ? { snapshot: live, comparison: summary } : summary;
+    await writeReport('summary.json', record);
+    console.log(JSON.stringify(record, null, 2));
     if (process.env.GITHUB_STEP_SUMMARY) {
       const seconds = ms => (ms / 1000).toFixed(1);
       const lines = ['## MathML inline shard benchmark', '',
+        ...(live ? [`PR #${live.pr} | base: \`${live.base}\` | head: \`${live.prHead}\` | merge: \`${live.head}\``, ''] : []),
         '| Case | Arm | Jobs | Chromium runs | Pages | Checks | Runner seconds | Seconds to result |',
         '|---|---|---:|---:|---:|---:|---:|---:|'];
       for (const [id, strategies] of Object.entries(summary)) for (const [arm, data] of Object.entries(strategies)) {
@@ -158,14 +171,15 @@ async function main(mode) {
     }
     return;
   }
-  const id = process.env.BENCHMARK_CASE, arm = process.env.BENCHMARK_ARM;
+  const id = live ? 'pr-' + live.pr : process.env.BENCHMARK_CASE;
+  const arm = process.env.BENCHMARK_ARM;
   const shard = Number(process.env.MATHML_SHARD);
   const started = Number(process.env.BENCHMARK_STARTED_MS);
-  assert.ok(Object.hasOwn(inlineCases, id) && arms.includes(arm) && Number.isInteger(shard) &&
+  assert.ok(Object.hasOwn(cases, id) && arms.includes(arm) && Number.isInteger(shard) &&
     shard >= 0 && shard < shardCount && Number.isSafeInteger(started), 'Invalid benchmark job');
   const input = { id, arm, shard, started };
-  if (mode === 'prepare') await prepare(input, inlineCases[id]);
-  else if (mode === 'run') await run(input, inlineCases[id]);
+  if (mode === 'prepare') await prepare(input, cases[id]);
+  else if (mode === 'run') await run(input, cases[id]);
   else throw new Error('Expected prepare, run or compare');
 }
 
