@@ -5,6 +5,70 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-10",
+  "ktpRefs": [],
+  "href": "10.12.26.html",
+  "title": "Восстановление формул по графикам",
+  "navTitle": "Восстановление формул по графикам",
+  "navSubtitle": "Прямая, парабола и дробно-линейная функция: узловые точки, коэффициенты, вершина, асимптоты и пересечение графиков. Десять тренировочных заданий.",
+  "summary": "Прямая, парабола и дробно-линейная функция: узловые точки, коэффициенты, вершина, асимптоты и пересечение графиков. Десять тренировочных заданий.",
+  "topics": [
+    "Прямая: метод узловых точек и угловой коэффициент",
+    "Парабола: вершина и восстановление коэффициентов",
+    "Пересечение графиков",
+    "Гипербола: сдвиги и асимптоты",
+    "Дробно-линейная функция: общая форма и ОДЗ"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege12_07",
+      "evidenceAnchor": "linear",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege12_08",
+      "evidenceAnchor": "linear",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege12_09",
+      "evidenceAnchor": "parabola",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege12_10",
+      "evidenceAnchor": "parabola",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege12_11",
+      "evidenceAnchor": "hyperbola",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege12_15",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege12_16",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege12_01",
+      "evidenceAnchor": "rational",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "10.12.26.html",
+    "pdf": "../pdf_docs/10.12.26.pdf",
+    "tex": "../tex_docs/10.12.26.tex",
+    "lab": "10.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-06",
   "ktpRefs": [],
   "href": "06.12.26.html",
