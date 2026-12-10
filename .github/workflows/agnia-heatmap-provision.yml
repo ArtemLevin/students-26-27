@@ -1,0 +1,37 @@
+name: Agnia heatmap provisioning
+on:
+  push:
+    branches: ['student/agnia-heatmap-20261210']
+    paths: ['.github/workflows/agnia-heatmap-provision.yml', 'scripts/provision-agnia-heatmap.mjs']
+permissions:
+  contents: write
+concurrency:
+  group: agnia-heatmap-provision
+  cancel-in-progress: false
+jobs:
+  provision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Provision with native scaffolder and validate
+        run: node scripts/provision-agnia-heatmap.mjs
+      - name: Check preservation and diff
+        shell: bash
+        run: |
+          git diff --check
+          test -z "$(git diff --name-only -- students/agnia/tex_docs students/agnia/pdf_docs students/agnia/images)"
+          node --test students/agnia/site/tests/student-platform-v2.test.mjs
+          node shared/student-dashboard/test-index-inventory.mjs
+      - name: Commit only student package and scaffold registries
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add students/agnia design-system/STUDENT_ROSTER.md pipeline/migration/baseline.json
+          git diff --cached --check
+          git commit -m 'Create Agnia grade 6 canonical competency heatmap'
+          git push origin HEAD:refs/heads/student/agnia-heatmap-20261210
