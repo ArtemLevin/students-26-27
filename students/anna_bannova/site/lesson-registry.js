@@ -1,5 +1,125 @@
 export const LESSONS=[
 {
+  "date": "2026-12-11",
+  "ktpRefs": [
+    "ktp-003",
+    "ktp-006",
+    "ktp-016"
+  ],
+  "href": "11.12.26.html",
+  "title": "Средняя скорость, дроби и прикладные задачи",
+  "navTitle": "Средняя скорость, дроби и прикладные задачи",
+  "navSubtitle": "Средняя скорость на равных участках, НОК, многоуровневые дроби, пропорции, квадратные уравнения, траектория камня и формула Доплера.",
+  "summary": "Средняя скорость на равных участках, НОК, многоуровневые дроби, пропорции, квадратные уравнения, траектория камня и формула Доплера.",
+  "topics": [
+    "средняя скорость на равных участках пути",
+    "НОК и общий знаменатель",
+    "многоуровневые дроби и сокращение",
+    "пропорции и умножение уравнения на число",
+    "прикладные формулы и косвенные данные",
+    "квадратные уравнения и отбор ответа",
+    "эффект Доплера и проверка ограничений"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "text_09",
+      "evidenceAnchor": "average",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_19",
+      "evidenceAnchor": "average",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calc_02",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calc_03",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_09",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_10",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_03",
+      "evidenceAnchor": "average",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "expr_08",
+      "evidenceAnchor": "algebra",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "expr_07",
+      "evidenceAnchor": "algebra",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calc_07",
+      "evidenceAnchor": "algebra",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_01",
+      "evidenceAnchor": "algebra",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_02",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_18",
+      "evidenceAnchor": "algebra",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_01",
+      "evidenceAnchor": "doppler",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "trajectory",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_06",
+      "evidenceAnchor": "doppler",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "text_17",
+      "evidenceAnchor": "average",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_21",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "11.12.26.html",
+    "pdf": "../pdf_docs/11.12.26.pdf",
+    "tex": "../tex_docs/11.12.26.tex",
+    "lab": "11.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-06",
   "ktpRefs": [
     "ktp-006"
