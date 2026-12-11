@@ -1,0 +1,346 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry,microtype,icomma,booktabs,tabularx,array,enumitem,fancyhdr,setspace,xcolor,titlesec}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\geometry{left=20mm,right=20mm,top=23mm,bottom=22mm,headheight=25pt,headsep=7mm}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{muted}{HTML}{666666}
+\definecolor{warm}{HTML}{B66D48}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\onehalfspacing
+\raggedbottom
+\color{textgray}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Уравнения и графики}
+\fancyhead[R]{\small\color{muted}Ксения Клыкова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\titleformat{\section}{\Large\color{darkaccent}}{\thesection.}{0.5em}{}[\vspace{3pt}{\color{accent}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{4pt}{12pt}
+\newcommand{\sub}[1]{\par\medskip\noindent\textcolor{darkaccent}{\textbf{#1}}\par\smallskip}
+\newcommand{\key}[1]{\par\smallskip\textcolor{darkaccent}{\textbf{Проверьте: }}#1\par}
+\newcommand{\R}{\mathbb{R}}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=3pt,label=\arabic*)}
+\renewcommand{\arraystretch}{1.25}
+\tikzset{action/.style={draw=accent,rounded corners=3pt,align=center,text width=8cm,minimum height=11mm,inner sep=5pt,font=\small}, decision/.style={diamond,draw=accent,aspect=3,align=center,inner sep=2pt,font=\small}, term/.style={ellipse,draw=accent,align=center,inner sep=6pt,font=\small}, arr/.style={-{Stealth[length=2.3mm]},draw=darkaccent,semithick}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{24mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{17mm}
+{\Huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Рациональные уравнения, модули,\\ графики функций\\ и задачи на производительность\par}
+\vspace{15mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\large Ксения Клыкова\par}
+\vspace{8mm}
+{10 декабря 2026 г.\par}
+\vspace{16mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Ксении Клыковой\par}
+\vspace{15mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Дробно-рациональные уравнения}
+Главная идея: сначала зафиксируйте допустимые значения переменной. Затем избавьтесь от знаменателей, сохраняя исходные ограничения.
+
+\sub{Равенство дробей с одинаковыми знаменателями}
+\[
+\frac{A(x)}{D(x)}=\frac{B(x)}{D(x)}
+\quad\Longleftrightarrow\quad
+\begin{cases} A(x)=B(x),\\ D(x)\ne0.\end{cases}
+\]
+Если произведение равно нулю, хотя бы один множитель равен нулю:
+\[P(x)Q(x)=0\quad\Longleftrightarrow\quad P(x)=0\ \text{или}\ Q(x)=0.\]
+\sub{Пример. Сохранение всех допустимых корней}
+\[
+\frac{(x^2-4)^2}{x-2}=\frac{2(x^2-4)}{x-2}.
+\]
+ОДЗ: $x\ne2$. При этом условии умножаем обе части на $x-2$ и переносим всё в левую часть:
+\begin{align*}
+(x^2-4)^2-2(x^2-4)&=0,\\
+(x^2-4)(x^2-6)&=0.
+\end{align*}
+Получаем две ветви решения:
+\[
+\begin{aligned}
+ x^2-4=0 &\quad\Longrightarrow\quad x=\pm2,\\
+ x^2-6=0 &\quad\Longrightarrow\quad x=\pm\sqrt6.
+\end{aligned}
+\]
+Число $2$ исключаем по ОДЗ. Для остальных кандидатов знаменатель отличен от нуля, а числители равны.
+
+\textbf{Ответ:} $-2;\ -\sqrt6;\ \sqrt6$.
+\sub{Самопроверка}
+\begin{itemize}
+\item Убедитесь, что все исходные знаменатели отличны от нуля.
+\item При переносе слагаемого меняйте его знак; при переписывании сверяйте коэффициенты.
+\item Не делите на множитель с переменной без отдельного рассмотрения случая, когда он равен нулю.
+\item При $x^2=c>0$ записывайте оба корня $\pm\sqrt c$.
+\end{itemize}
+\clearpage
+\section{Уравнения с несколькими модулями}
+Модуль действительного числа — расстояние от этого числа до нуля на координатной прямой.
+\[
+|u|=\begin{cases}u,&u\ge0,\\-u,&u<0.\end{cases}
+\]
+Для раскрытия модуля необходимо знать знак \textbf{выражения внутри модуля}. Коэффициент перед модулем сохраняется и учитывается при дальнейших преобразованиях.
+\sub{Метод интервалов}
+Рассмотрим уравнение
+\[|t+3|-|t+2|+|t-1|=0.\]
+Нули подмодульных выражений: $-3$, $-2$, $1$. Отметим их по возрастанию и определим знаки на открытых промежутках.
+\begin{center}
+\begin{tikzpicture}[x=1.17cm,y=.75cm]
+\draw[->,semithick] (-4.65,0)--(3.75,0) node[right]{$t$};
+\foreach \x/\lab in {-3/-3,-2/-2,1/1}{\fill[accent] (\x,0) circle(2pt) node[below=4pt,text=textgray]{$\lab$};}
+\foreach \x/\a/\b/\c in {-4/-/-/-,-2.5/+/-/-,-.5/+/+/- ,2.4/+/+/+}{
+\node at (\x,1) {$\a$};\node at (\x,1.8) {$\b$};\node at (\x,2.6) {$\c$};}
+\node[anchor=east,text=darkaccent] at (-4.8,1) {$t+3$};
+\node[anchor=east,text=darkaccent] at (-4.8,1.8) {$t+2$};
+\node[anchor=east,text=darkaccent] at (-4.8,2.6) {$t-1$};
+\end{tikzpicture}
+\end{center}
+На границе соответствующее выражение равно нулю, поэтому оба способа раскрытия дают одно и то же значение. Для удобства включим каждую границу только в одну ветвь.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l X c@{}}
+\toprule
+Область $t$ & Уравнение после раскрытия & Кандидат\\
+\midrule
+$(-\infty;-3]$ & $-(t+3)+(t+2)-(t-1)=0$ & $0$\\
+$(-3;-2]$ & $(t+3)+(t+2)-(t-1)=0$ & $-6$\\
+$(-2;1]$ & $(t+3)-(t+2)-(t-1)=0$ & $2$\\
+$(1;+\infty)$ & $(t+3)-(t+2)+(t-1)=0$ & $0$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Ни один кандидат не принадлежит своей области. \textbf{Ответ:} $\emptyset$.
+\key{Принадлежность проверяют именно тому промежутку, на котором получен кандидат.}
+\clearpage
+\section{Когда решений бесконечно много}
+\sub{Пример. Три модуля с коэффициентами}
+\[|x-1|-2|x-2|+3|x-3|=4.\]
+Критические точки: $1$, $2$, $3$. Коэффициенты $-2$ и $3$ не изменяют нули подмодульных выражений.
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Промежуток & $x<1$ & $1<x<2$ & $2<x<3$ & $x>3$\\
+\midrule
+$x-1$ & $-$ & $+$ & $+$ & $+$\\
+$x-2$ & $-$ & $-$ & $+$ & $+$\\
+$x-3$ & $-$ & $-$ & $-$ & $+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{1) При $x\le1$:}
+\[-(x-1)+2(x-2)-3(x-3)=4\ \Longrightarrow\ 6-2x=4.\]
+Получаем $x=1$, он принадлежит области.
+
+\textbf{2) При $1<x\le2$:}
+\[(x-1)+2(x-2)-3(x-3)=4\ \Longrightarrow\ 4=4.\]
+Равенство верно при каждом $x$ данной области. Сохраняем весь промежуток $(1;2]$.
+
+\textbf{3) При $2<x\le3$:}
+\[(x-1)-2(x-2)-3(x-3)=4\ \Longrightarrow\ 12-4x=4.\]
+Получаем $x=2$, он не принадлежит этой области. Число уже учтено во второй ветви.
+
+\textbf{4) При $x>3$:}
+\[(x-1)-2(x-2)+3(x-3)=4\ \Longrightarrow\ 2x-6=4.\]
+Получаем $x=5$, он принадлежит области.
+
+\textbf{Ответ:} $[1;2]\cup\{5\}$.
+\begin{center}
+\begin{tikzpicture}[x=1.35cm]
+\draw[->] (-.4,0)--(6,0) node[right]{$x$};
+\draw[accent,very thick] (1,0)--(2,0);
+\foreach \x in {1,2,5}{\fill[accent] (\x,0) circle(2.5pt) node[below=4pt,text=textgray]{$\x$};}
+\end{tikzpicture}
+\end{center}
+\key{Если получено тождество, сохраняйте всю область ветви; при противоречии ветвь не даёт решений.}
+\clearpage
+\section*{Алгоритм: раскрытие нескольких модулей}
+\vfill
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+\node[term] (start) {Начало};
+\node[action,below=of start] (zeros) {Найти нули всех подмодульных выражений; отметить их на оси};
+\node[action,below=of zeros] (sign) {Разбить ОДЗ на промежутки, определить знаки; учесть границы};
+\node[action,below=of sign] (choose) {Выбрать очередную необработанную область};
+\node[action,below=of choose] (open) {Раскрыть модули по знакам и сохранить внешние коэффициенты};
+\node[action,below=of open] (solve) {Решить уравнение внутри выбранной области};
+\node[action,below=of solve] (filter) {Пересечь множество решений с областью; сохранить результат};
+\node[decision,below=of filter] (more) {Остались\ области?};
+\node[action,below=10mm of more] (union) {Объединить сохранённые множества решений};
+\node[term,below=of union] (end) {Ответ};
+\foreach \a/\b in {start/zeros,zeros/sign,sign/choose,choose/open,open/solve,solve/filter,filter/more,union/end}{\draw[arr] (\a)--(\b);}
+\draw[arr] (more)--node[right,font=\small]{нет}(union);
+\coordinate (outer) at ([xshift=12mm]choose.east);
+\draw[arr] (more.east)--node[above,font=\small]{да}(more.east -| outer) |- (choose.east);
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\section{Гипербола: восстановление по графику}
+Дробно-линейная функция имеет вид
+\[f(x)=\frac{k_1x+k_2}{k_3x+k_4},\qquad k_3\ne0.\]
+Если $k_2k_3-k_1k_4\ne0$, график является гиперболой. Её асимптоты:
+\[\boxed{x=-\frac{k_4}{k_3}}\quad\text{(вертикальная)},\qquad
+\boxed{y=\frac{k_1}{k_3}}\quad\text{(горизонтальная)}.\]
+Это следует из преобразования
+\[f(x)=\frac{k_1}{k_3}+\frac{k_2k_3-k_1k_4}{k_3(k_3x+k_4)}.\]
+При нулевом определителе $k_2k_3-k_1k_4$ получается постоянная функция с выколотой точкой.
+\sub{Пример с занятия}
+Пусть $f(x)=\dfrac{kx+a}{x+b}$. По графику известны асимптоты $x=3$, $y=-2$ и точка $A(2;3)$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10.4cm,height=6.9cm,scale only axis,axis lines=middle,axis equal image,xmin=-2,xmax=8,ymin=-7,ymax=5,xtick={-2,0,2,3,4,6,8},ytick={-6,-4,-2,0,2,3,4},xlabel={$x$},ylabel={$y$},grid=major,grid style={gray!17},tick label style={font=\scriptsize},clip=false]
+\addplot[accent,thick,domain=-2:2.28,samples=220] {-2-5/(x-3)};
+\addplot[accent,thick,domain=4:8,samples=220] {-2-5/(x-3)};
+\addplot[warm,dashed,domain=-2:8] {-2};
+\draw[warm,dashed] (axis cs:3,-7)--(axis cs:3,5);
+\addplot[only marks,mark=*,mark size=2pt,darkaccent] coordinates {(2,3)} node[above left,font=\small] {$A(2;3)$};
+\node[warm,font=\small,anchor=south east] at (axis cs:7.8,-2) {$y=-2$};
+\node[warm,font=\small,anchor=south west] at (axis cs:3,4.3) {$x=3$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Из асимптот: $k=-2$, $-b=3\Rightarrow b=-3$. Подставим точку:
+\[3=\frac{-2\cdot2+a}{2-3}\quad\Longrightarrow\quad -3=-4+a\quad\Longrightarrow\quad a=1.\]
+\textbf{Ответ:} $k=-2$, $a=1$, $b=-3$; $f(x)=\dfrac{-2x+1}{x-3}$.
+\clearpage
+\section{Парабола: коэффициенты и вершина}
+Для квадратной функции
+\[y=ax^2+bx+c,\qquad a\ne0,\]
+знак $a$ определяет направление ветвей, $c=f(0)$ — ординату пересечения с осью $Oy$. Абсцисса вершины:
+\[x_{\text{в}}=-\frac{b}{2a},\qquad b=-2ax_{\text{в}}.\]
+Если известна вершина $(h;q)$, удобно использовать форму $y=a(x-h)^2+q$.
+\sub{Пример. Определение коэффициента $b$}
+Пусть $a=1$, а абсцисса вершины равна $-1$. Тогда
+\[b=-2\cdot1\cdot(-1)=2.\]
+Для наглядности сравним $f(x)=x^2+2x+2$ и $g(x)=-x^2+2x+2$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=8cm,axis lines=middle,axis equal image,xmin=-4,xmax=4,ymin=-3,ymax=6,xtick={-4,-3,-2,-1,0,1,2,3,4},ytick={-3,-2,-1,0,1,2,3,4,5,6},xlabel={$x$},ylabel={$y$},grid=major,grid style={gray!18},tick label style={font=\scriptsize},clip=false]
+\addplot[accent,very thick,domain=-3.23:1.23,samples=220] {x^2+2*x+2};
+\addplot[warm,very thick,domain=-1.44:3.44,samples=220] {-x^2+2*x+2};
+\addplot[only marks,mark=*,accent] coordinates {(-1,1)} node[below left,font=\small] {$(-1;1)$};
+\addplot[only marks,mark=*,warm] coordinates {(1,3)} node[above,font=\small] {$(1;3)$};
+\node[accent,font=\small] at (axis cs:-3.35,5.25) {$f$};
+\node[warm,font=\small] at (axis cs:3.4,-1) {$g$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+У обеих парабол $c=2$, но направления ветвей и абсциссы вершин различны. При сопоставлении графика и формулы сначала установите знак $a$, затем сравните $c$ и положение вершины.
+\key{Абсцисса вершины равна $-b/(2a)$; минус перед дробью обязателен.}
+\clearpage
+\section{Текстовые задачи на производительность}
+Производительность $p$ — количество изделий за единицу времени, $t$ — время, $A$ — объём выполненной работы.
+\[A=pt,\qquad p=\frac At,\qquad t=\frac Ap.\]
+Если объём работы одинаков, работник с большей производительностью тратит меньше времени.
+\sub{Пример с занятия}
+Два рабочих изготавливают по $156$ деталей. Первый изготавливает на одну деталь в час больше второго и заканчивает работу на час раньше. Найдите производительность каждого.
+
+Пусть $x$ — производительность первого рабочего (деталей в час). Тогда $x-1$ — производительность второго. Ограничение: $x>1$.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X X X@{}}
+\toprule
+Рабочий & $p$, дет./ч & $t$, ч & $A$, дет.\\
+\midrule
+Первый & $x$ & $\dfrac{156}{x}$ & $156$\\[4pt]
+Второй & $x-1$ & $\dfrac{156}{x-1}$ & $156$\\[4pt]
+\bottomrule
+\end{tabularx}
+\end{center}
+Второй работает дольше. Поэтому из его времени вычитаем время первого:
+\[\frac{156}{x-1}-\frac{156}{x}=1.\]
+При $x>1$ общий знаменатель $x(x-1)>0$:
+\begin{align*}
+\frac{156x-156(x-1)}{x(x-1)}&=1,\\
+x(x-1)&=156,\\
+x^2-x-156&=0,\\
+(x-13)(x+12)&=0.
+\end{align*}
+Корень $-12$ не удовлетворяет условию $x>1$. Остаётся $x=13$.
+\sub{Проверка}
+Первый: $156:13=12$ ч. Второй: $156:12=13$ ч. Разница — $1$ ч.
+
+\textbf{Ответ:} первый — $13$ дет./ч, второй — $12$ дет./ч.
+\key{Запишите единицы измерения в таблице; из большего времени вычитайте меньшее.}
+\clearpage
+\section*{Тренировочный блок}
+Выполняйте преобразования последовательно. В дробных уравнениях фиксируйте ОДЗ, в задачах с модулями проверяйте каждую ветвь. В текстовых задачах составляйте таблицу величин.
+\sub{Базовый и средний уровни}
+\begin{enumerate}[label=\arabic*.,itemsep=7pt]
+\item Решите уравнение: $\dfrac{x^2-9}{x-3}=0$.
+\item Известно, что парабола $y=2x^2+bx+1$ имеет абсциссу вершины $-2$. Найдите $b$.
+\item Решите уравнение: $|x-2|+|x+1|=5$.
+\item График $f(x)=\dfrac{kx+a}{x+b}$ имеет асимптоты $x=-1$ и $y=2$ и проходит через точку $(1;4)$. Найдите $k$, $a$, $b$.
+\item Два рабочих изготовили по $90$ деталей. Первый изготавливал на одну деталь в час больше второго и завершил работу на час раньше. Найдите производительность каждого.
+\end{enumerate}
+\sub{Уровень выше среднего}
+\begin{enumerate}[label=\arabic*.,start=6,itemsep=7pt]
+\item Решите уравнение:
+\[\frac{(x^2-4)^2}{x-2}=\frac{5(x^2-4)}{x-2}.\]
+\item Вершина параболы $y=ax^2+bx+c$ находится в точке $(-1;3)$, а график проходит через точку $(0;5)$. Найдите $a$, $b$, $c$.
+\item Решите уравнение: $|x+2|-|x|+|x-3|=4$.
+\item Каждый из двух рабочих изготовил по $216$ деталей. Первый изготавливал на три детали в час больше второго и завершил работу на час раньше. Найдите производительность каждого.
+\end{enumerate}
+\sub{Сложный уровень}
+\begin{enumerate}[label=\arabic*.,start=10]
+\item Решите уравнение: $|x-2|-2|x-4|+3|x-6|=8$.
+\end{enumerate}
+\clearpage
+\section*{Ответы}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}r X@{}}
+\toprule
+№ & Ответ\\
+\midrule
+1 & $x=-3$\\
+2 & $b=8$\\
+3 & $x=-2;\ 3$\\
+4 & $k=2$, $a=6$, $b=1$\\
+5 & Первый: $10$ дет./ч; второй: $9$ дет./ч\\
+6 & $x=-3;\ -2;\ 3$\\
+7 & $a=2$, $b=4$, $c=5$\\
+8 & $x=-3;\ -1;\ 1;\ 5$\\
+9 & Первый: $27$ дет./ч; второй: $24$ дет./ч\\
+10 & $[2;4]\cup\{10\}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{10mm}
+\sub{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие\\
+\midrule
+Знаменатель & Запишите ОДЗ до преобразований.\\
+Произведение равно нулю & Рассмотрите каждый множитель отдельно.\\
+Несколько модулей & Отметьте нули, составьте таблицу знаков, проверьте области.\\
+Гипербола & Сначала найдите асимптоты, затем используйте точку графика.\\
+Парабола & Проверьте знак $a$, значение $c$ и абсциссу вершины.\\
+Производительность & Составьте таблицу $p$, $t$, $A$ и сравните времена.\\
+\bottomrule
+\end{tabularx}
+\end{document}
