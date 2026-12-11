@@ -5,6 +5,87 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-10",
+  "ktpRefs": [],
+  "href": "10.12.26.html",
+  "title": "Рациональные уравнения, модули, графики функций и задачи на производительность",
+  "navTitle": "Рациональные уравнения, модули, графики функций и задачи на производительность",
+  "navSubtitle": "Ксения Клыкова · 10 декабря 2026: ОДЗ и отбор корней, раскрытие нескольких модулей, асимптоты гиперболы, вершина параболы и табличный метод.",
+  "summary": "Ксения Клыкова · 10 декабря 2026: ОДЗ и отбор корней, раскрытие нескольких модулей, асимптоты гиперболы, вершина параболы и табличный метод.",
+  "topics": [
+    "Рациональные уравнения и ОДЗ",
+    "Уравнения с несколькими модулями",
+    "Гипербола и асимптоты",
+    "Парабола и вершина",
+    "Задачи на производительность"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t13_rational",
+      "evidenceAnchor": "rational",
+      "relation": "touched",
+      "label": "Рациональные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_equivalence",
+      "evidenceAnchor": "rational",
+      "relation": "touched",
+      "label": "Равносильные преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_selection",
+      "evidenceAnchor": "modules",
+      "relation": "touched",
+      "label": "Отбор корней и интервалов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_piecewise",
+      "evidenceAnchor": "modules",
+      "relation": "touched",
+      "label": "Кусочно заданные функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_hyperbola",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched",
+      "label": "Гиперболы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_parabola",
+      "evidenceAnchor": "parabola",
+      "relation": "touched",
+      "label": "Параболы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_work",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Задачи на производительность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_validation",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Проверка ответа",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "10.12.26.html",
+    "pdf": "../pdf_docs/10.12.26.pdf",
+    "tex": "../tex_docs/10.12.26.tex",
+    "poster": "../images/10.12.26.png",
+    "lab": "10.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-09",
   "ktpRefs": [],
   "href": "09.12.26.html",
