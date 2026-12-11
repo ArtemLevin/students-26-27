@@ -1,0 +1,297 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry,microtype,icomma,booktabs,tabularx,enumitem,parskip,fancyhdr,setspace,xcolor,tikz,pgfplots,titlesec}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\pgfplotsset{compat=1.18}
+\geometry{left=20mm,right=20mm,top=23mm,bottom=22mm,headheight=25pt,headsep=8mm}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\renewcommand{\familydefault}{\sfdefault}
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=3pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=3pt}
+\titleformat{\section}{\Large\color{darkaccent}}{\thesection.}{0.5em}{}[\vspace{3pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{8pt}
+\newcommand{\lead}[1]{\par\medskip\textcolor{darkaccent}{\textbf{#1}}\par\smallskip}
+\newcommand{\topic}{Средняя скорость и прикладные задачи}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\topic}
+\fancyhead[R]{\small Анна Баннова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\arraystretch}{1.25}
+\tikzset{flowstart/.style={ellipse,draw=accent,thick,align=center,inner sep=5pt,minimum width=30mm},flowaction/.style={rectangle,rounded corners=2pt,draw=accent,align=center,text width=80mm,inner sep=6pt},flowdecision/.style={diamond,aspect=2.7,draw=accent,align=center,inner sep=2pt,text width=40mm},flowarrow/.style={-{Stealth[length=2.5mm]},draw=darkaccent,semithick}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{27mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{15mm}
+{\Huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Средняя скорость, дроби\par и прикладные задачи\par}
+\vspace{15mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\large Анна Баннова\par}
+\vspace{8mm}
+11 декабря 2026 г.\par
+\vspace{13mm}
+{\small Лёвин Артём Александрович\par эксклюзивно для Анны Банновой\par}
+\vspace{15mm}
+\begin{tikzpicture}
+\draw[accent,line width=0.8pt] (0,0) .. controls (2,0.9) and (4,-0.9) .. (6,0) .. controls (8,0.9) and (10,-0.9) .. (12,0);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Средняя скорость: путь и время}
+Средняя скорость на всём маршруте равна отношению всего пройденного пути ко всему затраченному времени. Для каждого участка используйте связь $s=vt$.
+\[
+ v_{\text{ср}}=\frac{s_1+s_2+\dots+s_n}{t_1+t_2+\dots+t_n},\qquad t_i=\frac{s_i}{v_i}.
+\]
+Если длины всех трёх участков одинаковы ($s>0$), то
+\[
+ v_{\text{ср}}=\frac{3s}{\frac{s}{v_1}+\frac{s}{v_2}+\frac{s}{v_3}}
+ =\frac{3}{\frac1{v_1}+\frac1{v_2}+\frac1{v_3}}.
+\]
+Скорости считаем положительными. Обычное среднее арифметическое скоростей применимо при равных временах движения. При равных расстояниях времена, как правило, различаются.
+\lead{Пример 1. Восстановление неизвестной скорости}
+Три равных участка пути пройдены со скоростями 24, 30 и $x$ км/ч. Средняя скорость равна 30 км/ч. Найдите $x$.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lXXX@{}}
+\toprule
+Участок & Скорость, км/ч & Время, ч & Путь, км\\\midrule
+Первый & $24$ & $s/24$ & $s$\\
+Второй & $30$ & $s/30$ & $s$\\
+Третий & $x$ & $s/x$ & $s$\\\bottomrule
+\end{tabularx}
+\end{center}
+Составляем уравнение и выносим общий множитель $s$ из знаменателя. Так как $s>0$, его можно сократить.
+\[
+\frac{3s}{\frac{s}{24}+\frac{s}{30}+\frac{s}{x}}=30
+\quad\Longleftrightarrow\quad
+\frac{3}{\frac1{24}+\frac1{30}+\frac1x}=30,
+\qquad x>0.
+\]
+Дальше необходимо аккуратно преобразовать знаменатель. Именно здесь особенно полезны НОК и работа с дробями по отдельным этапам.
+\clearpage
+\section{НОК и многоуровневые дроби}
+\lead{Как найти общий знаменатель}
+Разложите числовые знаменатели на простые множители. Для каждого простого числа выберите наибольшую степень среди всех разложений и перемножьте выбранные степени.
+\[
+24=2^3\cdot3,\qquad 30=2\cdot3\cdot5,
+\qquad \operatorname{\text{НОК}}(24,30)=2^3\cdot3\cdot5=120.
+\]
+Множитель $3$ встречается в обоих разложениях, но его максимальная степень равна единице. Поэтому в НОК он входит один раз. Дополнительные множители равны $120:24=5$ и $120:30=4$.
+\lead{Продолжение примера 1}
+Обработаем знаменатель отдельно. Для трёх дробей с учётом $x>0$ подходит общий знаменатель $120x$:
+\[
+\frac1{24}+\frac1{30}+\frac1x
+=\frac{5x+4x+120}{120x}=\frac{9x+120}{120x}.
+\]
+Подставляем результат в уравнение. Деление на дробь заменяем умножением на обратную дробь:
+\[
+\frac{3}{\frac{9x+120}{120x}}=30
+\quad\Longleftrightarrow\quad \frac{360x}{9x+120}=30.
+\]
+Умножаем обе части на $9x+120>0$ и решаем:
+\begin{align*}
+360x&=30(9x+120),\\
+12x&=9x+120,\\
+3x&=120,\qquad x=40.
+\end{align*}
+\textcolor{darkaccent}{\textbf{Проверка.}}
+$\displaystyle\frac1{24}+\frac1{30}+\frac1{40}=\frac{5+4+3}{120}=\frac1{10}$, откуда средняя скорость $3:\frac1{10}=30$ км/ч.
+
+\textbf{Ответ:} 40 км/ч.
+\lead{Контроль записи}
+Сохраняйте все множители при переворачивании дроби. Если знаменатель равен $120x$, в числителе результата должно появиться $3\cdot120x$, включая $x$.
+\clearpage
+\section{Вспомогательные алгебраические приёмы}
+\lead{1. Пропорция и «скрытая единица»}
+\[
+\frac{a}{b}=\frac{c}{d}\quad\Longleftrightarrow\quad ad=bc,\qquad b\ne0,\ d\ne0.
+\]
+Любое число можно записать дробью со знаменателем 1. Например, при $x\ne0$:
+\[
+\frac{18}{x}=6\quad\Longleftrightarrow\quad
+\frac{18}{x}=\frac61\quad\Longleftrightarrow\quad18=6x,\quad x=3.
+\]
+\lead{2. Умножение уравнения на общий знаменатель}
+Чтобы избавиться от числовых дробей, умножьте обе части уравнения на общий ненулевой знаменатель, распределив его по всем слагаемым.
+\[
+\frac{x}{6}-\frac{x}{10}=2
+\quad\xrightarrow{\ \cdot30\ }\quad 5x-3x=60
+\quad\Longrightarrow\quad x=30.
+\]
+При переменном знаменателе предварительно запишите ограничения: умножение на выражение допустимо для равносильного перехода, если оно не равно нулю на рассматриваемой области.
+\lead{3. Умножение на $-1$}
+Если удобно изменить все знаки в уравнении, умножьте обе части на $-1$:
+\[
+-\frac{450v}{315}=-10\quad\Longleftrightarrow\quad
+\frac{450v}{315}=10.
+\]
+При нескольких слагаемых знак меняется у каждого: $-x+7=-3$ равносильно $x-7=3$.
+\lead{4. Вынесение множителя и сокращение}
+\[
+\frac{3s}{\frac{s}{24}+\frac{s}{30}+\frac{s}{x}}
+=\frac{3s}{s\left(\frac1{24}+\frac1{30}+\frac1x\right)}.
+\]
+Теперь $s$ является множителем всего числителя и всего знаменателя, поэтому при $s\ne0$ его можно сократить. Сокращать отдельные слагаемые суммы нельзя.
+\clearpage
+\section{Прикладные задачи: готовая формула}
+В задаче с готовой формулой сначала выпишите известные величины, восстановите данные, заданные косвенно, и определите искомую переменную. Схема помогает понять, какие значения следует подставить.
+\lead{Пример 2. Траектория камня}
+Высота камня над землёй описывается формулой $y=-\frac{x^2}{100}+x$, где $x$ --- горизонтальное расстояние в метрах от точки запуска. Стена имеет высоту 8 м. Камень должен пройти над ней с запасом не менее 1 м. Найдите наибольшее расстояние до стены.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.86\linewidth,height=49mm,axis lines=middle,xmin=0,xmax=103,ymin=0,ymax=29,xtick={10,50,90},ytick={9,25},yticklabel style={font=\scriptsize},xticklabel style={font=\scriptsize},xlabel={$x$, м},ylabel={$y$, м},label style={font=\small},clip=false,samples=200]
+\addplot[accent,very thick,domain=0:100]{x-x^2/100};
+\addplot[dashed,gray,domain=0:90]{9};
+\addplot[only marks,mark=*,mark size=2pt,darkaccent] coordinates {(10,9)(90,9)};
+\draw[gray,line width=2pt] (axis cs:90,0)--(axis cs:90,8);
+\node[anchor=east,font=\scriptsize] at (axis cs:88,4){стена 8 м};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Граничная высота $y=8+1=9$ м. Подставляем её в формулу:
+\[
+9=-\frac{x^2}{100}+x\quad\Longleftrightarrow\quad
+\frac{x^2}{100}-x+9=0.
+\]
+Умножаем всё уравнение на 100: $x^2-100x+900=0$.
+\[
+D=(-100)^2-4\cdot1\cdot900=6400,\qquad \sqrt D=80.
+\]
+\[
+x_1=\frac{100-80}{2}=10,\qquad x_2=\frac{100+80}{2}=90.
+\]
+Между корнями высота не ниже 9 м, поскольку ветви параболы направлены вниз. На границах высота равна 9 м. Наибольшее подходящее расстояние --- 90 м. Проверка: $90-90^2/100=9$.
+
+\textbf{Ответ:} 90 м.
+\clearpage
+\section{Прикладные задачи: дробная формула}
+\lead{Пример 3. Эффект Доплера}
+Частота $F$ связана с исходной частотой $F_0$ и скоростью $v$ формулой
+\[
+ F=\frac{F_0}{1-\frac vc},\qquad 0\le v<c,
+\]
+где $c$ --- скорость звука. Пусть $F_0=440$ Гц, $c=315$ м/с, а измеренная частота на 10 Гц больше исходной. Найдите $v$.
+
+\textbf{Шаг 1.} Восстановите величину, которая задана косвенно: $F=440+10=450$ Гц.
+
+\textbf{Шаг 2.} Подставьте данные и приведите запись к пропорции. Знаменатель положителен при $0\le v<315$.
+\[
+\frac{450}{1}=\frac{440}{1-\frac{v}{315}}.
+\]
+\textbf{Шаг 3.} Перемножьте крест-накрест, раскройте скобки и перенесите свободный член:
+\begin{align*}
+450\left(1-\frac{v}{315}\right)&=440,\\
+450-\frac{450v}{315}&=440,\\
+-\frac{450v}{315}&=-10.
+\end{align*}
+\textbf{Шаг 4.} Умножьте обе части на $-1$ и выделите неизвестную:
+\[
+\frac{450v}{315}=10\quad\Longleftrightarrow\quad
+v=\frac{10\cdot315}{450}=\frac{315}{45}=7.
+\]
+\textbf{Шаг 5.} Проверьте ограничение $0\le7<315$ и подставьте ответ:
+\[
+1-\frac7{315}=1-\frac1{45}=\frac{44}{45},\qquad
+\frac{440}{44/45}=450.
+\]
+\textbf{Ответ:} 7 м/с.
+\lead{Что проверить в условии}
+«На 10 больше» означает прибавление 10; «в 10 раз больше» означает умножение на 10. Уточняйте, какая величина задана, какую требуется найти и в каких единицах выражается результат.
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+{\Large\color{darkaccent} Алгоритм: решение прикладной задачи\par}
+\vspace{8mm}
+\begin{tikzpicture}[node distance=7mm,font=\small\setstretch{1.15}]
+\node[flowstart] (start) {Начало};
+\node[flowaction,below=of start] (read) {Прочитайте условие.\par Выпишите данные и искомую величину.};
+\node[flowaction,below=of read] (model) {Восстановите косвенные данные,\par при необходимости сделайте схему.};
+\node[flowaction,below=of model] (subst) {Подставьте в формулу.\par Запишите ограничения.};
+\node[flowdecision,below=of subst] (frac) {Уравнение\par содержит дроби?};
+\node[flowaction,below=10mm of frac,text width=58mm,xshift=-36mm] (clear) {Пропорция или умножение\par на общий знаменатель;\par учтите ограничения.};
+\node[flowaction,below=10mm of frac,text width=48mm,xshift=42mm] (solve) {Упростите уравнение\par и решите его.};
+\node[flowaction,below=15mm of solve,xshift=-42mm] (check) {Проверьте корни в исходной формуле.\par Отберите ответ по смыслу задачи.};
+\node[flowstart,below=of check] (end) {Запишите ответ};
+\draw[flowarrow] (start)--(read);
+\draw[flowarrow] (read)--(model);
+\draw[flowarrow] (model)--(subst);
+\draw[flowarrow] (subst)--(frac);
+\draw[flowarrow] (frac.west)-| node[pos=0.25,above]{Да} (clear.north);
+\draw[flowarrow] (frac.east)-| node[pos=0.25,above]{Нет} (solve.north);
+\draw[flowarrow] (clear.east)--(solve.west);
+\draw[flowarrow] (solve.south) |- (check.east);
+\draw[flowarrow] (check)--(end);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section*{Тренировочный блок}
+Выполняйте преобразования последовательно. Для уравнений с переменным знаменателем записывайте ограничения; в текстовых задачах проверяйте смысл ответа.
+\lead{Базовый уровень}
+\begin{enumerate}
+\item Найдите НОК чисел 36 и 48 с помощью разложения на простые множители.
+\item Вычислите: $\displaystyle \frac1{18}+\frac1{24}$.
+\item Решите уравнение: $\displaystyle\frac{x}{12}-\frac{x}{18}=\frac56$.
+\item Два равных участка дороги автомобиль проехал со скоростями 12 и 18 км/ч. Найдите среднюю скорость.
+\end{enumerate}
+\lead{Средний уровень}
+\begin{enumerate}[resume]
+\item Решите уравнение: $\displaystyle-\frac{360v}{252}=-10$.
+\item Три равных участка дороги пройдены со скоростями 18, 24 и 36 км/ч. Найдите среднюю скорость.
+\item Три равных участка пройдены со скоростями 24, 36 и $x$ км/ч. Средняя скорость равна 36 км/ч. Найдите $x$.
+\item Решите уравнение: $\displaystyle\frac{x^2}{50}-x+8=0$.
+\end{enumerate}
+\lead{Повышенный уровень}
+\begin{enumerate}[resume]
+\item Частота описывается формулой $\displaystyle F=\frac{F_0}{1-v/c}$, где $0\le v<c$. Исходная частота 480 Гц, скорость звука 350 м/с. Измеренная частота на 20 Гц больше исходной. Найдите $v$ в м/с.
+\item Высота камня над землёй равна $\displaystyle y=x-\frac{x^2}{80}$, где $x$ и $y$ измеряются в метрах. Стена имеет высоту 14 м. Требуется запас по высоте не менее 1 м. Найдите наибольшее расстояние от места запуска до стены.
+\end{enumerate}
+\clearpage
+\section*{Ответы}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}rX@{}}
+\toprule
+№ & Ответ\\\midrule
+1 & $144$\\
+2 & $\dfrac{7}{72}$\\[4pt]
+3 & $x=30$\\
+4 & $14{,}4$ км/ч\\
+5 & $v=7$\\
+6 & $24$ км/ч\\
+7 & $72$ км/ч\\
+8 & $x_1=10$, $x_2=40$\\
+9 & $14$ м/с\\
+10 & $60$ м\\\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{8mm}
+\section*{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{0.36\linewidth}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие\\\midrule
+Равные участки пути & Запишите одинаковый путь $s$ и времена $s/v_i$.\\
+Разные знаменатели & Найдите НОК; при необходимости добавьте переменный множитель.\\
+Многоуровневая дробь & Сначала упростите её знаменатель отдельно.\\
+Число равно дроби & Запишите число со знаменателем 1 и используйте пропорцию.\\
+Дроби в уравнении & Умножьте обе части на общий ненулевой знаменатель.\\
+Минусы в обеих частях & При необходимости умножьте обе части на $-1$.\\
+Косвенные данные & Найдите числовое значение перед подстановкой.\\
+Два допустимых корня & Отберите корень по требованию задачи и проверьте его.\\\bottomrule
+\end{tabularx}
+\end{document}
