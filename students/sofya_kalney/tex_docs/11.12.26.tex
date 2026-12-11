@@ -1,0 +1,282 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,top=23mm,bottom=22mm,left=20mm,right=20mm,headheight=25pt]{geometry}
+\usepackage{microtype,parskip,setspace,fancyhdr,xcolor,booktabs,tabularx,enumitem,tikz,tkz-euclide}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{aux}{HTML}{A06C35}
+\color{textgray}
+\onehalfspacing
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Окружность и касательные}
+\fancyhead[R]{\small София Кальней}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height\headrulewidth\hfill}}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=*,itemsep=8pt,topsep=4pt}
+\newcommand{\topic}[1]{\par\medskip{\Large\color{darkaccent}#1}\par\smallskip{\color{accent}\hrule height .4pt}\medskip}
+\newcommand{\subtopic}[1]{\par\medskip\textcolor{darkaccent}{\textbf{#1}}\par\smallskip}
+\newcommand{\cmu}{\,\text{см}}
+\tkzSetUpLine[line width=.75pt,color=darkaccent]
+\tkzSetUpPoint[color=darkaccent,fill=darkaccent,size=3]
+\tkzSetUpLabel[color=textgray,font=\small]
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{29mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{16mm}
+{\LARGE Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Окружность и касательные\par}
+\vspace{3mm}
+{\large Дополнительные построения\\ и прямоугольные треугольники\par}
+\vspace{16mm}
+{\large Подготовка к ОГЭ по математике\par}
+\vfill
+{\large София Кальней\par}
+\vspace{10mm}
+11 декабря 2026 г.\par
+\vspace{14mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Софии Кальней\par}
+\vspace{17mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,1) and (4,-.8) .. (6,0) .. controls (8,.8) and (10,-.9) .. (12,0);
+\fill[darkaccent] (6,0) circle (1.3pt);
+\end{tikzpicture}
+\vspace{5mm}
+\end{titlepage}
+\setcounter{page}{1}
+\topic{1. Главная идея: найти прямоугольный треугольник}
+Касательная — прямая, имеющая с окружностью ровно одну общую точку. Если $T$ — точка касания, а $O$ — центр окружности, то радиус $OT$ перпендикулярен касательной. Именно этот факт позволяет перейти от окружности к прямоугольному треугольнику.
+
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){O}\tkzDefPoint(0,2){T}\tkzDefPoint(4,2){M}
+\tkzDefPoint(-2.6,2){D}\tkzDefPoint(1.6,-1.2){S}
+\tkzDrawCircle[black!65](O,T)
+\tkzDrawSegments[accent](D,M M,S)
+\tkzDrawSegments[aux](O,T O,S)
+\tkzDrawSegment[dashed](O,M)
+\tkzMarkRightAngle[size=.23](O,T,M)
+\tkzMarkRightAngle[size=.23](O,S,M)
+\tkzDrawPoints(O,T,S,M)
+\tkzLabelPoints[left](O)\tkzLabelPoints[above](T,M)\tkzLabelPoints[below right](S)
+\end{tikzpicture}
+\end{center}
+\subtopic{Три свойства, которые нужно узнавать на чертеже}
+\begin{itemize}
+\item $OT=OS=r$ — радиусы одной окружности равны.
+\item $MT=MS$ — отрезки касательных, проведённых из одной внешней точки, равны.
+\item $OM$ — биссектриса угла $TMS$: прямоугольные треугольники $OTM$ и $OSM$ равны по гипотенузе и катету.
+\end{itemize}
+\subtopic{Пример. Длина касательной}
+Из точки $M$ проведена касательная $MT$ к окружности радиуса 6 см. Расстояние от $M$ до центра равно 10 см. В треугольнике $OTM$ угол $OTM$ прямой, а $OM$ — гипотенуза. По теореме Пифагора
+\[MT=\sqrt{OM^2-OT^2}=\sqrt{10^2-6^2}=8\cmu.\]
+Если известен острый угол $\alpha=\angle TMO$, то $\tg\alpha=OT/MT$. Выбирайте тригонометрическое отношение по известному и искомому катетам.
+\clearpage
+\topic{2. Дуги, центральные углы и треугольник из касательных}
+Градусная мера дуги равна мере соответствующего центрального угла. Три последовательные дуги, образующие всю окружность, в сумме дают $360^\circ$. Если две касательные в точках $J_1,J_2$ пересекаются в $B$, то в четырёхугольнике $BJ_1OJ_2$ два угла прямые. Поэтому
+\[\angle J_1BJ_2=180^\circ-\angle J_1OJ_2.\]
+Здесь берётся меньший центральный угол.
+\subtopic{Пример. Дуги относятся как $3:4:5$}
+Три касательные в точках деления окружности радиуса $r$ образуют треугольник $ABC$: $A$ — пересечение касательных в $J_1,J_3$, $B$ — в $J_1,J_2$, $C$ — в $J_2,J_3$. Найдём его площадь. Пусть последовательные дуги $J_3J_1$, $J_1J_2$, $J_2J_3$ равны $3x$, $4x$, $5x$.
+\[12x=360^\circ\ \Rightarrow\ x=30^\circ.\]
+Дуги равны $90^\circ,120^\circ,150^\circ$, поэтому углы $A,B,C$ равны $90^\circ,60^\circ,30^\circ$ соответственно.
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\tkzDefPoint(0,0){A}\tkzDefPoint(0,2.7320508){B}\tkzDefPoint(4.7320508,0){C}
+\tkzDefPoint(1,1){O}\tkzDefPoint(0,1){J1}\tkzDefPoint(1,0){J3}
+\tkzDefPoint(1.5,1.8660254){J2}
+\tkzDrawCircle[black!65](O,J1)
+\tkzDrawPolygon[accent](A,B,C)
+\tkzDrawSegments[aux](O,J1 O,J2 O,J3)
+\tkzDrawSegments[dashed](B,O C,O)
+\tkzMarkRightAngle[size=.17](O,J1,B)\tkzMarkRightAngle[size=.17](B,J2,O)\tkzMarkRightAngle[size=.17](O,J3,C)
+\tkzDrawPoints(A,B,C,O,J1,J2,J3)
+\tkzLabelPoints[below left](A)\tkzLabelPoints[above](B)\tkzLabelPoints[below right](C)\tkzLabelPoints[right](O)
+\tkzLabelPoint[left](J1){$J_1$}\tkzLabelPoint[above right](J2){$J_2$}\tkzLabelPoint[below](J3){$J_3$}
+\end{tikzpicture}
+\end{center}
+$AJ_1OJ_3$ — квадрат со стороной $r$. Отрезки $BO$ и $CO$ делят углы $B$ и $C$ пополам. В прямоугольных треугольниках с вершинами $B$ и $C$ получаем:
+\[ BJ_1=\frac r{\tg30^\circ}=\sqrt3r,\qquad CJ_3=\frac r{\tg15^\circ}.\]
+Следовательно, $AB=r+\sqrt3r$, $AC=r+r/\tg15^\circ$.
+\clearpage
+\topic{3. Площадь и периметр через отрезки касательных}
+\subtopic{Завершение примера с тремя дугами}
+Площадь прямоугольного треугольника равна половине произведения катетов:
+\[S_{ABC}=\frac{r^2}{2}(1+\sqrt3)\left(1+\frac{1}{\tg15^\circ}\right).\]
+Можно получить точное значение и без таблицы для $15^\circ$. Обозначим $u=BJ_1=BJ_2=\sqrt3r$, $v=CJ_3=CJ_2$. Тогда $BC=u+v$, а катеты равны $r+u$ и $r+v$. По теореме Пифагора
+\[(r+u)^2+(r+v)^2=(u+v)^2,\qquad v(u-r)=r(r+u).\]
+Отсюда $v=(2+\sqrt3)r$, поэтому $AC=(3+\sqrt3)r$ и
+\[\boxed{S_{ABC}=(3+2\sqrt3)r^2.}\]
+\subtopic{Пример. Периметр малого треугольника}
+Из точки $M$ проведены перпендикулярные касательные $MA,MB$ к окружности радиуса $r=1$. На меньшей дуге $AB$ между точками касания выбрана внутренняя точка $C$. Касательная в $C$ пересекает отрезки $MA,MB$ в $K,L$ соответственно. Найдём периметр $MKL$.
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\tkzDefPoint(0,0){M}\tkzDefPoint(0,1){A}\tkzDefPoint(1,0){B}\tkzDefPoint(1,1){O}
+\tkzDefPoint(.2928932,.2928932){C}\tkzDefPoint(0,.5857864){K}\tkzDefPoint(.5857864,0){L}
+\tkzDrawCircle[black!65](O,A)
+\tkzDrawSegments[accent](M,A M,B K,L)
+\tkzDrawSegments[aux](O,A O,B O,C)
+\tkzMarkRightAngle[size=.10](A,M,B)\tkzMarkRightAngle[size=.10](M,A,O)\tkzMarkRightAngle[size=.10](O,B,M)
+\tkzDrawPoints(M,A,B,O,C,K,L)
+\tkzLabelPoints[below left](M)\tkzLabelPoints[left](A,K)\tkzLabelPoints[below](L,B)\tkzLabelPoints[above right](O,C)
+\end{tikzpicture}
+\end{center}
+Так как $KA=KC$, $LB=LC$, а $KL=KC+CL$, то
+\[P=MK+KL+ML=(MK+KA)+(ML+LB)=MA+MB.\]
+Четырёхугольник $MAOB$ — квадрат: три его угла прямые, соседние стороны $OA=OB=r$. Следовательно, $MA=MB=r$ и $P=2r=2$.
+\clearpage
+\topic{4. Хорда и касательные: высота к гипотенузе}
+\subtopic{Две полезные формулы}
+В прямоугольном треугольнике $ABO$ с прямым углом при $B$ и высотой $BH$ к гипотенузе $AO$:
+\[ BH^2=AH\cdot HO,\qquad BH=\frac{AB\cdot BO}{AO}.\]
+Первое равенство следует из подобия треугольников $ABH$ и $BOH$, второе — из двух способов вычисления площади $ABO$.
+\subtopic{Пример. Найти радиус окружности}
+Основание $BC$ равнобедренного треугольника $ABC$ равно 8 см, высота $AH$ к основанию равна 3 см. Через $B,C$ проходит окружность, касающаяся боковых сторон в этих точках. Найдём её радиус.
+\begin{center}
+\begin{tikzpicture}[scale=.49]
+\tkzDefPoint(0,3){A}\tkzDefPoint(-4,0){B}\tkzDefPoint(4,0){C}\tkzDefPoint(0,0){H}\tkzDefPoint(0,-5.3333333){O}
+\tkzDrawCircle[black!65](O,B)\tkzDrawPolygon[accent](A,B,C)
+\tkzDrawSegments[aux](O,B O,C)\tkzDrawSegment[dashed](A,O)
+\tkzMarkRightAngle[size=.38](A,B,O)\tkzMarkRightAngle[size=.38](O,C,A)\tkzMarkRightAngle[size=.38](A,H,C)
+\tkzDrawPoints(A,B,C,H,O)
+\tkzLabelPoints[above](A)\tkzLabelPoints[left](B)\tkzLabelPoints[right](C,H)\tkzLabelPoints[below](O)
+\end{tikzpicture}
+\end{center}
+Высота равнобедренного треугольника делит основание пополам: $BH=HC=4$. Центр окружности лежит на серединном перпендикуляре к хорде $BC$, поэтому $A,H,O$ лежат на одной прямой. Радиус $BO$ перпендикулярен касательной $AB$. В прямоугольном треугольнике $ABO$ отрезок $BH$ является высотой к гипотенузе.
+\[BH^2=AH\cdot HO\quad\Rightarrow\quad HO=\frac{16}{3}.\]
+Из прямоугольного треугольника $BHO$:
+\[r=BO=\sqrt{4^2+\left(\frac{16}{3}\right)^2}=\frac{20}{3}\cmu.\]
+\clearpage
+\topic{5. Две окружности и общая внешняя касательная}
+Пусть радиусы окружностей $r$ и $R$ ($R\ge r$), расстояние между центрами $d=O_1O_2$, точки касания $A_1,A_2$. Длиной общей касательной называют длину отрезка между точками касания: $t=A_1A_2$.
+
+У внешней касательной центры лежат по одну сторону от прямой. Проведите радиусы $O_1A_1$, $O_2A_2$, линию центров и проекцию $O_1$ на радиус $O_2A_2$ (точка $B$).
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\tkzDefPoint(0,-1.3){O1}\tkzDefPoint(4.8,-2.7){O2}\tkzDefPoint(0,0){A1}\tkzDefPoint(4.8,0){A2}\tkzDefPoint(4.8,-1.3){B}
+\tkzDefPoint(-1.6,0){E}\tkzDefPoint(7.5,0){F}
+\tkzDrawCircle[black!60](O1,A1)\tkzDrawCircle[black!60](O2,A2)
+\tkzDrawSegment[accent,line width=1pt](E,F)
+\tkzDrawSegments[aux](O1,A1 O2,A2 O1,B)
+\tkzDrawSegment[dashed](O1,O2)
+\tkzMarkRightAngle[size=.18](O1,A1,A2)\tkzMarkRightAngle[size=.18](O1,B,O2)
+\tkzDrawPoints(O1,O2,A1,A2,B)
+\tkzLabelPoint[left](O1){$O_1$}\tkzLabelPoint[below](O2){$O_2$}\tkzLabelPoint[above](A1){$A_1$}\tkzLabelPoint[above](A2){$A_2$}\tkzLabelPoints[right](B)
+\end{tikzpicture}
+\end{center}
+Четырёхугольник $O_1A_1A_2B$ — прямоугольник, значит $O_1B=t$, $A_2B=r$. Второй катет $BO_2=R-r$. Гипотенуза $O_1O_2=d$.
+\[\boxed{t_{\text{внеш}}=\sqrt{d^2-(R-r)^2}.}\]
+Если $R=r$, то радиусы равны и $t=d$ (вспомогательный треугольник вырождается). Для положительной длины общей внешней касательной требуется $d>R-r$.
+\subtopic{Пример}
+Радиусы окружностей 13 и 27, расстояние между центрами 50. Тогда
+\[t_{\text{внеш}}=\sqrt{50^2-(27-13)^2}=\sqrt{2304}=48.\]
+\clearpage
+\topic{6. Общая внутренняя касательная}
+У внутренней касательной центры лежат по разные стороны от прямой. Продлите радиус меньшей окружности за точку касания $A_1$. Опустите на это продолжение перпендикуляр из центра $O_2$; его основание обозначим $B$.
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\tkzDefPoint(0,1.3){O1}\tkzDefPoint(3,-2.7){O2}\tkzDefPoint(0,0){A1}\tkzDefPoint(3,0){A2}\tkzDefPoint(0,-2.7){B}
+\tkzDefPoint(-1.8,0){E}\tkzDefPoint(5.9,0){F}
+\tkzDrawCircle[black!60](O1,A1)\tkzDrawCircle[black!60](O2,A2)
+\tkzDrawSegment[accent,line width=1pt](E,F)
+\tkzDrawSegments[aux](O1,A1 O2,A2 A1,B B,O2)
+\tkzDrawSegment[dashed](O1,O2)
+\tkzMarkRightAngle[size=.19](O1,A1,A2)\tkzMarkRightAngle[size=.19](O1,B,O2)
+\tkzDrawPoints(O1,O2,A1,A2,B)
+\tkzLabelPoint[left](O1){$O_1$}\tkzLabelPoint[below](O2){$O_2$}\tkzLabelPoint[below left](A1){$A_1$}\tkzLabelPoint[above](A2){$A_2$}\tkzLabelPoints[below left](B)
+\end{tikzpicture}
+\end{center}
+Из прямоугольника $A_1A_2O_2B$ получаем $BO_2=t$, $A_1B=R$. Значит, $O_1B=r+R$. По теореме Пифагора
+\[\boxed{t_{\text{внутр}}=\sqrt{d^2-(R+r)^2}.}\]
+Для положительной длины внутренней касательной требуется $d>R+r$.
+
+\textcolor{darkaccent}{Пример.} При $R=27$, $r=13$, $d=50$ имеем $t_{\text{внутр}}=\sqrt{50^2-40^2}=30$. При $d>R+r$ существуют две внешние и две внутренние общие касательные; внутри каждого типа длины отрезков равны.
+\subtopic{Если вместо расстояния дано отношение}
+Радиусы равны 3 и 4, центры по разные стороны от касательной. Известно $d:t=2:\sqrt3$. Пусть $d=2x$, $t=\sqrt3x$, где $x>0$. Тогда
+\[(2x)^2=(\sqrt3x)^2+7^2\ \Rightarrow\ x=7,\quad d=14.\]
+\clearpage
+\topic{Алгоритм: общая касательная двух окружностей}
+\vspace{8mm}
+\begin{center}
+\begin{tikzpicture}[node distance=9mm, >=Stealth, every node/.style={font=\small,align=center}, act/.style={draw=accent,rounded corners=3pt,text width=9cm,minimum height=11mm,inner sep=5pt}, term/.style={draw=accent,ellipse,text width=5.5cm,minimum height=9mm}, dec/.style={draw=accent,diamond,aspect=2.4,text width=4.4cm,inner sep=1pt}, branch/.style={draw=accent,rounded corners=3pt,text width=5.5cm,minimum height=15mm,inner sep=4pt}]
+\node[term] (s) {Две окружности\\и касательная};
+\node[act,below=of s] (r) {Проведите радиусы к точкам касания и линию центров.};
+\node[dec,below=of r] (q) {Центры по одну сторону от касательной?};
+\node[branch,below left=12mm and -4mm of q] (e) {Внешняя касательная\\ Катет $k=R-r$};
+\node[branch,below right=12mm and -4mm of q] (i) {Внутренняя касательная\\ Катет $k=R+r$};
+\node[act,below=29mm of q] (p) {Проведите проекцию центра на радиус другой окружности или его продолжение. При $k=0$ сразу $t=d$.};
+\node[act,below=of p] (f) {Запишите $d^2=t^2+k^2$ и подставьте данные.};
+\node[act,below=of f] (v) {Найдите искомую длину. Проверьте $d>k$ для ненулевого отрезка и $t\le d$.};
+\node[term,below=of v] (end) {Запишите ответ};
+\draw[->] (s)--(r);\draw[->](r)--(q);
+\draw[->](q.south west) -- node[above left]{да} (e.north);
+\draw[->](q.south east) -- node[above right]{нет} (i.north);
+\draw[->](e.south) -- ++(0,-4mm) -| ([xshift=-25mm]p.north);\draw[->](i.south) -- ++(0,-4mm) -| ([xshift=25mm]p.north);
+\draw[->](p)--(f);\draw[->](f)--(v);\draw[->](v)--(end);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{Тренировочный блок}
+Выполняйте задачи с чертежом. Обозначайте точки касания, проводите нужные радиусы и отмечайте прямые углы. Записывайте обоснования равенств, затем вычисления и ответ с единицами измерения. Числовые длины даны в сантиметрах.
+\subtopic{Средний уровень}
+\begin{enumerate}
+\item Из точки $M$, расположенной вне окружности с центром $O$, проведены две касательные $MA$ и $MB$. Точки $A$ и $B$ являются точками касания. Радиус окружности равен 5 см, а расстояние от точки $M$ до центра $O$ равно 13 см. Найдите длины отрезков $MA$ и $MB$.
+\item К окружности с центром $O$ в точках $A$ и $B$ проведены касательные, пересекающиеся в точке $M$. Меньший центральный угол $AOB$ равен $124^\circ$. Найдите угол $AMB$, образованный отрезками касательных.
+\item Из точки $M$ проведены две взаимно перпендикулярные касательные $MA$ и $MB$ к окружности радиуса 3 см. На меньшей дуге $AB$, между её концами, выбрана точка $C$. Касательная в точке $C$ пересекает отрезки $MA$ и $MB$ в точках $K$ и $L$ соответственно. Найдите периметр треугольника $MKL$.
+\item Из внешней точки $M$ к окружности радиуса 4 см проведены касательные $MA$ и $MB$, причём $\angle AMB=60^\circ$. Точки $A$ и $B$ — точки касания. Найдите длину отрезка $MA$.
+\item Две окружности с центрами $O_1$ и $O_2$ имеют радиусы 3 см и 8 см. Расстояние между центрами равно 13 см. Общая внешняя касательная касается первой окружности в точке $A_1$, второй — в точке $A_2$. Найдите длину отрезка $A_1A_2$.
+\end{enumerate}
+\clearpage
+\topic{Тренировочный блок (продолжение)}
+\subtopic{Уровень выше среднего}
+\begin{enumerate}[start=6]
+\item Две окружности радиусов 5 см и 7 см расположены так, что расстояние между их центрами равно 13 см. Проведена общая внутренняя касательная, причём центры окружностей лежат по разные стороны от неё. Точки касания обозначены $A$ и $B$. Найдите длину отрезка $AB$.
+\item Радиусы двух окружностей равны 6 см и 9 см, а расстояние между их центрами равно 17 см. К окружностям проведены общие внешняя и внутренняя касательные. Для каждой касательной найдите расстояние между её точками касания с окружностями. Объясните, почему полученные длины различаются.
+\item Окружности радиусов 4 см и 5 см с центрами $O_1$ и $O_2$ касаются одной прямой в точках $M_1$ и $M_2$ соответственно. Центры лежат по разные стороны от этой прямой. Известно, что отношение расстояния между центрами к расстоянию между точками касания равно $5:4$. Найдите длины отрезков $O_1O_2$ и $M_1M_2$.
+\subtopic{Сложный уровень}
+\item В равнобедренном треугольнике $ABC$ основание $BC$ равно 12 см, высота $AH$, проведённая к основанию, равна $4{,}5$ см. Построена окружность, проходящая через вершины $B$ и $C$ и касающаяся прямых $AB$ и $AC$ в этих вершинах. Найдите радиус этой окружности.
+\item На окружности радиуса 2 см отмечены три точки $J_1,J_2,J_3$. Они делят окружность на три последовательные дуги $J_3J_1$, $J_1J_2$, $J_2J_3$, градусные меры которых относятся как $3:4:5$. В каждой из этих точек проведена касательная; три касательные образуют треугольник $ABC$. Найдите все три угла этого треугольника и его площадь. Точный ответ запишите с радикалом или в виде выражения через тангенс $15^\circ$.
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}r X@{}}
+\toprule
+№ & Ответ \\
+\midrule
+1 & $MA=MB=12\cmu$ \\
+2 & $56^\circ$ \\
+3 & $6\cmu$ \\
+4 & $4\sqrt3\cmu$ \\
+5 & $12\cmu$ \\
+6 & $5\cmu$ \\
+7 & Внешняя: $2\sqrt{70}\cmu$; внутренняя: $8\cmu$. Во втором случае вычитается квадрат суммы радиусов, в первом — квадрат их разности. \\
+8 & $O_1O_2=15\cmu$, $M_1M_2=12\cmu$ \\
+9 & $10\cmu$ \\
+10 & $90^\circ,60^\circ,30^\circ$; $(12+8\sqrt3)\,\text{см}^2$ \\
+\bottomrule
+\end{tabularx}
+\subtopic{Итоговая памятка: что проверять перед сдачей}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth} X@{}}
+\toprule
+Сигнал в условии & Полезное действие \\
+\midrule
+Есть касательная & Проведите радиус к точке касания; отметьте $90^\circ$. \\
+Две касательные из точки & Приравняйте отрезки; проведите биссектрису к центру. \\
+Дуги в отношении & Введите общую часть, используйте сумму $360^\circ$. \\
+Хорда и касательные & Найдите середину хорды и ось симметрии; проверьте наличие высоты к гипотенузе. \\
+Две окружности & Проведите линию центров и проекцию. Выберите сумму или разность радиусов. \\
+Прямоугольный треугольник & Определите гипотенузу; выберите Пифагора, подобие или тригонометрию. \\
+\bottomrule
+\end{tabularx}
+\end{document}
