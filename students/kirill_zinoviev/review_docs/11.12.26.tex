@@ -1,0 +1,118 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{CMU Serif}{\setmainfont{CMU Serif}}{\setmainfont{Noto Serif}}
+  \usepackage{babel}
+  \babelprovide[import,main]{russian}
+\fi
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,xcolor,tikz,fancyhdr}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{error}{HTML}{A33B36}
+\usepackage[colorlinks=true,linkcolor=darkaccent]{hyperref}
+\emergencystretch=3em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Ревью домашней работы}
+\fancyhead[R]{\small Кирилл Зиновьев}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\parttitle}[1]{\par\medskip\textbf{#1}\par\nopagebreak}
+\newcommand{\mistake}[1]{\par\medskip\textcolor{error}{\textbf{Ошибка:}} #1\par}
+\newcommand{\idea}[1]{\par\medskip\textcolor{blue!60!black}{\textbf{Ключевая идея:}} #1\par}
+\newcommand{\result}[1]{\par\medskip\textcolor{darkaccent}{\textbf{Итог:}} #1\par}
+\newcommand{\signature}{Лёвин Артём Александрович\\эксклюзивно для Кирилла Зиновьева}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{28mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{17mm}
+{\Huge Ревью домашней работы\par}
+\vspace{12mm}
+{\LARGE\color{accent} Линейные уравнения и пропорции\par}
+\vfill
+{\Large Кирилл Зиновьев\par}
+\vspace{10mm}
+11 декабря 2026 г.\par
+\vspace{15mm}
+{\small\signature\par}
+\vspace{18mm}
+\begin{tikzpicture}
+\draw[accent,line width=.7pt] (0,0) .. controls (2,.6) and (4,-.6) .. (6,0) .. controls (8,.6) and (10,-.6) .. (12,0);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\section*{Сводная таблица}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}c p{29mm} X p{27mm} p{30mm}@{}}
+\toprule
+№ & Тема & Суть ошибки & Ваш ответ & Правильный ответ\\
+\midrule
+\hyperref[task:4]{4} & Линейное уравнение & Приближение записано как точное равенство & $1{,}5556$ & $\frac{14}{9}$\\
+\hyperref[task:8]{8} & Пропорция & Не применено основное свойство; неверное итоговое равенство, вывод отсутствует & $\frac49$ & Да; $126=126$\\
+\bottomrule
+\end{tabularx}
+\clearpage
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}{\Huge\color{darkaccent} Разбор ошибок}\end{center}
+\vspace*{\fill}
+\clearpage
+\phantomsection\label{task:4}
+\section*{Задание 4. Точный корень уравнения}
+\parttitle{Текст задания}
+Решите уравнение $9x=14$.
+\parttitle{Ваше решение}
+\[x=14:9,\qquad x=1{,}5556.\]
+\textbf{Ваш ответ:} $x=1{,}5556$.
+\mistake{Потеря точности при записи результата деления.}
+\parttitle{Где именно возникает ошибка}
+Последний правильный шаг: $x=14:9$. Первый неверный шаг: $x=1{,}5556$.
+\parttitle{Почему это неверно}
+Деление четырнадцати на девять даёт бесконечную периодическую дробь: $14:9=1{,}555\ldots$. Число $1{,}5556$ получается при округлении до четырёх знаков после запятой. Оно близко к точному корню, но отличается от него. Знак равенства требует точного совпадения значений. Условие задания округления не требует.
+\idea{Если деление не заканчивается, сохраните результат в виде обыкновенной дроби. Для приближённого значения используйте знак $\approx$.}
+\parttitle{Исправление и полное решение}
+Коэффициент при неизвестном равен девяти. Делим обе части уравнения на девять; это допустимо, поскольку девять отлично от нуля:
+\[9x=14,\qquad \frac{9x}{9}=\frac{14}{9},\qquad x=\frac{14}{9}.\]
+Дробь несократима. Допустима также точная периодическая запись $1{,}(5)$.
+\parttitle{Проверка}
+\[9\cdot\frac{14}{9}=14,\qquad 9\cdot1{,}5556=14{,}0004\ne14.\]
+\result{Точный ответ: $x=\dfrac{14}{9}$. Приближённо $x\approx1{,}5556$.}
+\parttitle{Задача на закрепление}
+Решите уравнение $7x=19$. Запишите точный корень.
+\clearpage
+\phantomsection\label{task:8}
+\section*{Задание 8. Основное свойство пропорции}
+\parttitle{Текст задания}
+Проверьте, является ли равенство $\dfrac69=\dfrac{14}{21}$ пропорцией, используя её основное свойство.
+\parttitle{Ваше решение}
+Записано исходное равенство, сделаны сокращения; в конце читается дробь $\frac49$. Зачёркнутые промежуточные записи не воспроизводятся, поскольку их нельзя прочитать однозначно.
+\textbf{Ваш ответ:} дробь $\frac49$; словесный вывод отсутствует.
+\mistake{Требуемая проверка произведений не выполнена; итоговая дробь не равна исходным дробям.}
+\parttitle{Где именно возникает ошибка}
+Последний достоверно правильный шаг --- запись $\frac69=\frac{14}{21}$ как равенства, подлежащего проверке. Далее следуют сокращения; первый достоверно неверный результат --- $\frac49$. Точный переход внутри зачёркнутого фрагмента установить нельзя.
+\parttitle{Почему это неверно}
+Пропорция --- равенство двух отношений. В записи $\frac ab=\frac cd$ крайние члены --- $a$ и $d$, средние --- $b$ и $c$. При $b\ne0$ и $d\ne0$ равенство верно тогда и только тогда, когда $ad=bc$. Сокращать дроби допустимо, деля числитель и знаменатель каждой дроби на один общий ненулевой множитель. Однако в этом задании прямо указан способ проверки через произведения.
+\idea{Вычислите отдельно произведение крайних членов и произведение средних членов. Затем сравните их и сформулируйте вывод.}
+\parttitle{Исправление и полное решение}
+Знаменатели $9$ и $21$ отличны от нуля. Крайние члены --- $6$ и $21$, средние --- $9$ и $14$.
+\[6\cdot21=126,\qquad 9\cdot14=126.\]
+Произведения равны, поэтому данное равенство является пропорцией.
+\parttitle{Дополнительная проверка}
+\[\frac69=\frac23,\qquad \frac{14}{21}=\frac23,\qquad \frac49\ne\frac23.\]
+\result{Да, это пропорция: $6\cdot21=9\cdot14$.}
+\parttitle{Задача на закрепление}
+Проверьте, является ли равенство $\dfrac{8}{12}=\dfrac{15}{20}$ пропорцией, используя её основное свойство. Сформулируйте вывод.
+\vfill
+\begin{center}\small\signature\end{center}
+\end{document}
