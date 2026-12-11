@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Статика · Правило моментов · v2.0</title><style>
+:root{color-scheme:light;--ink:#17263b;--muted:#58687a;--line:#dce4ec;--paper:#fff;--bg:#f4f7fa;--blue:#245ba9;--red:#b64339;--green:#16745c;--purple:#7945a5}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,-apple-system,'Segoe UI',sans-serif}
+header{background:#13263e;color:white;padding:28px max(20px,calc((100vw - 1200px)/2));}
+header h1{font-size:clamp(25px,4vw,40px);margin:4px 0 6px;line-height:1.15}
+header p{margin:0;color:#d4dfef;max-width:800px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#9eb9df}
+main{max-width:1240px;margin:auto;padding:20px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px}
+nav{align-self:start;position:sticky;top:15px;display:grid;gap:6px}
+button,input{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;padding:9px 12px;text-align:left}
+button:hover{border-color:var(--blue)}
+button:focus-visible,input:focus-visible{outline:3px solid #79a4e7;outline-offset:3px}
+nav button[aria-current=true]{background:#e5eefc;border-color:#94b4e7;color:#15458c;font-weight:700}
+nav button small{display:block;color:var(--muted);font-weight:400}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 2px 6px #13263e06}
+h2,h3{line-height:1.25;margin:0 0 12px}
+h2{font-size:25px}
+h3{font-size:18px}
+p{margin:8px 0 12px}
+.problem{font-size:17px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,1fr);gap:16px;align-items:start}
+.diagram{padding:10px 12px 14px}
+.diagram svg{width:100%;height:auto;display:block;background:#fbfcfe;border-radius:8px}
+.diagram .legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12px;margin:10px 0;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+.toggles label{cursor:pointer}
+.control{margin:0 0 13px}
+.control label{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
+.control output{color:var(--blue);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.subtle{font-size:13px;color:var(--muted)}
+.answer{background:#eef5ff;padding:14px;border-radius:9px;margin:14px 0 0}
+.answer strong{font-size:22px;display:block;color:#15458c;font-variant-numeric:tabular-nums}
+.answer math{font-size:1.15em}
+.step{border-top:1px solid var(--line);padding:12px 0}
+.step:first-of-type{border-top:0}
+.step button{display:flex;gap:10px;align-items:center;width:100%;border:0;padding:5px 0;background:transparent;font-weight:700}
+.step button[aria-pressed=true]{color:var(--blue)}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:50%;background:#e9eff7;color:#285483}
+.step .content{padding-left:38px}
+.eq{overflow-x:auto;padding:7px 4px;margin:6px 0;background:#f7f9fc;border-radius:5px;text-align:center}
+.eq math{font-size:1.12em}
+.note{border-left:3px solid #d59a45;padding:8px 12px;background:#fff9ed;font-size:14px;margin:10px 0}
+.meters{display:grid;gap:7px;margin:10px 0}
+.meter{display:grid;grid-template-columns:76px 1fr 90px;align-items:center;gap:7px;font-size:13px}
+.track{height:10px;background:#e8eef5;border-radius:8px;overflow:hidden}
+.bar{height:100%;border-radius:8px}
+.quiz{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.quiz input{width:150px;padding:8px;border:1px solid var(--line);border-radius:7px}
+.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.result{font-weight:600;margin:8px 0;min-height:1.5em}
+.bottom{display:flex;justify-content:space-between;gap:10px}
+.bottom button:disabled{opacity:.4;cursor:default}
+footer{max-width:1240px;padding:0 20px 30px;margin:auto;color:var(--muted);font-size:13px}
+math{font-family:'Cambria Math','STIX Two Math',math;font-size:1.05em}
+svg text{font:14px system-ui,sans-serif;paint-order:stroke;stroke:#fbfcfe;stroke-width:3px;stroke-linejoin:round}
+svg .tiny{font-size:12px}
+svg .pivot{fill:#fff;stroke:#17263b;stroke-width:2}
+svg .body{stroke:#425b75;stroke-width:8;stroke-linecap:round;fill:none}
+svg .ground{stroke:#8a9bad;stroke-width:2;fill:none}
+svg .arm{stroke:var(--purple);stroke-width:1.7;stroke-dasharray:6 4;fill:none}
+svg .dim{stroke:#8996a7;stroke-width:1;stroke-dasharray:3 3;fill:none}
+svg .force{stroke-width:2.7;stroke-linecap:round;fill:none}
+svg .angle{stroke:#697d91;stroke-width:1.5;fill:none}
+svg .center{fill:#17263b}
+svg .surface{fill:#e9eef4;stroke:#8a9bad;stroke-width:1.5}
+svg .faded{opacity:.18}
+svg .emph{stroke-width:3.3}
+ @media(max-width:850px){main{grid-template-columns:1fr;padding:12px}
+nav{position:static;display:flex;overflow:auto;gap:6px;padding-bottom:5px}
+nav button{min-width:155px}
+.layout{grid-template-columns:1fr}
+.panel{padding:15px}
+}
+@media print{header{background:white;color:#111;padding:0}
+header p,.eyebrow{color:#555}
+main{display:block;padding:0}
+nav,.toggles,.bottom,.quiz,.control input,#reset{display:none}
+.panel{break-inside:avoid;box-shadow:none}
+.layout{grid-template-columns:1.3fr 1fr}
+}
+
+
+.modebar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.modebar button[aria-pressed=true]{background:#245ba9;color:white;border-color:#245ba9}.status{border-left:3px solid #16745c;padding:8px 12px;background:#edf8f4}.status.bad{border-color:#b64339;background:#fff2ef}.diagram svg{height:clamp(280px,44vw,470px)}.force-table{width:100%;border-collapse:collapse;font-size:13px}.force-table td,.force-table th{padding:5px;text-align:right;border-bottom:1px solid var(--line)}.force-table th:first-child,.force-table td:first-child{text-align:left}.scroll-table{overflow:auto}.smallbtn{font-size:13px}.experiment{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.quiz-feedback{min-height:1.6em}.muted{color:var(--muted)}.chip{display:inline-block;font-size:12px;color:#245ba9;font-weight:600}.legend{line-height:1.3}.diagram svg text{font-size:13px}.step .content{padding-left:0}.step button{display:block}.task-data{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:5px}.task-data span{background:#f4f7fa;padding:5px 8px;border-radius:4px;font-size:13px}@media print{.modebar,.experiment,#quizPanel,.toggles,nav,.bottom,#reset{display:none!important}.diagram svg{height:300px}}
+
+.diagram svg{height:clamp(280px,36vw,410px)}.experiment output{font-weight:600;color:var(--blue)}
+</style></head>
+<body><header><div class="eyebrow">Механика / интерактивная лаборатория · v2.0</div><h1>Равновесие твёрдого тела</h1><p>Семь задач на правило моментов: изучение, эксперимент и самостоятельное решение.</p></header>
+<main><nav id="nav" aria-label="Выбор задачи"></nav><article>
+<section class="panel"><div id="taskNum" class="subtle"></div><h2 id="title"></h2><p id="problem" class="problem"></p><div id="assumption" class="note"></div><div class="modebar" role="group" aria-label="Режим работы"><button data-mode="study">Изучение</button><button data-mode="experiment">Эксперимент</button><button data-mode="quiz">Самостоятельно</button></div><p id="modeNote" class="subtle"></p></section>
+<div class="layout"><section class="panel diagram"><h3>Расчётная схема</h3><svg id="svg" viewBox="0 0 640 390" role="img" aria-label="Схема тела, сил и плеч"></svg><div id="diagramTools"><div class="legend"><span><i class="dot" style="background:#b64339"></i>сила тяжести</span><span><i class="dot" style="background:#245ba9"></i>исследуемая сила</span><span><i class="dot" style="background:#16745c"></i>реакции и трение</span><span><i class="dot" style="background:#7945a5"></i>плечи моментов</span></div><div class="toggles"><label><input id="forces" type="checkbox" checked> Силы</label><label><input id="arms" type="checkbox" checked> Плечи</label><label><input id="dims" type="checkbox" checked> Геометрия</label></div></div><p id="diagramNote" class="subtle"></p></section>
+<section class="panel"><h3>Параметры</h3><div id="controls"></div><div id="given" class="task-data"></div><button id="reset">Сбросить параметры</button><div id="experiment" class="experiment" hidden><label for="experimentValue" id="experimentLabel"></label><output id="experimentOut"></output><input id="experimentValue" type="range"><button id="equilibrium" class="smallbtn">Установить расчётный порог</button></div><div class="answer" id="answer"></div></section></div>
+<section id="balancePanel" class="panel"><h3>Силы и моменты относительно O</h3><div id="status" class="status" role="status"></div><div id="meters" class="meters"></div><div id="balance"></div><div id="forceTable"></div><div id="extra" class="subtle"></div></section>
+<section id="stepsPanel" class="panel"><h3>Пошаговое решение</h3><p class="subtle">Выберите шаг, чтобы выделить соответствующие элементы схемы.</p><div id="steps"></div></section>
+<section id="quizPanel" class="panel" hidden><h3>Самостоятельное решение</h3><p id="quizPrompt"></p><form id="quizForm" class="quiz"><input id="quizInput" type="text" inputmode="decimal" aria-label="Численный ответ" placeholder="Ваш ответ" autocomplete="off"><span id="quizUnit"></span><button class="primary" type="submit">Проверить</button></form><div id="feedback" class="result" aria-live="polite"></div><button id="hint">Следующая подсказка</button> <button id="reveal">Показать решение</button> <button id="newValues">Другие параметры</button><div id="hintContent"></div></section>
+<div class="bottom"><button id="prev">← Предыдущая</button><button id="next">Следующая →</button></div></article></main>
+<footer>Система СИ; g = 9,81 м/с². Положительный момент направлен против часовой стрелки. Эксперименты при потере равновесия — диагностические силовые пробы в фиксированной геометрии, без интегрирования движения. Автономный HTML, SVG и MathML.</footer>
+<script>(()=>{'use strict';
+// SI coordinates: x to the right, y upwards. Positive moment = counter-clockwise.
+const g = 9.81;
+const rad = degrees => degrees * Math.PI / 180;
+const deg = radians => radians * 180 / Math.PI;
+const point = (x, y) => ({x, y});
+const moment = (force, pivot) => (force.point.x - pivot.x) * force.vector.y - (force.point.y - pivot.y) * force.vector.x;
+const magnitude = force => Math.hypot(force.vector.x, force.vector.y);
+const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+// Orthogonal projection onto the line of action; used by both SVG and force table.
+function lever(force, pivot) {
+  const n = magnitude(force);
+  if (!n) return {foot: pivot, distance: 0};
+  const u = point(force.vector.x/n, force.vector.y/n);
+  const k = (pivot.x-force.point.x)*u.x + (pivot.y-force.point.y)*u.y;
+  const foot = point(force.point.x+k*u.x, force.point.y+k*u.y);
+  return {foot, distance: Math.abs(moment(force,pivot))/n};
+}
+function balance(state) {
+  return state.forces.reduce((b, f) => {
+    const m = moment(f,state.pivot);
+    b.fx += f.vector.x; b.fy += f.vector.y; b.net += m;
+    b.cc += Math.max(0,m); b.cw += Math.max(0,-m);
+    return b;
+  }, {fx:0,fy:0,net:0,cc:0,cw:0});
+}
+function parseDecimal(raw) {
+  const s = String(raw).trim();
+  return /^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][+-]?\d+)?$/.test(s) && Number.isFinite(Number(s.replace(',','.'))) ? Number(s.replace(',','.')) : null;
+}
+// Each model builds a single state. Forces are never independently reconstructed by the renderer.
+// experiment: F/Fcrit (1–4), x/l (5), degrees (6), F/mg (7).
+function solve(id, p, experiment = null) {
+  const w = p.m*g, O = point(0,0), s = {pivot:O, forces:[], shapes:[], dimensions:[], data:[], checks:[], ref:1, answer:0, note:'', regime:'Равновесие', valid:true};
+  const add = (name, at, fx, fy, type='reaction') => s.forces.push({name,point:at,vector:point(fx,fy),type});
+  const rod = (a,b) => s.shapes.push({kind:'rod',a,b});
+  const surface = (a,b) => s.shapes.push({kind:'surface',a,b});
+  const mark = (at, name='') => s.shapes.push({kind:'mark',at,name});
+  const rect = (a,b) => s.shapes.push({kind:'rect',a,b});
+  const circle = (at,r) => s.shapes.push({kind:'circle',at,r});
+  const dim = (a,b,name) => s.dimensions.push({a,b,name});
+  const angleMark = (at,from,to,name='α') => s.dimensions.push({kind:'angle',at,from,to,name});
+  const grav = at => add('mg',at,0,-w,'weight');
+  const data = (name,value,unit) => s.data.push({name,value,unit});
+  const check = (name,actual,limit) => s.checks.push({name,actual,limit});
+  const invalid = (regime,note) => {s.valid=false;s.regime=regime;s.note=note;};
+  const midpoint = (a,b) => point((a.x+b.x)/2,(a.y+b.y)/2);
+  const close = (a,b) => Math.abs(a-b) <= 1e-10*Math.max(1,Math.abs(a),Math.abs(b));
+  if (id===0) {
+    const t=rad(p.a), L=p.l, B=point(L*Math.cos(t),L*Math.sin(t)), A=midpoint(O,B);
+    s.ref=L; s.answer=w*Math.cos(t)/2;
+    const f=s.answer*(experiment??1), fx=-f*Math.sin(t), fy=f*Math.cos(t);
+    surface(point(-.22*L,0),point(Math.max(B.x+.25*L,.5*L),0));rod(O,B);mark(A);dim(O,B,'l');angleMark(O,0,t);
+    grav(A);add('F',B,fx,fy,'known');add('N',O,0,w-fy);add('Rₓ',O,-fx,0);
+    data('Угол α',p.a,'°');
+    s.note='Нижний конец закреплён от смещения; показан момент при выбранной конфигурации.';
+    if (!close(f,s.answer)) invalid('Нарушение вращательного равновесия','Нижний конец удерживается. Ненулевой момент задаёт начальную тенденцию вращения.');
+  } else if (id===1) {
+    const L=p.k*p.r,H=Math.sqrt(L*L-4*p.r*p.r),B=point(2*p.r,H),A=midpoint(O,B);
+    s.ref=L;s.answer=w*p.r/H;const n=s.answer*(experiment??1);
+    surface(O,point(0,H+.13*L));surface(point(B.x,0),point(B.x,H+.13*L));surface(O,point(B.x,0));rod(O,B);mark(A);dim(O,point(B.x,0),'2R');dim(O,B,'l');angleMark(O,0,Math.atan2(H,2*p.r));
+    grav(A);add('N',B,-n,0,'known');add('N₀x',O,n,0);add('N₀y',O,0,w);
+    data('Длина l',L,'м');data('Высота',H,'м');
+    s.note='Стенки гладкие; сила давления на стенку равна N по модулю.';
+    if (!close(n,s.answer)) invalid('Пробная реакция не уравновешивает карандаш','Виртуальная проверка момента: пробная реакция стены не является независимой внешней силой.');
+  } else if (id===2) {
+    const R=p.r,H=p.k*R,dy=R-H,dx=Math.sqrt(H*(2*R-H)),A=point(dx,dy),floor=point(dx,-H);
+    s.ref=2*R;s.answer=w*dx/dy;const f=s.answer*(experiment??1);
+    rect(point(-1.6*R,-H),O);surface(point(-1.6*R,-H),point(dx+1.5*R,-H));circle(A,R);mark(A);dim(O,A,'R');dim(point(-1.35*R,-H),point(-1.35*R,0),'h');
+    grav(A);add('F',A,-f,0,'known');
+    // Below onset both contacts exist. Above onset retain only the radial corner reaction at rest.
+    const n=f<=s.answer ? f*R/dx : (f*dx+w*dy)/R;
+    const floorN=Math.max(0,w-n*dy/R);
+    add('Nₒ',O,n*dx/R,n*dy/R);add('Nпол',floor,0,floorN);
+    data('Высота h',H,'м');data('Реакция пола',floorN,'Н');
+    if (f<s.answer && !close(f,s.answer)) {s.regime='Оба контакта сохранены';s.note='Реакция пола положительна, колесо остаётся на нижнем уровне.';}
+    else if (close(f,s.answer)) {s.regime='Начало подъёма';s.note='Реакция пола равна нулю; колесо готово повернуться вокруг ребра.';}
+    else invalid('Подъём: статическое равновесие потеряно','Контакт с полом потерян; показана мгновенная силовая проба при исходной геометрии, без интегрирования движения.');
+  } else if (id>=3 && id<=5) {
+    const L=p.l, minAngle=id===5?Math.atan((1-p.u1*p.u2)/(2*p.u1)):rad(p.a);
+    const t=id===5 && experiment!==null?rad(experiment):minAngle;
+    const B=point(-L*Math.cos(t),L*Math.sin(t));s.ref=L;
+    surface(point(B.x,0),point(B.x,Math.max(B.y+.15*L,.7*L)));surface(point(B.x,0),point(.4*L,0));rod(O,B);dim(O,B,'l');angleMark(O,Math.PI-t,Math.PI);
+    if(id===3){
+      const A=midpoint(O,B);mark(A);grav(A);s.answer=w/(2*Math.tan(t));const n=s.answer*(experiment??1);
+      add('N',B,n,0,'known');add('N₁',O,0,w);add('Rₓ',O,-n,0);data('Минимальный μ пола',s.answer/w,'');
+      s.note='Гладкая стена; основание удерживается трением или иной горизонтальной реакцией.';
+      if(!close(n,s.answer))invalid('Пробная реакция не уравновешивает лестницу','Виртуальная проверка момента при неподвижной геометрии; реакция стены определяется условиями контакта.');
+    } else if(id===4){
+      const critical=p.mu*L*Math.tan(t);s.answer=Math.min(L,critical);const X=experiment===null?s.answer:clamp(experiment,0,1)*L;
+      const A=point(B.x*X/L,B.y*X/L);mark(A,'человек');dim(O,A,'x');grav(A);
+      const demand=w*X/(L*Math.tan(t)),n=Math.min(demand,p.mu*w);
+      add('N₂',B,n,0,'known');add('N₁',O,0,w);add('Fтр',O,-n,0);check('Трение пола',n,p.mu*w);
+      data('Формальный порог xкр',critical,'м');data('Положение x',X,'м');
+      if(demand>p.mu*w&&!close(demand,p.mu*w))invalid('Скольжение: статическое равновесие невозможно','Трение ограничено законом Кулона. Силовая проба показывает ненулевой момент; фактическое движение не вычисляется.');
+      else {s.regime=close(demand,p.mu*w)?'Предельное равновесие':'Равновесие';s.note=critical>L?'Доступна вся длина лестницы; формальный порог находится за её верхним концом.':'При дальнейшем подъёме выше критического положения равновесие теряется.';}
+    } else {
+      s.answer=deg(minAngle);const A=midpoint(O,B);mark(A);grav(A);
+      // Choose a feasible wall-friction ratio q; below the minimum angle both friction bounds are saturated.
+      const q=clamp(1/p.u1-2*Math.tan(t),0,p.u2),demand=w/(2*(Math.tan(t)+q)),n2=Math.min(demand,p.u1*w/(1+p.u1*q)),t2=q*n2,n1=w-t2;
+      add('N₂',B,n2,0,'known');add('Fтр₂',B,0,t2);add('N₁',O,0,n1);add('Fтр₁',O,-n2,0);
+      check('Трение пола',n2,p.u1*n1);check('Трение стены',t2,p.u2*n2);data('Текущий угол α',deg(t),'°');
+      if(t<minAngle&&!close(t,minAngle))invalid('Скольжение: угол ниже порогового','Обе силы трения ограничены; статическое равновесие невозможно. Показана диагностическая силовая проба.');
+      else {s.regime=close(t,minAngle)?'Предельное равновесие':'Равновесие';s.note='При угле выше порогового возможны разные распределения реакций; показано одно допустимое решение.';}
+    }
+  } else if(id===6){
+    const a=p.side,A=point(a/2,a/2),B=point(a,a);s.ref=a;s.answer=w/2;
+    const f=experiment===null?Math.min(s.answer,p.mu*w):experiment*w;
+    surface(point(-.5*a,0),point(1.5*a,0));rect(O,B);mark(A);dim(O,point(a,0),'a');grav(A);add('F',B,-f,0,'known');
+    const center=point(clamp(a/2-f*a/w,0,a),0),friction=Math.min(f,p.mu*w);
+    add('N',center,0,w);add('Fтр',center,friction,0);check('Трение пола',friction,p.mu*w);
+    data('Порог скольжения',p.mu*w,'Н');data('Условный порог опрокидывания',s.answer,'Н');data('Координата реакции пола от O',center.x,'м');
+    if(f>Math.min(s.answer,p.mu*w)&&!close(f,Math.min(s.answer,p.mu*w)))invalid('Статическое равновесие невозможно','Превышен первый порог. Показана диагностическая система сил с ограниченным трением и реакцией в пределах основания.');
+    else {s.regime=close(f,s.answer)&&close(f,p.mu*w)?'Оба порога совпали':close(f,s.answer)?'Начало опрокидывания':close(f,p.mu*w)?'Начало скольжения':'Равновесие';s.note=p.mu<.5?'Скольжение наступает раньше опрокидывания. Ответ mg/2 относится к условию удерживаемого ребра. Схема показывает достижимый первый порог.':'Трения достаточно для достижения порога опрокидывания.';}
+  } else throw new RangeError('Unknown task');
+  // Include all balance values from actual forces, even in diagnostic non-equilibrium states.
+  s.balance=balance(s);return s;
+}
+// Quiz schematic uses only given geometry. Unknown angle or position is drawn conventionally.
+function quizGeometry(id,p){
+  const trial=id===4?.42:id===5?45:null;
+  const s=solve(id,p,trial);
+  s.forces=[];s.data=[];s.checks=[];s.dimensions=s.dimensions.filter(d=>!(id===4&&d.name==='x'));
+  return s;
+}
+function experimentSpec(id,p){
+  if(id<=3)return {label:id===1||id===3?'Пробная реакция / равновесная':'Приложенная сила / пороговая',min:0,max:1.6,step:.01,value:1,unit:'×'};
+  if(id===4)return {label:'Положение человека x/l',min:0,max:1,step:.01,value:solve(id,p).answer/p.l,unit:'×'};
+  if(id===5)return {label:'Угол лестницы α',min:1,max:89,step:.1,value:solve(id,p).answer,unit:'°'};
+  return {label:'Приложенная сила F/(mg)',min:0,max:1.2,step:.01,value:Math.min(.5,p.mu),unit:'×'};
+}
+
+
+// Native MathML: helpers build semantic fractions, roots, subscripts and operators.
+const mi=x=>`<mi>${x}</mi>`, mn=x=>`<mn>${x}</mn>`, mo=x=>`<mo>${x}</mo>`, row=(...x)=>`<mrow>${x.join('')}</mrow>`, frac=(a,b)=>`<mfrac>${a}${b}</mfrac>`, sub=(a,b)=>`<msub>${a}${b}</msub>`, sup=(a,b)=>`<msup>${a}${b}</msup>`, root=x=>`<msqrt>${x}</msqrt>`, par=x=>row(mo('('),x,mo(')')), math=(x,block=false)=>`<math xmlns="http://www.w3.org/1998/Math/MathML"${block?' display="block"':''}>${x}</math>`, eq=x=>`<div class="eq">${math(x,true)}</div>`;
+const m=mi('m'), G=mi('g'), W=row(m,G), l=mi('l'), R=mi('R'), h=mi('h'), a=mi('a'), x=mi('x'), F=mi('F'), N=mi('N'), mu=mi('μ'), al=mi('α'), two=mn(2), one=mn(1), cos=row(mi('cos'),al), sin=row(mi('sin'),al), tan=row(mi('tg'),al), d1=sub(mi('d'),one), d2=sub(mi('d'),two), N1=sub(N,one), N2=sub(N,two), u1=sub(mu,one), u2=sub(mu,two), T=sub(F,mi('тр')), T1=sub(T,one), T2=sub(T,two), E=(...v)=>row(...v), equals=mo('='), minus=mo('−'), plus=mo('+'), sq=v=>sup(v,two), half=frac(l,two), M=(v)=>math(v), step=(title,body,form,focus)=>({title,body,form,focus});
+const C=(key,label,min,max,step,value,unit='')=>({key,label,min,max,step,value,unit}), mass=(v=10)=>C('m','Масса m',1,40,1,v,'кг'), length=(v=3)=>C('l','Длина l',1,6,.1,v,'м'), angle=(v=35)=>C('a','Угол α',10,80,1,v,'°');
+const tasks = [
+{title:'Доска, опирающаяся на землю',
+  short:'Доска',
+  problem:`Рабочий удерживает за один конец доску массой ${M(m)} под углом ${M(al)} к горизонту. Другой конец опирается на землю. Найдите силу рабочего, если она перпендикулярна доске.`,
+  assume:'Доску считаем однородной; опора удерживает нижний конец от смещения. Сила тяжести приложена в середине.',
+  controls:[mass(12),length(4),angle(35)],
+  formula:E(F,equals,frac(row(W,cos),two)),
+  unit:'Н',
+  question:'Чему равна сила рабочего F?',
+  steps:[
+    step('Выбираем ось вращения','Точка O — нижний конец доски. Реакции опоры проходят через неё и имеют нулевой момент.',null,'pivot'),
+    step('Определяем силы и плечи','Сила тяжести направлена вертикально вниз, сила рабочего перпендикулярна доске. Плечо силы тяжести — горизонтальная проекция половины длины.',E(d1,equals,half,cos,mo(','),d2,equals,l),'arms'),
+    step('Записываем правило моментов','Сила тяжести стремится повернуть доску по часовой стрелке, сила рабочего — против часовой.',E(W,half,cos,equals,F,l),'forces'),
+    step('Выражаем искомую силу','Сокращаем длину доски, получаем результат.',E(F,equals,frac(row(W,cos),two)),'all')]},
+
+{title:'Карандаш в гладком стакане',
+  short:'Карандаш',
+  problem:`В гладкий высокий цилиндрический стакан с внутренним радиусом ${M(R)} помещают карандаш длиной ${M(l)} и массой ${M(m)}. С какой силой действует на стакан верхний конец карандаша?`,
+  assume:'Рассматриваем осевое вертикальное сечение стакана; концы карандаша касаются противоположных стенок, нижний конец лежит на дне. Карандаш однородный, l > 2R.',
+  controls:[C('m','Масса m',.005,.03,.001,.012,'кг'),C('r','Радиус R',.02,.06,.002,.036,'м'),C('k','Отношение l/R',2.1,5,.1,3.2)],
+  formula:E(N,equals,frac(row(W,R),root(row(sq(l),minus,mn(4),sq(R))))),
+  unit:'Н',
+  question:'Чему равна сила давления верхнего конца N?',
+  steps:[
+    step('Выбираем точку O','Нижний конец карандаша. Реакции дна и левой стенки приложены в этой точке.',null,'pivot'),
+    step('Находим геометрические плечи','Горизонтальный размах карандаша равен диаметру стакана. Плечо силы тяжести — радиус, плечо верхней реакции — высота.',E(l,cos,equals,mn(2),R,mo(','),d1,equals,R,mo(','),d2,equals,l,sin,equals,root(row(sq(l),minus,mn(4),sq(R)))),'arms'),
+    step('Уравнение моментов','Верхняя стенка действует на карандаш горизонтально влево. Её момент компенсирует момент силы тяжести.',E(W,R,equals,N,d2),'forces'),
+    step('Переходим к силе давления','По третьему закону Ньютона карандаш действует на стенку с такой же по модулю силой, направленной вправо.',E(N,equals,frac(row(W,R),root(row(sq(l),minus,mn(4),sq(R))))),'all')]},
+
+{title:'Колесо перед ступенькой',
+  short:'Колесо',
+  problem:`Колесо радиусом ${M(R)} и массой ${M(m)} стоит перед ступенькой высотой ${M(h)}. Какую наименьшую горизонтальную силу нужно приложить к оси колеса, чтобы оно поднялось на ступеньку? Трения нет.`,
+  assume:'Рассматриваем квазистатическое начало подъёма на ребро ступеньки; 0 < h < R. В предельном состоянии реакция нижнего пола равна нулю.',
+  controls:[mass(15),C('r','Радиус R',.2,1.5,.05,.6,'м'),C('k','Отношение h/R',.05,.95,.05,.4)],
+  formula:E(F,equals,frac(row(W,root(row(h,par(row(two,R,minus,h))))),row(R,minus,h))),
+  unit:'Н',
+  question:'Чему равна минимальная горизонтальная сила F?',
+  steps:[
+    step('Выбираем ребро ступеньки','В начале подъёма колесо теряет контакт с нижним полом. Момент реакции ребра относительно O равен нулю.',null,'pivot'),
+    step('Находим плечи','Плечо горизонтальной силы — вертикальное расстояние от O до оси. Плечо силы тяжести — горизонтальное расстояние от O до оси.',E(d2,equals,R,minus,h,mo(','),d1,equals,root(row(sq(R),minus,sq(d2))),equals,root(row(h,par(row(two,R,minus,h))))),'arms'),
+    step('Приравниваем моменты','Сила тяжести поворачивает колесо по часовой стрелке, горизонтальная сила влево — против часовой. ',E(W,d1,equals,F,d2),'forces'),
+    step('Выражаем силу','При меньшей силе подъём не начнётся; найденное значение является пороговым.',E(F,equals,frac(row(W,root(row(h,par(row(two,R,minus,h))))),row(R,minus,h))),'all')]},
+
+{title:'Лестница у гладкой стены',
+  short:'Гладкая стена',
+  problem:`Лестница массой ${M(m)} приставлена к гладкой вертикальной стене под углом ${M(al)} к горизонтальному полу. Найдите силу давления лестницы на стену. Центр тяжести находится в середине лестницы.`,
+  assume:'Стена гладкая. Нижний конец лестницы должен быть удержан от горизонтального смещения трением пола или иной опорой. Без такой реакции равновесие невозможно.',
+  controls:[mass(18),length(4),angle(55)],
+  formula:E(N,equals,frac(W,row(two,tan))),
+  unit:'Н',
+  question:'Чему равна сила давления на стену N?',
+  steps:[
+    step('Выбираем основание лестницы','Точка O совпадает с нижним концом. Обе составляющие реакции пола дают нулевой момент.',null,'pivot'),
+    step('Определяем плечи','Сила тяжести приложена в середине, реакция гладкой стены горизонтальна и приложена к верхнему концу.',E(d1,equals,half,cos,mo(','),d2,equals,l,sin),'arms'),
+    step('Записываем равновесие моментов','Сила тяжести создаёт момент против часовой стрелки, реакция стены — по часовой.',E(W,half,cos,equals,N,l,sin),'forces'),
+    step('Выражаем давление','Сокращаем длину и используем отношение синуса к косинусу. Давление на стену равно реакции по модулю.',E(N,equals,frac(W,row(two,tan))),'all')]},
+
+{title:'Лестница: трение у пола',
+  short:'Человек на лестнице',
+  problem:`Лестница длиной ${M(l)} приставлена к идеально гладкой стене под углом ${M(al)} к горизонту. Коэффициент трения между лестницей и полом равен ${M(mu)}. На какое расстояние ${M(x)} вдоль лестницы может подняться человек до начала скольжения? Массой лестницы пренебречь.`,
+  assume:'Расстояние x отсчитывается от нижнего конца. Масса человека m влияет на силы, но сокращается в формуле предельного расстояния.',
+  controls:[C('m','Масса человека m',35,110,1,65,'кг'),length(4),angle(50),C('mu','Коэффициент μ',.05,1,.05,.45)],
+  formula:E(x,equals,mi('min'),par(row(l,mo(','),mu,l,tan))),
+  unit:'м',
+  question:'Какое максимальное доступное расстояние вдоль лестницы?',
+  steps:[
+    step('Выбираем ось и силы','Ось O проходит через нижний конец. На человека и лестницу как единую систему действует сила тяжести человека; стена гладкая.',null,'pivot'),
+    step('Находим плечи','Сила тяжести приложена на расстоянии x от основания вдоль лестницы; реакция стены приложена к верхнему концу.',E(d1,equals,x,cos,mo(','),d2,equals,l,sin),'arms'),
+    step('Используем три условия равновесия','Вертикальная реакция пола равна силе тяжести. Горизонтальные силы равны по модулю. В момент начала скольжения трение достигает максимума; если верхний конец доступен раньше, это равенство относится к формальному порогу.',E(N1,equals,W,mo(','),T,equals,N2,mo(','),T,equals,mu,N1),'forces'),
+    step('Подставляем в правило моментов','Для формального порога подставляем предельное значение реакции стены и сокращаем mg.',E(W,x,cos,equals,N2,l,sin,equals,mu,W,l,sin),'arms'),
+    step('Учитываем длину лестницы','Расчётное расстояние до начала скольжения может превышать длину. В таком случае вся лестница доступна.',E(sub(x,mi('кр')),equals,mu,l,tan,mo(','),sub(x,mi('max')),equals,mi('min'),par(row(l,mo(','),sub(x,mi('кр'))))),'all')]},
+
+{title:'Лестница: трение у пола и стены',
+  short:'Две шероховатые опоры',
+  problem:`Однородная лестница приставлена к стене. При каком наименьшем угле ${M(al)} между лестницей и горизонтальным полом она сохранит равновесие, если коэффициенты трения у пола и стены равны ${M(u1)} и ${M(u2)}?`,
+  assume:'При предельном уменьшении угла нижний конец стремится удалиться от стены, верхний — опуститься. Обе силы трения достигают своих предельных значений. Интерактивный диапазон ограничен μ₁μ₂ < 1.',
+  controls:[mass(18),length(4),C('u1','Трение у пола μ₁',.1,.95,.05,.4),C('u2','Трение у стены μ₂',0,.95,.05,.3)],
+  formula:E(sub(al,mi('min')),equals,mi('arctg'),par(frac(row(one,minus,u1,u2),row(two,u1)))),
+  unit:'°',
+  question:'Чему равен минимальный угол α (в градусах)?',
+  steps:[
+    step('Выбираем ось и направления трения','Нижний конец O. Трение пола направлено к стене, трение стены — вверх. Эти направления противодействуют предполагаемому скольжению.',null,'pivot'),
+    step('Записываем проекции сил','Горизонтальные силы компенсируются, а сила тяжести уравновешивается вертикальной реакцией пола и трением стены.',E(T1,equals,N2,mo(','),N1,plus,T2,equals,W),'forces'),
+    step('Используем предельные силы трения','При минимальном допустимом угле в заданном диапазоне обе силы трения предельные. Для иных углов равенства могут не выполняться.',E(T1,equals,u1,N1,mo(','),T2,equals,u2,N2), 'forces'),
+    step('Выражаем реакции через mg','Из предыдущих равенств получаем:',E(N1,equals,frac(W,row(one,plus,u1,u2)),mo(','),N2,equals,frac(row(u1,W),row(one,plus,u1,u2))),'forces'),
+    step('Записываем правило моментов','Сила тяжести создаёт момент против часовой стрелки. Горизонтальная реакция стены и вертикальное трение стены создают моменты по часовой.',E(W,half,cos,equals,T2,l,cos,plus,N2,l,sin),'arms'),
+    step('Находим минимальный угол','Делим на длину и косинус, подставляем реакции и упрощаем. Затем берём арктангенс.',E(tan,equals,frac(row(one,minus,u1,u2),row(two,u1))),'all')]},
+
+{title:'Опрокидывание куба',
+  short:'Куб',
+  problem:`Какую минимальную горизонтальную силу нужно приложить к верхнему ребру куба массой ${M(m)}, находящегося на горизонтальной плоскости, чтобы перекинуть его через нижнее ребро?`,
+  assume:'Рассматриваем начало опрокидывания через левое нижнее ребро. Куб однородный. Для опрокидывания до скольжения необходим достаточный коэффициент трения пола (или упор).',
+  controls:[mass(10),C('side','Ребро куба a',.2,2,.1,.8,'м'),C('mu','Коэффициент трения μ',0,1,.05,.65)],
+  formula:E(F,equals,frac(W,two)),
+  unit:'Н',
+  question:'Чему равна пороговая сила опрокидывания при удерживаемом нижнем ребре?',
+  steps:[
+    step('Выбираем ребро вращения','В предельном состоянии результирующая реакция пола проходит через нижнее левое ребро O. Сила тяжести приложена к центру куба.',null,'pivot'),
+    step('Находим плечи','Для горизонтальной силы плечо равно высоте куба, для силы тяжести — половине его ширины.',E(d1,equals,frac(a,two),mo(','),d2,equals,a),'arms'),
+    step('Приравниваем моменты','Горизонтальная сила влево создаёт момент против часовой стрелки; вес — по часовой.',E(W,frac(a,two),equals,F,a),'forces'),
+    step('Находим силу и условие трения','Сокращаем ребро. Чтобы нижнее ребро сохраняло контакт без скольжения, трение должно компенсировать горизонтальную силу.',E(F,equals,frac(W,two),mo(','),mu,mo('≥'),frac(one,two)),'all')]}
+];
+
+
+
+
+const colors={weight:'#b64339',known:'#245ba9',reaction:'#16745c',arm:'#7945a5'};
+const fmt=(value, digits=4)=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:digits}).format(Math.abs(value)<1e-10?0:value);
+const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Geometry uses one uniform length scale; forces use a separate uniform N→px scale.
+// Fit the complete visual bounds (including labels) plus marker padding, after layout.
+function renderDiagram(svg,state,options={}){
+  const scale=260/state.ref, screen=p=>({x:p.x*scale,y:-p.y*scale});
+  const line=(a,b,cls,attrs='')=>`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="${cls}" ${attrs}/>`;
+  const text=(p,s,color='#263b55',anchor='middle')=>`<text x="${p.x}" y="${p.y}" fill="${color}" text-anchor="${anchor}">${esc(s)}</text>`;
+  const dot=(p,r,cls)=>`<circle cx="${p.x}" cy="${p.y}" r="${r}" class="${cls}"/>`;
+  const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+  const focused=kind=>options.focus&&options.focus!=='all'&&options.focus!==kind?'faded':'';
+  const shapes=state.shapes.map(sh=>{
+    if(sh.kind==='rod'||sh.kind==='surface')return line(screen(sh.a),screen(sh.b),sh.kind==='rod'?'body':'ground');
+    if(sh.kind==='circle'){const p=screen(sh.at);return `<circle cx="${p.x}" cy="${p.y}" r="${sh.r*scale}" fill="#e5edf6" stroke="#425b75" stroke-width="2.5"/>`;}
+    if(sh.kind==='rect'){const a=screen(sh.a),b=screen(sh.b);return `<rect x="${Math.min(a.x,b.x)}" y="${Math.min(a.y,b.y)}" width="${Math.abs(b.x-a.x)}" height="${Math.abs(b.y-a.y)}" class="surface"/>`;}
+    const p=screen(sh.at);return dot(p,4,'center')+(sh.name?text({x:p.x+9,y:p.y-11},sh.name,'#263b55','start'):'');
+  }).join('');
+  const labels=[];
+  // Shared label placement for dimension, lever and vector labels. Avoid mutual overlap.
+  const labelAt=(p,name,color,direction=1)=>{
+    const width=Math.max(16,String(name).length*7.5);let q={...p},attempts=0;
+    while(labels.some(v=>Math.abs(v.x-q.x)<(width+v.width)/2+4&&Math.abs(v.y-q.y)<17)&&attempts++<18)q.y+=direction*19;
+    labels.push({...q,width});return text(q,name,color);
+  };
+  const dims=options.dims?state.dimensions.map((d,i)=>{
+    if(d.kind==='angle'){
+      const p=screen(d.at),r=40,at=t=>({x:p.x+r*Math.cos(t),y:p.y-r*Math.sin(t)}),a=at(d.from),b=at(d.to),t=(d.from+d.to)/2;
+      return `<path d="M${a.x} ${a.y}A${r} ${r} 0 0 0 ${b.x} ${b.y}" class="angle"/>`+labelAt({x:p.x+(r+14)*Math.cos(t),y:p.y-(r+14)*Math.sin(t)-2},d.name,'#687b90',-1);
+    }
+    const a=screen(d.a),b=screen(d.b),p=mid(a,b);return line(a,b,'dim')+labelAt({x:p.x,y:p.y-12-12*(i%2)},d.name,'#687b90',-1);
+  }).join(''):'';
+  const origin=screen(state.pivot), maxForce=Math.max(1e-12,...state.forces.map(magnitude));
+  const active=state.forces.filter(f=>magnitude(f)>maxForce*1e-9);
+  const arms=options.arms?active.map((f,i)=>{
+    const arm=lever(f,state.pivot);if(arm.distance<state.ref*1e-8)return '';
+    const p=screen(arm.foot),a=screen(f.point),m=mid(origin,p);
+    // dashed line of action, perpendicular lever, right-angle marker
+    const dx=p.x-origin.x,dy=p.y-origin.y,n=Math.hypot(dx,dy),ux=dx/n,uy=dy/n,vx=-uy,vy=ux,k=Math.min(8,n/3);
+    const q={x:p.x-k*ux,y:p.y-k*uy};const r={x:q.x+k*vx,y:q.y+k*vy};const e={x:p.x+k*vx,y:p.y+k*vy};
+    return line(a,p,'dim')+line(origin,p,'arm')+`<path d="M${q.x} ${q.y}L${r.x} ${r.y}L${e.x} ${e.y}" class="arm"/>`+labelAt({x:m.x+15*vx,y:m.y+15*vy+9*(i%2)},`d(${f.name})`,colors.arm);
+  }).join(''):'';
+  const arrows=options.forces?active.map(f=>{
+    const a=screen(f.point), b={x:a.x+105*f.vector.x/maxForce,y:a.y-105*f.vector.y/maxForce};
+    const n=Math.hypot(b.x-a.x,b.y-a.y),u={x:(b.x-a.x)/n,y:(b.y-a.y)/n};
+    const label={x:b.x+u.x*16,y:b.y+u.y*16+4};
+    // Arrowhead scales down for tiny forces so the tip remains at the correct endpoint.
+    const k=Math.min(8,n*.65),v={x:-u.y,y:u.x},base={x:b.x-k*u.x,y:b.y-k*u.y};
+    const head=`<path d="M${b.x} ${b.y}L${base.x+k*.48*v.x} ${base.y+k*.48*v.y}L${base.x-k*.48*v.x} ${base.y-k*.48*v.y}Z" fill="${colors[f.type]}"/>`;
+    return line(a,b,'force',`stroke="${colors[f.type]}"`)+head+labelAt(label,f.name,colors[f.type],u.y<0?-1:1);
+  }).join(''):'';
+  svg.innerHTML=`<g id="scene">${shapes}<g class="${focused('arms')}">${dims}${arms}</g><g class="${focused('forces')}">${arrows}</g><g class="${focused('pivot')}">${dot(origin,4,'pivot')}${text({x:origin.x-11,y:origin.y+18},'O')}</g></g>`;
+  // getBBox reports SVG units, independently of CSS viewport scale. The safety margin covers stroke and markers.
+  const bounds=svg.querySelector('#scene').getBBox(),pad=25;
+  svg.setAttribute('viewBox',`${bounds.x-pad} ${bounds.y-pad} ${Math.max(1,bounds.width+2*pad)} ${Math.max(1,bounds.height+2*pad)}`);
+}
+function forceTable(state){
+  return `<div class="scroll-table"><table class="force-table"><thead><tr><th>Сила</th><th>Fₓ, Н</th><th>Fᵧ, Н</th><th>d, м</th><th>Mₒ, Н·м</th></tr></thead><tbody>${state.forces.map(f=>`<tr><td>${esc(f.name)}</td><td>${fmt(f.vector.x)}</td><td>${fmt(f.vector.y)}</td><td>${fmt(lever(f,state.pivot).distance)}</td><td>${fmt(moment(f,state.pivot))}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+
+
+
+
+const $=id=>document.getElementById(id);
+const defaults=t=>Object.fromEntries(t.controls.map(c=>[c.key,c.value]));
+const values=tasks.map(defaults);
+let index=0,mode='study',trial=null,focus='all',activeStep=-1,revealed=false,hints=0;
+let state;
+const current=()=>tasks[index], params=()=>values[index];
+const full=()=>mode!=='quiz'||revealed;
+const exp=()=>mode==='experiment';
+function resetQuiz(){revealed=false;hints=0;if(mode==='quiz')setAssumption();$('quizInput').value='';$('feedback').textContent='';$('hintContent').innerHTML='';$('hint').disabled=false;$('reveal').disabled=false;}
+function configureExperiment(){
+  const spec=experimentSpec(index,params());trial=spec.value;
+  const slider=$('experimentValue');slider.min=spec.min;slider.max=spec.max;slider.step='any';slider.value=trial;
+  $('experimentLabel').textContent=spec.label+' · ';
+}
+function updateDiagram(){
+  const show=full();renderDiagram($('svg'),show?state:quizGeometry(index,params()),{forces:show&&$('forces').checked,arms:show&&$('arms').checked,dims:show?$('dims').checked:true,focus});
+  $('diagramNote').textContent=show?'Единый масштаб длин стрелок внутри схемы. Фиолетовые отрезки — перпендикулярные плечи.':'Схема условная, неизвестные величины графически не кодируются.';
+}
+function render(){
+  const t=current(),p=params();state=solve(index,p,exp()?trial:null);const show=full();
+  for(const c of t.controls){$('out-'+c.key).textContent=fmt(p[c.key],5)+(c.unit?' '+c.unit:'');}
+  $('given').innerHTML=index===1?`<span>Длина l = ${fmt(p.k*p.r,5)} м</span>`:index===2?`<span>Высота h = ${fmt(p.k*p.r,5)} м</span>`:'';
+  // These derived values are computed exclusively from givens and are safe for the quiz.
+  $('answer').hidden=!show;$('diagramTools').hidden=!show;$('balancePanel').hidden=!show;$('stepsPanel').hidden=!show;
+  $('experiment').hidden=!exp();$('quizPanel').hidden=mode!=='quiz';
+  $('modeNote').textContent={study:'Вывод формулы и расчётное состояние.',experiment:'Меняйте пробную величину, исследуйте контакты и невязку. Для задач 2 и 4 реакция является виртуальной пробой.',quiz:'Решите задачу по исходным данным. Ответ и вычисленные силы скрыты; подсказки раскрываются по запросу.'}[mode];
+  if(exp()){const tested=state.forces.find(f=>f.type==='known');const physical=index===4?trial*p.l:index===5?trial:Math.hypot(tested.vector.x,tested.vector.y);$('experimentOut').textContent=index===5?fmt(physical,3)+'°':`${fmt(trial,3)} · ${fmt(physical,5)} ${index===4?'м':'Н'}`;}
+  // Do not place hidden solutions in quiz DOM; reveal explicitly or after correct answer.
+  if(show){
+    $('answer').innerHTML=`<div class="subtle">${exp()?'Теоретический ответ задачи':'Искомая величина'}</div>${math(t.formula,true)}<strong>${fmt(state.answer,5)} ${t.unit}</strong>${index===6&&p.mu<.5?'<p class="subtle">Условный порог для удерживаемого ребра. При текущем μ сначала начинается скольжение.</p>':''}`;
+    const b=state.balance, peak=Math.max(b.cc,b.cw,1e-15);
+    $('status').className='status'+(state.valid?'':' bad');$('status').innerHTML=`<strong>${esc(state.regime)}</strong><p>${esc(state.note)}</p>`;
+    $('meters').innerHTML=[['↺ Против',b.cc,colors.known],['↻ По',b.cw,colors.weight]].map(([label,v,col])=>`<div class="meter"><span>${label}</span><div class="track"><div class="bar" style="width:${v/peak*100}%;background:${col}"></div></div><span>${fmt(v,4)} Н·м</span></div>`).join('');
+    $('balance').innerHTML=`<p><math><mo>∑</mo><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><mn>${fmt(b.fx)}</mn><mtext> Н</mtext><mo>;</mo><mo>∑</mo><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mn>${fmt(b.fy)}</mn><mtext> Н</mtext></math></p><p><strong>ΣMₒ = ${fmt(b.net)} Н·м</strong>${Math.abs(b.net)>1e-8?` · момент относительно O ${b.net>0?'против':'по'} часовой стрелки`:' · моменты сбалансированы'}</p>`;
+    $('forceTable').innerHTML=forceTable(state);
+    $('extra').innerHTML=state.data.map(d=>`<p>${esc(d.name)}: <strong>${fmt(d.value,5)} ${esc(d.unit)}</strong></p>`).join('')+state.checks.map(c=>`<p>${esc(c.name)}: ${fmt(c.actual)} ≤ ${fmt(c.limit)} Н</p>`).join('');
+    if(!$('steps').children.length)buildSteps();
+  } else {for(const id of ['answer','status','meters','balance','forceTable','extra','steps'])$(id).replaceChildren();}
+  updateDiagram();
+}
+function buildSteps(){
+  $('steps').innerHTML=current().steps.map((s,j)=>`<div class="step"><button data-step="${j}" aria-pressed="false"><span class="num">${j+1}</span> ${esc(s.title)}</button><div class="content"><p>${s.body}</p>${s.form?eq(s.form):''}</div></div>`).join('');
+  $('steps').querySelectorAll('button').forEach(b=>b.onclick=()=>{const j=Number(b.dataset.step);activeStep=activeStep===j?-1:j;focus=activeStep<0?'all':current().steps[activeStep].focus;$('steps').querySelectorAll('button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===activeStep)));updateDiagram();});
+}
+function clearSteps(){activeStep=-1;focus='all';$('steps').replaceChildren();}
+function buildControls(){
+  $('controls').innerHTML=current().controls.map(c=>`<div class="control"><label for="param-${c.key}"><span>${esc(c.label)}</span><output id="out-${c.key}"></output></label><input id="param-${c.key}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${params()[c.key]}"></div>`).join('');
+  current().controls.forEach(c=>{$('param-'+c.key).oninput=e=>{params()[c.key]=Number(e.target.value);resetQuiz();clearSteps();if(exp())configureExperiment();render();};});
+}
+function updateModes(){document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));}
+function setAssumption(){
+  $('assumption').textContent=mode==='quiz'&&!revealed?['Доска однородная; нижний конец удерживается от смещения.','Карандаш однородный, расположен в осевом сечении и касается противоположных стенок.','Трения нет. Высота ступеньки меньше радиуса.','Стена гладкая; основание удерживается от горизонтального смещения.','Массой лестницы пренебречь. Расстояние отсчитывается от основания.','Лестница однородная; μ₁μ₂ < 1.','Куб однородный. Найдите условный порог при удерживаемом нижнем ребре.'][index]:current().assume;
+}
+function selectTask(i,scroll=true){
+  index=i;resetQuiz();clearSteps();const t=current();
+  $('nav').querySelectorAll('button').forEach((b,j)=>{if(j===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  $('taskNum').textContent=`ЗАДАЧА ${i+1} ИЗ ${tasks.length}`;$('title').textContent=t.title;$('problem').innerHTML=t.problem;
+  // In quiz, detailed assumptions may disclose the method or answer (e.g. saturated friction).
+  setAssumption();
+  buildControls();if(exp())configureExperiment();else{trial=null;$('experimentValue').removeAttribute('value');$('experimentValue').min=0;$('experimentValue').max=1;$('experimentValue').value=0;$('experimentOut').textContent='';}$('quizPrompt').textContent=t.question+' Допуск: 1% или 0,0001 единицы (берётся больший).';$('quizUnit').textContent=t.unit;
+  $('prev').disabled=i===0;$('next').disabled=i===tasks.length-1;updateModes();render();if(scroll)window.scrollTo({top:0,behavior:'smooth'});
+}
+$('nav').innerHTML=tasks.map((t,i)=>`<button data-index="${i}">${i+1}. ${esc(t.short)}</button>`).join('');
+$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>selectTask(Number(b.dataset.index)));
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;selectTask(index,false);});
+$('reset').onclick=()=>{values[index]=defaults(current());selectTask(index,false);};
+$('experimentValue').oninput=e=>{trial=Number(e.target.value);render();};
+$('equilibrium').onclick=()=>{configureExperiment();render();};
+['forces','arms','dims'].forEach(id=>$(id).onchange=updateDiagram);
+$('prev').onclick=()=>selectTask(index-1);$('next').onclick=()=>selectTask(index+1);
+$('newValues').onclick=()=>{for(const c of current().controls){const n=Math.floor((c.max-c.min)/c.step+1e-8);params()[c.key]=Number((c.min+Math.floor(Math.random()*(n+1))*c.step).toFixed(7));}selectTask(index,false);$('quizInput').focus();};
+function reveal(){revealed=true;$('assumption').textContent=current().assume;$('hint').disabled=true;$('reveal').disabled=true;render();}
+$('reveal').onclick=reveal;
+$('hint').onclick=()=>{const s=current().steps[hints++];if(s)$('hintContent').insertAdjacentHTML('beforeend',`<div class="note"><strong>${hints}. ${esc(s.title)}</strong><p>${s.body}</p>${s.form?eq(s.form):''}</div>`);if(hints>=current().steps.length)$('hint').disabled=true;};
+$('quizForm').onsubmit=e=>{e.preventDefault();const n=parseDecimal($('quizInput').value),a=solve(index,params()).answer,feedback=$('feedback');if(n===null){feedback.textContent='Введите конечное десятичное число.';feedback.style.color=colors.weight;return;}const ok=Math.abs(n-a)<=Math.max(.0001,Math.abs(a)*.01);feedback.textContent=ok?'Верно! Решение открыто для проверки.':'Пока неверно. Проверьте плечи, единицы и подстановку.';feedback.style.color=ok?colors.reaction:colors.weight;if(ok)reveal();};
+selectTask(0,false);
+
+})();</script></body></html>
