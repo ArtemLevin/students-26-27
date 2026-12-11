@@ -15,9 +15,13 @@ const intent=JSON.parse(read('data/publication-intents/2026-11-09.json'));
 const practice=JSON.parse(read('data/practice-publications/2026-11-09.json'));
 const ids=src=>[...src.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 
-test('09 November is canonical latest and older finance lesson remains',()=>{
- assert.equal(validateLessonRegistry().latest,'09.11.26.html');
- assert.equal(LESSONS[0].date,'2026-11-09');
+test('09 November remains in the canonical registry and older finance lesson remains',()=>{
+ assert.equal(validateLessonRegistry().latest,LESSONS[0].href);
+ const historical=LESSONS.find(x=>x.date==='2026-11-09');
+ assert.ok(historical,'09 November lesson must remain in the archive');
+ assert.equal(historical.href,'09.11.26.html');
+ assert.deepEqual(historical.topics,metadata.topics);
+ assert.deepEqual(historical.materials,metadata.materials);
  assert.ok(LESSONS.some(x=>x.date==='2026-11-06'));
  assert.equal(metadata.date,'2026-11-09');
  assert.equal(metadata.materials.html,'09.11.26.html');
