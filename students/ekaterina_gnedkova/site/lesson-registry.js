@@ -5,6 +5,80 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-11",
+  "ktpRefs": [],
+  "href": "11.12.26.html",
+  "title": "Куб и прямые призмы",
+  "navTitle": "Куб и прямые призмы",
+  "navSubtitle": "Площади, объёмы и сечения: куб, основания прямых призм, средняя линия треугольника, большая диагональ шестиугольника. 10 задач и цифровая лаборатория.",
+  "summary": "Площади, объёмы и сечения: куб, основания прямых призм, средняя линия треугольника, большая диагональ шестиугольника. 10 задач и цифровая лаборатория.",
+  "topics": [
+    "Куб: площади, объём и диагонали",
+    "Прямая призма: площадь основания, периметр и высота",
+    "Ромб: сторона и площадь по диагоналям",
+    "Правильный шестиугольник: диагонали и площадь",
+    "Сечения призм и отношения одноимённых величин"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_03_001",
+      "evidenceAnchor": "cube",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_003",
+      "evidenceAnchor": "sections",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_010",
+      "evidenceAnchor": "rhombus",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_011",
+      "evidenceAnchor": "prism",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_002",
+      "evidenceAnchor": "rhombus",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_006",
+      "evidenceAnchor": "prism",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_011",
+      "evidenceAnchor": "sections",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_020",
+      "evidenceAnchor": "rhombus",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_022",
+      "evidenceAnchor": "rhombus",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_010",
+      "evidenceAnchor": "sections",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "11.12.26.html",
+    "pdf": "../pdf_docs/11.12.26.pdf",
+    "tex": "../tex_docs/11.12.26.tex",
+    "lab": "11.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-05",
   "ktpRefs": [],
   "href": "05.12.26.html",
