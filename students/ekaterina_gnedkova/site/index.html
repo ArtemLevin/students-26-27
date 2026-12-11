@@ -24,6 +24,46 @@
 <p class="source-note">11.12.26 добавлено занятие по кубу и прямым призмам. История навыков дополнена; диагностические уровни сохранены.</p><footer class="main-footer"><span>Екатерина Гнедкова · подготовка к ЕГЭ</span><span id="updatedDate">Обновлено 11.12.26</span></footer></main>
 <div class="map-tooltip" id="mapTooltip" role="tooltip" aria-hidden="true" hidden><strong id="tooltipTitle"></strong><span id="tooltipGroup"></span><small id="tooltipStatus"></small></div>
 <dialog class="competency-dialog" id="competencyDialog" aria-labelledby="dialogTitle"><div class="dialog-inner"><div class="dialog-head"><div><p class="eyebrow" id="dialogGroup"></p><h2 id="dialogTitle"></h2></div><button class="dialog-close" id="closeDialog" type="button" aria-label="Закрыть карточку темы">×</button></div><div><span class="current-level" id="dialogLevel">0 / 4 · Ещё впереди</span></div><section class="dialog-section"><h3>Что входит в тему</h3><p id="dialogDescription"></p></section><section class="dialog-section"><h3>Короткая диагностика</h3><p id="dialogDiagnostic"></p></section><section class="dialog-section"><h3>История</h3><div id="dialogHistory"></div></section><section class="dialog-section"><h3>Управление уровнем</h3><div class="level-buttons" role="group" aria-label="Выбор диагностического уровня"><button class="level-button" type="button" data-level="0" aria-pressed="false">0<br>впереди</button><button class="level-button" type="button" data-level="1" aria-pressed="false">1<br>нужна помощь</button><button class="level-button" type="button" data-level="2" aria-pressed="false">2<br>с опорой</button><button class="level-button" type="button" data-level="3" aria-pressed="false">3<br>почти уверенно</button><button class="level-button" type="button" data-level="4" aria-pressed="false">4<br>освоено</button></div></section><button class="repeat-button" id="repeatToggle" type="button" aria-pressed="false">Добавить в повторение</button></div></dialog>
-<script src="competency-map-data.js?v=20261211-1"></script><script src="competency-map.js?v=20260926-1"></script>
+<script src="competency-map-data.js?v=20261205-1"></script>
+<script>
+/* Bridge newer canonical lessons into the existing navigator before its classic
+   controller runs. The registry remains the authority for new learning evidence;
+   the historical data and all mastery/repeat values are retained. */
+(async function(){
+  const data=window.COMPETENCY_MAP_DATA;
+  const formatDate=iso=>iso.slice(8,10)+'.'+iso.slice(5,7)+'.'+iso.slice(2,4);
+  const isoDate=short=>'20'+short.slice(6,8)+'-'+short.slice(3,5)+'-'+short.slice(0,2);
+  try{
+    const {LESSONS}=await import('./lesson-registry.js?v=20261211-1');
+    const latest=LESSONS[0],baseline=isoDate(data.meta.updated);
+    const items=new Map(data.groups.flatMap(group=>group.items.map(item=>[item.id,item])));
+    const fresh=LESSONS.filter(lesson=>lesson.date>baseline);
+    for(const lesson of fresh.slice().reverse()){
+      const {html,...other}=lesson.materials;
+      const date=formatDate(lesson.date),material={date,title:lesson.title,summary:lesson.summary,web:html,...other};
+      if(!data.materials.some(item=>item.date===date))data.materials.unshift(material);
+      for(const outcome of lesson.outcomes){
+        const item=items.get(outcome.competencyId);
+        if(!item||!outcome.evidenceAnchor)continue;
+        const web=html+'#'+outcome.evidenceAnchor;
+        const evidence=item.evidence||(item.evidence=[]);
+        if(!evidence.some(entry=>entry.web===web))evidence.push({date,text:(outcome.relation==='practiced'?'Навык отрабатывался на занятии.':'Навык рассмотрен на занятии.')+' Диагностический уровень сохранён.',web,...other});
+      }
+    }
+    if(latest)data.meta.updated=formatDate(latest.date);
+  }catch{
+    /* A file:// browser may block modules. Keep the existing map and use
+       the server-authored latest-lesson links already present in the page. */
+    const date=document.querySelector('.lesson-status .eyebrow').textContent.trim().split(' · ').pop();
+    const web=document.querySelector('.lesson-status .material-links a').getAttribute('href');
+    if(data&&!data.materials.some(item=>item.date===date)){
+      data.materials.unshift({date,title:document.getElementById('latestLessonTitle').textContent,summary:document.getElementById('latestLessonLead').textContent,web,pdf:document.getElementById('latestPdf').getAttribute('href'),tex:document.getElementById('latestTex').getAttribute('href')});
+      data.meta.updated=date;
+    }
+  }finally{
+    const script=document.createElement('script');script.src='competency-map.js?v=20260926-1';document.body.appendChild(script);
+  }
+})();
+</script>
   <script type="module" data-atlas-learning-coverage data-heatmap-version="2" data-legacy-map="#map" data-contract="../student-contract.json" src="../../../shared/student-dashboard/learning-coverage-ui.js"></script>
 </body></html>
