@@ -81,7 +81,6 @@ export const LESSONS=[
     "html": "10.12.26.html",
     "pdf": "../pdf_docs/10.12.26.pdf",
     "tex": "../tex_docs/10.12.26.tex",
-    "poster": "../images/10.12.26.png",
     "lab": "10.12.26-lab.html"
   }
 },
