@@ -5,6 +5,87 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-11",
+  "ktpRefs": [],
+  "href": "11.12.26.html",
+  "title": "Показательные неравенства с квадратным корнем",
+  "navTitle": "Показательные неравенства с квадратным корнем",
+  "navSubtitle": "ОДЗ, четыре формы неравенств, показательная замена, метод интервалов и обратная подстановка. Десять задач с ответами.",
+  "summary": "ОДЗ, четыре формы неравенств, показательная замена, метод интервалов и обратная подстановка. Десять задач с ответами.",
+  "topics": [
+    "ОДЗ и квадратный корень",
+    "Системы и совокупности",
+    "Показательная замена",
+    "Метод интервалов",
+    "Обратная подстановка",
+    "Комбинированные неравенства"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t15_radical",
+      "evidenceAnchor": "domain",
+      "relation": "touched",
+      "label": "ОДЗ и расположение корня",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_systems_mixed",
+      "evidenceAnchor": "logic",
+      "relation": "practiced",
+      "label": "Пересечение и объединение условий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_exp",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced",
+      "label": "Показательная замена",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_exp_rational",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced",
+      "label": "Квадратный трёхчлен относительно экспоненты",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_intervals",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced",
+      "label": "Знаки трёхчлена на интервалах",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_equivalence",
+      "evidenceAnchor": "back-substitution",
+      "relation": "practiced",
+      "label": "Полная обратная подстановка",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_exp_radical",
+      "evidenceAnchor": "example-two",
+      "relation": "practiced",
+      "label": "Показательное неравенство с корнем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_answer",
+      "evidenceAnchor": "example-one",
+      "relation": "touched",
+      "label": "Границы и отдельные точки ответа",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "11.12.26.html",
+    "pdf": "../pdf_docs/11.12.26.pdf",
+    "tex": "../tex_docs/11.12.26.tex",
+    "lab": "11.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-09",
   "ktpRefs": [],
   "href": "09.12.26.html",
