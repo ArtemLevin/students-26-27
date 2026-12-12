@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { canonicalCode } from '../../shared/homework/taxonomy.mjs';
 
-const schemas = new Map(['assignment','submission','review','remediation','aggregate'].map(name =>
+const schemas = new Map(['assignment','submission','review','remediation','aggregate','checklist','review-draft'].map(name =>
   [name, JSON.parse(readFileSync(new URL(
     '../../contracts/homework-analytics-v1/' + name + '.schema.json', import.meta.url
   )))]
