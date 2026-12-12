@@ -42,10 +42,14 @@ function render(){
     head.append(element('b',w.student+' · '+w.name),element('small',subjectName(w.subject)??''),
       element(w.issue?'aside':'span',w.issue || (w.review?'Сведений — '+w.items.filter(i=>i.status!=='UNKNOWN').length+' из '+w.items.length:'Без ревью')));
     const list=element('ul');
-    for(const i of w.items){
+    for(const [index,i] of w.items.entries()){
       const li=element('li');
       li.append(element('small',[(i.practiceDate??''),i.stream==='exercise'?'Задача':'Формула',i.number+(i.part?'.'+i.part:'')].join(' ')),
         element('p',i.statement),element('em',labels[i.status]+(i.answer?' · ответ '+answers[i.answer]:'')));
+      for(const [k,attempt] of (w.history??[]).entries()){
+        const result=attempt[index];
+        li.append(element('p','Попытка '+(k+2)+' · '+labels[result.status]+(result.answer?' · ответ '+answers[result.answer]:'')));
+      }
       list.append(li);
     }
     details.append(head,list);
