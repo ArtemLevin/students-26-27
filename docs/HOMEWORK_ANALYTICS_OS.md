@@ -1,6 +1,6 @@
 # Homework Analytics OS (HAOS) — RFC, дорожная карта и журнал реализации
 
-Дата: 2026-12-11. Статус: REVIEW — RFC на согласовании, доступен синтетический прототип HAOS-01.
+Дата: 2026-12-11. Статус: REVIEW — RFC на согласовании, синтетические прототипы HAOS-01 и локального хранения HAOS-02.
 Владелец продукта и утверждение педагогических правил: преподаватель.
 Этот документ — живой план. Обновлять после каждого рабочего пакета; записывать PR, SHA, результаты CI, ограничения, миграции и проверку main. Не отмечать DONE до фактической проверки критериев приёмки и merge. Отдельно различать MERGED и DEPLOYED/VERIFIED.
 
@@ -15,6 +15,7 @@ MVP: один преподаватель, один предмет, один пи
 Основной маршрут — чек-лист → список назначений по дням → сдача → полная сверка HomeworkReviewOS → отбор замечаний для ученика → подтверждение → аналитика. Регистрация назначения совмещается с выдачей. Подтверждение проверенных строк можно совместить с публикацией ревью. Для работы без ошибок оно доступно и без публикации. Ручное заполнение дублирующего журнала исключаем из штатного сценария.
 
 - [Аудит и правила сопоставления](homework/intake-audit.md)
+- [Сверка текста PDF, SQLite и восстановление](homework/local-runbook.md)
 - [Проверка комплектности, досылки и перепроверка](homework/reconciliation.md)
 - [Проект дополнений к двум промптам](../material_prompts/haos_intake.md)
 - HAOS-05 показывает долю известных статусов отдельно от выполнения и охвата проверкой. HAOS-06 сравнивает первую попытку с последней проверенной.
@@ -138,10 +139,10 @@ Statuses TODO → IN PROGRESS → REVIEW → MERGED → VERIFIED → DONE; BLOCK
 | HAOS-00 | RFC, baseline, ADR decisions, pilot inventory | — | owner confirms scope, data boundary, rubric proposal and pilot eligibility | REVIEW |
 | HAOS-00.1 | Аудит чек-листов, ревью и сопоставимости | 00 (проект RFC) | Инвентаризация, выборка пар, ограничения восстановления | REVIEW |
 | HAOS-01 | Schemas, domain model, taxonomy, metric spec | 00 | valid/invalid synthetic fixtures; stable IDs; unknown vs zero; golden metrics | IN PROGRESS |
-| HAOS-01.1 | Тренировочный блок | 00.1,01 | Дни, потоки, подпункты, сверка с PDF и заданным объёмом | IN PROGRESS |
+| HAOS-01.1 | Тренировочный блок | 00.1,01 | Дни, потоки, подпункты, сверка текста PDF и заданного объёма | REVIEW |
 | HAOS-01.2 | Черновик до отбора замечаний | 01.1 | Все девять статусов, случай без PDF, привязка свидетельств | REVIEW |
 | HAOS-01.3 | Сверка пакетов и попыток | 01.2 | Несколько назначений, досылки, повторы, конфликты версий | REVIEW |
-| HAOS-02 | Private SQLite store, migrations, audit, backup | 01,01.3 | atomic writes, restore drill, foreign keys, no public exposure | TODO |
+| HAOS-02 | Private SQLite store, migrations, audit, backup | 01,01.3 | atomic writes, restore drill, foreign keys, no public exposure | IN PROGRESS |
 | HAOS-03 | Checklist integration, submission capture, manual fallback | 02 | create/edit/cancel/optional/late/partial scenarios; duplicate import safe | TODO |
 | HAOS-04 | HomeworkReviewOS structured draft, approval | 01,02,03 | source linking, mathematical recheck, unknowns, idempotency and conflicts | TODO |
 | HAOS-05 | Aggregator and teacher MVP | 03,04 | exact metrics, drill-down, filters, accessible UI, stale state | TODO |
@@ -224,5 +225,6 @@ MVP exit: 100% reconciliation on pilot, no duplicate counted tasks, no unapprove
 | 2026-12-12 | HAOS-01 | Draft based on #1001 (8abd3cc), feat/haos-01-contracts. [Metric contract and pilot checklist](homework/metric-contract.md). Node 24, 26/26 unit tests. Existing teacher directory contract fails on an unlisted navigator. | Synthetic prototype only. HAOS-00 approval pending. No migration, deployment or main verification. |
 | 2026-12-12 | HAOS-00.1, 01.1–01.3 | feat/haos-01-intake, base #1005 (4e191f3). Source audit, two draft schemas, matching preview, prompt supplements. 45/45 local Node tests. | Draft only. No live prompt switch, ingestion, migration or deployment. Confirm policy and complete intake gates before SQLite. |
 | 2026-12-12 | HAOS-01.1–01.3 | feat/haos-01-reconciliation, base #1006 (94ad208), 3 successful baseline Actions runs. Plan counts and parts, draft reconciliation, scoped supplements, immutable re-review. Node 24 local 76/76, eight schemas checked. | REVIEW for in-memory matching. PDF parity, approval policy and persistence pending. No migration or deployment. |
+| 2026-12-12 | HAOS-01.1, 02 | feat/haos-foundation, integration 915bf0d of #1001, #1005, #1006, #1007 onto f5864ec. PDF text verification, migration 001, audit, outbox, backup and restore. 90/90 local tests on Node 24, Linux. | Synthetic prototype only. PDF visual acceptance, Windows, attachment backup, access and retention pending. No production migration or deployment. |
 
 Update template: package; branch/PR; base/head/merged SHA; scope and files; tests and actual results; security evidence; known defects; next task; owner decision needed. Record deployment status separately. Do not mark historical import, pilot, deployment or any CI success without actual evidence.
