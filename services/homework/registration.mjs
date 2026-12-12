@@ -23,7 +23,7 @@ function fields(data, allowed) {
 
 // The generator provides the initial plan once and the final printable leaves once.
 // Build the canonical manifest and the teacher's register from the same rows.
-export function prepareChecklist(input,pdf,revision) {
+export function checklistStructure(input,revision) {
   fields(input,['plan','teacherKey','timezone','lessonRef','hasFigures','blocks']);
   const {plan,teacherKey,timezone,lessonRef,hasFigures,blocks}=input;
   validateRecord('checklist-plan',plan);
@@ -54,6 +54,12 @@ export function prepareChecklist(input,pdf,revision) {
   const totals=checkPack(plan,snapshots);
   snapshots.sort((a,b)=>plan.days.findIndex(d=>d.practiceDate===a.manifest.practiceDate)-
     plan.days.findIndex(d=>d.practiceDate===b.manifest.practiceDate));
+  return {plan,snapshots,totals,hasFigures};
+}
+
+// The read-only folder view checks the structure only. Registration still requires the PDF.
+export function prepareChecklist(input,pdf,revision) {
+  const {plan,snapshots,totals,hasFigures}=checklistStructure(input,revision);
   requirePack(Buffer.isBuffer(pdf) && pdf.subarray(-1024).includes('%%EOF'),'PDF trailer');
   const verification=verifyPdf(plan,snapshots,pdf,{hasFigures});
   return {plan,snapshots,totals,verification,hasFigures};

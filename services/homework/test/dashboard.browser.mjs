@@ -5,7 +5,7 @@ import {mkdtempSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {offlineDemo} from '../dashboard.mjs';
+import {serve,offlineDemo} from '../dashboard.mjs';
 
 const dir=mkdtempSync(join(tmpdir(),'haos-browser-'));
 const file=join(dir,'demo.html');
@@ -48,6 +48,23 @@ try {
     console.log('Offline dashboard passed at width '+width);
     await page.close();
   }
+  // The folder view uses the authenticated loopback server and synthetic records only.
+  const source=[{student:'sample',name:'2026-01-01',subject:'math',items:[
+    {stream:'exercise',number:1,part:0,status:'UNKNOWN',statement:'<img src=x>'}
+  ]}];
+  const {server,url}=await serve(()=>source,true);
+  try {
+    const page=await browser.newPage({viewport:{width:320,height:800}});
+    page.setDefaultTimeout(5000);
+    await page.goto(url);
+    await page.locator('summary').click();
+    assert.equal(await page.locator('li p').textContent(),'<img src=x>');
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    source[0].items[0].status='UNREADABLE';
+    await page.locator('#refresh').click();
+    await page.getByText('Неразборчиво',{exact:true}).waitFor({state:'attached'});
+    await page.close();
+  } finally {server.close();}
 } finally {
   await browser.close();
   rmSync(dir,{recursive:true,force:true});

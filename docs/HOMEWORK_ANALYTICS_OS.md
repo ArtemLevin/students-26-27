@@ -241,3 +241,4 @@ Update template: package; branch/PR; base/head/merged SHA; scope and files; test
 | 2026-12-12 | HAOS-08 | Read-only archive pilot, synthetic tests and private review queue. | No database writes or production changes. |
 | 2026-12-12 | HAOS-08 | Historical layouts, separate SQLite evidence snapshots, repeat and undo tests. | Private preview only. Teacher acceptance and production import pending. |
 | 2026-12-12 | HAOS-03, 04, 08 | Private attachment instructions in both working prompts, checklist binding, complete worksheets, expanded archive preflight. | File-based exchange. Unbound review needs evidence linking. No public student data or production rollout. |
+| 2026-12-12 | HAOS-05 | Read-only local folder dashboard, privacy exclusions and matching tests. | Preliminary only. No student upload, approval or database writes. |

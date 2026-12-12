@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync,mkdirSync,writeFileSync,readFileSync,symlinkSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {readFolders} from '../folders.mjs';
+import {serve} from '../dashboard.mjs';
+import {checklistStructure} from '../registration.mjs';
+import {worksheet} from '../prompt.mjs';
+
+function setup(t){
+  const root=mkdtempSync(join(tmpdir(),'haos-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const path=join(root,'sample','homework','2026-01-01');
+  mkdirSync(path,{recursive:true});
+  const input=JSON.parse(readFileSync(new URL('../../../contracts/homework-analytics-v1/fixtures/checklist-input.json',import.meta.url)));
+  const rows=input.blocks.map(b=>({...b.tasks[0],practiceDate:b.practiceDate,status:'CORRECT',answerVerdict:'correct',solutionVerdict:'correct'}));
+  const save=(value,name='review-input.json')=>writeFileSync(join(path,name),JSON.stringify(value));
+  save(input,'checklist-input.json');
+  return {root,path,input,rows,save,read:()=>readFolders(root)[0]};
+}
+
+test('private drafts, repeat numbers across days, refresh and no identity leak',async t=>{
+  const {root,input,save,rows,read}=setup(t);
+  input.plan.studentKey=input.plan.checklistId=input.teacherKey=input.timezone=input.blocks[0].tasks[0].obligation=null;
+  save(input,'checklist-input.json');
+  assert.deepEqual(read().items.map(i=>i.status),['UNKNOWN','UNKNOWN']);
+  const {server,url}=await serve(()=>readFolders(root),true);
+  t.after(()=>server.close());
+  assert.match(await (await fetch(url)).text(),/folders.mjs/);
+  const api=new URL('/overview',url);
+  assert.equal((await fetch(api)).status,401);
+  const get=async()=> (await fetch(api,{headers:{Authorization:'Bearer '+url.split('#')[1]}})).json();
+  assert.deepEqual(await get(),[read()]);
+  save({format:'haos-unbound-1',rows:[rows[1]]});
+  const data=await get();
+  assert.deepEqual(data[0].items.map(i=>i.status),['UNKNOWN','CORRECT']);
+  assert.doesNotMatch(JSON.stringify(data),/itemId|studentKey|teacherKey/);
+});
+
+test('wrong text, duplicates and incompatible verdicts never produce partial grades',t=>{
+  const {read,save,rows}=setup(t);
+  for(const other of [rows[0],{...rows[1],statement:'wrong'},{...rows[1],status:'NOT_PRESENTED'},{...rows[1],solutionVerdict:'incorrect'}]){
+    save({format:'haos-unbound-1',rows:[rows[0],other]});
+    assert.ok(read().issue);
+    assert.ok(read().items.every(i=>i.status==='UNKNOWN'));
+  }
+});
+test('bound review uses same ids, owner and initial revision as registration',t=>{
+  const {read,save,input}=setup(t);
+  const sheet=worksheet(checklistStructure(input,1).snapshots.map(s=>({...s,studentKey:input.plan.studentKey,teacherKey:input.teacherKey})));
+  save(sheet);
+  assert.equal(read().review,true);
+  sheet.rows[0].revision++;
+  save(sheet);
+  assert.ok(read().issue);
+});
+test('duplicate checklist IDs excluded, corrupt files isolated, links skipped',t=>{
+  const {root,input,path}=setup(t);
+  const other=join(root,'other','homework','2026-01-01');
+  mkdirSync(other,{recursive:true});
+  const file=join(other,'checklist-input.json');
+  writeFileSync(file,JSON.stringify(input));
+  assert.equal(readFolders(root).filter(w=>w.issue && !w.items.length).length,2);
+  writeFileSync(file,'{');
+  symlinkSync(path,join(root,'other','homework','alias'),'junction');
+  const works=readFolders(root);
+  assert.equal(works.length,2);
+  assert.equal(works.flatMap(w=>w.items).length,2);
+});
