@@ -3,6 +3,100 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-11",
+  "ktpRefs": [],
+  "href": "11.12.26.html",
+  "title": "Окружность и касательные",
+  "navTitle": "Окружность и касательные",
+  "navSubtitle": "Дополнительные построения, углы между касательными, периметр и площадь, высота к гипотенузе и две окружности. 10 задач и цифровая лаборатория. София Кальней · 11 декабря 2026.",
+  "summary": "Дополнительные построения, углы между касательными, периметр и площадь, высота к гипотенузе и две окружности. 10 задач и цифровая лаборатория. София Кальней · 11 декабря 2026.",
+  "topics": [
+    "Радиус и касательная",
+    "Дуги и углы между касательными",
+    "Периметр и площадь треугольника",
+    "Хорда и высота к гипотенузе",
+    "Общие внешние и внутренние касательные"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_16_2_1",
+      "evidenceAnchor": "tangent",
+      "relation": "touched",
+      "label": "Радиус перпендикулярен касательной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_2_3",
+      "evidenceAnchor": "perimeter",
+      "relation": "practiced",
+      "label": "Равные отрезки касательных",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_1_1",
+      "evidenceAnchor": "arcs",
+      "relation": "touched",
+      "label": "Центральные углы и дуги",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_3_4",
+      "evidenceAnchor": "arcs",
+      "relation": "touched",
+      "label": "Площадь треугольника с вписанной окружностью",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_2",
+      "evidenceAnchor": "chord",
+      "relation": "touched",
+      "label": "Высота к гипотенузе",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_3",
+      "evidenceAnchor": "chord",
+      "relation": "practiced",
+      "label": "Метрические соотношения прямоугольного треугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_2_2",
+      "evidenceAnchor": "two-circles",
+      "relation": "practiced",
+      "label": "Сумма и разность радиусов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_3_1",
+      "evidenceAnchor": "two-circles",
+      "relation": "practiced",
+      "label": "Дополнительные построения для двух окружностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_3_2",
+      "evidenceAnchor": "ratio",
+      "relation": "practiced",
+      "label": "Метрические соотношения двух окружностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_4_5",
+      "evidenceAnchor": "chord",
+      "relation": "touched",
+      "label": "Комбинация хорды, касательных и прямоугольного треугольника",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "11.12.26.html",
+    "pdf": "../pdf_docs/11.12.26.pdf",
+    "tex": "../tex_docs/11.12.26.tex",
+    "lab": "11.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-06",
   "ktpRefs": [],
   "href": "06.12.26.html",
