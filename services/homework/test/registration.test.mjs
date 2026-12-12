@@ -189,3 +189,15 @@ test('a PDF mismatch leaves the assignment pending',t=>{
   assert.throws(()=>store.issue(confirm(p),pdf),/visual review/);
   assert.equal(store.status().assignments,0);
 });
+
+test('private checklist binding preserves plan and blocks and rejects cross-pupil reuse',async()=>{
+  const {bindChecklist}=await import('../prompt.mjs');
+  const doc=JSON.parse(readFileSync(new URL(
+    '../../../contracts/homework-analytics-v1/fixtures/checklist-input.json',import.meta.url)));
+  const {teacherKey,timezone,plan:{studentKey,checklistId}}=doc;
+  const draft=structuredClone(doc);
+  draft.teacherKey=draft.timezone=draft.plan.studentKey=draft.plan.checklistId=null;
+  assert.deepEqual(bindChecklist(draft,{teacherKey,studentKey,timezone,checklistId}),doc);
+  assert.throws(()=>bindChecklist(doc,{teacherKey,studentKey:teacherKey,timezone,checklistId}));
+  assert.equal(draft.plan.checklistId,null);
+});

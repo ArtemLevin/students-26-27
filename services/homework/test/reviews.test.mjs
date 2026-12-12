@@ -1,3 +1,4 @@
+import {worksheet,toDraft} from '../prompt.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
@@ -157,6 +158,17 @@ test('CLI submission → dry run → review → approval omits private contents'
   assert.equal(run('review-inspect',{}).rows[0].state,'pending');
   assert.equal(run('review-approve',approval(batch)).changed,2);
   assert.equal(run('review-inspect',{}).rows[1].state,'approved');
+  const sheet=exported.worksheet;
+  assert.equal(sheet.rows.length,2);
+  assert.ok(sheet.rows.every(r=>r.status==='UNKNOWN'));
+  Object.assign(sheet.rows[0],upload.draft.groups[0].observations[0],{
+    answerVerdict:'correct',solutionVerdict:'correct'
+  });
+  const worksheetPreview=run('review-preview',sheet);
+  assert.deepEqual(worksheetPreview.rows.map(r=>r.state),['preview','unknown']);
+  assert.equal(run('review-import',sheet).fingerprint,worksheetPreview.fingerprint);
+  assert.equal(run('review-import',sheet).changed,false);
+
 });
 
 test('integrity check detects changed source',t=>{
@@ -255,4 +267,61 @@ test('different score proposals for the same verdict require explanation',t=>{
   const r=inbox.approve(approval(b,[{...decisions[0],resolution:'Повторно проверено оформление'}]));
   assert.equal(r.metrics[0].quality.value,.975);
   store.verify();
+});
+
+function filled(store,upload){
+  const pack=store.issuedPack(id(99));
+  const form=worksheet(pack.map(({manifest})=>({manifest,teacherKey,studentKey:id(1)})));
+  form.rows.forEach((row,i)=>Object.assign(row,upload.draft.groups[i].observations[0],{
+    answerVerdict:'correct',solutionVerdict:i?'incorrect':'correct'
+  }));
+  form.rows[1].error={code:'ALG-SIGN',severity:'major',confidence:1,note:'Знак при переносе'};
+  return {pack,form};
+}
+
+test('worksheet through PDF registration, both verdicts, inbox replay and teacher approval',t=>{
+  const {store,upload,approval}=setup(t);
+  const {pack,form}=filled(store,upload);
+  const convert=()=>toDraft(form,pack);
+  const preview=store.inbox.preview(convert());
+  assert.equal(preview.rows.length,2);
+  const batch=store.inbox.importDraft(convert());
+  assert.equal(batch.fingerprint,preview.fingerprint);
+  assert.equal(store.inbox.importDraft(convert()).changed,false);
+  assert.equal(store.inbox.inspect(form.batchId).rows[1].proposal.errors[0].taxonomyCode,'ALG-SIGN');
+  const decision=approval(batch);
+  decision.decisions=decision.decisions.map(({itemId})=>({itemId,mathChecked:true,useProposal:true}));
+  assert.equal(store.inbox.approve(decision).changed,2);
+  store.verify();
+});
+
+test('missing, extra, wrong student, stale and pre-approved rows fail closed',t=>{
+  const {store,upload}=setup(t);
+  const {pack,form}=filled(store,upload);
+  for(const mutate of [s=>s.rows.pop(),s=>s.rows.push(s.rows[0]),s=>s.studentKey=id(100),
+      s=>s.rows[0].revision++,s=>s.rows[0].mathChecked=true,s=>s.rows[1].error.code='invented',
+      s=>s.rows[0].evidenceRef=id(800),s=>s.rows[0].status='UNREADABLE']){
+    const s=structuredClone(form);mutate(s);
+    assert.throws(()=>store.inbox.preview(toDraft(s,pack)));
+  }
+});
+
+test('unknown and absent do not generate grades or fictitious submissions',t=>{
+  const {store}=setup(t,{submit:false});
+  const pack=store.issuedPack(id(99));
+  const form=worksheet(pack.map(({manifest})=>({manifest,teacherKey,studentKey:id(1)})));
+  Object.assign(form.rows[0],{status:'NOT_PRESENTED',locator:'Задание 1',evidenceRef:id(99)});
+  const packet=toDraft(form,pack);
+  assert.deepEqual(packet.proposals,[]);
+  assert.deepEqual(store.inbox.importDraft(packet).rows.map(r=>r.state),['clarify','unknown']);
+});
+
+test('all correct rows reach the inbox even when no student report is produced',t=>{
+  const {store,upload}=setup(t);
+  const {form,pack}=filled(store,upload);
+  delete form.rows[1].error;
+  Object.assign(form.rows[1],{status:'CORRECT',solutionVerdict:'correct'});
+  const result=store.inbox.importDraft(toDraft(form,pack));
+  assert.equal(result.rows.length,2);
+  assert.ok(result.rows.every(r=>!r.reportCandidate&&r.state==='pending'));
 });

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { readFileSync, statSync, writeFileSync } from 'node:fs';
+import {worksheet,toDraft,bindChecklist} from './prompt.mjs';
 import { openStore, restore } from './persistence/store.mjs';
 
 // Paths stay in the local environment. Never dump SQLite error text or payloads.
@@ -28,7 +29,7 @@ async function run() {
     return 'Verified restore complete';
   }
   const reviewCommands=['review-context','submission','supplement','review-preview','review-import','review-inspect','review-approve'];
-  if (![...reviewCommands,'init','status','verify','backup','migrate','prepare','issue','inspect'].includes(action))
+  if (![...reviewCommands,'init','status','verify','backup','migrate','bind-checklist','prepare','issue','inspect'].includes(action))
     throw Error();
   const store=openStore(HAOS_HOME,{create:action==='init'});
   try {
@@ -46,7 +47,7 @@ async function run() {
           })))
         }));
         const file='review-context-'+randomUUID()+'.json';
-        writeFileSync(join(HAOS_HOME,file),JSON.stringify({version:1,days}),{flag:'wx',mode:0o600});
+        writeFileSync(join(HAOS_HOME,file),JSON.stringify({version:1,days,worksheet:worksheet(days)}),{flag:'wx',mode:0o600});
         return {file,days:days.length};
       }
       if (action==='review-inspect') return summary(store.inbox.inspect(process.env.HAOS_BATCH));
@@ -63,7 +64,17 @@ async function run() {
           quality:m.quality.value,scored:m.scoreCoverage.numerator,reviewed:m.reviewCoverage.numerator,
           attempted:m.attempted.numerator,assigned:m.assigned,accuracy:m.accuracy.value,solution:m.solution.value}))};
       }
-      return summary(action==='review-import' ? store.inbox.importDraft(data) : store.inbox.preview(data));
+      const packet=data.format==='haos-review-1'?toDraft(data,store.issuedPack(data.checklistId)):data;
+      return summary(action==='review-import' ? store.inbox.importDraft(packet) : store.inbox.preview(packet));
+    }
+    if (action==='bind-checklist') {
+      const input=JSON.parse(load(HAOS_INPUT,4).toString('utf8').replace(/^\uFEFF/,''));
+      const bound=bindChecklist(input,{teacherKey:process.env.HAOS_TEACHER,
+        studentKey:process.env.HAOS_STUDENT,timezone:process.env.HAOS_ZONE,
+        checklistId:HAOS_CHECKLIST});
+      const file='checklist-bound-'+randomUUID()+'.json';
+      writeFileSync(join(HAOS_HOME,file),JSON.stringify(bound),{flag:'wx',mode:0o600});
+      return {file};
     }
     if (action==='inspect') {
       const row=store.inspect(HAOS_CHECKLIST);
