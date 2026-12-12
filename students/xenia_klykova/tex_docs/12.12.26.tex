@@ -1,0 +1,269 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{geometry,microtype,icomma,booktabs,tabularx,enumitem,setspace,fancyhdr,xcolor,tikz,hyperref}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\geometry{left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=15pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\hypersetup{hidelinks,pdftitle={Китайская теорема об остатках},pdfauthor={Лёвин Артём Александрович}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\onehalfspacing
+\setlist[enumerate]{leftmargin=*,itemsep=6pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Китайская теорема об остатках}
+\fancyhead[R]{\small Ксения Клыкова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\head}[1]{\section*{\color{darkaccent}#1}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\color{darkaccent}#1}\par}
+\newcommand{\congmod}[3]{#1\equiv #2\pmod{#3}}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{15mm}
+{\huge Чек-лист\par}
+\vspace{9mm}
+{\LARGE\color{accent} Китайская теорема\par об остатках\par}
+\vspace{12mm}
+{\large Олимпиадная математика\par}
+\vfill
+{\large Ксения Клыкова\par}
+\vspace{7mm}
+12 декабря 2026 г.\par
+\vfill
+{\small Лёвин Артём Александрович\par эксклюзивно для Ксении Клыковой\par}
+\vspace{17mm}
+\begin{tikzpicture}
+\draw[accent,line width=.7pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\end{tikzpicture}
+\vspace{3mm}
+\end{titlepage}
+\setcounter{page}{1}
+\head{1. Остатки и сравнения}
+При делении целого числа $a$ на натуральное число $m\ge 2$ существуют единственные целые числа $q$ и $r$, для которых
+\[a=mq+r,\qquad 0\le r<m.\]
+Число $q$ --- неполное частное, $r$ --- стандартный (наименьший неотрицательный) остаток, $m$ --- модуль.
+\sub{Пример 1. Остатки числа 23}
+\begin{align*}
+23&=3\cdot7+2 &\congmod{23}{2}{3},\\
+23&=5\cdot4+3 &\congmod{23}{3}{5},\\
+23&=7\cdot3+2 &\congmod{23}{2}{7}.
+\end{align*}
+Запись $\congmod{a}{b}{m}$ означает, что $a-b$ делится на $m$. Числа $a$ и $b$ имеют одинаковый стандартный остаток при делении на $m$.
+\sub{Пример 2. Как описать все числа с данным остатком}
+\[\congmod{x}{2}{5}\iff 5\mid(x-2)\iff x=5k+2,\quad k\in\Z.\]
+При $k=-2,-1,0,1,2$ получаем $-8,-3,2,7,12$. Параметр может быть отрицательным, положительным или равным нулю.
+\sub{Пример 3. Остаток отрицательного числа}
+\[-11=4\cdot(-3)+1\quad\Longrightarrow\quad \congmod{-11}{1}{4}.\]
+Остаток равен $1$, поскольку $0\le1<4$. Нуль также является допустимым стандартным остатком.
+\sub{Проверка записи}
+Для сравнения $a\equiv b\pmod m$ проверьте делимость разности $a-b$ на $m$. Если требуется стандартный остаток, дополнительно проверьте диапазон от $0$ до $m-1$.
+\clearpage
+\head{2. Китайская теорема об остатках}
+\textbf{Главная идея.} Одно целое число может одновременно удовлетворять нескольким условиям на остатки. При попарно взаимно простых модулях эти условия определяют ровно один стандартный остаток по модулю их произведения.
+\par Числа взаимно просты, если их наибольший общий делитель равен $1$. Например, $4$ и $9$ взаимно просты, хотя оба составные. Для нескольких модулей требуется взаимная простота каждой пары.
+\sub{Формулировка}
+Если $m_1,\ldots,m_n\ge2$ попарно взаимно просты, то система
+\[\begin{cases}x\equiv r_1\pmod{m_1},\\ \vdots\\ x\equiv r_n\pmod{m_n}\end{cases}\]
+имеет решение, и все её решения задаются формулой
+\[x=x_0+Mt,\qquad M=m_1m_2\cdots m_n,\quad t\in\Z,\]
+где $0\le x_0<M$ --- единственный стандартный представитель.
+\sub{Пример 4. Перебор и периодичность}
+Найдём числа, дающие остатки $2$ и $3$ при делении на $3$ и $5$ соответственно. Достаточно проверить числа с первым остатком в пределах одного периода $3\cdot5=15$.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+$x$&2&5&\textcolor{accent}{\textbf{8}}&11&14\\
+\midrule
+Остаток по модулю 3&2&2&2&2&2\\
+Остаток по модулю 5&2&0&\textcolor{accent}{\textbf{3}}&1&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Получаем $x=8+15t$, $t\in\Z$. Например, $8,23,38$.
+\par При добавлении $15$ оба остатка сохраняются. Если два числа удовлетворяют системе, их разность кратна и $3$, и $5$, следовательно, кратна $15$. Поэтому иных классов решений нет.
+\par Для невзаимно простых модулей произведение может отличаться от наименьшего периода; существование решения требует отдельной проверки. Такие системы пока не рассматриваем.
+\clearpage
+\head{3. Метод последовательной подстановки}
+При больших числах удобнее перебирать значения параметра, который возникает из первого сравнения, и затем последовательно присоединять остальные условия.
+\sub{Пример 5. Два сравнения}
+\[\begin{cases}x\equiv2\pmod3,\\ x\equiv3\pmod5.\end{cases}\]
+Из первого сравнения выразим $x=2+3k$, где $k\in\Z$. Подставим во второе:
+\[2+3k\equiv3\pmod5\quad\Longleftrightarrow\quad3k\equiv1\pmod5.\]
+Переберём стандартные остатки параметра $k$ по модулю $5$.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+$k$&0&1&\textcolor{accent}{\textbf{2}}&3&4\\
+\midrule
+$3k\bmod5$&0&3&\textcolor{accent}{\textbf{1}}&4&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Значит, $k=2+5t$, $t\in\Z$. Вернёмся к выражению для $x$:
+\[x=2+3(2+5t)=8+15t.\]
+Проверка: $8\equiv2\pmod3$, $8\equiv3\pmod5$.
+\sub{Пример 6. Модули 4 и 7}
+\[\begin{cases}x\equiv1\pmod4,\\ x\equiv3\pmod7.\end{cases}\]
+Запишем $x=1+4k$. Тогда $4k\equiv2\pmod7$.
+При $k=0,1,2,3,4$ остатки равны $0,4,1,5,2$; подходит $k=4$. Следовательно,
+\[k=4+7t,\qquad x=1+4(4+7t)=17+28t,\quad t\in\Z.\]
+Проверка: $17=4\cdot4+1=7\cdot2+3$.
+\par Коэффициент при параметре равен произведению уже учтённых модулей. Перебор параметра ведём от $0$ до $m-1$, где $m$ --- очередной модуль. Если $\gcd(M,m)=1$, остатки чисел $0,M,2M,\ldots,(m-1)M$ по модулю $m$ различны: совпадение двух потребовало бы, чтобы $m$ делило разность их множителей. Поэтому подходящий остаток параметра всегда ровно один.
+\clearpage
+\head{4. Присоединение третьего условия}
+\sub{Пример 7. Модули 3, 5 и 7}
+\[\begin{cases}x\equiv2\pmod3,\\x\equiv3\pmod5,\\x\equiv2\pmod7.\end{cases}\]
+Первые два сравнения уже решили: $x=8+15t$. Подставим в третье условие:
+\[8+15t\equiv2\pmod7.\]
+Сократим вычисления: $8\equiv1\pmod7$ и $15\equiv1\pmod7$. Тогда
+\[1+t\equiv2\pmod7\quad\Longleftrightarrow\quad t\equiv1\pmod7.\]
+Следовательно, $t=1+7s$, $s\in\Z$. Возвращаемся к $x$:
+\[x=8+15(1+7s)=23+105s.\]
+Проверка: $23$ даёт остатки $2,3,2$ по модулям $3,5,7$. Период равен $105=3\cdot5\cdot7$.
+\sub{Пример 8. Когда параметр равен нулю}
+\[\begin{cases}x\equiv1\pmod4,\\x\equiv2\pmod5,\\x\equiv2\pmod3.\end{cases}\]
+Из первого сравнения $x=1+4k$. Второе даёт $4k\equiv1\pmod5$, откуда $k=4+5t$ и $x=17+20t$.
+Присоединим третье:
+\[17+20t\equiv2\pmod3\quad\Longleftrightarrow\quad 2t\equiv0\pmod3.\]
+Подходит $t=0$ среди остатков $0,1,2$. Все значения параметра: $t=3s$, $s\in\Z$.
+\[x=17+20\cdot3s=17+60s.\]
+Проверка: $17$ имеет остатки $1,2,2$ соответственно. Нулевой остаток параметра допустим и означает, что параметр кратен очередному модулю.
+\clearpage
+\head{Алгоритм: последовательная подстановка}
+\begin{center}
+\vspace{5mm}
+\begin{tikzpicture}[node distance=8mm,>=Stealth, every node/.style={font=\small},
+term/.style={ellipse,draw=accent,minimum width=30mm,minimum height=9mm,align=center},
+act/.style={rectangle,rounded corners=2pt,draw=accent,text width=101mm,minimum height=11mm,align=center,inner sep=5pt},
+cond/.style={diamond,aspect=2.8,draw=accent,align=center,text width=36mm,inner sep=2pt},
+arrow/.style={-Stealth,draw=darkaccent,line width=.65pt}]
+\node[term] (start) {Начало};
+\node[act,below=of start] (init) {Убедитесь, что модули попарно взаимно просты.\\Запишите первое условие: $x=a+Mk$, $M=m_1$, $k\in\Z$.};
+\node[cond,below=of init] (check) {Остались\newline сравнения?};
+\node[act,below=of check] (next) {Возьмите очередное сравнение $x\equiv b\pmod m$.\\Подставьте $x=a+Mk$.};
+\node[act,below=of next] (solve) {Решите $Mk\equiv b-a\pmod m$.\\Найдите $k_0$ среди $0,1,\ldots,m-1$.};
+\node[act,below=of solve] (subst) {Запишите $k=k_0+mt$, $t\in\Z$.\\Подставьте: $x=(a+Mk_0)+Mm t$.};
+\node[act,below=of subst] (update) {Обновите $a\gets a+Mk_0$, $M\gets Mm$.\\Переименуйте параметр $t$ в $k$.};
+\node[act, right=7mm of check,text width=26mm,minimum height=13mm] (final) {Запишите $x=a+Mk$.\\Проверьте остатки.};
+\node[term,below=6mm of final,minimum width=21mm] (end) {Конец};
+\draw[arrow] (start)--(init);
+\draw[arrow] (init)--(check);
+\draw[arrow] (check)--node[left]{да}(next);
+\draw[arrow] (next)--(solve);
+\draw[arrow] (solve)--(subst);
+\draw[arrow] (subst)--(update);
+\draw[arrow] (update.west)--++(-7mm,0)|-(check.west);
+\draw[arrow] (check.east)--node[above,font=\small]{нет}(final.west);
+\draw[arrow] (final)--(end);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\head{5. Задачи с периодическими событиями}
+\sub{Пример 9. Два маяка}
+Первый маяк подаёт сигнал в минуты $2,8,14,\ldots$, второй --- в минуты $3,8,13,\ldots$. Когда они впервые подадут сигнал одновременно и через сколько минут это повторится?
+\par Первый маяк подаёт сигнал каждые $6$ минут, второй --- каждые $5$ минут. Пусть $x$ --- номер минуты одновременного сигнала. Тогда
+\[\begin{cases}x\equiv2\pmod6,\\x\equiv3\pmod5.\end{cases}\]
+Из первого условия $x=2+6k$. Подставим во второе:
+\[2+6k\equiv3\pmod5\quad\Longleftrightarrow\quad k\equiv1\pmod5.\]
+Значит, $k=1+5t$ и $x=8+30t$, $t\in\Z$.
+\par \textbf{Ответ:} впервые на 8-й минуте; повторение через 30 минут. Следующий общий сигнал --- на 38-й минуте. Для реальных событий выбираем только моменты после начала наблюдения.
+\head{6. Поиск числа в заданном интервале}
+\sub{Пример 10. Числа от 200 до 260}
+Ищем целое число, дающее остатки $1,2,3$ по модулям $3,5,7$ соответственно.
+\par Пусть $x=1+3k$. По модулю $5$ получаем $3k\equiv1\pmod5$, поэтому $k=2+5t$ и $x=7+15t$.
+\par По модулю $7$: $7+15t\equiv3\pmod7$, то есть $t\equiv3\pmod7$. Подставив $t=3+7s$, найдём
+\[x=52+105s,\qquad s\in\Z.\]
+Наложим ограничение: $200\le52+105s\le260$. Тогда
+\[\frac{148}{105}\le s\le\frac{208}{105}.\]
+Целых чисел в этом промежутке нет. Ближайшие решения: $157$ и $262$. \textbf{Ответ:} подходящих чисел нет.
+\clearpage
+\head{7. Арифметика закодированных остатков}
+Если $u\equiv a\pmod m$ и $v\equiv b\pmod m$, то
+\[u+v\equiv a+b\pmod m.\]
+Это следует из того, что разность $(u+v)-(a+b)=(u-a)+(v-b)$ кратна $m$. Складывать остатки можно отдельно по каждому общему модулю, после чего приводить их к стандартному виду.
+\sub{Пример 11. Восстановление суммы}
+По модулям $3$ и $5$ число $u$ закодировано парой $(2,4)$, а число $v$ --- парой $(1,3)$. Найдём стандартный представитель суммы по модулю $15$.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & Модуль 3 & Модуль 5\\
+\midrule
+$u$ & 2 & 4\\
+$v$ & 1 & 3\\
+$u+v$ & $2+1\equiv0\pmod3$ & $4+3\equiv2\pmod5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Обозначим сумму через $w$. Тогда $w=3k$, а второе сравнение даёт $3k\equiv2\pmod5$. Подходит $k=4$, поэтому $k=4+5t$ и
+\[w=12+15t,\qquad t\in\Z.\]
+Стандартный представитель равен $12$: $0\le12<15$.
+\head{8. Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{.37\linewidth}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие\\
+\midrule
+Один остаток & Запишите $x=r+mk$, $k\in\Z$.\\
+Отрицательное число & Приведите остаток к диапазону $0,\ldots,m-1$.\\
+Несколько сравнений & Проверьте попарную взаимную простоту модулей.\\
+Новое условие & Подставьте формулу и найдите остаток параметра.\\
+Задан интервал & Решите двойное неравенство для целого параметра.\\
+Периодические события & Определите период по разности соседних моментов.\\
+Код из остатков & Складывайте остатки по одинаковым модулям.\\
+\bottomrule
+\end{tabularx}
+\clearpage
+\head{Тренировочный блок}
+Выполняйте преобразования последовательно. В задачах на поиск всех чисел записывайте общую формулу с целочисленным параметром.
+\sub{Базовый уровень}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item Найдите стандартные остатки числа $53$ при делении на $4$, $7$ и $9$. Запишите три соответствующих сравнения.
+\item Найдите стандартный остаток числа $-29$ по модулю $6$ и числа $-42$ по модулю $7$.
+\item Запишите общую формулу всех целых чисел, сравнимых с $4$ по модулю $9$. Перечислите те из них, которые принадлежат отрезку $[-15;25]$.
+\end{enumerate}
+\sub{Средний уровень}
+\begin{enumerate}[label=\textbf{\arabic*.},start=4]
+\item Найдите все целые числа, которые при делении на $3$ дают остаток $1$, а при делении на $7$ --- остаток $4$.
+\item Найдите все целые числа, которые при делении на $5$ дают остаток $2$, а при делении на $8$ --- остаток $3$.
+\item Найдите все целые числа, удовлетворяющие одновременно сравнениям $x\equiv-1\pmod4$ и $x\equiv11\pmod9$.
+\item Найдите все целые числа, которые при делении на $3$, $5$ и $8$ дают остатки $2$, $1$ и $7$ соответственно.
+\end{enumerate}
+\sub{Уровень выше среднего}
+\begin{enumerate}[label=\textbf{\arabic*.},start=8]
+\item Найдите все целые числа от $100$ до $400$ включительно, которые при делении на $4$, $5$ и $7$ дают остатки $1$, $3$ и $2$ соответственно.
+\item Два автоматических маяка начинают работать с одного момента отсчёта времени. Первый подаёт сигналы на 4-й, 13-й и 22-й минутах, второй --- на 6-й, 13-й и 20-й минутах. Каждый маяк продолжает подавать сигналы с постоянным интервалом. На какой минуте они впервые подадут сигнал одновременно и через сколько минут одновременный сигнал повторится?
+\item Целые числа $u$ и $v$ закодированы остатками по модулям $5$ и $7$. Код числа $u$ --- $(3,4)$, код числа $v$ --- $(2,6)$. Найдите стандартный представитель суммы $u+v$ по модулю $35$.
+\end{enumerate}
+\clearpage
+\head{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}r X@{}}
+\toprule
+\textbf{№}&\textbf{Ответ}\\
+\midrule
+1 & $53\equiv1\pmod4$; $53\equiv4\pmod7$; $53\equiv8\pmod9$.\\
+2 & $1$ и $0$ соответственно.\\
+3 & $x=4+9k$, $k\in\Z$; $-14,-5,4,13,22$.\\
+4 & $x=4+21k$, $k\in\Z$.\\
+5 & $x=27+40k$, $k\in\Z$.\\
+6 & $x=11+36k$, $k\in\Z$.\\
+7 & $x=71+120k$, $k\in\Z$.\\
+8 & $233$; $373$.\\
+9 & На 13-й минуте; через 63 минуты.\\
+10 & $10$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{document}
