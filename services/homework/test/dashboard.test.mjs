@@ -29,6 +29,16 @@ test('dashboard verifies denominators and unknowns against canonical metrics',()
     assert.ok(!text.includes(secret));
 });
 
+test('historical imports preserve the selected pupil on refresh',()=>{
+  const existing=golden(), earlier=golden(), people=new Map();
+  for(const record of [earlier.assignment,...earlier.submissions,...earlier.reviews]) record.studentKey=id(1000);
+  const refresh=records=>overview({records},existing.asOf,{},undefined,people);
+  const selected=refresh([existing]).assignments[0].person;
+  const [other,same]=refresh([earlier,existing]).assignments;
+  assert.equal(same.person,selected);
+  assert.notEqual(other.person,selected);
+});
+
 test('weighting, missing deadlines and empty days',()=>{
   const a=golden(),b=golden();
   b.assignment.items=b.assignment.items.slice(0,1);

@@ -63,11 +63,13 @@ async function start(){
   if(process.argv[2] || !process.env.HAOS_HOME) throw Error();
   const home=process.env.HAOS_HOME;
   const store=openStore(home,{readOnly:true});
+  // Preserve the selected pupil across refreshes even after historical imports.
+  const people=new Map();
   const result=await serve(()=>{
     let names={};
     try {names=JSON.parse(readFileSync(join(home,'names.json'),'utf8').replace(/^\uFEFF/,''));}
     catch (e){if(e.code!=='ENOENT') throw e;}
-    return overview(store.dashboardSource(),new Date().toISOString(),names,process.env.HAOS_ZONE);
+    return overview(store.dashboardSource(),new Date().toISOString(),names,process.env.HAOS_ZONE,people);
   });
   result.server.once('close',store.close);
   console.log(result.url);

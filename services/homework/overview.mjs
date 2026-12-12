@@ -6,7 +6,7 @@ export function day(instant,zone) {
 }
 
 // No raw UUID, statement, attachment, free-form comment or solution in the browser payload.
-export function overview({records,pending=[]},asOf,names={},zone='Europe/Moscow') {
+export function overview({records,pending=[]},asOf,names={},zone='Europe/Moscow',people=new Map()) {
   const queue=new Set();
   const byId=new Map(records.map(s=>[s.assignment.id,s]));
   for (const candidate of pending) {
@@ -14,7 +14,6 @@ export function overview({records,pending=[]},asOf,names={},zone='Europe/Moscow'
     if (s && s.reviews.filter(r=>r.attemptId===candidate.attempt_id).length===candidate.initial_revision)
       queue.add(candidate.item_id);
   }
-  const people=new Map();
   const assignments=records.map((source,index)=>{
     const a=source.assignment;
     const snapshot={...source,asOf};
