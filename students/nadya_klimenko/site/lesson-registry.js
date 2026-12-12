@@ -4,6 +4,105 @@ export const ARCHIVE_PAGE_SIZE=10;
 const MONTHS_GENITIVE=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 
 export const LESSONS=[
+{
+  "date": "2026-12-12",
+  "ktpRefs": [],
+  "href": "12.12.26.html",
+  "title": "Текстовые задачи. Табличный метод составления уравнений",
+  "navTitle": "Текстовые задачи. Табличный метод составления уравнений",
+  "navSubtitle": "Выбор неизвестной, таблицы покупок, движения и работы, доли целого и остатка, перекладывание. Пять задач повышенной сложности.",
+  "summary": "Выбор неизвестной, таблицы покупок, движения и работы, доли целого и остатка, перекладывание. Пять задач повышенной сложности.",
+  "topics": [
+    "От текста к уравнению",
+    "Покупки, движение и сравнение величин",
+    "Доли целого и остатка, уравнения с дробями",
+    "Производительность и совместная работа",
+    "Перекладывание и проверка"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "model_01",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_02",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_03",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_04",
+      "evidenceAnchor": "comparison",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_05",
+      "evidenceAnchor": "purchase",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_06",
+      "evidenceAnchor": "motion",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_10",
+      "evidenceAnchor": "work",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_11",
+      "evidenceAnchor": "work",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_12",
+      "evidenceAnchor": "fractions",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "frac_15",
+      "evidenceAnchor": "remainder",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_12",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_13",
+      "evidenceAnchor": "fractions",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_14",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "strategy_02",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "strategy_10",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "12.12.26.html",
+    "pdf": "../pdf_docs/12.12.26.pdf",
+    "tex": "../tex_docs/12.12.26.tex",
+    "lab": "12.12.26-lab.html"
+  }
+},
   {
   "date": "2026-12-08",
   "ktpRefs": [],
