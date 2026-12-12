@@ -97,14 +97,15 @@ function apply(previous, command) {
   return next===snapshot ? null : next;
 }
 
-export function openStore(path,{create=false}={}) {
+export function openStore(path,{create=false,readOnly=false}={}) {
+  ensure(!(readOnly && create),'read-only initialization');
   const file=join(directory(path),'homework.sqlite');
   if (create) reserve(file);
   const info=lstatSync(file);
   ensure(info.isFile() && info.nlink===1,'unsafe database file');
   if (process.platform!=='win32')
     ensure(info.uid===process.getuid() && !(info.mode & 0o077),'file permissions');
-  const db=new DatabaseSync(file);
+  const db=new DatabaseSync(file,{readOnly});
   try {
     db.exec('PRAGMA foreign_keys=ON; PRAGMA trusted_schema=OFF; PRAGMA busy_timeout=3000;');
     if (create) transaction(db,()=>{
@@ -253,6 +254,25 @@ export function openStore(path,{create=false}={}) {
   const inbox=reviewInbox({db,loadAssignment,read,append:appendInsideTransaction,
     encode:value=>JSON.stringify(canonical(value)),write:fn=>transaction(db,fn)});
 
+  // Read an internally consistent cut without consuming the persistent outbox.
+  function dashboardSource() {
+    ensure(schemaVersion(db)===3,'migration required');
+    db.exec('BEGIN');
+    try {
+      const records=db.prepare('SELECT id FROM assignments ORDER BY issued_at,id').all()
+        .map(({id})=>read(id).snapshot);
+      const pending=db.prepare(`SELECT DISTINCT c.assignment_id,c.item_id,c.attempt_id,c.initial_revision
+        FROM review_candidates c LEFT JOIN review_decisions d USING(batch_id,item_id)
+        WHERE d.event_id IS NULL AND c.status NOT IN ('NOT_PRESENTED','UNREADABLE')`).all();
+      db.exec('COMMIT');
+      return {records,pending};
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+  }
+
+  if (readOnly) return {dashboardSource,close:()=>db.close()};
   return {read,prepare,issue,issuedPack,migrate,backupTo,inbox,
     inspect:id=>{const row=latest(id); return row ? preview(row) : null;},
     append:command=>transaction(db,()=>appendInsideTransaction(command)),close:()=>db.close(),

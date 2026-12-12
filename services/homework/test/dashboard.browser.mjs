@@ -1,0 +1,54 @@
+// Exercise the portable, synthetic HTML file. Never start or open a private database here.
+import {chromium} from 'playwright-core';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {offlineDemo} from '../dashboard.mjs';
+
+const dir=mkdtempSync(join(tmpdir(),'haos-browser-'));
+const file=join(dir,'demo.html');
+writeFileSync(file,offlineDemo());
+const browser=await chromium.launch({channel:'chrome'});
+try {
+  for (const width of [1440,1024,768,390,320]) {
+    const page=await browser.newPage({viewport:{width,height:960},offline:true});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.setDefaultTimeout(4000);
+    await page.goto(pathToFileURL(file).href);
+    assert.deepEqual(errors,[]);
+    const stats=page.locator('.card b');
+    assert.deepEqual(await stats.allTextContents(),['83%','73%','68%','97%']);
+    assert.equal(await page.locator('#body tr').count(),10);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+width);
+    await page.locator('.card').first().click();
+    assert.ok(await page.getByRole('dialog').isVisible());
+    await page.keyboard.press('Escape');
+    await page.locator('#person').selectOption('1');
+    assert.equal(await page.locator('#body tr').count(),1);
+    await page.locator('#subject').selectOption('physics');
+    assert.deepEqual(await stats.allTextContents(),['—','—','—','—']);
+    await page.locator('#reset').click();
+    await page.locator('#view').selectOption('last');
+    assert.notEqual(await stats.nth(1).textContent(),'73%');
+    await page.locator('#query').fill('полина');
+    await page.locator('.name').click();
+    assert.match(await page.locator('#detailTitle').textContent(),/Полина/);
+    await page.locator('#close').click();
+    await page.locator('#period').selectOption('custom');
+    await page.locator('#start').fill('2026-12-06');
+    assert.equal(await page.locator('.hit').count(),7);
+    await page.locator('.hit').first().click();
+    await page.keyboard.press('Escape');
+    await page.locator('.check').first().click();
+    assert.equal(await page.locator('#detailTitle').textContent(),'Ждут подтверждения');
+    assert.deepEqual(errors,[]);
+    console.log('Offline dashboard passed at width '+width);
+    await page.close();
+  }
+} finally {
+  await browser.close();
+  rmSync(dir,{recursive:true,force:true});
+}
