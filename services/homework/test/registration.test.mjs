@@ -21,7 +21,12 @@ const confirm=p=>({checklistId:p.checklistId,teacherKey:id(4),fingerprint:p.fing
 function setup(t,legacy=false) {
   const root=mkdtempSync(join(tmpdir(),'haos-pack-'));
   const dir=join(root,'active');
-  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  // Windows locks an open SQLite file. Always close before removing its directory.
+  let store;
+  t.after(()=>{
+    store?.close();
+    rmSync(root,{recursive:true,force:true,maxRetries:3});
+  });
   const file=join(dir,'homework.sqlite');
   if (legacy) {
     mkdirSync(dir,{mode:0o700});
@@ -30,8 +35,7 @@ function setup(t,legacy=false) {
     old.exec(readFileSync(new URL('../persistence/001.sql',import.meta.url),'utf8'));
     old.close();
   }
-  const store=openStore(dir,{create:!legacy});
-  t.after(()=>store.close());
+  store=openStore(dir,{create:!legacy});
   return {store,file,dir,root,input:JSON.parse(readFileSync(fixture))};
 }
 
