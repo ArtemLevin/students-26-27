@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "studentKey",
+    "errorOccurrenceRefs",
+    "targetCompetency",
+    "assignedItemRefs",
+    "status",
+    "followupEvidenceRefs"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "studentKey": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "errorOccurrenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "targetCompetency": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 2048
+    },
+    "assignedItemRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "open",
+        "assigned",
+        "awaiting_recheck",
+        "resolved",
+        "recurring",
+        "waived"
+      ]
+    },
+    "followupEvidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "reviewDecision": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 2048
+    }
+  }
+}

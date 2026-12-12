@@ -1,6 +1,6 @@
 # Homework Analytics OS (HAOS) — RFC, дорожная карта и журнал реализации
 
-Дата: 2026-12-11. Статус: PROPOSED — реализация не начата.
+Дата: 2026-12-11. Статус: REVIEW — RFC на согласовании, доступен синтетический прототип HAOS-01.
 Владелец продукта и утверждение педагогических правил: преподаватель.
 Этот документ — живой план. Обновлять после каждого рабочего пакета; записывать PR, SHA, результаты CI, ограничения, миграции и проверку main. Не отмечать DONE до фактической проверки критериев приёмки и merge. Отдельно различать MERGED и DEPLOYED/VERIFIED.
 
@@ -126,7 +126,7 @@ Statuses TODO → IN PROGRESS → REVIEW → MERGED → VERIFIED → DONE; BLOCK
 | ID | Deliverable | Depends | Acceptance (summary) | Status |
 |---|---|---|---|---|
 | HAOS-00 | RFC, baseline, ADR decisions, pilot inventory | — | owner confirms scope, data boundary, rubric proposal and pilot eligibility | REVIEW |
-| HAOS-01 | Schemas, domain model, taxonomy, metric spec | 00 | valid/invalid synthetic fixtures; stable IDs; unknown vs zero; golden metrics | TODO |
+| HAOS-01 | Schemas, domain model, taxonomy, metric spec | 00 | valid/invalid synthetic fixtures; stable IDs; unknown vs zero; golden metrics | IN PROGRESS |
 | HAOS-02 | Private SQLite store, migrations, audit, backup | 01 | atomic writes, restore drill, foreign keys, no public exposure | TODO |
 | HAOS-03 | Assignment/submission CLI + form | 02 | create/edit/cancel/optional/late/partial scenarios; duplicate import safe | TODO |
 | HAOS-04 | HomeworkReviewOS structured draft, approval | 01,02,03 | source linking, mathematical recheck, unknowns, idempotency and conflicts | TODO |
@@ -206,5 +206,6 @@ MVP exit: 100% reconciliation on pilot, no duplicate counted tasks, no unapprove
 | Date | Package | Evidence | Status / next |
 |---|---|---|---|
 | 2026-12-11 | HAOS-00 | RFC prepared from main repository structure; no implementation | REVIEW — review PR, agree ADR defaults, start private inventory |
+| 2026-12-12 | HAOS-01 | Draft based on #1001 (8abd3cc), feat/haos-01-contracts. [Metric contract and pilot checklist](homework/metric-contract.md). Node 24, 26/26 unit tests. Existing teacher directory contract fails on an unlisted navigator. | Synthetic prototype only. HAOS-00 approval pending. No migration, deployment or main verification. |
 
 Update template: package; branch/PR; base/head/merged SHA; scope and files; tests and actual results; security evidence; known defects; next task; owner decision needed. Record deployment status separately. Do not mark historical import, pilot, deployment or any CI success without actual evidence.
