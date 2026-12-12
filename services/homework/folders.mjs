@@ -87,8 +87,24 @@ function inspect(path,work){
       check(reviews.length===1 && reviews[0]==='review-input.json');
       match(input,pack,items,read(join(path,reviews[0])));
       work.review=true;
+      if(files.includes('attempts')){
+        const folder=join(path,'attempts');
+        check(lstatSync(folder).isDirectory());
+        const names=readdirSync(folder);
+        check(names.length<=998);
+        const history=[];
+        for(let n=2;n<=names.length+1;n++){
+          const next=items.map(({status,answer,solution,...item})=>({...item,status:'UNKNOWN'}));
+          const sheet=read(join(folder,n+'.json'));
+          check(sheet.rows.length===items.length && sheet.format==='haos-unbound-1');
+          match(input,pack,next,sheet);
+          history.push(next.map(({status,answer,solution})=>({status,answer,solution})));
+        }
+        if(history.length)work.history=history;
+      }
     }catch{work.issue='Проверьте версию, состав и привязку ревью';}
   }
+  if(!reviews.length && files.includes('attempts'))work.issue='Нет первой попытки';
   for(const item of items) delete item.itemId;
   return input.plan.checklistId;
 }

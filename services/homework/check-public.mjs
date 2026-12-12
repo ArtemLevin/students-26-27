@@ -12,11 +12,19 @@ function read(path){
   if(!stat.isFile()||stat.size>4000000) throw Error('Invalid public input');
   return JSON.parse(readFileSync(path,'utf8'));
 }
-for(const path of files.sort()){
+// A nested attempts/ directory sorts before the checklist in a lexical walk.
+const rank=p=>p.endsWith('/checklist-input.json')?0:1;
+for(const path of files.sort((a,b)=>rank(a)-rank(b))){
   const [,student,,lesson,file]=path.split('/');
+  const attempt=/\/attempts\/([1-9]\d{0,2})\.json$/.exec(path);
   const kind=file==='checklist-input.json'?'checklist':'review';
   try{
-    if(destination(student,lesson,kind)!==path) throw Error();
+    const original=destination(student,lesson,kind);
+    if(attempt){
+      const number=Number(attempt[1]);
+      const name=n=>original.replace('review-input.json','attempts/'+n+'.json');
+      if(number<2 || path!==name(number) || !files.includes(number===2?original:name(number-1)))throw Error();
+    }else if(original!==path)throw Error();
     const input=read(path);
     if(kind==='checklist'){
       if(!isDeepStrictEqual(publicChecklist(input),input)) throw Error();

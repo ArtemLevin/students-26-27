@@ -68,3 +68,15 @@ test('duplicate checklist IDs excluded, corrupt files isolated, links skipped',t
   assert.equal(works.length,2);
   assert.equal(works.flatMap(w=>w.items).length,2);
 });
+
+test('later attempts remain visible without changing the first result',t=>{
+  const {path,save,read,rows}=setup(t);
+  const review={format:'haos-unbound-1',rows};
+  save(review);
+  mkdirSync(join(path,'attempts'));
+  save({...review,rows:rows.map(r=>({...r,status:'INCORRECT',answerVerdict:'incorrect',solutionVerdict:'incorrect'}))},'attempts/2.json');
+  const work=read();
+  assert.equal(work.items[0].status,'CORRECT');
+  assert.equal(work.history[0][0].status,'INCORRECT');
+  assert.equal(work.items.length,2);
+});

@@ -1,0 +1,68 @@
+name: HAOS materials
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'students/**/*.tex'
+      - 'students/**/*.pdf'
+      - 'students/**/*.TEX'
+      - 'students/**/*.PDF'
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Repository path of a single TeX or PDF to retry
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  ingest:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /students/*/homework/
+            /contracts/homework-analytics-v1/
+            /pipeline/homework/
+            /services/homework/
+            /shared/homework/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Read materials and stage only new JSON
+        env:
+          BEFORE: ${{ github.event.before }}
+          SOURCE: ${{ inputs.source }}
+        run: |
+          if [ -z "$SOURCE" ]; then
+            git fetch --no-tags --depth=1 --filter=blob:none origin "$BEFORE"
+          fi
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          node services/homework/ingest.mjs
+          node services/homework/check-public.mjs
+      - name: Publish new inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'HAOS: sync new homework inputs'
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          for try in 1 2 3; do
+            if git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:main; then exit 0; fi
+            git fetch --no-tags --filter=blob:none --depth=50 origin main
+            git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- 'students/**/*.tex' 'students/**/*.pdf' || exit 1
+            git rebase --onto FETCH_HEAD HEAD~1
+            node services/homework/check-public.mjs
+          done
+          exit 1
