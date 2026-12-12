@@ -86,7 +86,8 @@ export const LESSONS=[
   "materials": {
     "html": "12.12.26.html",
     "tex": "../tex_docs/12.12.26.tex",
-    "lab": "12.12.26-lab.html"
+    "lab": "12.12.26-lab.html",
+    "pdf": "../pdf_docs/12.12.26.pdf"
   }
 },
 {
