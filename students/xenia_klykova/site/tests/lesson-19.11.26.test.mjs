@@ -23,9 +23,11 @@ test('19 November remains in the registry and all publication/evidence contracts
   assert.equal(metadata.date,intent.lessonDate);
   assert.deepEqual(historical.topics,metadata.topics);
   assert.deepEqual(historical.materials,metadata.materials);
-  assert.equal(metadata.outcomes.length,4);
-  assert.equal(practice.outcomes.length,4);
-  assert.equal(intent.outcomes.length,4);
+  const expectedKeys=['t3_box#box#practiced','t3_surface#surface#practiced','t3_cube#cube#practiced','t3_similarity#change#touched','t1_right#diagonals#touched'].sort();
+  const evidenceKeys=outcomes=>outcomes.map(x=>[x.competencyId,x.evidenceAnchor,x.relation].join('#')).sort();
+  assert.deepEqual(evidenceKeys(metadata.outcomes),expectedKeys);
+  assert.deepEqual(evidenceKeys(practice.outcomes),expectedKeys);
+  assert.deepEqual(evidenceKeys(intent.outcomes),expectedKeys);
   for(const outcome of metadata.outcomes){
     assert.ok(ids(page).includes(outcome.evidenceAnchor),'Missing evidence anchor '+outcome.evidenceAnchor);
     assert.equal(outcome.masteryClaim,null,'Only instruction and guided practice were observed');
