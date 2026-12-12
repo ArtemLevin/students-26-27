@@ -8,7 +8,16 @@
 
 Единый педагогический цикл: назначение → сдача → проверка → подтверждение → аналитика → коррекция → повторная проверка → планирование. Система отвечает на вопросы о количестве, качестве, сроках, повторяемости ошибок и подтверждённом освоении компетенций. Первичный пользователь — преподаватель; вторичный — ученик, которому доступна только собственная разрешённая сводка. Родительские отчёты — опциональный поздний этап.
 
-MVP: один преподаватель, один предмет, один пилотный кабинет, ручное назначение ДЗ, приём структурированных черновиков HomeworkReviewOS, явное подтверждение, локальное защищённое хранилище, общая и индивидуальная страницы, метрики, экспорт/восстановление. Отдельный сквозной сценарий с корректировкой и повторной попыткой обязателен. Не строить на первом этапе ML-прогнозирование, чат, универсальную LMS, микросервисы или собственную систему OCR. Самостоятельность не выводить из стиля почерка или ответа; только явные сведения.
+MVP: один преподаватель, один предмет, один пилотный кабинет, формирование назначений из тренировочного блока чек-листа с ручным вводом для исключений, приём структурированных черновиков HomeworkReviewOS, явное подтверждение, локальное защищённое хранилище, общая и индивидуальная страницы, метрики, экспорт/восстановление. Отдельный сквозной сценарий с корректировкой и повторной попыткой обязателен. Не строить на первом этапе ML-прогнозирование, чат, универсальную LMS, микросервисы или собственную систему OCR. Самостоятельность не выводить из стиля почерка или ответа; только явные сведения.
+
+### Изменение от 12.12.2026
+
+Основной маршрут — чек-лист → список назначений по дням → сдача → полная сверка HomeworkReviewOS → отбор замечаний для ученика → подтверждение → аналитика. Регистрация назначения совмещается с выдачей. Подтверждение проверенных строк можно совместить с публикацией ревью. Для работы без ошибок оно доступно и без публикации. Ручное заполнение дублирующего журнала исключаем из штатного сценария.
+
+- [Аудит и правила сопоставления](homework/intake-audit.md)
+- [Проект дополнений к двум промптам](../material_prompts/haos_intake.md)
+- HAOS-05 показывает долю известных статусов отдельно от выполнения и охвата проверкой. HAOS-06 сравнивает первую попытку с последней проверенной.
+- HAOS-13 предлагает преподавателю сочетание текущей темы, коррекции и интервального повторения. Пропорция 6/2/2 служит примером. Рекомендация становится назначением только после выдачи.
 
 ## 2. Проверенная база и ограничения совместимости
 
@@ -126,9 +135,13 @@ Statuses TODO → IN PROGRESS → REVIEW → MERGED → VERIFIED → DONE; BLOCK
 | ID | Deliverable | Depends | Acceptance (summary) | Status |
 |---|---|---|---|---|
 | HAOS-00 | RFC, baseline, ADR decisions, pilot inventory | — | owner confirms scope, data boundary, rubric proposal and pilot eligibility | REVIEW |
+| HAOS-00.1 | Аудит чек-листов, ревью и сопоставимости | 00 (проект RFC) | Инвентаризация, выборка пар, ограничения восстановления | REVIEW |
 | HAOS-01 | Schemas, domain model, taxonomy, metric spec | 00 | valid/invalid synthetic fixtures; stable IDs; unknown vs zero; golden metrics | IN PROGRESS |
-| HAOS-02 | Private SQLite store, migrations, audit, backup | 01 | atomic writes, restore drill, foreign keys, no public exposure | TODO |
-| HAOS-03 | Assignment/submission CLI + form | 02 | create/edit/cancel/optional/late/partial scenarios; duplicate import safe | TODO |
+| HAOS-01.1 | Тренировочный блок | 00.1,01 | Дни, потоки, подпункты, сверка с PDF и заданным объёмом | IN PROGRESS |
+| HAOS-01.2 | Черновик до отбора замечаний | 01.1 | Все девять статусов, случай без PDF, привязка свидетельств | IN PROGRESS |
+| HAOS-01.3 | Сверка пакетов и попыток | 01.2 | Несколько назначений, досылки, повторы, конфликты версий | IN PROGRESS |
+| HAOS-02 | Private SQLite store, migrations, audit, backup | 01,01.3 | atomic writes, restore drill, foreign keys, no public exposure | TODO |
+| HAOS-03 | Checklist integration, submission capture, manual fallback | 02 | create/edit/cancel/optional/late/partial scenarios; duplicate import safe | TODO |
 | HAOS-04 | HomeworkReviewOS structured draft, approval | 01,02,03 | source linking, mathematical recheck, unknowns, idempotency and conflicts | TODO |
 | HAOS-05 | Aggregator and teacher MVP | 03,04 | exact metrics, drill-down, filters, accessible UI, stale state | TODO |
 | HAOS-06 | Individual detail + basic remediation | 05 | first/latest views, timeline, error lifecycle, follow-up evidence | TODO |
@@ -151,6 +164,7 @@ Statuses TODO → IN PROGRESS → REVIEW → MERGED → VERIFIED → DONE; BLOCK
 - Acceptance: same input/metric version/asOf gives same aggregate, full rebuild equals incremental, no changes to existing curriculum or mastery files.
 
 ### HAOS-03–04 — capture and review
+- Generate the private manifest during checklist creation. Activate on confirmed issue. Capture all review observations before PDF filtering, including a fully correct submission with no report. Retain unmatched evidence in a private queue.
 - Assignment form and machine-readable import linked to lesson date + stable source refs, preview and confirm; revision for due changes; record optional/excused and absence evidence. Submission and attempts separately, attachments hash and link.
 - Extend HomeworkReviewOS via versioned output sidecar in private workspace: every reviewed item includes id/ref, answer/solution verdict, rubric evidence, first incorrect step, error tags, provenance and uncertainty. Prompt accepts assignment manifest; unmatched items queued for teacher matching. No data invented where source unreadable; teacher may request clarification. Revalidate math before approval; record reviewer decision.
 - Draft → approval transaction, explicit confirmation; duplicates/changed hashes/conflicts; batch approval preview. Keep current PDF/TEX/PNG production independent; failure does not alter original document. Never parse sidecar as executable code.
@@ -207,5 +221,6 @@ MVP exit: 100% reconciliation on pilot, no duplicate counted tasks, no unapprove
 |---|---|---|---|
 | 2026-12-11 | HAOS-00 | RFC prepared from main repository structure; no implementation | REVIEW — review PR, agree ADR defaults, start private inventory |
 | 2026-12-12 | HAOS-01 | Draft based on #1001 (8abd3cc), feat/haos-01-contracts. [Metric contract and pilot checklist](homework/metric-contract.md). Node 24, 26/26 unit tests. Existing teacher directory contract fails on an unlisted navigator. | Synthetic prototype only. HAOS-00 approval pending. No migration, deployment or main verification. |
+| 2026-12-12 | HAOS-00.1, 01.1–01.3 | feat/haos-01-intake, base #1005 (4e191f3). Source audit, two draft schemas, matching preview, prompt supplements. 45/45 local Node tests. | Draft only. No live prompt switch, ingestion, migration or deployment. Confirm policy and complete intake gates before SQLite. |
 
 Update template: package; branch/PR; base/head/merged SHA; scope and files; tests and actual results; security evidence; known defects; next task; owner decision needed. Record deployment status separately. Do not mark historical import, pilot, deployment or any CI success without actual evidence.
