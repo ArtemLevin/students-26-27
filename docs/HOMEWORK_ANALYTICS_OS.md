@@ -239,3 +239,4 @@ MVP exit: 100% reconciliation on pilot, no duplicate counted tasks, no unapprove
 
 Update template: package; branch/PR; base/head/merged SHA; scope and files; tests and actual results; security evidence; known defects; next task; owner decision needed. Record deployment status separately. Do not mark historical import, pilot, deployment or any CI success without actual evidence.
 | 2026-12-12 | HAOS-08 | Read-only archive pilot, synthetic tests and private review queue. | No database writes or production changes. |
+| 2026-12-12 | HAOS-08 | Historical layouts, separate SQLite evidence snapshots, repeat and undo tests. | Private preview only. Teacher acceptance and production import pending. |
