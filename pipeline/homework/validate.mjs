@@ -61,10 +61,14 @@ function validate(schema, data, path) {
 }
 
 export function validateRecord(name, data) {
-  validate(schemas.get(name), data, name);
+  const schema = schemas.get(name);
+  // Only private preparation accepts an assignment without an issue timestamp.
+  if (name === 'assignment' && data?.state === 'draft' && !Object.hasOwn(data,'issuedAt'))
+    validate({...schema,required:schema.required.filter(key=>key!=='issuedAt')},data,name);
+  else validate(schema, data, name);
   if (name === 'assignment') {
     new Intl.DateTimeFormat('en', {timeZone:data.timezone});
-    check(!data.dueAt || time(data.dueAt) >= time(data.issuedAt), 'dueAt');
+    check(!data.dueAt || data.state === 'draft' || time(data.dueAt) >= time(data.issuedAt), 'dueAt');
     check(data.state !== 'cancelled' || data.reason, 'reason');
     const ordinals = new Set();
     for (const item of data.items) {

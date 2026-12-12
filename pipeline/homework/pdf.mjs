@@ -33,13 +33,13 @@ export function verifyPdf(plan, snapshots, pdf, {hasFigures=false}={}) {
   if (!Buffer.isBuffer(pdf) || pdf.length > 32*1024*1024 ||
     pdf.subarray(0,5).toString() !== '%PDF-') throw Error('Invalid checklist PDF');
   const sha256 = createHash('sha256').update(pdf).digest('hex');
-  const review = (reason,index) => ({status:'review_required',sha256,reason,index});
-  if (hasFigures || rows.some(r=>/[\\$^_{}]|[∫√∑]/u.test(r.text))) return review('visual_math');
+  const review = (reason,index) => ({status:'review_required',sha256,reason,...(index!==undefined && {index})});
   const result = spawnSync('pdftotext',['-enc','UTF-8','-nopgbrk','-','-'],{
     input:pdf,encoding:'utf8',timeout:15000,maxBuffer:4*1024*1024,windowsHide:true
   });
   if (result.error || result.status !== 0 || result.stderr.trim() || result.stdout.includes('�'))
     return review('extraction');
+  if (hasFigures || rows.some(r=>/[\\$^_{}]|[∫√∑]/u.test(r.text))) return review('visual_math');
   const lines=result.stdout.split(/\r?\n/).map(normalize);
   const start=lines.indexOf('Тренировочный блок');
   const end=lines.indexOf('Ответы',start+1);
