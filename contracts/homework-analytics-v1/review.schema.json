@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "studentKey",
+    "assignmentId",
+    "attemptId",
+    "revision",
+    "rubricVersion",
+    "status",
+    "answerVerdict",
+    "solutionVerdict",
+    "reviewer",
+    "evidenceRefs",
+    "errors"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "studentKey": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "assignmentId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "attemptId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "supersedes": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "rubricVersion": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 2048
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "needs_clarification",
+        "approved",
+        "superseded",
+        "voided"
+      ]
+    },
+    "answerVerdict": {
+      "enum": [
+        "correct",
+        "incorrect",
+        "missing",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    "solutionVerdict": {
+      "enum": [
+        "correct",
+        "partial",
+        "incorrect",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    "criterionScores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "reasoning",
+        "calculation",
+        "answer",
+        "presentation"
+      ],
+      "properties": {
+        "method": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "reason"
+          ],
+          "properties": {
+            "score": {
+              "enum": [
+                0,
+                25,
+                50,
+                75,
+                100,
+                "unknown",
+                "na"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 2048
+            }
+          }
+        },
+        "reasoning": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "reason"
+          ],
+          "properties": {
+            "score": {
+              "enum": [
+                0,
+                25,
+                50,
+                75,
+                100,
+                "unknown",
+                "na"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 2048
+            }
+          }
+        },
+        "calculation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "reason"
+          ],
+          "properties": {
+            "score": {
+              "enum": [
+                0,
+                25,
+                50,
+                75,
+                100,
+                "unknown",
+                "na"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 2048
+            }
+          }
+        },
+        "answer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "reason"
+          ],
+          "properties": {
+            "score": {
+              "enum": [
+                0,
+                25,
+                50,
+                75,
+                100,
+                "unknown",
+                "na"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 2048
+            }
+          }
+        },
+        "presentation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "reason"
+          ],
+          "properties": {
+            "score": {
+              "enum": [
+                0,
+                25,
+                50,
+                75,
+                100,
+                "unknown",
+                "na"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 2048
+            }
+          }
+        }
+      }
+    },
+    "reviewer": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "approvedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "taxonomyCode",
+          "competencyIds",
+          "evidenceRef",
+          "stepLocator",
+          "rootCause",
+          "severity",
+          "note",
+          "confidence",
+          "dedupeKey"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "taxonomyCode": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 2048
+          },
+          "competencyIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 2048
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "evidenceRef": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "stepLocator": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 2048
+          },
+          "rootCause": {
+            "type": "boolean"
+          },
+          "severity": {
+            "enum": [
+              "minor",
+              "major",
+              "critical"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 2048
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "dedupeKey": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 2048
+          }
+        }
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "studentKey",
+    "assignmentId",
+    "receivedAt",
+    "source",
+    "idempotencyKey",
+    "attachmentRefs",
+    "attempts"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "studentKey": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "assignmentId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "submittedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "receivedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 2048
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 2048
+    },
+    "attachmentRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "itemId",
+          "attemptNo",
+          "workState",
+          "aidLevel"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "attemptNo": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "workState": {
+            "enum": [
+              "unknown",
+              "not_attempted_confirmed",
+              "attempted_partial",
+              "completed",
+              "unreadable"
+            ]
+          },
+          "aidLevel": {
+            "enum": [
+              "unknown",
+              "independent_confirmed",
+              "hint",
+              "guided",
+              "external_solution"
+            ]
+          },
+          "aidReason": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 2048
+          },
+          "aidEvidence": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  }
+}
