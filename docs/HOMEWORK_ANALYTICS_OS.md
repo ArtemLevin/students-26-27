@@ -151,7 +151,7 @@ Statuses TODO → IN PROGRESS → REVIEW → MERGED → VERIFIED → DONE; BLOCK
 | HAOS-05 | Aggregator and teacher MVP | 03,04 | exact metrics, drill-down, filters, accessible UI, stale state | IN PROGRESS |
 | HAOS-06 | Individual detail + basic remediation | 05 | first/latest views, timeline, error lifecycle, follow-up evidence | TODO |
 | HAOS-07 | End-to-end pilot + go/no-go | 06 | prospective cycles, manual reconciliation, no leak, recovery verified | TODO |
-| HAOS-08 | Historical importer with coverage audit | 07 | dry run, dedupe, provenance, reviewed import, unknown denominators | TODO |
+| HAOS-08 | Historical importer with coverage audit | 07 (только запись) | dry run, dedupe, provenance, reviewed import, unknown denominators | IN PROGRESS |
 | HAOS-09 | Extended calendar and error analytics | 07,08 | cohort consistency, no-data cells, recurrence and drilldown | TODO |
 | HAOS-10 | KTP/mastery/practice adapters | 07,09 | no implicit mastery mutation; explicit evidence proposal, parity tests | TODO |
 | HAOS-11 | Protected deployment + student projection | 07 | auth/ACL, TLS, backup/restore, rollback, private student-only view | TODO |
@@ -180,6 +180,7 @@ Statuses TODO → IN PROGRESS → REVIEW → MERGED → VERIFIED → DONE; BLOCK
 - Reconcile 100% of pilot item counts and scores against manual register; discrepancies tracked and corrected; verify no data in Git/build/artifacts, restore backup, accessibility smoke and cross-student access test (synthetic). Compare manual minutes vs current flow; proposed target <=2 minutes added teacher effort per routine review (measure, don't promise). Owner signs go/no-go; otherwise fix scope and repeat.
 
 ### HAOS-08–10 — legacy, analytics, curriculum
+Приватный [предпросмотр исторического импорта](homework/legacy.md) запущен раньше этапа 07. Решение о записи остаётся отдельным.
 - Inventory source hashes, parse TEX/HTML as inert text, PDF text extraction only as appropriate; no executing TeX or embedded scripts. Dry-run report per file: extracted, ambiguous, unsupported, duplicate, no assignment denominator. Link to evidence and source revision; human review before import. Import in batches transactionally, checkpoint and reversible by batch, compare rerun idempotency. Never infer total assigned from error-only review.
 - Historical coverage view, date uncertainty and first/latest caveats; trend/heatmap, repeated error groups, n/a denominators. Compare cohorts by comparable difficulty/rubrics only; no automated ranking. Audit recurrence opportunities.
 - Read canonical competency catalog / KTP through adapters; resolve unmapped concepts. Build teacher-approved assessed+exact evidence proposals, invoke existing canonical writer only when valid. No changes for touched/practiced, no independent HAOS mastery scale overriding 0–4. Test no-op, idempotency, history and parity. Practice recommendation/export via existing contract extension or new version, no breaking changes to practice-analytics-v1.
@@ -237,3 +238,4 @@ MVP exit: 100% reconciliation on pilot, no duplicate counted tasks, no unapprove
 | 2026-12-12 | HAOS-05 | feat/haos-05-dashboard from 7e2cf62. Read-only loopback dashboard, isolated synthetic export, weighted metrics and drill-down. 132 local tests. | Live pilot, incremental aggregation and teacher navigation pending. No deployment. |
 
 Update template: package; branch/PR; base/head/merged SHA; scope and files; tests and actual results; security evidence; known defects; next task; owner decision needed. Record deployment status separately. Do not mark historical import, pilot, deployment or any CI success without actual evidence.
+| 2026-12-12 | HAOS-08 | Read-only archive pilot, synthetic tests and private review queue. | No database writes or production changes. |
