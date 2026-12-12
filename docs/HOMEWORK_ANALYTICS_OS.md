@@ -1,6 +1,6 @@
 # Homework Analytics OS (HAOS) — RFC, дорожная карта и журнал реализации
 
-Дата: 2026-12-11. Статус: REVIEW — RFC на согласовании, синтетические прототипы HAOS-01–04.
+Дата: 2026-12-11. Статус: REVIEW — RFC на согласовании, синтетические прототипы HAOS-01–05.
 Владелец продукта и утверждение педагогических правил: преподаватель.
 Этот документ — живой план. Обновлять после каждого рабочего пакета; записывать PR, SHA, результаты CI, ограничения, миграции и проверку main. Не отмечать DONE до фактической проверки критериев приёмки и merge. Отдельно различать MERGED и DEPLOYED/VERIFIED.
 
@@ -15,6 +15,7 @@ MVP: один преподаватель, один предмет, один пи
 Основной маршрут — чек-лист → список назначений по дням → сдача → полная сверка HomeworkReviewOS → отбор замечаний для ученика → подтверждение → аналитика. Регистрация назначения совмещается с выдачей. Подтверждение проверенных строк можно совместить с публикацией ревью. Для работы без ошибок оно доступно и без публикации. Ручное заполнение дублирующего журнала исключаем из штатного сценария.
 
 - [Аудит и правила сопоставления](homework/intake-audit.md)
+- [Обзор преподавателя и автономная демонстрация](homework/dashboard.md)
 - [Приём черновиков HomeworkReviewOS и подтверждение](homework/review-import.md)
 - [Подготовка, выдача и миграция SQLite 002](homework/registration.md)
 - [Сверка текста PDF, SQLite и восстановление](homework/local-runbook.md)
@@ -147,7 +148,7 @@ Statuses TODO → IN PROGRESS → REVIEW → MERGED → VERIFIED → DONE; BLOCK
 | HAOS-02 | Private SQLite store, migrations, audit, backup | 01,01.3 | atomic writes, restore drill, foreign keys, no public exposure | IN PROGRESS |
 | HAOS-03 | Checklist integration, submission capture, manual fallback | 02 | create/edit/cancel/optional/late/partial scenarios; duplicate import safe | IN PROGRESS |
 | HAOS-04 | HomeworkReviewOS structured draft, approval | 01,02,03 | source linking, mathematical recheck, unknowns, idempotency and conflicts | IN PROGRESS |
-| HAOS-05 | Aggregator and teacher MVP | 03,04 | exact metrics, drill-down, filters, accessible UI, stale state | TODO |
+| HAOS-05 | Aggregator and teacher MVP | 03,04 | exact metrics, drill-down, filters, accessible UI, stale state | IN PROGRESS |
 | HAOS-06 | Individual detail + basic remediation | 05 | first/latest views, timeline, error lifecycle, follow-up evidence | TODO |
 | HAOS-07 | End-to-end pilot + go/no-go | 06 | prospective cycles, manual reconciliation, no leak, recovery verified | TODO |
 | HAOS-08 | Historical importer with coverage audit | 07 | dry run, dedupe, provenance, reviewed import, unknown denominators | TODO |
@@ -232,5 +233,7 @@ MVP exit: 100% reconciliation on pilot, no duplicate counted tasks, no unapprove
 | 2026-12-12 | HAOS-02–03 | feat/haos-03-registration from 2d1cc87. SQLite migration 002, private PDF drafts, atomic multi-day issue, CLI, retry and restore. 103/103 Linux tests. | Live generator, amendments after issue, private photo storage and approval UI pending. |
 | 2026-12-12 | HAOS-02–03 | #1009 merged at 3a7d008. Post-merge Linux 103/103, Windows subset 82/82. | Local registration in main. |
 | 2026-12-12 | HAOS-04 | feat/haos-04-review from 4de3a6a. Migration 003, review context, import, approval, scoring, conflict and restore tests. 127/127 local Linux. | Synthetic only. Trusted local interface, no live prompt switch or deployment. |
+| 2026-12-12 | HAOS-04 | #1010 merged at 7e2cf62. Linux 127/127, Windows subset 82/82. | Local approval flow in main. |
+| 2026-12-12 | HAOS-05 | feat/haos-05-dashboard from 7e2cf62. Read-only loopback dashboard, isolated synthetic export, weighted metrics and drill-down. 132 local tests. | Live pilot, incremental aggregation and teacher navigation pending. No deployment. |
 
 Update template: package; branch/PR; base/head/merged SHA; scope and files; tests and actual results; security evidence; known defects; next task; owner decision needed. Record deployment status separately. Do not mark historical import, pilot, deployment or any CI success without actual evidence.

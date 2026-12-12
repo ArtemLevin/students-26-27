@@ -21,7 +21,7 @@ function ratio(numerator, denominator, unknown = 0, excluded = 0) {
 }
 
 // Completion and timeliness use all documented submissions, independent of review selection.
-export function summarize(snapshot, view = 'first') {
+function analyze(snapshot, view) {
   const history = validateSnapshot(snapshot);
   const {assignment:a, asOf} = snapshot;
   const due = a.dueAt && time(a.dueAt);
@@ -43,11 +43,26 @@ export function summarize(snapshot, view = 'first') {
     const onTime = x => Boolean(x.submission.submittedAt && time(x.submission.submittedAt) <= due);
     const timely = completed.some(onTime);
     const review = (view === 'first' ? list[0] : list.findLast(x => x.review))?.review;
-    rows.push({complete,partial,omitted,unknown,timely,
+    rows.push({item,complete,partial,omitted,unknown,timely,
       timelyPartial:partials.some(onTime),
       uncertainTime:!timely && (unknown || completed.some(x => !x.submission.submittedAt)),
       review,score:scoreMathV1(review?.criterionScores)});
   }
+  return {a,asOf,due,matured,counts,rows};
+}
+
+// Only numerical and categorical fields cross the local dashboard boundary.
+export function dashboardItems(snapshot,view='first') {
+  const {asOf,due,matured,rows}=analyze(snapshot,view);
+  return rows.map(({item,complete,partial,omitted,unknown,timely,uncertainTime,review,score})=>({
+    number:item.ordinal,complete,partial,omitted,unknown,score,
+    reviewed:Boolean(review),due:matured,timely:matured && timely,
+    uncertain:matured && uncertainTime,overdue:matured && due<time(asOf) && !complete
+  }));
+}
+
+export function summarize(snapshot, view = 'first') {
+  const {a,asOf,due,matured,counts,rows}=analyze(snapshot,view);
   const n = rows.length;
   const count = fn => rows.filter(fn).length;
   const complete = count(x=>x.complete), partial = count(x=>x.partial);

@@ -51,3 +51,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends poppler-utils fonts-dejavu-core python3-reportlab
           node --test pipeline/homework/*.test.mjs shared/homework/*.test.mjs services/homework/test/*.test.mjs
+      - name: Check offline teacher dashboard on five screen widths
+        if: runner.os == 'Linux'
+        run: |
+          npm install --no-save --no-audit --no-fund --package-lock=false --ignore-scripts playwright-core@1.56.1
+          node services/homework/test/dashboard.browser.mjs
