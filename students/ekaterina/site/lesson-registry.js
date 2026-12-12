@@ -5,6 +5,91 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-12",
+  "ktpRefs": [],
+  "href": "12.12.26.html",
+  "title": "Модуль, квадратные корни и рациональные числа. Введение в квадратные уравнения",
+  "navTitle": "Модуль, квадратные корни и рациональные числа. Введение в квадратные уравнения",
+  "navSubtitle": "Екатерина Скелли · 12 декабря 2026 · раскрытие модуля, точное вычисление корней, классификация чисел, сопряжённые выражения, вложенные радикалы и коэффициенты квадратных уравнений. 10 заданий.",
+  "summary": "Екатерина Скелли · 12 декабря 2026 · раскрытие модуля, точное вычисление корней, классификация чисел, сопряжённые выражения, вложенные радикалы и коэффициенты квадратных уравнений. 10 заданий.",
+  "topics": [
+    "раскрытие модуля и знак подмодульного выражения",
+    "арифметические квадратные корни и разложение на множители",
+    "квадраты десятков и последняя цифра",
+    "квадратные корни из десятичных дробей",
+    "рациональные и иррациональные числа",
+    "сопряжённые выражения и вложенные радикалы",
+    "стандартный вид квадратного уравнения и коэффициенты"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "alg_roots_01",
+      "evidenceAnchor": "roots",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_roots_02",
+      "evidenceAnchor": "roots",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_roots_03",
+      "evidenceAnchor": "roots",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_roots_04",
+      "evidenceAnchor": "numbers",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_roots_06",
+      "evidenceAnchor": "roots",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_roots_07",
+      "evidenceAnchor": "decimals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_roots_08",
+      "evidenceAnchor": "radicals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_05",
+      "evidenceAnchor": "module",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_ineq_06",
+      "evidenceAnchor": "module",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_quadratic_01",
+      "evidenceAnchor": "quadratic",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_quadratic_02",
+      "evidenceAnchor": "quadratic",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_powers_05",
+      "evidenceAnchor": "roots",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "12.12.26.html",
+    "tex": "../tex_docs/12.12.26.tex",
+    "lab": "12.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-05",
   "ktpRefs": [],
   "href": "05.12.26.html",
