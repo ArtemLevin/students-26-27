@@ -3,6 +3,60 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-12",
+  "ktpRefs": [],
+  "href": "12.12.26.html",
+  "title": "Закон сохранения импульса. Соударения и разлёт тел",
+  "navTitle": "Закон сохранения импульса. Соударения и разлёт тел",
+  "navSubtitle": "Проекции импульса, разлёт тележек, сцепление, раздельное движение, вертикальное падение груза и прыжок на сани. Семь примеров, лаборатория и 10 задач.",
+  "summary": "Проекции импульса, разлёт тележек, сцепление, раздельное движение, вертикальное падение груза и прыжок на сани. Семь примеров, лаборатория и 10 задач.",
+  "topics": [
+    "импульс тела",
+    "закон сохранения импульса",
+    "проекции скоростей",
+    "разлёт тел",
+    "абсолютно неупругое соударение",
+    "раздельное движение",
+    "падение груза и прыжок на сани"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "dyn_29",
+      "evidenceAnchor": "momentum",
+      "relation": "practiced",
+      "label": "Импульс тела",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_05",
+      "evidenceAnchor": "momentum",
+      "relation": "practiced",
+      "label": "Знаки проекций",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_31",
+      "evidenceAnchor": "conservation",
+      "relation": "practiced",
+      "label": "Закон сохранения импульса",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_33",
+      "evidenceAnchor": "collision",
+      "relation": "practiced",
+      "label": "Соударения тел",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "12.12.26.html",
+    "pdf": "../pdf_docs/12.12.26.pdf",
+    "tex": "../tex_docs/12.12.26.tex",
+    "lab": "12.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-05",
   "ktpRefs": [],
   "href": "05.12.26.html",
