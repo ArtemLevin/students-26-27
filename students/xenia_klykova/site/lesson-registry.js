@@ -5,6 +5,51 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-12",
+  "ktpRefs": [],
+  "href": "12.12.26.html",
+  "title": "Китайская теорема об остатках",
+  "navTitle": "Китайская теорема об остатках",
+  "navSubtitle": "Ксения Клыкова · 12 декабря 2026: стандартные остатки, системы сравнений, последовательная подстановка, периодические события и восстановление суммы по остаткам.",
+  "summary": "Ксения Клыкова · 12 декабря 2026: стандартные остатки, системы сравнений, последовательная подстановка, периодические события и восстановление суммы по остаткам.",
+  "topics": [
+    "Остатки и сравнения по модулю",
+    "Китайская теорема об остатках",
+    "Последовательная подстановка",
+    "Периодические события и интервалы",
+    "Арифметика закодированных остатков"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t19_remainders",
+      "evidenceAnchor": "remainders",
+      "relation": "practiced",
+      "label": "Стандартные остатки и сравнения по модулю",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_divisibility",
+      "evidenceAnchor": "theorem",
+      "relation": "touched",
+      "label": "Взаимная простота и общий период",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_integer_eq",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced",
+      "label": "Системы сравнений с целочисленным параметром",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "12.12.26.html",
+    "pdf": "../pdf_docs/12.12.26.pdf",
+    "tex": "../tex_docs/12.12.26.tex",
+    "lab": "12.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-10",
   "ktpRefs": [],
   "href": "10.12.26.html",
