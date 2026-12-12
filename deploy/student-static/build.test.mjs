@@ -26,10 +26,15 @@ test('builds a token-scoped student tree and shared runtime', async () => {
   await writeFile(path.join(root, 'design-system', 'tokens.css'), ':root{--la-paper:white}');
   await writeFile(path.join(root, 'students', 'alice', 'student-contract.json'), '{"version":2}');
 
+  const homework = path.join('homework', '2026-12-12');
+  await mkdir(path.join(root, 'students', 'alice', homework), { recursive: true });
+  await writeFile(path.join(root, 'students', 'alice', homework, 'review-input.json'), '{}');
+
   const outputDir = path.join(root, 'dist');
   const result = await buildStatic({ repoRoot: root, outputDir, studentUrlMap: { alice: TOKEN } });
 
   assert.equal(result.deployed, 1);
+  await assert.rejects(readFile(path.join(outputDir, TOKEN, homework, 'review-input.json')), { code: 'ENOENT' });
   assert.match(await readFile(path.join(outputDir, TOKEN, 'index.html'), 'utf8'), /\.\/site\//);
   assert.match(await readFile(path.join(outputDir, TOKEN, 'site', 'index.html'), 'utf8'), /\.\.\/pdf_docs\/a\.pdf/);
   assert.equal(await readFile(path.join(outputDir, TOKEN, 'pdf_docs', 'a.pdf'), 'utf8'), 'fixture');
