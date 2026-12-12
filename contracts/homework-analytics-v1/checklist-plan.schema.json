@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "studentKey",
+    "checklistId",
+    "subject",
+    "mode",
+    "days"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "studentKey": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "checklistId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "subject": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 2048
+    },
+    "mode": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "days": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "exercises",
+          "formulas",
+          "parts"
+        ],
+        "properties": {
+          "practiceDate": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "exercises": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "formulas": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "parts": {
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "stream",
+                "number",
+                "count"
+              ],
+              "properties": {
+                "stream": {
+                  "enum": [
+                    "exercise",
+                    "formula"
+                  ]
+                },
+                "number": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
