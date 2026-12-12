@@ -1,4 +1,4 @@
-import { time, validateRecord } from './validate.mjs';
+import { evidenceTimes, time, validateRecord } from './validate.mjs';
 
 function requireMatch(condition, field) {
   if (!condition) throw new Error('HAOS intake conflict: ' + field);
@@ -60,7 +60,7 @@ export function previewReview(snapshots, draft) {
         submission.assignmentId === assignment.id, 'submission ownership');
       for (const attempt of submission.attempts) {
         requireMatch(current.has(attempt.itemId) && !attempts.has(attempt.id), 'attempt');
-        attempts.set(attempt.id, {attempt, refs:submission.attachmentRefs});
+        attempts.set(attempt.id, {attempt, refs:evidenceTimes(submission,attempt)});
       }
     }
   }
@@ -83,7 +83,7 @@ export function previewReview(snapshots, draft) {
       }
       const match = attempts.get(obs.attemptId);
       requireMatch(match && match.attempt.itemId === obs.itemId &&
-        match.refs.includes(obs.evidenceRef) && !observations.has(obs.itemId), 'observation');
+        match.refs.has(obs.evidenceRef) && !observations.has(obs.itemId), 'observation');
       const work = match.attempt.workState;
       if (obs.status === 'UNREADABLE') requireMatch(work === 'unreadable', 'readability');
       else if (obs.status === 'NOT_PRESENTED')
@@ -103,4 +103,53 @@ export function previewReview(snapshots, draft) {
     requireMatch(!observations.size, 'item from different group');
   }
   return {status:'draft', rows, unmatchedEvidenceRefs:draft.unmatchedEvidenceRefs};
+}
+
+// Compare with an independent plan captured before generation. Count top-level
+// exercises first, then verify every numbered part within each stream.
+export function checkPack(plan, snapshots) {
+  validateRecord('checklist-plan', plan);
+  requireMatch(plan.days.length === snapshots.length &&
+    (plan.mode !== 'A' || snapshots.length === 1), 'day count');
+  const expected = new Map();
+  for (const day of plan.days) {
+    requireMatch(!expected.has(day.practiceDate) && day.exercises > 0 &&
+      (plan.mode === 'C') === (day.formulas > 0), 'day definition');
+    expected.set(day.practiceDate, day);
+  }
+  const ids = new Set();
+  const totals = {days:snapshots.length, exercises:0, formulas:0, units:0};
+  for (const {assignment:a, manifest:m} of snapshots) {
+    checkManifest(a,m);
+    requireMatch(a.studentKey === plan.studentKey && a.subject === plan.subject &&
+      m.checklistId === plan.checklistId && m.mode === plan.mode, 'pack identity');
+    for (const {id} of [a, ...a.items]) {
+      requireMatch(!ids.has(id), 'reused id');
+      ids.add(id);
+    }
+    const day = expected.get(m.practiceDate);
+    requireMatch(day, 'unexpected or repeated date');
+    expected.delete(m.practiceDate);
+    const counts = {exercise:day.exercises, formula:day.formulas};
+    const split = new Map();
+    let units = day.exercises + day.formulas;
+    for (const {stream,number,count} of day.parts) {
+      const key = stream + '/' + number;
+      requireMatch(number <= counts[stream] && !split.has(key), 'part plan');
+      split.set(key,count);
+      units += count - 1;
+    }
+    // checkManifest already guarantees uniqueness. Range + cardinality
+    // proves completeness without expanding untrusted counts into arrays.
+    requireMatch(m.leaves.length === units, 'unit count');
+    for (const {stream,number,part} of m.leaves) {
+      const max = split.get(stream + '/' + number);
+      requireMatch(number <= counts[stream] &&
+        (max ? part > 0 && part <= max : part === 0), 'number or part');
+    }
+    totals.exercises += day.exercises;
+    totals.formulas += day.formulas;
+    totals.units += units;
+  }
+  return totals;
 }

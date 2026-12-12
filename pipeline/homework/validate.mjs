@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { canonicalCode } from '../../shared/homework/taxonomy.mjs';
 
-const schemas = new Map(['assignment','submission','review','remediation','aggregate','checklist','review-draft'].map(name =>
+const schemas = new Map(['assignment','submission','review','remediation','aggregate','checklist','review-draft','checklist-plan'].map(name =>
   [name, JSON.parse(readFileSync(new URL(
     '../../contracts/homework-analytics-v1/' + name + '.schema.json', import.meta.url
   )))]
@@ -86,6 +86,21 @@ export function validateRecord(name, data) {
   return data;
 }
 
+// Supplemental evidence belongs only to its attempt, even for a multi-task photo set.
+export function evidenceTimes(submission, attempt, cutoff = Infinity) {
+  const received = time(submission.receivedAt);
+  const refs = new Map(submission.attachmentRefs.map(ref => [ref, received]));
+  const hashes = new Set();
+  for (const photo of attempt.supplements ?? []) {
+    const at = time(photo.receivedAt);
+    check(at >= received && at <= cutoff && !refs.has(photo.evidenceRef) &&
+      !hashes.has(photo.sha256), 'supplement');
+    refs.set(photo.evidenceRef, at);
+    hashes.add(photo.sha256);
+  }
+  return refs;
+}
+
 // One current assignment snapshot per call. History reconstruction belongs to persistence.
 export function validateSnapshot({assignment, submissions, reviews, asOf}) {
   const cutoff = time(asOf);
@@ -121,7 +136,8 @@ export function validateSnapshot({assignment, submissions, reviews, asOf}) {
       unique(seen, attempt.itemId);
       check(items.has(attempt.itemId), 'itemId');
       check(attempt.aidLevel === 'unknown' || (attempt.aidReason && attempt.aidEvidence), 'aid');
-      const entry = {attempt, submission:s, revisions:[]};
+      for (const photo of attempt.supplements ?? []) unique(ids, photo.eventId);
+      const entry = {attempt, submission:s, revisions:[], evidence:evidenceTimes(s, attempt, cutoff)};
       attempts.set(attempt.id,entry);
       items.get(attempt.itemId).push(entry);
     }
@@ -135,6 +151,7 @@ export function validateSnapshot({assignment, submissions, reviews, asOf}) {
     if (confirmed) {
       check(r.evidenceRefs.length && time(r.approvedAt) >= time(entry.submission.receivedAt) &&
         time(r.approvedAt) <= cutoff, 'approval evidence');
+      check(r.evidenceRefs.every(ref => entry.evidence.get(ref) <= time(r.approvedAt)), 'evidence ownership or time');
       check(['completed','attempted_partial'].includes(entry.attempt.workState), 'workState');
     }
     const keys = new Set(), locations = new Set();

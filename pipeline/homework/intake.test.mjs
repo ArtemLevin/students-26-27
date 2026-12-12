@@ -1,3 +1,4 @@
+import { reconcileDrafts } from './reconcile.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { golden, id } from '../../contracts/homework-analytics-v1/fixtures/golden.mjs';
@@ -91,4 +92,46 @@ for (const [label,mutate] of Object.entries({
   const x=example();
   mutate(x);
   assert.throws(()=>previewReview([x.snapshot],x.draft));
+});
+
+test('two partial batches and a replay keep both observations without double counting',()=>{
+  const {snapshot,draft}=example();
+  const second=structuredClone(draft);
+  second.batchId=id(777);
+  second.groups[0].observations.shift();
+  draft.groups[0].observations.pop();
+  const queue=reconcileDrafts([snapshot],[draft,second,structuredClone(draft)]);
+  assert.equal(queue.status,'draft');
+  assert.equal(queue.batchCount,2);
+  assert.equal(queue.rows.length,2);
+  assert.ok(queue.rows.every(row=>!row.needsResolution && row.groups.length===1));
+});
+
+test('same key changed payload fails, contradictory batches remain pending',()=>{
+  const {snapshot,draft}=example();
+  const second=structuredClone(draft);
+  second.groups[0].observations[0].status='INCORRECT';
+  assert.throws(()=>reconcileDrafts([snapshot],[draft,second]),/batch id/);
+  second.batchId=id(777);
+  const {rows}=reconcileDrafts([snapshot],[draft,second]);
+  assert.equal(rows[0].needsResolution,true);
+  assert.equal(rows[0].groups[0].candidates.length,2);
+  assert.equal(rows[1].needsResolution,false);
+  assert.equal(rows[1].groups[0].candidates.length,1);
+  assert.equal(rows[1].groups[0].candidates[0].batchIds.length,2);
+});
+
+test('new attempt is not a contradiction within the previous attempt',()=>{
+  const {snapshot,draft}=example();
+  const s=structuredClone(snapshot.submissions[0]);
+  Object.assign(s,{id:id(701),idempotencyKey:'retry',attachmentRefs:[id(702)]});
+  Object.assign(s.attempts[0],{id:id(703),attemptNo:2});
+  snapshot.submissions.push(s);
+  const second=structuredClone(draft);
+  second.batchId=id(777);
+  Object.assign(second.groups[0].observations[0],{attemptId:id(703),evidenceRef:id(702)});
+  draft.groups[0].observations[0].status='INCORRECT';
+  const {rows}=reconcileDrafts([snapshot],[draft,second]);
+  assert.equal(rows[0].groups.length,2);
+  assert.equal(rows[0].needsResolution,false);
 });
