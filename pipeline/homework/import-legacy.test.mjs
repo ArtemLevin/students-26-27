@@ -53,3 +53,28 @@ test('comments, PDF and shared templates cannot create evidence',()=>{
   assert.equal(rows[3].state,'unlinked');
   assert.equal(rows[4].status,'unsupported');
 });
+
+test('nested lists count parents only, separate days retain their local numbers',()=>{
+  const text=String.raw`Чек-лист
+Тренировочный блок
+\subsection*{01.10.2026}
+\begin{enumerate}\item A \begin{enumerate}\item a\item b\end{enumerate}\end{enumerate}
+\subsection*{02.10.2026}
+\begin{enumerate}\item B\end{enumerate}`;
+  const items=preview([file('tex_docs/01.10.26.tex',text)]).records[0].items;
+  assert.deepEqual(items.map(i=>[i.day,i.number,i.ordinal]),[['01.10',1,1],['02.10',1,2]]);
+});
+test('separate formula and practice lists can share a date',()=>{
+  const t=String.raw`Чек-лист
+Ежедневная тренировка формул
+\subsection*{02.10 · Формулы · 1 задание}
+\begin{enumerate}\item A\end{enumerate}
+\subsection*{02.10 · Упражнения · 1 задание}
+\begin{enumerate}\item B\end{enumerate}`;
+  assert.deepEqual(preview([file('tex_docs/x.tex',t)]).records[0].items.map(i=>i.stream),['формулы','упражнения']);
+});
+test('theory and undated list resets do not become assignments',()=>{
+  for(const t of ['Чек-лист. Памятка',list+list]){
+    assert.equal(preview([file('tex_docs/x.tex',t)]).records[0].status,'manual');
+  }
+});

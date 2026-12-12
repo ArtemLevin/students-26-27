@@ -1,4 +1,5 @@
 // Private preflight. TeX is inert input, and no store or publishing API is imported.
+import {legacyBlocks} from './legacy-blocks.mjs';
 import {createHash} from 'node:crypto';
 import {lstatSync,readFileSync,readdirSync} from 'node:fs';
 import {join,resolve} from 'node:path';
@@ -91,14 +92,21 @@ export function preview(files){
     texts.set(row,t);
     if(path.startsWith('review_docs/')||/ревью домашней/iu.test(t.slice(0,1800))){
       if(/официальный ключ.{0,30}отсутству/iu.test(t))return {...row,status:'missing-key'};
-      const mentions=[...t.matchAll(/\\hyperref\[task:(\d+)\]\{\1\}\s*&/g)].map(m=>Number(m[1]));
+      const mentions=[...t.matchAll(/\\hyperref\[task:(\d+)\]\{(?:\\textbf\{)?\1\}?\}\s*&/g)].map(m=>Number(m[1]));
       const count=t.match(/представлено решений\s*&\s*(\d+)\s+из\s+(\d+)/iu);
       Object.assign(row,{status:'review',mentions:[...new Set(mentions)],candidates:[],
         reported:count?{presented:Number(count[1]),total:Number(count[2])}:null});
-    }else if(/чек[-‑ ]лист/iu.test(t.slice(0,1800))){
-      const items=exercises(t);
+    }else if(/чек[-‑ ]лист/iu.test(t.slice(0,1800))||/сборник упражнений/iu.test(t.slice(0,1800))){
+      const supplement=!/чек[-‑ ]лист/iu.test(t.slice(0,1800));
+      const flat=supplement?exercises('Тренировочный блок\n'+t.slice(t.indexOf('\\exercise{1}'))):exercises(t);
+      if(supplement)row.supplement=true;
+      const dated=/\\sub(?:section|topic|sect)\*?\{\d\d\.\d\d/.test(t);
+      const extra=!supplement&&(dated||!flat.length)?legacyBlocks(t):[];
+      const blocks=flat.length&&flat.length!==extra.length?
+        flat.map((text,i)=>({text,number:i+1})):extra;
+      const items=blocks.map(b=>b.text);
       row.status=items.length?'checklist':'manual';
-      row.items=items.map((s,i)=>({ordinal:i+1,sha256:hash(s)}));
+      row.items=blocks.map(({text,...labels},i)=>({...labels,ordinal:i+1,sha256:hash(text)}));
       items.forEach((s,i)=>{
         for(const key of windows(s)){
           // Suppress windows reused across different tasks, even in a single document.
