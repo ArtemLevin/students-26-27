@@ -1,0 +1,53 @@
+name: Homework analytics tests
+on:
+  pull_request:
+    paths:
+      - 'contracts/homework-analytics-v1/**'
+      - 'pipeline/homework/**'
+      - 'services/homework/**'
+      - 'shared/homework/**'
+      - '.github/workflows/homework-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'contracts/homework-analytics-v1/**'
+      - 'pipeline/homework/**'
+      - 'services/homework/**'
+      - 'shared/homework/**'
+      - '.github/workflows/homework-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic:
+    name: Synthetic homework (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            contracts/homework-analytics-v1
+            pipeline/homework
+            services/homework
+            shared/homework
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test Windows SQLite transactions, backup and paths
+        if: runner.os == 'Windows'
+        run: node --test services/homework/test/store.test.mjs shared/homework/metrics.test.mjs pipeline/homework/intake.test.mjs pipeline/homework/reconcile.test.mjs
+      - name: Test complete Linux flow including printable PDF
+        if: runner.os == 'Linux'
+        env:
+          HAOS_PYTHON: /usr/bin/python3
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils fonts-dejavu-core python3-reportlab
+          node --test pipeline/homework/*.test.mjs shared/homework/*.test.mjs services/homework/test/*.test.mjs

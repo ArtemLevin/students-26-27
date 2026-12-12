@@ -11,9 +11,13 @@ import { summarize } from '../../../shared/homework/metrics.mjs';
 function setup(t) {
   const root=mkdtempSync(join(tmpdir(),'haos-'));
   const dir=join(root,'active');
-  t.after(()=>rmSync(root,{recursive:true,force:true}));
-  const store=openStore(dir,{create:true});
-  t.after(()=>store.close());
+  // Windows locks an open SQLite file. Always close before removing its directory.
+  let store;
+  t.after(()=>{
+    store?.close();
+    rmSync(root,{recursive:true,force:true,maxRetries:3});
+  });
+  store=openStore(dir,{create:true});
   const {assignment,submissions,reviews,asOf}=golden();
   const command=(kind,payload,expectedVersion)=>({assignmentId:assignment.id,
     expectedVersion,actor:id(4),eventId:id(1000+expectedVersion),at:asOf,kind,payload});

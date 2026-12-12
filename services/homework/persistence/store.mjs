@@ -1,3 +1,5 @@
+import { prepareChecklist, preview, issueCommands } from '../registration.mjs';
+import { checkPack } from '../../../pipeline/homework/intake.mjs';
 import { DatabaseSync, backup } from 'node:sqlite';
 import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, realpathSync, mkdirSync, openSync, closeSync,
@@ -39,9 +41,12 @@ function reserve(file) {
   closeSync(openSync(file,'wx',0o600));
 }
 
+const schemaVersion = db => db.prepare('PRAGMA user_version').get().user_version;
+const migrateChecklist = db => db.exec(readFileSync(new URL('./002.sql',import.meta.url),'utf8'));
+
 function checkDatabase(db) {
   ensure(db.prepare('PRAGMA application_id').get().application_id===1212239699 &&
-    db.prepare('PRAGMA user_version').get().user_version===1,'schema mismatch');
+    [1,2].includes(schemaVersion(db)),'schema mismatch');
   ensure(db.prepare('PRAGMA integrity_check').get().integrity_check==='ok' &&
     !db.prepare('PRAGMA foreign_key_check').get(),'integrity');
 }
@@ -100,7 +105,10 @@ export function openStore(path,{create=false}={}) {
   const db=new DatabaseSync(file);
   try {
     db.exec('PRAGMA foreign_keys=ON; PRAGMA trusted_schema=OFF; PRAGMA busy_timeout=3000;');
-    if (create) transaction(db,()=>db.exec(readFileSync(new URL('./001.sql',import.meta.url),'utf8')));
+    if (create) transaction(db,()=>{
+      db.exec(readFileSync(new URL('./001.sql',import.meta.url),'utf8'));
+      migrateChecklist(db);
+    });
     checkDatabase(db);
   } catch (e) {
     db.close();
@@ -117,46 +125,125 @@ export function openStore(path,{create=false}={}) {
     return {version:row.version,snapshot};
   }
 
-  function append(command) {
+  function appendInsideTransaction(command) {
     const {eventId,actor,assignmentId,expectedVersion,at,kind}=command;
     ensure([eventId,actor,assignmentId].every(v=>typeof v==='string' && uuid.test(v)) &&
       Number.isSafeInteger(expectedVersion) && expectedVersion>=0,'command identity');
     const hash=digest(JSON.stringify(canonical(command)));
+    const known=db.prepare('SELECT version,request_hash FROM audit WHERE event_id=?').get(eventId);
+    if (known) {
+      ensure(known.request_hash===hash,'event conflict');
+      return {version:known.version,changed:false};
+    }
+    const previous=read(assignmentId);
+    ensure((previous?.version ?? 0)===expectedVersion,'stale version');
+    const next=apply(previous?.snapshot,command);
+    if (!next) return {version:expectedVersion,changed:false};
+    const version=expectedVersion+1;
+    const a=next.assignment;
+    if (!previous) db.prepare('INSERT INTO assignments VALUES(?,?,?,?)')
+      .run(a.id,a.studentKey,a.subject,time(a.issuedAt));
+    db.prepare('INSERT INTO revisions VALUES(?,?,?)').run(assignmentId,version,JSON.stringify(next));
+    db.prepare('INSERT INTO audit VALUES(?,?,?,?,?,?,?)').run(eventId,assignmentId,version,actor,kind,time(at),hash);
+    db.prepare('INSERT INTO outbox(event_id) VALUES(?)').run(eventId);
+    return {version,changed:true};
+  }
+
+  function latest(checklistId) {
+    ensure(schemaVersion(db)===2,'migration required');
+    return db.prepare(`SELECT v.*,i.confirmation FROM checklist_versions v
+      LEFT JOIN checklist_issues i USING(checklist_id,revision)
+      WHERE v.checklist_id=? ORDER BY v.revision DESC LIMIT 1`).get(checklistId);
+  }
+
+  function prepare(input,pdf,expectedFingerprint) {
+    // Conversion can be slow. Compare the head again after acquiring the write lock.
+    const before=latest(input.plan.checklistId);
+    const revision=(before?.revision ?? 0)+1;
+    const draft=prepareChecklist(input,pdf,revision);
+    const id=draft.plan.checklistId;
+    const document=JSON.stringify(canonical(draft));
+    const hash=digest(document);
     return transaction(db,()=>{
-      const known=db.prepare('SELECT version,request_hash FROM audit WHERE event_id=?').get(eventId);
-      if (known) {
-        ensure(known.request_hash===hash,'event conflict');
-        return {version:known.version,changed:false};
-      }
-      const previous=read(assignmentId);
-      ensure((previous?.version ?? 0)===expectedVersion,'stale version');
-      const next=apply(previous?.snapshot,command);
-      if (!next) return {version:expectedVersion,changed:false};
-      const version=expectedVersion+1;
-      const a=next.assignment;
-      if (!previous) db.prepare('INSERT INTO assignments VALUES(?,?,?,?)')
-        .run(a.id,a.studentKey,a.subject,time(a.issuedAt));
-      db.prepare('INSERT INTO revisions VALUES(?,?,?)').run(assignmentId,version,JSON.stringify(next));
-      db.prepare('INSERT INTO audit VALUES(?,?,?,?,?,?,?)').run(eventId,assignmentId,version,actor,kind,time(at),hash);
-      db.prepare('INSERT INTO outbox(event_id) VALUES(?)').run(eventId);
-      return {version,changed:true};
+      const current=latest(id);
+      if (current) {
+        const previous=JSON.parse(current.document);
+        ensure(previous.plan.studentKey===input.plan.studentKey &&
+          previous.plan.subject===input.plan.subject &&
+          previous.snapshots[0].assignment.createdBy===input.teacherKey,'owner mismatch');
+        // Compare the same contents without the allocated revision number.
+        for (const {assignment,manifest} of previous.snapshots) {
+          assignment.revision=revision;
+          manifest.revision=revision;
+        }
+        if (JSON.stringify(canonical(previous))===document) return preview(current);
+        ensure(!current.confirmation && current.fingerprint===expectedFingerprint &&
+          revision===current.revision+1,'stale or issued checklist');
+      } else ensure(!expectedFingerprint && revision===1,'missing draft');
+      db.prepare('INSERT INTO checklist_versions VALUES(?,?,?,?,?)').run(id,revision,hash,document,pdf);
+      return preview(latest(id));
     });
   }
 
-  return {read,append,close:()=>db.close(),
+  function issue(confirmation,pdf) {
+    return transaction(db,()=>{
+      const row=latest(confirmation.checklistId);
+      ensure(row && digest(row.document)===row.fingerprint,'invalid draft');
+      const commands=issueCommands(row,confirmation,pdf);
+      const encoded=JSON.stringify(canonical(confirmation));
+      if (row.confirmation) {
+        ensure(row.confirmation===encoded,'conflicting issue');
+        return {...preview(row),changed:false};
+      }
+      db.prepare('INSERT INTO checklist_issues VALUES(?,?,?)').run(row.checklist_id,row.revision,encoded);
+      for (const [index,command] of commands.entries()) {
+        ensure(appendInsideTransaction(command).changed,'assignment collision');
+        db.prepare('INSERT INTO checklist_days VALUES(?,?,?)').run(row.checklist_id,index,command.assignmentId);
+      }
+      return {...preview(latest(row.checklist_id)),changed:true};
+    });
+  }
+
+  function issuedPack(id) {
+    const row=latest(id);
+    ensure(row?.confirmation,'not issued');
+    const {plan,snapshots}=JSON.parse(row.document);
+    const days=snapshots.map(({manifest})=>({...read(manifest.assignmentId).snapshot,manifest}));
+    checkPack(plan,days);
+    return days;
+  }
+
+  async function backupTo(target) {
+    const out=join(directory(target),'backup.sqlite');
+    reserve(out);
+    try {
+      await backup(db,out);
+      verifyFile(out);
+      return digest(readFileSync(out));
+    } catch(e) { unlinkSync(out); throw e; }
+  }
+
+  async function migrate(target) {
+    if (schemaVersion(db)===2) return {version:2,changed:false};
+    const stamp=()=>db.prepare('PRAGMA data_version').get().data_version;
+    const start=stamp(), local=db.prepare('SELECT total_changes() AS n').get().n;
+    const backupHash=await backupTo(target);
+    return transaction(db,()=>{
+      ensure(stamp()===start && local===db.prepare('SELECT total_changes() AS n').get().n &&
+        schemaVersion(db)===1,'database changed during backup');
+      migrateChecklist(db);
+      checkDatabase(db);
+      return {version:2,changed:true,backupHash};
+    });
+  }
+
+  return {read,prepare,issue,issuedPack,migrate,backupTo,
+    inspect:id=>{const row=latest(id); return row ? preview(row) : null;},
+    append:command=>transaction(db,()=>appendInsideTransaction(command)),close:()=>db.close(),
     verify:()=>verifyFile(file),
     status:()=>db.prepare(`SELECT (SELECT count(*) FROM assignments) AS assignments,
       (SELECT count(*) FROM audit) AS events,
       (SELECT count(*) FROM outbox WHERE processed=0) AS pending`).get(),
-    async backupTo(target) {
-      const out=join(directory(target),'backup.sqlite');
-      reserve(out);
-      try {
-        await backup(db,out);
-        verifyFile(out);
-        return digest(readFileSync(out));
-      } catch(e) { unlinkSync(out); throw e; }
-    }
   };
 }
 
@@ -165,6 +252,24 @@ function verifyFile(path) {
   try {
     db.exec('PRAGMA trusted_schema=OFF');
     checkDatabase(db);
+    if (schemaVersion(db)===2) {
+      for (const row of db.prepare('SELECT * FROM checklist_versions').iterate()) {
+        const {plan,snapshots,verification}=JSON.parse(row.document);
+        ensure(digest(row.document)===row.fingerprint && digest(row.pdf)===verification.sha256 &&
+          plan.checklistId===row.checklist_id && snapshots.every(s=>s.assignment.revision===row.revision),
+          'invalid checklist');
+        checkPack(plan,snapshots);
+      }
+      for (const row of db.prepare(`SELECT * FROM checklist_issues JOIN checklist_versions
+          USING(checklist_id,revision)`).iterate()) {
+        const commands=issueCommands(row,JSON.parse(row.confirmation),row.pdf);
+        const days=db.prepare(`SELECT d.*,r.snapshot FROM checklist_days d JOIN revisions r
+          USING(assignment_id) WHERE d.checklist_id=? AND r.version=1 ORDER BY day_index`).all(row.checklist_id);
+        ensure(days.length===commands.length && days.every((d,i)=>d.day_index===i &&
+          d.assignment_id===commands[i].assignmentId && JSON.stringify(canonical(JSON.parse(d.snapshot).assignment))===
+          JSON.stringify(canonical(commands[i].payload))),'incomplete checklist');
+      }
+    }
     const rows=db.prepare(`SELECT r.assignment_id, r.version, r.snapshot, a.student_key, a.subject,
       e.event_id, o.processed FROM revisions r JOIN assignments a ON a.id=r.assignment_id
       LEFT JOIN audit e USING(assignment_id,version) LEFT JOIN outbox o USING(event_id)
