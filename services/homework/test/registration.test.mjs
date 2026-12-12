@@ -115,7 +115,7 @@ test('legacy migration requires verified backup and preserves existing records',
   await assert.rejects(()=>store.migrate('relative'));
   assert.throws(()=>store.prepare(input,pdf),/migration/);
   const result=await store.migrate(dir);
-  assert.equal(result.version,2);
+  assert.equal(result.version,3);
   assert.equal((await store.migrate(dir)).changed,false);
   assert.deepEqual(store.read(assignment.id).snapshot.assignment,assignment);
   store.prepare(input,pdf);

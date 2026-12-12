@@ -7,6 +7,15 @@ const schemas = new Map(['assignment','submission','review','remediation','aggre
   )))]
 ));
 
+// Draft suggestions share the rubric and verdict definitions with confirmed reviews.
+// Workflow, identity, reviewer and timestamp are always assigned by the private store.
+const reviewFields = schemas.get('review').properties;
+schemas.set('assessment',{
+  type:'object',additionalProperties:false,required:['answerVerdict','solutionVerdict','errors'],
+  properties:Object.fromEntries(['answerVerdict','solutionVerdict','criterionScores','errors']
+    .map(key=>[key,reviewFields[key]]))
+});
+
 function check(valid, field) {
   if (!valid) throw new Error('Invalid HAOS field: ' + field);
 }
@@ -66,6 +75,7 @@ export function validateRecord(name, data) {
   if (name === 'assignment' && data?.state === 'draft' && !Object.hasOwn(data,'issuedAt'))
     validate({...schema,required:schema.required.filter(key=>key!=='issuedAt')},data,name);
   else validate(schema, data, name);
+  if (name === 'assessment') for (const e of data.errors) canonicalCode(e.taxonomyCode);
   if (name === 'assignment') {
     new Intl.DateTimeFormat('en', {timeZone:data.timezone});
     check(!data.dueAt || data.state === 'draft' || time(data.dueAt) >= time(data.issuedAt), 'dueAt');
