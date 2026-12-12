@@ -14,7 +14,7 @@ function read(path){
 
 // Missing private keys and obligations are common in ChatGPT drafts. Fill only a
 // transient validation copy. Never expose these placeholders or infer obligations.
-function structure(input){
+export function structure(input){
   const copy=structuredClone(input);
   copy.plan.studentKey??=randomUUID();
   copy.plan.checklistId??=randomUUID();
@@ -50,7 +50,7 @@ function verdict(row){
 const coordinate=r=>JSON.stringify([r.practiceDate??null,r.stream,r.number,r.part]);
 const normalize=s=>s.trim().replace(/\s+/gu,' ');
 
-function match(input,pack,items,sheet){
+export function match(input,pack,items,sheet){
   check(Array.isArray(sheet.rows) && sheet.rows.length);
   const bound=sheet.format==='haos-review-1';
   if(bound){
