@@ -1,3 +1,4 @@
+import { readFolders } from './folders.mjs';
 import { createServer } from 'node:http';
 import { randomBytes } from 'node:crypto';
 import { readFileSync,writeFileSync } from 'node:fs';
@@ -18,10 +19,11 @@ export function offlineDemo() {
       '<script>globalThis.HAOS_DEMO='+JSON.stringify(sample()).replaceAll('<','\\u003c')+';\n'+script+'</script>');
 }
 
-export async function serve(readData) {
+export async function serve(readData,folders=false) {
   const token=randomBytes(32).toString('hex');
-  const files=new Map([['/',['index.html','text/html']],['/style.css',['style.css','text/css']],
+  const files=new Map([['/',[folders?'folders.html':'index.html','text/html']],['/style.css',['style.css','text/css']],
     ['/dashboard.mjs',['dashboard.mjs','text/javascript']],['/aggregate.mjs',['aggregate.mjs','text/javascript']]]);
+  if(folders) files.set('/folders.mjs',['folders.mjs','text/javascript']);
   const server=createServer((req,res)=>{
     const host='127.0.0.1:'+server.address().port;
     res.setHeader('Cache-Control','no-store');
@@ -58,6 +60,11 @@ async function start(){
   }
   if(process.argv[2]==='--demo'){
     console.log((await serve(sample)).url);
+    return;
+  }
+  if(process.argv[2]==='--folders' && process.argv.length<=4){
+    const root=resolve(process.argv[3]??fileURLToPath(new URL('../../students/',import.meta.url)));
+    console.log((await serve(()=>readFolders(root),true)).url);
     return;
   }
   if(process.argv[2] || !process.env.HAOS_HOME) throw Error();
