@@ -1,3 +1,4 @@
+import { reviewInbox } from '../reviews.mjs';
 import { prepareChecklist, preview, issueCommands } from '../registration.mjs';
 import { checkPack } from '../../../pipeline/homework/intake.mjs';
 import { DatabaseSync, backup } from 'node:sqlite';
@@ -42,11 +43,12 @@ function reserve(file) {
 }
 
 const schemaVersion = db => db.prepare('PRAGMA user_version').get().user_version;
+const migrateReviews = db => db.exec(readFileSync(new URL('./003.sql',import.meta.url),'utf8'));
 const migrateChecklist = db => db.exec(readFileSync(new URL('./002.sql',import.meta.url),'utf8'));
 
 function checkDatabase(db) {
   ensure(db.prepare('PRAGMA application_id').get().application_id===1212239699 &&
-    [1,2].includes(schemaVersion(db)),'schema mismatch');
+    [1,2,3].includes(schemaVersion(db)),'schema mismatch');
   ensure(db.prepare('PRAGMA integrity_check').get().integrity_check==='ok' &&
     !db.prepare('PRAGMA foreign_key_check').get(),'integrity');
 }
@@ -108,6 +110,7 @@ export function openStore(path,{create=false}={}) {
     if (create) transaction(db,()=>{
       db.exec(readFileSync(new URL('./001.sql',import.meta.url),'utf8'));
       migrateChecklist(db);
+      migrateReviews(db);
     });
     checkDatabase(db);
   } catch (e) {
@@ -150,7 +153,7 @@ export function openStore(path,{create=false}={}) {
   }
 
   function latest(checklistId) {
-    ensure(schemaVersion(db)===2,'migration required');
+    ensure(schemaVersion(db)>=2,'migration required');
     return db.prepare(`SELECT v.*,i.confirmation FROM checklist_versions v
       LEFT JOIN checklist_issues i USING(checklist_id,revision)
       WHERE v.checklist_id=? ORDER BY v.revision DESC LIMIT 1`).get(checklistId);
@@ -224,20 +227,33 @@ export function openStore(path,{create=false}={}) {
   }
 
   async function migrate(target) {
-    if (schemaVersion(db)===2) return {version:2,changed:false};
+    const version=schemaVersion(db);
+    if (version===3) return {version:3,changed:false};
     const stamp=()=>db.prepare('PRAGMA data_version').get().data_version;
     const start=stamp(), local=db.prepare('SELECT total_changes() AS n').get().n;
     const backupHash=await backupTo(target);
     return transaction(db,()=>{
       ensure(stamp()===start && local===db.prepare('SELECT total_changes() AS n').get().n &&
-        schemaVersion(db)===1,'database changed during backup');
-      migrateChecklist(db);
+        schemaVersion(db)===version,'database changed during backup');
+      if (version===1) migrateChecklist(db);
+      migrateReviews(db);
       checkDatabase(db);
-      return {version:2,changed:true,backupHash};
+      return {version:3,changed:true,backupHash};
     });
   }
 
-  return {read,prepare,issue,issuedPack,migrate,backupTo,
+  function loadAssignment(id) {
+    ensure(schemaVersion(db)===3,'migration required');
+    const day=db.prepare('SELECT * FROM checklist_days WHERE assignment_id=?').get(id);
+    ensure(day,'unissued assignment');
+    const {manifest}=JSON.parse(latest(day.checklist_id).document).snapshots[day.day_index];
+    return {...read(id).snapshot,manifest};
+  }
+
+  const inbox=reviewInbox({db,loadAssignment,read,append:appendInsideTransaction,
+    encode:value=>JSON.stringify(canonical(value)),write:fn=>transaction(db,fn)});
+
+  return {read,prepare,issue,issuedPack,migrate,backupTo,inbox,
     inspect:id=>{const row=latest(id); return row ? preview(row) : null;},
     append:command=>transaction(db,()=>appendInsideTransaction(command)),close:()=>db.close(),
     verify:()=>verifyFile(file),
@@ -252,7 +268,7 @@ function verifyFile(path) {
   try {
     db.exec('PRAGMA trusted_schema=OFF');
     checkDatabase(db);
-    if (schemaVersion(db)===2) {
+    if (schemaVersion(db)>=2) {
       for (const row of db.prepare('SELECT * FROM checklist_versions').iterate()) {
         const {plan,snapshots,verification}=JSON.parse(row.document);
         ensure(digest(row.document)===row.fingerprint && digest(row.pdf)===verification.sha256 &&
@@ -268,6 +284,36 @@ function verifyFile(path) {
         ensure(days.length===commands.length && days.every((d,i)=>d.day_index===i &&
           d.assignment_id===commands[i].assignmentId && JSON.stringify(canonical(JSON.parse(d.snapshot).assignment))===
           JSON.stringify(canonical(commands[i].payload))),'incomplete checklist');
+      }
+    }
+    if (schemaVersion(db)===3) {
+      for (const batch of db.prepare('SELECT * FROM review_batches').iterate()) {
+        const {draft,proposals}=JSON.parse(batch.source);
+        ensure(digest(batch.source)===batch.fingerprint && draft.batchId===batch.batch_id &&
+          draft.studentKey===batch.student_key,'invalid review source');
+        const expected=draft.groups.flatMap(g=>g.observations.map(o=>({...o,assignmentId:g.assignmentId})));
+        const actual=db.prepare('SELECT * FROM review_candidates WHERE batch_id=?').all(batch.batch_id);
+        ensure(actual.length===expected.length && actual.every(c=>{
+          const p=proposals.find(p=>p.itemId===c.item_id);
+          return c.suggestion_hash===(p ? digest(JSON.stringify(p)) : null) &&
+            expected.some(o=>o.itemId===c.item_id && o.assignmentId===c.assignment_id &&
+              o.status===c.status && (o.attemptId ?? null)===c.attempt_id);
+        }),'invalid candidate');
+      }
+      for (const d of db.prepare(`SELECT d.*,c.assignment_id,c.attempt_id,c.initial_revision,b.source,
+        a.actor,a.kind,r.snapshot FROM review_decisions d JOIN review_candidates c USING(batch_id,item_id)
+        JOIN review_batches b ON b.batch_id=d.batch_id JOIN audit a ON a.event_id=d.event_id JOIN revisions r
+        ON r.assignment_id=a.assignment_id AND r.version=a.version`).iterate()) {
+        const {decision,teacherKey,approvedAt}=JSON.parse(d.decision);
+        const assessment=decision.useProposal ? JSON.parse(d.source).proposals.find(p=>p.itemId===d.item_id) : decision;
+        const snapshot=JSON.parse(d.snapshot);
+        const review=snapshot.reviews.find(r=>r.attemptId===d.attempt_id && r.revision===d.initial_revision+1);
+        ensure(d.kind==='approve' && teacherKey===d.actor && snapshot.assignment.id===d.assignment_id &&
+          decision.itemId===d.item_id && decision.mathChecked===true && review?.approvedAt===approvedAt &&
+          review.answerVerdict===assessment.answerVerdict && review.solutionVerdict===assessment.solutionVerdict &&
+          JSON.stringify(canonical(review.criterionScores ?? null))===JSON.stringify(assessment.criterionScores ?? null) &&
+          JSON.stringify(canonical(review.errors))===JSON.stringify(assessment.errors ?? []),
+          'invalid review decision');
       }
     }
     const rows=db.prepare(`SELECT r.assignment_id, r.version, r.snapshot, a.student_key, a.subject,

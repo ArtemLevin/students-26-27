@@ -1,6 +1,6 @@
 # Homework Analytics OS (HAOS) — RFC, дорожная карта и журнал реализации
 
-Дата: 2026-12-11. Статус: REVIEW — RFC на согласовании, синтетические прототипы HAOS-01–03.
+Дата: 2026-12-11. Статус: REVIEW — RFC на согласовании, синтетические прототипы HAOS-01–04.
 Владелец продукта и утверждение педагогических правил: преподаватель.
 Этот документ — живой план. Обновлять после каждого рабочего пакета; записывать PR, SHA, результаты CI, ограничения, миграции и проверку main. Не отмечать DONE до фактической проверки критериев приёмки и merge. Отдельно различать MERGED и DEPLOYED/VERIFIED.
 
@@ -15,6 +15,7 @@ MVP: один преподаватель, один предмет, один пи
 Основной маршрут — чек-лист → список назначений по дням → сдача → полная сверка HomeworkReviewOS → отбор замечаний для ученика → подтверждение → аналитика. Регистрация назначения совмещается с выдачей. Подтверждение проверенных строк можно совместить с публикацией ревью. Для работы без ошибок оно доступно и без публикации. Ручное заполнение дублирующего журнала исключаем из штатного сценария.
 
 - [Аудит и правила сопоставления](homework/intake-audit.md)
+- [Приём черновиков HomeworkReviewOS и подтверждение](homework/review-import.md)
 - [Подготовка, выдача и миграция SQLite 002](homework/registration.md)
 - [Сверка текста PDF, SQLite и восстановление](homework/local-runbook.md)
 - [Проверка комплектности, досылки и перепроверка](homework/reconciliation.md)
@@ -145,7 +146,7 @@ Statuses TODO → IN PROGRESS → REVIEW → MERGED → VERIFIED → DONE; BLOCK
 | HAOS-01.3 | Сверка пакетов и попыток | 01.2 | Несколько назначений, досылки, повторы, конфликты версий | REVIEW |
 | HAOS-02 | Private SQLite store, migrations, audit, backup | 01,01.3 | atomic writes, restore drill, foreign keys, no public exposure | IN PROGRESS |
 | HAOS-03 | Checklist integration, submission capture, manual fallback | 02 | create/edit/cancel/optional/late/partial scenarios; duplicate import safe | IN PROGRESS |
-| HAOS-04 | HomeworkReviewOS structured draft, approval | 01,02,03 | source linking, mathematical recheck, unknowns, idempotency and conflicts | TODO |
+| HAOS-04 | HomeworkReviewOS structured draft, approval | 01,02,03 | source linking, mathematical recheck, unknowns, idempotency and conflicts | IN PROGRESS |
 | HAOS-05 | Aggregator and teacher MVP | 03,04 | exact metrics, drill-down, filters, accessible UI, stale state | TODO |
 | HAOS-06 | Individual detail + basic remediation | 05 | first/latest views, timeline, error lifecycle, follow-up evidence | TODO |
 | HAOS-07 | End-to-end pilot + go/no-go | 06 | prospective cycles, manual reconciliation, no leak, recovery verified | TODO |
@@ -229,5 +230,7 @@ MVP exit: 100% reconciliation on pilot, no duplicate counted tasks, no unapprove
 | 2026-12-12 | HAOS-01.1, 02 | feat/haos-foundation, integration 915bf0d of #1001, #1005, #1006, #1007 onto f5864ec. PDF text verification, migration 001, audit, outbox, backup and restore. 90/90 local tests on Node 24, Linux. | Synthetic prototype only. PDF visual acceptance, Windows, attachment backup, access and retention pending. No production migration or deployment. |
 | 2026-12-12 | HAOS-01–02 | #1008 merged at 2d1cc87. Local tests 90/90, PR 3/3, push 2/2. | Foundation in main. No deployment or real data. |
 | 2026-12-12 | HAOS-02–03 | feat/haos-03-registration from 2d1cc87. SQLite migration 002, private PDF drafts, atomic multi-day issue, CLI, retry and restore. 103/103 Linux tests. | Live generator, amendments after issue, private photo storage and approval UI pending. |
+| 2026-12-12 | HAOS-02–03 | #1009 merged at 3a7d008. Post-merge Linux 103/103, Windows subset 82/82. | Local registration in main. |
+| 2026-12-12 | HAOS-04 | feat/haos-04-review from 4de3a6a. Migration 003, review context, import, approval, scoring, conflict and restore tests. 127/127 local Linux. | Synthetic only. Trusted local interface, no live prompt switch or deployment. |
 
 Update template: package; branch/PR; base/head/merged SHA; scope and files; tests and actual results; security evidence; known defects; next task; owner decision needed. Record deployment status separately. Do not mark historical import, pilot, deployment or any CI success without actual evidence.
