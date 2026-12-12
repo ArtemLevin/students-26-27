@@ -78,3 +78,14 @@ test('theory and undated list resets do not become assignments',()=>{
     assert.equal(preview([file('tex_docs/x.tex',t)]).records[0].status,'manual');
   }
 });
+
+test('same-day candidates require two distinct full expressions and stay unapproved',()=>{
+  const a='(x+2)(x-1)(x+3)=17',b='(y-3)(y-5)(y+7)=24';
+  const check=(left,right)=>file('tex_docs/03.10.26.tex',list.replace(problem,left+'\\item '+right));
+  const result=(q,t)=>preview([q,review(t)]).records[1];
+  assert.equal(result(check(a,b),a).state,'unlinked');
+  assert.equal(result(check(a,a),a+a).state,'unlinked');
+  const row=result(check(a,b),a+' и '+b);
+  assert.equal(row.state,'verify');
+  assert.deepEqual(row.candidates[0].exact,[1,2]);
+});

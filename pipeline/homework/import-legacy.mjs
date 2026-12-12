@@ -80,7 +80,14 @@ function citation(t){
   return {title:m[1].toLowerCase(),date:[m[4],String(month).padStart(2,'0'),m[2].padStart(2,'0')].join('-')};
 }
 
+// Same-day reviews can predate the next lesson. Require two different
+// complete expressions, ignoring only typesetting commands and whitespace.
+function compactMath(t){
+  return t.replace(/\\(?:bigl|bigr|left|right|displaystyle|big|quad)(?![a-zA-Z])|\s+|\$/g,'');
+}
+
 export function preview(files){
+  const statements=new Map();
   const seen=new Map(),index=new Map(),texts=new Map();
   const records=files.map(({path,bytes})=>{
     const sha256=hash(bytes),row={path,sha256,date:dateIn(path.split('/').at(-1)),status:'unsupported'};
@@ -105,6 +112,7 @@ export function preview(files){
       const blocks=flat.length&&flat.length!==extra.length?
         flat.map((text,i)=>({text,number:i+1})):extra;
       const items=blocks.map(b=>b.text);
+      statements.set(row,items.map(s=>compactMath(s).replace(/\.$/,'')));
       row.status=items.length?'checklist':'manual';
       row.items=blocks.map(({text,...labels},i)=>({...labels,ordinal:i+1,sha256:hash(text)}));
       items.forEach((s,i)=>{
@@ -117,7 +125,7 @@ export function preview(files){
     return row;
   });
   for(const r of records.filter(r=>r.status==='review')){
-    const t=texts.get(r),ref=citation(t),hits=new Map();
+    const t=texts.get(r),ref=citation(t),hits=new Map(),compact=compactMath(t);
     for(const w of windows(t)){
       const hit=index.get(w);
       if(!hit)continue;
@@ -131,10 +139,12 @@ export function preview(files){
       const cited=Boolean(ref&&ref.date===q.date&&texts.get(q).toLowerCase().includes(ref.title));
       const matches=Object.fromEntries(hits.get(q)??[]);
       const count=Object.values(matches).reduce((a,b)=>a+b,0);
-      if(!cited&&(days<1||days>14||count<4))continue;
+      const exact=days===0?statements.get(q).flatMap((s,i,all)=>
+        s.length>=14&&/\d/.test(s)&&all.indexOf(s)===i&&compact.includes(s)?[i+1]:[]):[];
+      if(!cited&&exact.length<2&&(days<1||days>14||count<4))continue;
       const conflict=Boolean((ref&&!cited)||days<0||r.mentions.some(i=>i<1||i>q.items.length)||
         (r.reported&&(r.reported.total!==q.items.length||r.reported.presented>r.reported.total)));
-      r.candidates.push({source:q.path,sha256:q.sha256,cited,conflict,matches,count});
+      r.candidates.push({source:q.path,sha256:q.sha256,cited,conflict,matches,count,...(exact.length>=2&&{exact})});
     }
     r.state=r.candidates.length>1?'ambiguous':!r.candidates.length?'unlinked':
       r.candidates[0].conflict?'conflict':'verify';
