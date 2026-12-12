@@ -20,7 +20,7 @@ MVP: один преподаватель, один предмет, один пи
 - [Подготовка, выдача и миграция SQLite 002](homework/registration.md)
 - [Сверка текста PDF, SQLite и восстановление](homework/local-runbook.md)
 - [Проверка комплектности, досылки и перепроверка](homework/reconciliation.md)
-- [Проект дополнений к двум промптам](../material_prompts/haos_intake.md)
+- [Рабочие дополнения к двум промптам](../material_prompts/haos_intake.md)
 - HAOS-05 показывает долю известных статусов отдельно от выполнения и охвата проверкой. HAOS-06 сравнивает первую попытку с последней проверенной.
 - HAOS-13 предлагает преподавателю сочетание текущей темы, коррекции и интервального повторения. Пропорция 6/2/2 служит примером. Рекомендация становится назначением только после выдачи.
 
@@ -240,3 +240,4 @@ MVP exit: 100% reconciliation on pilot, no duplicate counted tasks, no unapprove
 Update template: package; branch/PR; base/head/merged SHA; scope and files; tests and actual results; security evidence; known defects; next task; owner decision needed. Record deployment status separately. Do not mark historical import, pilot, deployment or any CI success without actual evidence.
 | 2026-12-12 | HAOS-08 | Read-only archive pilot, synthetic tests and private review queue. | No database writes or production changes. |
 | 2026-12-12 | HAOS-08 | Historical layouts, separate SQLite evidence snapshots, repeat and undo tests. | Private preview only. Teacher acceptance and production import pending. |
+| 2026-12-12 | HAOS-03, 04, 08 | Private attachment instructions in both working prompts, checklist binding, complete worksheets, expanded archive preflight. | File-based exchange. Unbound review needs evidence linking. No public student data or production rollout. |
