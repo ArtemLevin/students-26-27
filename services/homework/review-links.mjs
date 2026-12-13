@@ -46,7 +46,7 @@ export function suggestions(text,entries){
     const part=sections[n+1].slice(0,4000).split(/Ваше решение|Ваш ответ|Решение ученика|Задача на закрепление/iu)[0];
     const cue=/(?:Текст задания|Условие)[.}:\s]*/iu.exec(part);
     if(!cue)continue;
-    const value=compact(part.slice(cue.index+cue[0].length).split(/\\(?:subsection|textbf|field|parthead|rubric|smalllabel|smallheading)\b/)[0]);
+    const value=compact(part.slice(cue.index+cue[0].length).split(/\\(?:subsection|textbf|field|parthead|rubric|smalllabel|smallheading|topic|reviewhead|reviewline|rub|sub|reviewpart|reviewlabel|tagline|subpart|subhead)\b/)[0]);
     if(value.length>=9)conditions.set(+sections[n],value);
   }
   const hits=[];
