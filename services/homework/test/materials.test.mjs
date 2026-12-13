@@ -184,3 +184,25 @@ test('topic headings delimit multiple numbered conditions without leaking a solu
     [{lesson:'2026-12-12',numbers:[1,2]}]);
   assert.equal(files.size,1);
 });
+
+test('multi-page numbered TeX retains tables and histogram data, excludes levels and answers',()=>{
+  const numbered=Array.from({length:10},(_,i)=>
+    (i===5?'\\clearpage\n\\topic{Тренировочный блок (продолжение)}\n\\key{Вторая часть}\n':'')+
+    '\\task{'+(i+1)+'}{Найдите частоту.}'+
+    (i===3?'\n\\begin{tabular}{lr}Частота&4\\end{tabular}':'')+
+    (i===8?'\n\\hist{0/2,1/3}{3}{0/0,1/10}{баллы}':'')).join('\n');
+  const raw='\\begin{document}\nМАТЕМАТИКА Чек-лист\n\\topic{Тренировочный блок}\n'+numbered+
+    '\n\\clearpage\n\\topic{Ответы}\nСекрет\n\\end{document}';
+  const {run,files}=setup();
+  assert.equal(run({[file]:Buffer.from(raw)}).created.length,1);
+  const c=files.get(lessonPath),tasks=c.blocks[0].tasks;
+  assert.equal(tasks.length,10);
+  assert.equal(c.hasFigures,true);
+  assert.match(tasks[3].statement,/Частота&4/);
+  assert.match(tasks[8].statement,/0\/2,1\/3/);
+  assert.doesNotMatch(JSON.stringify(c),/Секрет|clearpage|продолжение|Вторая часть/);
+  for(const malformed of [raw.replace('task{6}','task{5}'),raw.replace('task{6}','item'),
+    raw.replace('Найдите частоту.}','Найдите частоту.'),raw.replace('Ответы','Итоги')]){
+    assert.equal(setup().run({[file]:Buffer.from(malformed)}).queue.length,1);
+  }
+});
