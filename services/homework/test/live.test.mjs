@@ -52,3 +52,41 @@ test('a review leaves an unchanged legacy checklist verified and excludes future
   assert.deepEqual(data.materials,first.materials);
   assert.equal(summary(data.works).reviewed,1);
 });
+
+test('bad JSON affects one work, preserves the last good result and recovers',async()=>{
+  const orig=await update(start,match,read,tree(2));
+  const next=tree(2);
+  next.tree[1].sha='broken';
+  next.tree.push(...tree(2).tree.map(e=>({...e,path:e.path.replace('demo','other')})));
+  const bad=await update(orig,match,key=>key==='broken'?'{':read(key),next);
+  assert.equal(summary(bad.works).incorrect,2);
+  assert.equal(summary(bad.works).issues,1);
+  assert.match(bad.works[0].issue,/версия/);
+  const fixed=await update(bad,match,read,tree(2));
+  assert.equal(summary(fixed.works).issues,0);
+  assert.equal(summary(fixed.works).incorrect,1);
+});
+test('bad new retry preserves first attempt and previously validated retries',async()=>{
+  const valid=await update(start,match,read,tree(3));
+  const broken=tree(3);
+  broken.tree[2].sha='bad';
+  const corrupt=key=>key==='bad'?'{"format":"haos-unbound-1","rows":[]}':read(key);
+  const cold=await update(start,match,corrupt,broken);
+  assert.equal(summary(cold.works).incorrect,1);
+  assert.match(cold.works[0].issue,/№ 2/);
+  const warm=await update(valid,match,corrupt,broken);
+  assert.equal(summary(project(warm.works,true)).correct,1);
+  assert.equal(summary(warm.works).incorrect,1);
+});
+test('auto is re-evaluated when a second identical checklist arrives or disappears',async()=>{
+  const src='\\end{document}\n'+marker({format:'haos-material-2',type:'review',assignmentId:'demo/auto',subject:'math',attempt:1,input:sheet(false)});
+  const load=(old,extra)=>update(old,match,key=>key==='tex'?src:read(key),
+    {truncated:false,tree:[...tree(2).tree,...extra,{path:'students/demo/review_docs/16.12.26.tex',type:'blob',sha:'tex'}]},
+    {describe,parseMarker,sourceDate,now:Date.parse('2026-12-16')});
+  const first=await load(start,[]);
+  assert.equal(first.materials[0].state,'linked');
+  assert.equal(first.materials[0].lesson,'2026-12-13');
+  const more=await load(first,[{...tree(1).tree[0],path:root.replace('13','14')+'checklist-input.json'}]);
+  assert.equal(more.materials[0].state,'ambiguous-checklist');
+  assert.equal((await load(more,[])).materials[0].state,'linked');
+});

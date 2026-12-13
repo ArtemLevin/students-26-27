@@ -108,8 +108,8 @@ function inspect(path,work){
           check(sheet.rows.length===items.length && sheet.format==='haos-unbound-1');
           match(input,pack,next,sheet);
           history.push(next.map(({status,answer,solution,cause})=>({status,answer,solution,cause})));
+          work.history=history;
         }
-        if(history.length)work.history=history;
       }
     }catch{work.issue='Проверьте версию, состав и привязку ревью';}
   }

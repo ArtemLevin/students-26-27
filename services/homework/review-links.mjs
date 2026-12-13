@@ -1,11 +1,7 @@
 import {destination} from './publish.mjs';
 import {check,verifiedReview} from './materials.mjs';
 
-// This key is only a shortlist. Revalidate the entire public sheet before writing.
-function signature(rows){
-  return JSON.stringify(rows.map(r=>JSON.stringify([r.practiceDate??null,r.stream,r.number,r.part,
-    r.statement.trim().replace(/\s+/gu,' ')])).sort());
-}
+import {signature,identify} from './ui/identity.mjs';
 export function sources(student,paths,read){
   const entries=[];
   for(const path of paths){
@@ -14,16 +10,12 @@ export function sources(student,paths,read){
     check(path===destination(owner,lesson,'checklist'),'source-path');
     const checklist=read(path);
     const tasks=checklist.blocks.flatMap(b=>b.tasks.map(t=>({...t,practiceDate:b.practiceDate})));
-    entries.push({path,lesson,checklist,tasks,key:signature(tasks)});
+    entries.push({path,lesson,checklist,tasks,subject:checklist.plan.subject,key:signature(tasks)});
   }
   return entries;
 }
 export function resolveReview(file,data,entries){
-  const key=signature(data.sheet.rows);
-  const hits=entries.filter(e=>e.key===key&&e.checklist.plan.subject===data.subject);
-  check(hits.length,'missing-checklist');
-  check(hits.length===1,'ambiguous-checklist');
-  const [hit]=hits;
+  const hit=identify(data.sheet.rows,data.subject,entries);
   verifiedReview(data.sheet,hit.checklist);
   const path=destination(file.student,hit.lesson,'review');
   return {path:data.attempt===1?path:path.replace('review-input.json','attempts/'+data.attempt+'.json'),
