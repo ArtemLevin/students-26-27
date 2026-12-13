@@ -19,8 +19,8 @@ export function plots(picture){
       const n=i*36;
       add('path',{d:'M'+n+' -108v216 M-108 '+n+'h216',stroke:i?'#d9e6e1':'#254a44','stroke-width':i?1:1.6});
       if(i&&Math.abs(i)<3){
-        add('text',{x:n,y:15,'text-anchor':'middle'},i);
-        add('text',{x:-6,y:-n+5,'text-anchor':'end'},i);
+        add('text',{x:n,y:k*i>0?16:-7,'text-anchor':'middle'},i);
+        add('text',{x:k*i>0?-7:7,y:-n+5,'text-anchor':k*i>0?'end':'start'},i);
       }
     }
     add('path',{d:'M-4 -102L0 -110L4 -102 M102 -4L110 0L102 4',fill:'#254a44'});
