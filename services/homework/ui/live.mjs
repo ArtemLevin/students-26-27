@@ -108,13 +108,14 @@ export async function update(old,match,read=blob,tree=null,parsers=null){
 
 // Preserve the source audit alongside the calculated statistics. A new review
 // is linked only when its embedded input matches the registered JSON.
-export async function audit(tree,old,versions,read,{describe,sourceDate,parseMarker}){
+export async function audit(tree,old,versions,read,{describe,sourceDate,parseMarker,now=Date.now()}){
   const files=new Map(),index=new Map();
+  const today=new Date(now+3*3600000).toISOString().slice(0,10);
   for(const entry of tree.tree){
     if(entry.type!=='blob')continue;
     index.set(entry.path,entry.sha);
     const f=describe(entry.path),date=f&&sourceDate(f.stem);
-    if(date&&date>='2026-12-13'&&(f.ext==='tex'||!files.has(f.key)))
+    if(date&&date>='2026-12-13'&&date<=today&&(f.ext==='tex'||!files.has(f.key)))
       files.set(f.key,{...f,date,sha:entry.sha});
   }
   const materials=[];
@@ -122,7 +123,11 @@ export async function audit(tree,old,versions,read,{describe,sourceDate,parseMar
     const path=f.path.slice(9);
     const prior=old.materials.find(x=>x.path===path&&x.sha===f.sha);
     const id=f.student+'/'+prior?.lesson;
-    if(prior&&prior.state!=='pending'&&(!prior.lesson||versions[id]===old.versions[id])){
+    // An unrelated retry cannot invalidate a previously verified checklist.
+    const sameChecklist=prior?.kind==='checklist'&&versions[id]&&old.versions[id]&&
+      Object.fromEntries(JSON.parse(versions[id]))['checklist-input']===
+      Object.fromEntries(JSON.parse(old.versions[id]))['checklist-input'];
+    if(prior&&prior.state!=='pending'&&(!prior.lesson||sameChecklist||versions[id]===old.versions[id])){
       materials.push(prior);continue;
     }
     const row={student:f.student,date:f.date,path,kind:f.kind,sha:f.sha,state:'pending'};

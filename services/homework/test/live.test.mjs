@@ -33,7 +33,7 @@ test('source gets linked only when the corresponding JSON arrives',async()=>{
   const src='\\end{document}\n'+marker({format:'haos-material-2',type:'review',assignmentId:'demo/2026-12-13',input:sheet(false)});
   const load=(old,n)=>update(old,match,key=>key==='tex'?src:read(key),
     {truncated:false,tree:[...tree(n).tree,{path:'students/demo/review_docs/16.12.26.tex',type:'blob',sha:'tex'}]},
-    {describe,parseMarker,sourceDate});
+    {describe,parseMarker,sourceDate,now:Date.parse('2026-12-16')});
   const first=await load(start,1);
   assert.equal(first.materials[0].state,'pending');
   assert.equal((await load(first,2)).materials[0].state,'linked');
@@ -42,4 +42,13 @@ test('mismatched assignment is never scored',async()=>{
   const d=await update(start,match,key=>key==='review-input'?JSON.stringify(sheet(true)).replace('2+3','3+2'):read(key),tree(2));
   assert.ok(d.works[0].issue);
   assert.equal(summary(d.works).assessed,0);
+});
+test('a review leaves an unchanged legacy checklist verified and excludes future documents',async()=>{
+  const first=await update(start,match,read,tree(1));
+  first.materials=[{student:'demo',path:'demo/tex_docs/13.12.26.tex',sha:'tex',kind:'checklist',state:'linked',lesson:'2026-12-13'}];
+  const next=tree(2);
+  for(const date of ['13.12.26','21.08.36'])next.tree.push({path:'students/demo/tex_docs/'+date+'.tex',type:'blob',sha:'tex'});
+  const data=await update(first,match,read,next,{describe,parseMarker,sourceDate,now:Date.parse('2026-12-16')});
+  assert.deepEqual(data.materials,first.materials);
+  assert.equal(summary(data.works).reviewed,1);
 });
