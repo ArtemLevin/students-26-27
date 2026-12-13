@@ -56,7 +56,8 @@ function inspect(root,file,entries,links){
     if(refs?.size===1)return {state:'manual',lesson:[...refs][0]};
     return {state:'unbound'};
   }
-  if(data.automatic)data=resolveReview(file,data,entries);
+  const auto=data.automatic;
+  if(auto)data=resolveReview(file,data,entries);
   const lesson=data.path.split('/')[3];
   const target=json(root,data.path);
   const checklist=data.checklist&&json(root,data.checklist);
@@ -64,7 +65,7 @@ function inspect(root,file,entries,links){
   if(data.subject&&data.subject!==checklist.plan.subject)return {state:'conflict',lesson};
   const value=data.checklist?verifiedReview(data.sheet,checklist):data.value;
   return {state:!target?'pending':isDeepStrictEqual(target,value)?'linked':'conflict',lesson,
-    subject:(checklist??value).plan.subject};
+    ...(auto&&{auto:true}),subject:(checklist??value).plan.subject};
 }
 export function operations(root){
   const works=readFolders(root),materials=[];

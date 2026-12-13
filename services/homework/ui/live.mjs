@@ -1,3 +1,4 @@
+import {identify,signature as taskKey} from './identity.mjs';
 // The private dashboard uses immutable blob IDs from one tree. No GitHub token,
 // executable repository code or aggregate teacher report is sent to GitHub.
 const api='https://api.github.com/repos/ArtemLevin/students-26-27/git/';
@@ -50,14 +51,16 @@ function worksheet({plan,blocks}){
 export function assemble(group,docs,previous,match){
   const {student,name}=group, input=docs['checklist-input'];
   const w={student,name,display:previous?.display||student,items:[]};
+  let attempt=0;
   try{
     w.items=worksheet(input);
     w.subject=input.plan.subject;
     const total=Object.keys(group.files).length;
     requireValue(total<=1000);
     for(let n=1;n<total;n++){
+      attempt=n;
       const sheet=docs[n===1?'review-input':'attempts/'+n];
-      requireValue(sheet.format==='haos-unbound-1'&&(n===1||sheet.rows.length===w.items.length));
+      requireValue(sheet.format==='haos-unbound-1'&&sheet.rows.length===w.items.length);
       const rows=worksheet(input);
       match(input,null,rows,sheet);
       if(n===1){w.items=rows;w.review=true;}
@@ -68,8 +71,14 @@ export function assemble(group,docs,previous,match){
       if(old?.statement===v.statement&&old.competency)v.competency=old.competency;
     });
   }catch{
-    w.issue='Проверьте состав работы, привязку и порядок попыток';
-    w.items=[];delete w.review;delete w.history;
+    w.issue=attempt?'Проверьте попытку № '+attempt+'. Учтены только проверенные данные.':
+      'Проверьте JSON чек-листа';
+    // Keep an intact prefix. Never apply attempts after a gap, or copy a
+    // verdict to a new checklist simply because its folder has the same name.
+    if(previous&&(!attempt||previous.review&&attempt<=1+(previous.history?.length??0)&&
+        previous.subject===w.subject&&taskKey(previous.items)===taskKey(w.items))){
+      return {...previous,issue:w.issue+' Показана последняя корректная версия.'};
+    }
   }
   return w;
 }
@@ -96,19 +105,23 @@ export async function update(old,match,read=blob,tree=null,parsers=null){
     versions[id]=signature(g);
     if(previous.has(id)&&versions[id]===old.versions[id]){works.push(previous.get(id));continue;}
     const docs={};
-    for(const [key,sha] of Object.entries(g.files))docs[key]=JSON.parse(await read(sha));
+    for(const [key,sha] of Object.entries(g.files)){
+      // Transport failures abort this sync. Malformed files affect one work only.
+      const raw=await read(sha);
+      try{docs[key]=JSON.parse(raw);}catch{docs[key]=null;}
+    }
     const w=assemble(g,docs,previous.get(id),match);
     w.display=names.get(g.student)||g.student;
     works.push(w);
   }
   works.sort((a,b)=>b.name.localeCompare(a.name)||a.student.localeCompare(b.student));
-  const materials=parsers?await audit(tree,old,versions,read,parsers):old.materials;
+  const materials=parsers?await audit(tree,old,versions,read,parsers,works):old.materials;
   return {versions,works,materials,revision:tree.sha};
 }
 
 // Preserve the source audit alongside the calculated statistics. A new review
 // is linked only when its embedded input matches the registered JSON.
-export async function audit(tree,old,versions,read,{describe,sourceDate,parseMarker,now=Date.now()}){
+export async function audit(tree,old,versions,read,{describe,sourceDate,parseMarker,now=Date.now()},works=[]){
   const files=new Map(),index=new Map();
   const today=new Date(now+3*3600000).toISOString().slice(0,10);
   for(const entry of tree.tree){
@@ -127,7 +140,7 @@ export async function audit(tree,old,versions,read,{describe,sourceDate,parseMar
     const sameChecklist=prior?.kind==='checklist'&&versions[id]&&old.versions[id]&&
       Object.fromEntries(JSON.parse(versions[id]))['checklist-input']===
       Object.fromEntries(JSON.parse(old.versions[id]))['checklist-input'];
-    if(prior&&prior.state!=='pending'&&(!prior.lesson||sameChecklist||versions[id]===old.versions[id])){
+    if(prior&&!prior.auto&&!['missing-checklist','ambiguous-checklist','pending'].includes(prior.state)&&(!prior.lesson||sameChecklist||versions[id]===old.versions[id])){
       materials.push(prior);continue;
     }
     const row={student:f.student,date:f.date,path,kind:f.kind,sha:f.sha,state:'pending'};
@@ -145,14 +158,29 @@ export async function audit(tree,old,versions,read,{describe,sourceDate,parseMar
     }
     const [student,lesson,...extra]=String(meta.assignmentId).split('/');
     if(student!==f.student||meta.type!==f.kind||extra.length||!lesson){row.state='invalid';continue;}
-    if(lesson==='auto'){row.state='unbound';continue;}
-    row.lesson=lesson;
+    if(lesson==='auto'){
+      row.auto=true;
+      if(f.kind!=='review'||meta.format!=='haos-material-2'){row.state='invalid';continue;}
+      try{
+        const entries=works.filter(w=>w.student===student&&w.items.length)
+          .map(w=>({lesson:w.name,subject:w.subject,key:taskKey(w.items)}));
+        row.lesson=identify(meta.input.rows,meta.subject,entries).lesson;
+      }catch(e){
+        row.state=['ambiguous-checklist','missing-checklist'].includes(e.message)?e.message:'invalid';
+        continue;
+      }
+    }else row.lesson=lesson;
+    const work=works.find(w=>w.student===student&&w.name===row.lesson);
+    if(work?.issue||(work&&meta.subject&&meta.subject!==work.subject)){row.state='conflict';continue;}
+    row.subject=work?.subject;
     const key=f.kind==='review'?(meta.attempt>1?'attempts/'+meta.attempt:'review-input'):'checklist-input';
-    const sha=index.get('students/'+student+'/homework/'+lesson+'/'+key+'.json');
+    const sha=index.get('students/'+student+'/homework/'+row.lesson+'/'+key+'.json');
     if(sha){
       const stable=v=>JSON.stringify(v,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)?
         Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
-      row.state=stable(JSON.parse(await read(sha)))===stable(meta.input)?'linked':'conflict';
+      const raw=await read(sha);
+      try{row.state=stable(JSON.parse(raw))===stable(meta.input)?'linked':'conflict';}
+      catch{row.state='invalid';}
     }
   }
   return materials;

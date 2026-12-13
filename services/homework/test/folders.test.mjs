@@ -111,3 +111,16 @@ test('lesson outcomes require the same student, date and one matching skill',t=>
   lesson.outcomes.push({competencyId:'m',relation:'touched'});
   assert.equal(write().competency,undefined);
 });
+
+test('a malformed third submission does not remove a valid second one',t=>{
+  const {path,save,read,rows}=setup(t);
+  const review={format:'haos-unbound-1',rows};
+  save(review);
+  mkdirSync(join(path,'attempts'));
+  save(review,'attempts/2.json');
+  save({format:'haos-unbound-1',rows:[]},'attempts/3.json');
+  const w=read();
+  assert.ok(w.issue);
+  assert.equal(w.history.length,1);
+  assert.equal(w.history[0][0].status,'CORRECT');
+});
