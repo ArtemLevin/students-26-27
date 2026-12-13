@@ -165,3 +165,22 @@ test('a later checklist retries only previously unmatched v2 reviews for its own
   assert.equal(files.size,2);
   assert.equal(run(file).created.length,0);
 });
+test('topic headings delimit multiple numbered conditions without leaking a solution',()=>{
+  const {files,run}=setup();
+  files.set(lessonPath,lesson.input);
+  const body=String.raw`\begin{document}
+\section*{Задание 1. Сумма}
+\topic{Условие}
+Найдите сумму пяти и двух.
+\topic{Ваше решение и ответ}
+Вычтите три из пяти.
+\section*{Задание 2. Разность}
+\topic{Условие}
+Вычтите три из пяти.
+\topic{Ваше решение и ответ}
+Ответ.
+\end{document}`;
+  assert.deepEqual(run({[review]:Buffer.from(body)}).queue[0].candidates,
+    [{lesson:'2026-12-12',numbers:[1,2]}]);
+  assert.equal(files.size,1);
+});
