@@ -22,6 +22,11 @@ try{
     await page.goto(pathToFileURL(file).href);
     assert.equal(await page.locator('#cards article').count(),4);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+width);
+    assert.equal(await page.locator('#windowMode').inputValue(),'current');
+    await page.locator('#windowMode').selectOption('all');
+    await page.locator('#queue button').first().click();
+    assert.equal(await page.locator('summary').count(),1);
+    await page.locator('#clear').click();
     await page.locator('#reviewAudit button').nth(1).click();
     assert.equal(await page.locator('#status').inputValue(),'partialReview');
     assert.ok(await page.locator('#list li').count());

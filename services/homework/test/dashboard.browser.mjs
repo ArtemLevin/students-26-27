@@ -57,6 +57,8 @@ try {
     const page=await browser.newPage({viewport:{width:320,height:800}});
     page.setDefaultTimeout(5000);
     await page.goto(url);
+    await page.locator('#openArchive').click();
+    assert.equal(await page.locator('#windowMode').inputValue(),'archive');
     await page.locator('summary').click();
     assert.equal(await page.locator('li p').textContent(),'<img src=x>');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
