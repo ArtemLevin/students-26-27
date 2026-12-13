@@ -5,6 +5,55 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-13",
+  "ktpRefs": [],
+  "href": "13.12.26.html",
+  "title": "Степени и формулы сокращённого умножения в алгебраических дробях",
+  "navTitle": "Степени и формулы сокращённого умножения в алгебраических дробях",
+  "navSubtitle": "Рациональные показатели, разность квадратов и кубов, полный квадрат, повторное разложение, общий знаменатель и 10 тренировочных упражнений.",
+  "summary": "Рациональные показатели, разность квадратов и кубов, полный квадрат, повторное разложение, общий знаменатель и 10 тренировочных упражнений.",
+  "topics": [
+    "Рациональные показатели степени",
+    "Разность квадратов и полный квадрат",
+    "Сумма и разность кубов",
+    "Многоступенчатое разложение",
+    "Общий знаменатель и ОДЗ"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "powers_roots_11",
+      "evidenceAnchor": "powers",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_roots_12",
+      "evidenceAnchor": "powers",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_roots_10",
+      "evidenceAnchor": "factor",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "polynomials_13",
+      "evidenceAnchor": "repeat",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "polynomials_14",
+      "evidenceAnchor": "common",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "13.12.26.html",
+    "pdf": "../pdf_docs/13.12.26.pdf",
+    "tex": "../tex_docs/13.12.26.tex",
+    "lab": "13.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-03",
   "ktpRefs": [],
   "href": "03.12.26.html",
