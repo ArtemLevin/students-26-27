@@ -1,4 +1,4 @@
-import { readFolders } from './folders.mjs';
+import { operations } from './operations.mjs';
 import { createServer } from 'node:http';
 import { randomBytes } from 'node:crypto';
 import { readFileSync,writeFileSync } from 'node:fs';
@@ -71,7 +71,7 @@ async function start(){
   if(process.argv[2]==='--export-folders' && [4,5].includes(process.argv.length)){
     const root=resolve(process.argv[4]??fileURLToPath(new URL('../../students/',import.meta.url)));
     const date=new Date().toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'});
-    writeFileSync(process.argv[3],folderSnapshot(readFolders(root),date),{flag:'wx',mode:0o600});
+    writeFileSync(process.argv[3],folderSnapshot(operations(root),date),{flag:'wx',mode:0o600});
     return;
   }
   if(process.argv[2]==='--export-demo'){
@@ -84,7 +84,7 @@ async function start(){
   }
   if(process.argv[2]==='--folders' && process.argv.length<=4){
     const root=resolve(process.argv[3]??fileURLToPath(new URL('../../students/',import.meta.url)));
-    console.log((await serve(()=>readFolders(root),true)).url);
+    console.log((await serve(()=>operations(root),true)).url);
     return;
   }
   if(process.argv[2] || !process.env.HAOS_HOME) throw Error();

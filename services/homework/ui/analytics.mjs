@@ -184,3 +184,23 @@ export function reviewAudit(works){
   }
   return totals;
 }
+
+export const operationsStart='2026-12-13';
+export function inWindow(date,mode){
+  return mode==='all'||(mode==='archive'?date<operationsStart:date>=operationsStart);
+}
+export function concerns(works){
+  const rows=[];
+  for(const w of works){
+    const state=reviewState(w);
+    const unknown=w.items.filter(i=>i.status==='UNKNOWN').length;
+    const unreadable=w.items.filter(i=>i.status==='UNREADABLE').length;
+    if(state==='issue')rows.push({w,key:'issue',detail:w.issue,rank:0});
+    else if(state==='noReview')rows.push({w,key:state,detail:'Проверить, поступила ли работа и загружено ли ревью',rank:4});
+    else{
+      if(unknown)rows.push({w,key:state,detail:'Уточнить статусы · '+unknown+' из '+w.items.length,rank:2});
+      if(unreadable)rows.push({w,key:'UNREADABLE',detail:'Запросить более чёткий снимок · пунктов '+unreadable,rank:1});
+    }
+  }
+  return rows.sort((a,b)=>a.rank-b.rank||b.w.name.localeCompare(a.w.name));
+}

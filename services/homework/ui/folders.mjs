@@ -1,6 +1,6 @@
 import {nextLesson,lessonAction} from './plans.mjs';
 import {subjectName} from './aggregate.mjs';
-import {project,summary,grouped,repeated,activity,activityGroups,competencyGroups,reviewState,reviewAudit} from './analytics.mjs';
+import {project,summary,grouped,repeated,activity,activityGroups,competencyGroups,reviewState,reviewAudit,concerns,inWindow,operationsStart} from './analytics.mjs';
 const token=location.hash.slice(1);
 if(!globalThis.HAOS_SNAPSHOT)history.replaceState(null,'','/');
 const $=id=>document.getElementById(id);
@@ -40,7 +40,7 @@ function line(title,detail,value,action){
   button.onclick=action;
   return button;
 }
-let data=[],works=[],limit=20;
+let data=[],works=[],materials=[],selectedWork=null,limit=20;
 const auditNames={noReview:'Нет JSON ревью',partialReview:'Неполное ревью',emptyReview:'Все статусы неизвестны',fullReview:'Все статусы известны',issue:'Проверить файлы'};
 const filters={known:'Есть сведения',assessed:'Есть разбор',presented:'Предъявлено',improved:'Исправлено',
   overdue:'Срок прошёл',...auditNames,...statusNames};
@@ -99,12 +99,14 @@ function planning(){
 }
 $('planKind').onchange=()=>{clearSearch();planning();records();};
 function clearSearch(){
+  selectedWork=null;
   selectedPlan=null;
   selectedSkill='';selectedMap=null;
   $('query').value=$('status').value='';
   limit=20;
 }
-function drill(status='',query='',skill='',map=null,plan=null){
+function drill(status='',query='',skill='',map=null,plan=null,work=null){
+  selectedWork=work;
   selectedPlan=plan;
   selectedMap=map;
   selectedSkill=skill;
@@ -210,7 +212,7 @@ function profiles(){
   const groups=grouped(works,w=>selected?w.subject:w.student);
   for(const g of groups.sort((a,b)=>a.rows[0].display.localeCompare(b.rows[0].display,'ru'))){
     $('roster').append(line(selected?(subjectName(g.id)||'Без предмета'):g.rows[0].display,
-      (selected?'':g.id+' · ')+'Ревью '+ratio(g.reviewed,g.works)+' · неполных — '+reviewAudit(g.rows).partialReview+' · предъявлено '+g.presented+' · разобрано '+g.assessed,
+      (selected?'':g.id+' · ')+'Ревью '+ratio(g.reviewed,g.works)+' · полных — '+g.complete+' · неполных — '+reviewAudit(g.rows).partialReview+' · без ревью — '+reviewAudit(g.rows).noReview+' · предъявлено '+g.presented+' · разобрано '+g.assessed,
       pct(g.known,g.n),()=>{
         if(!selected)return selectPerson(g.id);
         $('subject').value=g.id||'';clearSearch();render();drill();
@@ -235,6 +237,7 @@ function records(restart=true){
   const list=[];
   const audit=Object.hasOwn(auditNames,key);
   for(const w of works){
+    if(selectedWork&&selectedWork!==w)continue;
     if(audit && reviewState(w)!==key)continue;
     const all=[w.name,w.student,w.display,subjectName(w.subject)||''].some(s=>s.toLowerCase().includes(q));
     const items=w.items.filter(i=>(!selectedPlan||selectedPlan.items.has(i)) && (!selectedMap||(selectedMap.student===w.student&&selectedMap.id===i.competency?.id)) &&
@@ -264,20 +267,65 @@ function records(restart=true){
   }
   $('more').hidden=list.length<=limit;
 }
+const sourceLabels={unbound:'Нужна привязка ревью',pending:'Проверить создание JSON',invalid:'Проверить формат и служебный блок',
+  conflict:'Сверить материал с сохранённым JSON','missing-checklist':'Найти исходный чек-лист',
+  'ambiguous-checklist':'Уточнить, к какому чек-листу относится ревью',linked:'JSON совпадает',manual:'Есть ссылка в ведомости'};
+function attention(student,subject,period,mode){
+  const files=materials.filter(f=>mode!=='archive'&&(!student||f.student===student)&&
+    (!subject||!f.subject||f.subject===subject)&&(!period||!f.date||f.date.startsWith(period)));
+  const pending=files.filter(f=>!['linked','manual'].includes(f.state));
+  const rows=concerns(works);
+  $('queue').replaceChildren();
+  $('queueSize').textContent=format(rows.length+pending.length);
+  $('incoming').replaceChildren();
+  $('incoming').hidden=mode==='archive';
+  if(mode!=='archive')$('incoming').append(el('p','Материалы с 13.12.2026 по дате файла · '+files.length+
+    ' · без подтверждённой связи или с расхождением — '+pending.length));
+  for(const f of files){
+    const detail=f.lesson?' · занятие '+f.lesson+(f.lesson<operationsStart?' (архив)':''):'';
+    const entry=row(f.path,sourceLabels[f.state]+detail);
+    if(pending.includes(f))$('queue').append(entry);
+    else $('incoming').append(entry);
+  }
+  for(const {w,key,detail} of rows){
+    const title=w.display+' · '+w.name+' · '+(subjectName(w.subject)||'');
+    $('queue').append(line(title,detail,filters[key],()=>drill(key,'','',null,null,w)));
+  }
+  if(!rows.length&&!pending.length)$('queue').append(el('p','В выбранных данных нет замечаний.'));
+  $('lessonData').hidden=!works.length;
+  $('gettingStarted').hidden=!!works.length||mode!=='current';
+  $('attention').hidden=mode==='archive'&&!works.length;
+}
+function changeWindow(mode){
+  $('windowMode').value=mode;
+  $('period').value='';
+  clearSearch();
+  render();
+}
+$('windowMode').onchange=()=>changeWindow($('windowMode').value);
+$('openArchive').onclick=()=>changeWindow('archive');
+function receive(payload){
+  data=Array.isArray(payload)?payload:payload.works;
+  materials=Array.isArray(payload)?[]:payload.materials;
+  clearSearch();
+  populate();
+}
 function render(){
+  const mode=$('windowMode').value;
   const student=$('person').value,subject=$('subject').value,period=$('period').value;
-  works=project(data.filter(w=>(!student||w.student===student)&&(!subject||w.subject===subject)&&
+  works=project(data.filter(w=>inWindow(w.name.slice(0,10),mode)&&(!student||w.student===student)&&(!subject||w.subject===subject)&&
     (!period||w.name.startsWith(period))),$('attempt').value==='last');
   const current=data.find(w=>w.student===student);
   $('title').textContent=current?(current.display||student):'Домашняя работа';
   $('info').textContent=works.length?(current?student+' · ':'Папок учеников — '+new Set(works.map(w=>w.student)).size+' · ')+
     'по датам занятий '+works.at(-1).date+' — '+works[0].date:
-    data.length?'Нет подходящих работ.':'Нет данных в папках учеников.';
+    mode==='current'?'С 13.12.2026 нет зарегистрированных занятий по выбранным фильтрам.':data.length?'Нет подходящих работ.':'Нет данных в папках учеников.';
+  attention(student,subject,period,mode);
   indicators(summary(works));trend();profiles();planning();activities();heatmap();records();
 }
 function populate(){
   selectedPlan=null;
-  const names=new Map(data.map(w=>[w.student,w.display||w.student]));
+  const names=new Map([...materials.map(f=>[f.student,f.student]),...data.map(w=>[w.student,w.display||w.student])]);
   const duplicates=[...names.values()];
   options('person','Все ученики',[...names].map(([k,v])=>[k,duplicates.indexOf(v)===duplicates.lastIndexOf(v)?v:v+' · '+k]).sort((a,b)=>a[1].localeCompare(b[1],'ru')));
   options('subject','Все предметы',[...new Set(data.map(w=>w.subject).filter(Boolean))].map(s=>[s,subjectName(s)]));
@@ -291,9 +339,9 @@ async function refresh(){
   try{
     const response=await fetch('/overview',{headers:{Authorization:'Bearer '+token}});
     if(!response.ok)throw Error();
-    data=await response.json();populate();
+    receive(await response.json());
   }catch{
-    data=[];populate();$('info').textContent='Проверьте папку students и откройте полную ссылку из терминала.';
+    receive([]);$('info').textContent='Проверьте папку students и откройте полную ссылку из терминала.';
   }finally{$('refresh').disabled=false;}
 }
 $('refresh').onclick=refresh;
@@ -307,6 +355,6 @@ $('reset').onclick=()=>{
   clearSearch();render();
 };
 if(globalThis.HAOS_SNAPSHOT){
-  data=globalThis.HAOS_SNAPSHOT.data;
-  $('refresh').hidden=true;$('mode').textContent='Снимок · '+globalThis.HAOS_SNAPSHOT.date;populate();
+  receive(globalThis.HAOS_SNAPSHOT.data);
+  $('refresh').hidden=true;$('mode').textContent='Снимок · '+globalThis.HAOS_SNAPSHOT.date;
 }else refresh();
