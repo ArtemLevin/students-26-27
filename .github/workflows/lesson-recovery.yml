@@ -1,0 +1,56 @@
+name: Archived lesson recovery
+on:
+  pull_request:
+    paths:
+      - 'scripts/recover-lesson.mjs'
+      - 'pipeline/student/recovery/**'
+      - 'docs/lesson-recovery/**'
+      - '.github/workflows/lesson-recovery.yml'
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: Reviewed manifest path in docs/lesson-recovery
+        required: true
+        default: docs/lesson-recovery/pr-871.json
+permissions:
+  contents: read
+jobs:
+  recovery:
+    name: archived lesson recovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recovery and canonical publisher tests
+        run: |
+          node --test pipeline/student/recovery/test/*.test.mjs
+          node --test pipeline/student/publish/test/*.test.mjs
+          node --test pipeline/lessons/test/*.test.mjs
+      - name: Rehearse reviewed archive on a detached checkout
+        env:
+          MANIFEST: ${{ inputs.manifest || 'docs/lesson-recovery/pr-871.json' }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          git switch --detach
+          if [[ "$EVENT" == pull_request ]]; then BASE=$(git rev-parse HEAD^1); else BASE=$(git rev-parse HEAD); fi
+          node scripts/recover-lesson.mjs "$MANIFEST" --disposable-checkout "$BASE" "$RUNNER_TEMP/lesson-recovery.json"
+      - name: Validate recovered student and platform
+        run: |
+          node scripts/student.mjs validate
+          node scripts/student.mjs audit
+          node scripts/sync-learning-coverage.mjs --check
+          node shared/practice/validate-configs.mjs
+          node shared/practice/audit-lesson-coverage.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-lesson-recovery
+          path: ${{ runner.temp }}/lesson-recovery.json
+          if-no-files-found: error
+          retention-days: 7
