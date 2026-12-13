@@ -3,6 +3,80 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-13",
+  "ktpRefs": [],
+  "href": "13.12.26.html",
+  "title": "Группировка данных и гистограммы",
+  "navTitle": "Группировка данных и гистограммы",
+  "navSubtitle": "Таблицы абсолютных и относительных частот, размах, равные интервалы, построение и чтение гистограмм. 10 заданий по пути А и цифровая лаборатория.",
+  "summary": "Таблицы абсолютных и относительных частот, размах, равные интервалы, построение и чтение гистограмм. 10 заданий по пути А и цифровая лаборатория.",
+  "topics": [
+    "абсолютные и относительные частоты",
+    "таблица частот",
+    "минимум, максимум и размах",
+    "равные интервалы и их границы",
+    "столбчатые диаграммы и гистограммы",
+    "10 заданий по пути А"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "stats_1",
+      "evidenceAnchor": "frequencies",
+      "relation": "touched",
+      "label": "Читать данные из таблицы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_2",
+      "evidenceAnchor": "table",
+      "relation": "touched",
+      "label": "Составлять таблицу по набору данных",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_3",
+      "evidenceAnchor": "frequencies",
+      "relation": "touched",
+      "label": "Находить абсолютную частоту",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_4",
+      "evidenceAnchor": "frequencies",
+      "relation": "touched",
+      "label": "Находить относительную частоту",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_8",
+      "evidenceAnchor": "range",
+      "relation": "touched",
+      "label": "Находить размах",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_9",
+      "evidenceAnchor": "charts",
+      "relation": "touched",
+      "label": "Читать столбчатую диаграмму",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_11",
+      "evidenceAnchor": "charts",
+      "relation": "touched",
+      "label": "Строить простую диаграмму по данным",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "13.12.26.html",
+    "pdf": "../pdf_docs/13.12.26.pdf",
+    "tex": "../tex_docs/13.12.26.tex",
+    "lab": "13.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-12",
   "ktpRefs": [],
   "href": "12.12.26.html",
