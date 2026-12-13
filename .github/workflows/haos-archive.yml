@@ -23,6 +23,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /students/*/homework/
+            /students/*/student-contract.json
             /contracts/homework-analytics-v1/
             /pipeline/homework/
             /services/homework/
@@ -31,3 +32,7 @@ jobs:
         with:
           node-version: '24'
       - run: node services/homework/check-public.mjs
+      - name: Check teacher analytics on five screen widths
+        run: |
+          npm install --no-save --no-audit --no-fund --package-lock=false --ignore-scripts playwright-core@1.56.1
+          node services/homework/test/archive.browser.mjs

@@ -1,24 +1,67 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Домашняя работа · Папки учеников</title>
+<title>Домашняя работа · Учебный атлас</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#193d35;font:16px/1.5 system-ui,sans-serif}
-main{width:min(1060px,92%);margin:42px auto;overflow-wrap:anywhere}
-header,nav,summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-nav{justify-content:flex-start;margin:22px 0}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.04em;margin:8px 0}
-small,p{color:#536b64}p{margin:6px 0}button,select,input{font:inherit;color:inherit;background:white;padding:10px 14px;border:1px solid #d5dfd9;border-radius:10px;max-width:100%}
-button{color:white;background:#126753;cursor:pointer}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:12px;margin:18px 0}
-article,details{background:white;border:1px solid #dfe7df;border-radius:15px;padding:18px}article b{display:block;font-size:30px}
-details{margin:10px 0}summary{cursor:pointer}summary:before{content:'＋';color:#126753}details[open] summary:before{content:'−'}
-summary b{flex:1;min-width:120px}aside{color:#904511}ul{padding:0;list-style:none}li{padding:12px 0;border-top:1px solid #eee}
-em{display:block;font-style:normal;color:#126753;font-weight:600}
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:#f3f6f5;color:#173c37;font:15px/1.45 system-ui,sans-serif;--muted:#526c69;--line:#dae5e2;--teal:#086c5b;--gold:#ab581a;font-variant-numeric:tabular-nums}
+main,header{width:min(1200px,93%);margin:auto;overflow-wrap:anywhere}
+.top{background:#103f39;color:white}header,.row,nav,.tools,.legend,summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,summary{justify-content:space-between}header{padding:15px 0}.brand{font-weight:700;letter-spacing:-.3px;font-size:18px;display:flex;align-items:center;gap:10px}
+.brand svg{height:32px;width:32px}nav{gap:20px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.3px}h2{font-size:18px;letter-spacing:-.35px}
+small,p,.hint{color:var(--muted);font-size:13px}small{display:block}button,input,select{background:white;border:1px solid #cadad6;border-radius:9px;padding:9px 12px;color:inherit;font:inherit;max-width:100%;min-width:0}
+button,summary,select{cursor:pointer}button:hover,summary:hover{color:#047561;background:#edf8f3}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cb852f}
+header button{background:#24564e;color:white;border:1px solid #49736e;font-size:14px}
+main{padding:28px 0 64px}.tools{margin:18px 0;gap:9px}.tools>*{flex:1 1 155px}.tools button{flex:0 1 auto}#person{flex:1.55 1 215px}
+#cards,.split{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:16px}
+article,.panel,details{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+article{font-weight:550;color:var(--muted)}article b{display:block;color:#103f39;font-size:clamp(25px,3vw,34px);line-height:1.35;letter-spacing:-1px;margin:6px 0}
+article:first-child{background:#12574c;color:#e0f6ed}article:first-child b{color:white}article:first-child small{color:#c3e9db}
+article small{font-weight:400}.split{grid-template-columns:1.35fr 1fr}.legend{margin-top:16px;gap:16px;font-size:13px;color:var(--muted)}
+.legend span:before{content:'';display:inline-block;background:var(--swatch);width:10px;height:10px;border-radius:3px;margin-right:6px}
+#chart{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding:4px 1px}
+.column{display:grid;flex:1;min-width:49px;justify-items:center;gap:6px;padding:6px 1px;font-size:13px;border:0}
+.plot{height:116px;display:flex;align-items:end;width:72%;max-width:52px}
+.stack{display:flex;flex-direction:column-reverse;background:#e4eeec;border-radius:5px;width:100%;overflow:hidden}
+.stack i{background:var(--teal)}.stack i.missing{background:#e2a565}
+.meter{height:10px;display:flex;overflow:hidden;border-radius:9px;background:#e4eeec;margin:10px 0}
+.meter span{background:var(--teal)}.meter span:nth-child(2){background:#e4a462}.meter span:nth-child(3){background:#bb5960}
+#quality .row{margin-top:12px}.note{border-left:3px solid #e4a462;padding-left:10px;margin:12px 0 0}
+#follow{display:flex;gap:12px;margin:0 0 16px;flex-wrap:wrap}
+#follow button{flex:1 1 190px;text-align:left;border-color:var(--line);padding:14px 18px;font-size:14px}
+#follow b{display:block;font-size:20px}#follow button:disabled{opacity:1;color:var(--muted);cursor:default;background:#fafcfb}
+.box{max-height:364px;overflow:auto;margin-top:12px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;text-align:left;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 5px}
+.line strong{color:var(--teal);font-size:14px;text-align:right}.line small{margin-top:3px}
+#records{margin-top:24px}#query{flex:2 1 250px}#status{flex:1 1 175px}
+details{margin:8px 0;padding:12px 18px;border-radius:12px}summary:before{content:'＋';color:var(--teal)}details[open] summary:before{content:'−'}
+summary b{flex:1;min-width:160px}summary span{font-size:13px;background:#eaf4ef;padding:4px 10px;border-radius:7px}aside{color:var(--gold)}
+ul{padding:0;list-style:none}li{padding:14px 0;border-top:1px solid var(--line)}li p{font-size:15px;color:#294a45;white-space:pre-wrap;margin:7px 0}
+em{display:block;font-style:normal;color:var(--teal);font-weight:600}.attention{color:#974811}#more{margin-top:10px}#mode{color:#b4dbd1}
+@media(max-width:850px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}nav{order:3;flex-basis:100%}main{padding-top:18px}}
+@media(max-width:540px){article,.panel,details{padding:13px}#cards,.split{gap:9px}article{font-size:14px}article small{font-size:12px}.tools>*{flex:1 1 120px}.column{min-width:46px}nav{font-size:14px;gap:14px}.line{font-size:14px}summary{gap:6px}#follow{gap:8px}#follow button{flex:1 1 125px;padding:11px}}
+@media print{body{background:white}header,.tools,#more{display:none}.box{max-height:none;overflow:visible}.panel,article,details{break-inside:avoid}*{print-color-adjust:exact}}
 </style></head>
-<body><main>
-<header><div><small>УЧЕБНЫЙ АТЛАС　 /　 ЛОКАЛЬНЫЕ ПАПКИ</small><h1>Домашняя работа</h1></div><button id="refresh">Обновить</button></header>
-<p>Сводка по первой попытке. Повторные попытки видны внутри работы. В архивных ревью часто разобраны только ошибки. Доля верных решений в этой выборке не отражает общую успеваемость. Выдача, сроки и оценки преподавателем не подтверждены.</p>
-<nav><select id="person" aria-label="Ученик"></select><input id="query" type="search" aria-label="Поиск" placeholder="Дата, предмет или условие"></nav>
-<section id="cards"></section>
-<p id="info" role="status">Загрузка…</p>
-<div id="list"></div>
+<body><div class="top"><header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c6ef92"/><path d="M7 23 14 9h5l-7 14zm9 0 5-10 5 10h-4l-1-3-1 3z" fill="#16463d"/></svg>Учебный атлас</div>
+<nav><a href="#overview">Обзор</a><a href="#people">Ученики</a><a href="#records">Работы</a></nav>
+<div class="row"><small id="mode">Локальные данные</small><button id="refresh">Обновить</button></div></header></div>
+<main id="overview">
+<h1 id="title">Домашняя работа</h1><p id="info" role="status">Загрузка…</p>
+<div class="tools">
+<select id="person" aria-label="Ученик"></select>
+<select id="subject" aria-label="Предмет"></select>
+<select id="period" aria-label="Месяц занятия"></select>
+<select id="attempt" aria-label="Попытка"><option value="first">Первая попытка</option><option value="last">Последняя известная</option></select>
+<button id="reset">Сбросить</button></div>
+<div id="cards"></div>
+<div class="split"><section class="panel"><div class="row"><h2>Динамика по занятиям</h2><select id="metric" aria-label="Показатель графика"><option value="volume">Объём</option><option value="quality">Решения</option></select></div>
+<div class="legend" id="legend"></div><div id="chart"></div><p id="chartHint"></p></section>
+<section class="panel"><h2>Качество решений</h2><div id="quality"></div><p class="note">В архивных ревью часто разобраны только ошибки. Доля верных решений среди них не отражает общую успеваемость.</p></section></div>
+<div id="follow"></div>
+<div class="split"><section class="panel" id="people"><h2 id="peopleTitle">Ученики</h2><p id="peopleHint"></p><div class="box" id="roster"></div></section>
+<section class="panel"><h2>Повторяющиеся трудности</h2><p>Один тип затруднения в двух и более работах по предмету</p><div class="box" id="patterns"></div></section></div>
+<section id="records"><div class="row"><h2 id="recordTitle">Работы</h2><a href="#overview">Наверх ↑</a></div>
+<div class="tools"><input type="search" id="query" placeholder="Дата, ученик или условие" aria-label="Поиск по работам">
+<select id="status" aria-label="Отбор пунктов"></select><button id="clear">Все работы</button></div>
+<p id="scope" role="status"></p><div id="list"></div><button id="more" hidden>Показать ещё</button></section>
 </main><script type="module" src="folders.mjs"></script></body></html>

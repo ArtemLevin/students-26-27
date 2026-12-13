@@ -19,11 +19,25 @@ export function offlineDemo() {
       '<script>globalThis.HAOS_DEMO='+JSON.stringify(sample()).replaceAll('<','\\u003c')+';\n'+script+'</script>');
 }
 
+
+// A snapshot is an explicit teacher-only export, never a route on the server.
+// Keep the original synthetic demo isolated from all student inputs.
+export function folderSnapshot(data,date){
+  const script=['aggregate.mjs','analytics.mjs','folders.mjs'].map(file=>
+    asset(file).replace(/^export /gm,'').replace(/^import .*$/gm,'')).join('\n');
+  const payload=JSON.stringify({data,date}).replaceAll('<','\\u003c');
+  const policy="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'";
+  return asset('folders.html').replace('<head>','<head><meta http-equiv="Content-Security-Policy" content="'+policy+'">')
+    .replace('<script type="module" src="folders.mjs"></script>',()=>
+      '<script>globalThis.HAOS_SNAPSHOT='+payload+';\n'+script+'</script>');
+}
+
 export async function serve(readData,folders=false) {
   const token=randomBytes(32).toString('hex');
   const files=new Map([['/',[folders?'folders.html':'index.html','text/html']],['/style.css',['style.css','text/css']],
     ['/dashboard.mjs',['dashboard.mjs','text/javascript']],['/aggregate.mjs',['aggregate.mjs','text/javascript']]]);
-  if(folders) files.set('/folders.mjs',['folders.mjs','text/javascript']);
+  if(folders) for(const name of ['folders.mjs','analytics.mjs'])
+    files.set('/'+name,[name,'text/javascript']);
   const server=createServer((req,res)=>{
     const host='127.0.0.1:'+server.address().port;
     res.setHeader('Cache-Control','no-store');
@@ -54,6 +68,12 @@ export async function serve(readData,folders=false) {
 }
 
 async function start(){
+  if(process.argv[2]==='--export-folders' && [4,5].includes(process.argv.length)){
+    const root=resolve(process.argv[4]??fileURLToPath(new URL('../../students/',import.meta.url)));
+    const date=new Date().toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'});
+    writeFileSync(process.argv[3],folderSnapshot(readFolders(root),date),{flag:'wx',mode:0o600});
+    return;
+  }
   if(process.argv[2]==='--export-demo'){
     writeFileSync(process.argv[3],offlineDemo(),{flag:'wx'});
     return;

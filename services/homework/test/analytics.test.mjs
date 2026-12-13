@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {project,summary,grouped,repeated} from '../ui/analytics.mjs';
+import {folderSnapshot} from '../dashboard.mjs';
+const work={name:'2026-10-10',subject:'math',student:'one',review:true,items:[
+  {status:'CORRECT_ANSWER_WRONG_REASONING',answer:'correct',solution:'partial'},
+  {status:'UNKNOWN'},{status:'NOT_PRESENTED'},{status:'UNREADABLE'}
+]};
+test('coverage, answers, presented work and reasoned solutions use independent denominators',()=>{
+  const a=summary(project([work]));
+  assert.deepEqual([a.n,a.known,a.presented,a.assessed,a.answer,a.correct,a.complete],[4,3,2,1,1,0,0]);
+  assert.equal(a.overdue,0);
+  assert.equal(summary([]).n,0);
+});
+test('a later unknown does not erase the last observed outcome',()=>{
+  const results=[{status:'CORRECT',solution:'correct',answer:'correct'},...work.items.slice(1)];
+  const w={...work,history:[results,results.map(()=>({status:'UNKNOWN'}))]};
+  const a=summary(project([w])),b=summary(project([w],true));
+  assert.deepEqual([a.n,b.n,a.correct,b.correct,a.improved,b.improved],[4,4,0,1,1,1]);
+});
+test('follow up requires explicit absence, obligation and past deadline and is cleared by a submission',()=>{
+  const item={status:'NOT_PRESENTED',required:true,dueAt:'2026-09-10T18:00:00+03:00'};
+  const w={...work,items:[item,{...item,required:false},{...item,status:'UNKNOWN'},{...item,dueAt:null}]};
+  const now=Date.parse('2026-09-10T15:00:01Z');
+  assert.equal(summary(project([w],false,now-2000)).overdue,0);
+  assert.equal(summary(project([w],false,now)).overdue,1);
+  assert.equal(summary(project([{...w,issue:'broken'}],false,now)).overdue,0);
+  w.history=[[{status:'UNREADABLE'},...w.items.slice(1)]];
+  assert.equal(summary(project([w],false,now)).overdue,0);
+});
+test('repetition needs separate lessons within one subject and one student',()=>{
+  const i={...work.items[0],cause:'ALG-SIGN'};
+  const a={...work,items:[i,i]},b={...a,name:'2026-11-10'};
+  assert.deepEqual(repeated(project([a,{...b,student:'two'},{...b,subject:'physics'}])),[]);
+  const rows=project([a,b]);
+  assert.equal(grouped(rows,w=>w.date.slice(0,7)).length,2);
+  assert.equal(repeated(rows)[0].lessons.size,2);
+});
+test('snapshot encodes hostile HTML as data and contains no external scripts',()=>{
+  const html=folderSnapshot([{...work,student:'</script><img src=x>'}],'13.12.2026');
+  assert.ok(!html.includes('<img src=x>'));
+  assert.ok(!html.includes('src="folders.mjs"'));
+  assert.equal(html.split('</script>').length,2);
+  new Function(html.split('<script>')[1].split('</script>')[0]);
+});

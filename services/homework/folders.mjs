@@ -1,3 +1,4 @@
+import {canonicalCode} from '../../shared/homework/taxonomy.mjs';
 import {lstatSync,readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {randomUUID} from 'node:crypto';
@@ -44,7 +45,12 @@ function verdict(row){
   check(['correct','incorrect','missing','unknown','not_applicable'].includes(answer));
   if(status==='CORRECT_ANSWER_WRONG_REASONING') check(answer==='correct');
   if(solution==='correct') check(['correct','not_applicable','unknown'].includes(answer));
-  return {status,answer,solution};
+  // Local review files may include a cause. Never send free-form notes to the UI.
+  let cause;
+  if(row.error?.code && status!=='CORRECT'){
+    try{cause=canonicalCode(row.error.code);}catch{/* Unrecognised diagnoses stay private. */}
+  }
+  return {status,answer,solution,...(cause&&cause!=='UNKNOWN'&&{cause})};
 }
 
 const coordinate=r=>JSON.stringify([r.practiceDate??null,r.stream,r.number,r.part]);
@@ -76,7 +82,9 @@ function inspect(path,work){
   const files=readdirSync(path);
   const input=read(join(path,'checklist-input.json'));
   const pack=structure(input);
-  const items=pack.flatMap(({manifest:m})=>m.leaves.map(leaf=>({
+  const items=pack.flatMap(({manifest:m},b)=>m.leaves.map((leaf,i)=>({
+    required:input.blocks[b].tasks[i].obligation==='required',
+    dueAt:input.blocks[b].dueAt??null,
     ...leaf,practiceDate:m.practiceDate??null,status:'UNKNOWN'
   })));
   work.subject=input.plan.subject;
@@ -94,11 +102,11 @@ function inspect(path,work){
         check(names.length<=998);
         const history=[];
         for(let n=2;n<=names.length+1;n++){
-          const next=items.map(({status,answer,solution,...item})=>({...item,status:'UNKNOWN'}));
+          const next=items.map(({status,answer,solution,cause,...item})=>({...item,status:'UNKNOWN'}));
           const sheet=read(join(folder,n+'.json'));
           check(sheet.rows.length===items.length && sheet.format==='haos-unbound-1');
           match(input,pack,next,sheet);
-          history.push(next.map(({status,answer,solution})=>({status,answer,solution})));
+          history.push(next.map(({status,answer,solution,cause})=>({status,answer,solution,cause})));
         }
         if(history.length)work.history=history;
       }
@@ -118,9 +126,15 @@ export function readFolders(root){
     try{
       if(!lstatSync(home,{throwIfNoEntry:false})) continue;
       check(lstatSync(home).isDirectory());
+      let display=student.name;
+      try{
+        const profile=read(join(root,student.name,'student-contract.json'));
+        if(profile.studentId===student.name && typeof profile.studentName==='string' && profile.studentName.trim())
+          display=profile.studentName.trim();
+      }catch{/* Standalone archives can lack the optional student profile. */}
       for(const folder of readdirSync(home,{withFileTypes:true})){
         if(!folder.isDirectory() && !folder.name.endsWith('.json')) continue;
-        const work={student:student.name,name:folder.name,items:[]};
+        const work={student:student.name,display,name:folder.name,items:[]};
         works.push(work);
         try{
           check(folder.isDirectory());
