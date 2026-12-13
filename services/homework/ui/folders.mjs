@@ -1,5 +1,5 @@
 import {subjectName} from './aggregate.mjs';
-import {project,summary,grouped,repeated} from './analytics.mjs';
+import {project,summary,grouped,repeated,activity,activityGroups} from './analytics.mjs';
 const token=location.hash.slice(1);
 if(!globalThis.HAOS_SNAPSHOT)history.replaceState(null,'','/');
 const $=id=>document.getElementById(id);
@@ -44,11 +44,30 @@ const filters={known:'Есть сведения',assessed:'Есть разбор
   overdue:'Срок прошёл',noReview:'Без ревью',issue:'Проблемы с файлами',...statusNames};
 const tests={known:i=>i.status!=='UNKNOWN',assessed:i=>!!i.solution,
   presented:i=>!['UNKNOWN','NOT_PRESENTED'].includes(i.status),improved:i=>i.improved,overdue:i=>i.overdue};
+let selectedSkill='';
+function activities(){
+  const {total,labeled,groups}=activityGroups(works);
+  $('activities').hidden=!total;
+  $('coverage').textContent='Распознано задач — '+ratio(labeled,total)+' · без темы — '+format(total-labeled);
+  const topics=[...new Set(groups.map(g=>g.topic))].sort((a,b)=>a.localeCompare(b,'ru'));
+  options('topic','Все темы',topics.map(t=>[t,t]));
+  $('skills').replaceChildren();
+  for(const g of groups){
+    if($('topic').value && $('topic').value!==g.topic)continue;
+    const evidence=g.assessed?'Работ с разбором — '+g.lessons.size+' · верно — '+(g.assessed-g.partial-g.incorrect)+
+      ' · частично — '+g.partial+' · неверно — '+g.incorrect:'Нет разобранных решений';
+    $('skills').append(line(g.topic+' · '+g.skill,evidence,'Разобрано '+ratio(g.assessed,g.n),()=>drill('','',g.skill)));
+  }
+  if(!groups.length)$('skills').append(el('p','В выбранных заданиях тема пока не распознана.'));
+}
+$('topic').onchange=()=>{clearSearch();activities();records();};
 function clearSearch(){
+  selectedSkill='';
   $('query').value=$('status').value='';
   limit=20;
 }
-function drill(status='',query=''){
+function drill(status='',query='',skill=''){
+  selectedSkill=skill;
   $('query').value=query;
   $('status').value=status;
   records();
@@ -168,11 +187,11 @@ function records(restart=true){
   for(const w of works){
     if(key==='noReview'&&(w.review||w.issue) || key==='issue'&&!w.issue)continue;
     const all=[w.name,w.student,w.display,subjectName(w.subject)||''].some(s=>s.toLowerCase().includes(q));
-    const items=w.items.filter(i=>(all||[i.statement,i.practiceDate||''].some(s=>s.toLowerCase().includes(q))) &&
+    const items=w.items.filter(i=>(!selectedSkill||activity(w.subject,i)?.skill===selectedSkill) && (all||[i.statement,i.practiceDate||''].some(s=>s.toLowerCase().includes(q))) &&
       (!key||key==='issue'||key==='noReview'||(tests[key]?tests[key](i):i.status===key||i.cause===key)));
-    if(items.length||(!w.items.length && all && (!key||key==='issue')))list.push({...w,items});
+    if(items.length||(!selectedSkill && !w.items.length && all && (!key||key==='issue')))list.push({...w,items});
   }
-  $('scope').textContent='Работ — '+list.length+' · пунктов — '+format(list.reduce((n,w)=>n+w.items.length,0))+' · поиск и отбор ниже сводки влияют только на список';
+  $('scope').textContent=(selectedSkill?selectedSkill+' · ':'')+'Работ — '+list.length+' · пунктов — '+format(list.reduce((n,w)=>n+w.items.length,0))+' · поиск и отбор ниже сводки влияют только на список';
   $('list').replaceChildren();
   for(const w of list.slice(0,limit)){
     const details=el('details'),head=el('summary');
@@ -202,7 +221,7 @@ function render(){
   $('info').textContent=works.length?(current?student+' · ':'Папок учеников — '+new Set(works.map(w=>w.student)).size+' · ')+
     'по датам занятий '+works.at(-1).date+' — '+works[0].date:
     data.length?'Нет подходящих работ.':'Нет данных в папках учеников.';
-  indicators(summary(works));trend();profiles();records();
+  indicators(summary(works));trend();profiles();activities();records();
 }
 function populate(){
   const names=new Map(data.map(w=>[w.student,w.display||w.student]));
@@ -231,7 +250,7 @@ $('metric').onchange=trend;
 $('clear').onclick=()=>drill();
 $('more').onclick=()=>{limit+=20;records(false);};
 $('reset').onclick=()=>{
-  for(const id of ['period','person','subject','attempt','metric'])$(id).selectedIndex=0;
+  for(const id of ['period','person','subject','attempt','metric','topic'])$(id).selectedIndex=0;
   clearSearch();render();
 };
 if(globalThis.HAOS_SNAPSHOT){

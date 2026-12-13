@@ -244,3 +244,7 @@ Update template: package; branch/PR; base/head/merged SHA; scope and files; test
 | 2026-12-12 | HAOS-05 | Read-only local folder dashboard, privacy exclusions and matching tests. | Preliminary only. No student upload, approval or database writes. |
 | 2026-12-13 | HAOS-09–15 | Material marker, main push ingestion, constrained legacy recovery, separate attempts, validation and pilot. | Incomplete legacy evidence remains in Actions summary. |
 | 2026-12-13 | HAOS-05 | Folder analytics, coverage, student profiles, separate answer and solution counts, retry comparison and private offline snapshot. | Historical omissions stay unknown. |
+
+### HAOS-16 · 13.12.2026
+
+Восстановлены 6 ревью по совпадениям условий и номеров, 21 статус. Два варианта августовского разбора совместной работы учтены однократно. Для двухдневной работы от 09.09 сохранены даты и локальные номера, в locator указан сквозной номер из ревью. Добавлена [аналитика математических задач](homework/dashboard.md) с переходом к источникам оценок. Следующий шаг — сверка автоматических меток с предметными каталогами учеников.
