@@ -31,7 +31,7 @@ const bytes=m=>Buffer.from(text+marker(m));
 function setup(){
   const files=new Map();
   return {files,run:source=>ingest(Object.keys(source),p=>source[p],{
-    read:p=>files.get(p),create:(p,v)=>{assert(!files.has(p));files.set(p,v);}
+    list:()=>[...files.keys()],read:p=>files.get(p),create:(p,v)=>{assert(!files.has(p));files.set(p,v);}
   })};
 }
 test('pair, repeat, new attempt, no overwriting',()=>{
@@ -68,4 +68,100 @@ test('legacy list and PDF-only text with explicit count, no answer leakage',()=>
   const lines=['МАТЕМАТИКА Чек-лист','Тренировочный блок 2 задания','1. '+tasks[0].statement,'2. '+tasks[1].statement,'Ответы'];
   assert.equal(run({[pdf]:render(lines)}).unchanged.length,1);
   assert.equal(run({[pdf]:render(lines.filter((_,i)=>i!==3))}).queue.length,1);
+});
+
+const strict={...sheet,subject:'math',format:'haos-material-2',assignmentId:'demo/auto',
+  input:{...sheet.input,rows:sheet.input.rows.map((r,i)=>i?r:{...r,status:'CORRECT',answerVerdict:'correct',solutionVerdict:'correct'})}};
+const lessonPath='students/demo/homework/2026-12-12/checklist-input.json';
+test('v2 resolves a complete sheet by student, subject and full coordinates, in either upload order',()=>{
+  for(const simultaneous of [true,false]){
+    const {files,run}=setup();
+    if(!simultaneous)run({[file]:bytes(lesson)});
+    const result=run({[review]:bytes(strict),...(simultaneous&&{[file]:bytes(lesson)})});
+    assert.deepEqual(result.queue,[]);
+    const path=lessonPath.replace('checklist','review');
+    assert.deepEqual(files.get(path),strict.input);
+    assert.deepEqual(run({[review]:bytes(strict)}).unchanged,[path]);
+    const second=review.replace('.tex','-attempt-2.tex');
+    assert.match(run({[second]:bytes({...strict,attempt:2})}).created[0],/attempts\/2.json/);
+    const changed=structuredClone(strict);
+    changed.input.rows.reverse();
+    assert.equal(run({[review]:bytes(changed)}).queue[0].reason,'version-conflict');
+  }
+});
+test('auto cannot choose between identical lessons or substitute another owner or subject',()=>{
+  const {files,run}=setup();
+  const reason=meta=>run({[review]:bytes(meta)}).queue[0].reason;
+  files.set(lessonPath.replace('/demo/','/other/'),lesson.input);
+  assert.equal(reason(strict),'missing-checklist');
+  files.set(lessonPath,lesson.input);
+  assert.equal(reason({...strict,subject:'physics'}),'missing-checklist');
+  files.set(lessonPath.replace('12-12','12-11'),lesson.input);
+  assert.equal(reason(strict),'ambiguous-checklist');
+  const explicit={...strict,assignmentId:base.assignmentId};
+  assert.equal(reason({...explicit,subject:'chemistry'}),'subject');
+  assert.equal(reason({...explicit,assignmentId:'other/2026-12-12'}),'identity');
+  assert.equal(files.size,3);
+  assert.equal(run({[review]:bytes(explicit)}).created.length,1);
+});
+test('strict reviews fail closed on missing attempts, leaks, ungraded sheets or altered coordinates',()=>{
+  const {run,files}=setup();
+  files.set(lessonPath,lesson.input);
+  for(const mutate of [
+    m=>delete m.attempt,m=>m.attempt=2,m=>m.note='private',m=>m.input.rows[0].locator='private',
+    m=>m.input=sheet.input,m=>m.input.rows.pop(),m=>m.input.rows[1]=m.input.rows[0],
+    m=>m.input.rows[0].practiceDate='2026-12-10',m=>m.input.rows[1].part=1,
+    m=>m.input.rows[0].statement+='!',m=>m.input.rows[0].solutionVerdict='incorrect',
+    m=>m.input.rows[1].answerVerdict='incorrect'
+  ]){
+    const value=structuredClone(strict);
+    mutate(value);
+    assert.equal(run({[review]:bytes(value)}).queue.length,1);
+  }
+  assert.equal(run({[review]:Buffer.from(marker(strict)+text)}).queue[0].reason,'marker-position');
+  assert.equal(run({[review.replace('.tex','-attempt-2.tex')]:bytes({...strict,attempt:2})}).queue[0].reason,'missing-attempt');
+  assert.equal(files.size,1);
+});
+test('a concurrent checklist conflict cannot redirect an automatic review',()=>{
+  const {files,run}=setup();
+  files.set(lessonPath,lesson.input);
+  files.set(lessonPath.replace('12-12','12-11'),lesson.input);
+  const updated=structuredClone(lesson);
+  updated.input.hasFigures=true;
+  const r=run({[review]:bytes(strict),[file]:bytes(updated)});
+  assert.equal(r.created.length,0);
+  assert.equal(r.queue.length,2);
+});
+test('legacy candidates are restricted to conditions, never imported from prose or answers',()=>{
+  const {files,run}=setup();
+  files.set(lessonPath,lesson.input);
+  const body=String.raw`\begin{document}
+\task{1}{Тема}
+\textbf{Условие.} Найдите сумму пяти и двух.
+\textbf{Ваше решение.} Верно.
+\section*{Задание 2}
+\textbf{Условие.} Другая задача.
+\textbf{Ваше решение.} Вычтите три из пяти.
+\end{document}`;
+  const r=run({[review]:Buffer.from(body)});
+  assert.deepEqual(r.queue[0].candidates,[{lesson:'2026-12-12',numbers:[1]}]);
+  assert.equal(files.size,1);
+  const pdfReview=render(['Задание 1','Условие. Найдите сумму пяти и двух.','Ваш ответ. Верно.']);
+  assert.equal(run({[review.replace('.tex','.pdf')]:pdfReview}).queue[0].reason,'review-needs-source');
+  assert.equal(files.size,1);
+});
+test('a later checklist retries only previously unmatched v2 reviews for its own learner',()=>{
+  const files=new Map();
+  const prior='students/demo/review_docs/old.tex';
+  const store={list:()=>[...files.keys()],read:p=>files.get(p),create:(p,v)=>files.set(p,v),
+    priorReviews:()=>[review,prior,'students/another/review_docs/old.tex']};
+  const source={[file]:bytes(lesson),[review]:bytes(strict),[prior]:bytes({...strict,assignmentId:'demo/2026-09-10'})};
+  const run=path=>ingest([path],p=>{assert.ok(source[p]);return source[p];},store);
+  assert.equal(run(review).queue[0].reason,'missing-checklist');
+  assert.equal(files.size,0);
+  const retry=run(file);
+  assert.equal(retry.created.length,2);
+  assert.equal(retry.queue.length,0);
+  assert.equal(files.size,2);
+  assert.equal(run(file).created.length,0);
 });

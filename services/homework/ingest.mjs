@@ -1,3 +1,4 @@
+import {sources,resolveReview,suggestions} from './review-links.mjs';
 import {execFileSync} from 'node:child_process';
 import {lstatSync,readFileSync,writeFileSync,mkdirSync,appendFileSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
@@ -24,7 +25,14 @@ function create(path,value){
   writeFileSync(path,JSON.stringify(value,null,2)+'\n',{flag:'wx'});
 }
 
-export function ingest(paths,load,store={read,create}){
+function list(student){
+  return git('ls-files','-z','--','students/'+student+'/homework/*/checklist-input.json').toString().split('\0').filter(Boolean);
+}
+function priorReviews(student){
+  return git('ls-tree','-rz','--name-only','HEAD','--','students/'+student+'/review_docs/',
+    'students/'+student+'/chemistry/review_docs/').toString().split('\0').filter(Boolean);
+}
+export function ingest(paths,load,store={read,create,list,priorReviews}){
   const files=paths.map(describe).filter(Boolean);
   const tex=new Set(files.filter(f=>f.ext==='tex').map(f=>f.key));
   const pending=new Map(),blocked=new Set(),created=[],queue=[],unchanged=[];
@@ -32,13 +40,65 @@ export function ingest(paths,load,store={read,create}){
     const reason=/^[a-z-]+$/.test(e.message)?e.message:'invalid-input';
     queue.push({source:file.path,reason});
   }
+  const waiting=[],index=new Map();
+  function add(file,data){
+    const group=pending.get(data.path)??[];
+    group.push({file,data});
+    pending.set(data.path,group);
+  }
   for(const file of files){
     if(file.ext==='pdf' && tex.has(file.key))continue;
     try{
       const data=decode(file,load(file.path));
-      const group=pending.get(data.path)??[];
-      group.push({file,data});
-      pending.set(data.path,group);
+      if(data.automatic||data.historical!==undefined)waiting.push({file,data});
+      else add(file,data);
+    }catch(e){defer(file,e);}
+  }
+  // Retry only marked v2 reviews when a previously absent checklist arrives.
+  // Never replay unrelated historical reports or overwrite an existing attempt.
+  const fresh=new Map();
+  if(store.priorReviews)for(const [path,group] of pending){
+    const {file,data}=group[0];
+    if(!data.value||store.read(path)!==undefined)continue;
+    if(!fresh.has(file.student))fresh.set(file.student,new Set());
+    fresh.get(file.student).add(path);
+  }
+  for(const [student,newPaths] of fresh){
+    for(const path of store.priorReviews(student)){
+      const file=describe(path);
+      if(!file||file.ext!=='tex'||file.kind!=='review'||file.student!==student||paths.includes(path))continue;
+      try{
+        const bytes=load(path);
+        if(!bytes.includes('haos-material-2'))continue;
+        const data=decode(file,bytes);
+        if(data.automatic)waiting.push({file,data,newPaths});
+        else if(data.subject&&newPaths.has(data.checklist))add(file,data);
+      }catch{/* Unrelated invalid archives remain available to the audit command. */}
+    }
+  }
+  // Include checklists in the same push, before resolving any review.
+  for(const {file,data,newPaths} of waiting){
+    try{
+      if(!index.has(file.student)){
+        const keys=new Set(store.list?.(file.student)??[]);
+        for(const [path,group] of pending){
+          if(!group[0].data.value||group[0].file.student!==file.student)continue;
+          const previous=store.read(path);
+          check(group.every(g=>isDeepStrictEqual(g.data.value,group[0].data.value))&&
+            (!previous||isDeepStrictEqual(previous,group[0].data.value)),'checklist-conflict');
+          keys.add(path);
+        }
+        index.set(file.student,sources(file.student,keys,path=>pending.get(path)?.[0].data.value??store.read(path)));
+      }
+      const entries=index.get(file.student);
+      if(data.automatic){
+        if(newPaths){
+          const freshEntries=entries.filter(e=>newPaths.has(e.path));
+          try{resolveReview(file,data,freshEntries);}catch(e){if(e.message==='missing-checklist')continue;throw e;}
+        }
+        add(file,resolveReview(file,data,entries));
+      }
+      else queue.push({source:file.path,reason:'review-needs-source',candidates:suggestions(data.historical,entries)});
     }catch(e){defer(file,e);}
   }
   // All checklists precede their reviews, regardless of Git diff order.
@@ -51,6 +111,7 @@ export function ingest(paths,load,store={read,create}){
       check(group.every(g=>isDeepStrictEqual(g.data,data)),'competing-files');
       if(checklist){
         check(!blocked.has(checklist),'checklist-conflict');
+        if(data.subject)check(store.read(checklist)?.plan.subject===data.subject,'subject');
         if(attempt>1){
           const previous=path.replace(/attempts\/\d+\.json$/,attempt===2?'review-input.json':'attempts/'+(attempt-1)+'.json');
           check(!blocked.has(previous)&&store.read(previous),'missing-attempt');

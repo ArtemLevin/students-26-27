@@ -166,3 +166,21 @@ export function competencyGroups(works){
   }
   return [...groups.values()].sort((a,b)=>b.assessed-a.assessed||b.n-a.n||a.title.localeCompare(b.title,'ru'));
 }
+
+// These categories partition worksheets, not submissions. Missing evidence is
+// independent of whether the learner sent a solution or a retry.
+export function reviewState(w){
+  if(w.issue)return 'issue';
+  if(!w.review)return 'noReview';
+  const known=w.items.filter(i=>i.status!=='UNKNOWN').length;
+  return !known?'emptyReview':known<w.items.length?'partialReview':'fullReview';
+}
+export function reviewAudit(works){
+  const totals={issue:0,noReview:0,emptyReview:0,partialReview:0,fullReview:0,gaps:0};
+  for(const w of works){
+    const state=reviewState(w);
+    totals[state]++;
+    if(state==='partialReview'||state==='emptyReview')totals.gaps+=w.items.filter(i=>i.status==='UNKNOWN').length;
+  }
+  return totals;
+}

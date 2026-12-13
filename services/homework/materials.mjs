@@ -28,7 +28,11 @@ export function parseMarker(text){
   check(hits.length===2 && /^\s*%\s*HAOS-BEGIN\s*$/.test(lines[a]) &&
     /^\s*%\s*HAOS-END\s*$/.test(lines[b]) && lines.slice(a+1,b).every(l=>/^\s*%/.test(l)),'marker');
   const data=JSON.parse(lines.slice(a+1,b).map(l=>l.replace(/^\s*% ?/,'')).join('\n'));
-  check(data && data.format===envelope,'format');
+  check(data && (data.format===envelope||data.format==='haos-material-2'&&data.type==='review'),'format');
+  if(data.format==='haos-material-2'){
+    check(lines.slice(0,a).join('\n').trimEnd().endsWith('\\end{document}')&&
+      !lines.slice(b+1).join('').trim(),'marker-position');
+  }
   return data;
 }
 
@@ -84,12 +88,24 @@ export function decode(file,bytes){
   }else{
     text=execFileSync('pdftotext',['-layout','-','-'],{input:bytes,encoding:'utf8',timeout:12000,maxBuffer:4000000});
   }
+  if(!meta && file.kind==='review')return {historical:text};
   const data=meta??legacy(file,text);
   const [student,lesson,...rest]=data.assignmentId.split('/');
   check(student===file.student && !rest.length && file.kind===data.type,'identity');
-  let path=destination(student,lesson,file.kind);
+
   const attempt=data.attempt??1;
   check(Number.isSafeInteger(attempt) && attempt>0 && attempt<=999,'attempt');
+  const strict=data.format==='haos-material-2';
+  if(strict){
+    check(Object.keys(data).every(k=>['format','type','assignmentId','attempt','subject','input'].includes(k)),'non-public');
+    check(['math','chemistry','physics'].includes(data.subject)&&(!file.chemistry||data.subject==='chemistry'),'subject');
+    check(data.attempt===attempt,'attempt');
+    const suffix=/-attempt-(\d+)$/i.exec(file.stem);
+    check(attempt===1?!suffix:suffix?.[1]===String(attempt),'attempt-name');
+    check(Array.isArray(data.input?.rows)&&data.input.rows.some(r=>r.status!=='UNKNOWN'),'empty-review');
+    if(lesson==='auto')return {automatic:true,subject:data.subject,attempt,sheet:data.input};
+  }
+  let path=destination(student,lesson,file.kind);
   if(file.kind==='checklist'){
     const date=lessonFromStem(file.stem.replace(/^(\d{2}\.\d{2}\.(?:20\d{2}|\d{2}))[-_].*$/,'$1'));
     check(attempt===1 && /^\d{4}-\d{2}-\d{2}/.test(date) && lesson.slice(0,10)===date.slice(0,10),'date');
@@ -112,7 +128,7 @@ export function decode(file,bytes){
     return {path,value,attempt};
   }
   if(attempt>1)path=path.replace('review-input.json','attempts/'+attempt+'.json');
-  return {path,attempt,checklist:destination(student,lesson,'checklist'),sheet:data.input};
+  return {path,attempt,checklist:destination(student,lesson,'checklist'),sheet:data.input,...(strict&&{subject:data.subject})};
 }
 
 export function verifiedReview(sheet,checklist){

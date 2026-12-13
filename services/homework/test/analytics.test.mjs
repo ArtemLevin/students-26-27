@@ -75,3 +75,14 @@ test('recognise math tasks without classifying unrelated formulas',()=>{
   assert.equal(topic('Площадь полной поверхности куба равна 96. Найдите ребро.'),undefined);
   assert.equal(topic('y=3x+1'),undefined);
 });
+
+test('review audit is exclusive and unknown evidence can be supplied on retry',async()=>{
+  const {reviewAudit}=await import('../ui/analytics.mjs');
+  const unknown={status:'UNKNOWN'},absent={status:'NOT_PRESENTED'},correct={status:'CORRECT',solution:'correct'};
+  const data=[{...work,issue:'broken'},{...work,review:false,items:[unknown]},
+    {...work,items:[unknown]},{...work,items:[absent,unknown],history:[[unknown,correct]]},
+    {...work,items:[absent,{status:'UNREADABLE'}]}];
+  const initial={issue:1,noReview:1,partialReview:1,emptyReview:1,fullReview:1,gaps:2};
+  assert.deepEqual(reviewAudit(project(data)),initial);
+  assert.deepEqual(reviewAudit(project(data,true)),{...initial,partialReview:0,fullReview:2,gaps:1});
+});
