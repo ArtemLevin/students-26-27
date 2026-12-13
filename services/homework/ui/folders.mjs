@@ -1,6 +1,6 @@
 import {nextLesson,lessonAction} from './plans.mjs';
 import {subjectName} from './aggregate.mjs';
-import {project,summary,grouped,repeated,activity,activityGroups,competencyGroups} from './analytics.mjs';
+import {project,summary,grouped,repeated,activity,activityGroups,competencyGroups,reviewState,reviewAudit} from './analytics.mjs';
 const token=location.hash.slice(1);
 if(!globalThis.HAOS_SNAPSHOT)history.replaceState(null,'','/');
 const $=id=>document.getElementById(id);
@@ -41,8 +41,9 @@ function line(title,detail,value,action){
   return button;
 }
 let data=[],works=[],limit=20;
+const auditNames={noReview:'Нет JSON ревью',partialReview:'Неполное ревью',emptyReview:'Все статусы неизвестны',fullReview:'Все статусы известны',issue:'Проверить файлы'};
 const filters={known:'Есть сведения',assessed:'Есть разбор',presented:'Предъявлено',improved:'Исправлено',
-  overdue:'Срок прошёл',noReview:'Без ревью',issue:'Проблемы с файлами',...statusNames};
+  overdue:'Срок прошёл',...auditNames,...statusNames};
 const tests={known:i=>i.status!=='UNKNOWN',assessed:i=>!!i.solution,
   presented:i=>!['UNKNOWN','NOT_PRESENTED'].includes(i.status),improved:i=>i.improved,overdue:i=>i.overdue};
 let selectedSkill='',selectedMap=null;
@@ -178,12 +179,21 @@ function indicators(s){
     el('small','Частично верно — '+s.partial+' · неверно — '+s.incorrect),
     row('Верные ответы',ratio(s.answer,s.answers)),el('small','Среди пунктов с известным или явно пропущенным ответом'),
     row('Без сведений о результате',format(s.n-s.known)));
+  const audit=reviewAudit(works);
+  $('reviewHint').textContent='Работ — '+works.length+' · пунктов без статуса внутри ревью — '+format(audit.gaps)+
+    '. Для неполных ревью показаны только пропуски. Отсутствие JSON не говорит о сдаче задания.';
+  $('reviewAudit').replaceChildren();
+  for(const [key,title] of Object.entries(auditNames)){
+    const button=el('button',title);
+    button.append(el('b',format(audit[key])));
+    button.disabled=!audit[key];
+    button.onclick=()=>drill(key);
+    $('reviewAudit').append(button);
+  }
   $('follow').replaceChildren();
   for(const [title,key,n,caption] of [
-    ['Без ревью','noReview',works.filter(w=>!w.review&&!w.issue).length,'чек-листов'],
     ['Не предъявлено','NOT_PRESENTED',s.absent,'отмечено явно'],
     ['Срок прошёл','overdue',s.deadlines?s.overdue:null,s.deadlines?'обязательные пункты для сверки':'нет сроков обязательных пунктов'],
-    ['Проверить файлы','issue',s.issues,'конфликты и ошибки']
   ]){
     const button=el('button',title);
     button.append(el('b',n===null?'—':format(n)),el('small',caption));
@@ -200,7 +210,7 @@ function profiles(){
   const groups=grouped(works,w=>selected?w.subject:w.student);
   for(const g of groups.sort((a,b)=>a.rows[0].display.localeCompare(b.rows[0].display,'ru'))){
     $('roster').append(line(selected?(subjectName(g.id)||'Без предмета'):g.rows[0].display,
-      (selected?'':g.id+' · ')+'Ревью '+ratio(g.reviewed,g.works)+' · предъявлено '+g.presented+' · разобрано '+g.assessed,
+      (selected?'':g.id+' · ')+'Ревью '+ratio(g.reviewed,g.works)+' · неполных — '+reviewAudit(g.rows).partialReview+' · предъявлено '+g.presented+' · разобрано '+g.assessed,
       pct(g.known,g.n),()=>{
         if(!selected)return selectPerson(g.id);
         $('subject').value=g.id||'';clearSearch();render();drill();
@@ -223,20 +233,21 @@ function records(restart=true){
   if(restart)limit=20;
   const q=$('query').value.trim().toLowerCase(),key=$('status').value;
   const list=[];
+  const audit=Object.hasOwn(auditNames,key);
   for(const w of works){
-    if(key==='noReview'&&(w.review||w.issue) || key==='issue'&&!w.issue)continue;
+    if(audit && reviewState(w)!==key)continue;
     const all=[w.name,w.student,w.display,subjectName(w.subject)||''].some(s=>s.toLowerCase().includes(q));
     const items=w.items.filter(i=>(!selectedPlan||selectedPlan.items.has(i)) && (!selectedMap||(selectedMap.student===w.student&&selectedMap.id===i.competency?.id)) &&
       (!selectedSkill||activity(w.subject,i)?.skill===selectedSkill) && (all||[i.statement,i.practiceDate||''].some(s=>s.toLowerCase().includes(q))) &&
-      (!key||key==='issue'||key==='noReview'||(tests[key]?tests[key](i):i.status===key||i.cause===key)));
+      (!key||(audit?key!=='partialReview'||i.status==='UNKNOWN':(tests[key]?tests[key](i):i.status===key||i.cause===key))));
     if(items.length||(!selectedPlan && !selectedMap && !selectedSkill && !w.items.length && all && (!key||key==='issue')))list.push({...w,items});
   }
-  $('scope').textContent=(selectedPlan?selectedPlan.title+' · ':selectedMap?selectedMap.display+' · '+selectedMap.title+' · ':selectedSkill?selectedSkill+' · ':'')+'Работ — '+list.length+' · пунктов — '+format(list.reduce((n,w)=>n+w.items.length,0))+' · поиск и отбор ниже сводки влияют только на список';
+  $('scope').textContent=(audit?auditNames[key]+' · ':'')+(selectedPlan?selectedPlan.title+' · ':selectedMap?selectedMap.display+' · '+selectedMap.title+' · ':selectedSkill?selectedSkill+' · ':'')+'Работ — '+list.length+' · пунктов — '+format(list.reduce((n,w)=>n+w.items.length,0))+' · поиск и отбор ниже сводки влияют только на список';
   $('list').replaceChildren();
   for(const w of list.slice(0,limit)){
     const details=el('details'),head=el('summary');
     head.append(el('b',w.display+' · '+w.name),el('small',subjectName(w.subject)||''),
-      el(w.issue?'aside':'span',w.issue||(w.review?'Сведений — '+ratio(w.items.filter(i=>i.status!=='UNKNOWN').length,w.items.length):'Без ревью')));
+      el(w.issue?'aside':'span',w.issue||(w.review?(key==='partialReview'?'Без статуса — '+w.items.length:'Сведений — '+ratio(w.items.filter(i=>i.status!=='UNKNOWN').length,w.items.length)):'Нет JSON ревью')));
     const ul=el('ul');
     for(const i of w.items){
       const li=el('li');
