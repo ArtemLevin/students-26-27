@@ -243,3 +243,4 @@ Update template: package; branch/PR; base/head/merged SHA; scope and files; test
 | 2026-12-12 | HAOS-03, 04, 08 | Private attachment instructions in both working prompts, checklist binding, complete worksheets, expanded archive preflight. | File-based exchange. Unbound review needs evidence linking. No public student data or production rollout. |
 | 2026-12-12 | HAOS-05 | Read-only local folder dashboard, privacy exclusions and matching tests. | Preliminary only. No student upload, approval or database writes. |
 | 2026-12-13 | HAOS-09–15 | Material marker, main push ingestion, constrained legacy recovery, separate attempts, validation and pilot. | Incomplete legacy evidence remains in Actions summary. |
+| 2026-12-13 | HAOS-05 | Folder analytics, coverage, student profiles, separate answer and solution counts, retry comparison and private offline snapshot. | Historical omissions stay unknown. |
