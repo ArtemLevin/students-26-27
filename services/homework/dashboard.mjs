@@ -23,7 +23,7 @@ export function offlineDemo() {
 // A snapshot is an explicit teacher-only export, never a route on the server.
 // Keep the original synthetic demo isolated from all student inputs.
 export function folderSnapshot(data,date){
-  const script=['aggregate.mjs','analytics.mjs','folders.mjs'].map(file=>
+  const script=['aggregate.mjs','analytics.mjs','plans.mjs','folders.mjs'].map(file=>
     asset(file).replace(/^export /gm,'').replace(/^import .*$/gm,'')).join('\n');
   const payload=JSON.stringify({data,date}).replaceAll('<','\\u003c');
   const policy="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'";
@@ -36,7 +36,7 @@ export async function serve(readData,folders=false) {
   const token=randomBytes(32).toString('hex');
   const files=new Map([['/',[folders?'folders.html':'index.html','text/html']],['/style.css',['style.css','text/css']],
     ['/dashboard.mjs',['dashboard.mjs','text/javascript']],['/aggregate.mjs',['aggregate.mjs','text/javascript']]]);
-  if(folders) for(const name of ['folders.mjs','analytics.mjs'])
+  if(folders) for(const name of ['folders.mjs','analytics.mjs','plans.mjs'])
     files.set('/'+name,[name,'text/javascript']);
   const server=createServer((req,res)=>{
     const host='127.0.0.1:'+server.address().port;

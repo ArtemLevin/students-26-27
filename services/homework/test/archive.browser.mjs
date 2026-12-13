@@ -22,6 +22,14 @@ try{
     await page.goto(pathToFileURL(file).href);
     assert.equal(await page.locator('#cards article').count(),4);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+width);
+    await page.locator('#planKind').selectOption('repeat');
+    await page.locator('#suggestions button').first().click();
+    assert.ok(await page.locator('summary').count()>=2);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'plan overflow '+width);
+    await page.locator('#clear').click();
+    await page.locator('#planKind').selectOption('fixed');
+    await page.locator('#reset').click();
+    assert.equal(await page.locator('#planKind').inputValue(),'');
     await page.locator('#topic').selectOption({index:1});
     await page.locator('#skills button').first().click();
     assert.ok(await page.locator('summary').count());
