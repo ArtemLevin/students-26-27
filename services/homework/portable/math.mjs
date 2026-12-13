@@ -1,3 +1,4 @@
+import {plots} from './plots.mjs';
 import katex from 'katex';
 
 // Never insert raw worksheet markup. Only KaTeX constructs MathML nodes.
@@ -31,13 +32,19 @@ function table(parent,body){
   for(const line of body.replace(/\\(?:toprule|midrule|bottomrule|hline)\b/g,'').split('\\\\')){
     if(!line.trim())continue;
     const row=grid.insertRow();
-    for(const cell of line.split('&'))inline(row.insertCell(),cell.trim());
+    for(const cell of line.split('&'))inline(row.insertCell(),cell.trim().replace(/(\d)\\,(?=\d)/g,'$1 ').replace(/(\d)--(?=\d)/g,'$1–'));
   }
   parent.append(grid);
 }
 export function statement(source){
   const p=document.createElement('div');
   p.className='statement';
+  const graph=source.match(/\\begin\{center\}\s*\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}\s*\\end\{center\}\s*$/);
+  let visual;
+  if(graph){
+    try{visual=plots(graph[0]);}catch{visual=document.createTextNode('Рисунок см. в исходном чек-листе.');}
+    source=source.slice(0,graph.index).trimEnd();
+  }
   const text=source.replace(/^\\task\{\d+\}\{(.*)\}\s*$/m,'$1')
     .replace(/\\(?:begin|end)\{center\}/g,'').replace(/\\(?:textbf|emph)\{([^{}]*)\}/g,'$1')
     .replace(/\\hist\{([^{}]+)\}\{[^{}]*\}\{([^{}]+)\}\{([^{}]+)\}/g,(raw,bars,ticks,label)=>{
@@ -52,5 +59,6 @@ export function statement(source){
     start=m.index+m[0].length;
   }
   inline(p,text.slice(start));
+  if(visual)p.append(visual);
   return p;
 }

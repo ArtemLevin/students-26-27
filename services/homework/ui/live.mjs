@@ -1,3 +1,4 @@
+import {listedChecklist} from './enumerated.mjs';
 import {identify,signature as taskKey} from './identity.mjs';
 // The private dashboard uses immutable blob IDs from one tree. No GitHub token,
 // executable repository code or aggregate teacher report is sent to GitHub.
@@ -149,6 +150,12 @@ export async function audit(tree,old,versions,read,{describe,sourceDate,parseMar
     const text=await read(f.sha);
     let meta;
     try{meta=parseMarker(text);}catch{row.state='invalid';continue;}
+    if(!meta&&f.kind==='checklist'){
+      try{
+        const input=listedChecklist(text);
+        if(input)meta={type:'checklist',assignmentId:f.student+'/'+f.date,input};
+      }catch{row.state='invalid';continue;}
+    }
     if(!meta){
       // A file name alone does not establish a match for legacy documents.
       row.state=f.kind==='review'?'unbound':'pending';
