@@ -1,0 +1,54 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {update} from '../ui/live.mjs';
+import {match} from '../folders.mjs';
+import {sourceDate} from '../operations.mjs';
+import {describe,parseMarker,marker} from '../materials.mjs';
+import {summary,project} from '../ui/analytics.mjs';
+const task={stream:'exercise',number:1,part:0,statement:'2+3'};
+const checklist={plan:{mode:'A',subject:'math',days:[{exercises:1,formulas:0,parts:[]}]},blocks:[{tasks:[task]}]};
+const sheet=correct=>({format:'haos-unbound-1',rows:[{...task,status:correct?'CORRECT':'INCORRECT',
+  solutionVerdict:correct?'correct':'incorrect',answerVerdict:correct?'correct':'incorrect'}]});
+const files={'checklist-input':checklist,'review-input':sheet(false),'attempts/2':sheet(true)};
+const root='students/demo/homework/2026-12-13/';
+const tree=n=>({truncated:false,tree:Object.keys(files).slice(0,n).map(sha=>({sha,path:root+sha+'.json',type:'blob'}))});
+const read=async key=>JSON.stringify(files[key]);
+const start={works:[],versions:{},materials:[]};
+test('live snapshots advance from assigned to reviewed to retry without double counting',async()=>{
+  const a=await update(start,match,read,tree(1));
+  assert.equal(summary(a.works).reviewed,0);
+  const b=await update(a,match,read,tree(2));
+  assert.equal(summary(b.works).incorrect,1);
+  const c=await update(b,match,read,tree(3));
+  assert.equal(summary(project(c.works,true)).correct,1);
+  assert.equal(summary(project(c.works)).incorrect,1);
+  assert.equal(summary(project(c.works)).n,1);
+  const fail=()=>{throw Error('offline');};
+  assert.deepEqual(await update(c,match,fail,tree(3)),c);
+  await assert.rejects(update(b,match,fail,tree(3)));
+  await assert.rejects(update(b,match,read,{...tree(2),truncated:true}));
+  assert.equal(summary(b.works).incorrect,1);
+});
+test('source gets linked only when the corresponding JSON arrives',async()=>{
+  const src='\\end{document}\n'+marker({format:'haos-material-2',type:'review',assignmentId:'demo/2026-12-13',input:sheet(false)});
+  const load=(old,n)=>update(old,match,key=>key==='tex'?src:read(key),
+    {truncated:false,tree:[...tree(n).tree,{path:'students/demo/review_docs/16.12.26.tex',type:'blob',sha:'tex'}]},
+    {describe,parseMarker,sourceDate,now:Date.parse('2026-12-16')});
+  const first=await load(start,1);
+  assert.equal(first.materials[0].state,'pending');
+  assert.equal((await load(first,2)).materials[0].state,'linked');
+});
+test('mismatched assignment is never scored',async()=>{
+  const d=await update(start,match,key=>key==='review-input'?JSON.stringify(sheet(true)).replace('2+3','3+2'):read(key),tree(2));
+  assert.ok(d.works[0].issue);
+  assert.equal(summary(d.works).assessed,0);
+});
+test('a review leaves an unchanged legacy checklist verified and excludes future documents',async()=>{
+  const first=await update(start,match,read,tree(1));
+  first.materials=[{student:'demo',path:'demo/tex_docs/13.12.26.tex',sha:'tex',kind:'checklist',state:'linked',lesson:'2026-12-13'}];
+  const next=tree(2);
+  for(const date of ['13.12.26','21.08.36'])next.tree.push({path:'students/demo/tex_docs/'+date+'.tex',type:'blob',sha:'tex'});
+  const data=await update(first,match,read,next,{describe,parseMarker,sourceDate,now:Date.parse('2026-12-16')});
+  assert.deepEqual(data.materials,first.materials);
+  assert.equal(summary(data.works).reviewed,1);
+});
