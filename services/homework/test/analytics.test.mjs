@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {project,summary,grouped,repeated,activity,activityGroups} from '../ui/analytics.mjs';
+import {project,summary,grouped,repeated,activity,activityGroups,competencyGroups} from '../ui/analytics.mjs';
 import {folderSnapshot} from '../dashboard.mjs';
 const work={name:'2026-10-10',subject:'math',student:'one',review:true,items:[
   {status:'CORRECT_ANSWER_WRONG_REASONING',answer:'correct',solution:'partial'},
@@ -57,4 +57,21 @@ test('skills count prompt coverage separately from evidence and respect retries'
   assert.equal(activity('math',{...item,stream:'formula'}),null);
   assert.equal(activity('math',{...item,statement:'x+1'}),null);
   assert.equal(activity('math',{...item,statement:'Найдите вероятность события.'}).topic,'Вероятность');
+});
+
+test('catalog codes are scoped by learner, retries never double-count a task',()=>{
+  const competency={id:'shared',title:'Тема'};
+  const a={...work,items:work.items.map(i=>({...i,competency})),
+    history:[[{status:'CORRECT',solution:'correct'},...work.items.slice(1)]]};
+  const groups=competencyGroups(project([a,{...a,student:'other'}],true));
+  assert.equal(groups.length,2);
+  for(const g of groups)assert.deepEqual([g.assessed,g.n,g.correct,g.lessons.size],[1,4,1,1]);
+});
+test('recognise math tasks without classifying unrelated formulas',()=>{
+  const topic=statement=>activity('math',{stream:'exercise',statement})?.topic;
+  assert.equal(topic(String.raw`$\sqrt{x+5}=4$`),'Уравнения');
+  assert.equal(topic(String.raw`$3x\le 1$`),'Неравенства');
+  assert.equal(topic('Вычислите: 2+3*4'),'Вычисления');
+  assert.equal(topic('Площадь полной поверхности куба равна 96. Найдите ребро.'),undefined);
+  assert.equal(topic('y=3x+1'),undefined);
 });

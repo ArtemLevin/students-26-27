@@ -60,9 +60,15 @@ try {
     await page.locator('summary').click();
     assert.equal(await page.locator('li p').textContent(),'<img src=x>');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    source[0].items[0].competency={id:'a1',title:'Проверка карты'};
     source[0].items[0].status='UNREADABLE';
     await page.locator('#refresh').click();
     await page.getByText('Неразборчиво',{exact:true}).waitFor({state:'attached'});
+    await page.locator('#links button').click();
+    assert.match(await page.locator('#scope').textContent(),/Проверка карты/);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.locator('#clear').click();
+    assert.doesNotMatch(await page.locator('#scope').textContent(),/Проверка карты/);
     await page.close();
   } finally {server.close();}
 } finally {

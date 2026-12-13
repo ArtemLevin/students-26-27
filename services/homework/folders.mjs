@@ -1,3 +1,4 @@
+import {lessonIndex} from './heatmap.mjs';
 import {canonicalCode} from '../../shared/homework/taxonomy.mjs';
 import {lstatSync,readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
@@ -132,6 +133,7 @@ export function readFolders(root){
         if(profile.studentId===student.name && typeof profile.studentName==='string' && profile.studentName.trim())
           display=profile.studentName.trim();
       }catch{/* Standalone archives can lack the optional student profile. */}
+      const linkLesson=lessonIndex(join(root,student.name),student.name,read);
       for(const folder of readdirSync(home,{withFileTypes:true})){
         if(!folder.isDirectory() && !folder.name.endsWith('.json')) continue;
         const work={student:student.name,display,name:folder.name,items:[]};
@@ -141,6 +143,7 @@ export function readFolders(root){
           const path=join(home,folder.name);
           check(readdirSync(path).filter(x=>/^checklist-input.*\.json$/i.test(x)).length===1);
           const id=inspect(path,work);
+          linkLesson?.(work);
           if(id && seen.has(id)){
             for(const w of [work,seen.get(id)]) Object.assign(w,{issue:'Повтор идентификатора чек-листа',items:[],review:false});
           }else if(id) seen.set(id,work);
