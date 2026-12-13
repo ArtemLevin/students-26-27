@@ -1,3 +1,4 @@
+import {listedChecklist} from './ui/enumerated.mjs';
 // Inputs are inert. Never compile submitted TeX or treat its contents as a path.
 import {execFileSync} from 'node:child_process';
 import {isDeepStrictEqual} from 'node:util';
@@ -107,12 +108,24 @@ function legacy(file,text){
 
 export function decode(file,bytes){
   check(bytes.length>0 && bytes.length<=25000000,'size');
-  let text,meta;
+  let text,meta,listed;
   if(file.ext==='tex'){
     const raw=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
     meta=parseMarker(raw);
     text=raw.replace(/(?<!\\)%.*/g,'').split('\\begin{document}')[1]?.split('\\end{document}')[0];
     check(text,'tex');
+    if(file.kind==='checklist'){
+      // A marked document outside this layout still follows the generic verifier.
+      try{listed=listedChecklist(raw);}catch(e){if(!meta)throw e;}
+      const input=listed;
+      if(input){
+        check(!file.chemistry||input.plan.subject==='chemistry','subject');
+        if(meta){
+          check(meta.type==='checklist'&&isDeepStrictEqual(meta.input,input),'statement');
+        }else return {path:destination(file.student,lessonFromStem(file.stem),'checklist'),
+          value:publicChecklist(input),attempt:1};
+      }
+    }
   }else{
     text=execFileSync('pdftotext',['-layout','-','-'],{input:bytes,encoding:'utf8',timeout:12000,maxBuffer:4000000});
   }
@@ -139,7 +152,7 @@ export function decode(file,bytes){
     check(attempt===1 && /^\d{4}-\d{2}-\d{2}/.test(date) && lesson.slice(0,10)===date.slice(0,10),'date');
     const value=publicChecklist(data.input);
     check(!file.chemistry||value.plan.subject==='chemistry','subject');
-    if(meta){
+    if(meta&&!listed){
       check(isDeepStrictEqual(meta.input,value),'non-public');
       const training=text.split(/тренировочный блок/iu).slice(1).join(' ').split(/^\s*\\[a-z]+\*?\{[^\n]{0,40}ответы/imu)[0];
       const body=normalized(training);
