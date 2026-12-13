@@ -1,5 +1,109 @@
 export const LESSONS=[
 {
+  "date": "2026-12-13",
+  "ktpRefs": [
+    "ktp-003",
+    "ktp-020"
+  ],
+  "href": "13.12.26.html",
+  "title": "Задачи прикладного характера. Отбор корней",
+  "navTitle": "Задачи прикладного характера. Отбор корней",
+  "navSubtitle": "Изменение уровня воды в колодце, длительность полёта на заданной высоте, истечение воды из цилиндрического бака, дробные коэффициенты и физический отбор корней.",
+  "summary": "Изменение уровня воды в колодце, длительность полёта на заданной высоте, истечение воды из цилиндрического бака, дробные коэффициенты и физический отбор корней.",
+  "topics": [
+    "прикладные формулы и извлечение данных",
+    "разность квадратов и общий множитель",
+    "квадратные уравнения с дробными коэффициентами",
+    "два момента и продолжительность процесса",
+    "квадратные неравенства и границы промежутка",
+    "доля объёма цилиндрического бака",
+    "физический отбор корней после опорожнения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "expr_03",
+      "evidenceAnchor": "well",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "expr_05",
+      "evidenceAnchor": "well",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calc_05",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calc_03",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calc_11",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_18",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "ball",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_20",
+      "evidenceAnchor": "tank",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ineq_02",
+      "evidenceAnchor": "ball",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ineq_03",
+      "evidenceAnchor": "ball",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "func_09",
+      "evidenceAnchor": "ball",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "text_15",
+      "evidenceAnchor": "well",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "text_12",
+      "evidenceAnchor": "tank",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_17",
+      "evidenceAnchor": "tank",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_21",
+      "evidenceAnchor": "tank",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "13.12.26.html",
+    "pdf": "../pdf_docs/13.12.26.pdf",
+    "tex": "../tex_docs/13.12.26.tex",
+    "lab": "13.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-11",
   "ktpRefs": [
     "ktp-003",
