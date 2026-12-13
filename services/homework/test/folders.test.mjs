@@ -80,3 +80,34 @@ test('later attempts remain visible without changing the first result',t=>{
   assert.equal(work.history[0][0].status,'INCORRECT');
   assert.equal(work.items.length,2);
 });
+
+test('lesson outcomes require the same student, date and one matching skill',t=>{
+  const {root,read,save,input}=setup(t);
+  const data=join(root,'sample','site','data');
+  mkdirSync(join(data,'lessons'),{recursive:true});
+  input.blocks[0].tasks[0].statement='Решите неравенство x > 2';
+  save(input,'checklist-input.json');
+  const item={id:'n',title:'Неравенства: решение'};
+  const catalog={studentId:'sample',version:1,groups:[{items:[item,{...item,id:'m'}]}]};
+  const lesson={studentId:'sample',version:1,date:'2026-01-01',outcomes:[
+    {competencyId:'n',relation:'practiced',masteryClaim:'private'}]};
+  const write=()=>{
+    writeFileSync(join(data,'competency-catalog.json'),JSON.stringify(catalog));
+    writeFileSync(join(data,'lessons','2026-01-01.lesson.json'),JSON.stringify(lesson));
+    return read().items[0];
+  };
+  assert.deepEqual(write().competency,item);
+  assert.equal(write().status,'UNKNOWN');
+  assert.ok(!JSON.stringify(read()).includes('private'));
+  catalog.studentId='other';
+  assert.equal(write().competency,undefined);
+  catalog.studentId='sample';
+  lesson.date='2026-01-02';
+  assert.equal(write().competency,undefined);
+  lesson.date='2026-01-01';
+  lesson.studentId='other';
+  assert.equal(write().competency,undefined);
+  lesson.studentId='sample';
+  lesson.outcomes.push({competencyId:'m',relation:'touched'});
+  assert.equal(write().competency,undefined);
+});

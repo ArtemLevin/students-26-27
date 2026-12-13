@@ -1,5 +1,5 @@
 import {subjectName} from './aggregate.mjs';
-import {project,summary,grouped,repeated,activity,activityGroups} from './analytics.mjs';
+import {project,summary,grouped,repeated,activity,activityGroups,competencyGroups} from './analytics.mjs';
 const token=location.hash.slice(1);
 if(!globalThis.HAOS_SNAPSHOT)history.replaceState(null,'','/');
 const $=id=>document.getElementById(id);
@@ -44,7 +44,20 @@ const filters={known:'Есть сведения',assessed:'Есть разбор
   overdue:'Срок прошёл',noReview:'Без ревью',issue:'Проблемы с файлами',...statusNames};
 const tests={known:i=>i.status!=='UNKNOWN',assessed:i=>!!i.solution,
   presented:i=>!['UNKNOWN','NOT_PRESENTED'].includes(i.status),improved:i=>i.improved,overdue:i=>i.overdue};
-let selectedSkill='';
+let selectedSkill='',selectedMap=null;
+function heatmap(){
+  const groups=competencyGroups(works);
+  $('heatmap').hidden=!works.some(w=>w.subject==='math');
+  $('links').replaceChildren();
+  const linked=groups.reduce((n,g)=>n+g.n,0);
+  $('mapCount').textContent=linked?'Связано задач — '+format(linked)+' · учеников — '+new Set(groups.map(g=>g.student)).size+
+    ' · с оценкой решения — '+groups.reduce((n,g)=>n+g.assessed,0):'Нет однозначных совпадений с картами занятий в выбранных работах.';
+  for(const g of groups){
+    const detail=g.id+' · работ — '+g.lessons.size+(g.assessed?
+      ' · верно — '+g.correct+' · частично — '+g.partial+' · неверно — '+g.incorrect:' · нет оценки решения');
+    $('links').append(line(g.display+' · '+g.title,detail,'Разобрано '+ratio(g.assessed,g.n),()=>drill('','', '',g)));
+  }
+}
 function activities(){
   const {total,labeled,groups}=activityGroups(works);
   $('activities').hidden=!total;
@@ -62,11 +75,12 @@ function activities(){
 }
 $('topic').onchange=()=>{clearSearch();activities();records();};
 function clearSearch(){
-  selectedSkill='';
+  selectedSkill='';selectedMap=null;
   $('query').value=$('status').value='';
   limit=20;
 }
-function drill(status='',query='',skill=''){
+function drill(status='',query='',skill='',map=null){
+  selectedMap=map;
   selectedSkill=skill;
   $('query').value=query;
   $('status').value=status;
@@ -187,11 +201,12 @@ function records(restart=true){
   for(const w of works){
     if(key==='noReview'&&(w.review||w.issue) || key==='issue'&&!w.issue)continue;
     const all=[w.name,w.student,w.display,subjectName(w.subject)||''].some(s=>s.toLowerCase().includes(q));
-    const items=w.items.filter(i=>(!selectedSkill||activity(w.subject,i)?.skill===selectedSkill) && (all||[i.statement,i.practiceDate||''].some(s=>s.toLowerCase().includes(q))) &&
+    const items=w.items.filter(i=>(!selectedMap||(selectedMap.student===w.student&&selectedMap.id===i.competency?.id)) &&
+      (!selectedSkill||activity(w.subject,i)?.skill===selectedSkill) && (all||[i.statement,i.practiceDate||''].some(s=>s.toLowerCase().includes(q))) &&
       (!key||key==='issue'||key==='noReview'||(tests[key]?tests[key](i):i.status===key||i.cause===key)));
-    if(items.length||(!selectedSkill && !w.items.length && all && (!key||key==='issue')))list.push({...w,items});
+    if(items.length||(!selectedMap && !selectedSkill && !w.items.length && all && (!key||key==='issue')))list.push({...w,items});
   }
-  $('scope').textContent=(selectedSkill?selectedSkill+' · ':'')+'Работ — '+list.length+' · пунктов — '+format(list.reduce((n,w)=>n+w.items.length,0))+' · поиск и отбор ниже сводки влияют только на список';
+  $('scope').textContent=(selectedMap?selectedMap.display+' · '+selectedMap.title+' · ':selectedSkill?selectedSkill+' · ':'')+'Работ — '+list.length+' · пунктов — '+format(list.reduce((n,w)=>n+w.items.length,0))+' · поиск и отбор ниже сводки влияют только на список';
   $('list').replaceChildren();
   for(const w of list.slice(0,limit)){
     const details=el('details'),head=el('summary');
@@ -201,6 +216,7 @@ function records(restart=true){
     for(const i of w.items){
       const li=el('li');
       li.append(el('small',[(i.practiceDate||''),i.stream==='exercise'?'Задача':'Формула',i.number+(i.part?'.'+i.part:''),i.dueAt?'· срок '+i.dueAt:''].join(' ')),el('p',i.statement));
+      if(i.competency)li.append(el('small','Heatmap · возможная связь · '+i.competency.title+' · '+i.competency.id));
       for(const [k,r] of i.attempts.entries()){
         const verdict=(i.attempts.length>1?'Попытка '+(k+1)+' · ':'')+statusNames[r.status]+(r.answer?' · ответ '+answers[r.answer]:'')+
           (r.cause?' · '+(causes[r.cause]||r.cause):'');
@@ -221,7 +237,7 @@ function render(){
   $('info').textContent=works.length?(current?student+' · ':'Папок учеников — '+new Set(works.map(w=>w.student)).size+' · ')+
     'по датам занятий '+works.at(-1).date+' — '+works[0].date:
     data.length?'Нет подходящих работ.':'Нет данных в папках учеников.';
-  indicators(summary(works));trend();profiles();activities();records();
+  indicators(summary(works));trend();profiles();activities();heatmap();records();
 }
 function populate(){
   const names=new Map(data.map(w=>[w.student,w.display||w.student]));
