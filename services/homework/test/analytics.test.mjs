@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {project,summary,grouped,repeated} from '../ui/analytics.mjs';
+import {project,summary,grouped,repeated,activity,activityGroups} from '../ui/analytics.mjs';
 import {folderSnapshot} from '../dashboard.mjs';
 const work={name:'2026-10-10',subject:'math',student:'one',review:true,items:[
   {status:'CORRECT_ANSWER_WRONG_REASONING',answer:'correct',solution:'partial'},
@@ -42,4 +42,19 @@ test('snapshot encodes hostile HTML as data and contains no external scripts',()
   assert.ok(!html.includes('src="folders.mjs"'));
   assert.equal(html.split('</script>').length,2);
   new Function(html.split('<script>')[1].split('</script>')[0]);
+});
+test('skills count prompt coverage separately from evidence and respect retries',()=>{
+  const item={stream:'exercise',statement:'Раскройте скобки и упростите: 2(x+1)'};
+  const source=[{...work,items:work.items.map(i=>({...item,...i})),
+    history:[[{status:'CORRECT',solution:'correct'},...work.items.slice(1)]]}];
+  const {labeled,total,groups}=activityGroups(project(source));
+  assert.deepEqual([labeled,total,groups.length],[4,4,1]);
+  const [g]=groups;
+  assert.equal(g.skill,'Раскрывать скобки');
+  assert.deepEqual([g.assessed,g.partial,g.incorrect,g.lessons.size],[1,1,0,1]);
+  assert.equal(activityGroups(project(source,true)).groups[0].partial,0);
+  assert.equal(activity('physics',item),null);
+  assert.equal(activity('math',{...item,stream:'formula'}),null);
+  assert.equal(activity('math',{...item,statement:'x+1'}),null);
+  assert.equal(activity('math',{...item,statement:'Найдите вероятность события.'}).topic,'Вероятность');
 });
