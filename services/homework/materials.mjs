@@ -41,6 +41,28 @@ function lessonFromStem(stem){
   return d?'20'+d[3].slice(-2)+'-'+d[2]+'-'+d[1]:stem;
 }
 
+// Some single-day checklists use a numbered macro, then continue the prompt
+// below it with data, tables or a histogram. Retain the whole prompt verbatim.
+function numberedTasks(training){
+  check(!/\\(?:item|section|subsection|input|include|href|url|footnote|label|newcommand)\b|(?:решение|ответы)\s*[:}]/iu.test(training),'layout');
+  const chunks=training.split(/^\s*\\task\{(\d+)\}(?=\{)/gm);
+  check(chunks.length===21 && (training.match(/\\task\b/g)??[]).length===10,'count');
+  const rows=[];
+  for(let n=1;n<=10;n++){
+    check(chunks[2*n-1]===String(n),'order');
+    const body=chunks[2*n].replace(/(?:\s*\\clearpage|\s*\\topic\{Тренировочный блок \(продолжение\)\}|\s*\\key\{[^{}\n]+\})+\s*$/u,'').trim();
+    check(/^\{[^\n]+\}(?:\s|$)/u.test(body)&&!/\\(?:topic|key|clearpage)\b/.test(body),'layout');
+    let depth=0;
+    for(const c of body.replace(/\\[{}]/g,'')){
+      if(c==='{')depth++;
+      if(c==='}')check(--depth>=0,'layout');
+    }
+    check(depth===0,'layout');
+    rows.push('\\task{'+n+'}'+body);
+  }
+  return rows;
+}
+
 // Legacy mode accepts only a clearly bounded, single-stream practice section.
 // PDF text is restricted to simple one-line prose, never reconstructed formulas.
 function legacy(file,text){
@@ -57,7 +79,13 @@ function legacy(file,text){
   check(!/путь\s*[БВBC]|\d\d\.\d\d\.20\d\d|\\(?:daytitle|setcounter|includegraphics|begin\{tikzpicture)|самопроверка\s*[:}]/iu.test(training),'layout');
   const count=training.match(/(\d+)\s+(?:задани|задач|упражн)/iu);
   let rows;
-  if(file.ext==='tex'){
+  const numbered=file.ext==='tex' && /\\task\{\d+\}/.test(training);
+  if(numbered){
+    check(text.includes('\\topic{Тренировочный блок}')&&text.includes('\\topic{Ответы}'),'layout');
+    check(!/ответы|комментарий преподавателя|примечание|разбор решения|домашний адрес/iu.test(training),'layout');
+    check(!/\d\d\.\d\d\.\d\d|\\(?:chapter|day)\b|формул(?:ы|а) по памяти/iu.test(training),'layout');
+    rows=numberedTasks(training);
+  }else if(file.ext==='tex'){
     rows=exercises(training);
     check(rows.length===Array.from(training.matchAll(/\\item\b/g)).length,'list');
   }else{
@@ -73,7 +101,7 @@ function legacy(file,text){
   check(rows.length>0 && (count?rows.length===+count[1]:rows.length===10),'count');
   const tasks=rows.map((statement,i)=>({stream:'exercise',number:i+1,part:0,statement,obligation:null}));
   return {format:envelope,type:'checklist',assignmentId:file.student+'/'+lessonFromStem(file.stem),
-    input:{hasFigures:false,plan:{version:1,subject:subjects[names[0]],mode:'A',
+    input:{hasFigures:numbered&&/\\hist\b/.test(training),plan:{version:1,subject:subjects[names[0]],mode:'A',
       days:[{exercises:tasks.length,formulas:0,parts:[]}]},blocks:[{tasks}]}};
 }
 
