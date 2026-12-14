@@ -5,6 +5,72 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-14",
+  "ktpRefs": [],
+  "href": "14.12.26.html",
+  "title": "Графики функций и задачи с параметром",
+  "navTitle": "Графики функций и задачи с параметром",
+  "navSubtitle": "Прямая, парабола, ОДЗ и выколотые точки; пересечения с горизонтальной прямой и прямой через начало координат. 10 задач Пути А.",
+  "summary": "Прямая, парабола, ОДЗ и выколотые точки; пересечения с горизонтальной прямой и прямой через начало координат. 10 задач Пути А.",
+  "topics": [
+    "Линейная функция и коэффициенты",
+    "Построение параболы",
+    "ОДЗ и выколотые точки",
+    "Горизонтальная прямая с параметром",
+    "Прямая через начало координат",
+    "Подсчёт допустимых корней",
+    "10 задач Пути А"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_11_1_1",
+      "evidenceAnchor": "linear",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_11_2_1",
+      "evidenceAnchor": "parabola",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_22_1_1",
+      "evidenceAnchor": "parabola",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_22_1_2",
+      "evidenceAnchor": "domain",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_22_1_3",
+      "evidenceAnchor": "domain",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_22_1_4",
+      "evidenceAnchor": "parabola",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_22_1_5",
+      "evidenceAnchor": "slope",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "domain",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "14.12.26.html",
+    "pdf": "../pdf_docs/14.12.26.pdf",
+    "tex": "../tex_docs/14.12.26.tex",
+    "lab": "14.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-07",
   "ktpRefs": [],
   "href": "07.12.26.html",
