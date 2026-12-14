@@ -64,4 +64,24 @@ try{
     await page.close();
     console.log('Archive passed at width '+width);
   }
+  // The operator sees file problems separately from missing review evidence.
+  const day='2026-12-13';
+  const works=[{student:'demo',display:'Демо',subject:'math',name:day,
+    items:[{statement:'2+3',stream:'exercise',number:1,part:0,status:'UNKNOWN'}]}];
+  const materials=[{student:'demo',date:day,path:'demo/review_docs/13.12.26.tex',kind:'review',state:'unbound'}];
+  writeFileSync(file,folderSnapshot({works,materials},'test'));
+  const page=await browser.newPage({offline:true,viewport:{width:320,height:900}});
+  page.setDefaultTimeout(5000);
+  await page.goto(pathToFileURL(file).href);
+  assert.equal(await page.locator('#sourceProblems a').count(),1);
+  assert.match(await page.locator('#sourceProblems a').getAttribute('href'),/students\/demo\/review_docs\/13.12.26.tex$/);
+  assert.equal(await page.locator('#queueSize').innerText(),'1');
+  await page.locator('#list summary').click();
+  await page.selectOption('.observation select','received');
+  assert.match(await page.locator('#queue').innerText(),/ожидает проверки/);
+  assert.equal(await page.locator('#list em').innerText(),'Нет сведений');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.selectOption('#windowMode','archive');
+  assert.ok(await page.locator('#control').isHidden());
+  await page.close();
 }finally{await browser.close();rmSync(dir,{recursive:true,force:true});}

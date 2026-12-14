@@ -6,7 +6,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {describe,decode,verifiedReview} from './materials.mjs';
 import {resolveReview,sources} from './review-links.mjs';
 import {readFolders} from './folders.mjs';
-import {operationsStart} from './ui/analytics.mjs';
+import {operationalDay} from './ui/analytics.mjs';
 
 export function sourceDate(stem){
   const local=/(?:^|[^0-9])(\d\d)\.(\d\d)\.(20\d\d|\d\d)(?!\d)/.exec(stem);
@@ -37,7 +37,7 @@ function collect(root,student){
       if(!entry.isFile())continue;
       const f=describe('students/'+rel);
       const day=f&&sourceDate(f.stem);
-      if(day&&day>=operationsStart)files.push({...f,day,rel});
+      if(day&&operationalDay(day))files.push({...f,day,rel});
     }
   }
   for(const base of [student,student+'/chemistry']){
@@ -63,9 +63,16 @@ function inspect(root,file,entries,links){
   const checklist=data.checklist&&json(root,data.checklist);
   if(data.checklist&&!checklist)return {state:'missing-checklist',lesson};
   if(data.subject&&data.subject!==checklist.plan.subject)return {state:'conflict',lesson};
+  if(data.checklist&&Array.isArray(data.sheet?.rows)&&
+     data.sheet.rows.length!==checklist.blocks.reduce((n,b)=>n+b.tasks.length,0))
+    return {state:'count',lesson,attempt:data.attempt};
+  if(!data.checklist&&target){
+    const size=x=>x.blocks.reduce((n,b)=>n+b.tasks.length,0);
+    if(size(target)!==size(data.value))return {state:'count',lesson};
+  }
   const value=data.checklist?verifiedReview(data.sheet,checklist):data.value;
   return {state:!target?'pending':isDeepStrictEqual(target,value)?'linked':'conflict',lesson,
-    ...(auto&&{auto:true}),subject:(checklist??value).plan.subject};
+    ...(file.kind==='review'&&{attempt:data.attempt}),...(auto&&{auto:true}),subject:(checklist??value).plan.subject};
 }
 export function operations(root){
   const works=readFolders(root),materials=[];
@@ -91,7 +98,7 @@ export function operations(root){
       for(const file of files){
         let result;
         try{result=inspect(root,file,entries,links);}
-        catch(e){result={state:['missing-checklist','ambiguous-checklist'].includes(e.message)?e.message:'invalid'};}
+        catch(e){result={state:['missing-checklist','ambiguous-checklist','count'].includes(e.message)?e.message:'invalid'};}
         materials.push({student,date:file.day,kind:file.kind,path:file.rel,...result,
           subject:result.subject??own.find(w=>w.name===result.lesson)?.subject});
       }

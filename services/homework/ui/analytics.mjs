@@ -204,3 +204,53 @@ export function concerns(works){
   }
   return rows.sort((a,b)=>a.rank-b.rank||b.w.name.localeCompare(a.w.name));
 }
+
+// A file is evidence of a source, not a verdict about the student. TeX/PDF
+// pairs have already been merged by the importers before this stage.
+export function operationalDay(date,now=Date.now()){
+  return date>=operationsStart&&date<=new Date(now+10800000).toISOString().slice(0,10);
+}
+export function sourceControl(materials,now=Date.now()){
+  const counts=()=>({total:0,linked:0,manual:0,registered:0});
+  const totals={review:counts(),checklist:counts()};
+  const targets=new Map(),paths=new Set(),rows=[];
+  for(const file of materials){
+    if(paths.has(file.path)||(file.date&&!operationalDay(file.date,now)))continue;
+    paths.add(file.path);
+    const bucket=Object.hasOwn(totals,file.kind)&&totals[file.kind];
+    const verified=file.state==='linked'||file.state==='manual';
+    if(bucket){
+      bucket.total++;
+      if(verified){bucket[file.state]++;bucket.registered++;}
+    }
+    const row={file,duplicate:false,problem:!verified};
+    rows.push(row);
+    // A legacy locator may refer to a fragment. Do not equate it with a
+    // complete structured attempt or deduce a target from the date alone.
+    if(!bucket||!file.lesson||file.state==='manual')continue;
+    const target=JSON.stringify([file.student,file.kind,file.lesson,file.attempt??1]);
+    const prior=targets.get(target);
+    if(prior)prior.duplicate=prior.problem=row.duplicate=row.problem=true;
+    targets.set(target,row);
+  }
+  return {...totals,rows,problems:rows.filter(r=>r.problem).length};
+}
+
+export function evidenceLabel(work,note){
+  if(work.issue)return 'Ошибка регистрации';
+  if(!work.review){
+    if(note==='received')return 'Получено · ожидает проверки';
+    if(note==='absent')return 'Не выполнено · подтверждено преподавателем';
+    return 'Задание выдано · сведений о сдаче нет';
+  }
+  const {assessed,partial,incorrect,n}=summary([work]);
+  const progress=!assessed?'Нет проверенных решений':assessed<n?'Проверено частично':'Проверено полностью';
+  return progress+(partial||incorrect?' · есть ошибки':'');
+}
+
+// Compare immutable input IDs only. A commit to the dashboard or an unrelated
+// website must not mark the offline copy stale.
+export function inputIdentity(snapshot){
+  return JSON.stringify([Object.entries(snapshot.versions).sort(),
+    snapshot.materials.map(f=>[f.path,f.sha]).sort()]);
+}
