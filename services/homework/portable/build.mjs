@@ -1,3 +1,4 @@
+import {unchanged} from './snapshot.mjs';
 // Bundle the same live dashboard for file://. Read only the committed, public
 // repository data. Never copy a teacher's database or untracked drafts.
 import {execFileSync} from 'node:child_process';
@@ -31,7 +32,7 @@ try{
   }
   const bytes=gzipSync(JSON.stringify(data),{level:9}).toString('base64');
   const online=read('online.mjs').replace("await (await fetch('./baseline.json')).json()",
-    "await new Response(new Blob([Uint8Array.from(atob('"+bytes+"'),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).json()")
+    "await new Response(new Blob([Uint8Array.from(atob('HAOS_BUNDLE_PAYLOAD'),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).json()")
     .replace('  let cache,lastCheck=0;', "  let cache,lastCheck=0;\n  try{const saved=JSON.parse(localStorage.getItem('haos-'+current.revision));if(saved?.works?.length)current=saved;}catch{}")
     .replace('try{await cache?.put(key,new Response(JSON.stringify(next)));}',"try{localStorage.setItem('haos-'+dataKey,JSON.stringify(next));await cache?.put(key,new Response(JSON.stringify(next)));}")
     .replace("  const key='/cache/snapshot-'", "  const dataKey=current.revision;\n  const key='/cache/snapshot-'");
@@ -40,11 +41,14 @@ try{
   if(!ui.includes('statement(i.statement)'))throw Error('Missing statement renderer');
   const result=buildSync({stdin:{contents:"import {statement} from "+JSON.stringify(join(here,'math.mjs'))+";\n"+ui,
     resolveDir:out},bundle:true,format:'iife',target:'es2022',minify:true,write:false,charset:'utf8'});
-  const js=result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
+  // Keep the payload out of esbuild's character frequency analysis. Otherwise
+  // a timestamp alone can change every minified identifier in the application.
+  const js=result.outputFiles[0].text.replace('HAOS_BUNDLE_PAYLOAD',bytes).replace(/<\/script/gi,'<\\/script');
   const license=readFileSync(join(here,'node_modules/katex/LICENSE'),'utf8');
   const html=read('index.html').replace('<head>',"<head><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'\">")
     .replace('</style>',readFileSync(join(here,'math.css'),'utf8')+'</style>')
     .replace('Подключение…','Открываю данные…')
     .replace('<script type="module" src="folders.mjs"></script>',()=>'<\x21-- KaTeX\n'+license+'-->\n<script>'+js+'</script>');
-  writeFileSync('homework.html',html);
+  const previous=run('git','ls-files','--','homework.html')?readFileSync('homework.html','utf8'):'';
+  if(!unchanged(previous,html))writeFileSync('homework.html',html);
 }finally{rmSync(temp,{recursive:true,force:true});}

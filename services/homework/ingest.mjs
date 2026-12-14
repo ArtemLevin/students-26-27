@@ -138,7 +138,11 @@ const git=(...args)=>execFileSync('git',args,{maxBuffer:26000000});
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const {BEFORE,SOURCE,GITHUB_STEP_SUMMARY}=process.env;
   if(!SOURCE)check(/^[0-9a-f]{40}$/.test(BEFORE),'base');
-  const paths=SOURCE?[SOURCE]:git('diff','--name-only','--no-renames','--diff-filter=AM','-z',BEFORE,'HEAD','--','students').toString().split('\0');
+  // A retry can check out a newer main. Keep the event range fixed so
+  // unrelated uploads are still handled by their own import jobs.
+  const eventHead=process.env.GITHUB_SHA||'HEAD';
+  if(eventHead!=='HEAD')check(/^[0-9a-f]{40}$/.test(eventHead),'event head');
+  const paths=SOURCE?[SOURCE]:git('diff','--name-only','--no-renames','--diff-filter=AM','-z',BEFORE,eventHead,'--','students').toString().split('\0');
   if(SOURCE)check(describe(SOURCE),'source');
   const result=ingest(paths,p=>{
     check(/^100(644|755) blob /.test(git('ls-tree','HEAD','--',':(literal)'+p).toString()),'source');
