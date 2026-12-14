@@ -18,7 +18,16 @@ export function project(works,last=false,now=Date.now()){
     return {...w,items,date:w.name.slice(0,10),display:w.display||w.student};
   });
 }
+// The default denominator is always the tutor's checklists. Quality can
+// include explicitly registered external evidence, never completion or debt.
 export function summary(works){
+  return metrics(works.filter(w=>!w.external));
+}
+export function solutionQuality(works){
+  const {assessed,correct,partial,incorrect}=metrics(works.filter(w=>!w.issue));
+  return {assessed,correct,partial,incorrect};
+}
+function metrics(works){
   const all=works.flatMap(w=>w.items);
   const count=fn=>all.filter(fn).length;
   const known=count(x=>x.status!=='UNKNOWN'),absent=count(x=>x.status==='NOT_PRESENTED');
@@ -178,6 +187,7 @@ export function reviewState(w){
 export function reviewAudit(works){
   const totals={issue:0,noReview:0,emptyReview:0,partialReview:0,fullReview:0,gaps:0};
   for(const w of works){
+    if(w.external)continue;
     const state=reviewState(w);
     totals[state]++;
     if(state==='partialReview'||state==='emptyReview')totals.gaps+=w.items.filter(i=>i.status==='UNKNOWN').length;
@@ -192,6 +202,7 @@ export function inWindow(date,mode){
 export function concerns(works){
   const rows=[];
   for(const w of works){
+    if(w.external)continue;
     const state=reviewState(w);
     const unknown=w.items.filter(i=>i.status==='UNKNOWN').length;
     const unreadable=w.items.filter(i=>i.status==='UNREADABLE').length;

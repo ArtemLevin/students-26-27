@@ -84,4 +84,21 @@ try{
   await page.selectOption('#windowMode','archive');
   assert.ok(await page.locator('#control').isHidden());
   await page.close();
+  // Combine quality by assessed item count, leaving assignments unchanged.
+  const ext={student:'demo',display:'Демо',subject:'math',name:'2026-12-14-external-math-exam-29',
+    external:true,source:'exam',ref:'29',review:true,
+    items:[{statement:'№ 7',number:7,part:0,status:'INCORRECT',answer:'incorrect',solution:'incorrect'}],
+    history:[[{status:'CORRECT',answer:'correct',solution:'correct'}]]};
+  writeFileSync(file,folderSnapshot({works:[...works,ext],materials},'test'));
+  const mixed=await browser.newPage({offline:true,viewport:{width:390,height:900}});
+  await mixed.goto(pathToFileURL(file).href);
+  assert.equal(await mixed.locator('#externalStats b').first().innerText(),'0%');
+  assert.equal(await mixed.locator('#cards article b').first().innerText(),'1');
+  await mixed.selectOption('#attempt','last');
+  assert.equal(await mixed.locator('#externalStats b').last().innerText(),'100%');
+  assert.equal(await mixed.locator('#queueSize').innerText(),'1');
+  await mixed.locator('#externalList summary').click();
+  assert.match(await mixed.locator('#externalList').innerText(),/№ 7/);
+  assert.ok(await mixed.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await mixed.close();
 }finally{await browser.close();rmSync(dir,{recursive:true,force:true});}

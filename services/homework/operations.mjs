@@ -67,13 +67,13 @@ function inspect(root,file,entries,links){
   if(data.checklist&&Array.isArray(data.sheet?.rows)&&
      data.sheet.rows.length!==checklist.blocks.reduce((n,b)=>n+b.tasks.length,0))
     return {state:'count',lesson,attempt:data.attempt};
-  if(!data.checklist&&target){
+  if(!data.external&&!data.checklist&&target){
     const size=x=>x.blocks.reduce((n,b)=>n+b.tasks.length,0);
     if(size(target)!==size(data.value))return {state:'count',lesson};
   }
   const value=data.checklist?verifiedReview(data.sheet,checklist):data.value;
   return {state:!target?'pending':isDeepStrictEqual(target,value)?'linked':'conflict',lesson,
-    ...(file.kind==='review'&&{attempt:data.attempt}),...(auto&&{auto:true}),subject:(checklist??value).plan.subject};
+    ...(file.kind==='review'&&{attempt:data.attempt}),...(auto&&{auto:true}),subject:data.external?value.subject:(checklist??value).plan.subject,...(data.external&&{external:true})};
 }
 export function operations(root){
   const works=readFolders(root),materials=[];
@@ -83,7 +83,7 @@ export function operations(root){
     try{
       const files=collect(root,student);
       if(!files.length)continue;
-      const own=works.filter(w=>w.student===student&&!w.issue);
+      const own=works.filter(w=>w.student===student&&!w.issue&&!w.external);
       const read=p=>json(root,p);
       const keys=own.map(w=>'students/'+student+'/homework/'+w.name+'/checklist-input.json');
       const entries=sources(student,keys,read),links=new Map();

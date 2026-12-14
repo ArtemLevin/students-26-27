@@ -15,7 +15,7 @@ export function destination(student,lesson,kind){
   requireValue(typeof student==='string' && /^[a-z0-9_]+$/.test(student) &&
     /^\d{4}-\d\d-\d\d(?:-[a-z0-9]+)*$/.test(lesson) &&
     Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0,10)===day &&
-    ['checklist','review'].includes(kind),'Invalid student, lesson date or kind');
+    !lesson.includes('-external-')&&['checklist','review'].includes(kind),'Invalid student, lesson date or kind');
   return 'students/'+student+'/homework/'+lesson+'/'+kind+'-input.json';
 }
 

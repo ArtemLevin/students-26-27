@@ -274,3 +274,7 @@ Update template: package; branch/PR; base/head/merged SHA; scope and files; test
 ### HAOS-29 · 14.12.2026
 
 [Аудит ревью, проверка до отправки и поиск источников](homework/haos-29.md).
+
+### HAOS-29.4 · 14.12.2026
+
+[Регистрация внешних работ и раздельный учёт качества](homework/haos-29-4.md). Исторические результаты оставлены без изменений.
