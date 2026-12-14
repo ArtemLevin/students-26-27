@@ -1,3 +1,4 @@
+import {externalName,externalPath,externalWork} from './ui/external.mjs';
 import {sources,resolveReview} from './review-links.mjs';
 import {execFileSync} from 'node:child_process';
 import {sourceDate} from './operations.mjs';
@@ -61,7 +62,7 @@ export function ingest(paths,load,store={read,create,list,priorReviews}){
   const fresh=new Map();
   if(store.priorReviews)for(const [path,group] of pending){
     const {file,data}=group[0];
-    if(!data.value||store.read(path)!==undefined)continue;
+    if(data.external||!data.value||store.read(path)!==undefined)continue;
     if(!fresh.has(file.student))fresh.set(file.student,new Set());
     fresh.get(file.student).add(path);
   }
@@ -84,7 +85,7 @@ export function ingest(paths,load,store={read,create,list,priorReviews}){
       if(!index.has(file.student)){
         const keys=new Set(store.list?.(file.student)??[]);
         for(const [path,group] of pending){
-          if(!group[0].data.value||group[0].file.student!==file.student)continue;
+          if(group[0].data.external||!group[0].data.value||group[0].file.student!==file.student)continue;
           const previous=store.read(path);
           check(group.every(g=>isDeepStrictEqual(g.data.value,group[0].data.value))&&
             (!previous||isDeepStrictEqual(previous,group[0].data.value)),'checklist-conflict');
@@ -111,6 +112,15 @@ export function ingest(paths,load,store={read,create,list,priorReviews}){
     const {path,checklist,attempt}=data;
     try{
       check(group.every(g=>isDeepStrictEqual(g.data,data)),'competing-files');
+      if(data.external){
+        const docs={};
+        for(let n=1;n<=attempt;n++){
+          const previous=externalPath(data.value,n);
+          check(!blocked.has(previous),'missing-attempt');
+          docs[n===1?'external-input':'attempts/'+n]=n===attempt?data.value:store.read(previous);
+        }
+        externalWork(data.value.student,externalName(data.value),docs);
+      }
       if(checklist){
         check(!blocked.has(checklist),'checklist-conflict');
         if(data.subject)check(store.read(checklist)?.plan.subject===data.subject,'subject');

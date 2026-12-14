@@ -1,3 +1,4 @@
+import {externalMarker} from './ui/external.mjs';
 import {listedChecklist} from './ui/enumerated.mjs';
 // Inputs are inert. Never compile submitted TeX or treat its contents as a path.
 import {execFileSync} from 'node:child_process';
@@ -29,8 +30,8 @@ export function parseMarker(text){
   check(hits.length===2 && /^\s*%\s*HAOS-BEGIN\s*$/.test(lines[a]) &&
     /^\s*%\s*HAOS-END\s*$/.test(lines[b]) && lines.slice(a+1,b).every(l=>/^\s*%/.test(l)),'marker');
   const data=JSON.parse(lines.slice(a+1,b).map(l=>l.replace(/^\s*% ?/,'')).join('\n'));
-  check(data && (data.format===envelope||data.format==='haos-material-2'&&data.type==='review'),'format');
-  if(data.format==='haos-material-2'){
+  check(data && (data.format===envelope||data.format==='haos-material-3'&&data.type==='external'||data.format==='haos-material-2'&&data.type==='review'),'format');
+  if(data.format==='haos-material-2'||data.format==='haos-material-3'){
     check(lines.slice(0,a).join('\n').trimEnd().endsWith('\\end{document}')&&
       !lines.slice(b+1).join('').trim(),'marker-position');
   }
@@ -130,6 +131,7 @@ export function decode(file,bytes){
     text=execFileSync('pdftotext',['-layout','-','-'],{input:bytes,encoding:'utf8',timeout:12000,maxBuffer:4000000});
   }
   if(!meta && file.kind==='review')return {historical:text};
+  if(meta?.format==='haos-material-3')return externalMarker(file,meta);
   const data=meta??legacy(file,text);
   const [student,lesson,...rest]=data.assignmentId.split('/');
   check(student===file.student && !rest.length && file.kind===data.type,'identity');

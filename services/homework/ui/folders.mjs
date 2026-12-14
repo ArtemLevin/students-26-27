@@ -1,6 +1,6 @@
 import {nextLesson,lessonAction} from './plans.mjs';
 import {subjectName} from './aggregate.mjs';
-import {sourceControl,evidenceLabel,project,summary,grouped,repeated,activity,activityGroups,competencyGroups,reviewState,reviewAudit,concerns,inWindow,operationsStart} from './analytics.mjs';
+import {solutionQuality,sourceControl,evidenceLabel,project,summary,grouped,repeated,activity,activityGroups,competencyGroups,reviewState,reviewAudit,concerns,inWindow,operationsStart} from './analytics.mjs';
 const token=location.hash.slice(1);
 if(!globalThis.HAOS_SNAPSHOT)history.replaceState(null,'','/');
 const $=id=>document.getElementById(id);
@@ -274,7 +274,7 @@ const sourceLabels={unbound:'Привязка не подтверждена · �
   'ambiguous-checklist':'Найдено несколько подходящих чек-листов',linked:'JSON совпадает',manual:'Связь по ссылке в ведомости'};
 
 function materialEntry({file:f,duplicate}){
-  const detail=f.lesson?' · занятие '+f.lesson+(f.lesson<operationsStart?' (архив)':''):'';
+  const detail=f.external?' · внешняя работа':f.lesson?' · занятие '+f.lesson+(f.lesson<operationsStart?' (архив)':''):'';
   const entry=row(f.path,(sourceLabels[f.state]||'Проверить источник')+detail+
     (f.attempt>1?' · попытка '+f.attempt:'')+(duplicate?' · возможный дубль':''));
   const parts=f.path.split('/');
@@ -384,17 +384,53 @@ function receive(payload){
   clearSearch();
   populate();
 }
+function renderExternal(external,mode){
+  $('external').hidden=mode==='archive';
+  $('externalList').replaceChildren();
+  $('externalStats').replaceChildren();
+  const valid=external.filter(w=>!w.issue);
+  $('externalCount').textContent='Работ · '+valid.length;
+  $('externalHint').textContent=external.length?
+    'Доля верных среди оценённых решений. Неизвестные и нечитаемые пункты в знаменатель не входят.':
+    'По выбранным фильтрам внешних работ пока нет.';
+  if(!external.length)return;
+  for(const [title,group] of [['Внешние работы',valid],['Чек-листы',works],['Все источники',[...works,...valid]]]){
+    const q=solutionQuality(group),box=el('div');
+    box.append(el('small',title),el('b',pct(q.correct,q.assessed)),el('small','Верно · '+ratio(q.correct,q.assessed)),
+      el('small','Частично · '+q.partial+' · неверно · '+q.incorrect));
+    $('externalStats').append(box);
+  }
+  const types={exam:'Вариант',school:'Школьная работа',book:'Сборник',other:'Другая работа'};
+  for(const w of external){
+    if(w.issue){$('externalList').append(row(w.display+' · '+w.date,w.issue));continue;}
+    const block=el('details'),head=el('summary'),q=solutionQuality([w]);
+    head.append(el('b',w.display+' · '+w.date),el('small',subjectName(w.subject)+' · '+types[w.source]+' № '+w.ref),
+      el('span','Проверено '+ratio(q.assessed,w.items.length)));
+    block.append(head);
+    for(const i of w.items){
+      const entry=row(i.statement,statusNames[i.status]);
+      if(i.answer)entry.append(el('small','Ответ · '+answers[i.answer]));
+      if(i.attempts.length>1)entry.append(el('small',i.attempts.map((r,n)=>(n+1)+') '+statusNames[r.status]).join(' · ')));
+      block.append(entry);
+    }
+    $('externalList').append(block);
+  }
+}
 function render(){
   const mode=$('windowMode').value;
   const student=$('person').value,subject=$('subject').value,period=$('period').value;
-  works=project(data.filter(w=>inWindow(w.name.slice(0,10),mode)&&(!student||w.student===student)&&(!subject||w.subject===subject)&&
+  const selected=project(data.filter(w=>inWindow(w.name.slice(0,10),mode)&&(!student||w.student===student)&&(!subject||w.subject===subject)&&
     (!period||w.name.startsWith(period))),$('attempt').value==='last');
+  works=selected.filter(w=>!w.external);
+  const external=selected.filter(w=>w.external);
+  renderExternal(external,mode);
   const current=data.find(w=>w.student===student);
   $('title').textContent=current?(current.display||student):'Домашняя работа';
   $('info').textContent=works.length?(current?student+' · ':'Папок учеников — '+new Set(works.map(w=>w.student)).size+' · ')+
     'по датам занятий '+works.at(-1).date+' — '+works[0].date:
     mode==='current'?'С 13.12.2026 нет зарегистрированных занятий по выбранным фильтрам.':data.length?'Нет подходящих работ.':'Нет данных в папках учеников.';
   attention(student,subject,period,mode);
+  if(external.length)$('gettingStarted').hidden=true;
   indicators(summary(works));trend();profiles();planning();activities();heatmap();records();
 }
 function populate(){

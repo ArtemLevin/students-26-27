@@ -54,7 +54,7 @@ em{display:block;font-style:normal;color:var(--teal);font-weight:600}.attention{
 @media(max-width:540px){#reviewAudit{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){#windowMode,#person{flex-basis:100%}}
 #windowMode{font-weight:650;color:white;background:#12574c}
-#attention,#gettingStarted{margin-bottom:16px}
+#external,#attention,#gettingStarted{margin-bottom:16px}
 #queueSize{color:var(--gold);font-size:22px}
 #incoming{border-top:1px solid var(--line);padding-top:10px}
 #incoming .row,#sourceProblems .row,#queue .row{font-size:13px;margin:9px 0}
@@ -64,6 +64,11 @@ em{display:block;font-style:normal;color:var(--teal);font-weight:600}.attention{
 #sourceStats b{font-size:26px;display:block;color:var(--teal)}
 #sourceStats div:last-child b,#sourceProblems b,#freshness{color:var(--gold)}
 .recovery{flex-basis:100%;display:grid;gap:4px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+#externalStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:14px 0}
+#externalStats>div{background:#edf5f3;border-radius:10px;padding:13px}
+#externalStats b{display:block;color:var(--teal);font-size:24px}
+#externalList details{padding:10px 12px;margin-top:8px}
+#externalList .row{font-size:14px;padding:6px 0;border-top:1px solid var(--line)}
 #control a{text-decoration:underline;text-underline-offset:3px}
 #showSources{margin-top:10px;font-size:13px}
 .observation{display:grid;gap:7px;margin:10px 0;font-size:14px}
@@ -93,6 +98,12 @@ em{display:block;font-style:normal;color:var(--teal);font-weight:600}.attention{
 <button id="showSources" aria-expanded="false" aria-controls="incoming">Показать сверенные файлы</button>
 <div class="box" id="incoming" hidden></div>
 </section>
+<section class="panel" id="external" hidden>
+<div class="row"><h2>Внешние работы</h2><b id="externalCount"></b></div>
+<p>Экзаменационные варианты, школьные задания и сборники по дате первой проверки. В объём и сроки выполнения чек-листов не входят.</p>
+<div id="externalStats"></div>
+<p id="externalHint"></p><div id="externalList"></div>
+</section>
 <section class="panel" id="attention">
 <div class="row"><h2>Вопросы по занятиям</h2><b id="queueSize"></b></div>
 <p>Учёт по дате занятия. Отсутствие ревью само по себе не означает, что ученик пропустил работу.</p>
@@ -106,7 +117,7 @@ em{display:block;font-style:normal;color:var(--teal);font-weight:600}.attention{
 <div id="lessonData"><div id="cards"></div>
 <div class="split"><section class="panel"><div class="row"><h2>Динамика по занятиям</h2><select id="metric" aria-label="Показатель графика"><option value="volume">Объём</option><option value="quality">Решения</option></select></div>
 <div class="legend" id="legend"></div><div id="chart"></div><p id="chartHint"></p></section>
-<section class="panel"><h2>Качество решений</h2><div id="quality"></div><p class="note">В архивных ревью часто разобраны только ошибки. Доля верных решений среди них не отражает общую успеваемость.</p></section></div>
+<section class="panel"><h2>Качество решений по чек-листам</h2><div id="quality"></div><p class="note">В архивных ревью часто разобраны только ошибки. Доля верных решений среди них не отражает общую успеваемость.</p></section></div>
 <section class="panel" id="audit"><h2>Полнота ревью</h2>
 <p id="reviewHint"></p><div id="reviewAudit"></div></section>
 <div id="follow"></div>

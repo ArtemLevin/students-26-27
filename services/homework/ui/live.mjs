@@ -1,3 +1,4 @@
+import {isExternal,externalWork,externalMarker,externalName} from './external.mjs';
 import {evidence} from './recovery.mjs';
 import {operationalDay} from './analytics.mjs';
 import {listedChecklist} from './enumerated.mjs';
@@ -5,7 +6,7 @@ import {identify,signature as taskKey} from './identity.mjs';
 // The private dashboard uses immutable blob IDs from one tree. No GitHub token,
 // executable repository code or aggregate teacher report is sent to GitHub.
 const api='https://api.github.com/repos/ArtemLevin/students-26-27/git/';
-const pathPattern=/^students\/([a-z0-9_]+)\/homework\/(\d{4}-\d\d-\d\d[\w-]*)\/(checklist-input|review-input|attempts\/[0-9]+)\.json$/;
+const pathPattern=/^students\/([a-z0-9_]+)\/homework\/(\d{4}-\d\d-\d\d[\w-]*)\/(checklist-input|review-input|external-input|attempts\/[0-9]+)\.json$/;
 function requireValue(ok){if(!ok)throw Error('invalid input');}
 export function inputs(tree){
   requireValue(tree.truncated===false && tree.tree.length);
@@ -53,9 +54,16 @@ function worksheet({plan,blocks}){
 }
 export function assemble(group,docs,previous,match){
   const {student,name}=group, input=docs['checklist-input'];
+  if(isExternal(name)){
+    try{return externalWork(student,name,docs);}
+    catch{
+      return {student,name,external:true,items:[],issue:'Проверьте внешнюю работу и её попытки'};
+    }
+  }
   const w={student,name,display:previous?.display||student,items:[]};
   let attempt=0;
   try{
+    requireValue(!docs['external-input']);
     w.items=worksheet(input);
     w.subject=input.plan.subject;
     const total=Object.keys(group.files).length;
@@ -124,6 +132,8 @@ export async function update(old,match,read=blob,tree=null,parsers=null){
 
 // Preserve the source audit alongside the calculated statistics. A new review
 // is linked only when its embedded input matches the registered JSON.
+const stable=v=>JSON.stringify(v,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)?
+  Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
 export async function audit(tree,old,versions,read,{describe,sourceDate,parseMarker,now=Date.now()},works=[]){
   const files=new Map(),index=new Map();
   for(const entry of tree.tree){
@@ -168,7 +178,7 @@ export async function audit(tree,old,versions,read,{describe,sourceDate,parseMar
       row.state=f.kind==='review'?'unbound':'pending';
       if(f.kind==='review'){
         const body=text.split('\\begin{document}')[1]?.split('\\end{document}')[0]??text;
-        const entries=works.filter(w=>w.student===f.student&&!w.issue)
+        const entries=works.filter(w=>w.student===f.student&&!w.external&&!w.issue)
           .map(w=>({lesson:w.name,tasks:w.items,subject:w.subject}));
         Object.assign(row,evidence(body,entries,f));
       }
@@ -176,13 +186,29 @@ export async function audit(tree,old,versions,read,{describe,sourceDate,parseMar
         Object.assign(row,prior);
       continue;
     }
+    if(meta.format==='haos-material-3'){
+      let parsed;
+      try{parsed=externalMarker(f,meta);}catch{row.state='invalid';continue;}
+      const lesson=externalName(parsed.value);
+      Object.assign(row,{external:true,lesson,subject:parsed.value.subject,attempt:parsed.attempt});
+      const work=works.find(w=>w.student===f.student&&w.name===lesson);
+      if(work?.issue){row.state='conflict';continue;}
+      const sha=index.get(parsed.path);
+      if(sha){
+        const raw=await read(sha);
+        try{row.state=stable(JSON.parse(raw))===stable(parsed.value)?'linked':'conflict';}
+        catch{row.state='invalid';}
+      }
+      continue;
+    }
     const [student,lesson,...extra]=String(meta.assignmentId).split('/');
+    if(isExternal(lesson)){row.state='invalid';continue;}
     if(student!==f.student||meta.type!==f.kind||extra.length||!lesson){row.state='invalid';continue;}
     if(lesson==='auto'){
       row.auto=true;
       if(f.kind!=='review'||meta.format!=='haos-material-2'){row.state='invalid';continue;}
       try{
-        const entries=works.filter(w=>w.student===student&&w.items.length)
+        const entries=works.filter(w=>w.student===student&&!w.external&&w.items.length)
           .map(w=>({lesson:w.name,subject:w.subject,key:taskKey(w.items)}));
         row.lesson=identify(meta.input.rows,meta.subject,entries).lesson;
       }catch(e){
@@ -201,8 +227,6 @@ export async function audit(tree,old,versions,read,{describe,sourceDate,parseMar
     const key=f.kind==='review'?(meta.attempt>1?'attempts/'+meta.attempt:'review-input'):'checklist-input';
     const sha=index.get('students/'+student+'/homework/'+row.lesson+'/'+key+'.json');
     if(sha){
-      const stable=v=>JSON.stringify(v,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)?
-        Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
       const raw=await read(sha);
       try{
         const saved=JSON.parse(raw);

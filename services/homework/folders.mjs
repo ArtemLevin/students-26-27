@@ -1,3 +1,4 @@
+import {externalWork,isExternal} from './ui/external.mjs';
 import {lessonIndex} from './heatmap.mjs';
 import {canonicalCode} from '../../shared/homework/taxonomy.mjs';
 import {lstatSync,readFileSync,readdirSync} from 'node:fs';
@@ -141,13 +142,29 @@ export function readFolders(root){
         try{
           check(folder.isDirectory());
           const path=join(home,folder.name);
+          if(isExternal(folder.name)){
+            work.external=true;
+            const files=readdirSync(path);
+            check(files.every(n=>n==='external-input.json'||n==='attempts'));
+            const docs={'external-input':read(join(path,'external-input.json'))};
+            if(files.includes('attempts')){
+              const dir=join(path,'attempts');
+              check(lstatSync(dir).isDirectory());
+              for(const file of readdirSync(dir)){
+                check(/^[1-9]\d{0,2}\.json$/.test(file));
+                docs['attempts/'+file.slice(0,-5)]=read(join(dir,file));
+              }
+            }
+            Object.assign(work,externalWork(work.student,work.name,docs));
+            continue;
+          }
           check(readdirSync(path).filter(x=>/^checklist-input.*\.json$/i.test(x)).length===1);
           const id=inspect(path,work);
           linkLesson?.(work);
           if(id && seen.has(id)){
             for(const w of [work,seen.get(id)]) Object.assign(w,{issue:'Повтор идентификатора чек-листа',items:[],review:false});
           }else if(id) seen.set(id,work);
-        }catch{work.issue='Нужна папка работы с одним корректным checklist-input.json';}
+        }catch{work.issue=work.external?'Проверьте внешнюю работу и её попытки':'Нужна папка работы с одним корректным checklist-input.json';}
       }
     }catch{works.push({student:student.name,name:'homework',items:[],issue:'Нет доступа к папке'});}
   }

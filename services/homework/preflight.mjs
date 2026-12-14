@@ -17,7 +17,7 @@ export function preflight(student,path,bytes,store,{input,unlinked=false}={}){
   const marker=parseMarker(text);
   check(/\\begin\{document\}/.test(text)&&text.split('\\end{document}').length===2,'document');
   if(marker){
-    check(marker.format==='haos-material-2'&&!unlinked,'review-marker');
+    check(['haos-material-2','haos-material-3'].includes(marker.format)&&!unlinked,'review-marker');
     if(input!==undefined)check(isDeepStrictEqual(marker.input,input),'json-drift');
   }else{
     check(unlinked&&input===undefined,'missing-marker');
@@ -32,7 +32,7 @@ export function preflight(student,path,bytes,store,{input,unlinked=false}={}){
   check(!issue,issue?.reason);
   const targets=[...result.created,...result.unchanged];
   check(targets.length===1,'target');
-  return {status:result.created.length?'ready':'unchanged',target:targets[0],attempt:marker.attempt};
+  return {status:result.created.length?'ready':'unchanged',target:targets[0],attempt:marker.attempt??marker.input.attempt};
 }
 
 function run(){
