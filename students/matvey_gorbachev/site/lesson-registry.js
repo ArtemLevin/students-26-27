@@ -5,6 +5,90 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-14",
+  "ktpRefs": [],
+  "href": "14.12.26.html",
+  "title": "Отбор корней: тригонометрические серии и логарифмические выражения",
+  "navTitle": "Отбор корней: тригонометрические серии и логарифмические выражения",
+  "navSubtitle": "Двойные неравенства, числовая окружность, обратные тригонометрические функции и точные оценки логарифмов. Восемь примеров, лаборатория и десять заданий с ответами.",
+  "summary": "Двойные неравенства, числовая окружность, обратные тригонометрические функции и точные оценки логарифмов. Восемь примеров, лаборатория и десять заданий с ответами.",
+  "topics": [
+    "Отбор двойным неравенством",
+    "Числовая окружность и обороты",
+    "Корни с обратными тригонометрическими функциями",
+    "Сравнение логарифмов и степеней",
+    "Оценка квадратов логарифмов"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "trig_16",
+      "evidenceAnchor": "inequality",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_20",
+      "evidenceAnchor": "inequality",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_01",
+      "evidenceAnchor": "inequality",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_17",
+      "evidenceAnchor": "inequality",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "numbers_11",
+      "evidenceAnchor": "inequality",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_02",
+      "evidenceAnchor": "circle",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_01",
+      "evidenceAnchor": "circle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "powers_18",
+      "evidenceAnchor": "logarithms",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_20",
+      "evidenceAnchor": "logarithms",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "functions_14",
+      "evidenceAnchor": "logarithms",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_13",
+      "evidenceAnchor": "logarithms",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "numbers_10",
+      "evidenceAnchor": "squares",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "14.12.26.html",
+    "pdf": "../pdf_docs/14.12.26.pdf",
+    "tex": "../tex_docs/14.12.26.tex",
+    "lab": "14.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-10",
   "ktpRefs": [],
   "href": "10.12.26.html",
