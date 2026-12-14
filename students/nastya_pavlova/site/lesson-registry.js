@@ -5,6 +5,143 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-14",
+  "ktpRefs": [],
+  "href": "14.12.26.html",
+  "title": "Векторы, иррациональные уравнения и степенные преобразования",
+  "navTitle": "Векторы, иррациональные уравнения и степенные преобразования",
+  "navSubtitle": "Скалярное произведение и косинус угла, отбор корней, дробные показатели степеней, подстановка в формулы и самопроверка. Десять задач для закрепления.",
+  "summary": "Скалярное произведение и косинус угла, отбор корней, дробные показатели степеней, подстановка в формулы и самопроверка. Десять задач для закрепления.",
+  "topics": [
+    "Скалярное произведение векторов",
+    "Косинус угла между векторами",
+    "Иррациональные уравнения",
+    "Степени и корни",
+    "Задачи с готовыми формулами",
+    "Самопроверка"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "vec_02",
+      "evidenceAnchor": "vectors",
+      "relation": "practiced",
+      "label": "Длина вектора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "vec_07",
+      "evidenceAnchor": "vectors",
+      "relation": "practiced",
+      "label": "Скалярное произведение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "vec_08",
+      "evidenceAnchor": "vectors",
+      "relation": "practiced",
+      "label": "Косинус угла между векторами",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "equations",
+      "relation": "practiced",
+      "label": "Квадратное уравнение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_07",
+      "evidenceAnchor": "equations",
+      "relation": "practiced",
+      "label": "Иррациональное уравнение с одним радикалом",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_21",
+      "evidenceAnchor": "equations",
+      "relation": "practiced",
+      "label": "Отбор корней по ОДЗ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_22",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Проверка полученных корней",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_03",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Умножение степеней с одинаковым основанием",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_04",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Деление степеней с одинаковым основанием",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_10",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Корень как степень с дробным показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_11",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Дробный показатель степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_12",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Разложение числа и приведение к общему основанию",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_24",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Комбинированные преобразования выражений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "app_01",
+      "evidenceAnchor": "applied",
+      "relation": "touched",
+      "label": "Подстановка в готовую формулу",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "app_02",
+      "evidenceAnchor": "applied",
+      "relation": "touched",
+      "label": "Выражение неизвестной величины из формулы",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "app_15",
+      "evidenceAnchor": "applied",
+      "relation": "touched",
+      "label": "Проверка допустимости полученного значения",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "14.12.26.html",
+    "pdf": "../pdf_docs/14.12.26.pdf",
+    "tex": "../tex_docs/14.12.26.tex",
+    "lab": "14.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-10",
   "ktpRefs": [],
   "href": "10.12.26.html",
