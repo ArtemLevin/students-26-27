@@ -270,3 +270,7 @@ Update template: package; branch/PR; base/head/merged SHA; scope and files; test
 ### HAOS-28 · 14.12.2026
 
 [Контроль данных и план дальнейшего развития](homework/haos-28.md). Основа — автоматическая сборка HAOS-27.
+
+### HAOS-29 · 14.12.2026
+
+[Аудит ревью, проверка до отправки и поиск источников](homework/haos-29.md).

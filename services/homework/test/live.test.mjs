@@ -90,3 +90,25 @@ test('auto is re-evaluated when a second identical checklist arrives or disappea
   assert.equal(more.materials[0].state,'ambiguous-checklist');
   assert.equal((await load(more,[])).materials[0].state,'linked');
 });
+
+test('unmarked sources show candidates only and reconsider later registrations',async()=>{
+  const text=String.raw`\begin{document}
+\task{1}{Пример}
+\block{Текст задания}
+Найдите сумму пяти и двух.
+\block{Ваше решение}
+Текст ответа
+\end{document}`;
+  const src={type:'blob',path:'students/demo/review_docs/16.12.26.tex',sha:'tex'};
+  const load=(old,keys)=>update(old,match,key=>key==='tex'?text:
+    JSON.stringify(checklist).replace('2+3','Найдите сумму пяти и двух.'),
+    {truncated:false,tree:[src,...keys.map(day=>({type:'blob',sha:day,
+      path:root.replace('13',day)+'checklist-input.json'}))]},
+    {describe,parseMarker,sourceDate,now:Date.parse('2026-12-16')});
+  const first=await load(start,['13']);
+  assert.equal(first.materials[0].matches,1);
+  assert.equal(first.materials[0].state,'unbound');
+  const second=await load(first,['13','14']);
+  assert.equal(second.materials[0].matches,2);
+  assert.equal(summary(second.works).reviewed,0);
+});

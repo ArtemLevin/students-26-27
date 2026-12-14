@@ -1,3 +1,4 @@
+import {evidence} from './ui/recovery.mjs';
 // Only inspect dated teaching materials from the operating period. Do not copy
 // source text, notes or photographs into the dashboard or write archive files.
 import {lstatSync,readdirSync,readFileSync} from 'node:fs';
@@ -54,7 +55,7 @@ function inspect(root,file,entries,links){
   if(data.historical!==undefined){
     const refs=links.get(file.path);
     if(refs?.size===1)return {state:'manual',lesson:[...refs][0]};
-    return {state:'unbound'};
+    return {state:'unbound',...evidence(data.historical,entries,{chemistry:file.chemistry,date:file.day})};
   }
   const auto=data.automatic;
   if(auto)data=resolveReview(file,data,entries);
