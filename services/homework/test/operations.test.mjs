@@ -75,3 +75,14 @@ test('issue priority and unknown or unreadable evidence are distinct from an abs
   assert.deepEqual(concerns([a,{...a,review:true},{...a,issue:'file'}]).map(x=>x.key),
     ['issue','UNREADABLE','partialReview','noReview']);
 });
+
+test('wrong row counts are flagged without writing a verdict',t=>{
+  const {save,read,tex,source,sheet}=fixtures(t);
+  save('homework/2026-12-13','checklist-input.json',source);
+  sheet.rows.push({...sheet.rows[0],number:2});
+  save('review_docs','13.12.26.tex',tex+marker({format:'haos-material-2',type:'review',attempt:1,
+    assignmentId:'demo/2026-12-13',subject:'math',input:sheet}));
+  const result=read();
+  assert.equal(result.materials[0].state,'count');
+  assert.equal(result.works[0].items[0].status,'UNKNOWN');
+});

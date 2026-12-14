@@ -52,12 +52,21 @@ em{display:block;font-style:normal;color:var(--teal);font-weight:600}.attention{
 #reviewAudit b{display:block;font-size:22px;color:var(--teal)}
 #reviewAudit button:nth-child(-n+2) b{color:var(--gold)}
 @media(max-width:540px){#reviewAudit{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){#windowMode,#person{flex-basis:100%}}
 #windowMode{font-weight:650;color:white;background:#12574c}
 #attention,#gettingStarted{margin-bottom:16px}
 #queueSize{color:var(--gold);font-size:22px}
 #incoming{border-top:1px solid var(--line);padding-top:10px}
-#incoming .row,#queue .row{font-size:13px;margin:9px 0}
-#queue .row{color:var(--gold)}
+#incoming .row,#sourceProblems .row,#queue .row{font-size:13px;margin:9px 0}
+#control{margin-bottom:16px}
+#sourceStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:12px 0}
+#sourceStats div,.observation{background:#f1f7f5;border-radius:10px;padding:12px}
+#sourceStats b{font-size:26px;display:block;color:var(--teal)}
+#sourceStats div:last-child b,#sourceProblems b,#freshness{color:var(--gold)}
+#control a{text-decoration:underline;text-underline-offset:3px}
+#showSources{margin-top:10px;font-size:13px}
+.observation{display:grid;gap:7px;margin:10px 0;font-size:14px}
+.observation select{width:100%;max-width:380px}
 #gettingStarted p{font-size:15px;margin:10px 0;max-width:76ch}
 #lessonData[hidden]~#records{display:none}
 @media(max-width:540px){#queue .line{grid-template-columns:1fr}#queue strong{text-align:left}}
@@ -74,10 +83,19 @@ em{display:block;font-style:normal;color:var(--teal);font-weight:600}.attention{
 <select id="period" aria-label="Месяц занятия"></select>
 <select id="attempt" aria-label="Попытка"><option value="first">Первая попытка</option><option value="last">Последняя известная</option></select>
 <button id="reset">Сбросить</button></div>
+<section class="panel" id="control" hidden>
+<h2>Контроль данных</h2>
+<p id="freshness" role="status"></p>
+<div id="sourceStats"></div>
+<p>По дате файла с 13.12.2026 · одна пара TeX и PDF считается один раз. В долю входят совпадения с JSON и ручные связи по ведомости. При выборе предмета показаны только файлы с известным предметом.</p>
+<div id="sourceProblems"></div>
+<button id="showSources" aria-expanded="false" aria-controls="incoming">Показать сверенные файлы</button>
+<div class="box" id="incoming" hidden></div>
+</section>
 <section class="panel" id="attention">
-<div class="row"><h2>Требует внимания</h2><b id="queueSize"></b></div>
+<div class="row"><h2>Вопросы по занятиям</h2><b id="queueSize"></b></div>
 <p>Учёт по дате занятия. Отсутствие ревью само по себе не означает, что ученик пропустил работу.</p>
-<div class="box" id="queue"></div><div class="box" id="incoming"></div>
+<div class="box" id="queue"></div>
 </section>
 <section class="panel" id="gettingStarted" hidden>
 <h2>Как зарегистрировать работу</h2>

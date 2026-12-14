@@ -1,3 +1,4 @@
+import {operationalDay} from './analytics.mjs';
 import {listedChecklist} from './enumerated.mjs';
 import {identify,signature as taskKey} from './identity.mjs';
 // The private dashboard uses immutable blob IDs from one tree. No GitHub token,
@@ -124,12 +125,11 @@ export async function update(old,match,read=blob,tree=null,parsers=null){
 // is linked only when its embedded input matches the registered JSON.
 export async function audit(tree,old,versions,read,{describe,sourceDate,parseMarker,now=Date.now()},works=[]){
   const files=new Map(),index=new Map();
-  const today=new Date(now+3*3600000).toISOString().slice(0,10);
   for(const entry of tree.tree){
     if(entry.type!=='blob')continue;
     index.set(entry.path,entry.sha);
     const f=describe(entry.path),date=f&&sourceDate(f.stem);
-    if(date&&date>='2026-12-13'&&date<=today&&(f.ext==='tex'||!files.has(f.key)))
+    if(date&&operationalDay(date,now)&&(f.ext==='tex'||!files.has(f.key)))
       files.set(f.key,{...f,date,sha:entry.sha});
   }
   const materials=[];
@@ -180,13 +180,25 @@ export async function audit(tree,old,versions,read,{describe,sourceDate,parseMar
     const work=works.find(w=>w.student===student&&w.name===row.lesson);
     if(work?.issue||(work&&meta.subject&&meta.subject!==work.subject)){row.state='conflict';continue;}
     row.subject=work?.subject;
+    if(f.kind==='review'){
+      row.attempt=meta.attempt??1;
+      if(!work){row.state='missing-checklist';continue;}
+      if(meta.input?.rows?.length!==work.items.length){row.state='count';continue;}
+    }
     const key=f.kind==='review'?(meta.attempt>1?'attempts/'+meta.attempt:'review-input'):'checklist-input';
     const sha=index.get('students/'+student+'/homework/'+row.lesson+'/'+key+'.json');
     if(sha){
       const stable=v=>JSON.stringify(v,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)?
         Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
       const raw=await read(sha);
-      try{row.state=stable(JSON.parse(raw))===stable(meta.input)?'linked':'conflict';}
+      try{
+        const saved=JSON.parse(raw);
+        row.state=stable(saved)===stable(meta.input)?'linked':'conflict';
+        if(row.state==='conflict'&&f.kind==='checklist'){
+          const size=x=>x.blocks.reduce((n,b)=>n+b.tasks.length,0);
+          if(size(saved)!==size(meta.input))row.state='count';
+        }
+      }
       catch{row.state='invalid';}
     }
   }

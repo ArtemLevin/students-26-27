@@ -1,6 +1,6 @@
 import {nextLesson,lessonAction} from './plans.mjs';
 import {subjectName} from './aggregate.mjs';
-import {project,summary,grouped,repeated,activity,activityGroups,competencyGroups,reviewState,reviewAudit,concerns,inWindow,operationsStart} from './analytics.mjs';
+import {sourceControl,evidenceLabel,project,summary,grouped,repeated,activity,activityGroups,competencyGroups,reviewState,reviewAudit,concerns,inWindow,operationsStart} from './analytics.mjs';
 const token=location.hash.slice(1);
 if(!globalThis.HAOS_SNAPSHOT)history.replaceState(null,'','/');
 const $=id=>document.getElementById(id);
@@ -40,6 +40,7 @@ function line(title,detail,value,action){
   button.onclick=action;
   return button;
 }
+let hasSources=false;
 let data=[],works=[],materials=[],selectedWork=null,limit=20;
 const auditNames={noReview:'Нет JSON ревью',partialReview:'Неполное ревью',emptyReview:'Все статусы неизвестны',fullReview:'Все статусы известны',issue:'Проверить файлы'};
 const filters={known:'Есть сведения',assessed:'Есть разбор',presented:'Предъявлено',improved:'Исправлено',
@@ -243,7 +244,7 @@ function records(restart=true){
     const items=w.items.filter(i=>(!selectedPlan||selectedPlan.items.has(i)) && (!selectedMap||(selectedMap.student===w.student&&selectedMap.id===i.competency?.id)) &&
       (!selectedSkill||activity(w.subject,i)?.skill===selectedSkill) && (all||[i.statement,i.practiceDate||''].some(s=>s.toLowerCase().includes(q))) &&
       (!key||(audit?key!=='partialReview'||i.status==='UNKNOWN':(tests[key]?tests[key](i):i.status===key||i.cause===key))));
-    if(items.length||(!selectedPlan && !selectedMap && !selectedSkill && !w.items.length && all && (!key||key==='issue')))list.push({...w,items});
+    if(items.length||(!selectedPlan && !selectedMap && !selectedSkill && !w.items.length && all && (!key||key==='issue')))list.push({...w,items,whole:w});
   }
   $('scope').textContent=(audit?auditNames[key]+' · ':'')+(selectedPlan?selectedPlan.title+' · ':selectedMap?selectedMap.display+' · '+selectedMap.title+' · ':selectedSkill?selectedSkill+' · ':'')+'Работ — '+list.length+' · пунктов — '+format(list.reduce((n,w)=>n+w.items.length,0))+' · поиск и отбор ниже сводки влияют только на список';
   $('list').replaceChildren();
@@ -263,35 +264,92 @@ function records(restart=true){
       }
       ul.append(li);
     }
-    details.append(head,ul);$('list').append(details);
+    details.append(head,observation(w.whole),ul);$('list').append(details);
   }
   $('more').hidden=list.length<=limit;
 }
-const sourceLabels={unbound:'Нужна привязка ревью',pending:'Проверить создание JSON',invalid:'Проверить формат и служебный блок',
+const sourceLabels={unbound:'Привязка не подтверждена · сверить условия',pending:'Проверить наличие JSON и результат импорта',
+  invalid:'Проверить формат и служебный блок',count:'Число пунктов расходится · сверить нумерацию',
   conflict:'Сверить материал с сохранённым JSON','missing-checklist':'Найти исходный чек-лист',
-  'ambiguous-checklist':'Уточнить, к какому чек-листу относится ревью',linked:'JSON совпадает',manual:'Есть ссылка в ведомости'};
-function attention(student,subject,period,mode){
-  const files=materials.filter(f=>mode!=='archive'&&(!student||f.student===student)&&
-    (!subject||!f.subject||f.subject===subject)&&(!period||!f.date||f.date.startsWith(period)));
-  const pending=files.filter(f=>!['linked','manual'].includes(f.state));
+  'ambiguous-checklist':'Найдено несколько подходящих чек-листов',linked:'JSON совпадает',manual:'Связь по ссылке в ведомости'};
+
+function materialEntry({file:f,duplicate}){
+  const detail=f.lesson?' · занятие '+f.lesson+(f.lesson<operationsStart?' (архив)':''):'';
+  const entry=row(f.path,(sourceLabels[f.state]||'Проверить источник')+detail+
+    (f.attempt>1?' · попытка '+f.attempt:'')+(duplicate?' · возможный дубль':''));
+  const parts=f.path.split('/');
+  if(parts[0]===f.student&&parts.length>1&&parts.every(p=>p&&p!=='.'&&p!=='..')){
+    const link=el('a',f.path);
+    link.href='https://github.com/ArtemLevin/students-26-27/blob/main/students/'+parts.map(encodeURIComponent).join('/');
+    link.target='_blank';link.rel='noopener noreferrer';
+    entry.firstChild.replaceWith(link);
+  }
+  return entry;
+}
+function controlView(files,mode){
+  $('control').hidden=mode==='archive'||!hasSources;
+  if($('control').hidden)return;
+  const report=sourceControl(files);
+  $('sourceStats').replaceChildren();
+  for(const [title,c] of [['Чек-листы',report.checklist],['Ревью',report.review]]){
+    const box=el('div');
+    box.append(el('small',title),el('b',pct(c.registered,c.total)),
+      el('small',c.total?'Связано '+ratio(c.registered,c.total)+' · вручную '+c.manual:'Нет материалов'));
+    $('sourceStats').append(box);
+  }
+  const alert=el('div');
+  alert.append(el('small','Проверить файлов'),el('b',format(report.problems)),el('small','Включая возможные дубли'));
+  $('sourceStats').append(alert);
+  $('sourceProblems').replaceChildren();
+  $('incoming').replaceChildren();
+  for(const item of report.rows)$(item.problem?'sourceProblems':'incoming').append(materialEntry(item));
+  $('showSources').hidden=!$('incoming').childElementCount;
+}
+$('showSources').onclick=()=>{
+  $('incoming').hidden=!$('incoming').hidden;
+  $('showSources').setAttribute('aria-expanded',String(!$('incoming').hidden));
+  $('showSources').textContent=$('incoming').hidden?'Показать сверенные файлы':'Скрыть сверенные файлы';
+};
+
+// Personal observations belong only to this browser tab. They never enter
+// the student archive, analytical totals, downloadable file or GitHub.
+const observations=new Map();
+const workKey=w=>w.student+'/'+w.name;
+function observation(w){
+  const block=el('div',undefined,'observation');
+  const label=el('b',evidenceLabel(w,observations.get(workKey(w))));
+  block.append(label);
+  if(!w.review&&!w.issue&&w.name>=operationsStart){
+    const select=el('select');
+    select.setAttribute('aria-label','Отметка преподавателя о сдаче');
+    for(const [key,title] of [['','Нет сведений'],['received','Получено, ожидает проверки'],['absent','Подтверждаю невыполнение']])
+      select.add(new Option(title,key));
+    select.value=observations.get(workKey(w))||'';
+    select.onchange=()=>{
+      observations.set(workKey(w),select.value);
+      label.textContent=evidenceLabel(w,select.value);
+      renderQueue();
+    };
+    block.append(select,el('small','Личная отметка действует до перезагрузки страницы. В оценку не входит.'));
+  }
+  return block;
+}
+function renderQueue(){
   const rows=concerns(works);
   $('queue').replaceChildren();
-  $('queueSize').textContent=format(rows.length+pending.length);
-  $('incoming').replaceChildren();
-  $('incoming').hidden=mode==='archive';
-  if(mode!=='archive')$('incoming').append(el('p','Материалы с 13.12.2026 по дате файла · '+files.length+
-    ' · без подтверждённой связи или с расхождением — '+pending.length));
-  for(const f of files){
-    const detail=f.lesson?' · занятие '+f.lesson+(f.lesson<operationsStart?' (архив)':''):'';
-    const entry=row(f.path,sourceLabels[f.state]+detail);
-    if(pending.includes(f))$('queue').append(entry);
-    else $('incoming').append(entry);
-  }
+  $('queueSize').textContent=format(rows.length);
   for(const {w,key,detail} of rows){
     const title=w.display+' · '+w.name+' · '+(subjectName(w.subject)||'');
-    $('queue').append(line(title,detail,filters[key],()=>drill(key,'','',null,null,w)));
+    const note=observations.get(workKey(w));
+    $('queue').append(line(title,key==='noReview'&&note?evidenceLabel(w,note):detail,filters[key],()=>drill(key,'','',null,null,w)));
   }
-  if(!rows.length&&!pending.length)$('queue').append(el('p','В выбранных данных нет замечаний.'));
+  if(!rows.length)$('queue').append(el('p','В выбранных занятиях нет замечаний.'));
+}
+function attention(student,subject,period,mode){
+  const files=materials.filter(f=>(!student||f.student===student)&&
+    (!subject||f.subject===subject)&&(!period||f.date?.startsWith(period)));
+  controlView(files,mode);
+  renderQueue();
   $('lessonData').hidden=!works.length;
   $('gettingStarted').hidden=!!works.length||mode!=='current';
   $('attention').hidden=mode==='archive'&&!works.length;
@@ -306,7 +364,9 @@ $('windowMode').onchange=()=>changeWindow($('windowMode').value);
 $('openArchive').onclick=()=>changeWindow('archive');
 function receive(payload){
   data=Array.isArray(payload)?payload:payload.works;
-  materials=Array.isArray(payload)?[]:payload.materials;
+  hasSources=Array.isArray(payload.materials);
+  materials=payload.materials??[];
+  for(const work of data)if(work.review)observations.delete(workKey(work));
   clearSearch();
   populate();
 }
@@ -328,8 +388,8 @@ function populate(){
   const names=new Map([...materials.map(f=>[f.student,f.student]),...data.map(w=>[w.student,w.display||w.student])]);
   const duplicates=[...names.values()];
   options('person','Все ученики',[...names].map(([k,v])=>[k,duplicates.indexOf(v)===duplicates.lastIndexOf(v)?v:v+' · '+k]).sort((a,b)=>a[1].localeCompare(b[1],'ru')));
-  options('subject','Все предметы',[...new Set(data.map(w=>w.subject).filter(Boolean))].map(s=>[s,subjectName(s)]));
-  options('period','Весь период',[...new Set(data.map(w=>w.name.slice(0,7)))].filter(s=>/^\d{4}-\d\d$/.test(s)&&Number.isFinite(Date.parse(s+'-01'))).sort().reverse().map(s=>[s,month(s)]));
+  options('subject','Все предметы',[...new Set([...data,...materials].map(w=>w.subject).filter(Boolean))].map(s=>[s,subjectName(s)]));
+  options('period','Весь период',[...new Set([...data.map(w=>w.name.slice(0,7)),...materials.map(f=>f.date?.slice(0,7))])].filter(s=>/^\d{4}-\d\d$/.test(s)&&Number.isFinite(Date.parse(s+'-01'))).sort().reverse().map(s=>[s,month(s)]));
   const codes=new Set(data.flatMap(w=>w.items.flatMap((i,k)=>[i.cause,...(w.history||[]).map(h=>h[k].cause)]).filter(Boolean)));
   options('status','Все пункты',[...Object.entries(filters),...[...codes].map(k=>[k,causes[k]||k])]);
   render();

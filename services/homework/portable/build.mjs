@@ -1,3 +1,5 @@
+import {sourceControl} from '../ui/analytics.mjs';
+import {appendFileSync} from 'node:fs';
 import {unchanged} from './snapshot.mjs';
 // Bundle the same live dashboard for file://. Read only the committed, public
 // repository data. Never copy a teacher's database or untracked drafts.
@@ -51,4 +53,10 @@ try{
     .replace('<script type="module" src="folders.mjs"></script>',()=>'<\x21-- KaTeX\n'+license+'-->\n<script>'+js+'</script>');
   const previous=run('git','ls-files','--','homework.html')?readFileSync('homework.html','utf8'):'';
   if(!unchanged(previous,html))writeFileSync('homework.html',html);
+  // Only aggregated counts go to public Actions logs.
+  const {checklist,review,problems}=sourceControl(data.materials);
+  const stats=c=>c.registered+'/'+c.total+' (вручную '+c.manual+')';
+  const report='HAOS-28 · чек-листы '+stats(checklist)+' · ревью '+stats(review)+' · проверить файлов '+problems;
+  console.log(report);
+  if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,report+'\n\n');
 }finally{rmSync(temp,{recursive:true,force:true});}
