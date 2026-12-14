@@ -284,6 +284,20 @@ function materialEntry({file:f,duplicate}){
     link.target='_blank';link.rel='noopener noreferrer';
     entry.firstChild.replaceWith(link);
   }
+  if(f.state==='unbound'&&Number.isInteger(f.conditions)){
+    const info=el('div',undefined,'recovery');
+    info.append(el('small',!f.conditions?'Нет размеченных условий. Сверьте первоисточник.':
+      !f.matches?'Нет точных совпадений по условию и номеру. Проверьте вариант или внешний источник.':
+      'Возможных занятий — '+f.matches+' · связь и оценки не записаны'));
+    for(const hit of f.candidates){
+      if(!/^\d{4}-\d\d-\d\d[\w-]*$/.test(hit.lesson))continue;
+      const link=el('a',hit.lesson+' · совпало '+ratio(hit.numbers.length,f.conditions)+' · № '+hit.numbers.join(', '));
+      link.href='https://github.com/ArtemLevin/students-26-27/blob/main/students/'+encodeURIComponent(f.student)+'/homework/'+hit.lesson+'/checklist-input.json';
+      link.target='_blank';link.rel='noopener noreferrer';
+      info.append(link);
+    }
+    entry.append(info);
+  }
   return entry;
 }
 function controlView(files,mode){

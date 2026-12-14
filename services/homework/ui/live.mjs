@@ -1,3 +1,4 @@
+import {evidence} from './recovery.mjs';
 import {operationalDay} from './analytics.mjs';
 import {listedChecklist} from './enumerated.mjs';
 import {identify,signature as taskKey} from './identity.mjs';
@@ -137,11 +138,17 @@ export async function audit(tree,old,versions,read,{describe,sourceDate,parseMar
     const path=f.path.slice(9);
     const prior=old.materials.find(x=>x.path===path&&x.sha===f.sha);
     const id=f.student+'/'+prior?.lesson;
+    // Revisit old unmarked reports only if this student's data changed.
+    // Avoid re-downloading every TeX on unrelated repository pushes.
+    if(prior?.state==='unbound'&&prior.candidates){
+      const own=map=>JSON.stringify(Object.entries(map).filter(([key])=>key.startsWith(f.student+'/')).sort());
+      if(own(old.versions)===own(versions)){materials.push(prior);continue;}
+    }
     // An unrelated retry cannot invalidate a previously verified checklist.
     const sameChecklist=prior?.kind==='checklist'&&versions[id]&&old.versions[id]&&
       Object.fromEntries(JSON.parse(versions[id]))['checklist-input']===
       Object.fromEntries(JSON.parse(old.versions[id]))['checklist-input'];
-    if(prior&&!prior.auto&&!['missing-checklist','ambiguous-checklist','pending'].includes(prior.state)&&(!prior.lesson||sameChecklist||versions[id]===old.versions[id])){
+    if(prior&&!prior.auto&&!['missing-checklist','ambiguous-checklist','pending','unbound'].includes(prior.state)&&(!prior.lesson||sameChecklist||versions[id]===old.versions[id])){
       materials.push(prior);continue;
     }
     const row={student:f.student,date:f.date,path,kind:f.kind,sha:f.sha,state:'pending'};
@@ -159,6 +166,12 @@ export async function audit(tree,old,versions,read,{describe,sourceDate,parseMar
     if(!meta){
       // A file name alone does not establish a match for legacy documents.
       row.state=f.kind==='review'?'unbound':'pending';
+      if(f.kind==='review'){
+        const body=text.split('\\begin{document}')[1]?.split('\\end{document}')[0]??text;
+        const entries=works.filter(w=>w.student===f.student&&!w.issue)
+          .map(w=>({lesson:w.name,tasks:w.items,subject:w.subject}));
+        Object.assign(row,evidence(body,entries,f));
+      }
       if(prior?.state==='manual'&&index.has('students/'+f.student+'/homework/'+prior.lesson+'/review-input.json'))
         Object.assign(row,prior);
       continue;

@@ -25,7 +25,7 @@ const part=(file,start,end)=>{
   return src.slice(i,j);
 };
 save('baseline.json',JSON.stringify(data));
-for(const file of ['live','online','aggregate','analytics','plans','identity','enumerated'])save(file+'.mjs',asset('ui/'+file+'.mjs'));
+for(const file of ['live','online','aggregate','analytics','plans','identity','enumerated','recovery'])save(file+'.mjs',asset('ui/'+file+'.mjs'));
 save('source.mjs',part('materials.mjs','export function check','function lessonFromStem')+
   part('operations.mjs','export function sourceDate','function json'));
 save('verdicts.mjs','const catalog='+asset('../../contracts/homework-analytics-v1/taxonomy.json')+';\n'+

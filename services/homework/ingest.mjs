@@ -1,5 +1,7 @@
-import {sources,resolveReview,suggestions} from './review-links.mjs';
+import {sources,resolveReview} from './review-links.mjs';
 import {execFileSync} from 'node:child_process';
+import {sourceDate} from './operations.mjs';
+import {evidence} from './ui/recovery.mjs';
 import {lstatSync,readFileSync,writeFileSync,mkdirSync,appendFileSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -98,7 +100,7 @@ export function ingest(paths,load,store={read,create,list,priorReviews}){
         }
         add(file,resolveReview(file,data,entries));
       }
-      else queue.push({source:file.path,reason:'review-needs-source',candidates:suggestions(data.historical,entries)});
+      else queue.push({source:file.path,reason:'review-needs-source',...evidence(data.historical,entries,{chemistry:file.chemistry,date:sourceDate(file.stem)})});
     }catch(e){defer(file,e);}
   }
   // All checklists precede their reviews, regardless of Git diff order.
