@@ -1,5 +1,88 @@
 export const LESSONS=[
   {
+    "date": "2026-12-14",
+    "ktpRefs": [],
+    "href": "14.12.26.html",
+    "title": "Пропорции. Прямая и обратная пропорциональность",
+    "navTitle": "Пропорции. Прямая и обратная пропорциональность",
+    "navSubtitle": "Преобразования пропорций, табличный метод, прямая и обратная зависимость, перевод единиц и пять этапов решения текстовой задачи.",
+    "summary": "Преобразования пропорций, табличный метод, прямая и обратная зависимость, перевод единиц и пять этапов решения текстовой задачи.",
+    "topics": [
+      "Преобразования пропорций и неизвестный член",
+      "Прямая и обратная пропорциональность",
+      "Табличное решение текстовых задач",
+      "Перевод единиц измерения и алгоритм решения"
+    ],
+    "outcomes": [
+      {
+        "competencyId": "m6_ratio_02",
+        "evidenceAnchor": "cross",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "m6_ratio_03",
+        "evidenceAnchor": "check",
+        "relation": "touched"
+      },
+      {
+        "competencyId": "m6_ratio_04",
+        "evidenceAnchor": "unknown",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "m6_ratio_07",
+        "evidenceAnchor": "direct",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "m6_ratio_08",
+        "evidenceAnchor": "inverse",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "m6_ratio_09",
+        "evidenceAnchor": "direct-task",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "m6_ratio_10",
+        "evidenceAnchor": "inverse-task",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "m6_word_01",
+        "evidenceAnchor": "units",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "m6_word_02",
+        "evidenceAnchor": "motion",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "m6_word_03",
+        "evidenceAnchor": "pump",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "m6_word_04",
+        "evidenceAnchor": "direct-task",
+        "relation": "touched"
+      },
+      {
+        "competencyId": "m6_algebra_08",
+        "evidenceAnchor": "algorithm",
+        "relation": "practiced"
+      }
+    ],
+    "materials": {
+      "html": "14.12.26.html",
+      "pdf": "../pdf_docs/14.12.26.pdf",
+      "tex": "../tex_docs/14.12.26.tex",
+      "lab": "14.12.26-lab.html"
+    }
+  },
+  {
     "date": "2026-12-10",
     "ktpRefs": [],
     "href": "10.12.26.html",
