@@ -5,6 +5,100 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-14",
+  "ktpRefs": [],
+  "href": "14.12.26.html",
+  "title": "Теория вероятностей: формула Бернулли и выбор модели",
+  "navTitle": "Теория вероятностей: формула Бернулли и выбор модели",
+  "navSubtitle": "Независимые испытания, сравнение вероятностей, хотя бы один успех, полная вероятность, случайное размещение и выбор без возвращения. Десять тренировочных заданий.",
+  "summary": "Независимые испытания, сравнение вероятностей, хотя бы один успех, полная вероятность, случайное размещение и выбор без возвращения. Десять тренировочных заданий.",
+  "topics": [
+    "Формула Бернулли и факториалы",
+    "Сравнение вероятностей и хотя бы один успех",
+    "Дерево вероятностей и полная вероятность",
+    "Равновозможные размещения",
+    "Выбор без возвращения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege05_09",
+      "evidenceAnchor": "bernoulli",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_10",
+      "evidenceAnchor": "bernoulli",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_08",
+      "evidenceAnchor": "bernoulli",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_17",
+      "evidenceAnchor": "selection",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_06",
+      "evidenceAnchor": "at-least",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege04_03",
+      "evidenceAnchor": "at-least",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_04",
+      "evidenceAnchor": "tree",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_15",
+      "evidenceAnchor": "tree",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_01",
+      "evidenceAnchor": "selection",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_03",
+      "evidenceAnchor": "selection",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_13",
+      "evidenceAnchor": "selection",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_07",
+      "evidenceAnchor": "selection",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege04_01",
+      "evidenceAnchor": "places",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege04_02",
+      "evidenceAnchor": "places",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "14.12.26.html",
+    "pdf": "../pdf_docs/14.12.26.pdf",
+    "tex": "../tex_docs/14.12.26.tex",
+    "lab": "14.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-10",
   "ktpRefs": [],
   "href": "10.12.26.html",
