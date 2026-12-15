@@ -42,7 +42,7 @@ function line(title,detail,value,action){
 }
 let hasSources=false;
 let data=[],works=[],materials=[],selectedWork=null,limit=20;
-const auditNames={noReview:'Нет JSON ревью',partialReview:'Неполное ревью',emptyReview:'Все статусы неизвестны',fullReview:'Все статусы известны',issue:'Проверить файлы'};
+const auditNames={noReview:'Нет ревью',partialReview:'Неполное ревью',emptyReview:'Без оценок',fullReview:'Полные данные',issue:'Проверить файлы'};
 const filters={known:'Есть сведения',assessed:'Есть разбор',presented:'Предъявлено',improved:'Исправлено',
   overdue:'Срок прошёл',...auditNames,...statusNames};
 const tests={known:i=>i.status!=='UNKNOWN',assessed:i=>!!i.solution,
@@ -106,6 +106,46 @@ function clearSearch(){
   $('query').value=$('status').value='';
   limit=20;
 }
+// Local navigation keeps the access token and student identifiers out of the URL.
+const sections=[...document.querySelectorAll('nav button[data-page]')];
+let activePage='home',returnPage='home',returnItem=null;
+function showSection(name,move=true){
+  activePage=name;
+  for(const tab of sections){
+    const active=tab.dataset.page===name;
+    $(tab.dataset.page).hidden=!active;
+    if(active)tab.setAttribute('aria-current','page');
+    else tab.removeAttribute('aria-current');
+  }
+  if(move){
+    sections.find(t=>t.dataset.page===name).focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+}
+for(const tab of sections)tab.onclick=()=>{
+  if(tab.dataset.page==='journal'){
+    clearSearch();records();returnPage='home';returnItem=null;$('return').textContent='К обзору';
+  }
+  showSection(tab.dataset.page);
+};
+$('return').onclick=()=>{
+  showSection(returnPage);
+  if(returnItem?.isConnected&&returnItem.getClientRects().length){
+    returnItem.focus();returnItem.scrollIntoView({block:'center'});
+  }
+};
+function findStudents(){
+  const normalize=s=>s.toLowerCase().replaceAll('ё','е').trim();
+  const search=normalize($('find').value);
+  let count=0;
+  for(const item of $('roster').children){
+    item.hidden=!$('person').value&&!normalize(item.dataset.name).includes(search);
+    if(!item.hidden)count++;
+  }
+  $('notFound').hidden=!!count;
+}
+$('find').oninput=findStudents;
+$('everyone').onclick=()=>selectPerson('');
 function drill(status='',query='',skill='',map=null,plan=null,work=null){
   selectedWork=work;
   selectedPlan=plan;
@@ -114,13 +154,19 @@ function drill(status='',query='',skill='',map=null,plan=null,work=null){
   $('query').value=query;
   $('status').value=status;
   records();
-  $('records').scrollIntoView();
+  if(activePage!=='journal'){
+    returnPage=activePage;
+    returnItem=document.activeElement;
+    $('return').textContent=activePage==='analysis'?'К аналитике':'К обзору';
+    showSection('journal');
+  }
+  if(work&&$('list').firstElementChild?.matches('details'))$('list').firstElementChild.open=true;
 }
 function selectPerson(student){
   $('person').value=student;
   clearSearch();
   render();
-  $('overview').scrollIntoView();
+  showSection('home');
 }
 function trend(){
   const quality=$('metric').value==='quality';
@@ -163,14 +209,17 @@ function trend(){
 function indicators(s){
   $('cards').replaceChildren();
   for(const [title,value,detail] of [
-    ['Чек-листы',format(s.works),format(s.reviewed)+' с ревью · '+format(s.complete)+' с полными данными'],
-    ['Охват данными',pct(s.known,s.n),ratio(s.known,s.n)+' пунктов со статусом'],
-    ['Предъявлено',format(s.presented),'В том числе неразборчиво — '+s.unreadable],
-    ['Разобрано',format(s.assessed),'Исправлено при пересдаче — '+s.improved]
+    ['Чек-листы',format(s.works),'С ревью — '+s.reviewed+' из '+s.works],
+    ['Предъявлено',ratio(s.presented,s.n),'Без сведений — '+(s.n-s.known)],
+    ['Проверено',format(s.assessed),'Частично — '+s.partial+' · неверно — '+s.incorrect],
+    ['Верно',pct(s.correct,s.assessed),s.assessed?ratio(s.correct,s.assessed)+' проверенных':'Нет оценённых решений']
   ]){
     const card=el('article');
     card.append(title,el('b',value),el('small',detail));
     $('cards').append(card);
+  }
+  if(works.some(w=>w.date<operationsStart)){
+    $('cards').lastElementChild.append(el('small','В архиве могли разбирать только ошибки.','attention'));
   }
   const meter=el('div',undefined,'meter');
   for(const n of [s.correct,s.partial,s.incorrect]){
@@ -181,7 +230,7 @@ function indicators(s){
   $('quality').replaceChildren(row('Верные решения',ratio(s.correct,s.assessed)),meter,
     el('small','Частично верно — '+s.partial+' · неверно — '+s.incorrect),
     row('Верные ответы',ratio(s.answer,s.answers)),el('small','Среди пунктов с известным или явно пропущенным ответом'),
-    row('Без сведений о результате',format(s.n-s.known)));
+    row('Неразборчиво',format(s.unreadable)),row('Исправлено при пересдаче',format(s.improved)),row('Охват данными',pct(s.known,s.n)),row('Без сведений о результате',format(s.n-s.known)));
   const audit=reviewAudit(works);
   $('reviewHint').textContent='Работ — '+works.length+' · пунктов без статуса внутри ревью — '+format(audit.gaps)+
     '. Для неполных ревью показаны только пропуски. Отсутствие JSON не говорит о сдаче задания.';
@@ -209,16 +258,25 @@ function profiles(){
   const selected=$('person').value;
   $('roster').replaceChildren();
   $('peopleTitle').textContent=selected?'Профиль · по предметам':'Ученики';
-  $('peopleHint').textContent=selected?'Выберите предмет, чтобы открыть его работы.':'Откройте профиль ученика. Справа указан охват данными.';
+  $('everyone').hidden=!selected;
+  $('find').hidden=!!selected;
+  $('peopleHint').textContent=selected?'Выберите предмет, чтобы открыть его работы.':'Выберите ученика. Справа — доля пунктов с известным статусом.';
   const groups=grouped(works,w=>selected?w.subject:w.student);
   for(const g of groups.sort((a,b)=>a.rows[0].display.localeCompare(b.rows[0].display,'ru'))){
-    $('roster').append(line(selected?(subjectName(g.id)||'Без предмета'):g.rows[0].display,
-      (selected?'':g.id+' · ')+'Ревью '+ratio(g.reviewed,g.works)+' · полных — '+g.complete+' · неполных — '+reviewAudit(g.rows).partialReview+' · без ревью — '+reviewAudit(g.rows).noReview+' · предъявлено '+g.presented+' · разобрано '+g.assessed,
+    const name=selected?(subjectName(g.id)||'Без предмета'):g.rows[0].display;
+    const item=line(name,'С ревью — '+ratio(g.reviewed,g.works)+' · проверено пунктов — '+g.assessed,
       pct(g.known,g.n),()=>{
         if(!selected)return selectPerson(g.id);
         $('subject').value=g.id||'';clearSearch();render();drill();
-      }));
+      });
+    item.dataset.name=name+' '+g.id;
+    const bar=el('progress');
+    bar.setAttribute('aria-label','Охват данными');
+    bar.max=g.n||1;bar.value=g.known;
+    item.querySelector('strong').append(bar);
+    $('roster').append(item);
   }
+  findStudents();
   const patterns=repeated(works);
   $('patterns').replaceChildren();
   for(const g of patterns){
@@ -232,6 +290,9 @@ function profiles(){
   }
   if(!patterns.length)$('patterns').append(el('p','За выбранный период повторов не обнаружено.'));
 }
+function dateLabel(name){
+  return name.replace(/^(\d{4})-(\d\d)-(\d\d)/,'$3.$2.$1');
+}
 function records(restart=true){
   if(restart)limit=20;
   const q=$('query').value.trim().toLowerCase(),key=$('status').value;
@@ -240,18 +301,19 @@ function records(restart=true){
   for(const w of works){
     if(selectedWork&&selectedWork!==w)continue;
     if(audit && reviewState(w)!==key)continue;
-    const all=[w.name,w.student,w.display,subjectName(w.subject)||''].some(s=>s.toLowerCase().includes(q));
+    const all=[w.name,dateLabel(w.name),w.student,w.display,subjectName(w.subject)||''].some(s=>s.toLowerCase().includes(q));
     const items=w.items.filter(i=>(!selectedPlan||selectedPlan.items.has(i)) && (!selectedMap||(selectedMap.student===w.student&&selectedMap.id===i.competency?.id)) &&
       (!selectedSkill||activity(w.subject,i)?.skill===selectedSkill) && (all||[i.statement,i.practiceDate||''].some(s=>s.toLowerCase().includes(q))) &&
       (!key||(audit?key!=='partialReview'||i.status==='UNKNOWN':(tests[key]?tests[key](i):i.status===key||i.cause===key))));
     if(items.length||(!selectedPlan && !selectedMap && !selectedSkill && !w.items.length && all && (!key||key==='issue')))list.push({...w,items,whole:w});
   }
-  $('scope').textContent=(audit?auditNames[key]+' · ':'')+(selectedPlan?selectedPlan.title+' · ':selectedMap?selectedMap.display+' · '+selectedMap.title+' · ':selectedSkill?selectedSkill+' · ':'')+'Работ — '+list.length+' · пунктов — '+format(list.reduce((n,w)=>n+w.items.length,0))+' · поиск и отбор ниже сводки влияют только на список';
+  $('scope').textContent=(audit?auditNames[key]+' · ':'')+(selectedPlan?selectedPlan.title+' · ':selectedMap?selectedMap.display+' · '+selectedMap.title+' · ':selectedSkill?selectedSkill+' · ':'')+'Работ — '+list.length+' · пунктов — '+format(list.reduce((n,w)=>n+w.items.length,0))+'';
   $('list').replaceChildren();
   for(const w of list.slice(0,limit)){
     const details=el('details'),head=el('summary');
-    head.append(el('b',w.display+' · '+w.name),el('small',subjectName(w.subject)||''),
-      el(w.issue?'aside':'span',w.issue||(w.review?(key==='partialReview'?'Без статуса — '+w.items.length:'Сведений — '+ratio(w.items.filter(i=>i.status!=='UNKNOWN').length,w.items.length)):'Нет JSON ревью')));
+    head.append(el('b',w.display+' · '+dateLabel(w.name)),el('small',subjectName(w.subject)||''),
+      el(w.issue?'aside':'span',w.issue||(w.review?(key==='partialReview'?'Без статуса — '+w.items.length:'Сведений — '+ratio(w.items.filter(i=>i.status!=='UNKNOWN').length,w.items.length)):'Нет ревью')));
+    if(!w.review&&!w.issue)head.lastChild.className='pending';
     const ul=el('ul');
     for(const i of w.items){
       const li=el('li');
@@ -260,12 +322,13 @@ function records(restart=true){
       for(const [k,r] of i.attempts.entries()){
         const verdict=(i.attempts.length>1?'Попытка '+(k+1)+' · ':'')+statusNames[r.status]+(r.answer?' · ответ '+answers[r.answer]:'')+
           (r.cause?' · '+(causes[r.cause]||r.cause):'');
-        li.append(el('em',verdict,r.solution&&r.solution!=='correct'?'attention':''));
+        li.append(el('em',verdict,r.solution==='incorrect'?'wrong':r.solution==='partial'?'attention':!r.solution?'unknown':''));
       }
       ul.append(li);
     }
     details.append(head,observation(w.whole),ul);$('list').append(details);
   }
+  if(!list.length)$('list').append(el('p','Работ не найдено. Измените фильтры или очистите поиск.','panel'));
   $('more').hidden=list.length<=limit;
 }
 const sourceLabels={unbound:'Привязка не подтверждена · сверить условия',pending:'Проверить наличие JSON и результат импорта',
@@ -301,9 +364,13 @@ function materialEntry({file:f,duplicate}){
   return entry;
 }
 function controlView(files,mode){
+  $('issues').hidden=true;
   $('control').hidden=mode==='archive'||!hasSources;
   if($('control').hidden)return;
   const report=sourceControl(files);
+  $('issues').textContent=format(report.problems);
+  $('issues').hidden=!report.problems;
+  $('issues').setAttribute('aria-label','Проверить файлов — '+report.problems);
   $('sourceStats').replaceChildren();
   for(const [title,c] of [['Чек-листы',report.checklist],['Ревью',report.review]]){
     const box=el('div');
@@ -353,7 +420,7 @@ function renderQueue(){
   $('queue').replaceChildren();
   $('queueSize').textContent=format(rows.length);
   for(const {w,key,detail} of rows){
-    const title=w.display+' · '+w.name+' · '+(subjectName(w.subject)||'');
+    const title=w.display+' · '+dateLabel(w.name)+' · '+(subjectName(w.subject)||'');
     const note=observations.get(workKey(w));
     $('queue').append(line(title,key==='noReview'&&note?evidenceLabel(w,note):detail,filters[key],()=>drill(key,'','',null,null,w)));
   }
@@ -426,11 +493,24 @@ function render(){
   renderExternal(external,mode);
   const current=data.find(w=>w.student===student);
   $('title').textContent=current?(current.display||student):'Домашняя работа';
-  $('info').textContent=works.length?(current?student+' · ':'Папок учеников — '+new Set(works.map(w=>w.student)).size+' · ')+
-    'по датам занятий '+works.at(-1).date+' — '+works[0].date:
-    mode==='current'?'С 13.12.2026 нет зарегистрированных занятий по выбранным фильтрам.':data.length?'Нет подходящих работ.':'Нет данных в папках учеников.';
+  const range=[...new Set(works.map(w=>w.date))].sort();
+  const dates=range.length>1?[range[0],range.at(-1)]:range;
+  $('info').textContent=works.length?[
+    current?'Чек-листы':'Учеников — '+new Set(works.map(w=>w.student)).size,
+    dates.map(dateLabel).join(' — '),
+    external.length?'Внешних работ — '+external.length:''
+  ].filter(Boolean).join(' · '):external.length?'Внешних работ — '+external.length+' · откройте раздел «Внешние».':
+    'По этим фильтрам чек-листов нет. Измените период или сбросьте фильтры.';
   attention(student,subject,period,mode);
   if(external.length)$('gettingStarted').hidden=true;
+  $('emptyAnalysis').hidden=!!works.length;
+  $('workspace').hidden=$('cards').hidden=!works.length;
+  for(const tab of sections){
+    const name=tab.dataset.page;
+    tab.hidden=(name==='outside'&&$('external').hidden)||(name==='files'&&$('control').hidden);
+    if(tab.hidden&&activePage===name)activePage='home';
+  }
+  showSection(activePage,false);
   indicators(summary(works));trend();profiles();planning();activities();heatmap();records();
 }
 function populate(){
@@ -439,7 +519,7 @@ function populate(){
   const duplicates=[...names.values()];
   options('person','Все ученики',[...names].map(([k,v])=>[k,duplicates.indexOf(v)===duplicates.lastIndexOf(v)?v:v+' · '+k]).sort((a,b)=>a[1].localeCompare(b[1],'ru')));
   options('subject','Все предметы',[...new Set([...data,...materials].map(w=>w.subject).filter(Boolean))].map(s=>[s,subjectName(s)]));
-  options('period','Весь период',[...new Set([...data.map(w=>w.name.slice(0,7)),...materials.map(f=>f.date?.slice(0,7))])].filter(s=>/^\d{4}-\d\d$/.test(s)&&Number.isFinite(Date.parse(s+'-01'))).sort().reverse().map(s=>[s,month(s)]));
+  options('period','Все месяцы',[...new Set([...data.map(w=>w.name.slice(0,7)),...materials.map(f=>f.date?.slice(0,7))])].filter(s=>/^\d{4}-\d\d$/.test(s)&&Number.isFinite(Date.parse(s+'-01'))).sort().reverse().map(s=>[s,month(s)]));
   const codes=new Set(data.flatMap(w=>w.items.flatMap((i,k)=>[i.cause,...(w.history||[]).map(h=>h[k].cause)]).filter(Boolean)));
   options('status','Все пункты',[...Object.entries(filters),...[...codes].map(k=>[k,causes[k]||k])]);
   render();
@@ -461,7 +541,8 @@ $('metric').onchange=trend;
 $('clear').onclick=()=>drill();
 $('more').onclick=()=>{limit+=20;records(false);};
 $('reset').onclick=()=>{
-  for(const id of ['period','person','subject','attempt','metric','topic','planKind'])$(id).selectedIndex=0;
+  $('find').value='';
+  for(const id of ['windowMode','period','person','subject','attempt','metric','topic','planKind'])$(id).selectedIndex=0;
   clearSearch();render();
 };
 if(globalThis.HAOS_SNAPSHOT){
