@@ -1,4 +1,4 @@
-import {LESSONS, getLatestLesson, formatLongDateRu} from './lesson-registry.js?v=20261210';
+import {LESSONS, getLatestLesson, formatLongDateRu} from './lesson-registry.js?v=20261215';
 
 // Presentation adapter: only reads canonical lesson registry and competency map.
 // Preserve the existing competency-map.js as the sole owner of student mastery.
