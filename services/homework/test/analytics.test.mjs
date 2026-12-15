@@ -86,3 +86,27 @@ test('review audit is exclusive and unknown evidence can be supplied on retry',a
   assert.deepEqual(reviewAudit(project(data)),initial);
   assert.deepEqual(reviewAudit(project(data,true)),{...initial,partialReview:0,fullReview:2,gaps:1});
 });
+
+import {recentChange,workQueue} from '../ui/analytics.mjs';
+test('comparison uses complete distinct current dates with one subject and selected retry',()=>{
+  const example=(name,solution)=>({...work,name,items:[{status:solution==='correct'?'CORRECT':'INCORRECT',solution}]});
+  const first=example('2026-12-13','incorrect');
+  const second=example('2026-12-14','correct');
+  const retry={...first,history:[[{status:'CORRECT',solution:'correct'}]]};
+  assert.equal(recentChange(project([retry,second])).delta,100);
+  assert.equal(recentChange(project([retry,second],true)).delta,0);
+  assert.equal(recentChange(project([first,second,example('2026-12-14-extra','incorrect')])).delta,50);
+  assert.equal(recentChange(project([second,example('2026-12-15','incorrect')])).delta,-100);
+  for(const item of [{...first,review:false},{...first,issue:'invalid'},{...first,subject:'physics'},
+    {...first,external:true},{...first,name:'2026-12-12'},{...first,items:[...first.items,{status:'UNKNOWN'}]}]){
+    assert.equal(recentChange(project([item,second])),null);
+  }
+  assert.equal(recentChange([]),null);
+});
+test('local notes prioritize actual receipts without changing missing data',()=>{
+  const rows=project(['a','b','c'].map(student=>({...work,student,review:false,items:[{status:'UNKNOWN'}]})));
+  const before=summary(rows);
+  const tasks=workQueue(rows,w=>({a:'absent',c:'received'})[w.student]);
+  assert.deepEqual(tasks.map(t=>t.action),['grade','confirm','follow']);
+  assert.deepEqual(summary(rows),before);
+});

@@ -265,3 +265,32 @@ export function inputIdentity(snapshot){
   return JSON.stringify([Object.entries(snapshot.versions).sort(),
     snapshot.materials.map(f=>[f.path,f.sha]).sort()]);
 }
+
+// Compare only fully assessed dates within one subject. Selective archive
+// reviews and independent external papers cannot support this comparison.
+export function recentChange(rows){
+  const current=rows.filter(w=>!w.external&&w.date>=operationsStart);
+  const subjects=new Set(current.map(w=>w.subject));
+  if(subjects.size!==1||!current[0].subject)return null;
+  const dates=grouped(current,w=>w.date)
+    .filter(g=>g.n&&g.assessed===g.n&&g.rows.every(w=>w.review&&!w.issue&&w.items.length))
+    .sort((a,b)=>b.id.localeCompare(a.id));
+  if(dates.length<2)return null;
+  const [last,prior]=dates;
+  const delta=100*(last.correct*prior.n-prior.correct*last.n)/(last.n*prior.n);
+  return {last,prior,delta};
+}
+
+// A teacher's temporary note can change the next action, never a grade.
+export function workQueue(rows,noteFor){
+  return concerns(rows).map(row=>{
+    const note=row.key==='noReview'?noteFor(row.w):'';
+    const action=note==='received'?'grade':note==='absent'?'follow':
+      row.key==='issue'?'file':row.key==='UNREADABLE'?'photo':
+      row.key==='noReview'?'confirm':'complete';
+    return {...row,note,action};
+  }).sort((a,b)=>{
+    const rank={grade:0,file:1,photo:2,complete:3,confirm:4,follow:5};
+    return rank[a.action]-rank[b.action]||b.w.date.localeCompare(a.w.date);
+  });
+}
