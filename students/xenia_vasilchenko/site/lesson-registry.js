@@ -5,6 +5,110 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-15",
+  "ktpRefs": [],
+  "href": "15.12.26.html",
+  "title": "Текстовые задачи: уравнения, дроби и проценты",
+  "navTitle": "Текстовые задачи: уравнения, дроби и проценты",
+  "navSubtitle": "15 декабря: перевод условия в уравнение, смешанные числа, устранение знаменателей, таблицы «до/после» при переливании и проценты через пропорцию. Путь А: 10 заданий.",
+  "summary": "15 декабря: перевод условия в уравнение, смешанные числа, устранение знаменателей, таблицы «до/после» при переливании и проценты через пропорцию. Путь А: 10 заданий.",
+  "topics": [
+    "От текста к уравнению",
+    "Десятичные и смешанные числа",
+    "Устранение дробных знаменателей",
+    "Сумма нескольких величин и скобки",
+    "Переливание: таблица до и после",
+    "Проценты и пропорции"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "eq_01",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_11",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_02",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_04",
+      "evidenceAnchor": "transfer",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_06",
+      "evidenceAnchor": "decimal",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "dec_14",
+      "evidenceAnchor": "decimal",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_base_06",
+      "evidenceAnchor": "denominators",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_12",
+      "evidenceAnchor": "denominators",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_08",
+      "evidenceAnchor": "denominators",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "brackets",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "frac_ops_14",
+      "evidenceAnchor": "transfer",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_16",
+      "evidenceAnchor": "transfer",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_18",
+      "evidenceAnchor": "percent",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_15",
+      "evidenceAnchor": "percent",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_09",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_16",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "15.12.26.html",
+    "pdf": "../pdf_docs/15.12.26.pdf",
+    "tex": "../tex_docs/15.12.26.tex"
+  }
+},
+{
   "date": "2026-12-10",
   "ktpRefs": [],
   "href": "10.12.26.html",
