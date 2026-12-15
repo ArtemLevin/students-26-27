@@ -5,6 +5,51 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-14",
+  "ktpRefs": [],
+  "href": "14.12.26.html",
+  "title": "Правильная треугольная пирамида",
+  "navTitle": "Правильная треугольная пирамида",
+  "navSubtitle": "Ксения Клыкова · 14 декабря 2026: высота, апофема, боковое ребро, площадь поверхности и объём; повторение уравнений с несколькими модулями.",
+  "summary": "Ксения Клыкова · 14 декабря 2026: высота, апофема, боковое ребро, площадь поверхности и объём; повторение уравнений с несколькими модулями.",
+  "topics": [
+    "Правильная треугольная пирамида",
+    "Высота и апофема",
+    "Площадь поверхности и объём",
+    "Прямые и обратные задачи",
+    "Уравнения с несколькими модулями"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t3_pyramid",
+      "evidenceAnchor": "lengths",
+      "relation": "practiced",
+      "label": "Высота, апофема и боковое ребро пирамиды",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_surface",
+      "evidenceAnchor": "area",
+      "relation": "touched",
+      "label": "Боковая и полная поверхность пирамиды",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_selection",
+      "evidenceAnchor": "modules",
+      "relation": "practiced",
+      "label": "Отбор корней и граничных точек",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "14.12.26.html",
+    "pdf": "../pdf_docs/14.12.26.pdf",
+    "tex": "../tex_docs/14.12.26.tex",
+    "lab": "14.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-12",
   "ktpRefs": [],
   "href": "12.12.26.html",
