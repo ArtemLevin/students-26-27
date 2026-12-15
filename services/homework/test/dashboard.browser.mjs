@@ -59,13 +59,15 @@ try {
     await page.goto(url);
     await page.locator('#openArchive').click();
     assert.equal(await page.locator('#windowMode').inputValue(),'archive');
+    await page.click('[data-page=journal]');
     await page.locator('summary').click();
     assert.equal(await page.locator('li p').textContent(),'<img src=x>');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     source[0].items[0].competency={id:'a1',title:'Проверка карты'};
     source[0].items[0].status='UNREADABLE';
     await page.locator('#refresh').click();
-    await page.getByText('Неразборчиво',{exact:true}).waitFor({state:'attached'});
+    await page.locator('#list em').getByText('Неразборчиво',{exact:true}).waitFor({state:'attached'});
+    await page.click('[data-page=analysis]');
     await page.locator('#links button').click();
     assert.match(await page.locator('#scope').textContent(),/Проверка карты/);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
