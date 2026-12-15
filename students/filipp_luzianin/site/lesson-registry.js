@@ -1,5 +1,111 @@
 export const LESSONS=[
 {
+  "date": "2026-12-15",
+  "ktpRefs": [
+    "ktp-001"
+  ],
+  "href": "15.12.26.html",
+  "title": "Движение по окружности. Кинематика и динамика",
+  "navTitle": "Движение по окружности. Кинематика и динамика",
+  "navSubtitle": "Период, частота, линейная и угловая скорости, центростремительное ускорение, трение покоя на повороте и вращающемся диске.",
+  "summary": "Период, частота, линейная и угловая скорости, центростремительное ускорение, трение покоя на повороте и вращающемся диске.",
+  "topics": [
+    "Период и частота вращения",
+    "Линейная и угловая скорости",
+    "Центростремительное ускорение",
+    "Движение автомобиля на повороте",
+    "Тело на вращающемся диске"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "phy9-orb-01-01",
+      "evidenceAnchor": "period",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-orb-01-02",
+      "evidenceAnchor": "speed",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-orb-01-03",
+      "evidenceAnchor": "speed",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-orb-01-04",
+      "evidenceAnchor": "acceleration",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-orb-01-05",
+      "evidenceAnchor": "acceleration",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "phy9-dyn-01-03",
+      "evidenceAnchor": "turn",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "phy9-dyn-01-04",
+      "evidenceAnchor": "turn",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "phy9-dyn-01-05",
+      "evidenceAnchor": "turn",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "phy9-dyn-01-07",
+      "evidenceAnchor": "turn",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "phy9-dyn-02-01",
+      "evidenceAnchor": "turn",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "phy9-dyn-02-02",
+      "evidenceAnchor": "turn",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "phy9-dyn-02-04",
+      "evidenceAnchor": "friction",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "phy9-dyn-02-06",
+      "evidenceAnchor": "turn",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "phy9-dyn-03-01",
+      "evidenceAnchor": "turn",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "phy9-dyn-03-04",
+      "evidenceAnchor": "acceleration",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "phy9-lab-03-01",
+      "evidenceAnchor": "check",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "15.12.26.html",
+    "pdf": "../pdf_docs/15.12.26.pdf",
+    "tex": "../tex_docs/15.12.26.tex",
+    "lab": "15.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-08",
   "ktpRefs": [
     "ktp-001"
