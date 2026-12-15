@@ -1,0 +1,76 @@
+name: Isolated Sofia publication validation
+on:
+  push:
+    branches: ['verify/sofya-luzianina-2026-12-15']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /design-system/
+            /pipeline/
+            /scripts/
+            /shared/
+            /students/sofya_luzianina/
+            /students/**/index.html
+            /students/**/design.json
+            /students/**/dashboard.js
+            /students/**/lesson-registry.js
+            /students/**/competence-config.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Canonical dry-run and apply
+        run: |
+          set -euo pipefail
+          intent=pipeline/publication-intents/sofya_luzianina/2026-12-15.json
+          node scripts/publish-lesson.mjs sofya_luzianina 15.12.26 --intent "$intent" --dry-run > /tmp/plan.json
+          cat /tmp/plan.json
+          node -e 'const p=require("/tmp/plan.json");if(!p.executable||p.reviewItems.length||p.conflicts.length||p.warnings.length||Object.keys(p.masteryChanges||{}).length)process.exit(1)'
+          node scripts/publish-lesson.mjs sofya_luzianina 15.12.26 --intent "$intent" > /tmp/applied.json
+          cat /tmp/applied.json
+          node scripts/student.mjs validate sofya_luzianina
+          node scripts/publish-lesson.mjs sofya_luzianina 15.12.26 --intent "$intent" --dry-run > /tmp/replay.json
+          node -e 'const p=require("/tmp/replay.json");if(!p.executable||p.reviewItems.length||p.conflicts.length||p.warnings.length||p.changedFiles.length)process.exit(1)'
+          git status --short
+      - name: Install browser harness
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lesson-qa" --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/lesson-qa/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+      - name: Canonical lesson and cabinet browser QA
+        run: |
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/lesson-qa/node_modules/playwright/index.mjs" node scripts/ci/lesson-browser-qa.mjs --student sofya_luzianina --date 2026-12-15 --require-intent --check-cabinet
+      - name: Export only public canonical outputs
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          const p=JSON.parse(fs.readFileSync('/tmp/applied.json','utf8'));
+          const allowed=new Set([
+            'students/sofya_luzianina/site/data/lessons/2026-12-15.lesson.json',
+            'students/sofya_luzianina/site/data/ktp-state.json',
+            'students/sofya_luzianina/site/data/mastery-state.json',
+            'students/sofya_luzianina/site/lesson-registry.js',
+            'students/sofya_luzianina/site/dashboard.js',
+            'students/sofya_luzianina/site/index.html'
+          ]);
+          for(const path of p.changedFiles){
+            if(!allowed.has(path)) throw Error('Unexpected canonical path '+path);
+            const bytes=fs.readFileSync(path), b64=bytes.toString('base64');
+            const hash=crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+            console.log('CANONICAL_BEGIN '+JSON.stringify({path,hash}));
+            for(let i=0;i<b64.length;i+=3000) console.log('CANONICAL_PART '+b64.slice(i,i+3000));
+            console.log('CANONICAL_END');
+          }
+          console.log('CANONICAL_PASS');
+          JS
