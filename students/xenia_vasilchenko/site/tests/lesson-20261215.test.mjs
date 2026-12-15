@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { LESSONS } from '../lesson-registry.js';
+const read=name=>fs.readFileSync(new URL('../'+name,import.meta.url),'utf8');
+test('15 December lesson metadata, sources and evidence agree',()=>{const lesson=LESSONS.find(x=>x.date==='2026-12-15');assert.ok(lesson);assert.equal(LESSONS.filter(x=>x.date==='2026-12-15').length,1);const meta=JSON.parse(read('data/lessons/2026-12-15.lesson.json'));const intent=JSON.parse(read('data/publication-intents/2026-12-15.json'));const page=read('15.12.26.html');assert.deepEqual(lesson.outcomes,meta.outcomes.map(({masteryClaim,...rest})=>rest));assert.deepEqual(meta.outcomes,intent.outcomes.map(({competencyId,evidenceAnchor,relation,masteryClaim})=>({competencyId,evidenceAnchor,relation,masteryClaim})));assert.equal(meta.outcomes.every(o=>o.masteryClaim===null),true);for(const o of meta.outcomes)assert.ok(page.includes('id="'+o.evidenceAnchor+'"'));assert.equal((page.match(/<summary>Ответ<\/summary>/g)||[]).length,10);assert.ok(read('index.html').includes('competency-map-lesson-20261215.js'));});
+test('water model conserves volume and has unique solution on the chosen range',()=>{let roots=[];for(let x=6;x<=48;x+=3){let before=[2*x/3,x,80-5*x/3],after=[before[0]-4,before[1]-6,before[2]+10];assert.equal(before.reduce((s,n)=>s+n,0),80);assert.equal(after.reduce((s,n)=>s+n,0),80);assert.ok(after.every(n=>n>=0));if(Math.abs(after[2]-3*(after[0]+after[1])/5)<1e-8)roots.push(x);}assert.deepEqual(roots,[36]);});
