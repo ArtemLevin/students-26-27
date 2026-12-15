@@ -104,6 +104,36 @@ export function ingest(paths,load,store={read,create,list,priorReviews}){
       else queue.push({source:file.path,reason:'review-needs-source',...evidence(data.historical,entries,{chemistry:file.chemistry,date:sourceDate(file.stem)})});
     }catch(e){defer(file,e);}
   }
+  // A retry can arrive before its predecessor, even in separate workflow
+  // runs. Only reconsider numbered TeX for the same student and assignment.
+  const triggered=new Map();
+  function trigger(path){
+    const m=/^students\/([a-z0-9_]+)\/homework\/([^/]+)\/(?:review-input|external-input|attempts\/(\d+))\.json$/.exec(path);
+    if(!m)return;
+    const [,student,name,n]=m;
+    if(!triggered.has(student))triggered.set(student,new Map());
+    const lessons=triggered.get(student);
+    lessons.set(name,Math.min(lessons.get(name)??Infinity,Number(n||1)));
+  }
+  if(store.priorReviews){
+    for(const path of [...paths,...pending.keys()])trigger(path);
+    for(const [student,lessons] of triggered){
+      for(const path of store.priorReviews(student)){
+        const file=describe(path);
+        if(!file||file.student!==student||file.kind!=='review'||file.ext!=='tex'||
+           !/-attempt-\d+$/i.test(file.stem)||paths.includes(path))continue;
+        try{
+          let data=decode(file,load(path));
+          if(data.automatic){
+            if(!index.has(student))index.set(student,sources(student,store.list(student),store.read));
+            data=resolveReview(file,data,index.get(student));
+          }
+          if(!data.path||!(lessons.get(data.path.split('/')[3])<data.attempt))continue;
+          if(!pending.get(data.path)?.some(g=>g.file.path===path))add(file,data);
+        }catch{/* Unrelated invalid or ambiguous markers remain in source control. */}
+      }
+    }
+  }
   // All checklists precede their reviews, regardless of Git diff order.
   const groups=[...pending.values()].sort(([a],[b])=>
     Number(!!a.data.sheet)-Number(!!b.data.sheet)||a.data.attempt-b.data.attempt);

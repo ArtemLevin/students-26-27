@@ -1,21 +1,24 @@
 import {plots} from './plots.mjs';
 import katex from 'katex';
+import 'katex/contrib/mhchem';
+import {notation,normalizeUnits,mathOptions} from './notation.mjs';
 
 // Never insert raw worksheet markup. Only KaTeX constructs MathML nodes.
 const segments=/\$\$([\s\S]*?)\$\$|\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|(?<!\\)\$((?:\\.|[^$\\])+?)\$/g;
+function prose(value){
+  return value.replace(/\\qquad\b/g,'\u2003\u2003').replace(/\\quad\b/g,'\u2003');
+}
 function inline(parent,text){
+  text=normalizeUnits(text);
   let start=0;
   for(const m of text.matchAll(segments)){
-    parent.append(text.slice(start,m.index));
+    parent.append(prose(text.slice(start,m.index)));
     const formula=m[1]??m[2]??m[3]??m[4];
     const span=document.createElement('span');
     const display=m[1]!=null||m[2]!=null;
     span.className=display?'equation block':'equation';
     try{
-      katex.render(formula,span,{output:'mathml',displayMode:display,trust:false,
-        throwOnError:true,strict:'ignore',maxExpand:500,maxSize:12,
-        macros:{'\\tg':'\\tan','\\ctg':'\\cot','\\vct':'\\vec{#1}','\\vect':'\\vec{#1}',
-          '\\unit':'\\,\\text{#1}','\\kmh':'\\,\\text{км/ч}','\\kg':'\\,\\text{кг}'}});
+      katex.render(notation(formula),span,mathOptions(display));
       span.querySelector('annotation')?.remove();
     }catch{
       span.textContent=formula;
@@ -24,7 +27,7 @@ function inline(parent,text){
     parent.append(span);
     start=m.index+m[0].length;
   }
-  parent.append(text.slice(start));
+  parent.append(prose(text.slice(start)));
 }
 
 function table(parent,body){

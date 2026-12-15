@@ -24,7 +24,7 @@ export function summary(works){
   return metrics(works.filter(w=>!w.external));
 }
 export function solutionQuality(works){
-  const {assessed,correct,partial,incorrect}=metrics(works.filter(w=>!w.issue));
+  const {assessed,correct,partial,incorrect}=metrics(works.filter(w=>!w.external||!w.issue));
   return {assessed,correct,partial,incorrect};
 }
 function metrics(works){

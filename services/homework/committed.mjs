@@ -11,7 +11,7 @@ import {operationsStart} from './ui/analytics.mjs';
 export function committedSnapshot(cwd=process.cwd()){
   const git=(...args)=>execFileSync('git',args,{cwd,maxBuffer:64000000});
   const revision=git('rev-parse','HEAD').toString().trim();
-  const tree=git('ls-tree','-rz',revision,'students').toString().split('\0').filter(Boolean).map(line=>{
+  const tree=git('ls-tree','-rz',revision,'students','services/homework').toString().split('\0').filter(Boolean).map(line=>{
     const i=line.indexOf('\t'),[mode,type,sha]=line.slice(0,i).split(' ');
     return {mode,type,sha,path:line.slice(i+1)};
   });

@@ -59,9 +59,9 @@ test('bad JSON affects one work, preserves the last good result and recovers',as
   next.tree[1].sha='broken';
   next.tree.push(...tree(2).tree.map(e=>({...e,path:e.path.replace('demo','other')})));
   const bad=await update(orig,match,key=>key==='broken'?'{':read(key),next);
-  assert.equal(summary(bad.works).incorrect,2);
+  assert.equal(summary(bad.works).incorrect,1);
   assert.equal(summary(bad.works).issues,1);
-  assert.match(bad.works[0].issue,/версия/);
+  assert.equal(bad.works[0].previousResult.items[0].solution,'incorrect');
   const fixed=await update(bad,match,read,tree(2));
   assert.equal(summary(fixed.works).issues,0);
   assert.equal(summary(fixed.works).incorrect,1);
@@ -75,7 +75,7 @@ test('bad new retry preserves first attempt and previously validated retries',as
   assert.equal(summary(cold.works).incorrect,1);
   assert.match(cold.works[0].issue,/№ 2/);
   const warm=await update(valid,match,corrupt,broken);
-  assert.equal(summary(project(warm.works,true)).correct,1);
+  assert.equal(summary(project(warm.works,true)).correct,0);
   assert.equal(summary(warm.works).incorrect,1);
 });
 test('auto is re-evaluated when a second identical checklist arrives or disappears',async()=>{
@@ -111,4 +111,59 @@ test('unmarked sources show candidates only and reconsider later registrations',
   const second=await load(first,['13','14']);
   assert.equal(second.materials[0].matches,2);
   assert.equal(summary(second.works).reviewed,0);
+});
+test('manual links are derived from current locators, including removal and restoration',async()=>{
+  const path='students/demo/review_docs/16.12.26.tex';
+  const load=(old,linked)=>update(old,match,key=>{
+    if(key==='source')return 'unmarked';
+    if(key==='linked'){
+      const r=sheet(true);r.rows[0].locator='review_docs/16.12.26.tex · exercise № 1';
+      return JSON.stringify(r);
+    }
+    return read(key);
+  },{truncated:false,tree:[...tree(2).tree.map((e,i)=>i&&linked?{...e,sha:'linked'}:e),
+    {type:'blob',path,sha:'source'}]}, {describe,parseMarker,sourceDate,now:Date.parse('2026-12-16')});
+  const first=await load(start,true);
+  assert.equal(first.materials[0].state,'manual');
+  const removed=await load(first,false);
+  assert.equal(removed.materials[0].state,'unbound');
+  assert.equal((await load(removed,true)).materials[0].state,'manual');
+});
+test('all unknown public review cannot become a linked source',async()=>{
+  const empty={format:'haos-unbound-1',rows:[{...task,status:'UNKNOWN'}]};
+  const bad=await update(start,match,k=>k==='review-input'?JSON.stringify(empty):read(k),tree(2));
+  assert.ok(bad.works[0].issue);
+  assert.equal(summary(bad.works).reviewed,0);
+});
+test('overview and source quality count the same verified prefix after a broken retry',async()=>{
+  const {solutionQuality}=await import('../ui/analytics.mjs');
+  const previous=await update(start,match,read,tree(3));
+  for(const n of [1,2]){
+    const next=tree(3);
+    next.tree[n].sha='bad';
+    const result=await update(previous,match,k=>k==='bad'?'{':read(k),next);
+    for(const last of [false,true]){
+      const list=project(result.works,last);
+      assert.equal(summary(list).assessed,n-1);
+      assert.equal(solutionQuality(list).assessed,n-1);
+      assert.equal(summary(list).correct,0);
+    }
+  }
+});
+test('build metadata tracks names, competency files and UI, ignoring bot output',async()=>{
+  const {buildInputs}=await import('../ui/live.mjs');
+  const extra=['students/demo/student-contract.json','students/demo/site/data/lessons/2026-12-13.lesson.json',
+    'students/demo/site/data/competency-catalog.json','services/homework/ui/folders.mjs','homework.html']
+    .map((path,i)=>({path,sha:String(i),type:'blob'}));
+  const first=await update(start,match,read,tree(1));
+  const next=await update(first,match,read,{...tree(1),tree:[...tree(1).tree,...extra]});
+  assert.equal(next.buildInputs.length,4);
+  assert.deepEqual(next.buildInputs,buildInputs(extra.slice(0,4).reverse()));
+  assert.notDeepEqual(next.buildInputs,first.buildInputs);
+});
+test('explicit public deadlines reach the online reader and malformed dates fail',async()=>{
+  const dueAt='2026-12-18T18:00:00+03:00';
+  const load=value=>update(start,match,()=>JSON.stringify({...checklist,blocks:[{tasks:[task],dueAt:value}]}),tree(1));
+  assert.equal((await load(dueAt)).works[0].items[0].dueAt,dueAt);
+  assert.ok((await load('2026-02-31T12:00:00Z')).works[0].issue);
 });

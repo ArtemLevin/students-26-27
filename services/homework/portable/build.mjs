@@ -1,3 +1,4 @@
+import {slot} from './template.mjs';
 import {sourceControl} from '../ui/analytics.mjs';
 import {appendFileSync} from 'node:fs';
 import {unchanged} from './snapshot.mjs';
@@ -33,30 +34,23 @@ try{
 
   }
   const bytes=gzipSync(JSON.stringify(data),{level:9}).toString('base64');
-  const online=read('online.mjs').replace("await (await fetch('./baseline.json')).json()",
-    "await new Response(new Blob([Uint8Array.from(atob('HAOS_BUNDLE_PAYLOAD'),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).json()")
-    .replace('  let cache,lastCheck=0;', "  let cache,lastCheck=0;\n  try{const saved=JSON.parse(localStorage.getItem('haos-'+current.revision));if(saved?.works?.length)current=saved;}catch{}")
-    .replace('try{await cache?.put(key,new Response(JSON.stringify(next)));}',"try{localStorage.setItem('haos-'+dataKey,JSON.stringify(next));await cache?.put(key,new Response(JSON.stringify(next)));}")
-    .replace("  const key='/cache/snapshot-'", "  const dataKey=current.revision;\n  const key='/cache/snapshot-'");
-  writeFileSync(join(out,'online.mjs'),online);
-  const ui=read('folders.mjs').replace("el('p',i.statement)","statement(i.statement)");
-  if(!ui.includes('statement(i.statement)'))throw Error('Missing statement renderer');
-  const result=buildSync({stdin:{contents:"import {statement} from "+JSON.stringify(join(here,'math.mjs'))+";\n"+ui,
-    resolveDir:out},bundle:true,format:'iife',target:'es2022',minify:true,write:false,charset:'utf8'});
+  writeFileSync(join(out,'runtime.mjs'),'export {start,statement} from '+JSON.stringify(join(here,'adapter.mjs'))+';');
+  const result=buildSync({entryPoints:[join(out,'folders.mjs')],bundle:true,format:'iife',
+    target:'es2022',minify:true,write:false,charset:'utf8'});
   // Keep the payload out of esbuild's character frequency analysis. Otherwise
   // a timestamp alone can change every minified identifier in the application.
-  const js=result.outputFiles[0].text.replace('HAOS_BUNDLE_PAYLOAD',bytes).replace(/<\/script/gi,'<\\/script');
+  const js=slot(result.outputFiles[0].text,'HAOS_BUNDLE_PAYLOAD',bytes).replace(/<\/script/gi,'<\\/script');
   const license=readFileSync(join(here,'node_modules/katex/LICENSE'),'utf8');
-  const html=read('index.html').replace('<head>',"<head><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'\">")
-    .replace('</style>',readFileSync(join(here,'math.css'),'utf8')+'</style>')
-    .replace('Подключение…','Открываю данные…')
-    .replace('<script type="module" src="folders.mjs"></script>',()=>'<\x21-- KaTeX\n'+license+'-->\n<script>'+js+'</script>');
+  let html=slot(read('index.html'),'<head>',"<head><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'\">");
+  html=slot(html,'</style>',readFileSync(join(here,'math.css'),'utf8')+'</style>');
+  html=slot(html,'Подключение…','Открываю данные…');
+  html=slot(html,'<script type="module" src="folders.mjs"></script>','<\x21-- KaTeX\n'+license+'-->\n<script>'+js+'</script>');
   const previous=run('git','ls-files','--','homework.html')?readFileSync('homework.html','utf8'):'';
   if(!unchanged(previous,html))writeFileSync('homework.html',html);
   // Only aggregated counts go to public Actions logs.
   const {checklist,review,problems}=sourceControl(data.materials);
   const stats=c=>c.registered+'/'+c.total+' (вручную '+c.manual+')';
-  const report='HAOS-28 · чек-листы '+stats(checklist)+' · ревью '+stats(review)+' · проверить файлов '+problems;
+  const report='HAOS-37 · чек-листы '+stats(checklist)+' · ревью '+stats(review)+' · проверить файлов '+problems;
   console.log(report);
   if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,report+'\n\n');
 }finally{rmSync(temp,{recursive:true,force:true});}

@@ -1,3 +1,4 @@
+import {sourceDate} from './source.mjs';
 // Shared by the importer, offline builder and live reader. A missing checklist
 // never creates an external work. Only this explicit, closed schema does.
 function requireExternal(condition){
@@ -28,7 +29,7 @@ export function externalItems(input,student,name,attempt){
     /^[a-z0-9_]+$/.test(student)&&['math','physics','chemistry'].includes(input.subject)&&
     ['exam','school','book','other'].includes(input.source)&&typeof input.ref==='string'&&
     /^[1-9]\d{0,8}$/.test(input.ref)&&typeof date==='string'&&/^\d{4}-\d\d-\d\d$/.test(date)&&
-    date>='2026-12-13'&&Number.isFinite(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date&&
+    date>='2026-12-13'&&date<=new Date(Date.now()+10800000).toISOString().slice(0,10)&&Number.isFinite(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date&&
     name===externalName(input)&&Number.isInteger(attempt)&&attempt>=1&&attempt<=999&&input.attempt===attempt&&
     Array.isArray(rows)&&rows.length>0&&rows.length<=1000);
   const seen=new Map();
@@ -75,6 +76,9 @@ export function externalMarker(file,meta){
   fields(input,['format','student','subject','source','ref','date','attempt','rows']);
   const lesson=externalName(input);
   externalItems(input,file.student,lesson,input.attempt);
+  const day=sourceDate(file.stem);
+  requireExternal(day&&day<=new Date(Date.now()+10800000).toISOString().slice(0,10)&&
+    (input.attempt===1?day===input.date:day>=input.date));
   const suffix=/-attempt-(\d+)$/i.exec(file.stem);
   requireExternal((!file.chemistry||input.subject==='chemistry')&&
     (input.attempt===1?!suffix:suffix?.[1]===String(input.attempt)));

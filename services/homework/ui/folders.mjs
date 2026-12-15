@@ -1,8 +1,7 @@
 import {nextLesson,lessonAction} from './plans.mjs';
 import {subjectName} from './aggregate.mjs';
 import {solutionQuality,sourceControl,evidenceLabel,project,summary,grouped,repeated,activity,activityGroups,competencyGroups,reviewState,reviewAudit,recentChange,workQueue,inWindow,operationsStart} from './analytics.mjs';
-const token=location.hash.slice(1);
-if(!globalThis.HAOS_SNAPSHOT)history.replaceState(null,'','/');
+import {start,statement} from './runtime.mjs';
 const $=id=>document.getElementById(id);
 const statusNames={UNKNOWN:'Нет сведений',NOT_PRESENTED:'Не предъявлено',UNREADABLE:'Неразборчиво',
   CORRECT:'Верно',CORRECT_WITH_MINOR_NOTATION:'Верно с замечанием к записи',
@@ -460,7 +459,7 @@ $('removeScope').onclick=()=>{
 };
 function taskRow(i){
   const li=el('li');
-  li.append(el('small',[(i.practiceDate||''),i.stream==='exercise'?'Задача':'Формула',i.number+(i.part?'.'+i.part:''),i.dueAt?'· срок '+i.dueAt:''].join(' ')),el('p',i.statement));
+  li.append(el('small',[(i.practiceDate||''),i.stream==='exercise'?'Задача':'Формула',i.number+(i.part?'.'+i.part:''),i.dueAt?'· срок '+i.dueAt:''].join(' ')),statement(i.statement));
   if(i.competency)li.append(el('small','Heatmap · возможная связь · '+i.competency.title+' · '+i.competency.id));
   for(const [k,r] of i.attempts.entries()){
     const verdict=(i.attempts.length>1?'Попытка '+(k+1)+' · ':'')+statusNames[r.status]+(r.answer?' · ответ '+answers[r.answer]:'')+
@@ -477,6 +476,13 @@ function journalEntry(w,items){
     el(w.issue?'aside':'span',w.issue||(filtered?'Отобрано — '+ratio(items.length,w.items.length):summaryText)));
   if(!w.review&&!w.issue)head.lastChild.className='pending';
   details.append(head,observation(w));
+  if(w.previousResult){
+    const old=el('details'),caption=el('summary','Предыдущая версия · для сверки');
+    const [prior]=project([{...w.previousResult,name:w.name}],true);
+    const list=el('ul');
+    list.append(...prior.items.map(taskRow));
+    old.append(caption,list);details.append(old);
+  }
   const ul=el('ul');
   if(filtered){
     const toggle=el('button',undefined,'expandWork');
@@ -676,7 +682,7 @@ function receive(payload){
   hasSources=Array.isArray(payload.materials);
   materials=payload.materials??[];
   for(const work of data)if(work.review)observations.delete(workKey(work));
-  clearSearch();
+  selectedWork=null;
   populate();
 }
 function renderExternal(external,mode){
@@ -754,17 +760,6 @@ function populate(){
   options('status','Все пункты',[...Object.entries(filters),...[...codes].map(k=>[k,causes[k]||k])]);
   render();
 }
-async function refresh(){
-  $('refresh').disabled=true;
-  try{
-    const response=await fetch('/overview',{headers:{Authorization:'Bearer '+token}});
-    if(!response.ok)throw Error();
-    receive(await response.json());
-  }catch{
-    receive([]);$('info').textContent='Проверьте папку students и откройте полную ссылку из терминала.';
-  }finally{$('refresh').disabled=false;}
-}
-$('refresh').onclick=refresh;
 $('person').onchange=()=>{rosterOrigin='';$('find').value='';selectPerson($('person').value);};
 for(const id of ['period','subject','attempt'])$(id).onchange=()=>{clearSearch();render();};
 $('query').oninput=$('status').onchange=()=>records();
@@ -778,7 +773,6 @@ $('reset').onclick=()=>{
   for(const id of ['windowMode','period','person','subject','attempt','metric','topic','planKind'])$(id).selectedIndex=0;
   clearSearch();render();
 };
-if(globalThis.HAOS_SNAPSHOT){
-  receive(globalThis.HAOS_SNAPSHOT.data);
-  $('refresh').hidden=true;$('mode').textContent='Снимок · '+globalThis.HAOS_SNAPSHOT.date;
-}else refresh();
+start(receive,$('mode'),$('refresh')).catch(()=>{
+  $('mode').textContent='Ошибка загрузки. Обновите страницу';
+});

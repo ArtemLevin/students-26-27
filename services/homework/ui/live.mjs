@@ -1,3 +1,4 @@
+import {deadline,requireEvidence} from './source.mjs';
 import {isExternal,externalWork,externalMarker,externalName} from './external.mjs';
 import {evidence} from './recovery.mjs';
 import {operationalDay} from './analytics.mjs';
@@ -32,7 +33,7 @@ function worksheet({plan,blocks}){
   const days=new Map(plan.days.map(d=>[d.practiceDate,d]));
   const keys=new Set();
   requireValue(days.size===blocks.length);
-  return blocks.flatMap(({tasks,practiceDate})=>{
+  return blocks.flatMap(({tasks,practiceDate,dueAt})=>{
     const d=days.get(practiceDate);
     requireValue(d&&tasks.length&&[d.exercises,d.formulas].every(n=>Number.isSafeInteger(n)&&n>=0));
     days.delete(practiceDate);
@@ -48,7 +49,7 @@ function worksheet({plan,blocks}){
         typeof statement==='string'&&statement.trim());
       keys.add(key);
       return {stream,number,part,statement,required:obligation==='required',
-        practiceDate:practiceDate??null,dueAt:null,status:'UNKNOWN'};
+        practiceDate:practiceDate??null,dueAt:deadline(dueAt),status:'UNKNOWN'};
     });
   });
 }
@@ -72,9 +73,14 @@ export function assemble(group,docs,previous,match){
       attempt=n;
       const sheet=docs[n===1?'review-input':'attempts/'+n];
       requireValue(sheet.format==='haos-unbound-1'&&sheet.rows.length===w.items.length);
+      requireEvidence(sheet);
       const rows=worksheet(input);
       match(input,null,rows,sheet);
-      if(n===1){w.items=rows;w.review=true;}
+      if(n===1){
+        w.items=rows;w.review=true;
+        w.locators=[...new Set(sheet.rows.filter(r=>typeof r.locator==='string')
+          .map(r=>'students/'+student+'/'+r.locator.split(' · ')[0]))];
+      }
       else (w.history??=[]).push(rows.map(({status,answer,solution,cause})=>({status,answer,solution,cause})));
     }
     if(previous?.subject===w.subject&&previous.name===name)w.items.forEach((v,i)=>{
@@ -84,11 +90,12 @@ export function assemble(group,docs,previous,match){
   }catch{
     w.issue=attempt?'Проверьте попытку № '+attempt+'. Учтены только проверенные данные.':
       'Проверьте JSON чек-листа';
-    // Keep an intact prefix. Never apply attempts after a gap, or copy a
-    // verdict to a new checklist simply because its folder has the same name.
-    if(previous&&(!attempt||previous.review&&attempt<=1+(previous.history?.length??0)&&
-        previous.subject===w.subject&&taskKey(previous.items)===taskKey(w.items))){
-      return {...previous,issue:w.issue+' Показана последняя корректная версия.'};
+    // Only the verified prefix of this tree can contribute. Retain the
+    // old result separately for inspection, never as the current score.
+    if(previous&&previous.review&&previous.subject===w.subject&&
+       taskKey(previous.items)===taskKey(w.items)){
+      w.previousResult={items:previous.items,history:previous.history};
+      w.issue+=' Предыдущая версия доступна отдельно.';
     }
   }
   return w;
@@ -104,6 +111,14 @@ export async function blob(sha){
   const result=await request('blobs/'+sha);
   requireValue(result.sha===sha&&result.encoding==='base64'&&result.size<=4200000);
   return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(result.content),c=>c.charCodeAt(0)));
+}
+// These inputs are resolved only by a full build. Store their immutable
+// blob IDs (no names or documents) to distinguish synced data from a stale UI.
+export function buildInputs(tree){
+  return tree.filter(({type,path})=>type==='blob'&&
+    (/^students\/[a-z0-9_]+\/(?:student-contract\.json|site\/data\/(?:competency-catalog\.json|lessons\/[^/]+\.lesson\.json))$/.test(path)||
+     /^services\/homework\/(?:ui\/|portable\/|build-live\.mjs|heatmap\.mjs|folders\.mjs|operations\.mjs)/.test(path)))
+    .sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0).map(e=>e.sha);
 }
 export async function update(old,match,read=blob,tree=null,parsers=null){
   tree??=await request('trees/main?recursive=1');
@@ -127,7 +142,7 @@ export async function update(old,match,read=blob,tree=null,parsers=null){
   }
   works.sort((a,b)=>b.name.localeCompare(a.name)||a.student.localeCompare(b.student));
   const materials=parsers?await audit(tree,old,versions,read,parsers,works):old.materials;
-  return {versions,works,materials,revision:tree.sha};
+  return {versions,works,materials,revision:tree.sha,buildInputs:buildInputs(tree.tree)};
 }
 
 // Preserve the source audit alongside the calculated statistics. A new review
@@ -148,17 +163,15 @@ export async function audit(tree,old,versions,read,{describe,sourceDate,parseMar
     const path=f.path.slice(9);
     const prior=old.materials.find(x=>x.path===path&&x.sha===f.sha);
     const id=f.student+'/'+prior?.lesson;
-    // Revisit old unmarked reports only if this student's data changed.
-    // Avoid re-downloading every TeX on unrelated repository pushes.
-    if(prior?.state==='unbound'&&prior.candidates){
-      const own=map=>JSON.stringify(Object.entries(map).filter(([key])=>key.startsWith(f.student+'/')).sort());
-      if(own(old.versions)===own(versions)){materials.push(prior);continue;}
-    }
+    // A locator in another review can add, remove or disambiguate a link.
+    const own=map=>JSON.stringify(Object.entries(map).filter(([key])=>key.startsWith(f.student+'/')).sort());
+    const legacy=prior?.state==='manual'||prior?.state==='unbound';
+    if(legacy&&own(old.versions)===own(versions)){materials.push(prior);continue;}
     // An unrelated retry cannot invalidate a previously verified checklist.
     const sameChecklist=prior?.kind==='checklist'&&versions[id]&&old.versions[id]&&
       Object.fromEntries(JSON.parse(versions[id]))['checklist-input']===
       Object.fromEntries(JSON.parse(old.versions[id]))['checklist-input'];
-    if(prior&&!prior.auto&&!['missing-checklist','ambiguous-checklist','pending','unbound'].includes(prior.state)&&(!prior.lesson||sameChecklist||versions[id]===old.versions[id])){
+    if(prior&&!legacy&&!prior.auto&&!['missing-checklist','ambiguous-checklist','pending','unbound'].includes(prior.state)&&(!prior.lesson||sameChecklist||versions[id]===old.versions[id])){
       materials.push(prior);continue;
     }
     const row={student:f.student,date:f.date,path,kind:f.kind,sha:f.sha,state:'pending'};
@@ -182,9 +195,13 @@ export async function audit(tree,old,versions,read,{describe,sourceDate,parseMar
           .map(w=>({lesson:w.name,tasks:w.items,subject:w.subject}));
         Object.assign(row,evidence(body,entries,f));
       }
-      if(prior?.state==='manual'&&index.has('students/'+f.student+'/homework/'+prior.lesson+'/review-input.json'))
-        Object.assign(row,prior);
+      const matches=works.filter(w=>w.student===f.student&&!w.external&&!w.issue&&w.review&&
+        w.locators?.includes(f.path));
+      if(matches.length===1)Object.assign(row,{state:'manual',lesson:matches[0].name,subject:matches[0].subject});
       continue;
+    }
+    if(f.kind==='review'){
+      try{requireEvidence(meta.input);}catch{row.state='invalid';continue;}
     }
     if(meta.format==='haos-material-3'){
       let parsed;
