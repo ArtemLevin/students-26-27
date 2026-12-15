@@ -1,6 +1,6 @@
 import {nextLesson,lessonAction} from './plans.mjs';
 import {subjectName} from './aggregate.mjs';
-import {solutionQuality,sourceControl,evidenceLabel,project,summary,grouped,repeated,activity,activityGroups,competencyGroups,reviewState,reviewAudit,concerns,inWindow,operationsStart} from './analytics.mjs';
+import {solutionQuality,sourceControl,evidenceLabel,project,summary,grouped,repeated,activity,activityGroups,competencyGroups,reviewState,reviewAudit,recentChange,workQueue,inWindow,operationsStart} from './analytics.mjs';
 const token=location.hash.slice(1);
 if(!globalThis.HAOS_SNAPSHOT)history.replaceState(null,'','/');
 const $=id=>document.getElementById(id);
@@ -148,6 +148,7 @@ function findStudents(){
     if(!item.hidden)count++;
   }
   $('notFound').hidden=!!count;
+  $('compare').hidden=$('changeHelp').hidden=!count;
 }
 $('find').oninput=findStudents;
 let rosterOrigin='';
@@ -156,7 +157,7 @@ $('everyone').onclick=()=>{
   selectPerson('');
   const item=[...$('roster').children].find(row=>row.dataset.group===origin&&!row.hidden);
   if(item){
-    item.focus({preventScroll:true});
+    item.querySelector('button').focus({preventScroll:true});
     item.scrollIntoView({block:'center'});
   }
   rosterOrigin='';
@@ -359,29 +360,68 @@ function studentProfile(student,external,plans){
   }
 }
 
-function profiles(){
+function changeCell(g){
+  const cell=el('td','—','flat');
+  cell.dataset.label='Динамика';
+  const change=recentChange(g.rows);
+  if(!change)return cell;
+  const {prior,last,delta}=change;
+  const symbol=delta>0?'↑':delta<0?'↓':'→';
+  const value=delta&&Math.abs(delta)<0.1?'<0,1':Math.abs(delta).toLocaleString('ru',{maximumFractionDigits:1});
+  cell.className=delta>0?'rise':delta<0?'fall':'flat';
+  cell.textContent=symbol+' '+value+' п. п.';
+  cell.append(el('small',prior.correct+'/'+prior.n+' → '+last.correct+'/'+last.n));
+  cell.title=[prior,last].map(d=>dateLabel(d.id)+' · '+ratio(d.correct,d.n)).join(' → ');
+  return cell;
+}
+function comparison(){
   const selected=$('person').value;
   $('roster').replaceChildren();
   $('peopleTitle').textContent=selected?'Работы по предметам':'Ученики';
-  $('find').hidden=!!selected;
-  $('peopleHint').textContent=selected?'Выберите предмет, чтобы открыть его работы.':'Выберите ученика. Справа — доля пунктов с известным статусом.';
+  $('who').textContent=selected?'Предмет':'Ученик';
+  $('rosterTools').hidden=!!selected;
+  $('peopleHint').textContent=(selected?'Выберите предмет, чтобы открыть работы.':'Выберите ученика, чтобы открыть карточку.')+
+    ' Охват — доля пунктов с известным статусом.';
   const groups=grouped(works,w=>selected?w.subject:w.student);
-  for(const g of groups.sort((a,b)=>a.rows[0].display.localeCompare(b.rows[0].display,'ru'))){
-    const name=selected?(subjectName(g.id)||'Без предмета'):g.rows[0].display;
-    const item=line(name,'С ревью — '+ratio(g.reviewed,g.works)+' · проверено пунктов — '+g.assessed,
-      pct(g.known,g.n),()=>{
-        if(!selected){rosterOrigin=g.id;return selectPerson(g.id);}
-        $('subject').value=g.id||'';clearSearch();render();drill();
-      });
-    item.dataset.name=name+' '+g.id;
-    item.dataset.group=g.id;
+  for(const g of groups){
+    g.name=selected?(subjectName(g.id)||'Без предмета'):g.rows[0].display;
+    g.latest=g.rows.map(w=>w.date).sort().at(-1);
+    g.missing=reviewAudit(g.rows).noReview;
+  }
+  const order=selected?'name':$('order').value;
+  groups.sort((a,b)=>{
+    const by=order==='date'?b.latest.localeCompare(a.latest):order==='missing'?b.missing-a.missing:
+      order==='errors'?b.incorrect-a.incorrect:0;
+    return by||a.name.localeCompare(b.name,'ru');
+  });
+  for(const g of groups){
+    const tr=el('tr'),button=el('button',g.name),name=el('td');
+    tr.dataset.name=g.name+' '+g.id;
+    tr.dataset.group=button.dataset.group=g.id;
+    tr.onclick=()=>{
+      if(!selected){rosterOrigin=g.id;return selectPerson(g.id);}
+      $('subject').value=g.id||'';clearSearch();render();drill();
+    };
+    name.append(button);
+    const review=el('td',ratio(g.reviewed,g.works)),coverage=el('td',pct(g.known,g.n));
+    const quality=el('td',ratio(g.correct,g.assessed));
+    review.dataset.label='С ревью';
+    coverage.dataset.label='Охват';
+    quality.dataset.label='Верно';
+    if(g.assessed)quality.append(el('small','Неверно — '+g.incorrect+' · частично — '+g.partial));
     const bar=el('progress');
     bar.setAttribute('aria-label','Охват данными');
     bar.max=g.n||1;bar.value=g.known;
-    item.querySelector('strong').append(bar);
-    $('roster').append(item);
+    if(g.n)coverage.append(bar);
+    tr.append(name,el('td',dateLabel(g.latest)),review,coverage,quality,changeCell(g));
+    $('roster').append(tr);
   }
   findStudents();
+}
+$('order').onchange=comparison;
+function profiles(){
+  const selected=$('person').value;
+  comparison();
   const patterns=repeated(works);
   $('patterns').replaceChildren();
   for(const g of patterns){
@@ -581,15 +621,37 @@ function observation(w){
   }
   return block;
 }
+const actionLabels={grade:'Проверить работу',file:'Сверить файл',photo:'Уточнить снимок',
+  complete:'Дополнить ревью',confirm:'Уточнить сдачу',follow:'Обсудить невыполнение'};
+let expandedQueue=false;
+$('actionKind').onchange=()=>{expandedQueue=false;renderQueue();};
+$('queueMore').onclick=()=>{
+  expandedQueue=!expandedQueue;
+  renderQueue();
+  if(!expandedQueue)$('attention').scrollIntoView({block:'center'});
+  else $('queue').children[3]?.focus();
+};
 function renderQueue(){
-  const rows=concerns(works);
+  const rows=workQueue(works,w=>observations.get(workKey(w)));
+  const choices=Object.entries(actionLabels).flatMap(([key,label])=>{
+    const n=rows.filter(r=>r.action===key).length;
+    return n?[[key,label+' · '+n]]:[];
+  });
+  options('actionKind','Все действия · '+rows.length,choices);
+  $('actionKind').hidden=choices.length<2;
+  const visible=rows.filter(r=>!$('actionKind').value||$('actionKind').value===r.action);
   $('queue').replaceChildren();
-  $('queueSize').textContent=format(rows.length);
-  for(const {w,key,detail} of rows){
-    const title=w.display+' · '+dateLabel(w.name)+' · '+(subjectName(w.subject)||'');
-    const note=observations.get(workKey(w));
-    $('queue').append(line(title,key==='noReview'&&note?evidenceLabel(w,note):detail,filters[key],()=>drill(key,'','',null,null,w)));
+  $('queueSize').textContent=format(visible.length);
+  for(const {w,key,detail,action,note} of visible.slice(0,expandedQueue?visible.length:3)){
+    const info=[dateLabel(w.date),subjectName(w.subject)].filter(Boolean).join(' · ');
+    const entry=line(w.display,info,actionLabels[action],()=>drill(key,'','',null,null,w));
+    if(action!=='confirm')entry.firstChild.append(el('small',note?evidenceLabel(w,note):detail));
+    if(action==='grade'||action==='file')entry.classList.add('urgent');
+    $('queue').append(entry);
   }
+  $('queueMore').hidden=visible.length<=3;
+  $('queueMore').setAttribute('aria-expanded',String(expandedQueue));
+  $('queueMore').textContent=expandedQueue?'Свернуть':'Показать ещё · '+Math.max(0,visible.length-3);
   if(!rows.length)$('queue').append(el('p','В выбранных занятиях нет замечаний.'));
 }
 function attention(student,subject,period,mode){
@@ -711,6 +773,8 @@ $('clear').onclick=()=>drill();
 $('more').onclick=()=>{limit+=20;records(false);};
 $('reset').onclick=()=>{
   $('find').value='';
+  $('order').selectedIndex=0;
+  $('actionKind').value='';expandedQueue=false;
   for(const id of ['windowMode','period','person','subject','attempt','metric','topic','planKind'])$(id).selectedIndex=0;
   clearSearch();render();
 };

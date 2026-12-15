@@ -27,6 +27,15 @@ try{
     await find.fill('zzz999');
     assert.ok(await page.isVisible('#notFound'));
     await find.fill('');
+    await page.selectOption('#order','missing');
+    assert.ok(await page.isVisible('#compare'));
+    await page.selectOption('#order','date');
+    if(await page.isVisible('#queueMore')){
+      assert.equal(await page.locator('#queue button').count(),3);
+      await page.click('#queueMore');
+      assert.ok(await page.locator('#queue button').count()>3);
+      await page.click('#queueMore');
+    }
     await page.locator('#roster button').first().click();
     assert.ok(await page.locator('#person').inputValue());
     assert.ok(await page.isVisible('#profile'));
@@ -179,6 +188,22 @@ try{
   await journal.click('[data-key=UNKNOWN]');
   assert.equal(await journal.locator('#list em').first().textContent(),'Нет сведений');
   await journal.close();
+  const desk=await browser.newPage({offline:true,viewport:{width:390,height:900}});
+  desk.setDefaultTimeout(5000);
+  const good={...lesson('2026-12-15'),items:[{...works[0].items[0],status:'CORRECT',solution:'correct'}]};
+  writeFileSync(file,folderSnapshot({works:[lesson('2026-12-14'),good,
+    {...works[0],student:'pending',display:'Другая работа'},
+    {...lesson('2026-12-15'),student:'photo',items:[{...works[0].items[0],status:'UNREADABLE'}]}],materials:[]},'test'));
+  await desk.goto(pathToFileURL(file).href);
+  assert.match(await desk.innerText('#roster .rise'),/↑ 100/);
+  await desk.selectOption('#order','missing');
+  assert.equal(await desk.locator('#roster button').first().getAttribute('data-group'),'pending');
+  await desk.selectOption('#actionKind','photo');
+  assert.equal(await desk.locator('#queue button').count(),1);
+  await desk.click('#queue button');
+  assert.equal(await desk.inputValue('#status'),'UNREADABLE');
+  assert.ok(await desk.isVisible('#list details[open]'));
+  await desk.close();
   // Combine quality by assessed item count, leaving assignments unchanged.
   const ext={student:'demo',display:'Демо',subject:'math',name:'2026-12-14-external-math-exam-29',
     external:true,source:'exam',ref:'29',review:true,
