@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
+import {deadline,requireEvidence} from './ui/source.mjs';
 import {structure,match} from './folders.mjs';
 
 const repo='ArtemLevin/students-26-27';
@@ -23,12 +24,15 @@ export function publicChecklist(input){
   const {plan,hasFigures,blocks}=input;
   const {version,subject,mode,days}=plan;
   requireValue(['math','physics','chemistry'].includes(subject),'Invalid subject');
+  // Keep the private-register export minimal. Only a public checklist
+  // (without teacher or student keys) may supply its own explicit dueAt.
+  const allowDue=input.teacherKey==null&&plan.studentKey==null&&plan.checklistId==null;
   const dated=b=>b.practiceDate!=null?{practiceDate:b.practiceDate}:{};
   const out={teacherKey:null,timezone:null,hasFigures,
     plan:{version,studentKey:null,checklistId:null,subject,mode,
       days:days.map(d=>({...dated(d),exercises:d.exercises,formulas:d.formulas,
         parts:d.parts.map(({stream,number,count})=>({stream,number,count}))}))},
-    blocks:blocks.map(b=>({...dated(b),tasks:b.tasks.map(({stream,number,part,statement,obligation})=>{
+    blocks:blocks.map(b=>({...dated(b),...(allowDue&&b.dueAt!==undefined&&{dueAt:deadline(b.dueAt)}),tasks:b.tasks.map(({stream,number,part,statement,obligation})=>{
       requireValue(validText(statement),'Check statement for private data');
       return {stream,number,part,statement,obligation:obligation??null};
     })}))};
@@ -38,6 +42,7 @@ export function publicChecklist(input){
 
 export function publicReview(sheet,checklist){
   requireValue(sheet.format==='haos-unbound-1','A public review needs checklist coordinates');
+  requireEvidence(sheet);
   const out={format:sheet.format,rows:sheet.rows.map(r=>{
     const {practiceDate,stream,number,part,statement,status,answerVerdict,solutionVerdict}=r;
     return {practiceDate:practiceDate??null,stream,number,part,statement,status,

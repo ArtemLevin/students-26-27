@@ -35,11 +35,11 @@ function setup(){
   })};
 }
 test('pair, repeat, new attempt, no overwriting',()=>{
-  const {run,files}=setup(),source={[review]:bytes(sheet),[pdf]:Buffer.from('bad'),[file]:bytes(lesson)};
+  const {run,files}=setup(),source={[review]:bytes({...sheet,input:strict.input}),[pdf]:Buffer.from('bad'),[file]:bytes(lesson)};
   assert.equal(run(source).created.length,2);
   assert.equal(run(source).unchanged.length,2);
-  assert.equal(run({[review]:bytes({...sheet,attempt:3})}).queue.length,1);
-  assert.match(run({[review]:bytes({...sheet,attempt:2})}).created[0],/attempts\/2.json/);
+  assert.equal(run({[review]:bytes({...sheet,input:strict.input,attempt:3})}).queue.length,1);
+  assert.match(run({[review]:bytes({...sheet,input:strict.input,attempt:2})}).created[0],/attempts\/2.json/);
   const updated=structuredClone(lesson);
   updated.input.hasFigures=true;
   assert.equal(run({[file]:bytes(updated),[review]:bytes(sheet)}).queue.length,2);
@@ -204,5 +204,19 @@ test('multi-page numbered TeX retains tables and histogram data, excludes levels
   for(const malformed of [raw.replace('task{6}','task{5}'),raw.replace('task{6}','item'),
     raw.replace('Найдите частоту.}','Найдите частоту.'),raw.replace('Ответы','Итоги')]){
     assert.equal(setup().run({[file]:Buffer.from(malformed)}).queue.length,1);
+  }
+});
+test('out-of-order TeX deliveries replay dependent retries without overwrites',()=>{
+  for(const order of [[2,1],[3,1,2],[3,2,1]]){
+    const files=new Map([[lessonPath,lesson.input]]),docs=new Map();
+    const store={list:()=>[...files.keys()],read:p=>files.get(p),priorReviews:()=>[...docs.keys()],
+      create:(p,v)=>{assert.ok(!files.has(p));files.set(p,v);}};
+    for(const n of order){
+      const path=n===1?review:review.replace('.tex','-attempt-'+n+'.tex');
+      docs.set(path,bytes({...strict,attempt:n}));
+      ingest([path],p=>docs.get(p),store);
+    }
+    assert.equal(files.size,order.length+1);
+    assert.deepEqual(ingest([review],p=>docs.get(p),store).created,[]);
   }
 });

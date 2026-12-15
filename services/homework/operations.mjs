@@ -9,12 +9,8 @@ import {resolveReview,sources} from './review-links.mjs';
 import {readFolders} from './folders.mjs';
 import {operationalDay} from './ui/analytics.mjs';
 
-export function sourceDate(stem){
-  const local=/(?:^|[^0-9])(\d\d)\.(\d\d)\.(20\d\d|\d\d)(?!\d)/.exec(stem);
-  const iso=/(?:^|[^0-9])(20\d\d-\d\d-\d\d)(?!\d)/.exec(stem);
-  const date=local?'20'+local[3].slice(-2)+'-'+local[2]+'-'+local[1]:iso?.[1];
-  if(date&&Number.isFinite(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date)return date;
-}
+import {sourceDate} from './ui/source.mjs';
+export {sourceDate};
 function json(root,path){
   let current=root;
   for(const part of path.split('/').slice(1)){
@@ -92,6 +88,7 @@ export function operations(root){
         for(const row of review.rows){
           if(typeof row.locator!=='string')continue;
           const path='students/'+student+'/'+row.locator.split(' · ')[0];
+          if(!w.locators?.includes(path))(w.locators??=[]).push(path);
           if(!links.has(path))links.set(path,new Set());
           links.get(path).add(w.name);
         }

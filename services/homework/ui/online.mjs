@@ -17,16 +17,25 @@ async function read(sha){
   try{await cache?.put(key,new Response(text));}catch{}
   return text;
 }
-export async function connect(receive,mode,button){
-  let current=await (await fetch('./baseline.json')).json();
+export async function connect(receive,mode,button,baseline,saved){
+  let current=baseline??await (await fetch('./baseline.json')).json();
   const embedded=inputIdentity(current);
+  const built=JSON.stringify(current.buildInputs);
+  const needsDownload=()=>built!==JSON.stringify(current.buildInputs);
   const freshness=document.getElementById('freshness');
   let cache,lastCheck=0;
   const key='/cache/snapshot-'+current.revision;
   try{
+    const copy=saved?.load();
+    if(copy?.works?.length&&copy.versions&&copy.materials)current=copy;
+  }catch{}
+  try{
     cache=await caches.open('haos-view-1');
-    const saved=await cache.match(key);
-    if(saved)current=await saved.json();
+    const hit=await cache.match(key);
+    if(hit){
+      const copy=await hit.json();
+      if(copy?.works?.length&&copy.versions&&copy.materials&&copy.checked>current.checked)current=copy;
+    }
   }catch{}
   receive(current);
   const time=()=>new Date(current.checked).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Moscow'})+' МСК';
@@ -41,12 +50,14 @@ export async function connect(receive,mode,button){
       if(next.revision!==current.revision){
         if(JSON.stringify(next.versions)!==JSON.stringify(current.versions)||
           JSON.stringify(next.materials)!==JSON.stringify(current.materials))receive(next);
+        try{saved?.save(next);}catch{}
         try{await cache?.put(key,new Response(JSON.stringify(next)));}catch{}
       }
       current=next;
-      freshness.textContent=embedded===inputIdentity(next)?'Встроенные источники совпадают с main.':
+      freshness.textContent=needsDownload()?'Обновились профили, карта или код. Скачайте свежий homework.html для полной сверки.':
+        embedded===inputIdentity(next)?'Чек-листы и ревью совпадают с main.':
         'Встроенная копия устарела. Показаны данные из main. Для работы без сети скачайте обновлённый файл.';
-      mode.textContent='Сверено · '+time();
+      mode.textContent=(needsDownload()?'Скачайте свежий HTML · ':'Сверено · ')+time();
       mode.title='GitHub main · '+current.revision.slice(0,8)+' · интервал 90 с';
     }catch(error){
       freshness.textContent='Не удалось сверить с main. Показаны последние доступные данные.';

@@ -82,3 +82,14 @@ test('live view, local snapshot, direct JSON and public guard agree',async t=>{
   save(externalPath(retry),JSON.stringify({...retry,student:'different'}));
   assert.throws(check);
 });
+test('external review dates agree with the first file and later retries',()=>{
+  const {run}=fixture();
+  assert.ok(run({...input,date:'2026-12-13'}).queue.length);
+  assert.ok(run(input).created.length);
+  assert.ok(run(retry,again.replace('14.12','13.12')).queue.length);
+  assert.ok(run(retry,again.replace('14.12','15.12')).created.length);
+});
+test('direct external input rejects future registration',()=>{
+  const future={...input,date:'2099-12-14'};
+  assert.throws(()=>externalWork('demo',externalName(future),{'external-input':future}));
+});

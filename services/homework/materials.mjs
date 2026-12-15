@@ -6,37 +6,8 @@ import {isDeepStrictEqual} from 'node:util';
 import {destination,publicChecklist,publicReview} from './publish.mjs';
 import {exercises} from '../../pipeline/homework/import-legacy.mjs';
 
-export function check(value,reason){if(!value)throw Error(reason);}
-const envelope='haos-material-1';
-const normalized=s=>s.replace(/\s+/gu,' ').trim();
-const subjects={математика:'math',физика:'physics',химия:'chemistry'};
-
-export function describe(path){
-  const m=/^students\/([a-z0-9_]+)\/((?:chemistry\/)?)(tex_do[cс]s|pdf_docs|review_docs)\/(?:[\w-]+\/)*([^/]+)\.(tex|pdf)$/iu.exec(path);
-  if(!m)return;
-  const [,student,prefix,dir,stem,ext]=m;
-  const key=[student,prefix,dir==='review_docs'?'review':'checklist',path.split('/').slice(prefix?4:3).join('/').slice(0,-4)].join('/');
-  return {student,key,path,stem,kind:dir==='review_docs'?'review':'checklist',ext:ext.toLowerCase(),chemistry:!!prefix};
-}
-
-export function marker(meta){
-  return '% HAOS-BEGIN\n'+JSON.stringify(meta,null,2).split('\n').map(l=>'% '+l).join('\n')+'\n% HAOS-END\n';
-}
-export function parseMarker(text){
-  const lines=text.split(/\r?\n/);
-  const hits=lines.flatMap((l,i)=>/HAOS-(?:BEGIN|END)/.test(l)?[i]:[]);
-  if(!hits.length)return null;
-  const [a,b]=hits;
-  check(hits.length===2 && /^\s*%\s*HAOS-BEGIN\s*$/.test(lines[a]) &&
-    /^\s*%\s*HAOS-END\s*$/.test(lines[b]) && lines.slice(a+1,b).every(l=>/^\s*%/.test(l)),'marker');
-  const data=JSON.parse(lines.slice(a+1,b).map(l=>l.replace(/^\s*% ?/,'')).join('\n'));
-  check(data && (data.format===envelope||data.format==='haos-material-3'&&data.type==='external'||data.format==='haos-material-2'&&data.type==='review'),'format');
-  if(data.format==='haos-material-2'||data.format==='haos-material-3'){
-    check(lines.slice(0,a).join('\n').trimEnd().endsWith('\\end{document}')&&
-      !lines.slice(b+1).join('').trim(),'marker-position');
-  }
-  return data;
-}
+import {check,describe,parseMarker,envelope,subjects,normalized,requireEvidence} from './ui/source.mjs';
+export {check,describe,parseMarker,marker} from './ui/source.mjs';
 
 function lessonFromStem(stem){
   const d=/^(\d\d)\.(\d\d)\.(\d\d|20\d\d)$/.exec(stem);
@@ -145,7 +116,7 @@ export function decode(file,bytes){
     check(data.attempt===attempt,'attempt');
     const suffix=/-attempt-(\d+)$/i.exec(file.stem);
     check(attempt===1?!suffix:suffix?.[1]===String(attempt),'attempt-name');
-    check(Array.isArray(data.input?.rows)&&data.input.rows.some(r=>r.status!=='UNKNOWN'),'empty-review');
+    requireEvidence(data.input);
     if(lesson==='auto')return {automatic:true,subject:data.subject,attempt,sheet:data.input};
   }
   let path=destination(student,lesson,file.kind);
