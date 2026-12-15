@@ -35,7 +35,9 @@ try{
     assert.ok(await page.isVisible('#journal'));
     await page.click('#return');
     assert.ok(await page.isVisible('#profile'));
+    const origin=await page.inputValue('#person');
     await page.click('#everyone');
+    assert.equal(await page.locator('#roster button:focus').getAttribute('data-group'),origin);
     assert.ok(await page.isHidden('#profile'));
     assert.equal(await page.locator('#person').inputValue(),'');
     await page.locator('#windowMode').selectOption('all');
@@ -145,6 +147,38 @@ try{
   assert.equal(await profile.inputValue('#calMonth'),'2026-12');
   assert.equal(await profile.locator('#progressDays button').count(),1);
   await profile.close();
+  // Journal filters are item-based. Revealing context must not alter results.
+  const journal=await browser.newPage({offline:true,viewport:{width:320,height:900}});
+  journal.setDefaultTimeout(5000);
+  const batch=Array.from({length:22},(_,index)=>({
+    ...lesson('2026-12-14'),student:'p'+index,display:'Демо '+index,
+    items:[lesson(day).items[0],{...works[0].items[0],number:2},
+      {...works[0].items[0],number:3,status:'INCOMPLETE',solution:'partial'}]
+  }));
+  writeFileSync(file,folderSnapshot({works:batch,materials:[]},'test'));
+  await journal.goto(pathToFileURL(file).href);
+  await journal.click('[data-page=journal]');
+  await journal.fill('#query','Демо');
+  await journal.click('[data-key=wrongSolution]');
+  assert.equal(await journal.innerText('[data-key=partialSolution] b'),'22');
+  assert.equal(await journal.locator('#list li').count(),20);
+  await journal.locator('#list summary').first().click();
+  await journal.click('details[open] .expandWork');
+  assert.equal(await journal.locator('details[open] li').count(),3);
+  assert.equal(await journal.locator('li.match').count(),1);
+  await journal.click('[data-page=analysis]');
+  await journal.click('[data-page=journal]');
+  assert.equal(await journal.inputValue('#query'),'Демо');
+  assert.equal(await journal.inputValue('#status'),'wrongSolution');
+  assert.ok(await journal.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await journal.click('#more');
+  assert.equal(await journal.locator('#list summary').count(),22);
+  assert.equal(await journal.locator('details[open] li').count(),3);
+  await journal.click('details[open] .expandWork');
+  assert.equal(await journal.locator('details[open] li').count(),1);
+  await journal.click('[data-key=UNKNOWN]');
+  assert.equal(await journal.locator('#list em').first().textContent(),'Нет сведений');
+  await journal.close();
   // Combine quality by assessed item count, leaving assignments unchanged.
   const ext={student:'demo',display:'Демо',subject:'math',name:'2026-12-14-external-math-exam-29',
     external:true,source:'exam',ref:'29',review:true,

@@ -43,9 +43,9 @@ function line(title,detail,value,action){
 let hasSources=false;
 let data=[],works=[],materials=[],selectedWork=null,limit=20;
 const auditNames={noReview:'Нет ревью',partialReview:'Неполное ревью',emptyReview:'Без оценок',fullReview:'Полные данные',issue:'Проверить файлы'};
-const filters={known:'Есть сведения',assessed:'Есть разбор',presented:'Предъявлено',improved:'Исправлено',
+const filters={wrongSolution:'Неверные решения',partialSolution:'Частично верные решения',known:'Есть сведения',assessed:'Есть разбор',presented:'Предъявлено',improved:'Исправлено',
   overdue:'Срок прошёл',...auditNames,...statusNames};
-const tests={known:i=>i.status!=='UNKNOWN',assessed:i=>!!i.solution,
+const tests={wrongSolution:i=>i.solution==='incorrect',partialSolution:i=>i.solution==='partial',known:i=>i.status!=='UNKNOWN',assessed:i=>!!i.solution,
   presented:i=>!['UNKNOWN','NOT_PRESENTED'].includes(i.status),improved:i=>i.improved,overdue:i=>i.overdue};
 let selectedSkill='',selectedMap=null;
 function heatmap(){
@@ -76,7 +76,7 @@ function activities(){
   }
   if(!groups.length)$('skills').append(el('p','В выбранных заданиях тема пока не распознана.'));
 }
-$('topic').onchange=()=>{clearSearch();activities();records();};
+$('topic').onchange=activities;
 const planNames={repeat:'Повтор в разные даты',single:'Одна дата',inspect:'Уточнить навык',
   check:'Позже решено верно',fixed:'Исправлено на пересдаче'};
 let selectedPlan=null,selectedDay='';
@@ -97,7 +97,7 @@ function planning(plans=nextLesson(works)){
     $('suggestions').append(button);
   }
 }
-$('planKind').onchange=()=>{clearSearch();planning();records();};
+$('planKind').onchange=()=>planning();
 function clearSearch(){
   selectedDay='';
   selectedWork=null;
@@ -122,13 +122,18 @@ function showSection(name,move=true){
     window.scrollTo(0,0);
   }
 }
+// Switching tabs does not reset the journal. Only an explicit drill-down
+// or a new selection replaces its context. Keep scroll state in memory.
+let journalScroll=0;
 for(const tab of sections)tab.onclick=()=>{
-  if(tab.dataset.page==='journal'){
-    clearSearch();records();returnPage='home';returnItem=null;$('return').textContent='К обзору';
-  }
-  showSection(tab.dataset.page);
+  const target=tab.dataset.page;
+  if(activePage===target){window.scrollTo(0,0);return;}
+  if(activePage==='journal')journalScroll=window.scrollY;
+  showSection(target);
+  if(target==='journal')window.scrollTo(0,journalScroll);
 };
 $('return').onclick=()=>{
+  journalScroll=window.scrollY;
   showSection(returnPage);
   if(returnItem?.isConnected&&returnItem.getClientRects().length){
     returnItem.focus();returnItem.scrollIntoView({block:'center'});
@@ -145,7 +150,17 @@ function findStudents(){
   $('notFound').hidden=!!count;
 }
 $('find').oninput=findStudents;
-$('everyone').onclick=()=>selectPerson('');
+let rosterOrigin='';
+$('everyone').onclick=()=>{
+  const origin=rosterOrigin;
+  selectPerson('');
+  const item=[...$('roster').children].find(row=>row.dataset.group===origin&&!row.hidden);
+  if(item){
+    item.focus({preventScroll:true});
+    item.scrollIntoView({block:'center'});
+  }
+  rosterOrigin='';
+};
 function drill(status='',query='',skill='',map=null,plan=null,work=null,day=''){
   selectedDay=day;
   selectedWork=work;
@@ -161,7 +176,10 @@ function drill(status='',query='',skill='',map=null,plan=null,work=null,day=''){
     $('return').textContent=activePage==='analysis'?'К аналитике':'К обзору';
     showSection('journal');
   }
-  if(work&&$('list').firstElementChild?.matches('details'))$('list').firstElementChild.open=true;
+  if(work&&$('list').firstElementChild?.matches('details')){
+    $('list').firstElementChild.open=true;
+    $('list').firstElementChild.scrollIntoView({block:'start'});
+  }
 }
 function selectPerson(student){
   $('person').value=student;
@@ -352,10 +370,11 @@ function profiles(){
     const name=selected?(subjectName(g.id)||'Без предмета'):g.rows[0].display;
     const item=line(name,'С ревью — '+ratio(g.reviewed,g.works)+' · проверено пунктов — '+g.assessed,
       pct(g.known,g.n),()=>{
-        if(!selected)return selectPerson(g.id);
+        if(!selected){rosterOrigin=g.id;return selectPerson(g.id);}
         $('subject').value=g.id||'';clearSearch();render();drill();
       });
     item.dataset.name=name+' '+g.id;
+    item.dataset.group=g.id;
     const bar=el('progress');
     bar.setAttribute('aria-label','Охват данными');
     bar.max=g.n||1;bar.value=g.known;
@@ -379,44 +398,104 @@ function profiles(){
 function dateLabel(name){
   return name.replace(/^(\d{4})-(\d\d)-(\d\d)/,'$3.$2.$1');
 }
+// Counts use the current search and drill-down before applying a status.
+// They refer to items, so a partially reviewed checklist can contribute to
+// more than one count without being duplicated in the journal.
+const quickButtons=[...$('quick').querySelectorAll('button')];
+function matchesStatus(i,key){
+  return !key||(Object.hasOwn(tests,key)?tests[key](i):i.status===key||i.cause===key);
+}
+for(const button of quickButtons){
+  button.dataset.label=button.textContent;
+  button.onclick=()=>{
+    $('status').value=button.dataset.key;
+    records();
+  };
+}
+$('removeScope').onclick=()=>{
+  selectedDay=selectedSkill='';
+  selectedPlan=selectedMap=selectedWork=null;
+  records();
+  $('query').focus({preventScroll:true});
+};
+function taskRow(i){
+  const li=el('li');
+  li.append(el('small',[(i.practiceDate||''),i.stream==='exercise'?'Задача':'Формула',i.number+(i.part?'.'+i.part:''),i.dueAt?'· срок '+i.dueAt:''].join(' ')),el('p',i.statement));
+  if(i.competency)li.append(el('small','Heatmap · возможная связь · '+i.competency.title+' · '+i.competency.id));
+  for(const [k,r] of i.attempts.entries()){
+    const verdict=(i.attempts.length>1?'Попытка '+(k+1)+' · ':'')+statusNames[r.status]+(r.answer?' · ответ '+answers[r.answer]:'')+
+      (r.cause?' · '+(causes[r.cause]||r.cause):'');
+    li.append(el('em',verdict,r.solution==='incorrect'?'wrong':r.solution==='partial'?'attention':!r.solution?'unknown':''));
+  }
+  return li;
+}
+function journalEntry(w,items){
+  const details=el('details'),head=el('summary');
+  const filtered=items.length<w.items.length;
+  const summaryText=w.review?'Со статусом — '+ratio(w.items.filter(i=>i.status!=='UNKNOWN').length,w.items.length):'Нет ревью';
+  head.append(el('b',w.display+' · '+dateLabel(w.date)),el('small',subjectName(w.subject)||''),
+    el(w.issue?'aside':'span',w.issue||(filtered?'Отобрано — '+ratio(items.length,w.items.length):summaryText)));
+  if(!w.review&&!w.issue)head.lastChild.className='pending';
+  details.append(head,observation(w));
+  const ul=el('ul');
+  if(filtered){
+    const toggle=el('button',undefined,'expandWork');
+    const chosen=new Set(items);
+    function showAll(full){
+      toggle.setAttribute('aria-expanded',String(full));
+      toggle.textContent=full?'Только отобранные пункты · '+items.length:'Весь чек-лист · '+w.items.length;
+      ul.replaceChildren(...(full?w.items:items).map(i=>{
+        const li=taskRow(i);
+        if(full&&chosen.has(i)){
+          li.className='match';
+          li.firstChild.prepend('По фильтру · ');
+        }
+        return li;
+      }));
+    }
+    toggle.onclick=()=>showAll(toggle.getAttribute('aria-expanded')!=='true');
+    showAll(false);
+    details.append(toggle);
+  }else ul.append(...items.map(taskRow));
+  details.append(ul);
+  return details;
+}
 function records(restart=true){
-  if(restart)limit=20;
+  if(restart){limit=20;journalScroll=0;}
   const q=$('query').value.trim().toLowerCase(),key=$('status').value;
   const list=[];
   const audit=Object.hasOwn(auditNames,key);
+  const counts=new Map(quickButtons.map(b=>[b.dataset.key,0]));
   for(const w of works){
     if(selectedDay&&selectedDay!==w.date)continue;
     if(selectedWork&&selectedWork!==w)continue;
-    if(audit && reviewState(w)!==key)continue;
     const all=[w.name,dateLabel(w.name),w.student,w.display,subjectName(w.subject)||''].some(s=>s.toLowerCase().includes(q));
-    const items=w.items.filter(i=>(!selectedPlan||selectedPlan.items.has(i)) && (!selectedMap||(selectedMap.student===w.student&&selectedMap.id===i.competency?.id)) &&
-      (!selectedSkill||activity(w.subject,i)?.skill===selectedSkill) && (all||[i.statement,i.practiceDate||''].some(s=>s.toLowerCase().includes(q))) &&
-      (!key||(audit?key!=='partialReview'||i.status==='UNKNOWN':(tests[key]?tests[key](i):i.status===key||i.cause===key))));
-    if(items.length||(!selectedPlan && !selectedMap && !selectedSkill && !w.items.length && all && (!key||key==='issue')))list.push({...w,items,whole:w});
+    const candidates=w.items.filter(i=>(!selectedPlan||selectedPlan.items.has(i)) && (!selectedMap||(selectedMap.student===w.student&&selectedMap.id===i.competency?.id)) &&
+      (!selectedSkill||activity(w.subject,i)?.skill===selectedSkill) && (all||[i.statement,i.practiceDate||''].some(s=>s.toLowerCase().includes(q))));
+    for(const [code,n] of counts)counts.set(code,n+candidates.filter(i=>matchesStatus(i,code)).length);
+    if(audit&&reviewState(w)!==key)continue;
+    const items=candidates.filter(i=>audit?key!=='partialReview'||i.status==='UNKNOWN':matchesStatus(i,key));
+    if(items.length||(!selectedPlan&&!selectedMap&&!selectedSkill&&!w.items.length&&all&&(!key||key==='issue')))list.push({w,items});
   }
-  $('scope').textContent=(selectedDay?dateLabel(selectedDay)+' · ':'')+(audit?auditNames[key]+' · ':'')+(selectedPlan?selectedPlan.title+' · ':selectedMap?selectedMap.display+' · '+selectedMap.title+' · ':selectedSkill?selectedSkill+' · ':'')+'Работ — '+list.length+' · пунктов — '+format(list.reduce((n,w)=>n+w.items.length,0))+'';
-  $('list').replaceChildren();
-  for(const w of list.slice(0,limit)){
-    const details=el('details'),head=el('summary');
-    head.append(el('b',w.display+' · '+dateLabel(w.name)),el('small',subjectName(w.subject)||''),
-      el(w.issue?'aside':'span',w.issue||(w.review?(key==='partialReview'?'Без статуса — '+w.items.length:'Сведений — '+ratio(w.items.filter(i=>i.status!=='UNKNOWN').length,w.items.length)):'Нет ревью')));
-    if(!w.review&&!w.issue)head.lastChild.className='pending';
-    const ul=el('ul');
-    for(const i of w.items){
-      const li=el('li');
-      li.append(el('small',[(i.practiceDate||''),i.stream==='exercise'?'Задача':'Формула',i.number+(i.part?'.'+i.part:''),i.dueAt?'· срок '+i.dueAt:''].join(' ')),el('p',i.statement));
-      if(i.competency)li.append(el('small','Heatmap · возможная связь · '+i.competency.title+' · '+i.competency.id));
-      for(const [k,r] of i.attempts.entries()){
-        const verdict=(i.attempts.length>1?'Попытка '+(k+1)+' · ':'')+statusNames[r.status]+(r.answer?' · ответ '+answers[r.answer]:'')+
-          (r.cause?' · '+(causes[r.cause]||r.cause):'');
-        li.append(el('em',verdict,r.solution==='incorrect'?'wrong':r.solution==='partial'?'attention':!r.solution?'unknown':''));
-      }
-      ul.append(li);
-    }
-    details.append(head,observation(w.whole),ul);$('list').append(details);
+  for(const button of quickButtons){
+    const code=button.dataset.key,number=counts.get(code);
+    button.setAttribute('aria-pressed',String(code===key));
+    button.disabled=!!code&&!number&&code!==key;
+    button.replaceChildren(button.dataset.label,el('b',format(number)));
   }
-  if(!list.length)$('list').append(el('p','Работ не найдено. Измените фильтры или очистите поиск.','panel'));
+  const context=selectedPlan?.title||(selectedMap?selectedMap.display+' · '+selectedMap.title:selectedSkill)||
+    (selectedWork?selectedWork.display+' · '+dateLabel(selectedWork.name):selectedDay?dateLabel(selectedDay):'');
+  $('removeScope').hidden=!context;
+  $('removeScope').textContent='Снять ограничение выборки ×';
+  $('removeScope').setAttribute('aria-label','Снять ограничение по выборке «'+context+'»');
+  $('scope').textContent=(context?context+' · ':'')+(audit?auditNames[key]+' · ':'')+'Работ — '+list.length+' · пунктов — '+format(list.reduce((n,r)=>n+r.items.length,0));
+  const container=$('list');
+  if(restart)container.replaceChildren();
+  const start=container.childElementCount;
+  for(const {w,items} of list.slice(start,limit))container.append(journalEntry(w,items));
+  if(!list.length)container.append(el('p','Работ не найдено. Измените фильтры или очистите поиск.','panel'));
   $('more').hidden=list.length<=limit;
+  if(!restart)container.children[start]?.querySelector('summary')?.focus({preventScroll:true});
 }
 const sourceLabels={unbound:'Привязка не подтверждена · сверить условия',pending:'Проверить наличие JSON и результат импорта',
   invalid:'Проверить формат и служебный блок',count:'Число пунктов расходится · сверить нумерацию',
@@ -624,7 +703,7 @@ async function refresh(){
   }finally{$('refresh').disabled=false;}
 }
 $('refresh').onclick=refresh;
-$('person').onchange=()=>selectPerson($('person').value);
+$('person').onchange=()=>{rosterOrigin='';$('find').value='';selectPerson($('person').value);};
 for(const id of ['period','subject','attempt'])$(id).onchange=()=>{clearSearch();render();};
 $('query').oninput=$('status').onchange=()=>records();
 $('metric').onchange=trend;
