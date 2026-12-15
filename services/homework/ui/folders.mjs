@@ -79,9 +79,8 @@ function activities(){
 $('topic').onchange=()=>{clearSearch();activities();records();};
 const planNames={repeat:'Повтор в разные даты',single:'Одна дата',inspect:'Уточнить навык',
   check:'Позже решено верно',fixed:'Исправлено на пересдаче'};
-let selectedPlan=null;
-function planning(){
-  const plans=nextLesson(works);
+let selectedPlan=null,selectedDay='';
+function planning(plans=nextLesson(works)){
   const counts=Object.entries(planNames).map(([k,name])=>[k,name+' · '+plans.filter(g=>g.kind===k).length]);
   options('planKind','Все рекомендации · '+plans.length,counts);
   const visible=plans.filter(g=>!$('planKind').value||g.kind===$('planKind').value);
@@ -100,6 +99,7 @@ function planning(){
 }
 $('planKind').onchange=()=>{clearSearch();planning();records();};
 function clearSearch(){
+  selectedDay='';
   selectedWork=null;
   selectedPlan=null;
   selectedSkill='';selectedMap=null;
@@ -146,7 +146,8 @@ function findStudents(){
 }
 $('find').oninput=findStudents;
 $('everyone').onclick=()=>selectPerson('');
-function drill(status='',query='',skill='',map=null,plan=null,work=null){
+function drill(status='',query='',skill='',map=null,plan=null,work=null,day=''){
+  selectedDay=day;
   selectedWork=work;
   selectedPlan=plan;
   selectedMap=map;
@@ -254,11 +255,96 @@ function indicators(s){
     $('follow').append(button);
   }
 }
+// The calendar has its own month selector. Browsing dates must not narrow
+// the teacher's period, trend or evidence for the next lesson.
+let calendarOwner='';
+function openLessonDay(date){
+  const matches=works.filter(w=>w.date===date);
+  drill('','','',null,null,matches.length===1?matches[0]:null,date);
+}
+function calendar(){
+  const key=$('calMonth').value;
+  const grid=$('days');
+  grid.replaceChildren();
+  if(!key)return;
+  const [year,m]=key.split('-').map(Number);
+  const first=new Date(Date.UTC(year,m-1,1));
+  const count=new Date(Date.UTC(year,m,0)).getUTCDate();
+  const byDay=new Map(grouped(works,w=>w.date).map(g=>[g.id,g]));
+  for(const name of ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'])grid.append(el('span',name,'weekday'));
+  for(let i=0;i<(first.getUTCDay()+6)%7;i++)grid.append(el('span'));
+  for(let day=1;day<=count;day++){
+    const date=key+'-'+String(day).padStart(2,'0'),g=byDay.get(date);
+    if(!g){grid.append(el('span',day));continue;}
+    const complete=g.known===g.n&&g.n>0&&!g.issues;
+    const button=el('button',day,'day '+(complete?'full':g.known?'some':'none'));
+    button.append(el('span',complete?'✓':g.known?'◐':'○'));
+    button.title=dateLabel(date)+' · чек-листов — '+g.works+' · со статусом — '+ratio(g.known,g.n);
+    button.setAttribute('aria-label',button.title);
+    button.onclick=()=>openLessonDay(date);
+    grid.append(button);
+  }
+}
+$('calMonth').onchange=calendar;
+$('allStats').onclick=()=>showSection('analysis');
+$('studentExternal').onclick=()=>showSection('outside');
+$('allPlans').onclick=()=>{
+  $('planKind').value='';
+  planning();
+  showSection('analysis');
+  $('planning').scrollIntoView({block:'center'});
+  $('planKind').focus({preventScroll:true});
+};
+function studentProfile(student,external,plans){
+  $('studentActions').hidden=!student;
+  $('profile').hidden=!student||!works.length;
+  $('studentExternal').hidden=!external.length;
+  $('studentExternal').textContent='Внешние работы · '+external.length+' →';
+  if(!student||!works.length){calendarOwner='';return;}
+  const dates=grouped(works,w=>w.date).sort((a,b)=>b.id.localeCompare(a.id));
+  const months=[...new Set(dates.map(g=>g.id.slice(0,7)))];
+  const picker=$('calMonth');
+  const previous=calendarOwner===student?picker.value:'';
+  calendarOwner=student;
+  picker.replaceChildren(...months.map(key=>new Option(new Date(key+'-01T12:00Z')
+    .toLocaleDateString('ru',{month:'long',year:'numeric',timeZone:'UTC'}),key)));
+  picker.value=months.includes(previous)?previous:months[0];
+  calendar();
+  const history=$('progressDays');
+  history.replaceChildren();
+  const recent=dates.filter(g=>g.assessed).slice(0,6);
+  for(const g of recent){
+    const button=el('button',dateLabel(g.id),'historyRow');
+    const bar=el('span',undefined,'meter'),fill=el('span');
+    fill.style.width=100*g.correct/(g.assessed||1)+'%';
+    bar.append(fill);
+    button.append(bar,el('strong',ratio(g.correct,g.assessed)));
+    button.onclick=()=>openLessonDay(g.id);
+    history.append(button);
+  }
+  $('progressNote').textContent=!recent.length?'Пока нет проверенных решений. Даты выдачи заданий отмечены в календаре.':recent.length<2?
+    'Для сравнения нужны хотя бы две даты с проверенными решениями.':
+    'Длина полосы показывает долю верных решений. Учитывайте число проверенных пунктов.';
+  const list=$('priorities');
+  list.replaceChildren();
+  $('allPlans').hidden=!plans.length;
+  $('focusHint').textContent=plans.length?
+    'По последним проверенным решениям, включая пересдачи. Выберите рекомендацию, чтобы увидеть задания.':
+    works.some(w=>w.items.some(i=>i.solution))?'По проверенным пунктам затруднений не выявлено.':
+    'Пока нет оценённых решений. Проверьте поступившие работы, чтобы определить темы для повторения.';
+  for(const g of plans.slice(0,3)){
+    const title=(g.skill?g.topic+' · '+g.skill:subjectName(g.subject)||'Разбор работы')+' · '+dateLabel(g.last);
+    const label=g.kind==='repeat'?'Повторяется · дат — '+g.difficultyDates:planNames[g.kind];
+    const item=line(title,lessonAction(g),label,()=>drill('','','',null,{...g,title}));
+    if(g.partial+g.incorrect)item.firstChild.append(el('small','Частично — '+g.partial+' · неверно — '+g.incorrect,'attention'));
+    list.append(item);
+  }
+}
+
 function profiles(){
   const selected=$('person').value;
   $('roster').replaceChildren();
-  $('peopleTitle').textContent=selected?'Профиль · по предметам':'Ученики';
-  $('everyone').hidden=!selected;
+  $('peopleTitle').textContent=selected?'Работы по предметам':'Ученики';
   $('find').hidden=!!selected;
   $('peopleHint').textContent=selected?'Выберите предмет, чтобы открыть его работы.':'Выберите ученика. Справа — доля пунктов с известным статусом.';
   const groups=grouped(works,w=>selected?w.subject:w.student);
@@ -299,6 +385,7 @@ function records(restart=true){
   const list=[];
   const audit=Object.hasOwn(auditNames,key);
   for(const w of works){
+    if(selectedDay&&selectedDay!==w.date)continue;
     if(selectedWork&&selectedWork!==w)continue;
     if(audit && reviewState(w)!==key)continue;
     const all=[w.name,dateLabel(w.name),w.student,w.display,subjectName(w.subject)||''].some(s=>s.toLowerCase().includes(q));
@@ -307,7 +394,7 @@ function records(restart=true){
       (!key||(audit?key!=='partialReview'||i.status==='UNKNOWN':(tests[key]?tests[key](i):i.status===key||i.cause===key))));
     if(items.length||(!selectedPlan && !selectedMap && !selectedSkill && !w.items.length && all && (!key||key==='issue')))list.push({...w,items,whole:w});
   }
-  $('scope').textContent=(audit?auditNames[key]+' · ':'')+(selectedPlan?selectedPlan.title+' · ':selectedMap?selectedMap.display+' · '+selectedMap.title+' · ':selectedSkill?selectedSkill+' · ':'')+'Работ — '+list.length+' · пунктов — '+format(list.reduce((n,w)=>n+w.items.length,0))+'';
+  $('scope').textContent=(selectedDay?dateLabel(selectedDay)+' · ':'')+(audit?auditNames[key]+' · ':'')+(selectedPlan?selectedPlan.title+' · ':selectedMap?selectedMap.display+' · '+selectedMap.title+' · ':selectedSkill?selectedSkill+' · ':'')+'Работ — '+list.length+' · пунктов — '+format(list.reduce((n,w)=>n+w.items.length,0))+'';
   $('list').replaceChildren();
   for(const w of list.slice(0,limit)){
     const details=el('details'),head=el('summary');
@@ -492,7 +579,7 @@ function render(){
   const external=selected.filter(w=>w.external);
   renderExternal(external,mode);
   const current=data.find(w=>w.student===student);
-  $('title').textContent=current?(current.display||student):'Домашняя работа';
+  $('title').textContent=current?(current.display||student):student||'Домашняя работа';
   const range=[...new Set(works.map(w=>w.date))].sort();
   const dates=range.length>1?[range[0],range.at(-1)]:range;
   $('info').textContent=works.length?[
@@ -511,7 +598,9 @@ function render(){
     if(tab.hidden&&activePage===name)activePage='home';
   }
   showSection(activePage,false);
-  indicators(summary(works));trend();profiles();planning();activities();heatmap();records();
+  const plans=nextLesson(works);
+  indicators(summary(works));trend();profiles();planning(plans);activities();heatmap();records();
+  studentProfile(student,external,plans);
 }
 function populate(){
   selectedPlan=null;
@@ -535,7 +624,8 @@ async function refresh(){
   }finally{$('refresh').disabled=false;}
 }
 $('refresh').onclick=refresh;
-for(const id of ['period','person','subject','attempt'])$(id).onchange=()=>{clearSearch();render();};
+$('person').onchange=()=>selectPerson($('person').value);
+for(const id of ['period','subject','attempt'])$(id).onchange=()=>{clearSearch();render();};
 $('query').oninput=$('status').onchange=()=>records();
 $('metric').onchange=trend;
 $('clear').onclick=()=>drill();
