@@ -5,6 +5,110 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-15",
+  "ktpRefs": [],
+  "href": "15.12.26.html",
+  "title": "Задачи на движение: математическая модель и составление уравнений",
+  "navTitle": "Задачи на движение: математическая модель и составление уравнений",
+  "navSubtitle": "Скорость, время и путь; встречное движение и движение в разных направлениях; догонка с задержкой выезда, таблица и уравнение.",
+  "summary": "Скорость, время и путь; встречное движение и движение в разных направлениях; догонка с задержкой выезда, таблица и уравнение.",
+  "topics": [
+    "Скорость, время, путь и единицы измерения",
+    "Скорость сближения и удаления",
+    "Движение в противоположных направлениях и проценты",
+    "Неодновременный выезд: догонка двумя способами",
+    "Табличная модель, преобразования уравнений и проверка"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "model_06",
+      "evidenceAnchor": "motion",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "dec_12",
+      "evidenceAnchor": "motion",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_07",
+      "evidenceAnchor": "directions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ratio_11",
+      "evidenceAnchor": "opposite",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "model_08",
+      "evidenceAnchor": "catchup",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "model_01",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "model_02",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "model_03",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_12",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_13",
+      "evidenceAnchor": "equations",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_07",
+      "evidenceAnchor": "fractions",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "dec_08",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "model_16",
+      "evidenceAnchor": "catchup",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_14",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "strategy_02",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "strategy_10",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "15.12.26.html",
+    "pdf": "../pdf_docs/15.12.26.pdf",
+    "tex": "../tex_docs/15.12.26.tex",
+    "lab": "15.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-12",
   "ktpRefs": [],
   "href": "12.12.26.html",
