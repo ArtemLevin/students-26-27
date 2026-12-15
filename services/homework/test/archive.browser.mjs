@@ -29,7 +29,14 @@ try{
     await find.fill('');
     await page.locator('#roster button').first().click();
     assert.ok(await page.locator('#person').inputValue());
+    assert.ok(await page.isVisible('#profile'));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'profile '+width);
+    await page.locator('#days button').first().click();
+    assert.ok(await page.isVisible('#journal'));
+    await page.click('#return');
+    assert.ok(await page.isVisible('#profile'));
     await page.click('#everyone');
+    assert.ok(await page.isHidden('#profile'));
     assert.equal(await page.locator('#person').inputValue(),'');
     await page.locator('#windowMode').selectOption('all');
     await page.locator('#queue button').first().click();
@@ -108,6 +115,36 @@ try{
   await page.selectOption('#windowMode','archive');
   assert.ok(await page.locator('#control').isHidden());
   await page.close();
+  // The calendar is independent of the global period and groups subjects by day.
+  const lesson=(name,subject='math')=>({...works[0],name,subject,review:true,
+    items:[{...works[0].items[0],statement:'Сократите дробь 4/6',status:'INCORRECT',solution:'incorrect'}]});
+  writeFileSync(file,folderSnapshot({works:[...works,lesson('2026-12-14'),lesson('2026-12-14-physics','physics'),
+    lesson('2026-11-30'),{...lesson('2026-12-15'),student:'another'}],materials},'test'));
+  const profile=await browser.newPage({offline:true,viewport:{width:320,height:900}});
+  profile.setDefaultTimeout(5000);
+  await profile.goto(pathToFileURL(file).href);
+  await profile.selectOption('#windowMode','all');
+  await profile.selectOption('#person','demo');
+  assert.equal(await profile.locator('#days button').count(),2);
+  assert.equal(await profile.locator('#days .none').count(),1);
+  assert.equal(await profile.locator('#progressDays button').count(),2);
+  assert.match(await profile.innerText('#priorities'),/Повторяется/);
+  await profile.click('#days .full');
+  assert.equal(await profile.locator('#list summary').count(),2);
+  await profile.click('#return');
+  await profile.selectOption('#calMonth','2026-11');
+  assert.equal(await profile.inputValue('#period'),'');
+  await profile.click('#days button');
+  assert.equal(await profile.locator('#list details[open]').count(),1);
+  await profile.click('#return');
+  assert.equal(await profile.inputValue('#calMonth'),'2026-11');
+  await profile.locator('#priorities button').first().click();
+  assert.equal(await profile.locator('#list li').count(),2);
+  await profile.click('#return');
+  await profile.selectOption('#period','2026-12');
+  assert.equal(await profile.inputValue('#calMonth'),'2026-12');
+  assert.equal(await profile.locator('#progressDays button').count(),1);
+  await profile.close();
   // Combine quality by assessed item count, leaving assignments unchanged.
   const ext={student:'demo',display:'Демо',subject:'math',name:'2026-12-14-external-math-exam-29',
     external:true,source:'exam',ref:'29',review:true,
