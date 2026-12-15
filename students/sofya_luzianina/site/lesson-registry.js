@@ -1,5 +1,61 @@
 export const LESSONS=[
 {
+  "date": "2026-12-15",
+  "ktpRefs": [
+    "ktp-012"
+  ],
+  "href": "15.12.26.html",
+  "title": "Статика. Равновесие лестницы",
+  "navTitle": "Статика. Равновесие лестницы",
+  "navSubtitle": "Равновесие лестницы у гладкой стены, реакции опор, моменты сил, трение покоя и предел подъёма; расширенные модели с тягой, трением стены и роликом; 10 задач и цифровая лаборатория.",
+  "summary": "Равновесие лестницы у гладкой стены, реакции опор, моменты сил, трение покоя и предел подъёма; расширенные модели с тягой, трением стены и роликом; 10 задач и цифровая лаборатория.",
+  "topics": [
+    "Условия равновесия твёрдого тела",
+    "Моменты сил и плечи",
+    "Реакции опор и трение покоя",
+    "Предельное положение человека на лестнице",
+    "10 тренировочных задач"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "statics_01",
+      "evidenceAnchor": "equilibrium",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "statics_02",
+      "evidenceAnchor": "moment",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "statics_03",
+      "evidenceAnchor": "moment",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "statics_04",
+      "evidenceAnchor": "moment",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "dynamics_08",
+      "evidenceAnchor": "forces",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "dynamics_11",
+      "evidenceAnchor": "friction",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "15.12.26.html",
+    "pdf": "../pdf_docs/15.12.26.pdf",
+    "tex": "../tex_docs/15.12.26.tex",
+    "lab": "15.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-11",
   "ktpRefs": [
     "ktp-012"
