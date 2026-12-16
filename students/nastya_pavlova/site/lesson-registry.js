@@ -5,6 +5,185 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-16",
+  "ktpRefs": [],
+  "href": "16.12.26.html",
+  "title": "Комплексное повторение ЕГЭ",
+  "navTitle": "Комплексное повторение ЕГЭ",
+  "navSubtitle": "Степенные преобразования, координаты и длины векторов, иррациональные уравнения, метод позиций, формула Бернулли и задачи на производительность.",
+  "summary": "Степенные преобразования, координаты и длины векторов, иррациональные уравнения, метод позиций, формула Бернулли и задачи на производительность.",
+  "topics": [
+    "Степенные преобразования",
+    "Координаты и длины векторов",
+    "Иррациональные уравнения",
+    "Метод позиций",
+    "Формула Бернулли",
+    "Производительность"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "calc_03",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Умножение степеней с одинаковым основанием",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_04",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Деление степеней с одинаковым основанием",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_05",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Произведение степеней с одинаковым показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_08",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Отрицательный показатель степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_12",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Разложение числа и приведение к общему основанию",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_24",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Комбинированные преобразования выражений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "vec_01",
+      "evidenceAnchor": "vectors",
+      "relation": "practiced",
+      "label": "Координаты вектора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "vec_02",
+      "evidenceAnchor": "vectors",
+      "relation": "practiced",
+      "label": "Длина вектора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "vec_04",
+      "evidenceAnchor": "vectors",
+      "relation": "practiced",
+      "label": "Вычитание векторов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "vec_05",
+      "evidenceAnchor": "vectors",
+      "relation": "practiced",
+      "label": "Умножение вектора на число",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "equations",
+      "relation": "practiced",
+      "label": "Квадратное уравнение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_07",
+      "evidenceAnchor": "equations",
+      "relation": "practiced",
+      "label": "Иррациональное уравнение с одним радикалом",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_21",
+      "evidenceAnchor": "equations",
+      "relation": "practiced",
+      "label": "Отбор корней по ОДЗ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_22",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Проверка полученных корней",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "prob_01",
+      "evidenceAnchor": "positions",
+      "relation": "practiced",
+      "label": "Классическая вероятность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "prob_02",
+      "evidenceAnchor": "positions",
+      "relation": "practiced",
+      "label": "Равновозможные исходы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "prob_03",
+      "evidenceAnchor": "positions",
+      "relation": "practiced",
+      "label": "Подсчёт благоприятных исходов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_07",
+      "evidenceAnchor": "bernoulli",
+      "relation": "practiced",
+      "label": "Три и более независимых испытания",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_08",
+      "evidenceAnchor": "bernoulli",
+      "relation": "practiced",
+      "label": "Схема Бернулли для малого числа испытаний",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "text_10",
+      "evidenceAnchor": "work",
+      "relation": "practiced",
+      "label": "Производительность и время работы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "text_20",
+      "evidenceAnchor": "work",
+      "relation": "practiced",
+      "label": "Составление уравнения по условию",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_06",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Дробно-рациональное уравнение и ОДЗ",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "16.12.26.html",
+    "pdf": "../pdf_docs/16.12.26.pdf",
+    "tex": "../tex_docs/16.12.26.tex",
+    "lab": "16.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-14",
   "ktpRefs": [],
   "href": "14.12.26.html",
