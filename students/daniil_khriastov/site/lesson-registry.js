@@ -1,5 +1,67 @@
 export const LESSONS=[
 {
+  "date": "2026-12-16",
+  "ktpRefs": [],
+  "href": "16.12.26.html",
+  "title": "Формулы сложения и двойного угла",
+  "navTitle": "Формулы сложения и двойного угла",
+  "navSubtitle": "Формулы синуса и косинуса суммы и разности, двойной угол, выбор преобразования, сокращение дробей и вынесение общего множителя. Десять тренировочных задач.",
+  "summary": "Формулы синуса и косинуса суммы и разности, двойной угол, выбор преобразования, сокращение дробей и вынесение общего множителя. Десять тренировочных задач.",
+  "topics": [
+    "Формулы синуса и косинуса суммы и разности",
+    "Вычисление нетабличных углов в градусах и радианах",
+    "Формулы двойного угла и обратные преобразования",
+    "Выбор стратегии, сокращение дробей и вынесение общего множителя"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "trig_08",
+      "evidenceAnchor": "addition",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_06",
+      "evidenceAnchor": "table-values",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_11",
+      "evidenceAnchor": "double",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_19",
+      "evidenceAnchor": "strategy",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_08",
+      "evidenceAnchor": "strategy",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_03",
+      "evidenceAnchor": "factor",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_05",
+      "evidenceAnchor": "double",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "expr_13",
+      "evidenceAnchor": "factor",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "16.12.26.html",
+    "pdf": "../pdf_docs/16.12.26.pdf",
+    "tex": "../tex_docs/16.12.26.tex"
+  }
+},
+{
   "date": "2026-11-20",
   "ktpRefs": [],
   "href": "20.11.26.html",
