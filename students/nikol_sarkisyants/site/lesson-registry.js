@@ -5,6 +5,208 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-16",
+  "ktpRefs": [],
+  "href": "16.12.26.html",
+  "title": "Повторение первой части ЕГЭ",
+  "navTitle": "Повторение первой части ЕГЭ",
+  "navSubtitle": "Повторение первой части ЕГЭ: производная, вычисления и математические модели. Пособие от 16.12.2026.",
+  "summary": "Повторение первой части ЕГЭ: производная, вычисления и математические модели. Пособие от 16.12.2026.",
+  "topics": [
+    "Производная и экстремумы",
+    "Касательная к графику",
+    "Обратная пропорциональность",
+    "Логарифмические уравнения",
+    "Тригонометрические преобразования",
+    "Условные вероятности",
+    "Совместная работа",
+    "Диагональ куба",
+    "Прикладные квадратные уравнения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t8_derivative_rules",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Правила дифференцирования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_monotonicity",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Возрастание и убывание",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_extrema",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Точки экстремума",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t12_quotient",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Частные функций",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t12_domain",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "ОДЗ при исследовании функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_geometric",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Геометрический смысл производной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_tangent",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Касательная к графику",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_hyperbola",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Гиперболы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_logarithmic",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Логарифмические уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_log_properties",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Логарифмические преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_definition",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Определение и свойства логарифма",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_trig_num",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Числовые тригонометрические преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_reduction",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Формулы приведения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_double_angle",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Формулы двойного угла",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_sum",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Сложение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_product",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Умножение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_conditional",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Условная вероятность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_tree",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Дерево вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_repeated",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Повторные испытания",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_work",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Совместная работа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_pipes",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Трубы и бассейны",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_cube",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Куб",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t9_power",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Квадратные и степенные модели",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t9_formula_transform",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Выражение величины из формулы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_radical_num",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Числовые иррациональные выражения",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "16.12.26.html",
+    "pdf": "../pdf_docs/16.12.26.pdf",
+    "tex": "../tex_docs/16.12.26.tex"
+  }
+},
+{
   "date": "2026-12-11",
   "ktpRefs": [],
   "href": "11.12.26.html",
