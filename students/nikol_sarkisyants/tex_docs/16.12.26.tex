@@ -1,0 +1,343 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma,geometry,microtype,xcolor,tikz,pgfplots,booktabs,tabularx,enumitem,fancyhdr,setspace}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\pgfplotsset{compat=1.18}
+\geometry{left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=16pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\onehalfspacing
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Повторение первой части ЕГЭ}
+\fancyhead[R]{\small Николь Саркисьянц}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\topic}[1]{\section*{\color{darkaccent}#1}}
+\newcommand{\subtopic}[1]{\subsection*{\color{darkaccent}#1}}
+\newcommand{\example}{\textbf{Пример.}\ }
+\newcommand{\checkit}{\textcolor{darkaccent}{\textbf{Проверьте.}}\ }
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{14mm}
+{\huge Чек-лист\par}
+\vspace{9mm}
+{\LARGE\color{accent} Повторение первой части ЕГЭ\par}
+\vspace{4mm}
+{\large Производная, вычисления и математические модели\par}
+\vspace{13mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\large Николь Саркисьянц\par}
+\vspace{8mm}
+16 декабря 2026 г.\par
+\vspace{17mm}
+{\small Лёвин Артём Александрович\par эксклюзивно для Николь Саркисьянц\par}
+\vspace{19mm}
+\begin{tikzpicture}
+\draw[accent,line width=.7pt] (0,0) .. controls (2,0.8) and (4,-.8) .. (6,0) .. controls (8,.8) and (10,-.8) .. (12,0);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\topic{1. Производная и точки экстремума}
+Если в функции несколько дробей, удобно сначала привести их к общему знаменателю. Затем выделите числитель $u$ и знаменатель $v$:
+\[\left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2},\qquad v\ne0.\]
+\example Найдём точку минимума функции
+\[ f(x)=\frac{x}{16}+\frac1x+\frac1{16}=\frac{x^2+x+16}{16x},\qquad x\ne0.\]
+$u=x^2+x+16$, $u'=2x+1$; $v=16x$, $v'=16$.
+\begin{align*}
+f'(x)&=\frac{(2x+1)\cdot16x-16(x^2+x+16)}{(16x)^2}\\
+&=\frac{16x^2-256}{256x^2}=\frac{x^2-16}{16x^2}.
+\end{align*}
+Нули производной: $x=-4$ и $x=4$. Точка $0$ исключена из области определения. Знаменатель положителен при $x\ne0$, поэтому знак производной определяется числителем.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=1.05cm,y=1cm]
+\draw[->] (-6,0)--(6,0) node[right]{$x$};
+\foreach \p/\l in {-3/-4,0/0,3/4}{\node[below=4pt] at (\p,0){$\l$};}
+\fill[accent] (-3,0) circle(2pt) (3,0) circle(2pt);
+\draw[draw=accent,fill=white] (0,0) circle(2.5pt);
+\foreach \p/\s in {-4.5/+, -1.5/-,1.5/-,4.5/+}{\node[above] at (\p,0){$\s$};}
+\node[left] at (-6,.45){$f'$};
+\foreach \a/\b/\c/\d in {-5.6/-1.15/-3.4/-.75,-2.6/-.75/-.4/-1.15,.4/-.75/2.6/-1.15,3.4/-1.15/5.6/-.75}{\draw[->,accent,thick](\a,\b)--(\c,\d);}
+\node[left] at (-6,-.95){$f$};
+\end{tikzpicture}
+\end{center}
+Если функция непрерывна в рассматриваемой внутренней точке и производная меняет знак с минуса на плюс, в ней достигается строгий локальный минимум.
+
+В точке $-4$ знак меняется с плюса на минус (максимум), в точке $4$ — с минуса на плюс (минимум). Ответ: $4$.
+
+\checkit Точка минимума — это аргумент $x$, значение минимума — $f(x)$. Исключённую точку $0$ нельзя считать экстремумом. При переходе через неё знак в этом примере сохраняется, поскольку знаменатель содержит квадрат.
+\clearpage
+\topic{Алгоритм: проверка точки на минимум}
+\vfill
+\begin{center}
+\begin{tikzpicture}[node distance=8mm,>=Stealth, every node/.style={font=\small}, actionnode/.style={draw=accent,rounded corners=3pt,text width=9.5cm,align=center,minimum height=12mm,inner sep=5pt}, term/.style={ellipse,draw=accent,align=center,minimum width=4cm,minimum height=10mm}, decision/.style={diamond,aspect=3,draw=accent,align=center,text width=5.1cm,inner sep=1pt}, flowarrow/.style={->,thick,draw=darkaccent}]
+\node[term] (a){Дана функция $f(x)$};
+\node[actionnode,below=of a] (b){Установите область определения.\\При необходимости объедините дроби.};
+\node[actionnode,below=of b] (c){Найдите $f'(x)$ и упростите выражение.};
+\node[actionnode,below=of c] (d){Отметьте нули производной, точки её отсутствия\\и границы области определения.};
+\node[actionnode,below=of d] (e){Определите знаки $f'$ на интервалах.\\Для каждой внутренней критической точки непрерывности повторите проверку ниже.};
+\node[decision,below=of e] (f){Знак меняется\\с $-$ на $+$?};
+\node[actionnode,below=12mm of f,text width=6.1cm] (g){Включите точку в список\\локальных минимумов.};
+\node[actionnode,right=7mm of g,text width=3.0cm] (h){Пропустите эту точку.};
+\node[term,below=of g] (i){Завершите проверку точки};
+\draw[flowarrow](a)--(b);\draw[flowarrow](b)--(c);\draw[flowarrow](c)--(d);\draw[flowarrow](d)--(e);\draw[flowarrow](e)--(f);\draw[flowarrow](f)--node[left]{да}(g);\draw[flowarrow](f.east)-|node[pos=.25,above]{нет}(h.north);\draw[flowarrow](g)--(i);\draw[flowarrow](h.south)|-(i.east);
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\topic{2. Производная по графику касательной}
+Производная в точке $x_0$ равна угловому коэффициенту касательной к графику функции в этой точке.
+\[ f'(x_0)=k=\frac{y_B-y_A}{x_B-x_A},\qquad x_A\ne x_B.\]
+Выбирайте две хорошо читаемые узловые точки именно на касательной. Считайте приращения в единицах координатных осей.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=7cm,axis lines=middle,xmin=-5,xmax=6,ymin=-4,ymax=5,xtick={-4,-3,...,5},ytick={-3,-2,...,4},grid=major,grid style={gray!22},axis equal image, xlabel={$x$},ylabel={$y$},tick label style={font=\scriptsize},samples=200]
+\addplot[accent,thick,domain=-4:5]{0.25*(x-1)^2-0.75*x+1.75};
+\addplot[black,thick,domain=-5:5]{-.75*x+1.75};
+\draw[dashed,accent,thick](axis cs:-3,4)--(axis cs:-3,-2)--(axis cs:5,-2);
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(-3,4) (5,-2) (1,1)};
+\node[above left,font=\small] at(axis cs:-3,4){$A$};
+\node[below right,font=\small] at(axis cs:5,-2){$B$};
+\node[below,font=\small] at(axis cs:1,1){$x_0=1$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\example На схеме касательная проходит через $A(-3;4)$ и $B(5;-2)$:
+\[k=\frac{-2-4}{5-(-3)}=-\frac34=-0{,}75.\]
+При движении слева направо по нисходящей касательной приращение $y$ отрицательно. Для восходящей касательной оно положительно; горизонтальная касательная имеет коэффициент $0$.
+\subtopic{3. Обратная пропорциональность}
+Если $f(x)=\dfrac{k}{x}$, то $k=xy$ для любой точки графика $(x;y)$, $x\ne0$.
+\example Точка $(5;1)$ даёт $k=5$. Поэтому $f(\tfrac13)=5:\tfrac13=15$.
+\clearpage
+\topic{4. Логарифмические уравнения}
+По определению $\log_a b=c\iff a^c=b$, где $a>0$, $a\ne1$, $b>0$. Полезные свойства:
+\[\log_a a=1,\qquad \log_{1/a}x=-\log_a x\quad(x>0).\]
+\example Решим $\log_{1/7}x=\log_5\frac15$.
+Правая часть равна $-1$, поскольку $5^{-1}=\frac15$. Тогда $-\log_7 x=-1$, откуда $\log_7 x=1$ и $x=7$. Условие $x>0$ выполнено.
+\topic{5. Тригонометрические преобразования}
+Периоды синуса и косинуса равны $2\pi$, тангенса — $\pi$ (при существовании выражений). Используйте чётность косинуса и нечётность синуса.
+\[\sin(-\alpha)=-\sin\alpha,\quad \cos(-\alpha)=\cos\alpha,\quad 2\sin\alpha\cos\alpha=\sin2\alpha.\]
+\example Вычислим $20\cos\frac{\pi}{12}\cdot\tg\frac{21\pi}{4}\cdot\sin\frac{119\pi}{12}$.
+\begin{align*}
+\tg\frac{21\pi}{4}&=\tg\left(5\pi+\frac{\pi}{4}\right)=1,\\
+\sin\frac{119\pi}{12}&=\sin\left(10\pi-\frac{\pi}{12}\right)=-\sin\frac{\pi}{12}.
+\end{align*}
+Подставляем и сворачиваем формулу двойного угла:
+\begin{align*}
+-20\cos\frac{\pi}{12}\sin\frac{\pi}{12}
+&=-10\left(2\sin\frac{\pi}{12}\cos\frac{\pi}{12}\right)\\
+&=-10\sin\frac{\pi}{6}=-5.
+\end{align*}
+\checkit Сначала сокращайте углы на целые периоды, затем ищите известные формулы. Значения $\sin\frac{\pi}{12}$ и $\cos\frac{\pi}{12}$ по отдельности вычислять здесь излишне. При свёртывании формулы двойного угла аргумент синуса удваивается.
+\clearpage
+\topic{6. Вероятность зависимых событий}
+При последовательных испытаниях вероятность следующего события может зависеть от результата предыдущего. На дереве вероятностей подписывайте каждую ветвь условной вероятностью.
+
+\example Вероятность попадания при первом выстреле равна $0{,}6$. При втором выстреле она равна $0{,}8$ после попадания и $0{,}6$ после промаха. Найдём вероятность ровно одного попадания.
+\begin{center}
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small},x=1cm,y=1cm]
+\node (s) at (0,0){Начало};
+\node (a) at (-3,-1.7){Попал};\node (b) at (3,-1.7){Промах};
+\node (aa) at (-4.6,-3.5){Попал};\node[text=darkaccent,font=\small\bfseries] (ab) at (-1.5,-3.5){Промах};
+\node[text=darkaccent,font=\small\bfseries] (ba) at (1.5,-3.5){Попал};\node (bb) at (4.6,-3.5){Промах};
+\draw[->,accent,thick](s)--node[above left]{$0{,}6$}(a);\draw[->,accent,thick](s)--node[above right]{$0{,}4$}(b);
+\draw[->,gray](a)--node[left]{$0{,}8$}(aa);\draw[->,accent,thick](a)--node[right]{$0{,}2$}(ab);
+\draw[->,accent,thick](b)--node[left]{$0{,}6$}(ba);\draw[->,gray](b)--node[right]{$0{,}4$}(bb);
+\end{tikzpicture}
+\end{center}
+Вдоль одного пути вероятности перемножаются. Вероятности несовместных подходящих путей складываются:
+\[P=0{,}6\cdot0{,}2+0{,}4\cdot0{,}6=0{,}36.\]
+\checkit Сумма вероятностей исходящих из каждой вершины ветвей равна единице.
+\topic{7. Совместная работа}
+Обозначим полный объём работы за $1$. Если время выполнения равно $t$, производительность равна $1/t$. При совместной работе производительности складываются.
+
+\example Две трубы вместе наполняют бассейн за 12 ч. Первая работала 5 ч одна, затем обе — 8 ч, и бассейн наполнился. Пусть $x$ — время первой трубы отдельно.
+\[\frac5x+8\cdot\frac1{12}=1\quad\Longrightarrow\quad\frac5x=\frac13\quad\Longrightarrow\quad x=15\text{ ч}.\]
+Проверка: $5/15+8/12=1$. Вторая труба имеет положительную производительность $1/12-1/15=1/60$.
+\clearpage
+\topic{8. Диагональ куба}
+Для куба с ребром $a$ диагональ грани равна $a\sqrt2$, пространственная диагональ — $a\sqrt3$. Это следует из двукратного применения теоремы Пифагора:
+\[d^2=(a\sqrt2)^2+a^2=3a^2.\]
+\example Если ребро $DD_1=2\sqrt3$, то пространственная диагональ $A_1C=2\sqrt3\cdot\sqrt3=6$.
+Если, наоборот, дана диагональ $d$, ребро вычисляется по формуле $a=d/\sqrt3$.
+\topic{9. Прикладная задача: вычисления с формулой}
+Выделите исходные величины, подставьте их в формулу и по возможности сократите общие числовые множители до раскрытия скобок.
+
+\example Скорость $v$ катера связана с параметрами уравнением $\rho Su(u-v)=kv^2$. Пусть $\rho=998$, $S=0{,}01$, $u=20$, $k=1497/245$. Тогда
+\begin{align*}
+\frac{998\cdot20}{100}(20-v)&=\frac{1497}{245}v^2,\\
+49\cdot998(20-v)&=1497v^2,\\
+49(20-v)&=1{,}5v^2,\\
+1{,}5v^2+49v-980&=0.
+\end{align*}
+Дискриминант $D=49^2+4\cdot1{,}5\cdot980=8281=91^2$.
+\[v_1=\frac{-49+91}{3}=14,\qquad v_2=\frac{-49-91}{3}=-\frac{140}{3}.\]
+По смыслу задачи $0<v<u$. Подходит $v=14$ м/с. Проверка: $49\cdot6=1{,}5\cdot196=294$.
+\subtopic{Как извлечь корень без калькулятора}
+$90^2<8281<100^2$. Если корень целый, последняя цифра $1$ допускает окончания $1$ или $9$. Проверяем: $91^2=8281$, следовательно, $\sqrt{8281}=91$. Оценка близости к квадрату помогает выбрать кандидата; точное возведение в квадрат обязательно.
+\clearpage
+\topic{Тренировочный блок}
+\textcolor{darkaccent}{Путь А \quad 10 заданий}
+
+Выполните задания самостоятельно. Записывайте существенные преобразования, ограничения и ответ. В прикладных задачах проверяйте смысл полученного результата.
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=7pt]
+\item Найдите корень уравнения $\log_{1/5}x=-\log_2 2$.
+\item Ребро куба равно $4\sqrt3$. Найдите длину его пространственной диагонали.
+\item График функции $f(x)=\frac{k}{x}$ проходит через точку $(4;3)$. Найдите $f(-2)$.
+\item Касательная к графику функции $y=f(x)$ в точке с абсциссой $x_0$ проходит через точки $(-3;5)$ и $(5;-1)$. Найдите $f'(x_0)$.
+\item Вычислите $\sqrt{5329}$ без калькулятора.
+\item Спортсмен делает два выстрела. Вероятность попадания при первом выстреле равна $0{,}7$. При втором выстреле вероятность попадания равна $0{,}8$, если первый был удачным, и $0{,}5$ в противном случае. Найдите вероятность ровно одного попадания.
+\item Вычислите $24\cos\frac{\pi}{12}\cdot\tg\frac{17\pi}{4}\cdot\sin\frac{71\pi}{12}$.
+\item Две трубы вместе наполняют пустой бассейн за 15 часов. Сначала первая труба работала одна 6 часов, затем открыли вторую. Через 10 часов совместной работы бассейн наполнился. За сколько часов первая труба наполняет бассейн самостоятельно?
+\item Найдите точку минимума функции $f(x)=\frac{x}{25}+\frac1x+\frac1{25}$.
+\item Скорость катера $v$ (м/с) связана со скоростью струи $u$ (м/с), плотностью воды $\rho$ (кг/м$^3$), площадью сечения струи $S$ (м$^2$) и коэффициентом $k$ соотношением $\rho Su(u-v)=kv^2$. Найдите скорость катера, если $u=18$, $\rho=998$, $S=0{,}01$, $k=\frac{1497}{200}$ и $0<v<u$. Ответ дайте в м/с.
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{.95\linewidth}{@{}r l X@{}}
+\toprule
+№ & Ответ & Проверяемый навык\\
+\midrule
+1 & $5$ & Определение логарифма\\
+2 & $12$ & Пространственная диагональ куба\\
+3 & $-6$ & Восстановление коэффициента функции\\
+4 & $-0{,}75$ & Угловой коэффициент касательной\\
+5 & $73$ & Извлечение квадратного корня\\
+6 & $0{,}29$ & Условные вероятности\\
+7 & $-6$ & Периодичность и двойной угол\\
+8 & $18$ & Совместная работа (часы)\\
+9 & $5$ & Исследование функции\\
+10 & $12$ & Прикладное квадратное уравнение (м/с)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\subtopic{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие\\
+\midrule
+Несколько дробей & Объедините их, если это упрощает вычисления.\\
+Экстремум & Проверьте область определения и смену знака $f'$.\\
+Касательная & Вычислите отношение приращений координат.\\
+Большие углы & Выделите целые периоды.\\
+Последовательные события & Постройте дерево и выделите подходящие пути.\\
+Совместная работа & Примите всю работу за единицу.\\
+Большие коэффициенты & Ищите общие множители до раскрытия скобок.\\
+\bottomrule
+\end{tabularx}
+\end{document}
+
+% HAOS-BEGIN
+% {
+%   "format": "haos-material-1",
+%   "type": "checklist",
+%   "assignmentId": "nikol_sarkisyants/2026-12-16",
+%   "input": {
+%     "teacherKey": null,
+%     "timezone": null,
+%     "hasFigures": false,
+%     "plan": {
+%       "version": 1,
+%       "studentKey": null,
+%       "checklistId": null,
+%       "subject": "math",
+%       "mode": "A",
+%       "days": [
+%         {
+%           "exercises": 10,
+%           "formulas": 0,
+%           "parts": []
+%         }
+%       ]
+%     },
+%     "blocks": [
+%       {
+%         "tasks": [
+%           {
+%             "stream": "exercise",
+%             "number": 1,
+%             "part": 0,
+%             "statement": "Найдите корень уравнения $\\log_{1/5}x=-\\log_2 2$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 2,
+%             "part": 0,
+%             "statement": "Ребро куба равно $4\\sqrt3$. Найдите длину его пространственной диагонали.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 3,
+%             "part": 0,
+%             "statement": "График функции $f(x)=\\frac{k}{x}$ проходит через точку $(4;3)$. Найдите $f(-2)$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 4,
+%             "part": 0,
+%             "statement": "Касательная к графику функции $y=f(x)$ в точке с абсциссой $x_0$ проходит через точки $(-3;5)$ и $(5;-1)$. Найдите $f'(x_0)$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 5,
+%             "part": 0,
+%             "statement": "Вычислите $\\sqrt{5329}$ без калькулятора.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 6,
+%             "part": 0,
+%             "statement": "Спортсмен делает два выстрела. Вероятность попадания при первом выстреле равна $0{,}7$. При втором выстреле вероятность попадания равна $0{,}8$, если первый был удачным, и $0{,}5$ в противном случае. Найдите вероятность ровно одного попадания.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 7,
+%             "part": 0,
+%             "statement": "Вычислите $24\\cos\\frac{\\pi}{12}\\cdot\\tg\\frac{17\\pi}{4}\\cdot\\sin\\frac{71\\pi}{12}$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 8,
+%             "part": 0,
+%             "statement": "Две трубы вместе наполняют пустой бассейн за 15 часов. Сначала первая труба работала одна 6 часов, затем открыли вторую. Через 10 часов совместной работы бассейн наполнился. За сколько часов первая труба наполняет бассейн самостоятельно?",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 9,
+%             "part": 0,
+%             "statement": "Найдите точку минимума функции $f(x)=\\frac{x}{25}+\\frac1x+\\frac1{25}$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 10,
+%             "part": 0,
+%             "statement": "Скорость катера $v$ (м/с) связана со скоростью струи $u$ (м/с), плотностью воды $\\rho$ (кг/м$^3$), площадью сечения струи $S$ (м$^2$) и коэффициентом $k$ соотношением $\\rho Su(u-v)=kv^2$. Найдите скорость катера, если $u=18$, $\\rho=998$, $S=0{,}01$, $k=\\frac{1497}{200}$ и $0<v<u$. Ответ дайте в м/с.",
+%             "obligation": null
+%           }
+%         ]
+%       }
+%     ]
+%   }
+% }
+% HAOS-END
