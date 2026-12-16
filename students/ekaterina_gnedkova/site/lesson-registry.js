@@ -5,6 +5,60 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-15",
+  "ktpRefs": [],
+  "href": "15.12.26.html",
+  "title": "Правильная треугольная пирамида. Объём и площадь поверхности",
+  "navTitle": "Правильная треугольная пирамида. Объём и площадь поверхности",
+  "navSubtitle": "Высота, апофема и боковое ребро правильной треугольной пирамиды; три прямоугольных треугольника, объём, площадь поверхности и выбор основания тетраэдра. 10 задач и цифровая лаборатория.",
+  "summary": "Высота, апофема и боковое ребро правильной треугольной пирамиды; три прямоугольных треугольника, объём, площадь поверхности и выбор основания тетраэдра. 10 задач и цифровая лаборатория.",
+  "topics": [
+    "Объём призмы и отношение объёмов",
+    "Правильная треугольная пирамида: высота и апофема",
+    "Теорема Пифагора в стереометрии",
+    "Объём и площадь поверхности пирамиды",
+    "Тетраэдр: выбор удобной грани-основания"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_03_011",
+      "evidenceAnchor": "prism",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_004",
+      "evidenceAnchor": "geometry",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_005",
+      "evidenceAnchor": "geometry",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_010",
+      "evidenceAnchor": "surface",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_03_012",
+      "evidenceAnchor": "volume",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_006",
+      "evidenceAnchor": "tetrahedron",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "15.12.26.html",
+    "pdf": "../pdf_docs/15.12.26.pdf",
+    "tex": "../tex_docs/15.12.26.tex",
+    "lab": "15.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-11",
   "ktpRefs": [],
   "href": "11.12.26.html",
