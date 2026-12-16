@@ -3,6 +3,87 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-16",
+  "ktpRefs": [],
+  "href": "16.12.26.html",
+  "title": "Механическая работа. Работа силы под углом",
+  "navTitle": "Механическая работа. Работа силы под углом",
+  "navSubtitle": "Работа силы, знак работы, сила тяжести и натяжение, равномерное движение по прямой и по дуге. Пять примеров, лаборатория и 10 задач.",
+  "summary": "Работа силы, знак работы, сила тяжести и натяжение, равномерное движение по прямой и по дуге. Пять примеров, лаборатория и 10 задач.",
+  "topics": [
+    "механическая работа",
+    "работа силы под углом",
+    "знак работы",
+    "работа силы тяжести и натяжения",
+    "равномерное прямолинейное движение",
+    "работа тяги и трения на дуге окружности"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "mech_16",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Работа постоянной силы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_17",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Знак работы и угол",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_12",
+      "evidenceAnchor": "gravity",
+      "relation": "touched",
+      "label": "Работа силы тяжести",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_08",
+      "evidenceAnchor": "gravity",
+      "relation": "touched",
+      "label": "Условие равномерного прямолинейного движения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_04",
+      "evidenceAnchor": "arc",
+      "relation": "touched",
+      "label": "Длина дуги и путь",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_29",
+      "evidenceAnchor": "arc",
+      "relation": "touched",
+      "label": "Равномерное движение по окружности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_05",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Скалярный характер работы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_02",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Единицы работы и силы",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "16.12.26.html",
+    "pdf": "../pdf_docs/16.12.26.pdf",
+    "tex": "../tex_docs/16.12.26.tex",
+    "lab": "16.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-12",
   "ktpRefs": [],
   "href": "12.12.26.html",
