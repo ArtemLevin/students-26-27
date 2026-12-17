@@ -1,0 +1,292 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Noto Serif}
+  \setsansfont{Noto Sans}
+\fi
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\geometry{left=20mm,right=20mm,top=23mm,bottom=22mm,headheight=16pt}
+\definecolor{accent}{HTML}{006D70}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{errorred}{HTML}{A33B3B}
+\definecolor{ideablue}{HTML}{213E5D}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.55}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Ревью домашней работы}
+\fancyhead[R]{\small Ксения Клыкова}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\hypersetup{colorlinks=true,linkcolor=accent,pdftitle={Ревью домашней работы},pdfauthor={Лёвин Артём Александрович}}
+\newcommand{\heading}[1]{\par\medskip{\large\color{darkaccent}#1}\par\smallskip{\color{accent}\hrule}\medskip}
+\newcommand{\topic}[1]{\par\smallskip\textcolor{darkaccent}{\textbf{#1}}\par}
+\newcommand{\err}[1]{\par\smallskip\textcolor{errorred}{\textbf{Ошибка.}} #1\par}
+\newcommand{\idea}[1]{\par\smallskip\textcolor{ideablue}{\textbf{Ключевая идея.}} #1\par}
+\newcommand{\answer}[1]{\par\smallskip\textcolor{darkaccent}{\textbf{Итог.}} #1\par}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{14mm}
+{\Huge Ревью домашней работы\par}
+\vspace{10mm}
+{\LARGE\color{accent} Правильная треугольная пирамида\par}
+\vspace{12mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\Large Ксения Клыкова\par}
+\vspace{9mm}
+{\large 17 декабря 2026 г.\par}
+\vspace{16mm}
+{\small Лёвин Артём Александрович\par эксклюзивно для Ксении Клыковой\par}
+\vspace{16mm}
+\begin{tikzpicture}
+\draw[accent,line width=.75pt] (0,0) .. controls (2,1) and (4,-.8) .. (6,0)
+ .. controls (8,1) and (10,-.8) .. (12,0);
+\end{tikzpicture}
+\vspace{7mm}
+\end{titlepage}
+\setcounter{page}{2}
+\heading{Сводная таблица}
+В таблице собраны задания для исправления и завершения.
+\par\medskip\noindent
+\begin{tabularx}{\textwidth}{@{}c >{\raggedright\arraybackslash}p{30mm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{34mm} >{\raggedright\arraybackslash}p{32mm}@{}}
+\toprule
+\textbf{№} & \textbf{Тема} & \textbf{Суть ошибки} & \textbf{Ваш ответ} & \textbf{Правильный ответ}\\
+\midrule
+\hyperref[task:4]{4} & Высота пирамиды & Ошибка при вычитании под корнем: $36-9=27$. & Последнее видимое значение: $\sqrt{\frac{44}{9}}$ & $2$\\
+\addlinespace
+\hyperref[task:10]{10} & Объём по площади поверхности & Решение остановилось после вычисления площадей и периметра. & Не указан & $3\sqrt{66}$\\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\thispagestyle{fancy}
+\vspace*{\fill}
+\begin{center}
+{\Huge\color{darkaccent} Разбор ошибок}
+\end{center}
+\vspace*{\fill}
+
+\clearpage
+\phantomsection\label{task:4}
+\heading{Задание 4. Высота пирамиды}
+\topic{Условие}
+Сторона основания правильной треугольной пирамиды равна $6$, боковое ребро равно $4$. Найдите высоту пирамиды.
+
+\topic{Ваше решение}
+Вы верно выбрали прямоугольный треугольник $SOB$ и записали формулу
+\[SO=\sqrt{SB^2-BO^2}.\]
+Затем нашли медиану основания $BB_1$:
+\[
+BB_1=\sqrt{6^2-3^2}=\sqrt{25}=5,\qquad BO=\frac23 BB_1=\frac{10}{3}.
+\]
+\textbf{Ваш ответ:} последнее видимое вычисление $SO=\sqrt{\frac{44}{9}}$; продолжение справа за краем фотографии.
+
+\err{При вычислении медианы основания допущена арифметическая ошибка.}
+\topic{Где именно возникает ошибка и почему}
+Вычитание $6^2-3^2=36-9$ даёт $27$, поэтому переход к $\sqrt{25}$ неверен. Из-за этого значение $BO$ также получилось неверным.
+
+\idea{В правильной пирамиде основание высоты совпадает с центром основания. В равностороннем треугольнике центр делит медиану в отношении $2:1$, считая от вершины.}
+
+\topic{Исправление и полное решение}
+Пусть $O$ — центр основания, $B_1$ — середина противоположной вершине $B$ стороны. По теореме Пифагора
+\[
+BB_1=\sqrt{36-9}=\sqrt{27}=3\sqrt3,
+\qquad BO=\frac23\cdot3\sqrt3=2\sqrt3.
+\]
+Поскольку $SO\perp(ABC)$, треугольник $SOB$ прямоугольный:
+\[
+SO=\sqrt{SB^2-BO^2}=\sqrt{4^2-(2\sqrt3)^2}
+=\sqrt{16-12}=2.
+\]
+\topic{Проверка}
+При высоте $2$ и радиусе $2\sqrt3$ боковое ребро равно
+$\sqrt{2^2+(2\sqrt3)^2}=\sqrt{16}=4$, как требует условие.
+
+\answer{Высота равна $2$. Сохраняйте верный геометрический метод; отдельно проверяйте арифметику под корнем.}
+\topic{Задача на закрепление}
+Сторона основания правильной треугольной пирамиды равна $9$, боковое ребро равно $7$. Найдите высоту пирамиды.
+
+\clearpage
+\phantomsection\label{task:10}
+\heading{Задание 10. Объём пирамиды}
+\topic{Условие}
+Площадь полной поверхности правильной треугольной пирамиды равна $45+9\sqrt3$, сторона основания равна $6$. Найдите объём пирамиды.
+
+\topic{Ваше решение}
+Вы правильно записали формулу объёма $V=\frac{a^2\sqrt3}{12}h$ и соотношение площадей $S_{\text{полн}}=S_{\text{осн}}+S_{\text{бок}}$. На фотографии получены
+\[
+S_{\text{осн}}=9\sqrt3,\qquad S_{\text{бок}}=45,\qquad
+P_{\text{осн}}=18.
+\]
+\textbf{Ваш ответ:} не указан.
+
+\err{Решение не завершено: высота пирамиды пока неизвестна.}
+\topic{Где остановилось решение}
+Площади и периметр найдены верно. Следующий шаг — выразить апофему через площадь боковой поверхности.
+
+\idea{При известной полной площади найдите боковую площадь, затем апофему. Высота пирамиды, апофема и радиус вписанной в основание окружности образуют прямоугольный треугольник.}
+
+\topic{Исправление и полное решение}
+Обозначим апофему через $l$, высоту пирамиды через $h$, середину стороны основания через $M$, центр основания через $O$.
+\[
+S_{\text{осн}}=\frac{6^2\sqrt3}{4}=9\sqrt3,\qquad
+S_{\text{бок}}=45+9\sqrt3-9\sqrt3=45.
+\]
+Из $S_{\text{бок}}=\frac12 P_{\text{осн}}l$ получаем
+\[
+45=\frac12\cdot18\cdot l,\qquad l=5.
+\]
+Расстояние от центра равностороннего треугольника до стороны равно
+$OM=\frac{a\sqrt3}{6}=\sqrt3$. В прямоугольном треугольнике $SOM$ гипотенуза $SM=l$, катеты $SO=h$ и $OM$:
+\[
+h=\sqrt{l^2-OM^2}=\sqrt{25-3}=\sqrt{22}.
+\]
+Следовательно,
+\[
+V=\frac13 S_{\text{осн}}h
+=\frac13\cdot9\sqrt3\cdot\sqrt{22}=3\sqrt{66}.
+\]
+\topic{Проверка}
+При $h=\sqrt{22}$ и $OM=\sqrt3$ апофема равна $\sqrt{22+3}=5$. Полная площадь $9\sqrt3+\frac12\cdot18\cdot5=45+9\sqrt3$.
+
+\answer{Объём равен $3\sqrt{66}$. Запомните связь: боковая площадь $\to$ апофема $\to$ высота $\to$ объём.}
+\topic{Задача на закрепление}
+Площадь полной поверхности правильной треугольной пирамиды равна $126+36\sqrt3$, сторона основания равна $12$. Найдите объём пирамиды.
+
+\vfill
+\begin{center}
+\small Лёвин Артём Александрович эксклюзивно для Ксении Клыковой.
+\end{center}
+\end{document}
+% HAOS-BEGIN
+% {
+%   "format": "haos-material-2",
+%   "type": "review",
+%   "assignmentId": "xenia_klykova/2026-12-14",
+%   "subject": "math",
+%   "attempt": 1,
+%   "input": {
+%     "format": "haos-unbound-1",
+%     "rows": [
+%       {
+%         "practiceDate": null,
+%         "stream": "exercise",
+%         "number": 1,
+%         "part": 0,
+%         "statement": "Решите уравнение $|x-1|-2|x-4|+3|x-7|=12$.",
+%         "status": "CORRECT",
+%         "answerVerdict": "correct",
+%         "solutionVerdict": "correct"
+%       },
+%       {
+%         "practiceDate": null,
+%         "stream": "exercise",
+%         "number": 2,
+%         "part": 0,
+%         "statement": "Сторона основания правильной треугольной пирамиды $SABC$ равна $12$. Найдите расстояние от центра основания до вершины $B$.",
+%         "status": "CORRECT",
+%         "answerVerdict": "correct",
+%         "solutionVerdict": "correct"
+%       },
+%       {
+%         "practiceDate": null,
+%         "stream": "exercise",
+%         "number": 3,
+%         "part": 0,
+%         "statement": "Сторона основания правильной треугольной пирамиды равна $6$, боковое ребро равно $5$. Найдите апофему.",
+%         "status": "CORRECT",
+%         "answerVerdict": "correct",
+%         "solutionVerdict": "correct"
+%       },
+%       {
+%         "practiceDate": null,
+%         "stream": "exercise",
+%         "number": 4,
+%         "part": 0,
+%         "statement": "Сторона основания правильной треугольной пирамиды равна $6$, боковое ребро равно $4$. Найдите высоту пирамиды.",
+%         "status": "PARTIALLY_CORRECT",
+%         "answerVerdict": "unknown",
+%         "solutionVerdict": "partial"
+%       },
+%       {
+%         "practiceDate": null,
+%         "stream": "exercise",
+%         "number": 5,
+%         "part": 0,
+%         "statement": "Сторона основания правильной треугольной пирамиды равна $6$, высота равна $5$. Найдите длину бокового ребра.",
+%         "status": "CORRECT",
+%         "answerVerdict": "correct",
+%         "solutionVerdict": "correct"
+%       },
+%       {
+%         "practiceDate": null,
+%         "stream": "exercise",
+%         "number": 6,
+%         "part": 0,
+%         "statement": "Сторона основания правильной треугольной пирамиды равна $8$, боковое ребро равно $5$. Найдите площадь боковой поверхности.",
+%         "status": "CORRECT",
+%         "answerVerdict": "correct",
+%         "solutionVerdict": "correct"
+%       },
+%       {
+%         "practiceDate": null,
+%         "stream": "exercise",
+%         "number": 7,
+%         "part": 0,
+%         "statement": "Сторона основания правильной треугольной пирамиды равна $6$, высота равна $4$. Найдите объём пирамиды.",
+%         "status": "CORRECT",
+%         "answerVerdict": "correct",
+%         "solutionVerdict": "correct"
+%       },
+%       {
+%         "practiceDate": null,
+%         "stream": "exercise",
+%         "number": 8,
+%         "part": 0,
+%         "statement": "Сторона основания правильной треугольной пирамиды равна $12$, боковое ребро равно $8$. Найдите объём пирамиды.",
+%         "status": "CORRECT",
+%         "answerVerdict": "correct",
+%         "solutionVerdict": "correct"
+%       },
+%       {
+%         "practiceDate": null,
+%         "stream": "exercise",
+%         "number": 9,
+%         "part": 0,
+%         "statement": "Сторона основания правильной треугольной пирамиды равна $6$, высота равна $3$. Найдите площадь полной поверхности.",
+%         "status": "CORRECT",
+%         "answerVerdict": "correct",
+%         "solutionVerdict": "correct"
+%       },
+%       {
+%         "practiceDate": null,
+%         "stream": "exercise",
+%         "number": 10,
+%         "part": 0,
+%         "statement": "Площадь полной поверхности правильной треугольной пирамиды равна $45+9\\sqrt3$, сторона основания равна $6$. Найдите объём пирамиды.",
+%         "status": "INCOMPLETE",
+%         "answerVerdict": "missing",
+%         "solutionVerdict": "partial"
+%       }
+%     ]
+%   }
+% }
+% HAOS-END
