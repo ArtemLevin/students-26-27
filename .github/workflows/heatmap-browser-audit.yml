@@ -17,6 +17,7 @@ jobs:
     outputs:
       student: ${{ steps.cabinet.outputs.student }}
       mode: ${{ steps.cabinet.outputs.mode }}
+      pdf: ${{ steps.cabinet.outputs.pdf }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,6 +36,7 @@ jobs:
         run: node scripts/ci/lesson-cabinet-scope.mjs
 
   browser:
+    if: needs.scope.outputs.pdf != 'true'
     needs: scope
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -70,11 +72,19 @@ jobs:
     needs: [scope, browser]
     steps:
       - env:
+          PDF: ${{ needs.scope.outputs.pdf }}
           SCOPE_RESULT: ${{ needs.scope.result }}
           BROWSER_RESULT: ${{ needs.browser.result }}
           SCOPE_MODE: ${{ needs.scope.outputs.mode }}
           CABINET_STUDENT: ${{ needs.scope.outputs.student }}
         run: |
+          if [ "$PDF" = true ]; then
+            test "$SCOPE_RESULT:$SCOPE_MODE" = success:cabinet || exit 1
+            test -n "$CABINET_STUDENT" || exit 1
+            test "$BROWSER_RESULT" = skipped || exit 1
+            echo "Static PDF lesson. File checks run in the dashboard merge gate."
+            exit 0
+          fi
           test "$SCOPE_RESULT:$BROWSER_RESULT" = success:success || exit 1
           case "$SCOPE_MODE" in
             full) test -z "$CABINET_STUDENT" ;;

@@ -48,6 +48,8 @@ jobs:
       migration_recovery: ${{ steps.scope.outputs.migration_recovery }}
       student: ${{ steps.cabinet.outputs.student }}
       mode: ${{ steps.cabinet.outputs.mode }}
+      pdf: ${{ steps.cabinet.outputs.pdf }}
+      date: ${{ steps.cabinet.outputs.date }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -498,6 +500,8 @@ jobs:
       - name: Run cabinet contract, practice and dashboard checks
         env:
           CABINET_STUDENT: ${{ needs.scope.outputs.student }}
+          CABINET_DATE: ${{ needs.scope.outputs.date }}
+          CABINET_PDF: ${{ needs.scope.outputs.pdf }}
         run: node scripts/ci/check-lesson-cabinet.mjs
 
   merge-gate:

@@ -57,14 +57,17 @@ jobs:
             *) exit 1 ;;
           esac
       - name: Configure the browser harness paths
+        if: steps.cabinet.outputs.pdf != 'true'
         run: |
           echo "PLAYWRIGHT_MODULE=$RUNNER_TEMP/lesson-qa/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
           echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/lesson-qa-browsers" >> "$GITHUB_ENV"
       - uses: actions/cache@v4
+        if: steps.cabinet.outputs.pdf != 'true'
         with:
           path: ${{ runner.temp }}/lesson-qa-browsers
           key: lesson-qa-chromium-${{ runner.os }}-${{ runner.arch }}-playwright-1.56.1
       - name: Install Chromium harness
+        if: steps.cabinet.outputs.pdf != 'true'
         run: |
           npm install --prefix "$RUNNER_TEMP/lesson-qa" --no-audit --no-fund playwright@1.56.1
           "$RUNNER_TEMP/lesson-qa/node_modules/.bin/playwright" install --with-deps chromium --only-shell
@@ -117,7 +120,7 @@ jobs:
           )
 
       - name: Check the published lesson in the affected cabinet
-        if: steps.cabinet.outputs.mode == 'cabinet'
+        if: steps.cabinet.outputs.mode == 'cabinet' && steps.cabinet.outputs.pdf != 'true'
         env:
           CABINET_STUDENT: ${{ steps.cabinet.outputs.student }}
           CABINET_DATE: ${{ steps.cabinet.outputs.date }}

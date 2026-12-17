@@ -25,19 +25,31 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Select PDF lesson or historical checks
+        id: cabinet
+        env:
+          CABINET_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CABINET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/lesson-cabinet-scope.mjs
       - name: Validate student platform
+        if: steps.cabinet.outputs.pdf != 'true'
         run: node scripts/student.mjs validate ekaterina
       - name: Verify native MathML structure
+        if: steps.cabinet.outputs.pdf != 'true'
         run: node --test students/ekaterina/site/tests/17.10.26.mathml.test.mjs
       - name: Verify browser test syntax
+        if: steps.cabinet.outputs.pdf != 'true'
         run: node --check students/ekaterina/site/tests/17.10.26.browser.mjs
       - name: Chromium browser review
+        if: steps.cabinet.outputs.pdf != 'true'
         run: node students/ekaterina/site/tests/17.10.26.browser.mjs
       - name: Save lesson and home screenshots
-        if: always()
+        if: always() && steps.cabinet.outputs.pdf != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ekaterina-171026-review-screenshots

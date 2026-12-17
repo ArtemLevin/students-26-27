@@ -1,3 +1,4 @@
+import { checkPdfLesson } from './pdf-lesson.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,6 +9,11 @@ const student = process.env.CABINET_STUDENT;
 if (!/^[a-z0-9]+(?:_[a-z0-9]+)*$/.test(student ?? '')) throw new Error('Expected exactly one cabinet');
 const root = process.cwd();
 const cabinet = `students/${student}`;
+const pdf = process.env.CABINET_PDF === 'true';
+if (pdf) {
+  checkPdfLesson({student, date: process.env.CABINET_DATE, read: file => fs.readFileSync(file)});
+  console.log('Checked PDF, lesson links, date and archive entry');
+}
 validateStudentPackage({ root, studentId: student });
 const contract = loadJson(path.join(root, cabinet, 'student-contract.json'));
 const node = (...args) => execFileSync(process.execPath, args, { stdio: 'inherit' });
@@ -19,9 +25,10 @@ if (contract.practice.config !== null) {
 }
 const testDir = path.join(cabinet, 'site/tests');
 if (fs.existsSync(testDir)) {
-  const tests = fs.readdirSync(testDir).filter(name => name.endsWith('.test.mjs')).sort();
+  const tests = fs.readdirSync(testDir).filter(name => name.endsWith('.test.mjs') &&
+    (!pdf || /^(heatmap-|ktp-|student-platform-v2\.)/.test(name) && !/browser/i.test(name))).sort();
   if (tests.length) node('--test', ...tests.map(name => path.join(testDir, name)));
   const legacyRunner = path.join(testDir, 'dashboard-regression.mjs');
-  if (fs.existsSync(legacyRunner)) node(legacyRunner);
+  if (!pdf && fs.existsSync(legacyRunner)) node(legacyRunner);
 }
 console.log('Cabinet checked: ' + student);
