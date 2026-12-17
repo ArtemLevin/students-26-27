@@ -3,6 +3,70 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-16",
+  "ktpRefs": [],
+  "href": "16.12.26.html",
+  "title": "Сумма углов треугольника и внешний угол",
+  "navTitle": "Сумма углов треугольника и внешний угол",
+  "navSubtitle": "Сумма внутренних углов треугольника, внешний угол, смежные углы, равнобедренный треугольник и углы по заданному отношению.",
+  "summary": "Сумма внутренних углов треугольника, внешний угол, смежные углы, равнобедренный треугольник и углы по заданному отношению.",
+  "topics": [
+    "Сумма углов треугольника",
+    "Внешний угол треугольника",
+    "Смежные углы",
+    "Равнобедренный треугольник"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "geo_base_7",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Распознавать смежные углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_base_8",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Использовать сумму смежных углов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "triangles_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Классифицировать треугольники по углам",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "triangles_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Использовать свойства равнобедренного треугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "triangles_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Находить сумму углов треугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "triangles_14",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Работать с внешним углом треугольника",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "16.12.26.html",
+    "pdf": "../pdf_docs/16.12.26.pdf",
+    "tex": "../tex_docs/16.12.26.tex"
+  }
+},
+{
   "date": "2026-12-13",
   "ktpRefs": [],
   "href": "13.12.26.html",
