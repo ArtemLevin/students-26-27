@@ -142,3 +142,21 @@ test('verifies live branch refs independently of the PR projection', async () =>
   refs['/git/ref/heads/main'].object.sha = 'd'.repeat(40);
   await assert.rejects(assertCurrentRefs(github, pr, identity), /live main branch/);
 });
+
+test('PDF skips require successful scope gates and the complete skip set', () => {
+  const input = fixture();
+  const math = snapshot(11,['MathML change scope','MathML CSS inventory and publication guard',
+    'MathML browser shard ${{ matrix.shard }}','MathML scope gate']);
+  const heat = snapshot(12,['Heatmap change scope','browser','parity-gate']);
+  input.jobSnapshots.set(11, math);
+  input.jobSnapshots.set(12, heat);
+  math.jobs[1].conclusion = math.jobs[2].conclusion = heat.jobs[1].conclusion = 'skipped';
+  assert.equal(evaluatePublicationGate(input).status,'success');
+  for (const job of [math.jobs[3], heat.jobs[2], math.jobs[0], heat.jobs[0]]) {
+    job.conclusion = 'skipped';
+    assert.equal(evaluatePublicationGate(input).status,'blocked');
+    job.conclusion = 'success';
+  }
+  math.jobs[1].conclusion = 'success';
+  assert.equal(evaluatePublicationGate(input).status,'blocked');
+});

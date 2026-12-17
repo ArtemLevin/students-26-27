@@ -13,10 +13,19 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Select PDF lesson or historical checks
+        id: cabinet
+        env:
+          CABINET_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CABINET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/lesson-cabinet-scope.mjs
       - name: Canonical dry-run and transaction
+        if: steps.cabinet.outputs.pdf != 'true'
         run: |
           set -euo pipefail
           INTENT=students/jaroslav_vereschagin/site/data/publication-intents/2026-11-30.json
@@ -41,10 +50,12 @@ jobs:
           git diff --exit-code -- students/jaroslav_vereschagin/site
           test -z "$(git ls-files --others --exclude-standard -- students/jaroslav_vereschagin/site)"
       - name: Install browser harness
+        if: steps.cabinet.outputs.pdf != 'true'
         run: |
           npm install --prefix /tmp/vereschagin-browser --no-audit --no-fund playwright@1.56.1
           /tmp/vereschagin-browser/node_modules/.bin/playwright install --with-deps chromium
       - name: Lesson and laboratory browser regression
+        if: steps.cabinet.outputs.pdf != 'true'
         run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';

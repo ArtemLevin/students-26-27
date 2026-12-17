@@ -17,10 +17,19 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Select PDF lesson or historical checks
+        id: cabinet
+        env:
+          CABINET_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CABINET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/lesson-cabinet-scope.mjs
       - name: Ensure headless Chromium is installed
+        if: steps.cabinet.outputs.pdf != 'true'
         run: |
           if ! command -v google-chrome >/dev/null && ! command -v chromium >/dev/null; then
             npm install --no-save --no-package-lock playwright@1.56.1
@@ -32,9 +41,10 @@ jobs:
             echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           fi
       - name: Five viewport geometry and interaction checks
+        if: steps.cabinet.outputs.pdf != 'true'
         run: node students/nastya_pavlova/site/tests/browser-editorial.mjs
       - name: Save responsive QA screenshots
-        if: always()
+        if: always() && steps.cabinet.outputs.pdf != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: nastya-editorial-qa

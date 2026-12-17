@@ -13,15 +13,25 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Select PDF lesson or historical checks
+        id: cabinet
+        env:
+          CABINET_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CABINET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/lesson-cabinet-scope.mjs
       - name: Inspect Chromium availability
+        if: steps.cabinet.outputs.pdf != 'true'
         run: command -v google-chrome || command -v chromium
       - name: Run Grigory release browser QA
+        if: steps.cabinet.outputs.pdf != 'true'
         run: node students/grisha_arkhipov/site/tests/browser-20261021.mjs
       - name: Upload audit screenshots
-        if: always()
+        if: always() && steps.cabinet.outputs.pdf != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: grigory-21-oct-browser-review

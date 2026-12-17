@@ -1,3 +1,4 @@
+import { pdfScope, onlyDocuments } from './pdf-lesson.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -75,7 +76,10 @@ export function gitCabinetScope({ root = process.cwd(), event, base, expectedChe
       git(root, 'merge-base', '--is-ancestor', base, checkout);
     }
     const files = parseCabinetFiles(git(root, 'diff', '--raw', '--no-abbrev', '-z', '--no-renames', base, checkout, '--'));
-    return selectCabinet({ files, read: (file, tree) => JSON.parse(git(root, 'show', `${tree === 'base' ? base : checkout}:${file}`)) });
+    if (onlyDocuments(files)) return {...full('documents-only'), documents:true};
+    const read = (file, tree) => git(root, 'show', `${tree === 'base' ? base : checkout}:${file}`);
+    const pdf = pdfScope(files, read, file => Boolean(git(root, 'ls-tree', base, '--', file)));
+    return pdf ?? selectCabinet({ files, read: (file, tree) => JSON.parse(read(file, tree)) });
   } catch {
     return full('unable-to-prove-scope');
   }
@@ -87,6 +91,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log(JSON.stringify(plan));
   if (process.env.GITHUB_OUTPUT) {
     const mode = plan.student ? 'cabinet' : 'full';
-    fs.appendFileSync(process.env.GITHUB_OUTPUT, `mode=${mode}\nstudent=${plan.student}\ndate=${plan.date}\n`);
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `mode=${mode}\nstudent=${plan.student}\ndate=${plan.date}\npdf=${plan.pdf === true}\ndocuments=${plan.documents === true}\n`);
   }
 }

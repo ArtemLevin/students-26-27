@@ -1,3 +1,4 @@
+import {isPdfViewer,checkPdfLesson} from './ci/pdf-lesson.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -82,7 +83,15 @@ function verifyV2Production(root,student,plan){
     runNode(root,['shared/student-dashboard/test-index-inventory.mjs',student])
   ];
   const testDir=path.join(root,'students',student,'site','tests');
+  // Some legacy regression runners launch Chrome for unrelated historical lessons.
+  const page=path.join(testDir,'..',normalizeLessonDate(plan.lessonDate).base+'.html');
+  const pdf=fs.existsSync(page)&&isPdfViewer(fs.readFileSync(page,'utf8'));
+  if(pdf){
+    checkPdfLesson({student,date:plan.lessonDate,read:file=>fs.readFileSync(path.join(root,file))});
+    checks.push('Static PDF and archive verification');
+  }
   for(const name of ['student-platform-v2.test.mjs','dashboard-regression.mjs']){
+    if(pdf&&name==='dashboard-regression.mjs')continue;
     const file=path.join(testDir,name);
     if(fs.existsSync(file))checks.push(runNode(root,[path.relative(root,file)]));
   }

@@ -24,6 +24,23 @@ const requiredJobs = {
   '.github/workflows/publication-impact-shadow.yml': ['Impact manifest (shadow)']
 };
 
+// A skipped matrix job loses its numeric suffix. Only the matching successful
+// scope gate can certify that the complete PDF exception was applied.
+function skippedPdfJobs(path, jobs) {
+  const ok = name => jobs.some(j => j.name === name && j.conclusion === 'success');
+  const skipped = name => jobs.some(j => j.name === name && j.conclusion === 'skipped');
+  if (path === mathmlPath && ok('MathML change scope') && ok('MathML scope gate') &&
+      skipped('MathML CSS inventory and publication guard')) {
+    const browser = jobs.find(j => j.conclusion === 'skipped' && /^MathML browser shard (?:0|\$\{\{ matrix\.shard \}\})$/.test(j.name));
+    if (browser) return ['MathML CSS inventory and publication guard', browser.name];
+  }
+  if (path === heatmapPath && ok('Heatmap change scope') && ok('parity-gate')) {
+    const browser = ['browser','browser (0)'].find(skipped);
+    if (browser) return [browser];
+  }
+  return [];
+}
+
 function expectedJobs(path, names) {
   if (path === mathmlPath && (names.has('MathML change scope') || names.has('MathML scope gate'))) {
     return ['MathML change scope', 'MathML CSS inventory and publication guard', 'MathML browser shard 0', 'MathML scope gate'];
@@ -58,13 +75,15 @@ function evaluateJobs(path, run, snapshot) {
   const names = new Set(snapshot.jobs.map(job => job.name));
   const issues = [];
   if (names.size !== snapshot.jobs.length) issues.push('duplicate job names');
+  const pdfSkips = skippedPdfJobs(path, snapshot.jobs);
   for (const name of expectedJobs(path, names)) {
+    if (pdfSkips.length && ['MathML browser shard 0','browser (0)'].includes(name)) continue;
     if (!names.has(name)) issues.push(`missing job: ${name}`);
   }
   for (const job of snapshot.jobs) {
     if (job.run_id !== run.id || job.status !== completed) issues.push(`unverified job: ${job.name}`);
     else {
-      const expected = expectedConclusion(path, job);
+      const expected = pdfSkips.includes(job.name) ? 'skipped' : expectedConclusion(path, job);
       if (job.conclusion !== expected) issues.push(`${job.name}: ${job.conclusion ?? 'unknown'}; expected ${expected}`);
     }
   }
