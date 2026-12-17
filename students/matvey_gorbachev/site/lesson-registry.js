@@ -5,6 +5,158 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-17",
+  "ktpRefs": [],
+  "href": "17.12.26.html",
+  "title": "Повторение тригонометрии и метод интервалов",
+  "navTitle": "Повторение тригонометрии и метод интервалов",
+  "navSubtitle": "Тригонометрические преобразования, отбор корней, рациональные неравенства, ОДЗ и кратность корней.",
+  "summary": "Тригонометрические преобразования, отбор корней, рациональные неравенства, ОДЗ и кратность корней.",
+  "topics": [
+    "Тригонометрические преобразования",
+    "Тригонометрические уравнения и отбор корней",
+    "Рациональные неравенства и ОДЗ",
+    "Метод интервалов и кратность корней"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "trig_06",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_14",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_16",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_18",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "equations_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "equations_17",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "equations_20",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "functions_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_14",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_16",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_17",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_06",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_16",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_17",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_18",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_19",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "17.12.26.html",
+    "pdf": "../pdf_docs/17.12.26.pdf",
+    "tex": "../tex_docs/17.12.26.tex"
+  }
+},
+{
   "date": "2026-12-14",
   "ktpRefs": [],
   "href": "14.12.26.html",
