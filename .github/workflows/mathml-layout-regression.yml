@@ -27,6 +27,7 @@ jobs:
       student: ${{ steps.cabinet.outputs.student }}
       mode: ${{ steps.cabinet.outputs.mode }}
       pdf: ${{ steps.cabinet.outputs.pdf }}
+      documents: ${{ steps.cabinet.outputs.documents }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,7 +46,7 @@ jobs:
         run: node scripts/ci/lesson-cabinet-scope.mjs
 
   static:
-    if: needs.scope.outputs.pdf != 'true'
+    if: needs.scope.outputs.pdf != 'true' && needs.scope.outputs.documents != 'true'
     name: MathML CSS inventory and publication guard
     needs: scope
     runs-on: ubuntu-latest
@@ -76,7 +77,7 @@ jobs:
         if: always() && steps.upload_report.outcome == 'failure'
         run: echo '::warning::MathML diagnostic upload failed; functional test exit status is unchanged.'
   browser:
-    if: needs.scope.outputs.pdf != 'true'
+    if: needs.scope.outputs.pdf != 'true' && needs.scope.outputs.documents != 'true'
     name: MathML browser shard ${{ matrix.shard }}
     needs: scope
     runs-on: ubuntu-24.04
@@ -126,18 +127,22 @@ jobs:
     steps:
       - env:
           PDF: ${{ needs.scope.outputs.pdf }}
+          DOCUMENTS: ${{ needs.scope.outputs.documents }}
           SCOPE_RESULT: ${{ needs.scope.result }}
           CSS_RESULT: ${{ needs.static.result }}
           BROWSER_RESULT: ${{ needs.browser.result }}
           SCOPE_MODE: ${{ needs.scope.outputs.mode }}
           CABINET_STUDENT: ${{ needs.scope.outputs.student }}
         run: |
-          if [ "$PDF" = true ]; then
-            test "$SCOPE_RESULT:$SCOPE_MODE" = success:cabinet || exit 1
-            test -n "$CABINET_STUDENT" || exit 1
+          if [ "$PDF" = true ] || [ "$DOCUMENTS" = true ]; then
+            case "$SCOPE_RESULT:$SCOPE_MODE:$PDF:$DOCUMENTS" in
+              success:cabinet:true:false) test -n "$CABINET_STUDENT" || exit 1 ;;
+              success:full:false:true) test -z "$CABINET_STUDENT" || exit 1 ;;
+              *) exit 1 ;;
+            esac
             test "$BROWSER_RESULT" = skipped || exit 1
             test "$CSS_RESULT" = skipped || exit 1
-            echo "Static PDF lesson. File checks run in the dashboard merge gate."
+            echo "No visual checks for static PDF lessons or document-only uploads."
             exit 0
           fi
           test "$SCOPE_RESULT:$CSS_RESULT:$BROWSER_RESULT" = success:success:success || exit 1

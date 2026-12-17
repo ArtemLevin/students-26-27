@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {pdfScope, checkPdfLesson} from './pdf-lesson.mjs';
+import {pdfScope, checkPdfLesson, onlyDocuments} from './pdf-lesson.mjs';
 
 const student = 'sample_student', date = '2026-12-16';
 const site = 'students/sample_student/site/', page = site+'16.12.26.html';
@@ -41,4 +41,12 @@ test('static checks reject broken files and archive links',()=>{
     {[registry]:source([{...lesson,href:'wrong.html'}])}, ...[ref,'<a ',date,'<h1>'].map(x=>({[page]:after[page].replace(x,'wrong')}))]) {
     assert.throws(()=>verify({...after,...changes}));
   }
+});
+test('document-only uploads and metadata replays are limited to known paths',()=>{
+  assert.equal(onlyDocuments([pdf,'students/sample_student/tex_docs/16.12.26.tex']),true);
+  for(const list of [[],[pdf,page],[pdf,'shared/a.js'],[site+'16.12.26.pdf']]) assert.equal(onlyDocuments(list),false);
+  const updated = [site+'data/lessons/'+date+'.lesson.json',registry];
+  const replay = html => pdfScope(updated,f=>f===page?html:after[f],()=>true);
+  assert.equal(replay(after[page]).pdf,true);
+  assert.equal(replay('<math/>'),null);
 });
