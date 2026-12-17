@@ -1,3 +1,4 @@
+import {planPdfPage} from './pdf-page.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -21,7 +22,8 @@ function lessonBase(isoDate){
 export function preflightLessonPublication({
   root=process.cwd(),
   studentId,
-  intent
+  intent,
+  pdfTitle=null
 }={}){
   if(!studentId)throw new Error('preflight: studentId is required');
   if(!intent)throw new Error('preflight: publication intent is required');
@@ -44,10 +46,11 @@ export function preflightLessonPublication({
 
   const siteRoot=path.dirname(registryPath);
   const htmlPath=path.join(siteRoot,lessonBase(validated.lessonDate)+'.html');
-  if(!fs.existsSync(htmlPath)){
+  const pdfPage=pdfTitle===null?null:planPdfPage(siteRoot,validated.lessonDate,pdfTitle);
+  if(!pdfPage&&!fs.existsSync(htmlPath)){
     throw new Error('preflight: lesson HTML is missing: '+path.relative(root,htmlPath));
   }
-  const html=fs.readFileSync(htmlPath,'utf8');
+  const html=pdfPage?.html??fs.readFileSync(htmlPath,'utf8');
   assertEvidenceAnchors(html,validated.outcomes,{
     label:'lesson '+validated.lessonDate
   });
@@ -70,6 +73,7 @@ export function preflightLessonPublication({
   return {
     studentId,
     lessonDate:validated.lessonDate,
+    ...(pdfPage?{pdfPage}:{}),
     architectureVersion:currentPackage.contractVersion,
     planningMode:currentPackage.planningMode,
     html:path.relative(root,htmlPath).replaceAll('\\','/'),
