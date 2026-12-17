@@ -787,3 +787,21 @@ sandbox mode.
 Главный критерий
 
 После нескольких минут взаимодействия с моделью ученик должен понимать ключевые закономерности темы лучше, чем после просмотра статичного рисунка или чтения того же объяснения текстом.
+
+32. STUDENT PLATFORM v2 CONTRACT GUARD
+
+Если редактируемая страница уже опубликована в `ArtemLevin/students-26-27`, до изменения DOM/ID проверь связанные canonical lesson metadata в `students/STUDENT/site/data/lessons/` и `student-contract.json`.
+
+Стабильные HTML `id`, которые используются как `evidenceAnchor`, являются частью data contract. Не удаляйте и не переименовывайте их только ради рефакторинга DOM или визуальной чистоты.
+
+Если изменение evidence anchor действительно необходимо:
+
+1. обновите lesson HTML и canonical lesson metadata согласованно;
+2. сохраните competency linkage и relation semantics;
+3. не повышайте mastery из-за самого факта переработки интерактива;
+4. повторно выполните Student Platform validation и applicable publication/evidence checks;
+5. убедитесь, что metadata ↔ registry parity сохраняется.
+
+Изменение визуализации или интерактивного поведения само по себе не является новым `assessed` evidence.
+
+Для уже опубликованной страницы запрещено обходить этот contract ручным редактированием heatmap/mastery/lesson registry.
