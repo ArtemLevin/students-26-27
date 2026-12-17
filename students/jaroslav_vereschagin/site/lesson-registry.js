@@ -5,6 +5,59 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-17",
+  "ktpRefs": [],
+  "href": "17.12.26.html",
+  "title": "Гипербола и выколотые точки",
+  "navTitle": "Гипербола и выколотые точки",
+  "navSubtitle": "Гипербола, обратная пропорциональность, ОДЗ и выколотые точки, пересечения с прямой y=kx. Чек-лист и 10 задач Пути А.",
+  "summary": "Гипербола, обратная пропорциональность, ОДЗ и выколотые точки, пересечения с прямой y=kx. Чек-лист и 10 задач Пути А.",
+  "topics": [
+    "Обратная пропорциональность и график гиперболы",
+    "Асимптоты и координатные четверти",
+    "ОДЗ рациональной функции после сокращения",
+    "Выколотые точки графика",
+    "Пересечения гиперболы с прямой y=kx"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_11_3_1",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_22_2_1",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_22_2_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_22_2_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_22_2_5",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "17.12.26.html",
+    "pdf": "../pdf_docs/17.12.26.pdf",
+    "tex": "../tex_docs/17.12.26.tex"
+  }
+},
+{
   "date": "2026-12-14",
   "ktpRefs": [],
   "href": "14.12.26.html",
