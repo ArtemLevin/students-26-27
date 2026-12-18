@@ -1,5 +1,85 @@
 export const LESSONS=[
 {
+  "date": "2026-12-18",
+  "ktpRefs": [
+    "ktp-010"
+  ],
+  "href": "18.12.26.html",
+  "title": "Теория вероятностей. Табличный метод перебора исходов",
+  "navTitle": "Теория вероятностей. Табличный метод перебора исходов",
+  "navSubtitle": "18.12.2026: разобраны классическая вероятность, полный перебор перестановок, выбор неупорядоченных пар, таблицы двух бросков кубика и двух, трех, четырех бросков монеты. Анна участвовала в заполнении таблиц; при двух бросках кубика пропустила значения 5 и 6, при трех бросках монеты верно построила таблицу, но потребовалось уточнить формулировку «более одного раза». Самостоятельная итоговая диагностика устойчивого освоения отсутствует.",
+  "summary": "18.12.2026: разобраны классическая вероятность, полный перебор перестановок, выбор неупорядоченных пар, таблицы двух бросков кубика и двух, трех, четырех бросков монеты. Анна участвовала в заполнении таблиц; при двух бросках кубика пропустила значения 5 и 6, при трех бросках монеты верно построила таблицу, но потребовалось уточнить формулировку «более одного раза». Самостоятельная итоговая диагностика устойчивого освоения отсутствует.",
+  "topics": [
+    "Классическая вероятность и равновозможные исходы",
+    "Полный перебор; порядок и повторения",
+    "Таблицы исходов двух бросков кубика",
+    "Таблицы двух, трех и четырех бросков монеты",
+    "Ровно, хотя бы, более и не менее"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "prob_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "prob_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "prob_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "prob_09",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "prob_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "prob_12",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "prob_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "prob_18",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "stat_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "stat_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "stat_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "18.12.26.html",
+    "pdf": "../pdf_docs/18.12.26.pdf",
+    "tex": "../tex_docs/18.12.26.tex"
+  }
+},
+{
   "date": "2026-12-13",
   "ktpRefs": [
     "ktp-003",
