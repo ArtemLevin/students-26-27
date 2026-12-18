@@ -3,6 +3,251 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-18",
+  "ktpRefs": [],
+  "href": "18.12.26.html",
+  "title": "Повторение методов профильного ЕГЭ",
+  "navTitle": "Повторение методов профильного ЕГЭ",
+  "navSubtitle": "Комплексное повторение методов профильного ЕГЭ: планиметрия, векторы, стереометрия, вероятность, логарифмы, тригонометрия, производная, вычислительные преобразования, задачи на совместную работу и графики. Разобраны классные примеры; особое внимание уделено знаку производной, угловому коэффициенту касательной, ОДЗ и вычислениям без калькулятора. Подготовлены 10 тренировочных заданий. Итоговая независимая диагностика устойчивого освоения отсутствует.",
+  "summary": "Комплексное повторение методов профильного ЕГЭ: планиметрия, векторы, стереометрия, вероятность, логарифмы, тригонометрия, производная, вычислительные преобразования, задачи на совместную работу и графики. Разобраны классные примеры; особое внимание уделено знаку производной, угловому коэффициенту касательной, ОДЗ и вычислениям без калькулятора. Подготовлены 10 тренировочных заданий. Итоговая независимая диагностика устойчивого освоения отсутствует.",
+  "topics": [
+    "Касательная к окружности, центральные и вписанные углы",
+    "Координаты, линейные комбинации и длина векторов",
+    "Объёмы пирамид и параллелепипеда: метод вычитания",
+    "Независимые события: вероятность срабатывания ровно одного датчика",
+    "Логарифмические уравнения и ОДЗ",
+    "Тригонометрические преобразования: приведение и двойной угол",
+    "Производная: монотонность, график и касательная",
+    "Сокращение выражений и вычисление дискриминанта",
+    "Совместная работа: трубы и бассейн",
+    "Чтение графиков: метод узловых точек"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t1_right",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Прямоугольный треугольник",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_tangent",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Касательная, хорда и секущая",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_circle_angles",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Центральные и вписанные углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_coordinates",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Координаты вектора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_operations",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Сложение и умножение векторов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_linear_combo",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Линейные комбинации",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_length",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Длина вектора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_box",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Прямоугольный параллелепипед",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_pyramid",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Пирамида",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_composite_volume",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Объём составного многогранника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_sum",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Сложение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_product",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Умножение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_complement",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Противоположное событие",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_reliability",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Надёжность систем и приборов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_logarithmic",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Логарифмические уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_log_properties",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Логарифмические преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_definition",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Определение и свойства логарифма",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_trig_values",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Значения тригонометрических выражений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_trig_num",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Числовые тригонометрические преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_reduction",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Формулы приведения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_double_angle",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Формулы двойного угла",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_derivative_graph",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "График производной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_monotonicity",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Возрастание и убывание",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_interpret",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Графики f и f′",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_geometric",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Геометрический смысл производной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_tangent",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Касательная к графику",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Линейные, квадратные и кубические",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_algebra",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Алгебраические выражения и дроби",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_work",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Совместная работа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_pipes",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Трубы и бассейны",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_hyperbola",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Гиперболы",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "18.12.26.html",
+    "pdf": "../pdf_docs/18.12.26.pdf",
+    "tex": "../tex_docs/18.12.26.tex"
+  }
+},
+{
   "date": "2026-12-12",
   "ktpRefs": [],
   "href": "12.12.26.html",
