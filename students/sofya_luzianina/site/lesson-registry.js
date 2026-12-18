@@ -1,5 +1,99 @@
 export const LESSONS=[
 {
+  "date": "2026-12-18",
+  "ktpRefs": [
+    "ktp-003",
+    "ktp-005",
+    "ktp-010",
+    "ktp-012"
+  ],
+  "href": "18.12.26.html",
+  "title": "Статика и закон сохранения импульса",
+  "navTitle": "Статика и закон сохранения импульса",
+  "navSubtitle": "Разобраны равновесие составного блока и бруска с предельным отношением масс, закон сохранения импульса в проекциях, абсолютно неупругий удар, перемещение человека по тележке, падение груза на тележку, бросок камня конькобежцем и гибридная задача на столкновение и горизонтальный бросок. В ходе занятия отработана гибридная задача. Подготовлено пособие с десятью домашними упражнениями; независимая оценка освоения не установлена.",
+  "summary": "Разобраны равновесие составного блока и бруска с предельным отношением масс, закон сохранения импульса в проекциях, абсолютно неупругий удар, перемещение человека по тележке, падение груза на тележку, бросок камня конькобежцем и гибридная задача на столкновение и горизонтальный бросок. В ходе занятия отработана гибридная задача. Подготовлено пособие с десятью домашними упражнениями; независимая оценка освоения не установлена.",
+  "topics": [
+    "Равновесие твёрдого тела и правило моментов",
+    "Составной блок и предельное равновесие бруска",
+    "Импульс тела и закон сохранения импульса",
+    "Абсолютно неупругое столкновение",
+    "Перемещение человека по тележке",
+    "Импульс в проекциях и горизонтальный бросок"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "statics_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "statics_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "statics_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "statics_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "dynamics_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "energy_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "energy_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "energy_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "kinematics_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "kinematics_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "kinematics_12",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "kinematics_14",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "exam_06",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "18.12.26.html",
+    "pdf": "../pdf_docs/18.12.26.pdf",
+    "tex": "../tex_docs/18.12.26.tex"
+  }
+},
+{
   "date": "2026-12-15",
   "ktpRefs": [
     "ktp-012"
