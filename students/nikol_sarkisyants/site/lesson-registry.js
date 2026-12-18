@@ -5,6 +5,79 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-18",
+  "ktpRefs": [],
+  "href": "18.12.26.html",
+  "title": "Сложные логарифмические и показательные неравенства",
+  "navTitle": "Сложные логарифмические и показательные неравенства",
+  "navSubtitle": "Разбор логарифмических и показательных неравенств: метод интервалов, применение свойств логарифмов, положительный квадрат знаменателя, сравнение границ, замена переменной и сохранение ОДЗ. Пособие включает два комплексных примера и 10 тренировочных задач.",
+  "summary": "Разбор логарифмических и показательных неравенств: метод интервалов, применение свойств логарифмов, положительный квадрат знаменателя, сравнение границ, замена переменной и сохранение ОДЗ. Пособие включает два комплексных примера и 10 тренировочных задач.",
+  "topics": [
+    "сложные логарифмические и показательные неравенства",
+    "область допустимых значений",
+    "свойства логарифмов и единое основание",
+    "метод интервалов",
+    "квадратный знаменатель и разложение на множители",
+    "замена переменной и сохранение исключённых точек"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t15_intervals",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Метод интервалов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_rational",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Рациональные неравенства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_exp",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Показательные неравенства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_log_rational",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Рациональные относительно логарифма",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_log_exp",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Логарифмы и экспоненты",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_var",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Буквенные логарифмические выражения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_definition",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Определение и свойства логарифма",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "18.12.26.html",
+    "pdf": "../pdf_docs/18.12.26.pdf",
+    "tex": "../tex_docs/18.12.26.tex"
+  }
+},
+{
   "date": "2026-12-16",
   "ktpRefs": [],
   "href": "16.12.26.html",
