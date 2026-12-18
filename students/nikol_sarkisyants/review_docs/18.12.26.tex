@@ -1,0 +1,171 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T2A]{fontenc}\usepackage[utf8]{inputenc}
+\else
+\usepackage{fontspec}\setmainfont{Noto Serif}\setsansfont{Noto Sans}
+\fi
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools,geometry,microtype,xcolor,booktabs,tabularx,array,tikz,pgfplots,fancyhdr,hyperref}
+\pgfplotsset{compat=1.18}
+\geometry{left=20mm,right=20mm,top=23mm,bottom=22mm,headheight=16pt}
+\definecolor{accent}{HTML}{006D70}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{err}{HTML}{9B4646}
+\definecolor{idea}{HTML}{24436A}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.35}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Ревью домашней работы}\fancyhead[R]{\small Николь Саркисьянц}\fancyfoot[C]{\thepage}
+\hypersetup{colorlinks=true,linkcolor=accent,pageanchor=false}
+\newcommand{\heading}[2]{\clearpage\phantomsection\label{task:#1}\section*{\color{accent}Задание № #1. #2}\textcolor{accent}{\rule{\linewidth}{0.5pt}}}
+\newcommand{\parthead}[1]{\par\textcolor{accent}{\textbf{#1}}\par}
+\newcommand{\error}[1]{\par\textcolor{err}{\textbf{Ошибка.}} #1}
+\newcommand{\key}[1]{\par\textcolor{idea}{\textbf{Ключевая идея.}} #1}
+\newcommand{\result}[1]{\par\textcolor{darkaccent}{\textbf{Итог.}} #1}
+\newcommand{\practice}[1]{\par\vspace{4pt}\textcolor{accent}{\rule{\linewidth}{0.4pt}}\par\textbf{Задача на закрепление.} #1}
+\begin{document}
+\begin{titlepage}\centering
+\vspace*{27mm}
+{\large\color{darkaccent} МАТЕМАТИКА\par}\vspace{14mm}
+{\LARGE Ревью домашней работы\par}\vspace{12mm}
+{\Large\color{accent} Разбор задач экзаменационного варианта\par}
+\vspace{15mm}
+Подготовка к профильному ЕГЭ по математике
+\vfill
+{\large Николь Саркисьянц\par}\vspace{9mm}
+18 декабря 2026 г.\par\vspace{16mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Николь Саркисьянц}
+\vspace{12mm}
+\begin{tikzpicture}\draw[accent,thick] (0,0) .. controls (2,.85) and (4,-.85) .. (6,0) .. controls (8,.85) and (10,-.85) .. (12,0);\end{tikzpicture}
+\vspace{8mm}
+\end{titlepage}
+\section*{\color{accent}Сводная таблица}
+\small
+\begin{tabularx}{\linewidth}{@{}c p{31mm} X p{23mm} p{35mm}@{}}
+\toprule № & Тема & Суть ошибки & Ваш ответ & Верный ответ\\\midrule
+\hyperref[task:3]{3} & Объём цилиндра & Потеря множителя в знаменателе & 153 & 76,5\\
+\hyperref[task:8]{8} & Производная & Перепутаны признаки максимума и минимума & 3 & 2\\
+\hyperref[task:11]{11} & Парабола & Возведение отрицательной абсциссы в квадрат & Не указан & 28\\
+\hyperref[task:15]{15} & Неравенство & Ошибка при работе с квадратом и убывающим логарифмом & Верный & См. разбор № 15\\
+\bottomrule
+\end{tabularx}
+\normalsize
+\clearpage\thispagestyle{empty}\vspace*{\fill}\begin{center}{\LARGE\color{accent} Разбор ошибок}\end{center}\vspace*{\fill}
+\heading{3}{Объём цилиндра}
+\parthead{Условие}
+Дано два цилиндра. Объём первого цилиндра равен 102. У второго цилиндра высота в 3 раза больше, а радиус основания в 2 раза меньше, чем у первого. Найдите объём второго цилиндра.
+\parthead{Ваше решение}
+Вы верно использовали формулу $V=\pi R^2H$ и получили
+\[
+\frac{V_2}{102}=\frac34.
+\]
+Далее записано $V_2=\frac{102\cdot3}{2}=153$.
+\parthead{Ваш ответ} 153.
+\error{При вычислении объёма знаменатель 4 заменён на 2 без соответствующего сокращения числителя.}
+\key{Объём зависит от квадрата радиуса и первой степени высоты. При изменении размеров удобно сравнивать объёмы.}
+\parthead{Исправление и полное решение}
+Поскольку $R_2=R_1/2$, $H_2=3H_1$, имеем
+\[
+\frac{V_2}{V_1}=\frac{\pi(R_1/2)^2\cdot3H_1}{\pi R_1^2H_1}
+=\frac34.
+\]
+Отсюда $V_2=102\cdot\frac34=\frac{306}{4}=76{,}5$.
+\parthead{Проверка}
+$76{,}5\cdot4=306=102\cdot3$. Кроме того, коэффициент $3/4$ меньше единицы, следовательно, второй объём должен быть меньше 102.
+\result{Ответ: $76{,}5$. Сохраняйте знаменатель при умножении обеих частей равенства.}
+\practice{Объём первого цилиндра равен 180. Высота второго в 4 раза больше, а радиус основания в 3 раза меньше. Найдите объём второго цилиндра.}
+\heading{8}{Максимумы по графику производной}
+\parthead{Условие}
+На рисунке изображён график $y=f'(x)$ производной функции $f(x)$, определённой на интервале $(-22;2)$. Найдите количество точек максимума функции $f(x)$, принадлежащих отрезку $[-18;1]$.
+\begin{center}
+\begin{tikzpicture}[x=.53cm,y=.48cm]
+\draw[step=1,gray!17,very thin] (-22,-3) grid (2,4);
+\draw[->] (-22.4,0)--(2.6,0) node[right]{$x$};
+\draw[->] (0,-3.3)--(0,4.2) node[above]{$y$};
+\foreach \x in {-22,-18,-16,-13,-9,-3,-1,1,2}{\draw (\x,.11)--(\x,-.11) node[below,fill=white,inner sep=1pt,font=\scriptsize]{$\x$};}
+\draw[accent!65,dashed] (-18,-3)--(-18,3.8) (1,-3)--(1,3.8);
+\draw[thick] plot[smooth] coordinates {(-22,-2)(-21,0)(-20,2)(-19,0)(-17,-3)(-16,0)(-14,3)(-13,0)(-12,-1.8)(-11,-1.2)(-10,-2.8)(-9,0)(-8,3)(-7,1)(-5,3)(-4,1)(-3,0)(-2,-2.5)(-1,0)(0,3)(1,2)(2,1)};
+\foreach \x in {-13,-3}{\fill[err] (\x,0) circle (2.5pt);}
+\node[above right,accent] at (-12.9,.1) {макс.};
+\node[above left,accent] at (-3.15,.1) {макс.};
+\end{tikzpicture}
+\par\small Схематически восстановленный график; выделены нужные переходы.
+\end{center}
+\parthead{Ваше решение}
+На графике отмечены три перехода производной из отрицательных значений в положительные. Ваш ответ: 3.
+\error{Так определяются точки минимума функции. Для максимума нужен противоположный переход.}
+\key{При переходе производной от плюса к минусу функция сначала возрастает, затем убывает.}
+\parthead{Исправление и проверка}
+На заданном отрезке такие переходы видны около $x=-13$ и $x=-3$. Первый переход около $-19$ расположен левее отрезка. Точки смены знака с минуса на плюс не подходят.
+\result{Ответ: 2. Сначала определяйте знаки производной слева и справа от нуля.}
+\practice{Производная функции меняет знак в точках $-5,-2,1,4$; Знаки на пяти интервалах слева направо: минус, плюс, минус, плюс, минус. Сколько точек максимума функции принадлежит отрезку $[-4;5]$?}
+\heading{11}{Восстановление формулы параболы}
+\parthead{Условие}
+На рисунке изображён график функции $f(x)=ax^2+bx+c$. Найдите $f(3)$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=85mm,height=64mm,axis lines=middle,xmin=-5.4,xmax=1.3,ymin=-3,ymax=5.5,xtick={-5,-4,-3,-2,-1,0,1},ytick={-2,-1,1,2,3,4,5},grid=major,grid style={gray!18},xlabel={$x$},ylabel={$y$},tick label style={font=\small}]
+\addplot[accent,very thick,domain=-5:0.35,samples=90]{x^2+5*x+4};
+\addplot[only marks,mark=*,black] coordinates {(-4,0)(-1,0)(-2,-2)(0,4)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\parthead{Ваше решение}
+Вы выбрали точки $(-1;0)$, $(-2;-2)$ и $(0;4)$. Затем записали $0=-a-b+c$ и $-2=-2a-2b+c$. Ответ не указан.
+\error{Коэффициент при $a$ должен быть квадратом соответствующей абсциссы. Поэтому $(-1)^2=1$, $(-2)^2=4$.}
+\key{Подставляем координаты в формулу целиком, сохраняя скобки у отрицательных чисел.}
+\parthead{Исправление и полное решение}
+\[
+\begin{cases}
+a-b+c=0,\\
+4a-2b+c=-2,\\
+c=4.
+\end{cases}
+\quad\Longrightarrow\quad
+\begin{cases}a-b=-4,\\4a-2b=-6.\end{cases}
+\]
+Вычтем удвоенное первое уравнение из второго: $2a=2$, значит $a=1$, $b=5$. Следовательно,
+\[
+f(3)=3^2+5\cdot3+4=28.
+\]
+\parthead{Проверка} $f(x)=(x+1)(x+4)$: нули $-1$ и $-4$, пересечение с осью $y$ в точке $(0;4)$, как на графике.
+\result{Ответ: 28.}
+\practice{График функции $g(x)=ax^2+bx+c$ проходит через точки $(-1;0)$, $(-3;0)$ и $(0;6)$. Найдите $g(2)$.}
+\heading{15}{Логарифмическое неравенство}
+\parthead{Условие}
+Решите неравенство
+\[
+\frac{9^x-3^{x+2}+8}{\log^2_{\frac16}(5^x-2)+\log_{\frac16}(5^x-2)^2+1}\leq0.
+\]
+\parthead{Ваше решение}
+Вы верно получили $x>\log_5 2$, разложили знаменатель в квадрат и вычислили условие для числителя $0\le x\le\log_3 8$.
+Однако после $(\log_{1/6}(5^x-2)+1)^2>0$ записано $\log_{1/6}(5^x-2)>-1$, а затем $5^x-2>6$.
+\error{Положительность квадрата означает, что выражение под квадратом отлично от нуля. Кроме того, неравенство с логарифмом по основанию $1/6$ меняет знак при переходе к аргументам.}
+\key{Выделите полный квадрат и исключите его нуль. На ОДЗ знак дроби совпадает со знаком числителя.}
+\parthead{Исправление и полное решение}
+При $5^x-2>0$ знаменатель равен
+\[
+\left(\log_{1/6}(5^x-2)+1\right)^2.
+\]
+Он обращается в нуль только при $\log_{1/6}(5^x-2)=-1$, то есть $5^x-2=6$. Итак, $x>\log_5 2$, $x\ne\log_5 8$.
+\[
+9^x-3^{x+2}+8=(3^x-1)(3^x-8)\le0
+\iff 0\le x\le\log_3 8.
+\]
+Пересекаем условия:
+\[
+x\in(\log_5 2;\log_5 8)\cup(\log_5 8;\log_3 8].
+\]
+\parthead{Проверка}
+$0<\log_5 2<\log_5 8<\log_3 8$. Верхний конец включён: числитель равен нулю, знаменатель положителен. Обе исключённые точки не входят в ОДЗ.
+\result{Ответ верен. Уточните обоснование: $u^2>0\iff u\ne0$.}
+\practice{Решите неравенство
+\[
+\frac{4^x-5\cdot2^x+4}{\log^2_{1/3}(3^x-1)+\log_{1/3}(3^x-1)^2+1}\le0.
+\]}
+\vfill
+\begin{center}\small Лёвин Артём Александрович эксклюзивно для Николь Саркисьянц\end{center}
+\end{document}
+% HAOS-BEGIN
+% {"format":"haos-material-3","type":"external","input":{"format":"haos-external-1","student":"nikol_sarkisyants","subject":"math","source":"exam","ref":"1","date":"2026-12-18","attempt":1,"rows":[{"number":1,"part":0,"status":"CORRECT","answerVerdict":"correct","solutionVerdict":"correct"},{"number":2,"part":0,"status":"CORRECT","answerVerdict":"correct","solutionVerdict":"correct"},{"number":3,"part":0,"status":"PARTIALLY_CORRECT","answerVerdict":"incorrect","solutionVerdict":"partial"},{"number":4,"part":0,"status":"CORRECT","answerVerdict":"correct","solutionVerdict":"correct"},{"number":5,"part":0,"status":"CORRECT","answerVerdict":"correct","solutionVerdict":"correct"},{"number":6,"part":0,"status":"CORRECT","answerVerdict":"correct","solutionVerdict":"correct"},{"number":7,"part":0,"status":"UNKNOWN"},{"number":8,"part":0,"status":"INCORRECT","answerVerdict":"incorrect","solutionVerdict":"incorrect"},{"number":9,"part":0,"status":"CORRECT","answerVerdict":"correct","solutionVerdict":"correct"},{"number":10,"part":0,"status":"CORRECT","answerVerdict":"correct","solutionVerdict":"correct"},{"number":11,"part":0,"status":"PARTIALLY_CORRECT","answerVerdict":"missing","solutionVerdict":"partial"},{"number":12,"part":0,"status":"CORRECT","answerVerdict":"correct","solutionVerdict":"correct"},{"number":13,"part":1,"status":"CORRECT","answerVerdict":"correct","solutionVerdict":"correct"},{"number":13,"part":2,"status":"CORRECT","answerVerdict":"correct","solutionVerdict":"correct"},{"number":14,"part":1,"status":"UNKNOWN"},{"number":14,"part":2,"status":"UNKNOWN"},{"number":15,"part":0,"status":"CORRECT_ANSWER_WRONG_REASONING","answerVerdict":"correct","solutionVerdict":"partial"},{"number":16,"part":0,"status":"CORRECT","answerVerdict":"correct","solutionVerdict":"correct"},{"number":17,"part":1,"status":"UNKNOWN"},{"number":17,"part":2,"status":"UNKNOWN"},{"number":18,"part":0,"status":"UNKNOWN"},{"number":19,"part":1,"status":"UNKNOWN"},{"number":19,"part":2,"status":"UNKNOWN"},{"number":19,"part":3,"status":"UNKNOWN"}]}}
+% HAOS-END
