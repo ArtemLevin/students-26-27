@@ -5,6 +5,78 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-17",
+  "ktpRefs": [],
+  "href": "17.12.26.html",
+  "title": "Показательные уравнения",
+  "navTitle": "Показательные уравнения",
+  "navSubtitle": "Приведение показательных уравнений к общему основанию, преобразование степеней, работа с суммами и разностями, замена t=a^x, квадратные уравнения относительно t, одинаковые показатели и дробные степени. Путь А: 10 упражнений.",
+  "summary": "Приведение показательных уравнений к общему основанию, преобразование степеней, работа с суммами и разностями, замена t=a^x, квадратные уравнения относительно t, одинаковые показатели и дробные степени. Путь А: 10 упражнений.",
+  "topics": [
+    "Показательные уравнения",
+    "Свойства степеней",
+    "Приведение к общему основанию",
+    "Замена переменной",
+    "Дробные показатели и корни"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t6_exponential",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Показательные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Действия со степенями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_integer_power",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Степень с целым показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_nth_root",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Корень степени n",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_rational_power",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Степень с рациональным показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_exp",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Показательные уравнения с развёрнутым решением",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_selection",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Отбор корней при замене",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "17.12.26.html",
+    "pdf": "../pdf_docs/17.12.26.pdf",
+    "tex": "../tex_docs/17.12.26.tex"
+  }
+},
+{
   "date": "2026-12-14",
   "ktpRefs": [],
   "href": "14.12.26.html",
