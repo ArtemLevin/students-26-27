@@ -1,0 +1,749 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\DeclareFontFamily{T2A}{phv}{}
+\DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+\DeclareFontShape{T2A}{phv}{bx}{n}{<->ssub*cmss/bx/n}{}
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tabularx,booktabs,longtable}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{softgray}{HTML}{F1F4F4}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkaccent,
+    urlcolor=darkaccent
+}
+
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=5pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.35}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Показательные уравнения: разные основания и замены}
+\fancyhead[R]{\small Ксения Клыкова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+    \par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+
+\newcommand{\important}[1]{%
+    \par\smallskip
+    {\color{darkaccent}\bfseries #1}
+    \par\smallskip
+}
+
+\tikzset{
+    flowstart/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=35mm,
+        minimum height=10mm,
+        align=center,
+        inner sep=4pt
+    },
+    flowproc/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=48mm,
+        minimum height=12mm,
+        align=center,
+        inner sep=5pt
+    },
+    flowcond/.style={
+        diamond,
+        aspect=2.7,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=30mm,
+        minimum height=15mm,
+        align=center,
+        inner sep=2pt
+    },
+    flowarrow/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    flowlabel/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small,
+        text=darkaccent
+    }
+}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульный лист
+%-----------------------------------------------------------------------
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+\vspace*{22mm}
+
+{\color{darkaccent}\Large\bfseries МАТЕМАТИКА}
+
+\vspace{17mm}
+
+{\Huge\bfseries Чек-лист}
+
+\vspace{7mm}
+
+{\LARGE\color{accent}
+Показательные уравнения:\\[2mm]
+разные основания и замены}
+
+\vspace{16mm}
+
+{\large Подготовка к ЕГЭ по профильной математике}
+
+\vfill
+
+{\large Ксения Клыкова}
+
+\vspace{9mm}
+
+{\large 19.12.26}
+
+\vspace{16mm}
+
+{\small
+Лёвин Артём Александрович\\
+эксклюзивно для Ксении Клыковой}
+
+\vspace{16mm}
+
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt]
+    (-6,0)
+    .. controls (-3.8,0.8) and (-2.1,-0.7) .. (0,0)
+    .. controls (2.2,0.7) and (4.0,-0.8) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.6pt);
+\end{tikzpicture}
+
+\end{center}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% Основной чек-лист
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}1. Главный принцип}
+\sectionline
+
+Главная идея занятия: привести обе части уравнения к виду «ровно одна
+степень слева и ровно одна степень справа», после чего одинаковые основания
+откидываются и остаётся обычное уравнение на показатель.
+
+\important{Базовый маршрут}
+
+{\small
+\[
+\boxed{\text{привести к степеням}}
+\;\longrightarrow\;
+\boxed{\text{унифицировать}}
+\;\longrightarrow\;
+\boxed{\text{откинуть общее}}
+\;\longrightarrow\;
+\boxed{\text{решить на показатель}}.
+\]
+}
+
+Ключевые ориентиры:
+\begin{itemize}
+    \item если основания можно свести к одному — сводим;
+    \item если основания несводимы — всеми способами делаем одинаковыми
+    \emph{степени};
+    \item складывать и вычитать показатели можно только для
+    \emph{произведения} степеней: между \(a^m\) и \(a^n\) должен стоять
+    знак умножения.
+\end{itemize}
+
+\section*{\color{darkaccent}2. Рабочие формулы}
+\sectionline
+
+Для \(a>0\):
+\[
+a^m\cdot a^n=a^{m+n},
+\qquad
+\frac{a^m}{a^n}=a^{m-n},
+\qquad
+(a^m)^n=a^{mn},
+\qquad
+(a^n)^k=(a^k)^n,
+\]
+\[
+a^{-n}=\frac{1}{a^{n}},
+\qquad
+\frac{a}{b}=\left(\frac{b}{a}\right)^{-1},
+\qquad
+1=a^{0}\ \text{для любого}\ a>0.
+\]
+
+Сложение показателей работает только для произведения. Для суммы и разности
+степеней используется вынесение общего множителя:
+\[
+a^{m+1}\pm a^{m}=a^{m}(a\pm1).
+\]
+
+\section*{\color{darkaccent}3. Одинаковые основания}
+\sectionline
+
+\important{Пример 1. Одинаковые основания и квадратное уравнение}
+
+\[
+2^{x^{2}}\cdot\left(\frac12\right)^{\frac{x}{4}}=\sqrt[4]{8}.
+\]
+
+Шаг 1. Приводим всё к основанию \(2\):
+\[
+\frac12=2^{-1},
+\qquad
+\sqrt[4]{8}=8^{1/4}=\left(2^{3}\right)^{1/4}=2^{\frac34}.
+\]
+Откуда берётся \(\frac34\): внутри корня стоит \(2^3\), а корень
+четвёртой степени даёт множитель \(\frac14\) — перемножаем.
+
+Шаг 2. Обязательно раскрываем скобки:
+\[
+\left(2^{-1}\right)^{\frac{x}{4}}=2^{-\frac{x}{4}}.
+\]
+
+Шаг 3. Слева стоит произведение степеней двойки, поэтому показатели
+складываются:
+\[
+2^{x^{2}}\cdot 2^{-\frac{x}{4}}=2^{x^{2}-\frac{x}{4}}.
+\]
+Слева должна остаться ровно одна двойка, справа — тоже одна.
+
+Шаг 4. Откидываем одинаковые основания:
+\[
+x^{2}-\frac{x}{4}=\frac34.
+\]
+
+Шаг 5. Домножаем на \(4\):
+\[
+4x^{2}-x-3=0,
+\qquad
+D=1+48=49,
+\qquad
+x_{1}=1,\quad x_{2}=-\frac34.
+\]
+
+Вся напряжённая работа со степенями имеет одну цель: чтобы слева была
+одна двойка и справа одна двойка.
+
+\section*{\color{darkaccent}4. Одинаковые основания и корни}
+\sectionline
+
+Если все части уравнения уже имеют одно и то же основание (например, везде
+\(\frac12\)), не нужно ничего дополнительно менять и «шаманить»: лишнего
+движения не требуется, складываем имеющиеся показатели сразу.
+
+\important{Пример 2. Уравнение с корнем}
+
+\[
+2\cdot\left(\frac12\right)^{\sqrt{1-x}}=\left(\frac12\right)^{2x}.
+\]
+
+Шаг 1. Здесь \(2=\left(\frac12\right)^{-1}\), поэтому
+\[
+\left(\frac12\right)^{\sqrt{1-x}-1}=\left(\frac12\right)^{2x}.
+\]
+
+Шаг 2. Откидываем основания:
+\[
+\sqrt{1-x}-1=2x,
+\qquad\text{то есть}\qquad
+\sqrt{1-x}=2x+1.
+\]
+
+Шаг 3. Классическое уравнение с корнем. Для
+\(\sqrt{f(x)}=g(x)\) записываем систему:
+\[
+\begin{cases}
+g(x)\ge 0,\\[2pt]
+f(x)=g^{2}(x),
+\end{cases}
+\qquad\text{то есть}\qquad
+\begin{cases}
+2x+1\ge 0,\\[2pt]
+1-x=(2x+1)^{2}.
+\end{cases}
+\]
+
+Шаг 4. Решаем квадратное уравнение:
+\[
+1-x=4x^{2}+4x+1
+\quad\Longrightarrow\quad
+4x^{2}+5x=0
+\quad\Longrightarrow\quad
+x=0,\quad x=-\frac54.
+\]
+
+Шаг 5. Прогоняем корни через фильтрующее неравенство \(2x+1\ge 0\):
+корень \(x=-\frac54\) не проходит, остаётся
+\[
+\boxed{x=0}.
+\]
+Проверка подстановкой: \(\sqrt{1-0}=1\) и \(2\cdot0+1=1\) — верно.
+
+\section*{\color{darkaccent}5. Вынесение общего множителя и замена}
+\sectionline
+
+Между \(7^{x}\) и \(7^{x-1}\) стоит знак «минус», поэтому просто сложить
+\(x\) и \(x-1\) как показатели нельзя: складывать можно только показатели
+произведения.
+
+\important{Пример 3. Разность степеней}
+
+\[
+7^{x}-7^{x-1}=6.
+\]
+
+Шаг 1. Делаем степени одинаковыми:
+\[
+7^{x-1}=\frac{7^{x}}{7},
+\qquad
+7^{x}-\frac{7^{x}}{7}=\frac{7\cdot7^{x}-7^{x}}{7}.
+\]
+
+Шаг 2. В числителе \(7\cdot7^{x}-7^{x}=6\cdot7^{x}\) (если обозначить
+\(7^{x}=a\), будет \(7a-a=6a\)).
+
+Шаг 3. Выражаем \(7^{x}\):
+\[
+\frac{6\cdot7^{x}}{7}=6
+\quad\Longrightarrow\quad
+7^{x}=7
+\quad\Longrightarrow\quad
+x=1.
+\]
+
+Прописывать замену \(t=7^{x}\) на бумаге не возбраняется — это полезно,
+если решение хочется видеть целиком.
+
+\important{Пример 4. Общий знаменатель и замена}
+
+\[
+\frac{3^{2x}}{3}+\frac{3^{2x}}{9}-\frac{3^{2x}}{81}=\frac{35}{9}.
+\]
+
+Шаг 1. Главный ход: унифицировать степени. Она может быть не самой
+компактной и красивой, но должна быть одинаковой.
+
+Шаг 2. Домножаем всё на общий знаменатель \(81\):
+\[
+27\cdot3^{2x}+9\cdot3^{2x}-3^{2x}=35\cdot3^{2x}=315.
+\]
+Мысленно обозначив \(3^{2x}=t\), получаем \(35t=315\).
+
+Шаг 3. Значит,
+\[
+3^{2x}=9=3^{2}
+\quad\Longrightarrow\quad
+2x=2
+\quad\Longrightarrow\quad
+x=1.
+\]
+
+\section*{\color{darkaccent}6. Разные основания: делаем одинаковыми степени}
+\sectionline
+
+Если основания несводимы друг к другу, нужно постараться сделать
+одинаковыми степени. Появление минуса в показателе — рабочий инструмент:
+\[
+a^{-k}=\left(\frac{1}{a}\right)^{k},
+\qquad
+1=a^{0}\ \text{для любого основания}.
+\]
+
+\important{Пример 5. Общая степень после вынесения минуса}
+
+\[
+7^{x-2}=3^{2-x}.
+\]
+
+Шаг 1. Выносим минус справа:
+\[
+3^{2-x}=3^{-(x-2)}=\left(\frac13\right)^{x-2}.
+\]
+Важно избавиться от минуса в показателе \emph{до} вынесения общей степени:
+степени должны стать полностью идентичными, только тогда их можно выносить
+за скобки и сокращать.
+
+Шаг 2. Делим обе части на \(\left(\frac13\right)^{x-2}\) и собираем
+компоненты с одинаковой степенью:
+\[
+\frac{7^{x-2}}{\left(\frac13\right)^{x-2}}
+=
+\left(\frac{7}{1/3}\right)^{x-2}
+=
+21^{\,x-2}=1.
+\]
+
+Шаг 3. Единица — это \(21^{0}\), поэтому
+\[
+x-2=0,
+\qquad
+\boxed{x=2}.
+\]
+
+\important{Пример 6. Дробный показатель и формула \((a^n)^k=(a^k)^n\)}
+
+\[
+3^{\frac{x+2}{4}}=5^{x+2}.
+\]
+
+Шаг 1. Формула \((a^{n})^{k}=(a^{k})^{n}\) помогает выделить общую степень:
+\[
+3^{\frac{x+2}{4}}=3^{\frac14\cdot(x+2)}
+=\left(\sqrt[4]{3}\right)^{x+2},
+\]
+\[
+5^{x+2}=5^{4\cdot\frac{x+2}{4}}
+=\left(5^{4}\right)^{\frac{x+2}{4}}
+=625^{\frac{x+2}{4}}.
+\]
+
+Шаг 2. Общая степень теперь \(t=\frac{x+2}{4}\), и уравнение принимает вид
+\[
+3^{t}=625^{t}.
+\]
+
+Шаг 3. Делим на \(3^{t}\):
+\[
+\left(\frac{625}{3}\right)^{t}=1=1^{0}
+\quad\Longrightarrow\quad
+t=0.
+\]
+
+Шаг 4. Возвращаемся к \(x\):
+\[
+\frac{x+2}{4}=0
+\quad\Longrightarrow\quad
+\boxed{x=-2}.
+\]
+
+Зацепиться можно и за показатель \(x+2\): тогда \(3^{\frac{x+2}{4}}\)
+представляется как \(\left(3^{\frac14}\right)^{x+2}\). Вариантов бывает
+несколько, и полезно видеть их все.
+
+\section*{\color{darkaccent}7. Разные основания и разные показатели}
+\sectionline
+
+\important{Пример 7. Разложение и вынесение множителя}
+
+\[
+3^{x+3}+3^{x}=7^{x+1}+5\cdot7^{x}.
+\]
+
+Шаг 1. Левая часть:
+\[
+3^{x+3}+3^{x}=3^{x}\cdot3^{3}+3^{x}=27\cdot3^{x}+3^{x}=28\cdot3^{x}.
+\]
+
+Шаг 2. Правая часть:
+\[
+7^{x+1}+5\cdot7^{x}=7^{x}\cdot7+5\cdot7^{x}=12\cdot7^{x}.
+\]
+
+Шаг 3. Собираем уравнение и сокращаем:
+\[
+28\cdot3^{x}=12\cdot7^{x}
+\quad\Longrightarrow\quad
+7\cdot3^{x}=3\cdot7^{x}
+\quad\Longrightarrow\quad
+\left(\frac{3}{7}\right)^{x}=\frac{3}{7}=\left(\frac{3}{7}\right)^{1}.
+\]
+
+Шаг 4. Откидываем основания:
+\[
+\boxed{x=1}.
+\]
+
+\important{Пример 8. Отрицательная степень}
+
+\[
+\left(\frac{3}{5}\right)^{x}=\frac{250}{54}.
+\]
+
+Шаг 1. Сокращаем дробь на \(2\):
+\[
+\frac{250}{54}=\frac{125}{27}.
+\]
+
+Шаг 2. Раскладываем на степени: \(125=5^{3}\), \(27=3^{3}\), поэтому
+\[
+\frac{125}{27}=\left(\frac53\right)^{3}.
+\]
+
+Шаг 3. Нам нужно основание \(\frac35\). Переворачиваем дробь — за это
+приходится «расплатиться» отрицательной степенью:
+\[
+\frac{a}{b}=\left(\frac{b}{a}\right)^{-1},
+\qquad
+\left(\frac53\right)^{3}=\left(\frac35\right)^{-3}.
+\]
+
+Шаг 4. Откидываем основания:
+\[
+\boxed{x=-3}.
+\]
+
+\section*{\color{darkaccent}8. Типичные ошибки}
+\sectionline
+
+\begin{itemize}
+    \item Перепутанные знаки при переписывании условия. Перед решением
+    сверьте запись с исходником: на экзамене это фатальная ошибка, даже
+    если всё остальное сделано верно. Проверяйте знаки.
+    \item «Расщепление» дробного показателя:
+    \[
+    \frac{x+2}{4}\ne x+2-4.
+    \]
+    Деление на \(4\) — это множитель \(\frac14\), а не вычитание \(4\).
+    \item Сложение показателей при сумме степеней:
+    \[
+    a^{m}+a^{n}\ne a^{m+n}.
+    \]
+    \item Вынесение общей степени до того, как степени стали полностью
+    идентичными. Сначала избавьтесь от минуса и приведите показатели к
+    одному виду, только потом выносите.
+    \item Потеря ОДЗ и фильтра в уравнениях с корнями: без проверки
+    \(g(x)\ge0\) появляются посторонние корни.
+    \item Забыть, что \(1=a^{0}\) для любого положительного основания.
+\end{itemize}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема
+%-----------------------------------------------------------------------
+
+\begin{center}
+{\LARGE\bfseries\color{darkaccent} Алгоритм решения показательного уравнения}
+\end{center}
+
+\vspace{2mm}
+
+\noindent{\color{darkaccent}\rule{\linewidth}{0.7pt}}
+
+\vspace{2mm}
+
+\noindent\makebox[\linewidth][c]{%
+\begin{tikzpicture}[every node/.style={font=\small}]
+
+\node[flowstart] (A) at (0,0) {Решить показательное уравнение};
+\node[flowproc] (B) at (0,-1.9) {Привести корни и дроби к степеням, свести основания к одному, если возможно};
+
+\node[flowcond] (C) at (0,-4.4) {Основания одинаковые?};
+\node[flowproc] (D) at (6.2,-4.4) {Объединить степени произведений: \(a^{m}\cdot a^{n}=a^{m+n}\), приравнять показатели};
+\node[flowproc] (G) at (-6.2,-4.4) {Сделать одинаковыми степени: разложить числа на простые множители, вынести минус \(a^{-k}=\left(\tfrac1a\right)^{k}\), вынести общий множитель или заменить \(t=a^{k}\)};
+
+\node[flowproc] (J) at (0,-7.2) {Откинуть основания и решить уравнение на показатель (линейное или квадратное)};
+\node[flowcond] (K) at (0,-10.0) {В уравнении есть корень?};
+\node[flowproc] (L) at (6.2,-10.0) {ОДЗ: правая часть \(\ge 0\); возвести обе части в квадрат, отфильтровать корни подстановкой};
+
+\node[flowproc] (N) at (0,-12.4) {Проверить корни подстановкой};
+\node[flowstart] (O) at (0,-14.3) {Записать ответ};
+
+\draw[flowarrow] (A) -- (B);
+\draw[flowarrow] (B) -- (C);
+\draw[flowarrow] (C) -- node[flowlabel, above] {да} (D);
+\draw[flowarrow] (C) -- node[flowlabel, above] {нет} (G);
+\draw[flowarrow] (D.south) |- (J.east);
+\draw[flowarrow] (G.south) |- (J.west);
+\draw[flowarrow] (J) -- (K);
+\draw[flowarrow] (K) -- node[flowlabel, above] {да} (L);
+\draw[flowarrow] (K) -- node[flowlabel, right] {нет} (N);
+\draw[flowarrow] (L.south) |- (N.east);
+\draw[flowarrow] (N) -- (O);
+
+\end{tikzpicture}}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Тренировочный блок}
+\sectionline
+
+Во всех заданиях сначала приводите обе части к степеням и добивайтесь
+одинаковых оснований или одинаковых степеней. В заданиях с корнями
+не забывайте про ОДЗ и фильтрующую подстановку.
+
+\subsection*{\color{darkaccent}Базовый уровень}
+
+\begin{enumerate}
+    \item Решите уравнение:
+    \[
+    2^{x^{2}}\cdot\left(\frac12\right)^{x}=1.
+    \]
+
+    \item Решите уравнение:
+    \[
+    7^{x}-7^{x-1}=42.
+    \]
+
+    \item Решите уравнение:
+    \[
+    \frac{5^{2x}}{5}-\frac{5^{2x}}{25}=4.
+    \]
+
+    \item Решите уравнение:
+    \[
+    3\cdot\left(\frac13\right)^{\sqrt{x+1}}=\left(\frac13\right)^{2x}.
+    \]
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Уровень выше среднего}
+
+\begin{enumerate}[resume]
+    \item Решите уравнение:
+    \[
+    3^{\frac{x+3}{4}}=5^{x+3}.
+    \]
+
+    \item Решите уравнение:
+    \[
+    7^{x-1}=5^{1-x}.
+    \]
+
+    \item Решите уравнение:
+    \[
+    \left(\frac27\right)^{x}=\frac{343}{8}.
+    \]
+
+    \item Решите уравнение:
+    \[
+    3^{x+1}+3^{x}=2^{x+3}+2^{x}.
+    \]
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Сложный уровень}
+
+\newpage
+
+\begin{enumerate}[resume]
+    \item Решите уравнение:
+    \[
+    4^{x}-3\cdot2^{x}=4.
+    \]
+
+    \item Решите уравнение:
+    \[
+    5^{\frac{x+4}{4}}=7^{x+4}.
+    \]
+\end{enumerate}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Ответы}
+\sectionline
+
+\begin{longtable}{@{}cc@{}}
+\caption{Ответы к тренировочному блоку}\\
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\small\bfseries Продолжение таблицы}\\
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & \(x=0,\; x=1\) \\
+
+2 & \(x=2\) \\
+
+3 & \(x=1\) \\
+
+4 & \(x=0\) \\
+
+5 & \(x=-3\) \\
+
+6 & \(x=1\) \\
+
+7 & \(x=-3\) \\
+
+8 & \(x=2\) \\
+
+9 & \(x=2\) \\
+
+10 & \(x=-4\) \\
+\end{longtable}
+
+\par\vfill
+
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+
+\vspace{3mm}
+
+\begin{tabularx}{0.94\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{44mm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+Одинаковые основания & Объедините степени произведения и откиньте основания. \\
+
+Везде одно основание & Не меняйте ничего лишнего: складывайте показатели сразу. \\
+
+Знак «+» или «--» между степенями & Вынесите общий множитель или сделайте замену \(t=a^{k}\). \\
+
+Разные основания, степень с минусом & Перепишите \(a^{-k}=\left(\tfrac1a\right)^{k}\) и разделите на общую степень. \\
+
+Дробный показатель \(\frac{x+2}{4}\) & Примените \((a^{n})^{k}=(a^{k})^{n}\), выделите общую степень. \\
+
+Произведение степеней с разными основаниями & Вынесите множители и сведите к \(\left(\tfrac ab\right)^{x}=c\). \\
+
+Корень в уравнении & Запишите ОДЗ \(g(x)\ge0\), возведите в квадрат и отфильтруйте корни. \\
+
+Правая часть равна \(1\) & Используйте \(1=a^{0}\): показатель равен нулю. \\
+
+Переписали условие & Сверьте знаки с исходником до начала решения. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

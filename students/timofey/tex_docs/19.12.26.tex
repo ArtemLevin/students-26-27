@@ -1,0 +1,716 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+% Кириллица для helvet: подмена на CM sans, если T2A/phv недоступен
+\DeclareFontFamily{T2A}{phv}{}
+\DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+\DeclareFontShape{T2A}{phv}{bx}{n}{<->ssub*cmss/bx/n}{}
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{softgray}{HTML}{F1F4F4}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkaccent,
+    urlcolor=darkaccent
+}
+
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=5pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.35}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Задачи тестовой части ЕГЭ}
+\fancyhead[R]{\small Тимофей Васильченко}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+    \par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+
+\newcommand{\important}[1]{%
+    \par\smallskip
+    {\color{darkaccent}\bfseries #1}
+    \par\smallskip
+}
+
+\tikzset{
+    flowstart/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=35mm,
+        minimum height=10mm,
+        align=center,
+        inner sep=4pt
+    },
+    flowproc/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=74mm,
+        minimum height=12mm,
+        align=center,
+        inner sep=5pt
+    },
+    flowcond/.style={
+        diamond,
+        aspect=2.7,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=45mm,
+        minimum height=15mm,
+        align=center,
+        inner sep=2pt
+    },
+    flowarrow/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    flowlabel/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small,
+        text=darkaccent
+    }
+}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульный лист
+%-----------------------------------------------------------------------
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+\vspace*{22mm}
+
+{\color{darkaccent}\Large\bfseries МАТЕМАТИКА}
+
+\vspace{17mm}
+
+{\Huge\bfseries Чек-лист}
+
+\vspace{7mm}
+
+{\LARGE\color{accent}
+Задачи тестовой части ЕГЭ:\\[2mm]
+движение, растворы, графики,\\[2mm]
+производная, тригонометрия}
+
+\vspace{16mm}
+
+{\large Подготовка к ЕГЭ по профильной математике}
+
+\vfill
+
+{\large 19.12.26}
+
+\vspace{9mm}
+
+{\small
+Лёвин Артём Александрович\\
+эксклюзивно для Тимофея Васильченко}
+
+\vspace{16mm}
+
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt]
+    (-6,0)
+    .. controls (-3.8,0.8) and (-2.1,-0.7) .. (0,0)
+    .. controls (2.2,0.7) and (4.0,-0.8) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.6pt);
+\end{tikzpicture}
+
+\end{center}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% Основной чек-лист
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}1. Текстовые задачи на движение}
+\sectionline
+
+Текстовые задачи удобно решать по стандартной схеме: нарисовать схему
+передвижения, завести неизвестную и заполнить таблицу <<путь --- скорость ---
+время>>. Связь между столбцами задаётся формулой
+\[
+\text{путь}=\text{скорость}\cdot\text{время}.
+\]
+
+\important{Ключевые приёмы}
+
+\begin{itemize}
+    \item Если сказано, что объекты прибыли в пункт назначения одновременно,
+    их \emph{времена движения равны} --- это уравнение.
+    \item Если объекты выезжают не одновременно, тот, кто выехал раньше,
+    находится в пути дольше: его время больше на величину сдвига.
+    \item Если пункт лежит \emph{между} городами, пути участников складываются
+    в общее расстояние: \(AC+CB=AB\).
+    \item Искать нужно не все неизвестные, а только то, о чём спрашивают.
+    Излишние величины можно не находить --- достаточно того уравнения,
+    которое содержит искомое.
+\end{itemize}
+
+\important{Пример 1. Посёлок между городами}
+
+Посёлок C находится между городами A и B, причём \(AC=38\) км. Одновременно
+из города A выехал грузовик, а из города B --- мотоцикл. Скорость мотоцикла
+в два раза больше скорости грузовика. Найти расстояние между городами A и B,
+если в посёлок C они прибыли одновременно.
+
+Пусть скорость грузовика равна \(x\) км/ч, тогда скорость мотоцикла равна
+\(2x\) км/ч. Обозначим искомое расстояние \(AB=s\). Путь грузовика равен
+\(s-38\), путь мотоциклиста --- \(38\).
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\midrule
+Грузовик   & \(x\)  & \(s-38\) & \(\dfrac{s-38}{x}\) \\[2mm]
+Мотоцикл   & \(2x\) & \(38\)   & \(\dfrac{38}{2x}\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Времена равны, поэтому
+\[
+\frac{s-38}{x}=\frac{38}{2x}.
+\]
+Перемножаем крест-накрест:
+\[
+x(s-38)=19x.
+\]
+Здесь \(x\ne0\) (скорость положительна), поэтому на \(x\) можно сократить:
+\[
+s-38=19,
+\qquad
+s=57.
+\]
+
+\important{Проверка}
+
+Грузовик проезжает \(57-38=19\) км со скоростью \(x\), мотоциклист --- \(38\) км
+со скоростью \(2x\). Времена: \(\dfrac{19}{x}\) и \(\dfrac{38}{2x}=\dfrac{19}{x}\) ---
+совпадают. \textbf{Ответ: 57 км.}
+
+Обратите внимание: искать скорости было не нужно. Единственная тонкость
+задачи --- вовремя заметить, что \(s\) можно найти напрямую.
+
+\section*{\color{darkaccent}2. Задачи на растворы}
+\sectionline
+
+Основное соотношение:
+\[
+\text{масса растворённого вещества}
+=
+\text{масса раствора}\cdot\frac{\text{концентрация}}{100}.
+\]
+При смешивании растворов складываются и массы растворов, и массы
+растворённого вещества. У чистой воды концентрация равна нулю: вещества
+в ней нет, но объём смеси она увеличивает.
+
+\important{Пример 2. Смешивание с водой}
+
+Смешали 2 кг 15\%-ного раствора, 4 кг 20\%-ного раствора и
+некоторое количество килограммов воды. Получили 11\%-ный раствор.
+Сколько килограммов воды добавили?
+
+Заполняем таблицу. Массы: \(2\), \(4\), \(x\) и \(2+4+x=6+x\).
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Масса, кг & Концентрация & Масса вещества, кг \\
+\midrule
+Первый раствор & \(2\)     & \(0{,}15\) & \(2\cdot0{,}15=0{,}3\) \\[1mm]
+Второй раствор & \(4\)     & \(0{,}20\) & \(4\cdot0{,}2=0{,}8\) \\[1mm]
+Вода           & \(x\)     & \(0\)      & \(0\) \\[1mm]
+Смесь          & \(6+x\)   & \(0{,}11\) & \(0{,}11(6+x)\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Масса вещества при смешивании сохраняется:
+\[
+0{,}3+0{,}8=0{,}11(6+x),
+\qquad
+1{,}1=0{,}66+0{,}11x,
+\qquad
+x=4.
+\]
+
+\important{Проверка}
+
+Всего смеси \(6+4=10\) кг, вещества в ней \(1{,}1\) кг, концентрация
+\(\dfrac{1{,}1}{10}=0{,}11\) --- то есть \(11\%\). \textbf{Ответ: 4 кг.}
+
+\section*{\color{darkaccent}3. Линейная функция: коэффициенты $k$ и $b$}
+\sectionline
+
+Прямая задаётся формулой \(y=kx+b\). Коэффициент \(k\) отвечает за наклон,
+коэффициент \(b\) --- за ординату точки пересечения прямой с осью \(Oy\).
+
+\important{Метод узловых точек}
+
+Узловая точка --- точка, в которой прямая проходит точно через пересечение
+линий сетки. Из узловой точки проводим вертикаль и горизонталь до следующей
+узловой точки той же прямой: получаем прямоугольный треугольник, в котором
+\[
+k=\operatorname{tg}\angle=\frac{\text{вертикальный катет}}{\text{горизонтальный катет}}
+\]
+(со знаком: если прямая убывает, \(k<0\)).
+
+Коэффициент \(b\) лучше не считывать на глаз, а находить точно: достаточно
+подставить одну узловую точку \((x_0;y_0)\) в формулу и выразить \(b\).
+
+После вычислений обязательно проверьте результат здравым смыслом:
+если \(b=9\), прямая пересекает ось \(Oy\) высоко над нулём --- так ли это
+выглядит на рисунке?
+
+\important{Пример 3. Восстановление формул двух прямых}
+
+На рисунке две прямые. Для первой узловые точки дают вертикальный катет \(4\)
+и горизонтальный катет \(1\), поэтому \(k_1=4\). Через узловую точку
+\(C(-2;1)\):
+\[
+1=4\cdot(-2)+b_1
+\quad\Longrightarrow\quad
+b_1=9,
+\qquad
+y_1=4x+9.
+\]
+Для второй прямой аналогично \(k_2=\dfrac{3}{2}=1{,}5\). Через узловую точку
+\(T(3;1)\):
+\[
+1=1{,}5\cdot3+b_2
+\quad\Longrightarrow\quad
+b_2=-3{,}5,
+\qquad
+y_2=1{,}5x-3{,}5.
+\]
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    width=0.86\linewidth,
+    height=0.62\linewidth,
+    xmin=-6.8, xmax=3.9,
+    ymin=-13.5, ymax=11,
+    xtick={-6,-4,-2,2},
+    ytick={-12,-8,-4,4,8},
+    xlabel={$x$},
+    ylabel={$y$},
+    unit vector ratio=1 1,
+    samples=200,
+    clip=false,
+    tick label style={font=\small},
+    label style={font=\small},
+]
+    \addplot[accent, line width=1pt, domain=-6.3:0.5] {4*x+9};
+    \addplot[darkaccent, line width=1pt, domain=-6.3:3.5] {1.5*x-3.5};
+
+    % Катеты для k1: (-2,1) -> (-1,1) -> (-1,5)
+    \draw[dashed, gray] (axis cs:-2,1) -- (axis cs:-1,1) -- (axis cs:-1,5);
+    \node[font=\scriptsize, text=textgray] at (axis cs:-1.5,0.4) {\(1\)};
+    \node[font=\scriptsize, text=textgray] at (axis cs:-0.55,3) {\(4\)};
+
+    % Катеты для k2: (1,-2) -> (3,-2) -> (3,1)
+    \draw[dashed, gray] (axis cs:1,-2) -- (axis cs:3,-2) -- (axis cs:3,1);
+    \node[font=\scriptsize, text=textgray] at (axis cs:2,-2.7) {\(2\)};
+    \node[font=\scriptsize, text=textgray] at (axis cs:3.55,-0.6) {\(3\)};
+
+    % Узловые и ключевая точка
+    \addplot[only marks, mark=*, mark size=1.6pt, color=accent] coordinates {(-2,1) (-1,5)};
+    \addplot[only marks, mark=*, mark size=1.6pt, color=darkaccent] coordinates {(3,1) (1,-2)};
+    \addplot[only marks, mark=*, mark size=2.2pt, color=black] coordinates {(-5,-11)};
+
+    \node[font=\small, color=accent] at (axis cs:-2.5,2.4) {\(C(-2;1)\)};
+    \node[font=\small, color=darkaccent] at (axis cs:2.1,2.2) {\(T(3;1)\)};
+    \node[font=\small] at (axis cs:-4.6,-11.6) {\(P(-5;-11)\)};
+    \node[font=\small, color=accent] at (axis cs:-5.4,7.6) {\(y_1=4x+9\)};
+    \node[font=\small, color=darkaccent] at (axis cs:0.4,-6.6) {\(y_2=1{,}5x-3{,}5\)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\important{Точка пересечения графиков}
+
+В точке пересечения формулы равны. Приравниваем:
+\[
+4x+9=1{,}5x-3{,}5
+\quad\Longrightarrow\quad
+2{,}5x=-12{,}5
+\quad\Longrightarrow\quad
+x=-5.
+\]
+Найденное \(x\) --- это абсцисса точки пересечения. Если бы требовалась
+ордината, нужно было бы подставить \(x=-5\) в любую из формул:
+\(y=4\cdot(-5)+9=-11\).
+
+\section*{\color{darkaccent}4. Наименьшее значение сложной функции}
+\sectionline
+
+Если внешняя функция \emph{возрастает} по своему аргументу, например
+\(a^{f(x)}\) при \(a>1\), \(\sqrt{f(x)}\) или \(\ln f(x)\), то поведение всей
+функции полностью повторяет поведение внутреннего выражения \(f(x)\):
+экстремумы совпадают, и достаточно исследовать только \(f(x)\).
+
+\important{Важные оговорки}
+
+\begin{itemize}
+    \item Если основание лежит в интервале \((0;1)\), например
+    \(\left(\dfrac12\right)^{f(x)}\), зависимость \emph{обратная}: чем больше
+    \(f(x)\), тем меньше значение функции. Это видно из равенства
+    \(\left(\dfrac12\right)^{f}=2^{-f}\): минус в показателе меняет
+    поведение на противоположное. То же верно для логарифма по основанию
+    из \((0;1)\).
+    \item Приём работает, только если всё выражение сводится к одной
+    вложенной функции. Если помимо \(a^{f(x)}\) в записи есть ещё слагаемые
+    с \(x\), нужно дифференцировать и исследовать всю функцию целиком.
+\end{itemize}
+
+\important{Пример 4. Показательная функция}
+
+Найдите наименьшее значение функции
+\[
+y=3^{x^2+18x+82}
+\]
+на интервале \([-10;10]\).
+
+Поведение всей функции определяется показателем
+\(g(x)=x^2+18x+82\), так как основание \(3>1\). Исследуем \(g\):
+\[
+g'(x)=2x+18,
+\qquad
+g'(x)=0
+\quad\Longrightarrow\quad
+x=-9.
+\]
+Точка \(-9\) лежит внутри интервала. Слева от неё производная отрицательна,
+справа положительна, поэтому \(x=-9\) --- точка минимума \(g\), а значит,
+и минимум \(y\) достигается там же. Значение показателя:
+\[
+g(-9)=81-162+82=1.
+\]
+Подставляем в исходную функцию:
+\[
+y=3^{1}=3.
+\]
+\textbf{Ответ: 3.}
+
+\section*{\color{darkaccent}5. Тригонометрические уравнения}
+\sectionline
+
+Типовой маршрут: привести всё к \emph{одинаковым углам}, затем вынести
+общий множитель до факторизованного вида --- произведение множителей слева,
+ноль справа. После этого уравнение распадается на простые.
+
+Полезные формулы:
+\[
+\sin 2\alpha=2\sin\alpha\cos\alpha,
+\qquad
+\sin u=0 \Rightarrow u=\pi n,
+\qquad
+\cos u=\frac{\sqrt2}{2} \Rightarrow u=\pm\frac{\pi}{4}+2\pi n,
+\]
+\[
+\cos\!\left(\frac{\pi}{2}-t\right)=\sin t,
+\qquad
+\sin\!\left(\frac{\pi}{2}-t\right)=\cos t.
+\]
+
+\important{Сигналы}
+
+\begin{itemize}
+    \item Углы в уравнении отличаются \emph{в два раза} (\(x\) и \(x/2\)) ---
+    используйте формулу двойного угла, чтобы свести всё к одному углу.
+    \item Если один и тот же множитель повторяется в каждом слагаемом ---
+    выносите его за скобки. Продолжайте, пока не получите произведение,
+    равное нулю.
+    \item Когда уравнение сводится к квадратному относительно новой
+    переменной, вводите замену, решайте квадратное уравнение и не забудьте
+    про обратную замену.
+\end{itemize}
+
+\important{Пример 5. Двойной угол и разложение на множители}
+
+Решите уравнение
+\[
+\sin x=\sqrt2\,\sin\frac{x}{2}.
+\]
+Углы \(x\) и \(x/2\) отличаются в два раза, поэтому раскрываем
+\(\sin x=\sin\!\left(2\cdot\dfrac{x}{2}\right)=2\sin\dfrac{x}{2}\cos\dfrac{x}{2}\):
+\[
+2\sin\frac{x}{2}\cos\frac{x}{2}-\sqrt2\sin\frac{x}{2}=0.
+\]
+Выносим общий множитель:
+\[
+2\sin\frac{x}{2}\left(\cos\frac{x}{2}-\frac{\sqrt2}{2}\right)=0.
+\]
+Произведение равно нулю, когда хотя бы один множитель равен нулю.
+
+Первый случай:
+\[
+\sin\frac{x}{2}=0
+\quad\Longrightarrow\quad
+\frac{x}{2}=\pi n
+\quad\Longrightarrow\quad
+x=2\pi n.
+\]
+Второй случай:
+\[
+\cos\frac{x}{2}=\frac{\sqrt2}{2}
+\quad\Longrightarrow\quad
+\frac{x}{2}=\pm\frac{\pi}{4}+2\pi n
+\quad\Longrightarrow\quad
+x=\pm\frac{\pi}{2}+4\pi n.
+\]
+
+\textbf{Ответ:} \(x=2\pi n\); \(x=\pm\dfrac{\pi}{2}+4\pi n,\; n\in\mathbb{Z}\).
+
+\section*{\color{darkaccent}6. Типичные ошибки}
+\sectionline
+
+\begin{itemize}
+    \item Забыть, что выехавший раньше находится в пути дольше.
+    \item В задачах на растворы перепутать массу раствора и массу
+    растворённого вещества; забыть, что у воды концентрация равна нулю.
+    \item Считать наклон по неузловым точкам или перепутать числитель
+    и знаменатель: \(k\) --- вертикальный катет делить на горизонтальный.
+    \item В точке пересечения графиков искать ординату вместо абсциссы
+    (или наоборот): сначала приравнять формулы и найти \(x\), затем
+    подставить его в любую из формул.
+    \item Применять приём <<поведение повторяет внутреннюю функцию>>, когда
+    в выражении есть дополнительные слагаемые с \(x\) --- тогда нужна
+    полноценная производная всей функции.
+    \item При основании из \((0;1)\) не учесть обратную зависимость:
+    минимум такой функции достигается при \emph{наибольшем} значении
+    внутреннего выражения.
+    \item Не довести разложение до конца: после вынесения множителя
+    каждый множитель приравнивается к нулю отдельно.
+    \item Потерять периодичность в сериях корней: внимательно следите,
+    входит ли шаг \(2\pi n\) или \(4\pi n\).
+\end{itemize}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Алгоритм решения текстовой задачи}
+\sectionline
+
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+    \node[flowstart] (start) {Начало};
+    \node[flowproc, below=of start] (read)
+        {Прочитать условие; отметить, кто\\ и откуда выезжает, куда едет};
+    \node[flowcond, below=of read] (sim)
+        {Выезжают\\ одновременно?};
+    \node[flowproc, right=7mm of sim, text width=36mm] (diff)
+        {Время выехавшего раньше больше на величину сдвига};
+    \node[flowproc, below=7mm of sim, text width=62mm] (table)
+        {Заполнить таблицу: путь, скорость, время;\\ искомое --- через \(x\)};
+    \node[flowproc, below=of table] (eq)
+        {Составить уравнение из связи величин\\ (например, равенство времён)};
+    \node[flowproc, below=of eq] (solve)
+        {Решить уравнение};
+    \node[flowcond, below=of solve] (check)
+        {Ответ согласован со смыслом задачи?};
+    \node[flowproc, below=7mm of check] (answer) {Записать ответ};
+    \node[flowstart, below=of answer] (stop) {Конец};
+
+    \draw[flowarrow] (start) -- (read);
+    \draw[flowarrow] (read) -- (sim);
+    \draw[flowarrow] (sim) -- node[flowlabel, left=1mm] {да} (table);
+    \draw[flowarrow] (sim.east) -- node[flowlabel, above=1mm] {нет} (diff.west);
+    \draw[flowarrow] (diff.south) |- node[flowlabel, right=1mm] {} (table.east);
+    \draw[flowarrow] (table) -- (eq);
+    \draw[flowarrow] (eq) -- (solve);
+    \draw[flowarrow] (solve) -- (check);
+    \draw[flowarrow] (check) -- node[flowlabel, right=1mm] {да} (answer);
+    \draw[flowarrow] (answer) -- (stop);
+    \draw[flowarrow] (check.west) -| node[flowlabel, pos=0.25, above] {нет} ([xshift=-24mm]table.west) |- (table.west);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Тренировочный блок}
+\sectionline
+
+Решайте задания последовательно, от простого к сложному. В текстовых задачах
+рисуйте схему и заполняйте таблицу; в графиках опирайтесь на узловые точки;
+в тригонометрии доводите до факторизованного вида.
+
+\subsection*{\color{darkaccent}Средний уровень}
+
+\begin{enumerate}[label=\arabic*)]
+    \item Посёлок C находится между городами A и B, причём \(AC=30\) км.
+    Одновременно из города A выехал велосипедист, а из города B ---
+    автомобиль. Скорость автомобиля в три раза больше скорости велосипедиста.
+    Найдите расстояние между городами A и B, если в посёлок C они прибыли
+    одновременно.
+
+    \item Смешали 3 кг 10\%-ного раствора, 2 кг 30\%-ного
+    раствора и некоторое количество килограммов воды. Получили
+    15\%-ный раствор. Сколько килограммов воды добавили?
+
+    \item Прямая \(y=kx+b\) проходит через точки \((0;-4)\) и \((4;4)\).
+    Найдите коэффициенты \(k\) и \(b\).
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Уровень выше среднего}
+
+\begin{enumerate}[resume, label=\arabic*)]
+    \item Посёлок C находится между городами A и B, причём \(AC=16\) км.
+    Одновременно из города A выехал грузовик, а из города B --- мотоцикл.
+    Скорость мотоцикла в четыре раза больше скорости грузовика. Найдите
+    расстояние между городами A и B, если в посёлок C они прибыли
+    одновременно.
+
+    \item Смешали равные массы 20\%-ного и 40\%-ного растворов; всего
+    получили 8 кг смеси. Найдите концентрацию полученного раствора.
+
+    \item Из посёлка A в посёлок B выехал мопед со скоростью \(20\) км/ч.
+    Через час вслед за ним из посёлка A выехал велосипедист со скоростью
+    \(30\) км/ч. Через сколько часов после своего выезда велосипедист
+    догонит мопед?
+
+    \item Найдите ординату точки пересечения прямых \(y=2x+1\)
+    и \(y=-x+7\).
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Сложный уровень}
+
+\begin{enumerate}[resume, label=\arabic*)]
+    \item Найдите наименьшее значение функции
+    \[
+    y=5^{x^2-12x+40}.
+    \]
+
+    \item Найдите наименьшее значение функции
+    \[
+    y=\left(\frac12\right)^{x^2+4x+9}
+    \]
+    на отрезке \([-4;0]\).
+
+    \item Решите уравнение
+    \[
+    \sin 2x+\sin x=0.
+    \]
+\end{enumerate}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Ответы}
+\sectionline
+
+\begin{table}[ht]
+\centering
+\caption{Ответы к тренировочному блоку}
+\begin{tabularx}{\linewidth}{@{}c>{\raggedright\arraybackslash}X@{}}
+\midrule
+1 & \(120\) км \\
+
+2 & \(x=1\) \\
+
+3 & \(k=2\), \(b=-4\) \\
+
+4 & \(80\) км \\
+
+5 & \(30\%\) \\
+
+6 & через \(2\) часа \\
+
+7 & \(5\) \\
+
+8 & \(625\) \\
+
+9 & \(\dfrac{1}{512}\) \\
+
+10 & \(x=\pi n\); \(x=\pm\dfrac{2\pi}{3}+2\pi n\), \(n\in\mathbb{Z}\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vfill
+
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+
+\vspace{3mm}
+
+\begin{tabularx}{0.92\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{52mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+«Прибыли одновременно» & Уравняйте времена движения. \\
+
+Пункт между городами & Пути участников складываются: \(AC+CB=AB\). \\
+
+Выезды не одновременны & Время выехавшего раньше больше на величину сдвига. \\
+
+Смешали растворы & Складывайте массы растворов и массы растворённого вещества. \\
+
+Вода в смеси & Концентрация равна нулю, объём растёт. \\
+
+Нужны коэффициенты прямой & Узловые точки: \(k\) --- отношение катетов, \(b\) --- подстановка точки. \\
+
+Точка пересечения графиков & Приравняйте формулы; ординату найдите подстановкой. \\
+
+Наименьшее значение \(a^{f(x)}\) & При \(a>1\) исследуйте \(f(x)\); при \(0<a<1\) --- наоборот. \\
+
+Лишние слагаемые с \(x\) & Дифференцируйте всю функцию целиком. \\
+
+Углы отличаются в два раза & Формула двойного угла, затем вынос множителя. \\
+
+Произведение равно нулю & Приравняйте каждый множитель к нулю. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}
