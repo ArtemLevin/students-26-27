@@ -5,6 +5,83 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-18",
+  "ktpRefs": [],
+  "href": "18.12.26.html",
+  "title": "Правильные пирамиды. Площади и объёмы",
+  "navTitle": "Правильные пирамиды. Площади и объёмы",
+  "navSubtitle": "Продолжение стереометрии: правильные пирамиды, геометрия основания, площадь поверхности, объём, подобие и отношения объёмов. Чек-лист с 10 упражнениями для закрепления.",
+  "summary": "Продолжение стереометрии: правильные пирамиды, геометрия основания, площадь поверхности, объём, подобие и отношения объёмов. Чек-лист с 10 упражнениями для закрепления.",
+  "topics": [
+    "Правильные пирамиды: высота, апофема и боковое ребро",
+    "Площади и объёмы треугольной, четырёхугольной и шестиугольной пирамид",
+    "Правильный тетраэдр и масштабирование",
+    "Сравнение объёмов части и целой пирамиды"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_03_004",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_005",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_006",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_03_010",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_03_012",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_016",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_01_002",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_006",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_01_009",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_01_020",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_022",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "18.12.26.html",
+    "pdf": "../pdf_docs/18.12.26.pdf",
+    "tex": "../tex_docs/18.12.26.tex"
+  }
+},
+{
   "date": "2026-12-15",
   "ktpRefs": [],
   "href": "15.12.26.html",
