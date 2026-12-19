@@ -3,6 +3,92 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-18",
+  "ktpRefs": [],
+  "href": "18.12.26.html",
+  "title": "Касающиеся окружности: стандартные дополнительные построения",
+  "navTitle": "Касающиеся окружности: стандартные дополнительные построения",
+  "navSubtitle": "Касающиеся окружности: стандартные дополнительные построения. Пособие содержит теорию, четыре разобранных примера, алгоритм и 10 тренировочных задач.",
+  "summary": "Касающиеся окружности: стандартные дополнительные построения. Пособие содержит теорию, четыре разобранных примера, алгоритм и 10 тренировочных задач.",
+  "topics": [
+    "Внешнее и внутреннее касание окружностей",
+    "Дополнительные построения: линия центров, радиусы и проекция",
+    "Периметр треугольника центров",
+    "Касательная, теорема Пифагора и подобие",
+    "Окружности, вписанные в угол"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_16_2_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Расстояния центров и радиус к касательной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_2_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Длины при касании окружностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_4_1",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Анализ чертежа касающихся окружностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_4_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Выбор теоремы для задачи на окружности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_4_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Цепочка вычислений в задаче на окружности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_4_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Стандартные дополнительные построения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_3_1",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Структурный анализ системы окружностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_3_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Метрические соотношения касающихся окружностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_3_5",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Комбинированные решения задач на окружности",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "18.12.26.html",
+    "pdf": "../pdf_docs/18.12.26.pdf",
+    "tex": "../tex_docs/18.12.26.tex"
+  }
+},
+{
   "date": "2026-12-13",
   "ktpRefs": [],
   "href": "13.12.26.html",
