@@ -45,7 +45,7 @@ function studentReader(root,prefix) {
     const relative = decodeURIComponent(req.url.slice(prefix.length).split('?')[0]);
     const type = types.get(path.extname(relative).slice(1).toLowerCase());
     if (!type || /[\\:\0]/.test(relative) || relative.split('/').some(s=>s.startsWith('.')) ||
-        !/^(?:shared\/(?:student-dashboard|practice)\/|students\/[a-z0-9_]+\/(?:chemistry\/)?(?:(?:site|pdf_docs|tex_docs|review_docs|images)\/|student-contract\.json$))/.test(relative)) return reject(res,404);
+        !/^(?:design-system\/[a-z-]+\.css$|shared\/(?:student-dashboard|practice)\/|students\/[a-z0-9_]+\/(?:chemistry\/)?(?:(?:site|pdf_docs|tex_docs|review_docs|images)\/|student-contract\.json$))/.test(relative)) return reject(res,404);
     const file = path.join(root,relative);
     if (!fs.existsSync(file) || !fs.statSync(file).isFile() ||
         path.relative(root,fs.realpathSync(file)).split(path.sep).join('/')!==relative) return reject(res,404);

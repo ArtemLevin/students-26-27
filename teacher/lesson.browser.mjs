@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {spawn,spawnSync} from 'node:child_process';
 import {once} from 'node:events';
 import {setTimeout as delay} from 'node:timers/promises';
+import {page} from '../services/teacher/test-pdf.mjs';
 import {startTeacher} from '../services/teacher/server.mjs';
 
 const available = spawnSync('chromedriver',['--version']).status===0;
@@ -60,5 +61,23 @@ test('preview in the local teacher navigator on desktop and a narrow screen',
     await js("const s=document.querySelector('#ls-search'); s.value='траектор';s.dispatchEvent(new Event('input'));document.querySelector('#ls-results button').click()");
     assert.ok(await js("return document.querySelector('#ls-skills input').required"));
     assert.ok(await js("return ['#lesson','.ls-grid','#ls-form'].every(sel=>{const el=document.querySelector(sel);return el.scrollWidth<=el.clientWidth+1})"));
+    if (spawnSync('pdfinfo',['-v']).status===0) {
+      await js(`
+        const basis=document.querySelector('#ls-skills input');
+        basis.value='Страница 1';
+        basis.dispatchEvent(new Event('input',{bubbles:true}));
+        const data=new DataTransfer();
+        const contents=Uint8Array.from(atob('${page().toString('base64')}'),x=>x.charCodeAt(0));
+        data.items.add(new File([contents],'проверка.pdf',{type:'application/pdf'}));
+        document.querySelector('#ls-drop').dispatchEvent(new DragEvent('drop',{bubbles:true,dataTransfer:data}));
+      `);
+      await wait("!document.querySelector('#ls-fields').disabled");
+      await js("document.querySelector('#ls-run').click()");
+      await wait("!document.querySelector('#ls-summary').hidden");
+      assert.match(await js("return document.querySelector('#ls-summary').textContent"),/Проверка пройдена/);
+      console.log('Validated PDF preview via HTTP');
+    }
+    await js("document.querySelector('#ls-reset').click()");
+    assert.ok(await js("return document.querySelector('#ls-run').disabled && !document.querySelector('#ls-title').value"));
   } finally {await send(id,undefined,'DELETE');}
 });
