@@ -1,3 +1,4 @@
+import {projectPilotIndex} from './pilot-index.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -92,7 +93,7 @@ function sameObject(left,right){
   return JSON.stringify(stableObject(left))===JSON.stringify(stableObject(right));
 }
 
-function dashboardCacheProjections(siteRoot,registrySource){
+function dashboardCacheProjections(siteRoot,registrySource,studentId){
   const latest=parseLessonRegistrySource(registrySource)
     .map(lesson=>lesson.date).sort().at(-1);
   if(!latest)return [];
@@ -103,7 +104,12 @@ function dashboardCacheProjections(siteRoot,registrySource){
   ];
   return projections.map(([name,pattern])=>{
     const file=path.join(siteRoot,name),snapshot=fileSnapshot(file);
-    return {file,snapshot,after:snapshot.source?.replace(pattern,`$1?v=${version}$2`)??null};
+    let after=snapshot.source?.replace(pattern,`$1?v=${version}$2`)??null;
+    // The pilot imports the registry inline. Backfills leave the latest date unchanged.
+    if(studentId==='filipp_luzianin' && name==='index.html' && after){
+      after=projectPilotIndex(after,registrySource);
+    }
+    return {file,snapshot,after};
   });
 }
 
@@ -228,7 +234,7 @@ export function buildV2PublicationPlan({
   // Historical no-op publications must not migrate unrelated presentation refs.
   // A changed registry and its consumers are published in one transaction.
   const cacheProjections=beforeRegistrySource===registryResult.source?[]:
-    dashboardCacheProjections(path.dirname(registryPath),registryResult.source);
+    dashboardCacheProjections(path.dirname(registryPath),registryResult.source,studentId);
 
   const candidateMetadataMap=metadataMapFromDir(metadataDir);
   candidateMetadataMap.set(metadata.date,metadata);
