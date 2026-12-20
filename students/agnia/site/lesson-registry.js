@@ -1,5 +1,108 @@
 export const LESSONS=[
   {
+  "date": "2026-12-19",
+  "ktpRefs": [],
+  "href": "19.12.26.html",
+  "title": "Прямая и обратная пропорциональность",
+  "navTitle": "Прямая и обратная пропорциональность",
+  "navSubtitle": "Пособие по прямой и обратной пропорциональности: восемь разобранных примеров на стоимость, проценты, масштаб и производительность, алгоритм выбора зависимости и десять тренировочных задач.",
+  "summary": "Пособие по прямой и обратной пропорциональности: восемь разобранных примеров на стоимость, проценты, масштаб и производительность, алгоритм выбора зависимости и десять тренировочных задач.",
+  "topics": [
+    "Пропорция и нахождение неизвестного члена",
+    "Прямая и обратная пропорциональность",
+    "Задачи на проценты: целое, часть и процент",
+    "Масштаб карты и перевод единиц измерения",
+    "Текстовые задачи на стоимость и производительность"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "m6_ratio_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "m6_ratio_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "m6_ratio_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "m6_ratio_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "m6_ratio_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "m6_ratio_09",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "m6_ratio_10",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "m6_ratio_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "m6_ratio_12",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "m6_ratio_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "m6_ratio_14",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "m6_word_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "m6_word_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "m6_word_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "m6_word_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "m6_algebra_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "19.12.26.html",
+    "pdf": "../pdf_docs/19.12.26.pdf",
+    "tex": "../tex_docs/19.12.26.tex"
+  }
+},
+{
     "date": "2026-12-14",
     "ktpRefs": [],
     "href": "14.12.26.html",
