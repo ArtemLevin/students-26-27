@@ -1,0 +1,145 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import {randomBytes} from 'node:crypto';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {spawn} from 'node:child_process';
+import {loadCompetencyCatalog} from '../../pipeline/student/publication-contract.mjs';
+import {previewLesson} from './lesson-input.mjs';
+import {stageLesson} from './lesson-stage.mjs';
+
+const home = fileURLToPath(new URL('../../',import.meta.url));
+const studentId = 'filipp_luzianin';
+const secret = ()=>randomBytes(32).toString('hex');
+const types = new Map(Object.entries({html:'text/html',css:'text/css',js:'text/javascript',mjs:'text/javascript',
+  json:'application/json',pdf:'application/pdf',tex:'text/plain',png:'image/png',svg:'image/svg+xml',
+  jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',woff2:'font/woff2',woff:'font/woff',avif:'image/avif'}));
+
+function respond(res,status,data,type='application/json') {
+  res.writeHead(status,{'Content-Type':type+'; charset=utf-8'});
+  res.end(type==='application/json'?JSON.stringify(data):data);
+}
+function reject(res,status,error='Доступ закрыт') { respond(res,status,{error}); }
+async function listen(handler) {
+  const server = http.createServer({requestTimeout:60000},async (req,res)=>{
+    res.setHeader('Cache-Control','no-store');
+    res.setHeader('X-Content-Type-Options','nosniff');
+    res.setHeader('Referrer-Policy','no-referrer');
+    res.setHeader('X-Frame-Options','DENY');
+    const host = '127.0.0.1:'+server.address().port;
+    if (req.headers.host !== host) return reject(res,403);
+    try { await handler(req,res,'http://'+host); }
+    catch {
+      if (!res.headersSent) reject(res,400,'Проверьте запрос и файлы');
+      else res.destroy();
+    }
+  });
+  await new Promise((ok,fail)=>server.once('error',fail).listen(0,'127.0.0.1',ok));
+  return {url:'http://127.0.0.1:'+server.address().port,close(){server.close();server.closeAllConnections();}};
+}
+
+// Keep existing student pages on a separate origin with no teacher API or shared asset root.
+function studentReader(root,prefix) {
+  return (req,res)=>{
+    if (req.method!=='GET'||!req.url.startsWith(prefix)) return reject(res,404);
+    const relative = decodeURIComponent(req.url.slice(prefix.length).split('?')[0]);
+    const type = types.get(path.extname(relative).slice(1).toLowerCase());
+    if (!type || /[\\:\0]/.test(relative) || relative.split('/').some(s=>s.startsWith('.')) ||
+        !/^(?:design-system\/[a-z-]+\.css$|shared\/(?:student-dashboard|practice)\/|students\/[a-z0-9_]+\/(?:chemistry\/)?(?:(?:site|pdf_docs|tex_docs|review_docs|images)\/|student-contract\.json$))/.test(relative)) return reject(res,404);
+    const file = path.join(root,relative);
+    if (!fs.existsSync(file) || !fs.statSync(file).isFile() ||
+        path.relative(root,fs.realpathSync(file)).split(path.sep).join('/')!==relative) return reject(res,404);
+    // PDF viewers and lesson frames need same-origin embedding.
+    res.setHeader('X-Frame-Options','SAMEORIGIN');
+    res.writeHead(200,{'Content-Type':type});
+    fs.createReadStream(file).on('error',()=>res.destroy()).pipe(res);
+  };
+}
+
+async function uploads(req,limit) {
+  if (!/^multipart\/form-data;/i.test(req.headers['content-type']||'')) throw Error();
+  const chunks=[];
+  let size=0;
+  for await (const chunk of req) {
+    size+=chunk.length;
+    if (size>limit) throw Error();
+    chunks.push(chunk);
+  }
+  const data = await new Response(Buffer.concat(chunks),{headers:{'Content-Type':req.headers['content-type']}}).formData();
+  const keys = [...data.keys()];
+  if (new Set(keys).size!==keys.length || keys.some(k=>!['student','tex','pdf','form','confirmed','allowEmpty'].includes(k))) throw Error();
+  return data;
+}
+async function bytes(data,key,max) {
+  const file = data.get(key);
+  if (!(file instanceof File) || !file.name.toLowerCase().endsWith('.'+key) || !file.size || file.size>max) throw Error();
+  return Buffer.from(await file.arrayBuffer());
+}
+
+export async function startTeacher(repository=home) {
+  const root = fs.realpathSync(repository);
+  const asset = name=>fs.readFileSync(path.join(home,'teacher',name),'utf8');
+  const catalog = loadCompetencyCatalog(path.join(root,'students',studentId,'site/data/competency-catalog.json'));
+  const skills = catalog.data.groups.flatMap(g=>g.items.map(({id,title})=>({id,title,group:g.name})));
+  const prefix='/'+secret()+'/';
+  const reader = await listen(studentReader(root,prefix));
+  const cookie = 'atlas_'+secret().slice(0,12)+'='+secret(), csrf=secret();
+  let launch = '/start/'+secret();
+  const start = launch;
+  const handler = async (req,res,origin)=>{
+    res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+    if (req.method==='GET' && req.url===launch) {
+      launch=null;
+      res.writeHead(303,{'Set-Cookie':cookie+'; Path=/teacher/; HttpOnly; SameSite=Strict',Location:'/teacher/'});
+      return res.end();
+    }
+    if (!(req.headers.cookie||'').split(/;\s*/).includes(cookie)) return reject(res,403);
+    if (req.method==='GET') {
+      if (req.url==='/teacher/') {
+        const html=asset('index.html').replaceAll('../students/',reader.url+prefix+'students/')
+          .replace('</head>','<meta name="atlas-session" content="'+csrf+'"><link rel="stylesheet" href="./lesson.css"><script defer src="./lesson.js"></script></head>')
+          .replace('</body>',()=>asset('lesson.html')+'</body>');
+        return respond(res,200,html,'text/html');
+      }
+      if (/^\/teacher\/(app\.js|style\.css|lesson\.(js|css))$/.test(req.url)) {
+        return respond(res,200,asset(req.url.slice(9)),types.get(path.extname(req.url).slice(1)));
+      }
+      if (req.url==='/teacher/api/catalog') return respond(res,200,{studentId,skills});
+      return reject(res,404);
+    }
+    if (req.method!=='POST'||req.headers.origin!==origin||req.headers['x-atlas-session']!==csrf) return reject(res,403);
+    const scan=req.url==='/teacher/api/inspect';
+    if (!scan && req.url!=='/teacher/api/preview') return reject(res,404);
+    const limit=scan?25100000:75500000;
+    if (Number(req.headers['content-length'])>limit) return reject(res,413,'Слишком большой файл');
+    const data=await uploads(req,limit);
+    if (data.get('student')!==studentId) return reject(res,422,'Этот кабинет пока недоступен');
+    const tex=await bytes(data,'tex',25000000);
+    try {
+      if (scan) return respond(res,200,previewLesson(tex,{studentId,subject:'physics',catalog}));
+      const form=JSON.parse(data.get('form'));
+      const pdf=await bytes(data,'pdf',50000000);
+      const confirmation={confirmed:data.get('confirmed')==='true',allowEmpty:data.get('allowEmpty')==='true'};
+      const {summary}=stageLesson({repository:root,student:studentId,tex,pdf,form,confirmation});
+      return respond(res,200,summary);
+    } catch (e) {
+      // Keep subprocess output, local paths and raw document fragments out of responses.
+      const error=/^[А-ЯЁ][^\r\n]{1,160}$/u.test(e.message)?e.message:
+        'Сборка остановлена. Проверьте формат файлов, Git, pdfinfo и данные занятия.';
+      return reject(res,422,error);
+    }
+  };
+  try {
+    const teacher=await listen(handler);
+    return {url:teacher.url+start,close(){teacher.close();reader.close();}};
+  } catch (e) {reader.close();throw e;}
+}
+
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url) {
+  const app=await startTeacher();
+  console.log('Одноразовая ссылка для входа на этом компьютере\n'+app.url+'\nДля завершения нажмите Ctrl+C');
+  if (process.platform==='win32' && !process.argv.includes('--no-open')) {
+    spawn('explorer.exe',[app.url],{stdio:'ignore'}).on('error',()=>console.log('Откройте ссылку вручную.'));
+  }
+  process.once('SIGINT',()=>app.close());
+}
