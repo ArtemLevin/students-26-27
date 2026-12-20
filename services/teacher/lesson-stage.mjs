@@ -20,7 +20,7 @@ const dir = 'students/'+studentId+'/';
 const site = dir+'site/';
 const mapCheck = fileURLToPath(new URL('../../scripts/ci/pdf-map-check.mjs',import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const env = Object.fromEntries(Object.entries(process.env).filter(([k])=>!/^GIT_/i.test(k)));
+const env = Object.fromEntries(Object.entries(process.env).filter(([k])=>!/^GIT_|TOKEN/i.test(k)));
 function git(cwd,...args) {
   return execFileSync('git',['-c','core.autocrlf=false',...args],{
     cwd,env,encoding:'utf8',timeout:60000,maxBuffer:16000000,stdio:['ignore','pipe','pipe']
@@ -113,7 +113,7 @@ export function stageLesson({repository,baseRef='HEAD',student,tex,pdf,form={},c
     if (projectPilotIndex(source(index),source(registry)) !== source(index) ||
         !exists(site+rows[0].href)) throw Error('Проверьте ссылку на последнее занятие');
     const maps = execFileSync(process.execPath,[mapCheck,studentId],{
-      cwd:root,timeout:30000,encoding:'utf8',stdio:['ignore','pipe','pipe']
+      cwd:root,env,timeout:30000,encoding:'utf8',stdio:['ignore','pipe','pipe']
     }).trim();
     // Return bytes only to the backend. The browser receives summary alone.
     const files = paths.map(p=>({path:p,content:read(p)}));

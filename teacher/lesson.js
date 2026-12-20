@@ -182,6 +182,82 @@
   }
   by('title').oninput=()=>{by('title').dataset.auto='false';};
 
+  // Only an opaque ID and explicit confirmation leave the browser at this point.
+  let enabled=false, poll, publishing=false;
+  async function sendAction(action,id) {
+    const response=await fetch('./api/'+action,{method:'POST',
+      headers:{'Content-Type':'application/json','X-Atlas-Session':csrf},body:JSON.stringify({id,confirmed:true})});
+    const result=await response.json();
+    if (!response.ok) throw Error(result.error||'Проверьте журнал операции');
+    return result.job;
+  }
+  async function readJob() {
+    try {renderJob((await request('job')).job);}
+    catch {
+      const area=by('job');
+      area.hidden=false;
+      area.replaceChildren(node('p','Статус недоступен. Проверьте соединение с локальным сервером.'),
+        button('Обновить статус',readJob));
+    }
+  }
+  function renderJob(job) {
+    clearTimeout(poll);
+    const area=by('job');
+    area.hidden=!job;
+    if (!job) return;
+    const labels={waiting:'ожидание',success:'успешно',skipped:'пропущено',failed:'ошибка',unknown:'нет данных'};
+    const date=job.date.split('-').reverse().join('.');
+    area.replaceChildren(node('strong','Публикация · '+date),node('p',job.message));
+    if (job.number) {
+      const link=node('a','Открыть PR #'+job.number);
+      link.href=job.pr;
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      area.append(link);
+    }
+    if (job.merge) area.append(node('p','В main · '+job.merge.slice(0,8)),
+      node('p','Сервер — '+(labels[job.delivery]||'нет данных')+'. HAOS — '+(labels[job.haos]||'нет данных')+'.'));
+    if (job.active) poll=setTimeout(readJob,3000);
+    else if (job.number && (job.state!=='merged'||job.delivery!=='success'||job.haos!=='success')) {
+      const resume=button(job.merge?'Обновить доставку':'Продолжить проверку и слияние',async()=>{
+        resume.disabled=true;
+        try {renderJob(await sendAction('resume',job.id));}
+        catch(e) {resume.disabled=false;message(e.message,true);}
+      });
+      area.append(resume);
+    } else if (!job.number && !job.active) area.append(node('p','Для повтора заново проверьте комплект.'));
+  }
+  function offerPublication(box,result) {
+    const approve=node('input','');
+    approve.type='checkbox';
+    const label=node('label','');
+    label.className='ls-check';
+    label.append(approve,'Я проверил PDF и TeX. Оба файла можно открыть ученику, закрытых данных в них нет.');
+    const submit=button('Опубликовать занятие',async()=>{
+      if (!approve.checked || publishing) return;
+      publishing=true;
+      submit.disabled=true;
+      busy=true;
+      refresh();
+      try {
+        const job=await sendAction('publish',result.id);
+        renderJob(job);
+        label.remove();
+        submit.remove();
+        message('Отслеживание продолжится, пока работает локальный сервер.');
+        by('job').scrollIntoView({block:'nearest'});
+      } catch (e) {
+        submit.disabled=false;
+        message(e.message,true);
+        await readJob();
+      } finally {busy=false;publishing=false;refresh();}
+    });
+    submit.className='ls-primary';
+    submit.disabled=true;
+    approve.onchange=()=>{submit.disabled=!approve.checked||publishing;};
+    box.append(node('p','GitHub создаст PR для Филиппа. После успешных проверок сервис автоматически объединит его с main.'),label,submit);
+  }
+
   function showResult(result) {
     const box=by('summary'), list=node('ul','');
     const date=s=>s.split('-').reverse().join('.');
@@ -194,6 +270,9 @@
     for (const f of result.files) paths.append(node('li',f.path));
     details.append(node('summary','Изменяемые файлы · '+result.files.length),paths);
     box.append(list,node('p','Это пробная сборка. Кабинет ученика остался без изменений.'),details);
+    if (result.canPublish) offerPublication(box,result);
+    else if (result.offline) box.append(node('p','Проверена локальная копия. Не удалось свериться с main. Проверьте подключение и доступ Git.'));
+    else if (!enabled) box.append(node('p','Для отправки в GitHub запустите Start-Teacher-Publish.cmd.'));
     tabs[2].disabled=false;
     pane('summary');
     if (matchMedia('(max-width:800px)').matches) box.parentElement.scrollIntoView();
@@ -211,8 +290,9 @@
       body.set('form',JSON.stringify({title:by('title').value,lessonDate:by('date').value,skills:[...picked.values()]}));
       body.set('confirmed','true');
       body.set('allowEmpty',String(!picked.size && by('allow').checked));
-      showResult(await request('preview',body));
-      message('Проверка завершена. Публикация отключена.');
+      const result=await request('preview',body);
+      showResult(result);
+      message(result.canPublish?'Подтвердите публикацию во вкладке «Итог проверки».':'Проверка завершена.');
     } catch (e) {message(e.message,true);}
     finally {busy=false;refresh();}
   };
@@ -224,7 +304,12 @@
       by('date').value=today();
       pane('pdf');
       refresh();
-      try {catalog=(await request('catalog')).skills;}
+      try {
+        const response=await request('catalog');
+        catalog=response.skills;
+        enabled=response.enabled;
+        if (enabled) await readJob();
+      }
       catch {message('Не удалось получить каталог. Перезапустите кабинет.',true);}
       finally {busy=false;refresh();}
     }
