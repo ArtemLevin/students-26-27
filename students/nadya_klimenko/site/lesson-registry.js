@@ -5,6 +5,63 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-19",
+  "ktpRefs": [],
+  "href": "19.12.26.html",
+  "title": "Делимость, остатки и последовательные проценты",
+  "navTitle": "Делимость, остатки и последовательные проценты",
+  "navSubtitle": "Деление с остатком и НОК, одновременные условия на остатки и делимость, последовательные изменения цены в процентах. Пособие содержит объяснения, примеры и тренировочный блок «Путь А» из 10 заданий.",
+  "summary": "Деление с остатком и НОК, одновременные условия на остатки и делимость, последовательные изменения цены в процентах. Пособие содержит объяснения, примеры и тренировочный блок «Путь А» из 10 заданий.",
+  "topics": [
+    "деление с остатком",
+    "НОК и задачи на одновременные остатки",
+    "дополнительное условие делимости",
+    "последовательные изменения цены в процентах"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "div_14",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "div_09",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "div_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ratio_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ratio_12",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ratio_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ratio_14",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "19.12.26.html",
+    "pdf": "../pdf_docs/19.12.26.pdf",
+    "tex": "../tex_docs/19.12.26.tex"
+  }
+},
+{
   "date": "2026-12-15",
   "ktpRefs": [],
   "href": "15.12.26.html",
