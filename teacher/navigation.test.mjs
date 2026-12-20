@@ -61,3 +61,5 @@ test("loads local assets without external dependencies", async () => {
   assert.match(page, /<strong>28<\/strong><span>учеников<\/span>/);
   assert.match(page, /<strong>31<\/strong><span>предметных/);
 });
+
+import './lesson.browser.mjs';
