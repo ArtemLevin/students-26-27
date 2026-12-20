@@ -1,3 +1,4 @@
+import { projectPilotIndex } from '../../pipeline/student/publish/pilot-index.mjs';
 // Admit one static PDF lesson only. Unknown files and executable changes retain browser QA.
 import { parseLessonRegistrySource } from '../../pipeline/student/publication-contract.mjs';
 import assert from 'node:assert/strict';
@@ -51,7 +52,13 @@ export function pdfScope(files, read, existed) {
     if (f === site+'dashboard.js' || f === site+'index.html') {
       // The publisher bumps only these two cache keys.
       const normalize = s => s.replace(/\b(dashboard|lesson-registry)\.js\?v=\d{8}\b/g, '$1.js?v=DATE');
-      if (normalize(read(f,'base')) !== normalize(read(f))) return null;
+      const before = read(f,'base'), after = read(f);
+      if (student === 'filipp_luzianin' && f === site+'index.html' && files.includes(site+'lesson-registry.js')) {
+        // Admit only the exact escaped card and fingerprint produced by the publisher.
+        try {
+          if (projectPilotIndex(before,read(site+'lesson-registry.js')) !== after) return null;
+        } catch { return null; }
+      } else if (normalize(before) !== normalize(after)) return null;
     } else if (f === site+'lesson-registry.js') {
       const before = registry(read(f,'base')), after = registry(read(f));
       const others = r => JSON.stringify(r.rows.filter(row => row.date !== date));

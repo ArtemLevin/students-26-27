@@ -1,0 +1,131 @@
+// Build and verify an unpublished file set from one local Git revision.
+// Neither the caller's index nor its working directory participates in writes.
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {loadJson, validateStudentContractData, validateKtpPlanData, resolveStudentContractPath} from '../../pipeline/student/contract.mjs';
+import {loadCompetencyCatalog, loadLessonRegistry} from '../../pipeline/student/publication-contract.mjs';
+import {normalizeLessonDate} from '../../pipeline/student/publish/artifact.mjs';
+import {buildV2PublicationPlan} from '../../pipeline/student/publish/plan.mjs';
+import {executeV2Publication} from '../../pipeline/student/publish/transaction.mjs';
+import {projectPilotIndex} from '../../pipeline/student/publish/pilot-index.mjs';
+import {checkPdfLesson, pdfScope} from '../../scripts/ci/pdf-lesson.mjs';
+import {prepareLesson} from './lesson-input.mjs';
+
+const studentId = 'filipp_luzianin';
+const dir = 'students/'+studentId+'/';
+const site = dir+'site/';
+const mapCheck = fileURLToPath(new URL('../../scripts/ci/pdf-map-check.mjs',import.meta.url));
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const env = Object.fromEntries(Object.entries(process.env).filter(([k])=>!/^GIT_/i.test(k)));
+function git(cwd,...args) {
+  return execFileSync('git',['-c','core.autocrlf=false',...args],{
+    cwd,env,encoding:'utf8',timeout:60000,maxBuffer:16000000,stdio:['ignore','pipe','pipe']
+  }).trim();
+}
+
+function checkPdf(pdf) {
+  if (!(pdf instanceof Uint8Array) || pdf.length > 50000000 ||
+      Buffer.from(pdf.subarray(0,5)).toString() !== '%PDF-') throw Error('Проверьте PDF и его размер');
+  let info;
+  try {
+    info = execFileSync('pdfinfo',['-'],{input:pdf,encoding:'utf8',timeout:15000,
+      env:{...env,LC_ALL:'C'},stdio:['pipe','pipe','pipe']});
+  } catch (e) {
+    if (e.code === 'ENOENT') throw Error('Для проверки PDF установите pdfinfo (Poppler)');
+    throw Error('Не удалось прочитать PDF');
+  }
+  if (!/^Pages:\s+[1-9]\d*\s*$/m.test(info) || !/^Encrypted:\s+no\s*$/m.test(info)) {
+    throw Error('Требуется PDF с доступными страницами без шифрования');
+  }
+}
+
+// The temporary clone borrows objects locally. Restore only the selected cabinet.
+function checkout(repository, root, base) {
+  git(path.dirname(root),'clone','--quiet','--shared','--no-checkout','--',repository,root);
+  const files = git(root,'ls-tree','-r','-z',base,'--',dir).split('\0').filter(Boolean);
+  if (!files.length || files.some(row=>!/^100(644|755) blob /.test(row))) {
+    throw Error('Кабинет отсутствует или содержит ссылки');
+  }
+  git(root,'restore','--source='+base,'--worktree','--',dir);
+}
+
+function context(root) {
+  const local = file=>resolveStudentContractPath(root,studentId,file);
+  const contract = validateStudentContractData(loadJson(local('student-contract.json')),{studentId});
+  const catalog = loadCompetencyCatalog(local(contract.competencies.catalog));
+  const plan = validateKtpPlanData(loadJson(local(contract.planning.plan)),{studentId});
+  return {studentId,subject:'physics',catalog,plan};
+}
+
+// baseRef is server configuration (HEAD for the local CLI, origin/main after fetch).
+export function stageLesson({repository,baseRef='HEAD',student,tex,pdf,form={},confirmation,expectedId}) {
+  if (student !== studentId) throw Error('Пилот доступен только для кабинета физики Филиппа');
+  if (!['HEAD','origin/main'].includes(baseRef)) throw Error('Недопустимая база');
+  const repo = fs.realpathSync(repository);
+  const revision = ()=>git(repo,'rev-parse','--verify',baseRef+'^{commit}');
+  const baseSha = revision();
+  checkPdf(pdf);
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(),'teacher-stage-'));
+  const root = path.join(temp,'work');
+  try {
+    checkout(repo,root,baseSha);
+    const input = prepareLesson(tex,context(root),form,confirmation);
+    if (input.needsReview) throw Error('Подтвердите сопоставление с КТП');
+    const date = input.intent.lessonDate;
+    const {base} = normalizeLessonDate(date);
+    const page = site+base+'.html', meta = site+'data/lessons/'+date+'.lesson.json';
+    const registry = site+'lesson-registry.js', index = site+'index.html';
+    const uploads = new Map([[dir+'pdf_docs/'+base+'.pdf',pdf],[dir+'tex_docs/'+base+'.tex',tex]]);
+    const file = p=>path.join(root,p);
+    const exists = p=>fs.existsSync(file(p));
+    const read = p=>fs.readFileSync(file(p));
+    const before = new Map([registry,index].map(p=>[p,read(p).toString()]));
+    const repeated = exists(page) || exists(meta);
+    if (repeated && !(exists(page) && exists(meta))) throw Error('Неполная запись занятия');
+    const incoming = [];
+    for (const [p,bytes] of uploads) {
+      if (exists(p)) {
+        if (!read(p).equals(bytes)) throw Error('Файл за эту дату уже существует с другим содержимым');
+      } else {
+        if (repeated) throw Error('Для существующего занятия требуется отдельное восстановление');
+        fs.mkdirSync(path.dirname(file(p)),{recursive:true});
+        fs.writeFileSync(file(p),bytes,{flag:'wx'});
+        incoming.push(p);
+      }
+    }
+    const plan = buildV2PublicationPlan({root,studentId,...input});
+    if (!plan.executable || (repeated && plan.writes.length)) throw Error('Конфликт с опубликованным занятием');
+    const allowed = new Set([page,meta,registry,index,site+'data/ktp-state.json']);
+    if (plan.writes.some(w=>!allowed.has(w.path))) throw Error('План затрагивает посторонние файлы');
+    const paths = incoming.concat(plan.writes.map(w=>w.path));
+    const result = executeV2Publication({root,plan});
+    if (result.rolledBack || !result.verification) throw Error('Проверка транзакции не пройдена');
+    const source = (p,rev)=>rev==='base'?before.get(p):read(p).toString();
+    if (paths.length && !pdfScope(paths,source,p=>p===page && repeated)?.pdf) {
+      throw Error('Изменения выходят за границы PDF-занятия');
+    }
+    checkPdfLesson({student:studentId,date,read});
+    const rows = loadLessonRegistry(file(registry));
+    if (projectPilotIndex(source(index),source(registry)) !== source(index) ||
+        !exists(site+rows[0].href)) throw Error('Проверьте ссылку на последнее занятие');
+    const maps = execFileSync(process.execPath,[mapCheck,studentId],{
+      cwd:root,timeout:30000,encoding:'utf8',stdio:['ignore','pipe','pipe']
+    }).trim();
+    // Return bytes only to the backend. The browser receives summary alone.
+    const files = paths.map(p=>({path:p,content:read(p)}));
+    const summary = {baseSha,studentId,date,title:input.pdfTitle,latest:rows[0].date,
+      repeated,maps,warnings:plan.warnings,changes:plan.changes,
+      inputs:{pdf:sha(pdf),tex:sha(tex)},files:files.map(f=>({path:f.path,sha256:sha(f.content)}))};
+    const id = sha(JSON.stringify([summary,input.intent]));
+    if (revision() !== baseSha || (expectedId !== undefined && expectedId !== id)) {
+      throw Error('Предпросмотр устарел. Повторите проверку');
+    }
+    return {summary:{...summary,id},files};
+  } finally {
+    fs.rmSync(temp,{recursive:true,force:true,maxRetries:3});
+  }
+}
