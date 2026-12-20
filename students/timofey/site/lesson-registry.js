@@ -3,6 +3,85 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-19",
+  "ktpRefs": [],
+  "href": "19.12.26.html",
+  "title": "Задачи тестовой части ЕГЭ: движение, растворы, графики, производная, тригонометрия",
+  "navTitle": "Задачи тестовой части ЕГЭ: движение, растворы, графики, производная, тригонометрия",
+  "navSubtitle": "Пособие по задачам тестовой части профильного ЕГЭ: разобраны схемы движения, смешивание растворов, восстановление линейной функции по точкам, поиск минимума показательной функции и решение тригонометрических уравнений. На страницах 9–10 приведены десять тренировочных задач. Результаты самостоятельного выполнения не представлены.",
+  "summary": "Пособие по задачам тестовой части профильного ЕГЭ: разобраны схемы движения, смешивание растворов, восстановление линейной функции по точкам, поиск минимума показательной функции и решение тригонометрических уравнений. На страницах 9–10 приведены десять тренировочных задач. Результаты самостоятельного выполнения не представлены.",
+  "topics": [
+    "Движение по прямой: встреча и догонка",
+    "Растворы и массовая доля вещества",
+    "Линейная функция: коэффициенты и пересечение графиков",
+    "Минимум показательной функции и производная",
+    "Тригонометрические уравнения и формула двойного угла"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t10_line",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Движение по прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_percent",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Проценты, сплавы и смеси",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_linear",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Линейные функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_intersections",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Число точек пересечения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_extrema",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Точки экстремума",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t12_exp_log",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Показательные и логарифмические функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_trigonometric",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Тригонометрические уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_double_angle",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Формулы двойного угла",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "19.12.26.html",
+    "pdf": "../pdf_docs/19.12.26.pdf",
+    "tex": "../tex_docs/19.12.26.tex"
+  }
+},
+{
   "date": "2026-12-18",
   "ktpRefs": [],
   "href": "18.12.26.html",
