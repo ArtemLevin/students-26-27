@@ -5,6 +5,99 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-19",
+  "ktpRefs": [],
+  "href": "19.12.26.html",
+  "title": "Показательные уравнения: разные основания и замены",
+  "navTitle": "Показательные уравнения: разные основания и замены",
+  "navSubtitle": "Приведение показательных уравнений к общему основанию или общему показателю; вынесение множителя, замена переменной, обратные основания и дробные показатели; сведение к линейным, квадратным и иррациональным уравнениям с проверкой корней. Тренировочный блок: 10 заданий.",
+  "summary": "Приведение показательных уравнений к общему основанию или общему показателю; вынесение множителя, замена переменной, обратные основания и дробные показатели; сведение к линейным, квадратным и иррациональным уравнениям с проверкой корней. Тренировочный блок: 10 заданий.",
+  "topics": [
+    "Показательные уравнения",
+    "Свойства степеней и дробные показатели",
+    "Общее основание и общий показатель",
+    "Вынесение общего множителя и замена переменной",
+    "Уравнения с квадратным корнем и отбор корней"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t6_exponential",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Показательные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Действия со степенями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_integer_power",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Степень с целым показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_nth_root",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Корень степени n",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_rational_power",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Степень с рациональным показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Линейные и квадратные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_irrational",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Иррациональные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_exp",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Показательные уравнения с развёрнутым решением",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_selection",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Отбор корней по ограничениям",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_equivalence",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Равносильность преобразований",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "19.12.26.html",
+    "pdf": "../pdf_docs/19.12.26.pdf",
+    "tex": "../tex_docs/19.12.26.tex"
+  }
+},
+{
   "date": "2026-12-17",
   "ktpRefs": [],
   "href": "17.12.26.html",
