@@ -79,5 +79,39 @@ test('preview in the local teacher navigator on desktop and a narrow screen',
     }
     await js("document.querySelector('#ls-reset').click()");
     assert.ok(await js("return document.querySelector('#ls-run').disabled && !document.querySelector('#ls-title').value"));
+    // Exercise browser consent and the job display without connecting to GitHub.
+    let sent=0;
+    const fake=await startTeacher(undefined,{
+      snapshot:()=>null,
+      preview:async ({form})=>({id:'a'.repeat(64),canPublish:true,warnings:[],files:[],
+        date:form.lessonDate,title:form.title,latest:form.lessonDate}),
+      publish:(key,consent)=>{
+        assert.equal(key,'a'.repeat(64));
+        assert.equal(consent,true);
+        sent++;
+        return {state:'merged',message:'Готово',date:'2099-12-20',merge:'1'.repeat(40),
+          delivery:'skipped',haos:'success',number:1,pr:'https://github.com/ArtemLevin/students-26-27/pull/1'};
+      }
+    });
+    t.after(()=>fake.close());
+    await send(id+'/url',{url:fake.url});
+    await js("document.querySelector('.section-head .ls-open').click()");
+    await wait("!document.querySelector('#ls-fields').disabled");
+    await js(`
+      const data=new DataTransfer();
+      data.items.add(new File(['sample'],'lesson.tex'));
+      const contents=Uint8Array.from(atob('${page().toString('base64')}'),x=>x.charCodeAt(0));
+      data.items.add(new File([contents],'lesson.pdf',{type:'application/pdf'}));
+      document.querySelector('#ls-drop').dispatchEvent(new DragEvent('drop',{bubbles:true,dataTransfer:data}));
+    `);
+    await wait("!document.querySelector('#ls-fields').disabled");
+    await js("document.querySelector('#ls-title').value='Урок';document.querySelector('#ls-allow').click();document.querySelector('#ls-run').click()");
+    await wait("!!document.querySelector('#ls-summary .ls-primary')");
+    assert.ok(await js("return document.querySelector('#ls-summary .ls-primary').disabled"));
+    assert.equal(sent,0);
+    await js("document.querySelector('#ls-summary input').click();document.querySelector('#ls-summary .ls-primary').click()");
+    await wait("document.querySelector('#ls-job').textContent.includes('В main')");
+    assert.equal(sent,1);
+    assert.match(await js("return document.querySelector('#ls-job').textContent"),/пропущено/);
   } finally {await send(id,undefined,'DELETE');}
 });
