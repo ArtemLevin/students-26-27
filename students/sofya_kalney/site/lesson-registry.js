@@ -3,6 +3,76 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-20",
+  "ktpRefs": [],
+  "href": "20.12.26.html",
+  "title": "Задачи повышенной сложности ОГЭ: уравнения, текстовые задачи и графики с модулем",
+  "navTitle": "Задачи повышенной сложности ОГЭ: уравнения, текстовые задачи и графики с модулем",
+  "navSubtitle": "Пособие от 20 декабря 2026 года: разбор замены переменной, таблиц для текстовых задач и построения графиков с модулем; тренировочный блок из 10 задач.",
+  "summary": "Пособие от 20 декабря 2026 года: разбор замены переменной, таблиц для текстовых задач и построения графиков с модулем; тренировочный блок из 10 задач.",
+  "topics": [
+    "Уравнения высоких степеней: замена переменной",
+    "Текстовые задачи на движение, работу и смеси",
+    "Графики функций с модулем и пересечения с прямой"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_9_2_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Замена переменной в уравнениях высоких степеней",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_2_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Таблица для задачи на движение по прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_4_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Таблица для задачи на совместную работу",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_1_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Таблица для задачи на смеси и сплавы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_11_4_1",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Характерные точки графиков с модулем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_11_4_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Построение графиков функций с модулем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_1_5",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Пересечения графика с прямой y = m",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "20.12.26.html",
+    "pdf": "../pdf_docs/20.12.26.pdf",
+    "tex": "../tex_docs/20.12.26.tex"
+  }
+},
+{
   "date": "2026-12-18",
   "ktpRefs": [],
   "href": "18.12.26.html",
