@@ -3,6 +3,114 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-19",
+  "ktpRefs": [],
+  "href": "19.12.26.html",
+  "title": "Механическая энергия",
+  "navTitle": "Механическая энергия",
+  "navSubtitle": "Кинетическая и потенциальная энергия, энергия упругой деформации, сравнение состояний, связь энергии с импульсом и превращения энергии. 13 разобранных примеров и 10 тренировочных задач.",
+  "summary": "Кинетическая и потенциальная энергия, энергия упругой деформации, сравнение состояний, связь энергии с импульсом и превращения энергии. 13 разобранных примеров и 10 тренировочных задач.",
+  "topics": [
+    "механическая энергия",
+    "кинетическая энергия",
+    "потенциальная энергия в поле тяжести",
+    "потенциальная энергия упругой деформации",
+    "связь энергии и импульса",
+    "превращения и сохранение механической энергии"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "measure_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Физические величины и единицы СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Перевод единиц в СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_19",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Механическая энергия",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_20",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Кинетическая энергия E_k = mv²/2",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_21",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Потенциальная энергия тела в поле тяжести E_p = mgh",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_22",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Потенциальная энергия упругой деформации",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_23",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Закон сохранения механической энергии",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_24",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Превращения механической энергии",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_29",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Импульс тела p = mv",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_18",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Закон Гука F = kΔl",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_28",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Ускорение свободного падения и выбор знаков",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_26",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Свободное падение тела",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "19.12.26.html",
+    "pdf": "../pdf_docs/19.12.26.pdf",
+    "tex": "../tex_docs/19.12.26.tex"
+  }
+},
+{
   "date": "2026-12-16",
   "ktpRefs": [],
   "href": "16.12.26.html",
