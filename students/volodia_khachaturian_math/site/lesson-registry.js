@@ -1,5 +1,69 @@
 export const LESSONS=[
 {
+  "date": "2026-12-21",
+  "ktpRefs": [],
+  "href": "21.12.26.html",
+  "title": "Метод интервалов. Дробно-рациональные неравенства",
+  "navTitle": "Метод интервалов. Дробно-рациональные неравенства",
+  "navSubtitle": "Метод интервалов. Дробно-рациональные неравенства",
+  "summary": "Метод интервалов. Дробно-рациональные неравенства",
+  "topics": [
+    "Метод интервалов. Дробно-рациональные неравенства"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_20_2_1",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_2_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_2_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_20_2_4",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_2_5",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_2_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_2_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_1_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "21.12.26.html",
+    "pdf": "../pdf_docs/21.12.26.pdf",
+    "tex": "../tex_docs/21.12.26.tex"
+  }
+},
+{
   "date": "2026-12-14",
   "ktpRefs": [],
   "href": "14.12.26.html",
