@@ -76,7 +76,7 @@ export function updateRoster(root,html,{action,id,name,key,grade,sections}){
   const contract=JSON.parse(renderStudentContract(config));
   contract.competencies.mastery='site/data/mastery-state.json';
   const base={version:1,studentId:id},updated=new Date().toISOString().slice(0,10);
-  const plan={...base,programVersion:key+'-v1'};
+  const plan={...base,programVersion:template.version};
   const lessons=groups.map(({name,items},i)=>({
     id:'ktp-'+String(i+1).padStart(3,'0'),order:i+1,plannedDate:null,stageId:'course',stage:program,
     block:name,topic:name,content:items.slice(0,5).map(x=>x.title).join('. '),

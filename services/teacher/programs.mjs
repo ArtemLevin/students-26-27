@@ -1,4 +1,5 @@
 // Extract only public skill labels and stable IDs. Never inherit assessment or lesson data.
+import {units} from './catalogs/extensions.mjs';
 import {readFileSync} from 'node:fs';
 
 const subjects={math:'Математика',physics:'Физика',chemistry:'Химия'};
@@ -126,4 +127,40 @@ add('chemistry','oge',[],{...inorganic,...elements,
  'Эксперимент ОГЭ':'Выбирать реактивы для распознавания|Соотносить наблюдение и уравнение|Проверять правила безопасности|Формулировать вывод по результатам опыта'});
 add('chemistry','ege',[],{...inorganic,...elements,...organic,...general,
  'Развёрнутый ответ ЕГЭ':'Выбирать реагенты для заданной ОВР|Обосновывать направление ионного обмена|Устанавливать неизвестные вещества в схеме|Проверять материальный баланс многостадийной задачи|Доказывать единственность структурной формулы'});
+// Preserve published IDs. These labels distinguish actions formerly shown with the same name.
+const labels=new Map(Object.entries({
+  rational_equations_07:'Сводить рациональное уравнение к квадратному',
+  exponential_eq_06:'Сводить показательное уравнение к квадратному заменой переменной',
+  logarithmic_eq_05:'Сводить логарифмическое уравнение к квадратному заменой переменной',
+  exponential_eq_10:'Сравнивать показатели при общем основании больше единицы',
+  exponential_eq_11:'Учитывать убывание показательной функции при основании между нулём и единицей',
+  logarithmic_eq_10:'Сравнивать аргументы логарифмов при общем основании больше единицы с учётом ОДЗ',
+  logarithmic_eq_11:'Учитывать убывание логарифма при основании между нулём и единицей',
+  ineq_04:'Отмечать нули и точки разрыва на числовой оси',
+  deriv_14:'Находить критические точки функции в области определения',
+  expr_20:'Упрощать выражения с помощью формул приведения',
+  expr_21:'Преобразовывать выражения с помощью формул двойного угла',
+  trig_07:'Определять знак и название функции в формулах приведения',
+  trig_11:'Воспроизводить формулы двойного угла',
+  chemistry_8_v1_5_5:'Вычислять массовую долю растворённого вещества',
+  chemistry_oge_v1_5_5:'Вычислять массовую долю растворённого вещества',
+  chemistry_ege_v1_5_5:'Вычислять массовую долю растворённого вещества'
+}));
+for(const p of programs){
+  for(const g of p.groups){
+    if(g.id==='physics_9_g6')g.name=g.short='Применение законов Ньютона';
+    if(g.id==='physics_9_g18')g.name=g.short='Электромагнитные волны и связь';
+    if(g.id==='physics_8_g5'){
+      g.optional=true;
+      g.name=g.short='Свет · опережающее изучение, 9 класс';
+    }
+    for(const item of g.items)item.title=labels.get(item.id)??item.title;
+  }
+  for(const unit of units.filter(u=>u.courses.includes(p.key))){
+    const id=p.key+'_'+unit.code;
+    const items=unit.items.map(item=>({id:p.key+'_'+item.id,title:item.title}));
+    p.groups.push({id,name:unit.name,short:unit.name,code:String(p.groups.length+1).padStart(2,'0'),items});
+  }
+  p.version=p.key+'-v2';
+}
 export {programs};

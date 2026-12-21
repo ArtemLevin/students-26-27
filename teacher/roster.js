@@ -37,23 +37,45 @@
   function count(){
     const total=boxes().reduce((n,b)=>n+(b.checked?Number(b.dataset.size):0),0);
     by('count').textContent='Навыков на карте · '+total;
-    by('all').textContent=total?'Снять все':'Выбрать все';
+    by('all').textContent=total?'Снять все разделы':'Выбрать все разделы';
     form.querySelector('[type=submit]').disabled=!total;
   }
   by('all').onclick=()=>{
     const check=!boxes().some(b=>b.checked);
     boxes().forEach(b=>b.checked=check);count();
   };
+  const normalize=s=>s.toLowerCase().replaceAll('ё','е').trim();
+  function filter(){
+    const query=normalize(by('search').value);
+    let matches=0;
+    for(const row of groups.children){
+      const detail=row.querySelector('details');
+      const whole=normalize(detail.querySelector('summary').textContent).includes(query);
+      let found=false;
+      for(const li of detail.querySelectorAll('li')){
+        li.hidden=!whole&&!normalize(li.textContent).includes(query);
+        if(!li.hidden)found=true;
+      }
+      row.hidden=!found;
+      detail.open=!!query&&found;
+      if(found)matches++;
+    }
+    by('matches').textContent=query?'Разделов найдено — '+matches+'. Галочка включает раздел целиком.':'';
+  }
+  by('search').oninput=filter;
+  by('search').onkeydown=event=>{if(event.key==='Enter')event.preventDefault();};
   function render(){
+    by('search').value='';
+    by('matches').textContent='';
     groups.replaceChildren();
     const p=programs.find(p=>p.key===fields.program.value);
     for(const g of p.groups){
       const row=make('div',''),box=document.createElement('input'),detail=make('details','');
-      box.type='checkbox';box.checked=true;box.value=g.id;box.dataset.size=g.items.length;
+      box.type='checkbox';box.checked=!g.optional;box.value=g.id;box.dataset.size=g.items.length;
       box.setAttribute('aria-label',g.name);box.onchange=count;
       const list=make('ul','');
       for(const item of g.items)list.append(make('li',item.title));
-      detail.append(make('summary',g.name+' · '+g.items.length),list);
+      detail.append(make('summary',g.name+' · '+g.items.length+(g.optional?' · по выбору':'')),list);
       row.append(box,detail);groups.append(row);
     }
     count();

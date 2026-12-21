@@ -113,3 +113,39 @@ test('A published student receives a second lesson without bootstrapping again',
   assert.ok(next.files.every(f=>f.path.startsWith('students/'+student+'/')));
   assert.equal(next.summary.latest,input.form.lessonDate);
 });
+
+import {createHash} from 'node:crypto';
+import {units} from './catalogs/extensions.mjs';
+
+test('Preserve every legacy section and skill ID from the 3403-entry v1 catalog',()=>{
+  const legacy=programs.map(p=>[p.key,p.groups.filter(g=>/^g\d+$/.test(g.id.slice(p.key.length+1)))
+    .map(g=>[g.id,...g.items.map(i=>i.id)])]);
+  assert.equal(legacy.flatMap(([,groups])=>groups.flatMap(([, ...ids])=>ids)).length,3403);
+  assert.equal(createHash('sha256').update(JSON.stringify(legacy)).digest('hex'),
+    '06d621758718bc6b741cc0e097c2d592dd5eb463204178b0550a217ca6b3a9b1');
+});
+
+test('Section and skill titles are distinct within each program and all units have destinations',()=>{
+  const normalize=s=>s.trim().toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ');
+  for(const unit of units)for(const key of unit.courses)
+    assert.ok(programs.some(p=>p.key===key&&p.groups.some(g=>g.id===key+'_'+unit.code)),key);
+  for(const p of programs){
+    const items=p.groups.flatMap(g=>g.items);
+    for(const list of [p.groups.map(g=>g.id),p.groups.map(g=>normalize(g.name)),items.map(i=>i.id),items.map(i=>normalize(i.title))]){
+      assert.equal(new Set(list).size,list.length,p.key);
+      assert.ok(list.every(Boolean));
+    }
+    assert.ok(p.groups.every(g=>g.items.length>0));
+  }
+});
+
+test('Grade 8 physics keeps optional optics separate from core induction and from the saved plan',t=>{
+  const root=fixture(t),p=programs.find(p=>p.key==='physics_8'),data=add(p);
+  data.sections=p.groups.filter(g=>!g.optional).map(g=>g.id);
+  updateRoster(root,html,data);
+  const {catalog,plan}=context(privateRoot(root),data.id);
+  assert.equal(plan.programVersion,'physics_8-v2');
+  assert.ok(catalog.ids.has('physics_8_induction_lenz'));
+  assert.ok(!catalog.ids.has('physics_8_v1_5_1'));
+  assert.deepEqual(new Set(plan.lessons.flatMap(l=>l.targetCompetencies)),catalog.ids);
+});
