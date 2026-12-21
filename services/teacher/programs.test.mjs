@@ -1,0 +1,115 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {programs} from './programs.mjs';
+import {updateRoster,roster,directory,cabinetRoot,privateRoot} from './roster.mjs';
+import {stageLesson,context} from './lesson-stage.mjs';
+import {page} from './test-pdf.mjs';
+import {startTeacher} from './server.mjs';
+
+const html=fs.readFileSync('teacher/index.html','utf8');
+function fixture(t){
+  const root=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'teacher-test-')));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
+  git('init','-q');
+  for(const name of ['pipeline/migration/baseline.json','design-system/STUDENT_ROSTER.md']){
+    fs.mkdirSync(path.join(root,path.dirname(name)),{recursive:true});
+    fs.copyFileSync(name,path.join(root,name));
+  }
+  git('add','.');
+  git('-c','user.name=Teacher','-c','user.email=test@example.invalid','commit','--allow-empty','-qm','Fixture');
+  return root;
+}
+const add=p=>({action:'add',id:'test_'+p.key,name:'Тест Пример',key:p.key,grade:p.grade||11,sections:p.groups.map(g=>g.id)});
+test('All grade and exam templates support an isolated first lesson and both maps',t=>{
+  const root=fixture(t);
+  assert.equal(new Set(programs.map(p=>p.key)).size,28);
+  for(const subject of ['math','chemistry','physics']){
+    for(const track of [5,6,7,8,9,10,11,'oge',...subject==='math'?['base','profile']:['ege']])
+      assert.ok(programs.some(p=>p.key===subject+'_'+track));
+  }
+  for(const p of programs){
+    const data=add(p),student=data.id;
+    updateRoster(root,html,data);
+    const ctx=context(cabinetRoot(root,student),student);
+    assert.equal(ctx.subject,p.subject);
+    assert.equal(ctx.catalog.ids.size,p.groups.flatMap(g=>g.items).length);
+    const input={student,repository:root,pdf:page(),tex:Buffer.from('\\begin{document}test\\end{document}'),
+      form:{lessonDate:'2026-12-21',title:'Тест',skills:[{competencyId:[...ctx.catalog.ids][0],relation:'practiced',basis:'Задание 1'}]},
+      confirmation:{confirmed:true,practice:'none'}};
+    const {summary,files}=stageLesson(input);
+    assert.ok(summary.newCabinet);
+    assert.match(summary.maps,/1 covered, 0 rated/);
+    assert.ok(files.every(f=>f.path.startsWith('students/'+student+'/')||['pipeline/migration/baseline.json','design-system/STUDENT_ROSTER.md'].includes(f.path)));
+    assert.equal(new Set(files.map(f=>f.path)).size,files.length);
+    assert.equal(fs.existsSync(path.join(root,'students')),false);
+  }
+  const schema='design-system/fingerprint.schema.json';
+  fs.mkdirSync(path.join(privateRoot(root),'design-system'));
+  fs.copyFileSync(schema,path.join(privateRoot(root),schema));
+  execFileSync(process.execPath,[path.resolve('design-system/test-contract.mjs')],{cwd:privateRoot(root)});
+});
+test('Reject unsafe or conflicting drafts, preserve only requested sections, restore multi-subject cards',t=>{
+  const root=fixture(t),data=add(programs[0]);
+  for(const invalid of [{id:'../test'},{id:'con'},{name:'<script>'},{sections:[]},{id:'anna_bannova'},{grade:10},{key:'missing'}])
+    assert.throws(()=>updateRoster(root,html,{...data,...invalid}));
+  updateRoster(root,html,{...data,sections:data.sections.slice(0,1)});
+  assert.throws(()=>updateRoster(root,html,data));
+  assert.equal(context(privateRoot(root),data.id).catalog.data.groups.length,1);
+  const id='volodia_khachaturian';
+  updateRoster(root,html,{action:'archive',id});
+  assert.ok(!directory(root,html).includes(id));
+  assert.equal(roster(root,html).archive.length,1);
+  updateRoster(root,html,{action:'restore',id});
+  assert.ok(directory(root,html).includes(id+'_math/site/index.html'));
+});
+test('Authenticated HTTP directory persists creation, archive and recovery',async t=>{
+  const root=fixture(t),service=await startTeacher(root);
+  t.after(()=>service.close());
+  const first=await fetch(service.url,{redirect:'manual'});
+  const cookie=first.headers.get('set-cookie').split(';')[0],origin=new URL(service.url).origin;
+  const get=path=>fetch(origin+'/teacher/'+path,{headers:{cookie}});
+  const token=(await (await get('')).text()).match(/name="atlas-session" content="(\w+)"/)[1];
+  const post=(body,csrf=token)=>fetch(origin+'/teacher/api/roster',{method:'POST',
+    headers:{cookie,origin,'Content-Type':'application/json','X-Atlas-Session':csrf},body:JSON.stringify(body)});
+  const data={...add(programs.at(-1)),confirmed:true};
+  assert.equal((await post(data,'invalid')).status,403);
+  assert.equal((await post({...data,confirmed:false})).status,400);
+  assert.equal((await post(data)).status,200);
+  assert.equal((await post(data)).status,409);
+  const content=await (await get('')).text();
+  const link=content.match(/href="([^"]+\/students\/test_chemistry_ege\/site\/index.html)"/)[1];
+  assert.equal((await fetch(link)).status,200);
+  assert.equal((await (await get('api/catalog?student='+data.id)).json()).subject,'chemistry');
+  assert.equal((await post({...data,action:'archive'})).status,200);
+  assert.ok(!(await (await get('')).text()).includes(data.id));
+  assert.equal((await post({...data,action:'restore'})).status,200);
+  assert.ok((await (await get('')).text()).includes(data.id));
+});
+
+test('A published student receives a second lesson without bootstrapping again',t=>{
+  const root=fixture(t),data=add(programs.at(-1)),student=data.id;
+  updateRoster(root,html,data);
+  const input={student,repository:root,pdf:page(),tex:Buffer.from('\\begin{document}test\\end{document}'),
+    form:{lessonDate:'2026-12-20',title:'Тест',skills:[{competencyId:programs.at(-1).groups[0].items[0].id,
+      relation:'practiced',basis:'Задание 1'}]},confirmation:{confirmed:true}};
+  const first=stageLesson(input);
+  assert.equal(stageLesson({...input,expectedId:first.summary.id}).summary.id,first.summary.id);
+  for(const file of first.files){
+    const target=path.join(root,file.path);
+    fs.mkdirSync(path.dirname(target),{recursive:true});
+    fs.writeFileSync(target,file.content);
+  }
+  execFileSync('git',['add','.'],{cwd:root});
+  execFileSync('git',['-c','user.name=Teacher','-c','user.email=test@example.invalid','commit','-qm','Initial lesson'],{cwd:root});
+  assert.ok(stageLesson(input).summary.repeated);
+  input.form.lessonDate='2026-12-21';
+  const next=stageLesson(input);
+  assert.ok(!next.summary.newCabinet);
+  assert.ok(next.files.every(f=>f.path.startsWith('students/'+student+'/')));
+  assert.equal(next.summary.latest,input.form.lessonDate);
+});

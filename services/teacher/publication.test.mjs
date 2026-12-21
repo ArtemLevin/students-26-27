@@ -46,7 +46,8 @@ function remote() {
     }
     const job=route.match(/^actions\/runs\/(\d)\/jobs\?/);
     if (job) {
-      const jobs=rules[+job[1]-1].slice(1).map(name=>({name,head_sha:head,conclusion:data.skipped?'skipped':'success'}));
+      const names=data.bootstrap&&job[1]==='1'?['student platform v2 contract','LEVIN / ATLAS contract','merge gate']:rules[+job[1]-1].slice(1);
+      const jobs=names.map(name=>({name,head_sha:head,conclusion:data.skipped?'skipped':'success'}));
       return {jobs,total_count:jobs.length};
     }
     if (route==='pulls/77/merge') {
@@ -172,4 +173,12 @@ test('transport only calls the fixed repository, refuses redirects and masks rem
     return new Response('private response',{status:403});
   });
   await assert.rejects(api('git/ref/heads/main'),e=>e.message.includes('403')&&!e.message.includes('private'));
+});
+
+test('First publication needs full platform and design checks before merge',async()=>{
+  const {api,data}=remote();
+  await assert.rejects(checkAndMerge(api,{...job,newCabinet:true}));
+  assert.equal(data.merged,false);
+  data.bootstrap=true;
+  assert.equal(await checkAndMerge(api,{...job,newCabinet:true}),merge);
 });

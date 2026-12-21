@@ -277,6 +277,7 @@
     const date=s=>s.split('-').reverse().join('.');
     box.replaceChildren(node('h4',result.repeated?(review?'Это ревью уже опубликовано':'Занятие уже есть'):'Проверка пройдена'),
       node('strong',names.get(result.studentId)+' · '+date(result.date)+' · '+result.title));
+    if(result.newCabinet)list.append(node('li','Вместе с первым уроком будут опубликованы имя ученика, программа и новый кабинет.'));
     if(review)list.append(node('li','Попытка '+result.attempt+' · Заданий в чек-листе — '+result.tasks),
       node('li','Ссылка на PDF появится рядом с пособием. Дата урока и карта останутся прежними.'));
     else list.append(node('li','Последнее занятие в кабинете — '+date(result.latest)),
@@ -390,7 +391,7 @@
       if(id)ids.add(id);
     }
     for(const id of ids){
-      const subject=['filipp_luzianin','kiril_zinoviev_physics','volodia_khachaturian','sofya_luzianina'].includes(id)?'Физика':'Математика';
+      const subject=tile.dataset.managedSubject||(['filipp_luzianin','kiril_zinoviev_physics','volodia_khachaturian','sofya_luzianina'].includes(id)?'Физика':'Математика');
       const label=tile.dataset.name+' · '+subject;
       names.set(id,label);
       chooser.add(new Option(label,id));
@@ -404,7 +405,8 @@
       tile.append(actions);
     }
   }
-  const shortcut=button('+ Добавить занятие',()=>open(student||'filipp_luzianin'));
+  const shortcut=button('+ Добавить занятие',()=>open(names.has(student)?student:names.has('filipp_luzianin')?'filipp_luzianin':chooser.value));
+  shortcut.disabled=!names.size;
   shortcut.className='ls-open';
   document.querySelector('.section-head p').replaceWith(shortcut);
 })();
