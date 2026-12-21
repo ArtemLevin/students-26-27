@@ -277,6 +277,7 @@
     const date=s=>s.split('-').reverse().join('.');
     box.replaceChildren(node('h4',result.repeated?(review?'Это ревью уже опубликовано':'Занятие уже есть'):'Проверка пройдена'),
       node('strong',names.get(result.studentId)+' · '+date(result.date)+' · '+result.title));
+    if(result.programChanged)list.append(node('li','Вместе с занятием будут опубликованы изменения программы и персональные навыки.'));
     if(result.newCabinet)list.append(node('li','Вместе с первым уроком будут опубликованы имя ученика, программа и новый кабинет.'));
     if(review)list.append(node('li','Попытка '+result.attempt+' · Заданий в чек-листе — '+result.tasks),
       node('li','Ссылка на PDF появится рядом с пособием. Дата урока и карта останутся прежними.'));
@@ -391,7 +392,7 @@
       if(id)ids.add(id);
     }
     for(const id of ids){
-      const subject=tile.dataset.managedSubject||(['filipp_luzianin','kiril_zinoviev_physics','volodia_khachaturian','sofya_luzianina'].includes(id)?'Физика':'Математика');
+      const subject=tile.querySelector('a[href$="/students/'+id+'/site/index.html"]')?.dataset.subject||tile.dataset.managedSubject||(['filipp_luzianin','kiril_zinoviev_physics','volodia_khachaturian','sofya_luzianina'].includes(id)?'Физика':'Математика');
       const label=tile.dataset.name+' · '+subject;
       names.set(id,label);
       chooser.add(new Option(label,id));
@@ -400,6 +401,8 @@
       const reviewButton=button(ids.size>1?'+ Ревью · '+subject:'+ Добавить ревью',()=>open(id,true));
       reviewButton.className='ls-open ls-review';
       const actions=node('div','');
+      actions.dataset.cabinet=id;
+      actions.dataset.subject=subject;
       actions.className='ls-actions';
       actions.append(add,reviewButton);
       tile.append(actions);

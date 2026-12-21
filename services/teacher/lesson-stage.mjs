@@ -1,5 +1,6 @@
+import {applyDraft} from './curriculum.mjs';
 import {updateMigrationBaseline,updateRoster as updateDesignRoster} from '../../scripts/create-student.mjs';
-import {profile,seed,cabinetRoot} from './roster.mjs';
+import {profile,seed,cabinetRoot,privateRoot,renderHome} from './roster.mjs';
 // Build and verify an unpublished file set from one local Git revision.
 // Neither the caller's index nor its working directory participates in writes.
 import {reviewPlan} from './review.mjs';
@@ -126,10 +127,17 @@ export function stageLesson({repository,baseRef='HEAD',kind='lesson',student,tex
       fs.mkdirSync(path.join(root,dir,'site/data/lessons'),{recursive:true});
     }else{
       checkout(repo,root,baseSha,dir);
-      if(!cabinets.has(student)){
-        const pinned=profile(root,student),local=profile(cabinetRoot(repo,student),student);
-        if(!pinned||JSON.stringify(pinned)!==JSON.stringify(local))throw Error('Код кабинета занят другой программой. Обновите копию.');
-      }
+    }
+    const changed=kind==='lesson'?applyDraft(privateRoot(repo),root,student):[];
+    if(!newCabinet&&!changed.length&&kind==='lesson'){
+      const pinned=profile(root,student),local=profile(cabinetRoot(repo,student),student);
+      if(JSON.stringify(pinned)!==JSON.stringify(local))
+        throw Error('Программа в GitHub отличается от локальной. Обновите рабочую копию.');
+    }
+    if(!newCabinet&&kind==='review'&&!cabinets.has(student)){
+      const pinned=profile(root,student),local=profile(cabinetRoot(repo,student),student);
+      if(!pinned||!local||pinned.name!==local.name||pinned.subject!==local.subject||pinned.owner!==local.owner)
+        throw Error('Код кабинета занят другой программой. Обновите копию.');
     }
     const ctx=context(root,studentId);
     if(kind==='review'){
@@ -151,6 +159,7 @@ export function stageLesson({repository,baseRef='HEAD',kind='lesson',student,tex
     const read = p=>fs.readFileSync(file(p));
     const before = new Map([registry,index,site+"dashboard.js"].filter(exists).map(p=>[p,read(p).toString()]));
     const repeated = exists(page) || exists(meta);
+    if(repeated&&changed.length)throw Error('Сохраните новую программу вместе с новым уроком.');
     if (repeated && !(exists(page) && exists(meta))) throw Error('Неполная запись занятия');
     if(ctx.practice && input.intent.outcomes.length){
       const practiceDisposition=confirmation?.practice;
@@ -196,8 +205,14 @@ export function stageLesson({repository,baseRef='HEAD',kind='lesson',student,tex
     if(newCabinet){
       // These two inventories are versioned with the first lesson, from the pinned base only.
       const baseline='pipeline/migration/baseline.json',roster='design-system/STUDENT_ROSTER.md';
-      const original=p=>git(repo,'show',baseSha+':'+p)+'\n';
       const spec={slug:student,name:profile(root,student).name,fingerprint:loadJson(file(site+'design.json'))};
+      if(changed.length){
+        // Do not publish discarded draft skills or an obsolete course description.
+        initial=initial.filter(p=>p!==site+'competency-map-data.js');
+        const {grade,program}=profile(root,student);
+        fs.writeFileSync(file(index),renderHome({...spec,grade:grade+' класс',program,teacher:'Лёвин А. А.'},ctx.catalog.data.groups));
+      }
+      const original=p=>git(repo,'show',baseSha+':'+p)+'\n';
       for(const [p,content] of [[baseline,updateMigrationBaseline(original(baseline))],
           [roster,updateDesignRoster(original(roster),spec)]]){
         fs.mkdirSync(path.dirname(file(p)),{recursive:true});
@@ -206,9 +221,10 @@ export function stageLesson({repository,baseRef='HEAD',kind='lesson',student,tex
       }
       paths.push(...initial.filter(p=>!paths.includes(p)));
     }
+    paths.push(...changed.filter(p=>!paths.includes(p)));
     const files = paths.map(p=>({path:p,content:read(p)}));
     const summary = {baseSha,studentId,date,title:input.pdfTitle,latest:rows[0].date,
-      repeated,newCabinet,maps,warnings:plan.warnings,changes:plan.changes,
+      repeated,newCabinet,programChanged:changed.length>0,maps,warnings:plan.warnings,changes:plan.changes,
       inputs:{pdf:sha(pdf),tex:sha(tex)},files:files.map(f=>({path:f.path,sha256:sha(f.content)}))};
     const id = sha(JSON.stringify([summary,input.intent]));
     if (revision() !== baseSha || (expectedId !== undefined && expectedId !== id)) {

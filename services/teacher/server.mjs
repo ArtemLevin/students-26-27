@@ -1,4 +1,5 @@
-import {roster,updateRoster,directory,cabinetRoot} from './roster.mjs';
+import {snapshot,choices} from './curriculum.mjs';
+import {roster,updateRoster,directory,cabinetRoot,baseRoot} from './roster.mjs';
 import {programs} from './programs.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -51,7 +52,9 @@ function studentReader(root,prefix) {
     const type = types.get(path.extname(relative).slice(1).toLowerCase());
     if (!type || /[\\:\0]/.test(relative) || relative.split('/').some(s=>s.startsWith('.')) ||
         !/^(?:design-system\/[a-z-]+\.css$|shared\/(?:student-dashboard|practice)\/|students\/[a-z0-9_]+\/(?:chemistry\/)?(?:(?:site|pdf_docs|tex_docs|review_docs|images)\/|student-contract\.json$))/.test(relative)) return reject(res,404);
-    const base=relative.startsWith('students/')?cabinetRoot(root,relative.split('/')[1]):root;
+    const id=relative.split('/')[1];
+    let base=relative.startsWith('students/')?cabinetRoot(root,id):root;
+    if(base!==root&&!fs.existsSync(path.join(base,relative)))base=baseRoot(root,id);
     const file = path.join(base,relative);
     if (!fs.existsSync(file) || !fs.statSync(file).isFile() ||
         path.relative(base,fs.realpathSync(file)).split(path.sep).join('/')!==relative) return reject(res,404);
@@ -108,6 +111,16 @@ export async function startTeacher(repository=home,publication=null) {
       if (/^\/teacher\/(app\.js|roster\.js|style\.css|lesson\.(js|css))$/.test(req.url)) {
         return respond(res,200,asset(req.url.slice(9)),types.get(path.extname(req.url).slice(1)));
       }
+      if(req.url.startsWith('/teacher/api/roster?')){
+        const id=new URL(req.url,origin).searchParams.get('student');
+        if(!available(id,root))return reject(res,422,'Кабинет не найден.');
+        const visible=cabinetRoot(root,id);
+        const {contract,groups,revision,subject,profile}=snapshot(visible,id);
+        const pending=visible!==baseRoot(root,id)?profile?.version:null;
+        return respond(res,200,{programs:choices({subject,groups}),current:{id,subject,revision,pending,program:contract.program,
+          name:contract.studentName,grade:profile?.grade??Number(contract.program.match(/(\d+) класс/)?.[1]||(/ОГЭ/.test(contract.program)?9:11)),
+          groups:groups.map(g=>({id:g.id,name:g.name,history:g.history,items:g.items.map(({id,title})=>({id,title}))}))}});
+      }
       if(req.url==='/teacher/api/roster'){
         const {archive}=roster(root,asset('index.html'));
         return respond(res,200,{programs,archive});
@@ -117,7 +130,7 @@ export async function startTeacher(repository=home,publication=null) {
         const studentId=new URL(req.url,origin).searchParams.get('student')??'filipp_luzianin';
         if(!available(studentId,root))return reject(res,422,'Неизвестный кабинет');
         const {catalog,practice,subject}=context(cabinetRoot(root,studentId),studentId);
-        const skills=catalog.data.groups.flatMap(g=>g.items.map(({id,title})=>({id,title,group:g.name})));
+        const skills=catalog.data.groups.filter(g=>!g.history).flatMap(g=>g.items.map(({id,title})=>({id,title,group:g.name})));
         let lessons;
         if(new URL(req.url,origin).searchParams.get('kind')==='review'){
           try{lessons=await publication?.reviewLessonsFor?.(studentId);}catch{}
@@ -129,7 +142,7 @@ export async function startTeacher(repository=home,publication=null) {
     }
     if (req.method!=='POST'||req.headers.origin!==origin||req.headers['x-atlas-session']!==csrf) return reject(res,403);
     if(req.url==='/teacher/api/roster'){
-      if(req.headers['content-type']!=='application/json'||!(Number(req.headers['content-length'])<=8192))return reject(res,400);
+      if(req.headers['content-type']!=='application/json'||!(Number(req.headers['content-length'])<=131072))return reject(res,400);
       const chunks=[];
       for await(const part of req)chunks.push(part);
       const body=JSON.parse(Buffer.concat(chunks).toString());

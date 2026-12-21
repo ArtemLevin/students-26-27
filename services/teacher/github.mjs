@@ -111,7 +111,7 @@ export async function checkAndMerge(api,job) {
   if (runs.some(x=>x.status!=='completed')) return null;
   for (const [workflow,checks] of Object.entries(required)) {
     // Bootstrap adds the whole site, so CI runs the full matrix instead of the single-lesson job.
-    const names=job.newCabinet&&workflow==='student-dashboard-tests'
+    const names=(job.newCabinet||job.programChanged)&&workflow==='student-dashboard-tests'
       ?['student platform v2 contract','LEVIN / ATLAS contract','merge gate']:checks;
     const run=runs.find(x=>x.path==='.github/workflows/'+workflow+'.yml');
     if (!run) return null;

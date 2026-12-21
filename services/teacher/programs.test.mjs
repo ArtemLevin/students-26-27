@@ -85,6 +85,16 @@ test('Authenticated HTTP directory persists creation, archive and recovery',asyn
   const link=content.match(/href="([^"]+\/students\/test_chemistry_ege\/site\/index.html)"/)[1];
   assert.equal((await fetch(link)).status,200);
   assert.equal((await (await get('api/catalog?student='+data.id)).json()).subject,'chemistry');
+  const current=async()=> (await (await get('api/roster?student='+data.id)).json()).current;
+  const before=await current();
+  const edit={...data,action:'edit',revision:before.revision,skills:[before.groups[0].items[0].id],sections:[before.groups[0].id]};
+  assert.equal((await post(edit)).status,200);
+  const reopened=await current();
+  assert.ok(reopened.pending);
+  assert.equal(reopened.groups[0].items.length,1);
+  assert.equal((await post(edit)).status,409);
+  assert.equal((await post({...data,action:'discard',version:reopened.pending})).status,200);
+  assert.equal((await current()).revision,before.revision);
   assert.equal((await post({...data,action:'archive'})).status,200);
   assert.ok(!(await (await get('')).text()).includes(data.id));
   assert.equal((await post({...data,action:'restore'})).status,200);
@@ -148,4 +158,94 @@ test('Grade 8 physics keeps optional optics separate from core induction and fro
   assert.ok(catalog.ids.has('physics_8_induction_lenz'));
   assert.ok(!catalog.ids.has('physics_8_v1_5_1'));
   assert.deepEqual(new Set(plan.lessons.flatMap(l=>l.targetCompetencies)),catalog.ids);
+});
+
+import {snapshot,choices,selection} from './curriculum.mjs';
+
+test('Choose skills, add a personal goal, share a tile across subjects, archive and restore together',t=>{
+  const root=fixture(t),math=programs[0],data=add(math),id=data.id;
+  const first=math.groups[0].items[0].id;
+  const one={...data,sections:[math.groups[0].id],skills:[first],custom:['Объяснить рисунок']};
+  for(const invalid of [{skills:['invented']},{links:[{from:'unknown',to:first}]},
+      {custom:['<script>']},{custom:['Тест','тест']},{skills:[first,first]}]){
+    assert.throws(()=>updateRoster(root,html,{...one,...invalid}));
+  }
+  updateRoster(root,html,one);
+  const old=snapshot(privateRoot(root),id);
+  assert.equal(old.groups.flatMap(g=>g.items).length,2);
+  assert.ok(old.groups.at(-1).items[0].id.startsWith('personal_'));
+  const child={...add(programs.at(-1)),owner:id};
+  updateRoster(root,html,child);
+  assert.throws(()=>updateRoster(root,html,{...child,id:'repeat_subject'}));
+  const rendered=directory(root,html);
+  assert.equal((rendered.match(/<article class="tile"/g)||[]).length,24);
+  assert.match(rendered,/data-subject="Химия"/);
+  assert.ok(rendered.includes('/'+child.id+'/site/index.html'));
+  updateRoster(root,html,{action:'archive',id});
+  assert.ok(!directory(root,html).includes(child.id));
+  updateRoster(root,html,{action:'restore',id});
+  assert.ok(directory(root,html).includes(child.id));
+  const request={...add(programs[1]),action:'edit',id,revision:old.revision};
+  updateRoster(root,html,request);
+  assert.throws(()=>updateRoster(root,html,request),/изменилась/);
+  const changed=snapshot(cabinetRoot(root,id),id);
+  assert.equal(changed.profile.grade,6);
+  assert.equal(changed.groups.length,programs[1].groups.length);
+  const {files}=stageLesson({student:id,repository:root,pdf:page(),tex:Buffer.from('test'),
+    form:{lessonDate:'2026-12-21',title:'Тест',skills:[{competencyId:changed.groups[0].items[0].id,relation:'practiced',basis:'Задание 1'}]},
+    confirmation:{confirmed:true}});
+  assert.ok(!files.some(f=>f.content.toString().includes('Объяснить рисунок')));
+  updateRoster(root,html,{action:'discard',id,version:changed.profile.version});
+  assert.equal(snapshot(cabinetRoot(root,id),id).revision,old.revision);
+});
+
+test('Published course transition reuses evidence IDs, preserves original plan and guards against stale changes',t=>{
+  const root=fixture(t),math=programs[0],data=add(math),student=data.id;
+  updateRoster(root,html,data);
+  const first=math.groups[0].items[0].id;
+  const input={student,repository:root,pdf:page(),tex:Buffer.from('test'),
+    form:{lessonDate:'2026-12-20',title:'Тест',skills:[{competencyId:first,relation:'practiced',basis:'Задание 1'}]},
+    confirmation:{confirmed:true}};
+  const publish=({files})=>{
+    for(const file of files){
+      const target=path.join(root,file.path);
+      fs.mkdirSync(path.dirname(target),{recursive:true});
+      fs.writeFileSync(target,file.content);
+    }
+    execFileSync('git',['add','.'],{cwd:root});
+    execFileSync('git',['-c','user.name=Teacher','-c','user.email=test@example.invalid','commit','-qm','Lesson'],{cwd:root});
+  };
+  publish(stageLesson(input));
+  const old=snapshot(root,student),exam=programs.find(p=>p.key==='math_oge');
+  const g=exam.groups[0],to=g.items[0].id;
+  const change={action:'edit',id:student,revision:old.revision,key:exam.key,grade:9,
+    sections:[g.id],skills:[to,g.items[1].id],links:[{from:first,to}]};
+  updateRoster(root,html,change);
+  const now=snapshot(cabinetRoot(root,student),student);
+  assert.equal(now.groups[0].items[0].id,first);
+  assert.equal(now.groups[0].items[0].title,g.items[0].title);
+  assert.ok(now.groups.at(-1).history);
+  assert.deepEqual(now.plan.lessons.slice(0,old.plan.lessons.length),old.plan.lessons);
+  assert.equal(snapshot(root,student).revision,old.revision);
+  input.form.lessonDate='2026-12-21';
+  input.form.skills[0].competencyId=g.items[1].id;
+  const next=stageLesson(input);
+  assert.ok(next.summary.programChanged);
+  assert.match(next.summary.maps,/2 covered/);
+  assert.ok(!next.files.some(f=>f.path.includes('mastery')));
+  publish(next);
+  assert.equal(cabinetRoot(root,student),root);
+  assert.equal(snapshot(root,student).revision,now.revision);
+  input.form.lessonDate='2026-12-22';
+  assert.ok(!stageLesson(input).summary.programChanged);
+});
+
+test('Different meanings of energy_01 do not transfer mastery automatically',()=>{
+  const old={subject:'physics',groups:[{items:[{id:'energy_01',title:'Механическая энергия'}]}]};
+  const p=choices(old).find(p=>p.key==='physics_ege');
+  const g=p.groups.find(g=>g.items.some(i=>i.title==='Импульс тела и импульс силы'));
+  const target=g.items.find(i=>i.title==='Импульс тела и импульс силы');
+  assert.notEqual(target.id,'energy_01');
+  const result=selection({key:p.key,grade:11,sections:[g.id],skills:[target.id]},old);
+  assert.ok(!result.used.has('energy_01'));
 });

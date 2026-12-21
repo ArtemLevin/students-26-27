@@ -131,7 +131,7 @@ export function publisher(root,api,{sync=syncMain,stage=stageLesson,store=journa
       const {date,baseSha}=candidate.summary;
       const studentId=candidate.summary.studentId||candidate.input.student;
       const kind=candidate.summary.kind==='review'?'review':'lesson';
-      job={id,date,studentId,baseSha,kind,newCabinet:!!candidate.summary.newCabinet,branch:(kind==='review'?'teacher-review/':'teacher-pdf/')+studentId+'/'+date+'-'+id.slice(0,16)};
+      job={id,date,studentId,baseSha,kind,newCabinet:!!candidate.summary.newCabinet,programChanged:!!candidate.summary.programChanged,branch:(kind==='review'?'teacher-review/':'teacher-pdf/')+studentId+'/'+date+'-'+id.slice(0,16)};
       update('prepare','Повторно сверяю файлы и версию кабинета…');
       return launch(candidate);
     },
