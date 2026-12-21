@@ -116,3 +116,29 @@ test('pilot preview resolves skill names and leaves input directory intact',t=>{
   assert.throws(()=>previewFile(['other',path]));
   assert.deepEqual(readdirSync(dir).sort(),['skills.json','урок 1.tex']);
 });
+
+import {attachChecklist,checkChecklist} from '../../scripts/checklist-skills.mjs';
+
+test('checklist generator preserves Windows bytes, HAOS and teacher coverage intent',()=>{
+  const original=Buffer.from('\ufeff'+tex(marker(haos)).toString().replaceAll('\n','\r\n'));
+  const output=attachChecklist(original,data,ctx,data.lessonDate);
+  assert.deepEqual(output.subarray(0,original.length),original);
+  assert.deepEqual(parseMarker(output.toString()),haos);
+  assert.deepEqual(checkChecklist(output,ctx,data.lessonDate).skills,data.skills);
+  const {intent}=prepareLesson(output,ctx,{},yes);
+  assert.equal(intent.outcomes[0].competencyId,skill.competencyId);
+  assert.equal(intent.outcomes[0].masteryClaim,null);
+  assert.throws(()=>attachChecklist(output,data,ctx,data.lessonDate));
+  assert.throws(()=>checkChecklist(output,ctx,'2026-12-19'));
+});
+
+test('generated checklist rejects mismatched identity, date, invented skills and mastery',()=>{
+  for(const patch of [{studentId:'other'},{lessonDate:'2026-12-19'},
+    {skills:[{...skill,competencyId:'unknown'}]},{skills:[skill,skill]},
+    {skills:[{...skill,relation:'assessed'}]},{skills:[{...skill,basis:''}]},
+    {skills:[{...skill,masteryClaim:4}]}]){
+    assert.throws(()=>attachChecklist(tex(marker(haos)),{...data,...patch},ctx,data.lessonDate));
+  }
+  const empty=attachChecklist(tex(''),{...data,skills:[]},ctx,data.lessonDate);
+  assert.throws(()=>prepareLesson(empty,ctx,{},yes),/без новых/);
+});
