@@ -129,11 +129,14 @@ export async function mountHome({contract,rows,root,levels,model,catalog,marker}
   if(studentId==='xenia_klykova')link(nav,'Химия','../chemistry/site/index.html');
   if(studentId==='chemistry')link(nav,'Математика','../../site/index.html');
   if(studentId==='sofya_luzianina')link(nav,'Лаборатория','laboratory.html');
-  if(contract.practice?.config&&document.getElementById('practiceSection'))link(nav,'Практика','?classic=1#practiceSection');
+  if(document.getElementById('practiceSection'))link(nav,'Практика','?classic=1#practiceSection');
+  for(const [id,label] of [['labs','Цифровая лаборатория'],['diagnostics','Диагностика'],['focus','Следующий фокус']]){
+    if(document.getElementById(id)&&document.querySelector('a[href="#'+id+'"]'))link(nav,label,'?classic=1#'+id);
+  }
   if(!nav.children.length)nav.hidden=true;
   const footer=add(shell,'footer');
   link(footer,'Исходный кабинет','?classic=1');
-  const oldArchive=document.querySelector('a[href^="lessons.html"]');
+  const oldArchive=document.querySelector('a[href^="lessons.html"],a[href^="archive.html"]');
   if(oldArchive)link(footer,'Отдельная страница архива',oldArchive.href);
   const theme=add(tools,'button',null,'btn');
   function paint(dark){
@@ -144,8 +147,8 @@ export async function mountHome({contract,rows,root,levels,model,catalog,marker}
   theme.onclick=()=>{paint(home.dataset.theme!=='dark');try{localStorage.setItem('atlas-home-theme',home.dataset.theme);}catch{}};
   home.hidden=true;
   document.body.append(home);
-  await styled;
-  const style=add(document.head,'style',`
+  try{await styled;}catch(error){home.remove();throw error;}
+  add(document.head,'style',`
     body[data-atlas-home]{display:block!important;margin:0!important;padding:0!important;max-width:none!important}
     body[data-atlas-home]>:not(atlas-student-home){display:none!important}
     body[data-atlas-home]::before,body[data-atlas-home]::after{display:none!important}
@@ -156,6 +159,10 @@ export async function mountHome({contract,rows,root,levels,model,catalog,marker}
   let mode=document.documentElement.dataset.theme;
   try{mode=localStorage.getItem('atlas-home-theme')||mode;}catch{}
   paint(mode==='dark');
+  // The map header may reference a section that remains on the original page.
+  for(const a of home.querySelectorAll('[data-heatmap-switcher] a[href^="#"]')){
+    if(!home.contains(document.getElementById(a.hash.slice(1))))a.href='?classic=1'+a.hash;
+  }
   document.body.dataset.atlasHome=studentId;
   home.hidden=false;
   const target={'#archive':archive,'#lessons':archive,'#map':map,'#catalog':extra,'#ktp':ktp}[location.hash];

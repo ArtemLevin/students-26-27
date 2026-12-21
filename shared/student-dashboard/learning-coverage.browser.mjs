@@ -174,6 +174,16 @@ try{
    console.log('PASS',page,model.byId.size+'/'+catalog.ids.size);
   }catch(error){failures.push(page+': '+error.message);console.error('FAIL',failures.at(-1));}
  }
+ const chemistry=origin+'/students/xenia_klykova/chemistry/site/index.html';
+ await call('Page.navigate',{url:chemistry});
+ await until("document.body?.dataset.atlasHome==='chemistry'");
+ const chemistryLinks=await run(`(()=>{
+   const root=document.querySelector('atlas-student-home').shadowRoot;
+   return [...root.querySelectorAll('article .primary')].map(a=>a.href);
+ })()`);
+ assert.deepEqual(chemistryLinks,await run("[...document.querySelectorAll('article.card a.primary')].map(a=>a.href)"));
+ assert.ok(chemistryLinks.length>0);
+ console.log('PASS chemistry archive',chemistryLinks.length);
  assert.deepEqual(failures,[],'Coverage browser failures');
  console.log('PASS: all '+report.pages+' coverage pages / '+report.students+' canonical cabinets');
 }finally{

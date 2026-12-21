@@ -237,11 +237,16 @@ test('KTP extractor fails closed when semantic fields are absent',()=>{
   );
 });
 
-test('real Danil legacy KTP extracts all 70 rows without semantic invention',()=>{
-  const file=path.join(ROOT,'students','danil_kichuk','site','ktp.html');
+test('legacy KTP extracts all 70 rows without semantic invention',()=>{
+  // The original cabinet was retired. Retain the same size and outcome alias.
+  const lessons=Array.from({length:70},(_,i)=>({
+    id:'lesson-'+(i+1),n:i+1,date:new Date(Date.UTC(2026,8,i+1)).toISOString().slice(0,10),
+    stage:'Адаптация',block:'Диагностика',topic:'Тема '+(i+1),
+    content:'Разбор заданий.',outcome:'Фиксирует основные ошибки.',homework:'Повторить ошибки.'
+  }));
   const result=extractLegacyKtp({
-    studentId:'danil_kichuk',
-    source:fs.readFileSync(file,'utf8'),
+    studentId:'ktp_student',
+    source:'<!doctype html><script>const LESSONS='+JSON.stringify(lessons)+';</script>',
     sourcePath:'site/ktp.html'
   });
   assert.equal(result.plan.lessons.length,70);

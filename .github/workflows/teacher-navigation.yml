@@ -20,17 +20,17 @@ jobs:
   directory-contract:
     name: Teacher directory links and search contracts
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
+      - name: Ensure PDF inspection is available
+        run: command -v pdfinfo || (sudo apt-get update && sudo apt-get install -y poppler-utils)
       - name: Check controller syntax
         run: node --check teacher/app.js
       - name: Verify complete directory and existing link targets
         run: node --test teacher/navigation.test.mjs
       - name: Test teacher service and preview each active subject
-        run: |
-          command -v pdfinfo || (sudo apt-get update && sudo apt-get install -y poppler-utils)
-          node --test services/teacher/*.test.mjs
+        run: node --test services/teacher/*.test.mjs

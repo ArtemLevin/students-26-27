@@ -465,7 +465,7 @@ test('inline index mastery mutation fails closed instead of producing a false-re
   assert.equal(report.automaticEligible,false);
 });
 
-test('real Kristina source is eligible after inline repository mastery reconciliation',()=>{
+test('real Kristina source is eligible after inline repository mastery reconciliation',{skip:!fs.existsSync(path.join(ROOT,'students','kristina')) && 'Retired cabinet snapshot'},()=>{
   const x=fixture('kristina_inline_fixture');
   for(const name of ['competency-map-data.js','mastery-authority.js','index.html']){
     write(
@@ -521,7 +521,7 @@ test('real Sofya Khomenko source externalizes dated inline mastery into explicit
   assert.equal(report.automaticEligible,true);
 });
 
-test('real Kristina source externalizes dated mastery while preserving runtime lesson evidence',()=>{
+test('real Kristina source externalizes dated mastery while preserving runtime lesson evidence',{skip:!fs.existsSync(path.join(ROOT,'students','kristina')) && 'Retired cabinet snapshot'},()=>{
   const x=fixture('kristina_reconciled_fixture');
   for(const name of ['competency-map-data.js','mastery-authority.js','index.html']){
     write(
@@ -785,7 +785,7 @@ test('real Matvey Gorbachev source resolves title overlays uniquely and fails cl
   );
 });
 
-test('real Darya Savenkova linked lesson progress becomes repository mastery without changing the dashboard source',()=>{
+test('real Darya Savenkova linked lesson progress becomes repository mastery without changing the dashboard source',{skip:!fs.existsSync(path.join(ROOT,'students','darya_savenkova')) && 'Retired cabinet snapshot'},()=>{
   const x=fixture('darya_savenkova_linked_progress_fixture');
   for(const name of ['competency-map-data.js','lesson-14.09.26-progress.js','index.html']){
     write(
