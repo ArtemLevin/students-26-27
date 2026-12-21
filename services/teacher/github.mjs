@@ -1,4 +1,4 @@
-// One repository and one branch family. No credentials, URLs or Git paths from the browser.
+// One repository and two publication branch prefixes. No credentials, URLs or Git paths from the browser.
 export const repo = 'ArtemLevin/students-26-27';
 // Read Actions runs and their jobs so a repository-scoped personal token suffices.
 const required = {
@@ -18,7 +18,7 @@ export function github(token,transport=fetch) {
       body:body===undefined?undefined:JSON.stringify(body)
     });
     if (!response.ok) {
-      if (response.status===404 && route.startsWith('git/ref/heads/teacher-pdf/')) return null;
+      if (response.status===404 && method==='GET' && /^git\/ref\/heads\/teacher-(?:pdf|review)\//.test(route)) return null;
       throw new Stop('GitHub вернул код '+response.status+'. Проверьте права, состояние ветки и правила репозитория.');
     }
     return response.json();
@@ -54,6 +54,7 @@ async function conflicts(api,job,paths) {
 
 // Git data API writes binary blobs verbatim, then publishes one commit with exactly the reviewed paths.
 export async function openPull(api,job,files,save) {
+  const title=(job.kind==='review'?'Ревью ДЗ':'Занятие')+' · '+job.studentId+' · '+job.date;
   const current = async ()=>requireState(await mainSha(api)===job.baseSha,'Версия main изменилась. Повторите проверку.');
   await current();
   const own=await conflicts(api,job,new Set(files.map(f=>f.path)));
@@ -77,7 +78,7 @@ export async function openPull(api,job,files,save) {
     job.head=head;
   } else {
     requireState(!own,'Открытый PR потерял ветку.');
-    const commit=await api('git/commits','POST',{message:'Занятие по физике · '+job.date,tree:tree.sha,parents:[job.baseSha]});
+    const commit=await api('git/commits','POST',{message:title,tree:tree.sha,parents:[job.baseSha]});
     requireState(valid(commit.sha),'Ошибка создания коммита.');
     job.head=commit.sha;
     await current();
@@ -85,8 +86,8 @@ export async function openPull(api,job,files,save) {
   }
   save();
   const pr=own||await api('pulls','POST',{head:job.branch,base:'main',
-    title:'Занятие · '+job.studentId+' · '+job.date,
-    body:'Публикация из кабинета преподавателя. Страница PDF, реестр, последнее занятие и обе карты проверены в изолированной копии.'});
+    title,
+    body:job.kind==='review'?'Ревью домашнего задания. PDF и TeX привязаны к уроку, задания сверены с чек-листом HAOS.':'Публикация из кабинета преподавателя. Страница PDF, реестр, последнее занятие и обе карты проверены в изолированной копии.'});
   requireState(Number.isSafeInteger(pr.number),'Отсутствует номер PR.');
   job.number=pr.number;
   identity(pr,job);

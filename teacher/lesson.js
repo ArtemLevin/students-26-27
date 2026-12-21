@@ -2,7 +2,7 @@
   'use strict';
   const by = id => document.getElementById('ls-'+id);
   const dialog = document.getElementById('lesson');
-  let student,practice=false;
+  let student,practice=false,review=false;
   const chooser=by('student');
   const names=new Map();
   const csrf = document.querySelector('meta[name=atlas-session]').content;
@@ -38,6 +38,10 @@
     chooser.disabled=busy;
     by('fields').disabled=busy||!catalog.length;
     by('practiceLabel').hidden=!practice||!picked.size;
+    if(review){
+      by('run').disabled=busy||!files.pdf||!validTex||!by('lesson').value;
+      return;
+    }
     by('run').disabled=busy || (practice&&picked.size&&!by('practice').value) || !files.pdf || !validTex || (!picked.size && !by('allow').checked);
     by('empty').hidden=!!picked.size;
   }
@@ -170,7 +174,14 @@
         const body=new FormData();
         body.set('student',student);
         body.set('tex',files.tex);
+        if(review)body.set('kind','review');
         const draft=await request('inspect',body);
+        if(review){
+          if(draft.lessonDate&&!by('lesson').value)by('lesson').value=draft.lessonDate;
+          validTex=true;
+          message('Ревью · попытка '+draft.attempt+'. Сверьте выбранное занятие и обе версии файла.');
+          return;
+        }
         if (draft.title) by('title').value=draft.title;
         else if (by('title').dataset.auto==='true') by('title').value='';
         by('title').dataset.auto=String(!!draft.title);
@@ -210,7 +221,7 @@
     if (!job) return;
     const labels={waiting:'ожидание',success:'успешно',skipped:'пропущено',failed:'ошибка',unknown:'нет данных'};
     const date=job.date.split('-').reverse().join('.');
-    area.replaceChildren(node('strong','Публикация · '+(names.get(job.studentId||'filipp_luzianin')||job.studentId)+' · '+date),node('p',job.message));
+    area.replaceChildren(node('strong',(job.kind==='review'?'Ревью · ':'Публикация · ')+(names.get(job.studentId||'filipp_luzianin')||job.studentId)+' · '+date),node('p',job.message));
     if (job.number) {
       const link=node('a','Открыть PR #'+job.number);
       link.href=job.pr;
@@ -236,7 +247,7 @@
     const label=node('label','');
     label.className='ls-check';
     label.append(approve,'Я проверил PDF и TeX. Оба файла можно открыть ученику, закрытых данных в них нет.');
-    const submit=button('Опубликовать занятие',async()=>{
+    const submit=button(review?'Опубликовать ревью':'Опубликовать занятие',async()=>{
       if (!approve.checked || publishing) return;
       publishing=true;
       submit.disabled=true;
@@ -264,9 +275,11 @@
   function showResult(result) {
     const box=by('summary'), list=node('ul','');
     const date=s=>s.split('-').reverse().join('.');
-    box.replaceChildren(node('h4',result.repeated?'Занятие уже есть':'Проверка пройдена'),
+    box.replaceChildren(node('h4',result.repeated?(review?'Это ревью уже опубликовано':'Занятие уже есть'):'Проверка пройдена'),
       node('strong',names.get(result.studentId)+' · '+date(result.date)+' · '+result.title));
-    list.append(node('li','Последнее занятие в кабинете — '+date(result.latest)),
+    if(review)list.append(node('li','Попытка '+result.attempt+' · Заданий в чек-листе — '+result.tasks),
+      node('li','Ссылка на PDF появится рядом с пособием. Дата урока и карта останутся прежними.'));
+    else list.append(node('li','Последнее занятие в кабинете — '+date(result.latest)),
       node('li','Круговая и матричная карты проверены. Оценки освоения сохранены.'));
     for (const warning of result.warnings) list.append(node('li',warning));
     const details=node('details',''), paths=node('ul','');
@@ -285,12 +298,15 @@
     if (busy||by('run').disabled) return;
     busy=true;
     invalidate();
-    message('Проверяю страницу, реестр и карты…');
+    message(review?'Сверяю ревью с исходным чек-листом…':'Проверяю страницу, реестр и карты…');
     try {
       const body=new FormData();
       for (const [key,file] of Object.entries(files)) body.set(key,file);
       body.set('student',student);
-      body.set('form',JSON.stringify({title:by('title').value,lessonDate:by('date').value,skills:[...picked.values()]}));
+      if(review){
+        body.set('kind','review');
+        body.set('form',JSON.stringify({lessonDate:by('lesson').value}));
+      }else body.set('form',JSON.stringify({title:by('title').value,lessonDate:by('date').value,skills:[...picked.values()]}));
       body.set('confirmed','true');
       if(practice&&picked.size)body.set('practice',by('practice').value);
       body.set('allowEmpty',String(!picked.size && by('allow').checked));
@@ -301,9 +317,18 @@
     finally {busy=false;refresh();}
   };
 
-  async function open(id) {
+  async function open(id,nextReview=false) {
     if(busy)return;
-    if(id!==student){
+    if(id!==student||nextReview!==review){
+      review=nextReview;
+      by('reviewFields').hidden=!review;
+      by('lessonFields').hidden=review;
+      by('lesson').required=review;
+      by('title').required=by('date').required=!review;
+      by('run').textContent=review?'Проверить ревью':'Проверить занятие';
+      document.getElementById('lessonHeading').textContent=review?'Добавить ревью':'Добавить занятие';
+      by('placeholder').querySelector('p').textContent=review?'Загрузите разбор работы в PDF и исходный TeX.':'Загрузите пособие, чтобы проверить страницы и исходник.';
+      by('lesson').replaceChildren(new Option('Выберите занятие',''));
       student=id;
       chooser.value=id;
       catalog=[];
@@ -318,9 +343,13 @@
       pane('pdf');
       refresh();
       try {
-        const response=await request('catalog?student='+encodeURIComponent(student));
+        const response=await request('catalog?student='+encodeURIComponent(student)+(review?'&kind=review':''));
         if(response.studentId!==student)throw Error();
-        practice=response.practice;
+        if(review){
+          for(const row of response.lessons)by('lesson').add(new Option(row.date.split('-').reverse().join('.')+' · '+row.title,row.date));
+          if(!response.lessons.length)message('У ученика ещё нет опубликованных занятий.',true);
+        }
+        practice=!review&&response.practice;
         catalog=response.skills;
         enabled=response.enabled;
         if (enabled) await readJob();
@@ -352,7 +381,8 @@
   };
   by('close').onclick=()=>dialog.close();
   by('practice').onchange=invalidate;
-  chooser.onchange=()=>open(chooser.value);
+  chooser.onchange=()=>open(chooser.value,review);
+  by('lesson').onchange=invalidate;
   for(const tile of document.querySelectorAll('[data-card]')){
     const ids=new Set();
     for(const a of tile.querySelectorAll('a[href]')){
@@ -364,9 +394,14 @@
       const label=tile.dataset.name+' · '+subject;
       names.set(id,label);
       chooser.add(new Option(label,id));
-      const add=button(ids.size>1?'+ Занятие · '+subject:'+ Добавить занятие',()=>open(id));
+      const add=button(ids.size>1?'+ Занятие · '+subject:'+ Добавить урок',()=>open(id));
       add.className='ls-open';
-      tile.append(add);
+      const reviewButton=button(ids.size>1?'+ Ревью · '+subject:'+ Добавить ревью',()=>open(id,true));
+      reviewButton.className='ls-open ls-review';
+      const actions=node('div','');
+      actions.className='ls-actions';
+      actions.append(add,reviewButton);
+      tile.append(actions);
     }
   }
   const shortcut=button('+ Добавить занятие',()=>open(student||'filipp_luzianin'));

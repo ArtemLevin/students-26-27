@@ -8,7 +8,8 @@ import {spawn} from 'node:child_process';
 import {previewLesson} from './lesson-input.mjs';
 import {github,Stop} from './github.mjs';
 import {publisher} from './publication.mjs';
-import {stageLesson,available,context} from './lesson-stage.mjs';
+import {inspectReview} from './review.mjs';
+import {stageLesson,available,context,reviewLessons} from './lesson-stage.mjs';
 
 const home = fileURLToPath(new URL('../../',import.meta.url));
 
@@ -69,7 +70,7 @@ async function uploads(req,limit) {
   }
   const data = await new Response(Buffer.concat(chunks),{headers:{'Content-Type':req.headers['content-type']}}).formData();
   const keys = [...data.keys()];
-  if (new Set(keys).size!==keys.length || keys.some(k=>!['student','tex','pdf','form','confirmed','allowEmpty','practice'].includes(k))) throw Error();
+  if (new Set(keys).size!==keys.length || keys.some(k=>!['kind','student','tex','pdf','form','confirmed','allowEmpty','practice'].includes(k))) throw Error();
   return data;
 }
 async function bytes(data,key,max) {
@@ -110,7 +111,12 @@ export async function startTeacher(repository=home,publication=null) {
         if(!available(studentId))return reject(res,422,'Неизвестный кабинет');
         const {catalog,practice,subject}=context(root,studentId);
         const skills=catalog.data.groups.flatMap(g=>g.items.map(({id,title})=>({id,title,group:g.name})));
-        return respond(res,200,{studentId,skills,practice,subject,enabled:!!publication});
+        let lessons;
+        if(new URL(req.url,origin).searchParams.get('kind')==='review'){
+          try{lessons=await publication?.reviewLessonsFor?.(studentId);}catch{}
+          lessons??=reviewLessons(root,studentId);
+        }
+        return respond(res,200,{studentId,skills,practice,subject,lessons,enabled:!!publication});
       }
       return reject(res,404);
     }
@@ -136,11 +142,14 @@ export async function startTeacher(repository=home,publication=null) {
     if (!available(studentId)) return reject(res,422,'Этот кабинет пока недоступен');
     const tex=await bytes(data,'tex',25000000);
     try {
+      const kind=data.get('kind')??'lesson';
+      if(!['lesson','review'].includes(kind))return reject(res,422,'Неизвестный тип материала');
+      if(scan&&kind==='review')return respond(res,200,inspectReview(tex,context(root,studentId)));
       if (scan) return respond(res,200,previewLesson(tex,context(root,studentId)));
       const form=JSON.parse(data.get('form'));
       const pdf=await bytes(data,'pdf',50000000);
       const confirmation={practice:data.get('practice'),confirmed:data.get('confirmed')==='true',allowEmpty:data.get('allowEmpty')==='true'};
-      const input={repository:root,student:studentId,tex,pdf,form,confirmation};
+      const input={repository:root,kind,student:studentId,tex,pdf,form,confirmation};
       if (publication) {
         try {return respond(res,200,await publication.preview(input));}
         catch (e) {

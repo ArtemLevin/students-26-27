@@ -1,5 +1,7 @@
 // Build and verify an unpublished file set from one local Git revision.
 // Neither the caller's index nor its working directory participates in writes.
+import {reviewPlan} from './review.mjs';
+import {parseLessonRegistrySource} from '../../pipeline/student/publication-contract.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -94,8 +96,14 @@ export function context(root,studentId) {
   return {studentId,subject:physics.has(studentId)?'physics':'math',catalog,plan,practice:!!contract.practice.config};
 }
 
+export function reviewLessons(repo,student,ref='HEAD'){
+  if(!available(student)||!['HEAD','origin/main'].includes(ref))throw Error('Неизвестный кабинет');
+  return Array.from(parseLessonRegistrySource(git(repo,'show',ref+':students/'+student+'/site/lesson-registry.js')))
+    .map(({date,title})=>({date,title})).sort((a,b)=>b.date.localeCompare(a.date));
+}
+
 // baseRef is server configuration (HEAD for the local CLI, origin/main after fetch).
-export function stageLesson({repository,baseRef='HEAD',student,tex,pdf,form={},confirmation,expectedId}) {
+export function stageLesson({repository,baseRef='HEAD',kind='lesson',student,tex,pdf,form={},confirmation,expectedId}) {
   if (!available(student)) throw Error('Неизвестный кабинет');
   const studentId=student,dir='students/'+studentId+'/',site=dir+'site/';
   if (!['HEAD','origin/main'].includes(baseRef)) throw Error('Недопустимая база');
@@ -108,6 +116,13 @@ export function stageLesson({repository,baseRef='HEAD',student,tex,pdf,form={},c
   try {
     checkout(repo,root,baseSha,dir);
     const ctx=context(root,studentId);
+    if(kind==='review'){
+      const result=reviewPlan({root,ctx,tex,pdf,date:form.lessonDate,baseSha});
+      if(revision()!==baseSha||(expectedId!==undefined&&expectedId!==result.summary.id)){
+        throw Error('Предпросмотр устарел. Повторите проверку');
+      }
+      return result;
+    }
     const input = prepareLesson(tex,ctx,form,confirmation);
     if (input.needsReview) throw Error('Подтвердите сопоставление с КТП');
     const date = input.intent.lessonDate;

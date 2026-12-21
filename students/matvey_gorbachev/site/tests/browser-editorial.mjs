@@ -96,6 +96,9 @@ try{
     if(await legacyToggle.count())await legacyToggle.click();
   }
   if(width<=760){
+    // The original mobile menu and theme controls belong to the classic cabinet.
+    await page.locator('atlas-student-home footer a[href="?classic=1"]').click();
+    await page.waitForURL('**/index.html?classic=1');
     const button=page.locator('#menuButton');await button.click();
     assert.equal(await button.getAttribute('aria-expanded'),'true','menu did not open '+width);
     await page.waitForTimeout(280); // Respect the CSS transition before inspecting visibility.

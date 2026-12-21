@@ -61,6 +61,28 @@ export function selectCabinet({ files, read }) {
   return { student, date, reason: 'single-canonical-lesson' };
 }
 
+// A review is an append-only index row plus two new files for the exact lesson.
+export function reviewScope(files,read,existed){
+  if(files.length!==3)return null;
+  const index=files.find(p=>/^students\/[a-z0-9]+(?:_[a-z0-9]+)*\/site\/data\/homework-reviews\.json$/.test(p));
+  if(!index)return null;
+  const student=index.split('/')[1];
+  const before=existed(index)?JSON.parse(read(index,'base')):{version:1,studentId:student,reviews:[]};
+  const after=JSON.parse(read(index));
+  const {date,attempt}=after.reviews.at(-1);
+  if(before.version!==1||before.studentId!==student||!isCalendarDate(date)||!date.startsWith('20')||
+     !Number.isInteger(attempt)||attempt<1||attempt>999||
+     before.reviews.some(row=>row.date===date&&row.attempt===attempt))return null;
+  before.reviews.push({date,attempt});
+  if(JSON.stringify(before)!==JSON.stringify(after))return null;
+  const stem=date.slice(2).split('-').reverse().join('.')+'-review'+(attempt===1?'':'-attempt-'+attempt);
+  for(const ext of ['tex','pdf']){
+    const file='students/'+student+'/review_docs/'+stem+'.'+ext;
+    if(!files.includes(file)||existed(file))return null;
+  }
+  return {student,date,reason:'homework-review',pdf:true,review:true};
+}
+
 export function gitCabinetScope({ root = process.cwd(), event, base, expectedCheckout, prHead }) {
   if (!['pull_request', 'push'].includes(event) || !sha.test(base ?? '') || !sha.test(expectedCheckout ?? '')) {
     return full('invalid-comparison');
@@ -78,7 +100,8 @@ export function gitCabinetScope({ root = process.cwd(), event, base, expectedChe
     const files = parseCabinetFiles(git(root, 'diff', '--raw', '--no-abbrev', '-z', '--no-renames', base, checkout, '--'));
     if (onlyDocuments(files)) return {...full('documents-only'), documents:true};
     const read = (file, tree) => git(root, 'show', `${tree === 'base' ? base : checkout}:${file}`);
-    const pdf = pdfScope(files, read, file => Boolean(git(root, 'ls-tree', base, '--', file)));
+    const existed=file=>Boolean(git(root,'ls-tree',base,'--',file));
+    const pdf = reviewScope(files,read,existed) ?? pdfScope(files, read, existed);
     return pdf ?? selectCabinet({ files, read: (file, tree) => JSON.parse(read(file, tree)) });
   } catch {
     return full('unable-to-prove-scope');
@@ -91,6 +114,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log(JSON.stringify(plan));
   if (process.env.GITHUB_OUTPUT) {
     const mode = plan.student ? 'cabinet' : 'full';
-    fs.appendFileSync(process.env.GITHUB_OUTPUT, `mode=${mode}\nstudent=${plan.student}\ndate=${plan.date}\npdf=${plan.pdf === true}\ndocuments=${plan.documents === true}\n`);
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `mode=${mode}\nstudent=${plan.student}\ndate=${plan.date}\nreview=${plan.review === true}\npdf=${plan.pdf === true}\ndocuments=${plan.documents === true}\n`);
   }
 }

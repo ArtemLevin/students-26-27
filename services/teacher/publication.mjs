@@ -4,7 +4,8 @@ import path from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {isDeepStrictEqual} from 'node:util';
 import {parseMarker,describe} from '../homework/ui/source.mjs';
-import {stageLesson} from './lesson-stage.mjs';
+import {assertPublicTex} from './review.mjs';
+import {stageLesson,reviewLessons} from './lesson-stage.mjs';
 import {Stop,mainSha,openPull,checkAndMerge,afterMerge,repo} from './github.mjs';
 
 const pilot='filipp_luzianin';
@@ -28,11 +29,7 @@ export async function syncMain(root,api) {
 
 // The human checks the PDF and free text. Reject known private markers and validate any HAOS envelope.
 export async function validatePublic(tex,date,studentId=pilot) {
-  const text=new TextDecoder('utf-8',{fatal:true}).decode(tex);
-  if (!text.includes('\\begin{document}') || !text.includes('\\end{document}') ||
-      /github_pat_|gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN [^\n]*PRIVATE KEY|teacherPrivateNote|privateComment|parentContact|private-review|HAOS-PRIVATE/i.test(text)) {
-    throw new Stop('Проверьте полноту TeX и удалите закрытые данные перед публикацией.');
-  }
+  const text=assertPublicTex(tex);
   try {
     const marker=parseMarker(text);
     if (!marker) return;
@@ -88,14 +85,14 @@ export function publisher(root,api,{sync=syncMain,stage=stageLesson,store=journa
         }
         if (!job.merge) throw new Stop('Проверки ещё не завершились. Можно продолжить отслеживание.');
       }
-      update('delivery','Занятие в main. Проверяю доставку и обработку HAOS.');
+      update('delivery','Материалы в main. Проверяю доставку и обработку HAOS.');
       for (let i=0;i<tries;i++) {
         [job.delivery,job.haos]=await Promise.all(['deploy-student-static','haos-materials'].map(w=>afterMerge(api,job.merge,w)));
         save();
         if (![job.delivery,job.haos].includes('waiting')) break;
         await wait(15000);
       }
-      update('merged',job.delivery==='success'?'GitHub подтвердил выгрузку на сервер.':'Занятие в main. Выгрузка на сервер не подтверждена.');
+      update('merged',job.delivery==='success'?'GitHub подтвердил выгрузку на сервер.':'Материалы в main. Выгрузка на сервер не подтверждена.');
     } catch (e) {
       update('paused',e instanceof Stop?e.message:'Связь с GitHub или сборка прервалась. Проверьте подключение и повторите проверку.');
     } finally {active=false;}
@@ -107,13 +104,16 @@ export function publisher(root,api,{sync=syncMain,stage=stageLesson,store=journa
   }
   return {
     snapshot,
+    async reviewLessonsFor(student){
+      return reviewLessons(root,student,await sync(root,api));
+    },
     async preview(input) {
       if (active) throw new Stop('Дождитесь завершения текущей операции.');
       const baseRef=await sync(root,api);
       const params={...input,repository:root,baseRef};
       const {summary}=stage(params);
       if (summary.repeated) {draft=null;return summary;}
-      await validatePublic(input.tex,summary.date,summary.studentId);
+      if(summary.kind!=='review')await validatePublic(input.tex,summary.date,summary.studentId);
       clearTimeout(draft?.timer);
       const timer=setTimeout(()=>{if (draft?.timer===timer) draft=null;},15*60*1000);
       timer.unref();
@@ -130,7 +130,8 @@ export function publisher(root,api,{sync=syncMain,stage=stageLesson,store=journa
       draft=null;
       const {date,baseSha}=candidate.summary;
       const studentId=candidate.summary.studentId||candidate.input.student;
-      job={id,date,studentId,baseSha,branch:'teacher-pdf/'+studentId+'/'+date+'-'+id.slice(0,16)};
+      const kind=candidate.summary.kind==='review'?'review':'lesson';
+      job={id,date,studentId,baseSha,kind,branch:(kind==='review'?'teacher-review/':'teacher-pdf/')+studentId+'/'+date+'-'+id.slice(0,16)};
       update('prepare','Повторно сверяю файлы и версию кабинета…');
       return launch(candidate);
     },
