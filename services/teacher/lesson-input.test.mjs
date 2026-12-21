@@ -143,7 +143,7 @@ test('generated checklist rejects mismatched identity, date, invented skills and
   assert.throws(()=>prepareLesson(empty,ctx,{},yes),/без новых/);
 });
 
-test('public HAOS accepts null, rejects the CLI spelling and still verifies statements',async()=>{
+test('public HAOS accepts null and unknown and still verifies statements',async()=>{
   const {validatePublic}=await import('./publication.mjs');
   const statement='Найдите скорость тела.';
   const build=(obligation,task=statement)=>Buffer.from('\\begin{document}\n\\pagehead{Тренировочный блок}\n\\begin{enumerate}\n\\item '+statement+
@@ -155,6 +155,22 @@ test('public HAOS accepts null, rejects the CLI spelling and still verifies stat
     }}));
   const verify=bytes=>validatePublic(bytes,data.lessonDate,studentId);
   await verify(build(null));
-  await assert.rejects(verify(build('unknown')),/obligation.*unknown.*null/);
+  await verify(build('unknown'));
+  const {decode,describe}=await import('../homework/materials.mjs');
+  const file=describe('students/'+studentId+'/tex_docs/20.12.26.tex');
+  assert.deepEqual(decode(file,build('unknown')),decode(file,build(null)));
+  await assert.rejects(verify(build('invalid')));
+  await assert.rejects(verify(build('unknown','Другая задача.')),/текст заданий/);
   await assert.rejects(verify(build(null,'Другая задача.')),/текст заданий/);
+});
+
+test('HAOS normalizes mixed obligations in all blocks without rewriting unrelated values',()=>{
+  const values=['unknown','required',null,'optional','unknown'];
+  const tasks=values.map(obligation=>({obligation,statement:'unknown'}));
+  const input={blocks:[{tasks:tasks.slice(0,2)},{tasks:tasks.slice(2)}]};
+  const raw=marker({...haos,input});
+  const result=parseMarker(raw).input.blocks.flatMap(b=>b.tasks);
+  assert.deepEqual(result.map(t=>t.obligation),[null,'required',null,'optional',null]);
+  assert.ok(result.every(t=>t.statement==='unknown'));
+  assert.deepEqual(parseMarker(marker({...haos,type:'review',input})).input,input);
 });

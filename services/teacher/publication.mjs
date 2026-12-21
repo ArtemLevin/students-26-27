@@ -37,10 +37,6 @@ export async function validatePublic(tex,date,studentId=pilot) {
     const marker=parseMarker(text);
     if (!marker) return;
     if (marker.type!=='checklist'||Object.keys(marker).some(k=>!['format','type','assignmentId','input','subject','attempt'].includes(k))) throw Error();
-    // "unknown" is a CLI option, never a public assignment value.
-    if (marker.input?.blocks?.some(block=>block?.tasks?.some(task=>task?.obligation==='unknown'))) {
-      throw new Stop('В блоке HAOS замените "obligation": "unknown" на "obligation": null во всех заданиях с неизвестной обязательностью.');
-    }
     const {decode}=await import('../homework/materials.mjs');
     const {publicChecklist}=await import('../homework/publish.mjs');
     const base=date.slice(8)+'.'+date.slice(5,7)+'.'+date.slice(2,4);

@@ -27,6 +27,16 @@ export function parseMarker(text){
     check(lines.slice(0,a).join('\n').trimEnd().endsWith('\\end{document}')&&
       !lines.slice(b+1).join('').trim(),'marker-position');
   }
+  // Normalize only the public checklist field on the freshly parsed copy.
+  // Both the teacher preview and HAOS import compare it with canonical tasks.
+  if(data.type==='checklist' && Array.isArray(data.input?.blocks)){
+    for(const block of data.input.blocks){
+      if(!Array.isArray(block?.tasks))continue;
+      for(const task of block.tasks){
+        if(task?.obligation==='unknown')task.obligation=null;
+      }
+    }
+  }
   return data;
 }
 
