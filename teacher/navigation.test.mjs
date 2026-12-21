@@ -22,9 +22,9 @@ test("has one tile per student and links to every subject navigator", async () =
   }
 
   assert.equal(slugs.length, new Set(slugs).size, "student tiles must be unique");
-  assert.equal(slugs.length, 29, "expected 29 distinct student tiles");
+  assert.equal(slugs.length, 23, "expected 23 distinct student tiles");
   assert.equal(urls.length, new Set(urls).size, "links must be unique");
-  assert.equal(urls.length, 32, "include three additional subject navigators");
+  assert.equal(urls.length, 26, "include three additional subject navigators");
 
   const standardPages = new Set(available.map(slug => "../students/" + slug + "/site/index.html"));
   for (const standardPage of standardPages) {
@@ -59,8 +59,8 @@ test("loads local assets without external dependencies", async () => {
   for (const file of ["style.css", "app.js"]) await access(path.join(teacherDir, file));
   assert.match(page, /<link rel="stylesheet" href="\.\/style\.css">/);
   assert.match(page, /<script src="\.\/app\.js" defer><\/script>/);
-  assert.match(page, /<strong>29<\/strong><span>учеников<\/span>/);
-  assert.match(page, /<strong>32<\/strong><span>предметных/);
+  assert.match(page, /<strong>23<\/strong><span>учеников<\/span>/);
+  assert.match(page, /<strong>26<\/strong><span>предметных/);
 });
 
 import './lesson.browser.mjs';

@@ -78,6 +78,15 @@ try{
    }else{
     const status=await until("(()=>{const h=document.querySelector('atlas-learning-coverage');return h&&['ready','error'].includes(h.dataset.status)?h.dataset.status:null})()");
     assert.equal(status,'ready');
+    if(page.endsWith('/site/index.html')){
+      await until("!!document.body.dataset.atlasHome");
+      const home=await run(`(()=>{const r=document.querySelector('atlas-student-home').shadowRoot;
+        r.querySelector('.actions button').click();
+        return {name:r.querySelector('.brand strong').textContent,open:r.querySelector('details').open,
+          count:r.querySelectorAll('article').length,latest:r.querySelector('.latest a')?.href||null};})()`);
+      const latest=[...lessons].sort((a,b)=>b.date.localeCompare(a.date))[0];
+      assert.deepEqual(home,{name:contract.studentName,open:true,count:lessons.length,latest:latest?new URL(latest.href,url).href:null});
+    }
     const unified=await run("document.querySelector('atlas-learning-coverage').dataset.heatmapVersion==='2'");
     if(unified)await run("document.querySelector('atlas-learning-coverage').shadowRoot.querySelector('[data-heatmap-view=matrix]').click()");
     const actual=await run("(()=>{const h=document.querySelector('atlas-learning-coverage');return {total:+h.dataset.total,covered:+h.dataset.covered,fresh:+h.dataset.newCount,cells:h.shadowRoot.querySelectorAll('button[data-skill]').length}})()");
@@ -165,6 +174,16 @@ try{
    console.log('PASS',page,model.byId.size+'/'+catalog.ids.size);
   }catch(error){failures.push(page+': '+error.message);console.error('FAIL',failures.at(-1));}
  }
+ const chemistry=origin+'/students/xenia_klykova/chemistry/site/index.html';
+ await call('Page.navigate',{url:chemistry});
+ await until("document.body?.dataset.atlasHome==='chemistry'");
+ const chemistryLinks=await run(`(()=>{
+   const root=document.querySelector('atlas-student-home').shadowRoot;
+   return [...root.querySelectorAll('article .primary')].map(a=>a.href);
+ })()`);
+ assert.deepEqual(chemistryLinks,await run("[...document.querySelectorAll('article.card a.primary')].map(a=>a.href)"));
+ assert.ok(chemistryLinks.length>0);
+ console.log('PASS chemistry archive',chemistryLinks.length);
  assert.deepEqual(failures,[],'Coverage browser failures');
  console.log('PASS: all '+report.pages+' coverage pages / '+report.students+' canonical cabinets');
 }finally{

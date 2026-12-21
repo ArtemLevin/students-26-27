@@ -85,7 +85,7 @@ export async function openPull(api,job,files,save) {
   }
   save();
   const pr=own||await api('pulls','POST',{head:job.branch,base:'main',
-    title:'Физика · Филипп Лузянин · '+job.date,
+    title:'Занятие · '+job.studentId+' · '+job.date,
     body:'Публикация из кабинета преподавателя. Страница PDF, реестр, последнее занятие и обе карты проверены в изолированной копии.'});
   requireState(Number.isSafeInteger(pr.number),'Отсутствует номер PR.');
   job.number=pr.number;

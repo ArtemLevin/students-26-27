@@ -226,6 +226,8 @@ async function boot(){
     const contract=await json(contractUrl);
     if(contract.version!==2||!contract.competencies||!contract.lessons)throw Error('Некорректный контракт кабинета');
     const catalogUrl=resolveInside(root,contract.competencies.catalog),registryUrl=resolveInside(root,contract.lessons.registry);
+    const home=/\/site\/(index\.html)?$/.test(location.pathname);
+    if(home)registryUrl.searchParams.set("atlas",String(Date.now()));
     const registry=await import(registryUrl.href);
     let raw;
     if(catalogUrl.pathname.endsWith('.json'))raw=await json(catalogUrl);
@@ -241,6 +243,10 @@ async function boot(){
       const levels=readMastery(mastery,contract.studentId,catalog.ids);
       renderUnifiedHeatmap(host,model,catalog,root,levels,raw);
       mountUnifiedHeatmap(host,marker);
+      if(home)try{
+        const {mountHome}=await import('./atlas-home.js');
+        await mountHome({contract,rows:registry.LESSONS,root,levels,model,catalog,marker});
+      }catch(error){console.warn('Сохранено исходное оформление кабинета',error);}
       host.dataset.status='ready';
     }else render(host,model,catalog,root);
   }catch(error){

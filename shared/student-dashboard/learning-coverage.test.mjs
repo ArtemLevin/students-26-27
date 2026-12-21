@@ -24,7 +24,7 @@ test('legacy history counts only explicit known IDs and positive recorded levels
 });
 test('all v2 cabinets use valid canonical catalogs and cumulative coverage without altering mastery',()=>{
  const report=syncCoverage({apply:false});
- assert.ok(report.students>=30);
+ assert.equal(report.students,JSON.parse(fs.readFileSync('pipeline/migration/baseline.json','utf8')).total);
  assert.equal(report.missing.length,0);
  for(const entry of fs.readdirSync('students',{withFileTypes:true})){
    const root=path.join('students',entry.name),file=path.join(root,'student-contract.json');

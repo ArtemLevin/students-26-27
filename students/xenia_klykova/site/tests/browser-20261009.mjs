@@ -270,7 +270,12 @@ try{
   assert.equal(await run("getComputedStyle(document.querySelector('.top')).display"),'none');
   await call('Emulation.setEmulatedMedia',{media:'screen'});
 
-  await navigate('index.html',1440,900);
+  await navigate('index.html',390,844);
+  for(let i=0;i<100&&!await run("!!document.body.dataset.atlasHome");i++)await sleep(50);
+  assert.ok(await run("!!document.querySelector('atlas-student-home').shadowRoot.querySelector('a[href*=chemistry]')"));
+  assert.ok(await run("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"));
+  // The original sidebar and mobile menu are available on the classic route.
+  await navigate('index.html?classic=1',1440,900);
   await sleep(400);
   assert.equal(await run("document.querySelector('#lesson-title').textContent"),LESSONS[0].title);
   assert.equal(await run("document.querySelector('#latestLessonCta').getAttribute('href')"),LESSONS[0].href);
@@ -294,7 +299,7 @@ try{
   assert.ok(await run("document.querySelector('.atlas-catalog').contains(document.querySelector('#topicIndex'))"));
   assert.equal(await run("getComputedStyle(document.querySelector('#atlasTitle')).fontFamily.includes('Georgia')"),true);
   assert.ok(await run("document.querySelectorAll('#radialMap .radial-cell').length>200"),'circular skills must load');
-  await navigate('index.html',390,844,false);
+  await navigate('index.html?classic=1',390,844,false);
   await sleep(300);
   assert.equal(await run("getComputedStyle(document.querySelector('.mobile-bar')).display"),'flex');
   assert.equal(await run("getComputedStyle(document.querySelector('#sidebar')).position"),'fixed');

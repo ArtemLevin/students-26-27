@@ -83,13 +83,16 @@ test('new lesson, backfill, retry and strict CI scope',t=>{
 
 test('reject stale previews, malformed PDFs and cross-cabinet requests without touching worktree',t=>{
   const {input,repository,write} = fixture(t);
+  write(index,'staged');
+  git(repository,'add','--',index);
   write(index,'uncommitted');
   const status = git(repository,'status','--porcelain');
   const {summary} = stageLesson(input);
   assert.throws(()=>stageLesson({...input,expectedId:summary.id,tex:Buffer.from('changed')}),/устарел/);
   assert.throws(()=>stageLesson({...input,pdf:Buffer.from('%PDF-1.4\n%%EOF')}),/PDF/);
-  assert.throws(()=>stageLesson({...input,student:'other'}),/Пилот/);
+  assert.throws(()=>stageLesson({...input,student:'other'}),/Неизвестный кабинет/);
   assert.equal(git(repository,'status','--porcelain'),status);
+  assert.equal(git(repository,'show',':'+index),'staged');
   assert.equal(fs.readFileSync(path.join(repository,index),'utf8'),'uncommitted');
 });
 

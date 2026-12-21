@@ -76,3 +76,18 @@ test('full HTTP preview checks both maps and returns a summary without publishin
   assert.ok(summary.files.some(f=>f.path.endsWith('/20.12.99.html')));
   assert.ok(summary.files.every(f=>!Object.hasOwn(f,'content')));
 });
+
+test('changing cabinets changes the catalog and rejects a different student in TeX',async t=>{
+  const {post,get}=await session(t);
+  const target='nadya_klimenko';
+  const info=await (await get('api/catalog?student='+target)).json();
+  assert.equal(info.studentId,target);
+  assert.equal(info.subject,'math');
+  assert.ok(info.skills.length>0);
+  assert.equal((await get('api/catalog?student=unknown')).status,422);
+  const data=form();
+  data.set('student',target);
+  const meta={version:1,studentId:'filipp_luzianin',lessonDate:'2099-12-20',title:'Тема',skills:[]};
+  data.set('tex',new File(['% LESSON_METADATA_BEGIN\n% '+JSON.stringify(meta)+'\n% LESSON_METADATA_END'],'test.tex'));
+  assert.equal((await post('inspect',data)).status,422);
+});

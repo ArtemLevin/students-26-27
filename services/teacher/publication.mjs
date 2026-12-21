@@ -27,7 +27,7 @@ export async function syncMain(root,api) {
 }
 
 // The human checks the PDF and free text. Reject known private markers and validate any HAOS envelope.
-export async function validatePublic(tex,date) {
+export async function validatePublic(tex,date,studentId=pilot) {
   const text=new TextDecoder('utf-8',{fatal:true}).decode(tex);
   if (!text.includes('\\begin{document}') || !text.includes('\\end{document}') ||
       /github_pat_|gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN [^\n]*PRIVATE KEY|teacherPrivateNote|privateComment|parentContact|private-review|HAOS-PRIVATE/i.test(text)) {
@@ -40,7 +40,7 @@ export async function validatePublic(tex,date) {
     const {decode}=await import('../homework/materials.mjs');
     const {publicChecklist}=await import('../homework/publish.mjs');
     const base=date.slice(8)+'.'+date.slice(5,7)+'.'+date.slice(2,4);
-    const decoded=decode(describe('students/'+pilot+'/tex_docs/'+base+'.tex'),tex);
+    const decoded=decode(describe('students/'+studentId+'/tex_docs/'+base+'.tex'),tex);
     if (!isDeepStrictEqual(publicChecklist(marker.input),marker.input) ||
         !isDeepStrictEqual(decoded.value,marker.input)) throw Error();
   } catch {throw new Stop('Публичный блок HAOS не прошёл проверку. Сверьте его с тренировочными заданиями.');}
@@ -60,7 +60,7 @@ function journal(root) {
   };
 }
 
-// A single pilot cabinet has a single active job. Store references only, never uploads or credentials.
+// Keep the original journal path for resumable jobs across all cabinets. Store references only, never uploads or credentials.
 export function publisher(root,api,{sync=syncMain,stage=stageLesson,store=journal(root),wait=delay,tries=90}={}) {
   let job=store.load(),draft,active=false;
   const snapshot=()=>job?{...job,active,pr:job.number?'https://github.com/'+repo+'/pull/'+job.number:null}:null;
@@ -107,7 +107,7 @@ export function publisher(root,api,{sync=syncMain,stage=stageLesson,store=journa
       const params={...input,repository:root,baseRef};
       const {summary}=stage(params);
       if (summary.repeated) {draft=null;return summary;}
-      await validatePublic(input.tex,summary.date);
+      await validatePublic(input.tex,summary.date,summary.studentId);
       clearTimeout(draft?.timer);
       const timer=setTimeout(()=>{if (draft?.timer===timer) draft=null;},15*60*1000);
       timer.unref();
@@ -123,7 +123,8 @@ export function publisher(root,api,{sync=syncMain,stage=stageLesson,store=journa
       clearTimeout(draft.timer);
       draft=null;
       const {date,baseSha}=candidate.summary;
-      job={id,date,baseSha,branch:'teacher-pdf/'+pilot+'/'+date+'-'+id.slice(0,16)};
+      const studentId=candidate.summary.studentId||candidate.input.student;
+      job={id,date,studentId,baseSha,branch:'teacher-pdf/'+studentId+'/'+date+'-'+id.slice(0,16)};
       update('prepare','Повторно сверяю файлы и версию кабинета…');
       return launch(candidate);
     },

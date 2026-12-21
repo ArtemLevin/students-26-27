@@ -42,6 +42,13 @@ test('preview in the local teacher navigator on desktop and a narrow screen',
     await send(id+'/url',{url:app.url});
     await js("document.querySelector('.section-head .ls-open').click()");
     await wait("document.querySelector('#lesson').open && !document.querySelector('#ls-fields').disabled");
+    assert.equal(await js("return document.querySelector('#ls-student').options.length"),25);
+    for(const id of ['nadya_klimenko','filipp_luzianin']){
+      await js(`const s=document.querySelector('#ls-student');document.querySelector('#ls-title').value='test';
+        s.value='${id}';s.dispatchEvent(new Event('change'));`);
+      await wait("!document.querySelector('#ls-fields').disabled");
+      assert.equal(await js("return document.querySelector('#ls-title').value"),'');
+    }
     await js(`
       const data=new DataTransfer();
       const meta={version:1,studentId:'filipp_luzianin',lessonDate:'2099-12-20',title:'Путь и время',
