@@ -78,6 +78,15 @@ try{
    }else{
     const status=await until("(()=>{const h=document.querySelector('atlas-learning-coverage');return h&&['ready','error'].includes(h.dataset.status)?h.dataset.status:null})()");
     assert.equal(status,'ready');
+    if(page.endsWith('/site/index.html')){
+      await until("!!document.body.dataset.atlasHome");
+      const home=await run(`(()=>{const r=document.querySelector('atlas-student-home').shadowRoot;
+        r.querySelector('.actions button').click();
+        return {name:r.querySelector('.brand strong').textContent,open:r.querySelector('details').open,
+          count:r.querySelectorAll('article').length,latest:r.querySelector('.latest a')?.href||null};})()`);
+      const latest=[...lessons].sort((a,b)=>b.date.localeCompare(a.date))[0];
+      assert.deepEqual(home,{name:contract.studentName,open:true,count:lessons.length,latest:latest?new URL(latest.href,url).href:null});
+    }
     const unified=await run("document.querySelector('atlas-learning-coverage').dataset.heatmapVersion==='2'");
     if(unified)await run("document.querySelector('atlas-learning-coverage').shadowRoot.querySelector('[data-heatmap-view=matrix]').click()");
     const actual=await run("(()=>{const h=document.querySelector('atlas-learning-coverage');return {total:+h.dataset.total,covered:+h.dataset.covered,fresh:+h.dataset.newCount,cells:h.shadowRoot.querySelectorAll('button[data-skill]').length}})()");
