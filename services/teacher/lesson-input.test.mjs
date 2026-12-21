@@ -142,3 +142,19 @@ test('generated checklist rejects mismatched identity, date, invented skills and
   const empty=attachChecklist(tex(''),{...data,skills:[]},ctx,data.lessonDate);
   assert.throws(()=>prepareLesson(empty,ctx,{},yes),/без новых/);
 });
+
+test('public HAOS accepts null, rejects the CLI spelling and still verifies statements',async()=>{
+  const {validatePublic}=await import('./publication.mjs');
+  const statement='Найдите скорость тела.';
+  const build=(obligation,task=statement)=>Buffer.from('\\begin{document}\n\\pagehead{Тренировочный блок}\n\\begin{enumerate}\n\\item '+statement+
+    '\n\\end{enumerate}\n\\pagehead{Ответы}\n\\end{document}\n'+marker({...haos,input:{
+      teacherKey:null,timezone:null,hasFigures:false,
+      plan:{version:1,studentKey:null,checklistId:null,subject:'physics',mode:'A',
+        days:[{exercises:1,formulas:0,parts:[]}]},
+      blocks:[{tasks:[{stream:'exercise',number:1,part:0,statement:task,obligation}]}]
+    }}));
+  const verify=bytes=>validatePublic(bytes,data.lessonDate,studentId);
+  await verify(build(null));
+  await assert.rejects(verify(build('unknown')),/obligation.*unknown.*null/);
+  await assert.rejects(verify(build(null,'Другая задача.')),/текст заданий/);
+});

@@ -37,13 +37,23 @@ export async function validatePublic(tex,date,studentId=pilot) {
     const marker=parseMarker(text);
     if (!marker) return;
     if (marker.type!=='checklist'||Object.keys(marker).some(k=>!['format','type','assignmentId','input','subject','attempt'].includes(k))) throw Error();
+    // "unknown" is a CLI option, never a public assignment value.
+    if (marker.input?.blocks?.some(block=>block?.tasks?.some(task=>task?.obligation==='unknown'))) {
+      throw new Stop('В блоке HAOS замените "obligation": "unknown" на "obligation": null во всех заданиях с неизвестной обязательностью.');
+    }
     const {decode}=await import('../homework/materials.mjs');
     const {publicChecklist}=await import('../homework/publish.mjs');
     const base=date.slice(8)+'.'+date.slice(5,7)+'.'+date.slice(2,4);
     const decoded=decode(describe('students/'+studentId+'/tex_docs/'+base+'.tex'),tex);
     if (!isDeepStrictEqual(publicChecklist(marker.input),marker.input) ||
         !isDeepStrictEqual(decoded.value,marker.input)) throw Error();
-  } catch {throw new Stop('Публичный блок HAOS не прошёл проверку. Сверьте его с тренировочными заданиями.');}
+  } catch (error) {
+    if (error instanceof Stop) throw error;
+    if (['order','statement','count'].includes(error.message)) {
+      throw new Stop('В HAOS и тренировочном блоке различаются количество, порядок или текст заданий.');
+    }
+    throw new Stop('Публичный блок HAOS не прошёл проверку. Сверьте его с тренировочными заданиями.');
+  }
 }
 
 function journal(root) {

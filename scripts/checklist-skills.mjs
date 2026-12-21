@@ -3,6 +3,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {validatePublic} from '../services/teacher/publication.mjs';
 import {context} from '../services/teacher/lesson-stage.mjs';
 import {previewLesson} from '../services/teacher/lesson-input.mjs';
 
@@ -37,10 +38,13 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
     }else if(mode==='attach'&&dst&&!extra.length){
       const data=JSON.parse(read(json).toString('utf8').replace(/^\uFEFF/,''));
       const out=attachChecklist(read(src),data,ctx,date);
+      await validatePublic(out,date,id);
       writeFileSync(dst,out,{flag:'wx',mode:0o600});
       console.log('verified',data.skills.length);
     }else if(mode==='check'&&src&&!json){
-      const draft=checkChecklist(read(src),ctx,date);
+      const bytes=read(src);
+      const draft=checkChecklist(bytes,ctx,date);
+      await validatePublic(bytes,date,id);
       console.log(JSON.stringify({studentId:id,date,hasHaos:draft.hasHaos,skills:draft.skills.length}));
     }else throw Error('catalog STUDENT | attach STUDENT YYYY-MM-DD draft.tex lesson.json final.tex | check STUDENT YYYY-MM-DD final.tex');
   }catch(e){
