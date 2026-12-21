@@ -10,7 +10,18 @@ if (!/^[a-z0-9]+(?:_[a-z0-9]+)*$/.test(student ?? '')) throw new Error('Expected
 const root = process.cwd();
 const cabinet = `students/${student}`;
 const pdf = process.env.CABINET_PDF === 'true';
-if (pdf) {
+if(process.env.CABINET_REVIEW==='true'){
+  const {reviewPlan,reviewStem}=await import('../../services/teacher/review.mjs');
+  const {context}=await import('../../services/teacher/lesson-stage.mjs');
+  const {date,attempt}=loadJson(cabinet+'/site/data/homework-reviews.json').reviews.at(-1);
+  const stem=cabinet+'/review_docs/'+reviewStem(date,attempt);
+  const tex=fs.readFileSync(stem+'.tex'),bytes=fs.readFileSync(stem+'.pdf');
+  if(date!==process.env.CABINET_DATE||bytes.slice(0,5).toString()!=='%PDF-'||bytes.length>50000000)
+    throw Error('Invalid review date or PDF');
+  const {summary}=reviewPlan({root,ctx:context(root,student),tex,pdf:bytes,date});
+  if(!summary.repeated||summary.attempt!==attempt)throw Error('Incorrect review link');
+  console.log('Verified review PDF, HAOS assignment and lesson link');
+}else if (pdf) {
   checkPdfLesson({student, date: process.env.CABINET_DATE, read: file => fs.readFileSync(file)});
   console.log('Checked PDF, lesson links, date and archive entry');
 }

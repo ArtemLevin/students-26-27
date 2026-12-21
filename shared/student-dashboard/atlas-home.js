@@ -21,12 +21,15 @@ export async function mountHome({contract,rows,root,levels,model,catalog,marker}
     a.href=href;
     return a;
   }
+  const slots=new Map();
   function materials(parent,row){
     const group=add(parent,'div',null,'actions');
-    for(const [label,path] of [['Открыть',row.href],['PDF',row.materials?.pdf],['TeX',row.materials?.tex],['Практикум',row.materials?.lab]]){
+    if(!slots.has(row.date))slots.set(row.date,[]);
+    slots.get(row.date).push(group);
+    for(const [label,path] of [['Пособие',row.href],['PDF',row.materials?.pdf],['TeX',row.materials?.tex],['Практикум',row.materials?.lab]]){
       if(typeof path!=='string'||!path)continue;
       const url=new URL(path,document.baseURI);
-      if(url.origin===root.origin&&url.pathname.startsWith(root.pathname))link(group,label,url,label==='Открыть');
+      if(url.origin===root.origin&&url.pathname.startsWith(root.pathname))link(group,label,url,label==='Пособие');
     }
   }
   const date=d=>d.split('-').reverse().join('.');
@@ -84,6 +87,27 @@ export async function mountHome({contract,rows,root,levels,model,catalog,marker}
     add(card,'small',date(row.date),'kicker');add(card,'h3',row.title);
     materials(card,row);
   }
+  // The optional manifest contains only lesson dates and attempt numbers.
+  // Never render paths, grades or feedback text supplied by an uploaded file.
+  if(marker)void fetch(new URL('site/data/homework-reviews.json',root),{cache:'no-store'})
+    .then(async response=>{
+      if(response.status===404)return;
+      if(!response.ok)throw Error();
+      const data=await response.json();
+      if(data.studentId!==studentId||data.version!==1||!Array.isArray(data.reviews))throw Error();
+      for(const row of data.reviews){
+        const {date:d,attempt:n}=row;
+        if(!slots.has(d)||!/^\d{4}-\d\d-\d\d$/.test(d)||!Number.isInteger(n)||n<1||n>999)continue;
+        const stem=d.slice(2).split('-').reverse().join('.')+'-review'+(n===1?'':'-attempt-'+n);
+        for(const group of slots.get(d)){
+          const pdf=new URL('review_docs/'+stem+'.pdf',root);
+          const a=link(group,n===1?'Ревью ДЗ':'Ревью ДЗ · '+n,pdf);
+          a.classList.add('review');
+          a.setAttribute('aria-label','Ревью домашнего задания за '+date(d)+', попытка '+n+', PDF');
+          group.insertBefore(a,group.querySelector('.btn:not(.primary):not(.review)'));
+        }
+      }
+    }).catch(()=>add(heading,'p','Не удалось загрузить список ревью. Обновите страницу.'));
   function jump(target){
     if(target.tagName==='DETAILS')target.open=true;
     target.scrollIntoView();

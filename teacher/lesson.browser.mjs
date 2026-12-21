@@ -86,6 +86,11 @@ test('preview in the local teacher navigator on desktop and a narrow screen',
     }
     await js("document.querySelector('#ls-reset').click()");
     assert.ok(await js("return document.querySelector('#ls-run').disabled && !document.querySelector('#ls-title').value"));
+    await js("document.querySelector('#ls-close').click();document.querySelector('[data-slug=filipp_luzianin] .ls-review').click()");
+    await wait("!document.querySelector('#ls-fields').disabled && document.querySelector('#ls-lesson').options.length>1");
+    assert.ok(await js("return document.querySelector('#ls-lessonFields').hidden && !document.querySelector('#ls-reviewFields').hidden"));
+    assert.equal(await js("return document.querySelectorAll('.ls-review').length"),25);
+    assert.ok(await js("return document.querySelector('#ls-run').disabled && document.querySelector('#ls-form').scrollWidth<=document.querySelector('#ls-form').clientWidth+1"));
     // Exercise browser consent and the job display without connecting to GitHub.
     let sent=0;
     const fake=await startTeacher(undefined,{
