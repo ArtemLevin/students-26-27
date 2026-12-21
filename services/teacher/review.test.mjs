@@ -108,3 +108,39 @@ test('teacher HTTP form previews only the selected homework, without writing or 
   assert.ok(!JSON.stringify(result).includes(task.statement));
   assert.equal(git('status','--porcelain'),'');
 });
+
+test('first review creates a new branch and PR, only a missing publication ref is optional',async()=>{
+  const {github,repo,openPull}=await import('./github.mjs');
+  const baseSha='a'.repeat(40),head='b'.repeat(40);
+  const job={kind:'review',branch:'teacher-review/demo/2026-12-10-test',studentId:'demo',date:'2026-12-10',baseSha};
+  const source={full_name:repo};
+  let branch;
+  const api=github('test',async(url,{method,body})=>{
+    const route=url.split(repo+'/')[1];
+    const input=body&&JSON.parse(body);
+    const ok=value=>Response.json(value);
+    if(route==='git/ref/heads/main')return ok({object:{sha:baseSha}});
+    if(route.startsWith('pulls?'))return ok([]);
+    if(route==='git/commits/'+baseSha)return ok({tree:{sha:baseSha}});
+    if(route==='git/blobs')return ok({sha:'c'.repeat(40)});
+    if(route==='git/trees'){
+      assert.deepEqual(input.tree.map(x=>x.path),files.map(x=>x.path));
+      return ok({sha:'d'.repeat(40)});
+    }
+    if(route==='git/ref/heads/'+job.branch||route==='git/ref/heads/other')return new Response(null,{status:404});
+    assert.equal(method,'POST');
+    if(route==='git/commits')return ok({sha:head});
+    if(route==='git/refs'){branch=input.ref;return ok({});}
+    if(route==='pulls'){
+      assert.equal(branch,'refs/heads/'+job.branch);
+      assert.match(input.title,/Ревью/);
+      return ok({number:101,head:{ref:input.head,sha:head,repo:source},base:{ref:'main',repo:source}});
+    }
+    assert.fail(route);
+  });
+  const files=['review_docs/10.12.26-review.tex','review_docs/10.12.26-review.pdf','site/data/homework-reviews.json']
+    .map(name=>({path:'students/demo/'+name,content:Buffer.from(name)}));
+  await openPull(api,job,files,()=>{});
+  assert.equal(job.number,101);
+  await assert.rejects(api('git/ref/heads/other'),/404/);
+});

@@ -1,4 +1,4 @@
-// One repository and one branch family. No credentials, URLs or Git paths from the browser.
+// One repository and two publication branch prefixes. No credentials, URLs or Git paths from the browser.
 export const repo = 'ArtemLevin/students-26-27';
 // Read Actions runs and their jobs so a repository-scoped personal token suffices.
 const required = {
@@ -18,7 +18,7 @@ export function github(token,transport=fetch) {
       body:body===undefined?undefined:JSON.stringify(body)
     });
     if (!response.ok) {
-      if (response.status===404 && route.startsWith('git/ref/heads/teacher-pdf/')) return null;
+      if (response.status===404 && method==='GET' && /^git\/ref\/heads\/teacher-(?:pdf|review)\//.test(route)) return null;
       throw new Stop('GitHub вернул код '+response.status+'. Проверьте права, состояние ветки и правила репозитория.');
     }
     return response.json();
