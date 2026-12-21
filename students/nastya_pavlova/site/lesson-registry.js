@@ -5,6 +5,179 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-21",
+  "ktpRefs": [],
+  "href": "21.12.26.html",
+  "title": "Векторы, вероятности и математические модели",
+  "navTitle": "Векторы, вероятности и математические модели",
+  "navSubtitle": "Векторы, вероятности и математические модели",
+  "summary": "Векторы, вероятности и математические модели",
+  "topics": [
+    "Векторы, вероятности и математические модели"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "vec_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Координаты вектора",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Длина вектора",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Сложение векторов",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Вычитание векторов",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Умножение вектора на число",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Скалярное произведение",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "prob_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Классическая вероятность",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "prob_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Интерпретация вероятности по условию",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "prob_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Противоположное событие",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "cprob_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Правило сложения несовместных событий",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "cprob_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Правило умножения независимых событий",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "cprob_09",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Дерево вероятностей",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "cprob_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Событие «хотя бы одно» через дополнение",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Умножение степеней с одинаковым основанием",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Степень степени",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Иррациональное уравнение с одним радикалом",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "app_12",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Физическая формула и ограничения",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "app_15",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Проверка допустимости полученного значения",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Равномерное движение: S = vt",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Смеси и сплавы",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_15",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Разбавление раствора",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "func_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Обратная пропорциональность",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "21.12.26.html",
+    "pdf": "../pdf_docs/21.12.26.pdf",
+    "tex": "../tex_docs/21.12.26.tex"
+  }
+},
+{
   "date": "2026-12-16",
   "ktpRefs": [],
   "href": "16.12.26.html",
