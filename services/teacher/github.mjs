@@ -109,7 +109,10 @@ export async function checkAndMerge(api,job) {
   const failed=runs.find(x=>x.conclusion && !['success','neutral','skipped'].includes(x.conclusion));
   requireState(!failed,'Проверки GitHub не пройдены. Откройте PR для просмотра ошибок.');
   if (runs.some(x=>x.status!=='completed')) return null;
-  for (const [workflow,names] of Object.entries(required)) {
+  for (const [workflow,checks] of Object.entries(required)) {
+    // Bootstrap adds the whole site, so CI runs the full matrix instead of the single-lesson job.
+    const names=(job.newCabinet||job.programChanged)&&workflow==='student-dashboard-tests'
+      ?['student platform v2 contract','LEVIN / ATLAS contract','merge gate']:checks;
     const run=runs.find(x=>x.path==='.github/workflows/'+workflow+'.yml');
     if (!run) return null;
     requireState(run.conclusion==='success','Обязательная проверка пропущена.');

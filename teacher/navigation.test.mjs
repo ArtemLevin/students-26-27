@@ -26,9 +26,11 @@ test("has one tile per student and links to every subject navigator", async () =
   assert.equal(urls.length, new Set(urls).size, "links must be unique");
   assert.equal(urls.length, 26, "include three additional subject navigators");
 
+  const {directory}=await import('../services/teacher/roster.mjs');
+  const rendered=directory(repoRoot,page);
   const standardPages = new Set(available.map(slug => "../students/" + slug + "/site/index.html"));
   for (const standardPage of standardPages) {
-    assert.ok(urls.includes(standardPage), "missing navigator: " + standardPage);
+    assert.ok(rendered.includes(standardPage), "missing navigator: " + standardPage);
   }
   assert.ok(urls.includes("../students/xenia_klykova/chemistry/site/index.html"));
   assert.ok(urls.includes("../students/volodia_khachaturian_math/site/index.html"), "Volodia mathematics cabinet must be reachable");

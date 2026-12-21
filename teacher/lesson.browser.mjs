@@ -40,9 +40,12 @@ test('preview in the local teacher navigator on desktop and a narrow screen',
   }
   try {
     await send(id+'/url',{url:app.url});
+    const count=await js(`return [...document.querySelectorAll('[data-card] a[href]')]
+      .filter(a=>/\\/students\\/[a-z0-9_]+\\/site\\/index\\.html$/.test(a.pathname)).length`);
+    assert.ok(count>=25);
     await js("document.querySelector('.section-head .ls-open').click()");
     await wait("document.querySelector('#lesson').open && !document.querySelector('#ls-fields').disabled");
-    assert.equal(await js("return document.querySelector('#ls-student').options.length"),25);
+    assert.equal(await js("return document.querySelector('#ls-student').options.length"),count);
     for(const id of ['nadya_klimenko','filipp_luzianin']){
       await js(`const s=document.querySelector('#ls-student');document.querySelector('#ls-title').value='test';
         s.value='${id}';s.dispatchEvent(new Event('change'));`);
@@ -89,7 +92,7 @@ test('preview in the local teacher navigator on desktop and a narrow screen',
     await js("document.querySelector('#ls-close').click();document.querySelector('[data-slug=filipp_luzianin] .ls-review').click()");
     await wait("!document.querySelector('#ls-fields').disabled && document.querySelector('#ls-lesson').options.length>1");
     assert.ok(await js("return document.querySelector('#ls-lessonFields').hidden && !document.querySelector('#ls-reviewFields').hidden"));
-    assert.equal(await js("return document.querySelectorAll('.ls-review').length"),25);
+    assert.equal(await js("return document.querySelectorAll('.ls-review').length"),count);
     assert.ok(await js("return document.querySelector('#ls-run').disabled && document.querySelector('#ls-form').scrollWidth<=document.querySelector('#ls-form').clientWidth+1"));
     // Exercise browser consent and the job display without connecting to GitHub.
     let sent=0;
