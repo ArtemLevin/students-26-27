@@ -15,9 +15,36 @@ import {projectPilotIndex} from '../../pipeline/student/publish/pilot-index.mjs'
 import {checkPdfLesson, pdfScope} from '../../scripts/ci/pdf-lesson.mjs';
 import {prepareLesson} from './lesson-input.mjs';
 
-const studentId = 'filipp_luzianin';
-const dir = 'students/'+studentId+'/';
-const site = dir+'site/';
+// Only the subject cabinets linked from the teacher roster may be staged.
+const cabinets=new Set([
+  "nastya_pavlova",
+  "anna_bannova",
+  "anna_trapeznikova",
+  "volodia_khachaturian",
+  "volodia_khachaturian_math",
+  "daniil_khriastov",
+  "denis_ermolaev",
+  "ekaterina",
+  "ekaterina_gnedkova",
+  "kirill_zinoviev",
+  "kiril_zinoviev_physics",
+  "xenia_vasilchenko",
+  "xenia_klykova",
+  "mark_gukin",
+  "matvey_gorbachev",
+  "nadya_klimenko",
+  "nikol_sarkisyants",
+  "sofya_kalney",
+  "sofya_luzianina",
+  "sofya_khomenko",
+  "timofey",
+  "filipp_luzianin",
+  "jaroslav_vereschagin",
+  "jaroslav_gavrilov",
+  "agnia"
+]);
+const physics=new Set(['filipp_luzianin','kiril_zinoviev_physics','volodia_khachaturian','sofya_luzianina']);
+export const available=id=>cabinets.has(id);
 const mapCheck = fileURLToPath(new URL('../../scripts/ci/pdf-map-check.mjs',import.meta.url));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const env = Object.fromEntries(Object.entries(process.env).filter(([k])=>!/^GIT_|TOKEN/i.test(k)));
@@ -44,7 +71,7 @@ function checkPdf(pdf) {
 }
 
 // The temporary clone borrows objects locally. Restore only the selected cabinet.
-function checkout(repository, root, base) {
+function checkout(repository, root, base, dir) {
   git(path.dirname(root),'clone','--quiet','--shared','--no-checkout','--',repository,root);
   const files = git(root,'ls-tree','-r','-z',base,'--',dir).split('\0').filter(Boolean);
   if (!files.length || files.some(row=>!/^100(644|755) blob /.test(row))) {
@@ -53,17 +80,19 @@ function checkout(repository, root, base) {
   git(root,'restore','--source='+base,'--worktree','--',dir);
 }
 
-function context(root) {
+export function context(root,studentId) {
+  if(!available(studentId))throw Error('Неизвестный кабинет');
   const local = file=>resolveStudentContractPath(root,studentId,file);
   const contract = validateStudentContractData(loadJson(local('student-contract.json')),{studentId});
   const catalog = loadCompetencyCatalog(local(contract.competencies.catalog));
   const plan = validateKtpPlanData(loadJson(local(contract.planning.plan)),{studentId});
-  return {studentId,subject:'physics',catalog,plan};
+  return {studentId,subject:physics.has(studentId)?'physics':'math',catalog,plan,practice:!!contract.practice.config};
 }
 
 // baseRef is server configuration (HEAD for the local CLI, origin/main after fetch).
 export function stageLesson({repository,baseRef='HEAD',student,tex,pdf,form={},confirmation,expectedId}) {
-  if (student !== studentId) throw Error('Пилот доступен только для кабинета физики Филиппа');
+  if (!available(student)) throw Error('Неизвестный кабинет');
+  const studentId=student,dir='students/'+studentId+'/',site=dir+'site/';
   if (!['HEAD','origin/main'].includes(baseRef)) throw Error('Недопустимая база');
   const repo = fs.realpathSync(repository);
   const revision = ()=>git(repo,'rev-parse','--verify',baseRef+'^{commit}');
@@ -72,8 +101,9 @@ export function stageLesson({repository,baseRef='HEAD',student,tex,pdf,form={},c
   const temp = fs.mkdtempSync(path.join(os.tmpdir(),'teacher-stage-'));
   const root = path.join(temp,'work');
   try {
-    checkout(repo,root,baseSha);
-    const input = prepareLesson(tex,context(root),form,confirmation);
+    checkout(repo,root,baseSha,dir);
+    const ctx=context(root,studentId);
+    const input = prepareLesson(tex,ctx,form,confirmation);
     if (input.needsReview) throw Error('Подтвердите сопоставление с КТП');
     const date = input.intent.lessonDate;
     const {base} = normalizeLessonDate(date);
@@ -83,9 +113,19 @@ export function stageLesson({repository,baseRef='HEAD',student,tex,pdf,form={},c
     const file = p=>path.join(root,p);
     const exists = p=>fs.existsSync(file(p));
     const read = p=>fs.readFileSync(file(p));
-    const before = new Map([registry,index].map(p=>[p,read(p).toString()]));
+    const before = new Map([registry,index,site+"dashboard.js"].filter(exists).map(p=>[p,read(p).toString()]));
     const repeated = exists(page) || exists(meta);
     if (repeated && !(exists(page) && exists(meta))) throw Error('Неполная запись занятия');
+    if(ctx.practice && input.intent.outcomes.length){
+      const practiceDisposition=confirmation?.practice;
+      if(!['manual','none'].includes(practiceDisposition))throw Error('Укажите решение по практике');
+      const labels=new Map(ctx.catalog.data.groups.flatMap(g=>g.items.map(i=>[i.id,i.title])));
+      const outcomes=input.intent.outcomes.map(({competencyId,evidenceAnchor,relation})=>({
+        competencyId,evidenceAnchor,relation,label:labels.get(competencyId),practiceDisposition
+      }));
+      const record={version:1,studentId,lessonDate:date,outcomes};
+      uploads.set(site+'data/practice-publications/'+date+'.json',Buffer.from(JSON.stringify(record,null,2)+'\n'));
+    }
     const incoming = [];
     for (const [p,bytes] of uploads) {
       if (exists(p)) {
@@ -99,7 +139,7 @@ export function stageLesson({repository,baseRef='HEAD',student,tex,pdf,form={},c
     }
     const plan = buildV2PublicationPlan({root,studentId,...input});
     if (!plan.executable || (repeated && plan.writes.length)) throw Error('Конфликт с опубликованным занятием');
-    const allowed = new Set([page,meta,registry,index,site+'data/ktp-state.json']);
+    const allowed = new Set([page,meta,registry,index,site+'dashboard.js',site+'data/ktp-state.json']);
     if (plan.writes.some(w=>!allowed.has(w.path))) throw Error('План затрагивает посторонние файлы');
     const paths = incoming.concat(plan.writes.map(w=>w.path));
     const result = executeV2Publication({root,plan});
@@ -110,7 +150,8 @@ export function stageLesson({repository,baseRef='HEAD',student,tex,pdf,form={},c
     }
     checkPdfLesson({student:studentId,date,read});
     const rows = loadLessonRegistry(file(registry));
-    if (projectPilotIndex(source(index),source(registry)) !== source(index) ||
+    if (!source(index).includes('data-atlas-learning-coverage') ||
+        (studentId==='filipp_luzianin' && projectPilotIndex(source(index),source(registry)) !== source(index)) ||
         !exists(site+rows[0].href)) throw Error('Проверьте ссылку на последнее занятие');
     const maps = execFileSync(process.execPath,[mapCheck,studentId],{
       cwd:root,env,timeout:30000,encoding:'utf8',stdio:['ignore','pipe','pipe']

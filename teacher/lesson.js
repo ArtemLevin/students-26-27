@@ -2,8 +2,9 @@
   'use strict';
   const by = id => document.getElementById('ls-'+id);
   const dialog = document.getElementById('lesson');
-  const student = 'filipp_luzianin';
-  const tile = document.querySelector('[data-slug="'+student+'"]');
+  let student,practice=false;
+  const chooser=by('student');
+  const names=new Map();
   const csrf = document.querySelector('meta[name=atlas-session]').content;
   const tabs = [...dialog.querySelectorAll('[data-pane]')];
   const files = {};
@@ -34,8 +35,10 @@
   }
   tabs.forEach(tab=>tab.onclick=()=>pane(tab.dataset.pane));
   function refresh() {
-    by('fields').disabled=busy;
-    by('run').disabled=busy || !files.pdf || !validTex || (!picked.size && !by('allow').checked);
+    chooser.disabled=busy;
+    by('fields').disabled=busy||!catalog.length;
+    by('practiceLabel').hidden=!practice||!picked.size;
+    by('run').disabled=busy || (practice&&picked.size&&!by('practice').value) || !files.pdf || !validTex || (!picked.size && !by('allow').checked);
     by('empty').hidden=!!picked.size;
   }
   function invalidate() {
@@ -207,7 +210,7 @@
     if (!job) return;
     const labels={waiting:'ожидание',success:'успешно',skipped:'пропущено',failed:'ошибка',unknown:'нет данных'};
     const date=job.date.split('-').reverse().join('.');
-    area.replaceChildren(node('strong','Публикация · '+date),node('p',job.message));
+    area.replaceChildren(node('strong','Публикация · '+(names.get(job.studentId||'filipp_luzianin')||job.studentId)+' · '+date),node('p',job.message));
     if (job.number) {
       const link=node('a','Открыть PR #'+job.number);
       link.href=job.pr;
@@ -255,14 +258,14 @@
     submit.className='ls-primary';
     submit.disabled=true;
     approve.onchange=()=>{submit.disabled=!approve.checked||publishing;};
-    box.append(node('p','GitHub создаст PR для Филиппа. После успешных проверок сервис автоматически объединит его с main.'),label,submit);
+    box.append(node('p','GitHub создаст PR для выбранного кабинета. После успешных проверок сервис автоматически объединит его с main.'),label,submit);
   }
 
   function showResult(result) {
     const box=by('summary'), list=node('ul','');
     const date=s=>s.split('-').reverse().join('.');
     box.replaceChildren(node('h4',result.repeated?'Занятие уже есть':'Проверка пройдена'),
-      node('strong',date(result.date)+' · '+result.title));
+      node('strong',names.get(result.studentId)+' · '+date(result.date)+' · '+result.title));
     list.append(node('li','Последнее занятие в кабинете — '+date(result.latest)),
       node('li','Круговая и матричная карты проверены. Оценки освоения сохранены.'));
     for (const warning of result.warnings) list.append(node('li',warning));
@@ -289,6 +292,7 @@
       body.set('student',student);
       body.set('form',JSON.stringify({title:by('title').value,lessonDate:by('date').value,skills:[...picked.values()]}));
       body.set('confirmed','true');
+      if(practice&&picked.size)body.set('practice',by('practice').value);
       body.set('allowEmpty',String(!picked.size && by('allow').checked));
       const result=await request('preview',body);
       showResult(result);
@@ -297,15 +301,26 @@
     finally {busy=false;refresh();}
   };
 
-  async function open() {
-    dialog.showModal();
+  async function open(id) {
+    if(busy)return;
+    if(id!==student){
+      student=id;
+      chooser.value=id;
+      catalog=[];
+      practice=false;
+      by('reset').onclick();
+      by('results').replaceChildren();
+    }
+    if(!dialog.open)dialog.showModal();
     if (!catalog.length) {
       busy=true;
       by('date').value=today();
       pane('pdf');
       refresh();
       try {
-        const response=await request('catalog');
+        const response=await request('catalog?student='+encodeURIComponent(student));
+        if(response.studentId!==student)throw Error();
+        practice=response.practice;
         catalog=response.skills;
         enabled=response.enabled;
         if (enabled) await readJob();
@@ -336,10 +351,25 @@
     pane('pdf');
   };
   by('close').onclick=()=>dialog.close();
-  const add=button('+ Добавить занятие',open);
-  add.className='ls-open';
-  tile.append(add);
-  const shortcut=button('+ Занятие · Филипп Лузянин',open);
+  by('practice').onchange=invalidate;
+  chooser.onchange=()=>open(chooser.value);
+  for(const tile of document.querySelectorAll('[data-card]')){
+    const ids=new Set();
+    for(const a of tile.querySelectorAll('a[href]')){
+      const id=a.pathname.match(/\/students\/([a-z0-9_]+)\/site\/index\.html$/)?.[1];
+      if(id)ids.add(id);
+    }
+    for(const id of ids){
+      const subject=['filipp_luzianin','kiril_zinoviev_physics','volodia_khachaturian','sofya_luzianina'].includes(id)?'Физика':'Математика';
+      const label=tile.dataset.name+' · '+subject;
+      names.set(id,label);
+      chooser.add(new Option(label,id));
+      const add=button(ids.size>1?'+ Занятие · '+subject:'+ Добавить занятие',()=>open(id));
+      add.className='ls-open';
+      tile.append(add);
+    }
+  }
+  const shortcut=button('+ Добавить занятие',()=>open(student||'filipp_luzianin'));
   shortcut.className='ls-open';
   document.querySelector('.section-head p').replaceWith(shortcut);
 })();

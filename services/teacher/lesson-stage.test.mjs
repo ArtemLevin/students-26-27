@@ -88,7 +88,7 @@ test('reject stale previews, malformed PDFs and cross-cabinet requests without t
   const {summary} = stageLesson(input);
   assert.throws(()=>stageLesson({...input,expectedId:summary.id,tex:Buffer.from('changed')}),/устарел/);
   assert.throws(()=>stageLesson({...input,pdf:Buffer.from('%PDF-1.4\n%%EOF')}),/PDF/);
-  assert.throws(()=>stageLesson({...input,student:'other'}),/Пилот/);
+  assert.throws(()=>stageLesson({...input,student:'other'}),/Неизвестный кабинет/);
   assert.equal(git(repository,'status','--porcelain'),status);
   assert.equal(fs.readFileSync(path.join(repository,index),'utf8'),'uncommitted');
 });

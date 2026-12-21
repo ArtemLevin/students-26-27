@@ -4,14 +4,14 @@ import path from 'node:path';
 import {randomBytes} from 'node:crypto';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {spawn} from 'node:child_process';
-import {loadCompetencyCatalog} from '../../pipeline/student/publication-contract.mjs';
+
 import {previewLesson} from './lesson-input.mjs';
 import {github,Stop} from './github.mjs';
 import {publisher} from './publication.mjs';
-import {stageLesson} from './lesson-stage.mjs';
+import {stageLesson,available,context} from './lesson-stage.mjs';
 
 const home = fileURLToPath(new URL('../../',import.meta.url));
-const studentId = 'filipp_luzianin';
+
 const secret = ()=>randomBytes(32).toString('hex');
 const types = new Map(Object.entries({html:'text/html',css:'text/css',js:'text/javascript',mjs:'text/javascript',
   json:'application/json',pdf:'application/pdf',tex:'text/plain',png:'image/png',svg:'image/svg+xml',
@@ -69,7 +69,7 @@ async function uploads(req,limit) {
   }
   const data = await new Response(Buffer.concat(chunks),{headers:{'Content-Type':req.headers['content-type']}}).formData();
   const keys = [...data.keys()];
-  if (new Set(keys).size!==keys.length || keys.some(k=>!['student','tex','pdf','form','confirmed','allowEmpty'].includes(k))) throw Error();
+  if (new Set(keys).size!==keys.length || keys.some(k=>!['student','tex','pdf','form','confirmed','allowEmpty','practice'].includes(k))) throw Error();
   return data;
 }
 async function bytes(data,key,max) {
@@ -81,8 +81,6 @@ async function bytes(data,key,max) {
 export async function startTeacher(repository=home,publication=null) {
   const root = fs.realpathSync(repository);
   const asset = name=>fs.readFileSync(path.join(home,'teacher',name),'utf8');
-  const catalog = loadCompetencyCatalog(path.join(root,'students',studentId,'site/data/competency-catalog.json'));
-  const skills = catalog.data.groups.flatMap(g=>g.items.map(({id,title})=>({id,title,group:g.name})));
   const prefix='/'+secret()+'/';
   const reader = await listen(studentReader(root,prefix));
   const cookie = 'atlas_'+secret().slice(0,12)+'='+secret(), csrf=secret();
@@ -107,7 +105,13 @@ export async function startTeacher(repository=home,publication=null) {
         return respond(res,200,asset(req.url.slice(9)),types.get(path.extname(req.url).slice(1)));
       }
       if (req.url==='/teacher/api/job' && publication) return respond(res,200,{job:publication.snapshot()});
-      if (req.url==='/teacher/api/catalog') return respond(res,200,{studentId,skills,enabled:!!publication});
+      if (req.url==='/teacher/api/catalog'||req.url.startsWith('/teacher/api/catalog?')) {
+        const studentId=new URL(req.url,origin).searchParams.get('student')??'filipp_luzianin';
+        if(!available(studentId))return reject(res,422,'Неизвестный кабинет');
+        const {catalog,practice,subject}=context(root,studentId);
+        const skills=catalog.data.groups.flatMap(g=>g.items.map(({id,title})=>({id,title,group:g.name})));
+        return respond(res,200,{studentId,skills,practice,subject,enabled:!!publication});
+      }
       return reject(res,404);
     }
     if (req.method!=='POST'||req.headers.origin!==origin||req.headers['x-atlas-session']!==csrf) return reject(res,403);
@@ -128,13 +132,14 @@ export async function startTeacher(repository=home,publication=null) {
     const limit=scan?25100000:75500000;
     if (Number(req.headers['content-length'])>limit) return reject(res,413,'Слишком большой файл');
     const data=await uploads(req,limit);
-    if (data.get('student')!==studentId) return reject(res,422,'Этот кабинет пока недоступен');
+    const studentId=data.get('student');
+    if (!available(studentId)) return reject(res,422,'Этот кабинет пока недоступен');
     const tex=await bytes(data,'tex',25000000);
     try {
-      if (scan) return respond(res,200,previewLesson(tex,{studentId,subject:'physics',catalog}));
+      if (scan) return respond(res,200,previewLesson(tex,context(root,studentId)));
       const form=JSON.parse(data.get('form'));
       const pdf=await bytes(data,'pdf',50000000);
-      const confirmation={confirmed:data.get('confirmed')==='true',allowEmpty:data.get('allowEmpty')==='true'};
+      const confirmation={practice:data.get('practice'),confirmed:data.get('confirmed')==='true',allowEmpty:data.get('allowEmpty')==='true'};
       const input={repository:root,student:studentId,tex,pdf,form,confirmation};
       if (publication) {
         try {return respond(res,200,await publication.preview(input));}
