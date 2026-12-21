@@ -5,6 +5,45 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-21",
+  "ktpRefs": [],
+  "href": "21.12.26.html",
+  "title": "Векторы в планиметрии: сложение, вычитание, длина и скалярное произведение",
+  "navTitle": "Векторы в планиметрии: сложение, вычитание, длина и скалярное произведение",
+  "navSubtitle": "Векторы в планиметрии: сложение, вычитание, длина и скалярное произведение",
+  "summary": "Векторы в планиметрии: сложение, вычитание, длина и скалярное произведение",
+  "topics": [
+    "Векторы в планиметрии: сложение, вычитание, длина и скалярное произведение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege02_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege02_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege02_10",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege02_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "21.12.26.html",
+    "pdf": "../pdf_docs/21.12.26.pdf",
+    "tex": "../tex_docs/21.12.26.tex"
+  }
+},
+{
   "date": "2026-12-07",
   "ktpRefs": [
     "ktp-007",
