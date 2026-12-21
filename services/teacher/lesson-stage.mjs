@@ -70,14 +70,19 @@ function checkPdf(pdf) {
   }
 }
 
-// The temporary clone borrows objects locally. Restore only the selected cabinet.
+// A shared clone of a shallow checkout can repack the entire repository.
+// Use a private index and work tree, reading only this student's pinned tree.
 function checkout(repository, root, base, dir) {
-  git(path.dirname(root),'clone','--quiet','--shared','--no-checkout','--',repository,root);
-  const files = git(root,'ls-tree','-r','-z',base,'--',dir).split('\0').filter(Boolean);
+  const files = git(repository,'ls-tree','-r','-z',base,'--',dir).split('\0').filter(Boolean);
   if (!files.length || files.some(row=>!/^100(644|755) blob /.test(row))) {
     throw Error('Кабинет отсутствует или содержит ссылки');
   }
-  git(root,'restore','--source='+base,'--worktree','--',dir);
+  fs.mkdirSync(root);
+  execFileSync('git',['-c','core.autocrlf=false','--work-tree='+root,
+    'restore','--source='+base,'--worktree','--',dir],{
+    cwd:repository,timeout:60000,stdio:'pipe',
+    env:{...env,GIT_INDEX_FILE:path.join(path.dirname(root),'private-index')}
+  });
 }
 
 export function context(root,studentId) {
