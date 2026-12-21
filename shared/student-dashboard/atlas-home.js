@@ -174,7 +174,7 @@ export async function mountHome({contract,rows,root,levels,model,catalog,marker}
   try{await styled;}catch(error){home.remove();throw error;}
   add(document.head,'style',`
     body[data-atlas-home]{display:block!important;margin:0!important;padding:0!important;max-width:none!important}
-    body[data-atlas-home]>:not(atlas-student-home){display:none!important}
+    body[data-atlas-home]>:not(atlas-student-home):not(dialog[open]){display:none!important}
     body[data-atlas-home]::before,body[data-atlas-home]::after{display:none!important}
     atlas-student-home>#map{display:block;width:100%;margin:16px auto;max-width:100%;box-sizing:border-box}
   `);
