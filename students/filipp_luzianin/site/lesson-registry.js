@@ -1,5 +1,39 @@
 export const LESSONS=[
 {
+  "date": "2026-12-22",
+  "ktpRefs": [],
+  "href": "22.12.26.html",
+  "title": "Импульс. Реактивное движение",
+  "navTitle": "Импульс. Реактивное движение",
+  "navSubtitle": "Импульс. Реактивное движение",
+  "summary": "Импульс. Реактивное движение",
+  "topics": [
+    "Импульс. Реактивное движение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "phy9-cons-02-01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-cons-02-02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "phy9-cons-02-03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "22.12.26.html",
+    "pdf": "../pdf_docs/22.12.26.pdf",
+    "tex": "../tex_docs/22.12.26.tex"
+  }
+},
+{
   "date": "2026-12-15",
   "ktpRefs": [
     "ktp-001"
