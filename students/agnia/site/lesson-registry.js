@@ -1,5 +1,29 @@
 export const LESSONS=[
   {
+  "date": "2026-12-22",
+  "ktpRefs": [],
+  "href": "22.12.26.html",
+  "title": "Симметрия",
+  "navTitle": "Симметрия",
+  "navSubtitle": "Симметрия",
+  "summary": "Симметрия",
+  "topics": [
+    "Симметрия"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "m6_geometry_09",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "22.12.26.html",
+    "pdf": "../pdf_docs/22.12.26.pdf",
+    "tex": "../tex_docs/22.12.26.tex"
+  }
+},
+{
   "date": "2026-12-19",
   "ktpRefs": [],
   "href": "19.12.26.html",

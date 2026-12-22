@@ -1,0 +1,562 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric,angles}
+\usepackage{tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkaccent,
+    urlcolor=darkaccent
+}
+
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=5pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.35}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Осевая симметрия}
+\fancyhead[R]{\small Агния Амбарцумова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+    \par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+
+\newcommand{\important}[1]{%
+    \par\smallskip
+    {\color{darkaccent}\bfseries #1}
+    \par\smallskip
+}
+
+\tikzset{
+    flowstart/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=42mm,
+        minimum height=10mm,
+        align=center,
+        inner sep=4pt
+    },
+    flowproc/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=74mm,
+        minimum height=12mm,
+        align=center,
+        inner sep=5pt
+    },
+    flowcond/.style={
+        diamond,
+        aspect=2.7,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=45mm,
+        minimum height=15mm,
+        align=center,
+        inner sep=2pt
+    },
+    flowarrow/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    flowlabel/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small,
+        text=darkaccent
+    }
+}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульный лист
+%-----------------------------------------------------------------------
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+\vspace*{22mm}
+
+{\color{darkaccent}\Large\bfseries МАТЕМАТИКА}
+
+\vspace{17mm}
+
+{\Huge\bfseries Чек-лист}
+
+\vspace{7mm}
+
+{\LARGE\color{accent}
+Осевая симметрия\\[2mm]
+и построение образов фигур}
+
+\vspace{16mm}
+
+{\large Подготовка к ЕГЭ по профильной математике}
+
+\vfill
+
+{\large Агния Амбарцумова}
+
+\vspace{9mm}
+
+{\large 22.12.2026}
+
+\vspace{16mm}
+
+{\small
+Лёвин Артём Александрович\\
+эксклюзивно для Агнии Амбарцумовой}
+
+\vspace{16mm}
+
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt]
+    (-6,0)
+    .. controls (-3.8,0.8) and (-2.1,-0.7) .. (0,0)
+    .. controls (2.2,0.7) and (4.0,-0.8) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.6pt);
+\end{tikzpicture}
+
+\end{center}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% Основной чек-лист
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}1. Что такое осевая симметрия}
+\sectionline
+
+Пусть дана прямая \(a\). Она называется \textbf{осью симметрии}. Точки \(A\)
+и \(A'\) называются симметричными относительно прямой \(a\), если выполнены
+два условия одновременно:
+\begin{enumerate}
+    \item отрезок \(AA'\) перпендикулярен прямой \(a\);
+    \item прямая \(a\) проходит через середину отрезка \(AA'\), то есть
+    \(AH=HA'\), где \(H\) — основание перпендикуляра.
+\end{enumerate}
+
+Коротко говорят так: ось симметрии является серединным перпендикуляром
+к отрезку \(AA'\). Точку \(A'\) называют \textbf{образом} точки \(A\)
+при симметрии относительно оси \(a\) и читают «\(A\) штрих».
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (R) at (7,0);
+  \draw[accent,line width=1.1pt] (-1,0) -- (R) node[right,text=darkaccent] {$a$};
+  \coordinate (A) at (2,2.8);
+  \coordinate (H) at (2,0);
+  \coordinate (A1) at (2,-2.8);
+  \draw[thick] (A) -- (A1);
+  \fill[darkaccent] (A) circle (2pt) node[above left] {$A$};
+  \fill[darkaccent] (A1) circle (2pt) node[below left] {$A'$};
+  \fill[darkaccent] (H) circle (1.6pt) node[above right] {$H$};
+  \pic[draw=darkaccent, angle radius=3.2mm] {right angle=A--H--R};
+  \node[left] at (2,1.4) {\small \(d\)};
+  \node[left] at (2,-1.4) {\small \(d\)};
+\end{tikzpicture}
+
+{\small Точка \(A'\) симметрична точке \(A\): \(AH=HA'=d\) и \(AA'\perp a\).}
+\end{center}
+
+Если точка лежит на самой оси, то её образ совпадает с ней: \(A'=A\).
+Такие точки при симметрии остаются на месте.
+
+\section*{\color{darkaccent}2. Перпендикуляр и как его построить}
+\sectionline
+
+\textbf{Перпендикуляр} к прямой — это прямая, которая пересекает её под углом
+\(90^\circ\). В построениях его удобно проводить с помощью линейки или
+угольника с прямым углом.
+
+\important{Порядок действий}
+\begin{enumerate}
+    \item Приложите сторону линейки (катет угольника) к оси \(a\) так, чтобы
+    она совпала с осью.
+    \item Двигайте линейку вдоль оси до тех пор, пока вторая сторона
+    (второй катет) не пройдёт через нужную точку \(A\).
+    \item Проведите прямую вдоль второй стороны. Полученная прямая
+    перпендикулярна оси, угол между ними равен \(90^\circ\).
+\end{enumerate}
+
+Если ось наклонная, порядок действий не меняется: линейка так же
+прикладывается к оси и сдвигается вдоль неё до точки. Перпендикуляр при этом
+тоже будет наклонным, но угол \(90^\circ\) сохраняется.
+
+\section*{\color{darkaccent}3. Образ точки}
+\sectionline
+
+\important{Алгоритм}
+\begin{enumerate}
+    \item Опустите из точки \(A\) перпендикуляр \(AH\) на ось \(a\).
+    \item Продолжите этот перпендикуляр за ось на такое же расстояние:
+    \(HA'=AH\).
+    \item Отметьте точку \(A'\) — это и есть образ точки \(A\).
+\end{enumerate}
+
+\important{Пример 1. Горизонтальная ось}
+
+Точка \(A(-1;3)\) находится на расстоянии 3 клетки от горизонтальной оси.
+Её образ лежит на той же вертикали, на 3 клетки ниже оси:
+\[
+A(-1;3)\ \longrightarrow\ A'(-1;-3).
+\]
+
+\important{Пример 2. Наклонная ось}
+
+Если ось расположена под углом, перпендикуляр к ней уже не вертикален.
+Расстояние всё равно откладывается по перпендикуляру и обязательно такое же,
+как до оси. Проверять «на глаз» нельзя: именно равенство \(AH=HA'\)
+и прямой угол дают правильный образ.
+
+\section*{\color{darkaccent}4. Образ отрезка и прямой}
+\sectionline
+
+Отрезок (или прямую) строят по двум точкам: находят образы двух его точек
+и соединяют их.
+
+\important{Порядок действий}
+\begin{enumerate}
+    \item Выберите две точки отрезка — обычно его концы \(A\) и \(B\).
+    \item Постройте образы \(A'\) и \(B'\) так же, как в §3.
+    \item Соедините \(A'\) и \(B'\). Полученный отрезок \(A'B'\) — образ
+    отрезка \(AB\).
+\end{enumerate}
+
+Симметрия сохраняет расстояния, поэтому \(|A'B'|=|AB|\). Прямая переходит
+в прямую, отрезок — в отрезок той же длины.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (R) at (5.8,5.8);
+  \draw[accent,line width=1.1pt] (-0.6,-0.6) -- (R) node[right,text=darkaccent] {$a$};
+  \coordinate (A) at (0.6,3);
+  \coordinate (B) at (3,4.6);
+  \coordinate (A1) at (3,0.6);
+  \coordinate (B1) at (4.6,3);
+  \coordinate (HA) at (1.8,1.8);
+  \coordinate (HB) at (3.8,3.8);
+  \draw[thick] (A) -- (B);
+  \draw[thick,accent] (A1) -- (B1);
+  \draw[accent,dashed,line width=0.8pt] (A) -- (A1);
+  \draw[accent,dashed,line width=0.8pt] (B) -- (B1);
+  \fill[darkaccent] (HA) circle (1.2pt);
+  \fill[darkaccent] (HB) circle (1.2pt);
+  \pic[draw=darkaccent, angle radius=3mm] {right angle=A--HA--R};
+  \pic[draw=darkaccent, angle radius=3mm] {right angle=B--HB--R};
+  \fill[darkaccent] (A) circle (2pt) node[above left] {$A$};
+  \fill[darkaccent] (B) circle (2pt) node[above left] {$B$};
+  \fill[accent] (A1) circle (2pt) node[below right] {$A'$};
+  \fill[accent] (B1) circle (2pt) node[below right] {$B'$};
+\end{tikzpicture}
+
+{\small Образ отрезка \(AB\): строим \(A'\) и \(B'\), затем соединяем их.}
+\end{center}
+
+Точки могут находиться и по разные стороны от оси — методика построения
+от этого не меняется: для каждой точки выполняются те же два условия.
+
+\section*{\color{darkaccent}5. Образ треугольника и других фигур}
+\sectionline
+
+Фигуру строят по её вершинам: каждую вершину отражают отдельно, а затем
+соединяют полученные точки в том же порядке.
+
+\important{Пример 3. Треугольник}
+
+Для треугольника \(ABC\) находят образы трёх вершин \(A'\), \(B'\), \(C'\)
+и соединяют их. Полученный треугольник \(A'B'C'\) — образ треугольника
+\(ABC\) относительно оси \(a\).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (R) at (5.6,5.6);
+  \draw[accent,line width=1.1pt] (-0.7,-0.7) -- (R) node[right,text=darkaccent] {$a$};
+  \coordinate (A) at (0,2);
+  \coordinate (B) at (1,4);
+  \coordinate (C) at (3,4);
+  \coordinate (A1) at (2,0);
+  \coordinate (B1) at (4,1);
+  \coordinate (C1) at (4,3);
+  \coordinate (HA) at (1,1);
+  \coordinate (HB) at (2.5,2.5);
+  \coordinate (HC) at (3.5,3.5);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick,accent] (A1) -- (B1) -- (C1) -- cycle;
+  \draw[accent,dashed,line width=0.8pt] (A) -- (A1);
+  \draw[accent,dashed,line width=0.8pt] (B) -- (B1);
+  \draw[accent,dashed,line width=0.8pt] (C) -- (C1);
+  \fill[darkaccent] (HA) circle (1.2pt);
+  \fill[darkaccent] (HB) circle (1.2pt);
+  \fill[darkaccent] (HC) circle (1.2pt);
+  \pic[draw=darkaccent, angle radius=2.8mm] {right angle=A--HA--R};
+  \pic[draw=darkaccent, angle radius=2.8mm] {right angle=C--HC--R};
+  \fill[darkaccent] (A) circle (2pt) node[above left] {$A$};
+  \fill[darkaccent] (B) circle (2pt) node[above left] {$B$};
+  \fill[darkaccent] (C) circle (2pt) node[above right] {$C$};
+  \fill[accent] (A1) circle (2pt) node[below right] {$A'$};
+  \fill[accent] (B1) circle (2pt) node[below right] {$B'$};
+  \fill[accent] (C1) circle (2pt) node[above right] {$C'$};
+\end{tikzpicture}
+
+{\small Каждая вершина отражается отдельно, затем точки соединяются.}
+\end{center}
+
+\section*{\color{darkaccent}6. Что сохраняет осевая симметрия}
+\sectionline
+
+\begin{itemize}
+    \item Расстояния между точками, а значит, и длины отрезков.
+    \item Величины углов, площади и форму фигуры: образ равен исходной фигуре.
+    \item Прямая переходит в прямую, отрезок — в отрезок, треугольник —
+    в треугольник.
+    \item Точки, лежащие на оси, остаются на месте.
+    \item Симметрия взаимна: если \(A'\) — образ \(A\), то \(A\) — образ \(A'\).
+\end{itemize}
+
+\section*{\color{darkaccent}7. Типичные ошибки}
+\sectionline
+
+\begin{itemize}
+    \item Отложили за ось расстояние, не равное исходному.
+    \item Провели перпендикуляр «на глаз», и угол получился не \(90^\circ\).
+    \item Соединили \(A\) и \(A'\) и приняли отрезок \(AA'\) за образ: это лишь
+    вспомогательная линия, образ — сама точка \(A'\).
+    \item Построили образы не всех вершин фигуры.
+    \item Сдвинули точку вдоль оси при построении перпендикуляра.
+    \item Забыли, что точка на оси совпадает со своим образом.
+\end{itemize}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Алгоритм построения образа точки}
+\sectionline
+
+\begin{center}
+\begin{tikzpicture}[node distance=6.5mm and 10mm]
+\node[flowstart] (start) {Дана точка \(A\) и ось \(a\)};
+\node[flowproc, below=of start] (ruler) {Приложите сторону линейки к оси \(a\)};
+\node[flowproc, below=of ruler] (move)
+    {Двигайте линейку вдоль оси, пока вторая сторона не пройдёт через \(A\)};
+\node[flowproc, below=of move] (perp) {Проведите перпендикуляр \(AH\) к оси};
+\node[flowproc, below=of perp] (double) {Отложите за ось отрезок \(HA'=AH\)};
+\node[flowproc, below=of double] (mark) {Отметьте \(A'\) — образ точки \(A\)};
+\node[flowcond, below=of mark] (check) {\(AA'\perp a\) и\\ \(AH=HA'\)?};
+\node[flowstart, below=of check] (finish) {Образ построен};
+
+\draw[flowarrow] (start) -- (ruler);
+\draw[flowarrow] (ruler) -- (move);
+\draw[flowarrow] (move) -- (perp);
+\draw[flowarrow] (perp) -- (double);
+\draw[flowarrow] (double) -- (mark);
+\draw[flowarrow] (mark) -- (check);
+\draw[flowarrow] (check) -- node[flowlabel, right] {да} (finish);
+\draw[flowarrow] (check.west) -- ++(-4.2,0) |- (perp.west);
+\node[flowlabel] at ($(check.west)+(-1.4,0)$) {\small нет};
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Тренировочный блок}
+\sectionline
+
+Во всех заданиях постройте образ на рисунке или на клетчатой бумаге.
+За единицу примите сторону клетки, начало координат — отмеченная точка \(O\).
+Ось симметрии выделена цветом. Запишите координаты полученных точек.
+
+\subsection*{\color{darkaccent}Точка}
+
+\begin{enumerate}
+    \item Постройте образ точки \(A\) при симметрии относительно
+    горизонтальной прямой \(a\). Запишите координаты точки \(A'\).
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.8]
+      \draw[step=1,gray!35,very thin] (-1,-4) grid (5,4);
+      \draw[accent,line width=1.1pt] (-1,0) -- (5,0) node[right,text=darkaccent] {$a$};
+      \fill[white] (0,0) circle (2pt);
+      \fill[textgray] (0,0) circle (1.4pt);
+      \node[below right] at (0,0) {\small \(O\)};
+      \fill[darkaccent] (2,3) circle (2.2pt) node[above left] {$A$};
+    \end{tikzpicture}
+    \end{center}
+
+    \item Постройте образ точки \(B\) при симметрии относительно прямой \(b\),
+    проходящей через начало координат под углом \(45^\circ\) к осям.
+    Запишите координаты точки \(B'\).
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.8]
+      \draw[step=1,gray!35,very thin] (-1,-1) grid (5,5);
+      \draw[accent,line width=1.1pt] (-1,-1) -- (5,5) node[right,text=darkaccent] {$b$};
+      \fill[white] (0,0) circle (2pt);
+      \fill[textgray] (0,0) circle (1.4pt);
+      \node[below right] at (0,0) {\small \(O\)};
+      \fill[darkaccent] (4,1) circle (2.2pt) node[below right] {$B$};
+    \end{tikzpicture}
+    \end{center}
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Отрезок}
+
+\begin{enumerate}[resume]
+    \item Постройте образ отрезка \(AB\) при симметрии относительно
+    горизонтальной прямой \(a\). Запишите координаты точек \(A'\) и \(B'\)
+    и сравните длину образа с длиной исходного отрезка.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.8]
+      \draw[step=1,gray!35,very thin] (-1,-4) grid (5,4);
+      \draw[accent,line width=1.1pt] (-1,0) -- (5,0) node[right,text=darkaccent] {$a$};
+      \fill[white] (0,0) circle (2pt);
+      \fill[textgray] (0,0) circle (1.4pt);
+      \node[below right] at (0,0) {\small \(O\)};
+      \draw[thick] (1,2) -- (4,3);
+      \fill[darkaccent] (1,2) circle (2.2pt) node[above left] {$A$};
+      \fill[darkaccent] (4,3) circle (2.2pt) node[above left] {$B$};
+    \end{tikzpicture}
+    \end{center}
+
+    \item Постройте образ отрезка \(CD\), концы которого лежат по разные
+    стороны от горизонтальной оси \(a\). Запишите координаты точек \(C'\)
+    и \(D'\).
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.8]
+      \draw[step=1,gray!35,very thin] (-4,-3) grid (4,3);
+      \draw[accent,line width=1.1pt] (-4,0) -- (4,0) node[right,text=darkaccent] {$a$};
+      \fill[white] (0,0) circle (2pt);
+      \fill[textgray] (0,0) circle (1.4pt);
+      \node[below right] at (0,0) {\small \(O\)};
+      \draw[thick] (-3,2) -- (2,-1);
+      \fill[darkaccent] (-3,2) circle (2.2pt) node[above left] {$C$};
+      \fill[darkaccent] (2,-1) circle (2.2pt) node[below right] {$D$};
+    \end{tikzpicture}
+    \end{center}
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Фигура}
+
+\begin{enumerate}[resume]
+    \item Дан треугольник \(ABC\). Ось симметрии \(m\) проходит через начало
+    координат под углом \(45^\circ\) к осям.
+    \begin{enumerate}
+        \item Постройте образ треугольника и запишите координаты вершин
+        \(A'\), \(B'\), \(C'\).
+        \item Объясните, почему образ треугольника равен исходному
+        треугольнику.
+    \end{enumerate}
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.8]
+      \draw[step=1,gray!35,very thin] (0,0) grid (6,6);
+      \draw[accent,line width=1.1pt] (0,0) -- (6,6) node[right,text=darkaccent] {$m$};
+      \fill[white] (0,0) circle (2pt);
+      \fill[textgray] (0,0) circle (1.4pt);
+      \node[below right] at (0,0) {\small \(O\)};
+      \draw[thick] (1,3) -- (4,2) -- (2,1) -- cycle;
+      \fill[darkaccent] (1,3) circle (2.2pt) node[above left] {$A$};
+      \fill[darkaccent] (4,2) circle (2.2pt) node[above right] {$B$};
+      \fill[darkaccent] (2,1) circle (2.2pt) node[below left] {$C$};
+    \end{tikzpicture}
+    \end{center}
+\end{enumerate}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Ответы}
+\sectionline
+
+\begin{table}[ht]
+\centering
+\caption{Ответы к тренировочному блоку}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+1 & \(A'(2;-3)\): те же \(x\), расстояние до оси равно 3 клеткам. \\
+
+2 & \(B'(1;4)\): при симметрии относительно \(y=x\) координаты меняются
+местами. \\
+
+3 & \(A'(1;-2)\), \(B'(4;-3)\); \(|A'B'|=|AB|=\sqrt{10}\approx 3{,}16\). \\
+
+4 & \(C'(-3;-2)\), \(D'(2;1)\); концы оказались по одну сторону оси, образ
+пересекает ось. \\
+
+5 & 1) \(A'(3;1)\), \(B'(2;4)\), \(C'(1;2)\). 2) Осевая симметрия сохраняет
+расстояния и углы, поэтому образ равен исходному треугольнику. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vfill
+
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+
+\vspace{3mm}
+
+\begin{tabularx}{0.92\linewidth}{@{}>{\bfseries}p{45mm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+«Постройте образ точки» & Опустите перпендикуляр на ось и отложите равное
+расстояние за ось. \\
+Ось наклонная & Перпендикуляр не вертикален: угол \(90^\circ\) и равенство
+расстояний проверяйте по перпендикуляру. \\
+«Образ отрезка или прямой» & Постройте образы двух точек и соедините их. \\
+«Образ треугольника» & Постройте образы трёх вершин и соедините их в том же
+порядке. \\
+Точка лежит на оси & Образ совпадает с самой точкой. \\
+Нужна проверка & Убедитесь, что \(AA'\perp a\) и \(AH=HA'\). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}
