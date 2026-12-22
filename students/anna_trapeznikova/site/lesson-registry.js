@@ -5,6 +5,30 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-22",
+  "ktpRefs": [],
+  "href": "22.12.26.html",
+  "title": "Показательные уравнения. Повышенная сложность",
+  "navTitle": "Показательные уравнения. Повышенная сложность",
+  "navSubtitle": "Показательные уравнения. Повышенная сложность",
+  "summary": "Показательные уравнения. Повышенная сложность",
+  "topics": [
+    "Показательные уравнения. Повышенная сложность"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "exponential_eq_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "22.12.26.html",
+    "pdf": "../pdf_docs/22.12.26.pdf",
+    "tex": "../tex_docs/22.12.26.tex"
+  }
+},
+{
   "date": "2026-12-20",
   "ktpRefs": [],
   "href": "20.12.26.html",
