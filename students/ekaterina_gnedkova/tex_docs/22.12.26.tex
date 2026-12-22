@@ -1,0 +1,799 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% --- корректная кириллица при последующей сборке с helvet (T2A/phv) ---
+\DeclareFontFamily{T2A}{phv}{}
+\DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+\DeclareFontShape{T2A}{phv}{bx}{n}{<->ssub*cmss/bx/n}{}
+% ---------------------------------------------------------------------
+
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tkz-euclide}
+\usepackage{tabularx,booktabs,longtable}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{softgray}{HTML}{F1F4F4}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkaccent,
+    urlcolor=darkaccent
+}
+
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=5pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.35}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Стереометрия: объёмы и площади поверхности}
+\fancyhead[R]{\small Екатерина Гнедкова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+    \par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+
+\newcommand{\important}[1]{%
+    \par\smallskip
+    {\color{darkaccent}\bfseries #1}
+    \par\smallskip
+}
+
+\newcommand{\figcaption}[1]{%
+    \par\smallskip
+    {\small #1}
+    \par\smallskip
+}
+
+\tikzset{
+    flowstart/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=52mm,
+        minimum height=10mm,
+        align=center,
+        inner sep=3pt,
+        font=\small
+    },
+    flowproc/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=58mm,
+        minimum height=12mm,
+        align=center,
+        inner sep=4pt,
+        font=\small
+    },
+    flowcond/.style={
+        diamond,
+        aspect=2.6,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=36mm,
+        minimum height=14mm,
+        align=center,
+        inner sep=2pt,
+        font=\small
+    },
+    flowarrow/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    flowlabel/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small,
+        text=darkaccent
+    }
+}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульный лист
+%-----------------------------------------------------------------------
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+\vspace*{20mm}
+
+{\color{darkaccent}\Large\bfseries МАТЕМАТИКА}
+
+\vspace{17mm}
+
+{\Huge\bfseries Чек-лист}
+
+\vspace{7mm}
+
+{\LARGE\color{accent}
+Объёмы и площади поверхности\\[2mm]
+многогранников}
+
+\vspace{14mm}
+
+{\large Подготовка к ЕГЭ по профильной математике\\[2mm]
+10 класс}
+
+\vfill
+
+{\large Екатерина Гнедкова}
+
+\vspace{6mm}
+
+{\large 22.12.2026}
+
+\vspace{14mm}
+
+{\small
+Лёвин Артём Александрович\\
+эксклюзивно для Екатерины Гнедковой}
+
+\vspace{14mm}
+
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt]
+    (-6,0)
+    .. controls (-3.8,0.8) and (-2.1,-0.7) .. (0,0)
+    .. controls (2.2,0.7) and (4.0,-0.8) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.6pt);
+\end{tikzpicture}
+
+\end{center}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% Основной чек-лист
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}1. Что нужно держать в голове}
+\sectionline
+
+Для прямоугольного параллелепипеда с измерениями \(a\), \(b\), \(c\):
+\[
+V=abc=S_{\text{осн}}\cdot h,
+\qquad
+S_{\text{полн}}=2(ab+bc+ca).
+\]
+Для куба с ребром \(a\):
+\[
+V=a^3,
+\qquad
+S_{\text{полн}}=6a^2.
+\]
+Для призмы и для пирамиды:
+\[
+V_{\text{призмы}}=S_{\text{осн}}\cdot h,
+\qquad
+V_{\text{пирамиды}}=\frac13 S_{\text{осн}}\cdot h.
+\]
+
+\important{Различайте вопрос}
+
+Объём измеряется в кубических единицах, площадь — в квадратных. В задачах
+про вырезание вопрос «найдите объём» и вопрос «найдите площадь полной
+поверхности» решаются разными приёмами, и первый шаг всегда один: понять,
+что именно спрашивают.
+
+\section*{\color{darkaccent}2. Вырезанный многогранник: объём двумя путями}
+\sectionline
+
+Если из куба или параллелепипеда вырезали брусок, объём оставшейся части
+считают одним из двух способов.
+
+\textbf{Путь 1. Достроить.} Мысленно вернуть фигуре целый вид, найти объём
+целого тела и вычесть объём вырезанного бруска:
+\[
+V=V_{\text{целого}}-V_{\text{бруска}}.
+\]
+
+\textbf{Путь 2. Разбить.} Разрезать фигуру на прямоугольные параллелепипеды,
+найти объём каждого и сложить результаты:
+\[
+V=V_1+V_2+\ldots
+\]
+
+\important{Пример 1. Куб с ребром 2}
+
+Из куба вырезали сквозной брусок с измерениями \(1\times1\times2\).
+
+Путь 1:
+\[
+V=2^3-1\cdot1\cdot2=8-2=6.
+\]
+Путь 2: нижняя часть \(1\cdot2\cdot1=2\), верхняя часть \(2\cdot2\cdot1=4\):
+\[
+V=2+4=6.
+\]
+
+Оба пути дают один и тот же ответ. Жёстких предписаний нет: выбирайте тот,
+который удобнее в конкретной фигуре.
+
+\section*{\color{darkaccent}3. Площадь полной поверхности вырезанной фигуры}
+\sectionline
+
+Площадь полной поверхности — это суммарная площадь всех граней, до которых
+можно дотянуться пальцем, взяв фигуру в руки.
+
+\important{Главное правило}
+
+\[
+S_{\text{полн}}=S_{\text{целого тела}}-
+S_{\text{безвозвратно вырезанных участков}}.
+\]
+«Вдавленные» грани, то есть новые стенки выемки, отдельно не считают:
+ни с плюсом, ни с минусом. Их площадь равна площади тех участков прежних
+боковых граней, которые «переехали» внутрь.
+
+\important{Пример 2. Тот же куб с ребром 2}
+
+Целый куб:
+\[
+S=6\cdot2^2=24.
+\]
+Безвозвратно исчезли только участки передней и задней граней площадью
+\(1\cdot1\) каждый, всего \(2\). Новые стенки выемки — это «переехавшие»
+участки левой и нижней граней, поэтому в расчёт они не входят:
+\[
+S=24-2=22.
+\]
+
+\important{Проверьте себя}
+
+Если при подсчёте площади вы прибавляете стенки выемки, то вы считаете
+их дважды: сначала как часть целого тела, затем как новую поверхность.
+
+\section*{\color{darkaccent}4. Призма и пирамида внутри параллелепипеда}
+\sectionline
+
+Пусть \(ABCDA_1B_1C_1D_1\) — прямоугольный параллелепипед объёма \(V\).
+Тогда:
+
+\begin{itemize}
+    \item треугольная призма \(ABCA_1B_1C_1\) занимает половину объёма:
+    \[
+    V_{ABCA_1B_1C_1}=\frac{V}{2};
+    \]
+    \item тетраэдр \(ABCB_1\) занимает шестую часть: его основание \(ABC\) —
+    половина основания параллелепипеда, а высота равна боковому ребру:
+    \[
+    V_{ABCB_1}=\frac13\cdot\frac{S_{ABCD}}{2}\cdot BB_1=\frac{V}{6};
+    \]
+    \item тетраэдр \(ACB_1D_1\) занимает третью часть: он получается
+    вычитанием четырёх одинаковых тетраэдров по \(\frac{V}{6}\):
+    \[
+    V_{ACB_1D_1}=V-4\cdot\frac{V}{6}=\frac{V}{3}.
+    \]
+\end{itemize}
+
+\important{Пример 3. Параллелепипед \(2\times3\times4\)}
+
+Объём целого тела \(V=2\cdot3\cdot4=24\). Тогда
+\[
+V_{ABCA_1B_1C_1}=12,
+\qquad
+V_{ABCB_1}=4,
+\qquad
+V_{ACB_1D_1}=8.
+\]
+
+\important{Если вершины заданы перечислением}
+
+Соедините все указанные вершины попарно, пока не станет видна фигура.
+Чаще всего получается призма или пирамида, иногда «лежащая на боку».
+
+\section*{\color{darkaccent}5. Пирамида, которая «лежит на боку»}
+\sectionline
+
+В такой пирамиде основанием удобно считать не «нижнюю», а любую плоскую
+грань, а высотой — расстояние от вершины до плоскости этой грани.
+В прямоугольном параллелепипеде ребро, перпендикулярное выбранной грани,
+сразу даёт высоту.
+
+\important{Пример 4}
+
+В параллелепипеде \(AB=2\), \(AD=3\), \(AA_1=4\) найдите объём пирамиды
+с вершинами \(A\), \(B\), \(B_1\), \(C_1\), \(C\).
+
+Основание — прямоугольник \(BCC_1B_1\), его площадь \(BC\cdot CC_1=3\cdot4=12\).
+Высота — ребро \(AB=2\), перпендикулярное этой грани:
+\[
+V=\frac13\cdot12\cdot2=8.
+\]
+
+\section*{\color{darkaccent}6. Призма: какую долю объёма занимает тетраэдр}
+\sectionline
+
+В правильной треугольной призме \(ABCA_1B_1C_1\) тетраэдр \(A_1ABC\)
+занимает треть объёма призмы: у них общее основание \(ABC\), а высота
+тетраэдра равна боковому ребру призмы.
+
+\important{Пример 5. Сторона основания 2, боковое ребро 5}
+
+\[
+S_{ABC}=\frac{\sqrt3}{4}\cdot2^2=\sqrt3,
+\qquad
+V_{\text{призмы}}=\sqrt3\cdot5=5\sqrt3.
+\]
+\[
+V_{A_1ABC}=\frac13\cdot\sqrt3\cdot5=\frac{5\sqrt3}{3}.
+\]
+
+\important{Типичная ошибка}
+
+Половина или треть берётся от \emph{объёма}, а не от площади. В
+параллелепипеде треугольная призма \(ABCA_1B_1C_1\) занимает ровно
+\(\frac{V}{2}\), а в правильной треугольной призме тетраэдр \(A_1ABC\)
+занимает \(\frac13\), а не \(\frac12\): доля зависит от того, какую
+фигуру сравнивают с целой.
+
+\section*{\color{darkaccent}7. Правильная шестиугольная призма}
+\sectionline
+
+Пусть сторона основания равна \(a\). Треугольник \(ABC\), построенный
+на трёх соседних вершинах, имеет две стороны \(a\) и угол \(120^\circ\)
+между ними:
+\[
+S_{ABC}=\frac12\cdot a\cdot a\cdot\sin120^\circ
+=\frac12 a^2\cdot\frac{\sqrt3}{2}=\frac{\sqrt3}{4}a^2.
+\]
+Площадь правильного шестиугольника:
+\[
+S_{\text{шест}}=\frac{3\sqrt3}{2}a^2.
+\]
+Разделив одну формулу на другую, получаем
+\[
+S_{ABC}=\frac{S_{\text{шест}}}{6}.
+\]
+
+\important{Пример 6. Сторона основания 6, боковое ребро 3}
+
+\[
+S_{ABC}=\frac{\sqrt3}{4}\cdot36=9\sqrt3,
+\qquad
+V=9\sqrt3\cdot3=27\sqrt3.
+\]
+
+\important{Тот же чертёж, другое условие}
+
+Пусть теперь дана площадь основания \(S_{\text{шест}}=6\), а боковое ребро
+по-прежнему \(3\). Тогда
+\[
+S_{ABC}=\frac{6}{6}=1,
+\qquad
+V=1\cdot3=3.
+\]
+
+Приём деления формул полезен всегда, когда известна одна площадь или один
+объём, а нужен другой: делите выражения друг на друга и сокращайте.
+
+\section*{\color{darkaccent}8. Площадь треугольника через синус}
+\sectionline
+
+Для треугольника со сторонами \(a\), \(b\), \(c\) и углами \(\alpha\),
+\(\beta\), \(\gamma\):
+\[
+S=\frac12 ab\sin\gamma
+=\frac12 ac\sin\beta
+=\frac12 bc\sin\alpha.
+\]
+Три разные записи дают площадь одного и того же треугольника; выбирайте ту,
+где известны две стороны и угол между ними.
+
+Угол между соседними сторонами правильного шестиугольника равен
+\(120^\circ\), причём
+\[
+\sin120^\circ=\frac{\sqrt3}{2}.
+\]
+
+\section*{\color{darkaccent}9. Типичные ошибки}
+\sectionline
+
+\begin{itemize}
+    \item Отвечать на вопрос о площади формулой объёма (и наоборот).
+    \item Прибавлять стенки выемки к площади поверхности: они уже учтены
+    в площади целого тела.
+    \item Забывать, что участки передней и задней граней при сквозном
+    вырезании исчезают безвозвратно.
+    \item Делить пополам площадь, когда требуется половина объёма.
+    \item Брать в «лежащей» пирамиде высотой «очевидное» ребро, не проверив
+    перпендикулярность плоскости основания.
+    \item Считать треугольник \(ABC\) в шестиугольной призме равносторонним:
+    угол при вершине \(B\) равен \(120^\circ\), а не \(60^\circ\).
+    \item Путать сторону основания и площадь основания, если в условии дано
+    одно число.
+    \item Вычислять \(S_{\text{полн}}=2(ab+bc+ca)\) там, где спрашивают
+    объём.
+\end{itemize}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема (отдельная страница)
+%-----------------------------------------------------------------------
+
+\begin{center}
+{\color{darkaccent}\large\bfseries Схема: с чего начать}
+
+\vspace{4mm}
+
+\begin{tikzpicture}[
+    box/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=58mm,
+        minimum height=12mm,
+        align=center,
+        inner sep=4pt,
+        font=\small
+    },
+    cond/.style={
+        diamond,
+        aspect=2.6,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=36mm,
+        minimum height=15mm,
+        align=center,
+        inner sep=2pt,
+        font=\small
+    },
+    term/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=56mm,
+        minimum height=10mm,
+        align=center,
+        inner sep=3pt,
+        font=\small
+    },
+    ar/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    lbl/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small,
+        text=darkaccent
+    }
+]
+
+\node[term] (s) at (0,0) {Многогранник — часть куба или параллелепипеда};
+\node[box] (p) at (0,-2.0) {Соедините заданные вершины попарно и узнайте фигуру};
+\node[cond] (q) at (0,-4.4) {Что нужно найти?};
+
+\node[box] (v) at (-5.4,-7.1) {ОБЪЁМ: достройте до целого и вычтите брусок либо разбейте фигуру на части и сложите объёмы};
+\node[box] (a) at (5.4,-7.1) {ПЛОЩАДЬ: достройте до целого и найдите площадь его поверхности};
+\node[box] (b) at (5.4,-9.7) {Вычтите площади безвозвратно вырезанных участков};
+\node[box] (c) at (5.4,-11.9) {Вдавленные грани не считайте: их площадь равна площади «уехавших» участков};
+\node[term] (f) at (0,-14.2) {Запишите ответ с единицами измерения};
+
+\draw[ar] (s) -- (p);
+\draw[ar] (p) -- (q);
+\draw[ar] (q.west) -| node[lbl,pos=0.22]{объём} (v.north);
+\draw[ar] (q.east) -| node[lbl,pos=0.22]{площадь} (a.north);
+\draw[ar] (a) -- (b);
+\draw[ar] (b) -- (c);
+\draw[ar] (v.south) -- ++(0,-3.2) -| (f.west);
+\draw[ar] (c.south) -- ++(0,-1.0) -| (f.east);
+
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Тренировочный блок}
+\sectionline
+
+Все задачи — на объём и площадь поверхности многогранников. В задачах 1--4
+брусок вырезан \emph{сквозь} фигуру, вдоль ребра. Рисунки к задачам 1--5
+и 10 приведены на следующей странице. Выполняйте вычисления по шагам и
+записывайте промежуточные результаты.
+
+\begin{enumerate}
+    \item Куб с ребром \(2\) изображён на рисунке 1: вдоль ребра из него
+    вырезан сквозной брусок с измерениями \(1\times1\times2\).
+    Найдите объём оставшегося многогранника. Решите задачу двумя способами:
+    1) достроив фигуру до целого куба; 2) разрезав фигуру на две части.
+    Сравните результаты.
+
+    \item Для того же многогранника (рисунок 1) найдите площадь полной
+    поверхности. Объясните, какие участки граней исчезли безвозвратно,
+    а какие лишь «вдавились».
+
+    \item Прямоугольный параллелепипед имеет измерения \(3\), \(4\) и \(5\)
+    (рисунок 2). Вдоль ребра, равного \(5\), из него вырезан сквозной брусок
+    с измерениями \(1\times2\).
+    Найдите объём оставшейся части.
+
+    \item Найдите площадь полной поверхности многогранника из задачи 3.
+    Сначала посчитайте площадь поверхности целого параллелепипеда.
+
+    \item \(ABCDA_1B_1C_1D_1\) — прямоугольный параллелепипед,
+    \(AB=3\), \(AD=4\), \(AA_1=5\) (рисунок 3). Найдите объём многогранника
+    с вершинами \(A\), \(B\), \(C\), \(A_1\), \(B_1\), \(C_1\).
+
+    \item В параллелепипеде из задачи 5 найдите объём пирамиды с вершинами
+    \(A\), \(B\), \(B_1\), \(C_1\), \(C\). Определите, какая грань удобна
+    в качестве основания и какое ребро служит высотой.
+
+    \item Объём параллелепипеда \(ABCDA_1B_1C_1D_1\) равен \(7{,}2\).
+    Найдите объём тетраэдра \(ABCB_1\). Сравните его с объёмом всего
+    параллелепипеда.
+
+    \item Объём того же параллелепипеда равен \(7{,}2\). Найдите объём
+    многогранника с вершинами \(A\), \(C\), \(B_1\), \(D_1\). Сначала
+    выясните, сколько одинаковых тетраэдров нужно вычесть из целого тела.
+
+    \item \(ABCA_1B_1C_1\) — правильная треугольная призма, сторона
+    основания равна \(3\), боковое ребро равно \(4\). Найдите объём
+    тетраэдра \(A_1ABC\) и укажите, какую долю объёма призмы он составляет.
+
+    \item \(ABCDEFA_1B_1C_1D_1E_1F_1\) — правильная шестиугольная призма
+    с площадью основания \(12\) и боковым ребром \(5\) (рисунок 4). Найдите
+    объём многогранника с вершинами \(A\), \(B\), \(C\), \(A_1\), \(B_1\),
+    \(C_1\).
+
+\end{enumerate}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Рисунки к заданиям
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Рисунки к заданиям}
+\sectionline
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+    \tkzDefPoint(0,1){p1}
+    \tkzDefPoint(1,1){p2}
+    \tkzDefPoint(1,0){p3}
+    \tkzDefPoint(2,0){p4}
+    \tkzDefPoint(2,2){p5}
+    \tkzDefPoint(0,2){p6}
+    \tkzDefPoint(0.9,1.55){q1}
+    \tkzDefPoint(1.9,1.55){q2}
+    \tkzDefPoint(1.9,0.55){q3}
+    \tkzDefPoint(2.9,0.55){q4}
+    \tkzDefPoint(2.9,2.55){q5}
+    \tkzDefPoint(0.9,2.55){q6}
+    \tkzDefPoint(0,0){o}
+
+    \tkzDrawPolygon[color=textgray,line width=0.6pt,dashed](q1,q2,q3,q4,q5,q6)
+    \tkzDrawSegments[color=textgray,line width=0.6pt,dashed](p2,q2 p3,q3)
+    \tkzDrawSegments[color=accent,line width=0.9pt](p1,q1 p4,q4 p5,q5 p6,q6)
+    \tkzDrawPolygon[color=accent,line width=0.9pt](p1,p2,p3,p4,p5,p6)
+    \tkzDrawSegments[color=textgray,line width=0.6pt,dashed](p1,o o,p3)
+
+    \node[font=\small] at (-0.3,1.5) {1};
+    \node[font=\small] at (-0.3,0.5) {1};
+    \node[font=\small] at (2.3,1.0) {2};
+    \node[font=\small] at (0.45,-0.3) {1};
+    \node[font=\small] at (1.5,-0.3) {1};
+    \node[font=\small] at (1.0,2.75) {2};
+\end{tikzpicture}
+
+\figcaption{Рис. 1. К задачам 1--2. Пунктиром показан брусок, который вырезали}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+    \tkzDefPoint(0,2){a1}
+    \tkzDefPoint(1,2){a2}
+    \tkzDefPoint(1,0){a3}
+    \tkzDefPoint(3,0){a4}
+    \tkzDefPoint(3,4){a5}
+    \tkzDefPoint(0,4){a6}
+    \tkzDefPoint(0.75,2.45){b1}
+    \tkzDefPoint(1.75,2.45){b2}
+    \tkzDefPoint(1.75,0.45){b3}
+    \tkzDefPoint(3.75,0.45){b4}
+    \tkzDefPoint(3.75,4.45){b5}
+    \tkzDefPoint(0.75,4.45){b6}
+    \tkzDefPoint(0,0){oo}
+
+    \tkzDrawPolygon[color=textgray,line width=0.6pt,dashed](b1,b2,b3,b4,b5,b6)
+    \tkzDrawSegments[color=textgray,line width=0.6pt,dashed](a2,b2 a3,b3)
+    \tkzDrawSegments[color=accent,line width=0.9pt](a1,b1 a4,b4 a5,b5 a6,b6)
+    \tkzDrawPolygon[color=accent,line width=0.9pt](a1,a2,a3,a4,a5,a6)
+    \tkzDrawSegments[color=textgray,line width=0.6pt,dashed](a1,oo oo,a3)
+
+    \node[font=\small] at (-0.45,3.0) {2};
+    \node[font=\small] at (-0.45,1.0) {2};
+    \node[font=\small] at (0.5,-0.35) {1};
+    \node[font=\small] at (2.0,-0.35) {2};
+    \node[font=\small] at (3.4,2.0) {4};
+    \node[font=\small] at (3.2,4.9) {5};
+\end{tikzpicture}
+
+\figcaption{Рис. 2. К задачам 3--4. Сквозной брусок \(1\times2\) вдоль ребра 5}
+\end{center}
+
+\clearpage
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+    \tkzDefPoint(0,0){A}
+    \tkzDefPoint(2.4,0){B}
+    \tkzDefPoint(3.4,1.0){C}
+    \tkzDefPoint(1.0,1.0){D}
+    \tkzDefPoint(0,1.9){A1}
+    \tkzDefPoint(2.4,1.9){B1}
+    \tkzDefPoint(3.4,2.9){C1}
+    \tkzDefPoint(1.0,2.9){D1}
+
+    \fill[accent!15] (A) -- (B) -- (C) -- cycle;
+    \fill[accent!15] (A1) -- (B1) -- (C1) -- cycle;
+
+    \tkzDrawSegments[color=textgray,line width=0.6pt,dashed](A,D D,D1)
+    \tkzDrawSegments[color=accent,line width=0.9pt](A,B B,C C,D C,C1 B,B1 A,A1)
+    \tkzDrawSegments[color=accent,line width=0.9pt](A1,B1 B1,C1 C1,D1 D1,A1)
+    \tkzDrawSegments[color=darkaccent,line width=0.9pt,dashed](A,C A1,C1)
+
+    \tkzLabelPoints[below](A,B)
+    \tkzLabelPoints[right](C)
+    \tkzLabelPoints[left](D)
+    \tkzLabelPoints[above](A1)
+    \tkzLabelPoints[above right](B1,C1)
+    \tkzLabelPoints[above left](D1)
+\end{tikzpicture}
+
+\figcaption{Рис. 3. К задачам 5--6. Выделена призма \(ABCA_1B_1C_1\)}
+\end{center}
+
+\vspace{6mm}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+    \tkzDefPoint(1.5,0){A}
+    \tkzDefPoint(0.75,1.3){B}
+    \tkzDefPoint(-0.75,1.3){C}
+    \tkzDefPoint(-1.5,0){D}
+    \tkzDefPoint(-0.75,-1.3){E}
+    \tkzDefPoint(0.75,-1.3){F}
+    \tkzDefPoint(1.5,2.2){A1}
+    \tkzDefPoint(0.75,3.5){B1}
+    \tkzDefPoint(-0.75,3.5){C1}
+    \tkzDefPoint(-1.5,2.2){D1}
+    \tkzDefPoint(-0.75,0.9){E1}
+    \tkzDefPoint(0.75,0.9){F1}
+
+    \fill[accent!15] (A) -- (B) -- (C) -- cycle;
+    \fill[accent!15] (A1) -- (B1) -- (C1) -- cycle;
+
+    \tkzDrawSegments[color=textgray,line width=0.6pt,dashed](C,D D,E E,F C,C1 D,D1 E,E1)
+    \tkzDrawSegments[color=accent,line width=0.9pt](F,A A,B B,C)
+    \tkzDrawSegments[color=accent,line width=0.9pt](F,F1 A,A1 B,B1)
+    \tkzDrawSegments[color=accent,line width=0.9pt](A1,B1 B1,C1 C1,D1 D1,E1 E1,F1 F1,A1)
+    \tkzDrawSegments[color=darkaccent,line width=0.9pt,dashed](A,C A1,C1)
+
+    \tkzLabelPoints[below right](A)
+    \tkzLabelPoints[left](B)
+    \tkzLabelPoints[above left](C)
+    \tkzLabelPoints[below](F)
+    \tkzLabelPoints[right](A1,B1)
+    \tkzLabelPoints[above left](C1)
+    \tkzLabelPoints[below left](E)
+\end{tikzpicture}
+
+\figcaption{Рис. 4. К задаче 10. Выделена призма \(ABCA_1B_1C_1\)}
+\end{center}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Ответы}
+\sectionline
+
+\begin{table}[ht]
+\centering
+\caption{Ответы к тренировочному блоку}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+1 & \(6\) \;(два способа: \(8-2\) и \(2+4\)) \\
+
+2 & \(22\) \\
+
+3 & \(50\) \;(\(60-10\)) \\
+
+4 & \(90\) \;(\(94-4\)) \\
+
+5 & \(30\) \\
+
+6 & \(20\) \\
+
+7 & \(1{,}2\) \\
+
+8 & \(2{,}4\) \\
+
+9 & \(3\sqrt3\), это треть объёма призмы \\
+
+10 & \(10\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vfill
+
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+
+\vspace{3mm}
+
+\begin{tabularx}{0.95\linewidth}{@{}>{\raggedright\arraybackslash}p{58mm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+Вырезан брусок, спрашивают объём & Достройте до целого и вычтите брусок
+или разбейте фигуру на части. \\
+
+Вырезан брусок, спрашивают площадь & Найдите площадь целого тела и вычтите
+только безвозвратно вырезанные участки. \\
+
+Вершины заданы перечислением & Соедините их попарно и узнайте фигуру. \\
+
+Пирамида «на боку» & Основание — удобная грань, высота — перпендикулярное
+ей ребро. \\
+
+Треугольная призма в параллелепипеде & Половина объёма. \\
+
+Тетраэдр \(ABCB_1\) & Шестая часть объёма параллелепипеда. \\
+
+Тетраэдр \(ACB_1D_1\) & Треть объёма параллелепипеда. \\
+
+Тетраэдр \(A_1ABC\) в призме & Треть объёма призмы. \\
+
+Треугольник на трёх соседних вершинах шестиугольника & Площадь равна
+\(\frac16\) площади основания. \\
+
+Дана площадь, нужна другая & Разделите формулы друг на друга и сократите. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

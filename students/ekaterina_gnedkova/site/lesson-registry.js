@@ -5,6 +5,35 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-22",
+  "ktpRefs": [],
+  "href": "22.12.26.html",
+  "title": "Объем и площадь составных фигур",
+  "navTitle": "Объем и площадь составных фигур",
+  "navSubtitle": "Объем и площадь составных фигур",
+  "summary": "Объем и площадь составных фигур",
+  "topics": [
+    "Объем и площадь составных фигур"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_15_014",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_15_015",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "22.12.26.html",
+    "pdf": "../pdf_docs/22.12.26.pdf",
+    "tex": "../tex_docs/22.12.26.tex"
+  }
+},
+{
   "date": "2026-12-18",
   "ktpRefs": [],
   "href": "18.12.26.html",
