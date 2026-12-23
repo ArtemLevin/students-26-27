@@ -5,6 +5,24 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-23",
+  "ktpRefs": [],
+  "href": "23.12.26.html",
+  "title": "Повторение",
+  "navTitle": "Повторение",
+  "navSubtitle": "Повторение",
+  "summary": "Повторение",
+  "topics": [
+    "Повторение"
+  ],
+  "outcomes": [],
+  "materials": {
+    "html": "23.12.26.html",
+    "pdf": "../pdf_docs/23.12.26.pdf",
+    "tex": "../tex_docs/23.12.26.tex"
+  }
+},
+{
   "date": "2026-12-18",
   "ktpRefs": [],
   "href": "18.12.26.html",
