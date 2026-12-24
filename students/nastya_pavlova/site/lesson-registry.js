@@ -5,6 +5,60 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-24",
+  "ktpRefs": [],
+  "href": "24.12.26.html",
+  "title": "Планиметрия",
+  "navTitle": "Планиметрия",
+  "navSubtitle": "Планиметрия",
+  "summary": "Планиметрия",
+  "topics": [
+    "Планиметрия"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "pl_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Вертикальные и смежные углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "pl_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Равнобедренный треугольник",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "pladv_09",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Теорема синусов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "pladv_10",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Теорема косинусов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "pl_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Площадь треугольника по двум сторонам и углу",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "24.12.26.html",
+    "pdf": "../pdf_docs/24.12.26.pdf",
+    "tex": "../tex_docs/24.12.26.tex"
+  }
+},
+{
   "date": "2026-12-21",
   "ktpRefs": [],
   "href": "21.12.26.html",
