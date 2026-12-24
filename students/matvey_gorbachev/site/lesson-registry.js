@@ -5,6 +5,85 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-24",
+  "ktpRefs": [],
+  "href": "24.12.26.html",
+  "title": "Метод интервалов. Неравенства с модулем",
+  "navTitle": "Метод интервалов. Неравенства с модулем",
+  "navSubtitle": "Метод интервалов. Неравенства с модулем",
+  "summary": "Метод интервалов. Неравенства с модулем",
+  "topics": [
+    "Метод интервалов. Неравенства с модулем"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "inequalities_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_06",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_10",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_09",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_17",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_18",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "24.12.26.html",
+    "pdf": "../pdf_docs/24.12.26.pdf",
+    "tex": "../tex_docs/24.12.26.tex"
+  }
+},
+{
   "date": "2026-12-17",
   "ktpRefs": [],
   "href": "17.12.26.html",
