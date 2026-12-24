@@ -5,6 +5,60 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-24",
+  "ktpRefs": [],
+  "href": "24.12.26.html",
+  "title": "Исследование функций при помощи производной",
+  "navTitle": "Исследование функций при помощи производной",
+  "navSubtitle": "Исследование функций при помощи производной",
+  "summary": "Исследование функций при помощи производной",
+  "topics": [
+    "Исследование функций при помощи производной"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege09_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_10",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_14",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "24.12.26.html",
+    "pdf": "../pdf_docs/24.12.26.pdf",
+    "tex": "../tex_docs/24.12.26.tex"
+  }
+},
+{
   "date": "2026-12-21",
   "ktpRefs": [],
   "href": "21.12.26.html",
