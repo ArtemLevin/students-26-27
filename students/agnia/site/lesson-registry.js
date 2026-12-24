@@ -1,5 +1,29 @@
 export const LESSONS=[
   {
+  "date": "2026-12-24",
+  "ktpRefs": [],
+  "href": "24.12.26.html",
+  "title": "Уравнения",
+  "navTitle": "Уравнения",
+  "navSubtitle": "Уравнения",
+  "summary": "Уравнения",
+  "topics": [
+    "Уравнения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "m6_algebra_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "24.12.26.html",
+    "pdf": "../pdf_docs/24.12.26.pdf",
+    "tex": "../tex_docs/24.12.26.tex"
+  }
+},
+{
   "date": "2026-12-22",
   "ktpRefs": [],
   "href": "22.12.26.html",
