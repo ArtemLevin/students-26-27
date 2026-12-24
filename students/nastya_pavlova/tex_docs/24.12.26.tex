@@ -1,0 +1,769 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tkz-euclide}
+\usepackage{tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{softgray}{HTML}{F1F4F4}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkaccent,
+    urlcolor=darkaccent
+}
+
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=5pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.35}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Планиметрия: треугольники и трапеции}
+\fancyhead[R]{\small Анастасия Павлова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+    \par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+
+\newcommand{\important}[1]{%
+    \par\smallskip
+    {\color{darkaccent}\bfseries #1}
+    \par\smallskip
+}
+
+\tikzset{
+    flowstart/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=42mm,
+        minimum height=10mm,
+        align=center,
+        inner sep=4pt
+    },
+    flowproc/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=68mm,
+        minimum height=11mm,
+        align=center,
+        inner sep=5pt
+    },
+    flowcond/.style={
+        diamond,
+        aspect=2.6,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=48mm,
+        minimum height=15mm,
+        align=center,
+        inner sep=2pt
+    },
+    flowarrow/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    flowlabel/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small
+    }
+}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульная страница
+%-----------------------------------------------------------------------
+\begin{titlepage}
+    \centering
+    \vspace*{12mm}
+    {\small\color{accent}\textbf{ПОДГОТОВКА К ЕГЭ ПО МАТЕМАТИКЕ}}\\[6mm]
+    {\Large\bfseries\color{darkaccent} ЧЕК-ЛИСТ}\\[8mm]
+    {\large\bfseries Планиметрия: площади треугольников, средняя линия,\\
+    вписанная окружность, теоремы синусов и косинусов}\\[10mm]
+    {\color{accent}\rule{0.55\linewidth}{0.7pt}}\\[8mm]
+    Занятие от \textbf{24.12.2026}\\[6mm]
+    \textbf{Анастасия Павлова}\\[5mm]
+    Лёвин Артём Александрович эксклюзивно для Анастасии Павловой\\[4mm]
+    {\color{accent}\rule{0.55\linewidth}{0.7pt}}
+    \vfill
+    \begin{tikzpicture}
+        \draw[accent, line width=1.2pt]
+            (0,0) .. controls (2.2,1.4) and (5.5,-1.5) .. (8.2,0.35)
+            .. controls (10.2,1.5) and (12.2,-0.9) .. (14.6,0.1);
+        \draw[darkaccent, line width=0.8pt]
+            (0,-0.35) .. controls (2.6,-1.5) and (5.2,1.2) .. (8.4,-0.1)
+            .. controls (10.4,-1.2) and (12.4,1.1) .. (14.6,-0.3);
+    \end{tikzpicture}
+    \vspace*{8mm}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% Чек-лист
+%-----------------------------------------------------------------------
+\section*{\color{darkaccent}Самопроверка и оформление решения}
+\sectionline
+
+На занятии мы разобрали две ошибки из домашней работы: потерянный знак при
+приведении подобных и деление на \(0{,}2\) с неверным результатом
+(\(0{,}2y=0{,}6x\) даёт \(y=3x\), а не \(y=0{,}3x\)). Обе ошибки —
+невнимательность, но сигнал один: искусство самопроверки требует доработки.
+
+Правила самопроверки:
+\begin{itemize}
+    \item \textbf{Подписывайте действия.} Записывайте на бумаге, что вы
+    сделали: «поделили на \(0{,}2\)», «умножили на \(2\)». Описанное действие
+    подлежит проверке — ошибку вы неизбежно увидите.
+    \item \textbf{Проверяйте знаки.} Написав новую строку решения, пройдитесь
+    по знакам ещё раз. Особенно при раскрытии скобок и приведении подобных.
+    \item \textbf{Проверяйте себя по мелким вычислениям} — сложение, деление,
+    раскрытие скобок. Затем посмотрите на ответ: \emph{то ли} вы нашли? Если
+    спрашивался радиус, а вы нашли диаметр или сторону — балл потерян.
+    \item \textbf{Не забывайте градусы.} \(138\) и \(138^\circ\) — разные
+    вещи. Кружочек приписываем обязательно. В тригонометрии градусы и
+    радианы — совсем разные вещи, поэтому привычка важна уже сейчас.
+    \item \textbf{Возведение в квадрат и длинные вычисления} — на
+    калькуляторе, не в уме.
+\end{itemize}
+
+\important{Главная идея занятия: любую планиметрическую задачу сводите к
+треугольникам.} Либо выполните дополнительное построение, которое приведёт
+вас к треугольникам, либо постарайтесь увидеть их в том, что уже есть.
+Второй принцип: если в задаче «кто-то делит что-то пополам» — это прямая
+отсылка к средней линии.
+
+\section*{\color{darkaccent}Площадь треугольника: пять формул}
+\sectionline
+
+Пусть стороны треугольника \(a\), \(b\), \(c\), а противолежащие углы
+\(\alpha\), \(\beta\), \(\gamma\).
+
+\begin{enumerate}
+    \item Через две стороны и угол между ними:
+    \[
+        S=\tfrac12\,a\,b\sin\gamma
+        =\tfrac12\,a\,c\sin\beta
+        =\tfrac12\,b\,c\sin\alpha .
+    \]
+    Это одна концепция в трёх форматах: пары сторон берутся те, для которых
+    известен угол между ними.
+    \item Через основание и высоту:
+    \[
+        S=\tfrac12\,a\,h_a .
+    \]
+    Высота — это перпендикуляр, опущенный из вершины на сторону.
+    \item Формула Герона (когда известны все три стороны):
+    \[
+        S=\sqrt{p\,(p-a)(p-b)(p-c)},\qquad
+        p=\frac{a+b+c}{2}
+    \]
+    — полупериметр равен полусумме всех сторон.
+    \item Через радиус описанной окружности:
+    \[
+        S=\frac{a\,b\,c}{4R}.
+    \]
+    \item Через радиус вписанной окружности:
+    \[
+        S=p\,r ,
+    \]
+    где \(p\) — полупериметр, \(r\) — радиус вписанной окружности.
+\end{enumerate}
+
+Все пять формул нужно знать наизусть: они всё чаще будут попадаться, а при
+переходе к задачам повышенной сложности должны извлекаться из памяти
+мгновенно.
+
+\subsection*{\color{darkaccent}Пример 1. Равнобедренный треугольник}
+
+В равнобедренном треугольнике боковые стороны равны \(\sqrt6\), а угол,
+противолежащий основанию, равен \(30^\circ\). Найдите площадь.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \tkzSetUpLine[line width=1pt, color=accent]
+    \tkzSetUpPoint[color=accent, fill=accent, size=3]
+    \tkzSetUpLabel[color=black, font=\small]
+    \tkzDefPoint(-1.2,0){A}
+    \tkzDefPoint(1.2,0){B}
+    \tkzDefPoint(0,4.48){C}
+    \tkzDrawPolygon(A,B,C)
+    \tkzDrawPoints(A,B,C)
+    \tkzLabelPoints[below left](A)
+    \tkzLabelPoints[below right](B)
+    \tkzLabelPoints[above](C)
+    \tkzMarkAngle[size=0.7,color=darkaccent](A,C,B)
+    \tkzLabelAngle[pos=1.1](A,C,B){$30^\circ$}
+    \tkzMarkAngle[size=0.5,color=darkaccent](C,A,B)
+    \tkzLabelAngle[pos=0.8](C,A,B){$75^\circ$}
+    \tkzMarkAngle[size=0.5,color=darkaccent](A,B,C)
+    \tkzLabelAngle[pos=0.8](A,B,C){$75^\circ$}
+    \node[left] at (-0.75,2.2) {\small$\sqrt6$};
+    \node[right] at (0.75,2.2) {\small$\sqrt6$};
+\end{tikzpicture}
+\end{center}
+
+Если треугольник равнобедренный, то углы при основании равны:
+\[
+    \angle BAC=\angle ABC=\frac{180^\circ-30^\circ}{2}=75^\circ .
+\]
+Нам дан угол между двумя сторонами и сами стороны: это прямая отсылка к
+первой формуле:
+\[
+    S=\tfrac12\,AC\cdot BC\cdot\sin\angle ACB
+    =\tfrac12\cdot\sqrt6\cdot\sqrt6\cdot\sin30^\circ
+    =\tfrac12\cdot6\cdot\tfrac12
+    =\frac64=1{,}5 .
+\]
+\important{Ответ: \(1{,}5\).} Углы \(75^\circ\) здесь даже не пригодились —
+но помнить свойство равнобедренного треугольника всё равно нужно. Балл можно
+получить «на ровном месте» просто за знание формулы.
+
+\subsection*{\color{darkaccent}Пример 2. Угол \(150^\circ\) и формулы приведения}
+
+В равнобедренном треугольнике \(AB=BC=\sqrt{10}\), а угол между ними равен
+\(150^\circ\). Найдите площадь.
+
+\[
+    S=\tfrac12\cdot\sqrt{10}\cdot\sqrt{10}\cdot\sin150^\circ=2{,}5 .
+\]
+\important{Ответ: \(2{,}5\).} Ключ — значение синуса тупого угла. Запишите
+себе на видное место (зубрить пока не нужно, во втором полугодии всё будет
+изучаться подробно, и нужда в зубрёжке исчезнет):
+\begin{itemize}
+    \item \(\sin150^\circ=\sin30^\circ=\dfrac12\);
+    \item \(\cos150^\circ=-\cos30^\circ=-\dfrac{\sqrt3}{2}\);
+    \item \(\sin120^\circ=\sin60^\circ=\dfrac{\sqrt3}{2}\);
+    \item \(\cos120^\circ=-\cos60^\circ=-\dfrac12\).
+\end{itemize}
+
+По оформлению: равные стороны записывают одной строкой —
+\(AB=BC=\sqrt{10}\) — и только потом подставляют значения.
+
+\section*{\color{darkaccent}Средняя линия треугольника и трапеции}
+\sectionline
+
+\begin{itemize}
+    \item Средняя линия треугольника соединяет середины двух сторон,
+    параллельна третьей стороне и равна её половине.
+    \item Средняя линия трапеции соединяет середины боковых сторон,
+    параллельна основаниям и равна их полусумме.
+    \item Середина каждой диагонали трапеции лежит на её средней линии, а
+    отрезок, соединяющий середины диагоналей, равен полуразности оснований:
+    \(\dfrac{a-b}{2}\).
+\end{itemize}
+
+\subsection*{\color{darkaccent}Пример 3. Диагональ делит среднюю линию}
+
+Основания трапеции равны \(13\) и \(19\). Найдите меньший из отрезков, на
+которые одна из диагоналей делит среднюю линию.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+    \tkzSetUpLine[line width=1pt, color=accent]
+    \tkzSetUpPoint[color=accent, fill=accent, size=3]
+    \tkzSetUpLabel[color=black, font=\small]
+    \tkzDefPoint(0,0){A}
+    \tkzDefPoint(0.9,1){B}
+    \tkzDefPoint(4.8,1){C}
+    \tkzDefPoint(5.7,0){D}
+    \tkzDefMidPoint(A,B)\tkzGetPoint{M}
+    \tkzDefMidPoint(C,D)\tkzGetPoint{K}
+    \tkzDefMidPoint(B,D)\tkzGetPoint{Q}
+    \tkzDrawPolygon(A,B,C,D)
+    \tkzDrawPoints(A,B,C,D,M,K,Q)
+    \tkzDrawSegment[dashed,darkaccent](M,K)
+    \tkzDrawSegment[color=darkaccent,line width=1.4pt](Q,K)
+    \tkzDrawSegment[color=darkaccent](B,D)
+    \tkzLabelPoints[below left](A)
+    \tkzLabelPoints[above left](B)
+    \tkzLabelPoints[above right](C)
+    \tkzLabelPoints[below right](D)
+    \tkzLabelPoints[below left,font=\scriptsize](M)
+    \tkzLabelPoints[below right,font=\scriptsize](K)
+    \tkzLabelPoints[above,font=\scriptsize](Q)
+    \node[above] at (2.85,1.1) {\small$13$};
+    \node[below] at (2.85,-0.1) {\small$19$};
+    \node[above right,font=\small] at (4.0,0.5) {\small$QK$};
+\end{tikzpicture}
+\end{center}
+
+Сводим задачу к треугольнику \(BDC\): точка \(Q\) делит \(BD\) пополам,
+точка \(K\) делит \(CD\) пополам. Значит, \(QK\) — средняя линия
+треугольника \(BDC\), она параллельна \(BC\) и равна её половине:
+\[
+    QK=\tfrac12\cdot13=6{,}5 .
+\]
+\important{Ответ: \(6{,}5\).}
+
+\subsection*{\color{darkaccent}Пример 4. Отрезок между серединами диагоналей}
+
+Основания трапеции равны \(11\) и \(6\). Найдите отрезок, соединяющий
+середины её диагоналей.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+    \tkzSetUpLine[line width=1pt, color=accent]
+    \tkzSetUpPoint[color=accent, fill=accent, size=3]
+    \tkzSetUpLabel[color=black, font=\small]
+    \tkzDefPoint(0,0){A}
+    \tkzDefPoint(4.4,0){B}
+    \tkzDefPoint(3.0,1.2){C}
+    \tkzDefPoint(0.6,1.2){D}
+    \tkzDefMidPoint(A,D)\tkzGetPoint{J}
+    \tkzDefMidPoint(A,C)\tkzGetPoint{E}
+    \tkzDefMidPoint(B,D)\tkzGetPoint{Q}
+    \tkzDrawPolygon(A,B,C,D)
+    \tkzDrawPoints(A,B,C,D,J,E,Q)
+    \tkzDrawSegment[color=darkaccent](A,C)
+    \tkzDrawSegment[color=darkaccent](B,D)
+    \tkzDrawSegment[dashed,darkaccent](J,Q)
+    \tkzDrawSegment[color=darkaccent,line width=1.4pt](E,Q)
+    \tkzLabelPoints[below left](A)
+    \tkzLabelPoints[below right](B)
+    \tkzLabelPoints[above right](C)
+    \tkzLabelPoints[above left](D)
+    \tkzLabelPoints[below,font=\scriptsize](J)
+    \tkzLabelPoints[below,font=\scriptsize](E)
+    \tkzLabelPoints[below,font=\scriptsize](Q)
+\end{tikzpicture}
+\end{center}
+
+Пусть \(J\) — середина \(AD\), \(Q\) — середина \(BD\), \(E\) — середина
+\(AC\). Все три точки лежат на средней линии трапеции.
+
+Шаг 1. \(JQ\) — средняя линия треугольника \(ADB\), параллельная \(AB\):
+\[
+    JQ=\tfrac12\cdot AB=\tfrac12\cdot11=5{,}5 .
+\]
+Шаг 2. \(JE\) — средняя линия треугольника \(ADC\), параллельная \(DC\):
+\[
+    JE=\tfrac12\cdot DC=\tfrac12\cdot6=3 .
+\]
+Шаг 3. Точка \(E\) лежит между \(J\) и \(Q\), поэтому
+\[
+    EQ=JQ-JE=5{,}5-3=2{,}5 .
+\]
+\important{Ответ: \(2{,}5\).} Обратите внимание: естественно было
+предположить, что \(EQ\) равна половине всей средней линии трапеции
+\(\bigl(\tfrac{11+6}{2}=8{,}5\bigr)\), то есть \(4{,}25\). Но \(2{,}5\ne4{,}25\),
+и это не так: отрезок между серединами диагоналей — это полуразность
+оснований, а не половина средней линии. В предыдущей задаче тот же приём
+работал в два хода: сначала \(JQ\) как средняя линия одного треугольника,
+потом \(JE\) другого — и вычитание.
+
+\section*{\color{darkaccent}Углы в треугольнике}
+\sectionline
+
+Вспомним базовые факты, которые постоянно выручают в задачах на углы.
+
+\begin{itemize}
+    \item Сумма углов треугольника равна \(180^\circ\).
+    \item Смежные углы в сумме дают \(180^\circ\).
+    \item Углы при основании равнобедренного треугольника равны.
+    \item Углы в геометрии обозначаем тремя буквами: не \(\angle C\), а
+    \(\angle ACB\). Договоритесь делать так всегда — это защищает от путаницы.
+\end{itemize}
+
+\subsection*{\color{darkaccent}Пример 5. Найти угол через смежные углы}
+
+Два угла на рисунке равны \(138^\circ\) и \(61^\circ\); один из них тупой
+и является внешним по отношению к \(\angle BAC\), другой образует с
+\(\angle ACB\) смежную пару. Найдите \(\angle ABC\).
+
+Шаг 1. \(\angle QAC\) и \(\angle BAC\) смежные:
+\[
+    \angle BAC=180^\circ-138^\circ=42^\circ .
+\]
+Шаг 2. Точно так же:
+\[
+    \angle ACB=180^\circ-61^\circ=119^\circ .
+\]
+Шаг 3. Сумма углов треугольника:
+\[
+    \angle ABC=180^\circ-42^\circ-119^\circ=19^\circ .
+\]
+\important{Ответ: \(19^\circ\).} Задача несложная, но помогает вспомнить
+основные идеи работы с углами. И не забудьте приписать градусы к ответу.
+
+\section*{\color{darkaccent}Окружность, вписанная в трапецию}
+\sectionline
+
+\begin{itemize}
+    \item Если в четырёхугольник вписана окружность, суммы его противоположных
+    сторон равны: \(AB+CD=BC+AD\). Для трапеции это значит: сумма оснований
+    равна сумме боковых сторон.
+    \item Периметр — формульная величина. Если он дан, расшифруйте его по
+    определению: \(P=AD+BC+CD+AB\), а затем постарайтесь скомпоновать всё
+    воедино через череду подстановок.
+    \item В прямоугольной трапеции меньшая боковая сторона перпендикулярна
+    основаниям и равна высоте: кратчайшее расстояние между параллельными
+    прямыми — перпендикуляр, наклонная всегда больше.
+    \item Если окружность вписана в трапецию, её диаметр совпадает с высотой,
+    поэтому \(\displaystyle r=\frac{h}{2}\).
+\end{itemize}
+
+\subsection*{\color{darkaccent}Пример 6. Радиус вписанной окружности}
+
+Прямоугольная трапеция описана около окружности. Её периметр равен \(32\),
+одна из боковых сторон равна \(9\). Найдите радиус окружности.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+    \tkzSetUpLine[line width=1pt, color=accent]
+    \tkzSetUpPoint[color=accent, fill=accent, size=3]
+    \tkzSetUpLabel[color=black, font=\small]
+    \tkzDefPoint(0,0){A}
+    \tkzDefPoint(0,7){B}
+    \tkzDefPoint(5.17,7){C}
+    \tkzDefPoint(10.83,0){D}
+    \tkzDrawPolygon(A,B,C,D)
+    \tkzDrawPoints(A,B,C,D)
+    \tkzDefPoint(3.5,3.5){O}
+    \tkzDefPoint(0,3.5){T}
+    \tkzDrawCircle[color=darkaccent,line width=0.8pt](O,T)
+    \tkzDrawPoint[color=darkaccent,fill=darkaccent,size=3](O)
+    \tkzLabelPoints[below,font=\scriptsize](O)
+    \tkzMarkRightAngle[size=0.35](B,A,D)
+    \tkzLabelPoints[below left](A)
+    \tkzLabelPoints[left](B)
+    \tkzLabelPoints[above](C)
+    \tkzLabelPoints[below right](D)
+    \node[left] at (-0.15,3.5) {\small$h=7$};
+    \node[rotate=-51.1,above] at (8.0,3.5) {\small$9$};
+    \node[below] at (3.5,3.5) {\small$r=3{,}5$};
+\end{tikzpicture}
+\end{center}
+
+Боковая сторона \(9\) — та, что длиннее и наклонная: она не может быть
+меньшим расстоянием между основаниями, потому что кратчайшее расстояние
+между двумя прямыми — перпендикуляр. Значит, \(9\) — наклонная боковая
+сторона, а высота трапеции \(h\) — меньшая боковая.
+
+Так как окружность вписана в трапецию, суммы противоположных сторон равны:
+\[
+    AD+BC=CD+AB .
+\]
+Расшифруем периметр:
+\[
+    P=AD+BC+CD+AB
+    =(AD+BC)+(AD+BC)=2\,(AD+BC)=32 ,
+\]
+где вместо \(CD+AB\) подставили равную ему сумму \(AD+BC\). Значит,
+\(AD+BC=16=h+9\), откуда \(h=7\).
+
+Диаметр вписанной окружности совпадает с высотой трапеции:
+\[
+    r=\frac{h}{2}=\frac{7}{2}=3{,}5 .
+\]
+\important{Ответ: \(3{,}5\).} Эта задача уже существенно сложнее: здесь
+сработали сразу три идеи — расшифровка периметра, свойство вписанного
+четырёхугольника и связь высоты с диаметром. Типичная ловушка: найдя \(7\),
+остановиться и забыть поделить на два. Проверяйте в конце, \emph{то ли} вы
+нашли.
+
+\section*{\color{darkaccent}Теоремы синусов и косинусов}
+\sectionline
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \tkzSetUpLine[line width=1pt, color=accent]
+    \tkzSetUpPoint[color=accent, fill=accent, size=3]
+    \tkzSetUpLabel[color=black, font=\small]
+    \tkzDefPoint(-1.3,0){A}
+    \tkzDefPoint(1.3,0){B}
+    \tkzDefPoint(0.25,3.6){C}
+    \tkzDrawPolygon(A,B,C)
+    \tkzDrawPoints(A,B,C)
+    \tkzLabelPoints[below left](A)
+    \tkzLabelPoints[below right](B)
+    \tkzLabelPoints[above](C)
+    \tkzLabelSegment[below](A,B){$c$}
+    \tkzLabelSegment[above left](A,C){$b$}
+    \tkzLabelSegment[above right](B,C){$a$}
+    \tkzMarkAngle[size=0.45,color=darkaccent](B,A,C)
+    \tkzLabelAngle[pos=0.75](B,A,C){$\alpha$}
+    \tkzMarkAngle[size=0.45,color=darkaccent](A,B,C)
+    \tkzLabelAngle[pos=0.75](A,B,C){$\beta$}
+    \tkzMarkAngle[size=0.5,color=darkaccent](A,C,B)
+    \tkzLabelAngle[pos=0.8](A,C,B){$\gamma$}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Теорема синусов.} Отношение стороны к синусу противолежащего угла —
+одно и то же для всех сторон и равно удвоенному радиусу описанной
+окружности:
+\[
+    \frac{a}{\sin\alpha}=\frac{b}{\sin\beta}=\frac{c}{\sin\gamma}=2R .
+\]
+Теорему надо знать очень хорошо: дальше из любой пары дробей мы будем
+составлять пропорции и равенства с \(2R\).
+
+\textbf{Теорема косинусов.} Квадрат стороны равен сумме квадратов двух
+других сторон минус удвоенное их произведение на косинус угла между ними:
+\[
+    c^2=a^2+b^2-2\,a\,b\cos\gamma,\qquad
+    b^2=a^2+c^2-2\,a\,c\cos\beta .
+\]
+Она работает, когда известны две стороны и угол между ними.
+
+\textbf{Основное тригонометрическое тождество.} Если известен синус, а
+нужен косинус (или наоборот):
+\[
+    \sin^2\alpha+\cos^2\alpha=1
+    \quad\Longrightarrow\quad
+    \cos\alpha=\pm\sqrt{1-\sin^2\alpha} .
+\]
+Знак выбираем по положению угла: для острого угла треугольника косинус
+положителен, для тупого — отрицателен.
+
+\subsection*{\color{darkaccent}Пример 7. Теорема косинусов}
+
+В треугольнике \(AC=BC=15\), косинус угла между ними равен \(0{,}96\).
+Найдите \(AB\).
+
+Даны две стороны и угол между ними — это прямая отсылка к теореме косинусов:
+\[
+    AB^2=AC^2+BC^2-2\cdot AC\cdot BC\cdot\cos\angle ACB
+    =15^2+15^2-2\cdot15\cdot15\cdot0{,}96 .
+\]
+\[
+    AB^2=450-432=18
+    \qquad\Longrightarrow\qquad
+    AB=\sqrt{18}=3\sqrt2 .
+\]
+\important{Ответ: \(3\sqrt2\).} Если в такой задаче дан синус, а нужен
+косинус — сначала вычислите косинус через основное тождество, затем
+применяйте теорему косинусов.
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема
+%-----------------------------------------------------------------------
+\section*{\color{darkaccent}Алгоритм решения планиметрической задачи}
+\sectionline
+
+\begin{center}
+\begin{tikzpicture}[node distance=8mm]
+    \node[flowstart] (start) {Прочитать условие,\\ сделать чертёж};
+    \node[flowproc, below=of start] (label) {Обозначить вершины и углы\\
+        (углы — тремя буквами: \(\angle ACB\))};
+    \node[flowcond, below=of label] (cond1) {Треугольники\\ видны?};
+    \node[flowproc, right=14mm of cond1, text width=46mm] (extra)
+        {Выполнить дополнительное построение:\\ высота, диагональ, средняя линия};
+    \node[flowproc, below=14mm of cond1, text width=78mm] (choose)
+        {Выбрать формулу или свойство: площадь, средняя линия,
+        вписанная окружность, теоремы синусов и косинусов};
+    \node[flowproc, below=of choose, text width=78mm] (calc)
+        {Вычислить, подписывая каждое действие\\
+        (что делили, на что умножали)};
+    \node[flowcond, below=of calc] (cond2) {Проверка пройдена?\\
+        (знаки, градусы, то ли нашли?)};
+    \node[flowproc, right=14mm of cond2, text width=44mm] (fix)
+        {Найти и исправить ошибку};
+    \node[flowstart, below=12mm of cond2] (end)
+        {Записать ответ\\ с единицами измерения};
+
+    \draw[flowarrow] (start) -- (label);
+    \draw[flowarrow] (label) -- (cond1);
+    \draw[flowarrow] (cond1) -- node[flowlabel, left=1mm]{да} (choose);
+    \draw[flowarrow] (cond1.east) -- node[flowlabel, above=1mm]{нет} (extra.west);
+    \draw[flowarrow] (extra.south) |- ($(choose.east)+(2mm,0)$) -- (choose.east);
+    \draw[flowarrow] (choose) -- (calc);
+    \draw[flowarrow] (calc) -- (cond2);
+    \draw[flowarrow] (cond2.east) -- node[flowlabel, above=1mm]{нет} (fix.west);
+    \draw[flowarrow] (fix.north) |- ($(calc.east)+(3mm,0)$) -- (calc.east);
+    \draw[flowarrow] (cond2) -- node[flowlabel, left=1mm]{да} (end);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+\section*{\color{darkaccent}Тренировочный блок}
+\sectionline
+
+Во всех заданиях выполняйте преобразования последовательно и подписывайте
+каждое действие. Не забывайте приписывать градусы к углам. Сначала прочитайте
+условие целиком, затем решайте.
+
+\subsection*{\color{darkaccent}Средний уровень}
+
+\begin{enumerate}[label=\arabic*)]
+    \item Найдите углы при основании равнобедренного треугольника, если угол,
+    противолежащий основанию, равен \(40^\circ\).
+
+    \item Вычислите площадь равнобедренного треугольника, если его боковые
+    стороны равны \(8\), а угол между ними равен \(30^\circ\).
+
+    \item Вычислите значение выражения \(\sin150^\circ\cdot\cos120^\circ\).
+
+    \item Точки \(M\) и \(K\) — середины сторон \(AB\) и \(BC\) треугольника
+    \(ABC\). Найдите \(MK\), если \(AC=14\).
+
+    \item Внешний угол треугольника при вершине \(A\) равен \(138^\circ\),
+    а угол \(C\) равен \(61^\circ\). Найдите угол \(B\).
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Уровень выше среднего}
+
+\begin{enumerate}[resume, label=\arabic*)]
+    \item Основания трапеции равны \(17\) и \(23\). Найдите меньший из
+    отрезков, на которые одна из её диагоналей делит среднюю линию.
+
+    \item Основания трапеции равны \(10\) и \(18\). Найдите больший из
+    отрезков, на которые одна из её диагоналей делит среднюю линию.
+
+    \item Основания трапеции равны \(12\) и \(20\). Найдите отрезок,
+    соединяющий середины её диагоналей.
+
+    \item В прямоугольную трапецию вписана окружность. Периметр трапеции
+    равен \(42\), меньшая боковая сторона равна \(9\). Найдите радиус
+    окружности.
+
+    \item В прямоугольную трапецию вписана окружность. Периметр трапеции
+    равен \(44\), большая боковая сторона равна \(12\). Найдите радиус
+    окружности.
+
+    \item Две стороны треугольника равны \(10\) и \(10\), а косинус угла
+    между ними равен \(0{,}92\). Найдите третью сторону.
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Сложный уровень}
+
+\begin{enumerate}[resume, label=\arabic*)]
+    \item Две стороны треугольника равны \(15\) и \(15\), а синус угла между
+    ними равен \(0{,}28\). Найдите третью сторону.
+
+    \item Стороны треугольника равны \(5\) и \(12\), а синус угла между ними
+    равен \(0{,}6\). Найдите площадь треугольника.
+
+    \item Две стороны треугольника равны \(8\) и \(5\), синус угла между
+    ними равен \(0{,}6\), угол острый. Найдите третью сторону.
+
+    \item В равнобедренном треугольнике боковые стороны равны \(5\), а синус
+    угла между ними равен \(0{,}8\). Найдите основание треугольника.
+\end{enumerate}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+\section*{\color{darkaccent}Ответы}
+\sectionline
+
+\begin{table}[ht]
+\centering
+\caption{Ответы к тренировочному блоку}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+1 & \(70^\circ\) и \(70^\circ\) \\
+
+2 & \(16\) \\
+
+3 & \(-0{,}25\) \\
+
+4 & \(7\) \\
+
+5 & \(77^\circ\) \\
+
+6 & \(8{,}5\) \\
+
+7 & \(9\) \\
+
+8 & \(4\) \\
+
+9 & \(4{,}5\) \\
+
+10 & \(5\) \\
+
+11 & \(4\) \\
+
+12 & \(3\sqrt2\) \\
+
+13 & \(18\) \\
+
+14 & \(5\) \\
+
+15 & \(\sqrt{10}\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vfill
+
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+
+\vspace{3mm}
+
+\begin{tabularx}{0.92\linewidth}{@{}>{\bfseries}p{47mm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+Две стороны и угол между ними & Формула площади \(\tfrac12 ab\sin\gamma\) или
+теорема косинусов. \\
+
+«Кто-то делит пополам» & Средняя линия: треугольника — половина стороны,
+трапеции — полусумма оснований. \\
+
+Известны все три стороны & Формула Герона через полупериметр. \\
+
+Окружность вписана в четырёхугольник & Суммы противоположных сторон равны;
+расшифруйте периметр по определению. \\
+
+Радиус вписанной окружности в трапеции & \(r=h/2\): диаметр совпадает
+с высотой. \\
+
+Смежные углы & В сумме дают \(180^\circ\) — так находят внутренний угол
+по внешнему. \\
+
+Дан синус, а нужен косинус & Основное тождество
+\(\sin^2\alpha+\cos^2\alpha=1\); знак — по положению угла. \\
+
+Дан синус тупого угла \(150^\circ\) или \(120^\circ\) &
+\(\sin150^\circ=\tfrac12\), \(\sin120^\circ=\tfrac{\sqrt3}{2}\),
+\(\cos150^\circ=-\tfrac{\sqrt3}{2}\), \(\cos120^\circ=-\tfrac12\). \\
+
+Длинные вычисления & Считайте на калькуляторе и подписывайте каждое действие. \\
+
+Ответ найден & Проверьте: то ли вы нашли? Градусы приписаны? \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}
