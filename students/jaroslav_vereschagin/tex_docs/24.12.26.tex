@@ -1,0 +1,399 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- Язык и кодировки ---
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+
+% --- Шрифты: sans-семейство заменяем на cmss, чтобы кириллица не падала в serif ---
+\usepackage{helvet}
+\renewcommand{\sfdefault}{cmss}
+
+% --- Математика ---
+\usepackage{amsmath,amssymb}
+
+% --- Графики ---
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+% --- Вёрстка ---
+\usepackage[a4paper,margin=2cm,top=2.6cm,bottom=2.4cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\definecolor{tealaccent}{HTML}{008080}
+\definecolor{tealfaint}{HTML}{E6F2F2}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc}
+
+% --- Заголовки ---
+\titleformat{\section}
+  {\Large\bfseries\sffamily\color{tealaccent}}{\thesection}{0.6em}{}
+\titleformat{\subsection}
+  {\large\bfseries\sffamily\color{tealaccent!80!black}}{\thesubsection}{0.6em}{}
+
+% --- Колонтитулы ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{tealaccent} Ярослав Верещагин \,\textbullet\, 24.12.26}
+\fancyhead[R]{\small\sffamily\color{tealaccent} Графики функций с модулем}
+\fancyfoot[C]{\small\sffamily\color{tealaccent}\thepage}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{tealaccent}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Утилиты ---
+\newcounter{excounter}
+\newcommand{\exercise}[1]{\stepcounter{excounter}%
+  \par\vspace{0.6em}\noindent{\sffamily\bfseries\color{tealaccent}Упражнение \arabic{excounter}.}\ #1\par}
+
+\begin{document}
+
+% ============================================================
+% ТИТУЛ
+% ============================================================
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  % кривая Безье — декоративная лента на титуле
+  \fill[tealaccent!12] (current page.north west) -- (current page.north east)
+    .. controls ($(current page.north east)+(0,-4.5cm)$) and ($(current page.north west)+(-2cm,-8cm)$)
+    .. ($(current page.north west)+(0,-10.5cm)$) -- cycle;
+  \draw[tealaccent,line width=2.4pt]
+    ($(current page.north west)+(0,-10.5cm)$)
+    .. controls ($(current page.north west)+(-2cm,-8cm)$) and ($(current page.north east)+(0,-4.5cm)$)
+    .. (current page.north east);
+  \draw[tealaccent,line width=2.4pt]
+    ($(current page.south west)+(0,4.2cm)$)
+    .. controls ($(current page.south west)+(3cm,8.2cm)$) and ($(current page.south east)+(-1.5cm,6.2cm)$)
+    .. (current page.south east);
+  \fill[tealaccent!12] (current page.south west) -- ($(current page.south west)+(0,4.2cm)$)
+    .. controls ($(current page.south west)+(3cm,8.2cm)$) and ($(current page.south east)+(-1.5cm,6.2cm)$)
+    .. (current page.south east) -- cycle;
+\end{tikzpicture}
+
+\vspace*{5.2cm}
+\begin{center}
+{\sffamily\bfseries\Huge\color{tealaccent} Чек-лист занятия}\\[1.1em]
+{\sffamily\Large Построение графиков функций\\[0.35em] с модулем}\\[2.6em]
+{\sffamily\bfseries ОГЭ, математика}\\[1.6em]
+\begin{tabular}{@{}r@{\quad}l@{}}
+\textbf{Ученик:} & Ярослав Верещагин \\
+\textbf{Дата занятия:} & 24.12.26 \\
+\textbf{Путь:} & А \\
+\end{tabular}
+\end{center}
+
+\vfill
+\begin{center}
+{\sffamily\small\color{tealaccent!70!black} Чек-лист \(\rightarrow\) Тренировочный блок \(\rightarrow\) Ответы \(\rightarrow\) Итоговая памятка}
+\end{center}
+\end{titlepage}
+
+\thispagestyle{fancy}
+
+% ============================================================
+% ЧЕК-ЛИСТ
+% ============================================================
+\section{Чек-лист по теме занятия}
+
+\subsection*{Блок 1. Модуль наложен на всю правую часть: отзеркаливание}
+
+\begin{itemize}[leftmargin=1.2em,itemsep=0.35em]
+\item Сначала строим график \emph{без} модуля. Затем всё, что лежит \emph{ниже} оси \(Ox\), отзеркаливаем вверх; часть графика \emph{выше} оси \(Ox\) остаётся на месте.
+\item Что сохраняется и что меняется: абсциссы всех точек сохраняются, а ординаты точек, лежавших под осью, меняют знак на противоположный.
+\item Приём работает, когда модуль наложен на \emph{всю правую часть} записи и внутри него нет переменной \(x\). Важно проверить оба условия: и охват «вся правая часть», и отсутствие \(x\) под модулем.
+\end{itemize}
+
+\noindent\textbf{Пример 1.} \(y=\left|x+1\right|\). Строим прямую \(y=x+1\): она пересекает ось \(Ox\) в точке \(x=-1\). После наложения модуля в этой точке происходит \emph{излом}: кусок прямой, лежавший ниже оси \(Ox\), отзеркаливается вверх, а абсциссы сохраняются.
+
+\noindent\textbf{Пример 2.} \(y=\left|x^{2}-x-6\right|\). Строим параболу \(y=x^{2}-x-6\): корни \(x_{1}=-2\) и \(x_{2}=3\), вершина \(\left(\tfrac12;\,-6{,}25\right)\). Кусок параболы \emph{между} корнями лежит ниже оси \(Ox\) --- именно он отзеркаливается вверх; куски вне корней (над осью) остаются на месте.
+
+\begin{center}
+\begin{minipage}{0.47\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=5.6cm,axis lines=middle,
+  xlabel={$x$},ylabel={$y$},label style={font=\small},
+  xmin=-3.6,xmax=4.8,ymin=-7.4,ymax=7.4,
+  xtick={-2,3},ytick={6},
+  title={\small Строим без модуля},title style={yshift=0.35em}]
+\addplot[thick,teal!50!black,dashed,domain=-2:3,samples=60]{x*x-x-6};
+\addplot[thick,teal!50!black,domain=-3.4:-2,samples=30]{x*x-x-6};
+\addplot[thick,teal!50!black,domain=3:4.6,samples=30]{x*x-x-6};
+\addplot[only marks,mark=*,mark size=1.5pt] coordinates {(-2,0) (3,0) (0.5,-6.25)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=5.6cm,axis lines=middle,
+  xlabel={$x$},ylabel={$y$},label style={font=\small},
+  xmin=-3.6,xmax=4.8,ymin=-7.4,ymax=7.4,
+  xtick={-2,3},ytick={6.25},
+  title={\small Накладываем модуль},title style={yshift=0.35em}]
+\addplot[thick,tealaccent,domain=-3.4:-2,samples=30]{x*x-x-6};
+\addplot[thick,tealaccent,domain=3:4.6,samples=30]{x*x-x-6};
+\addplot[thick,tealaccent,domain=-2:3,samples=60]{-(x*x-x-6)};
+\addplot[only marks,mark=*,mark size=1.5pt] coordinates {(-2,0) (3,0) (0.5,6.25)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\noindent\textbf{Пример 3.} \(y=\left|\dfrac{1}{x+1}\right|\). Строим гиперболу \(y=\dfrac{1}{x+1}\) с вертикальной асимптотой \(x=-1\). Ветвь при \(x<-1\) целиком лежит ниже оси \(Ox\) --- она отзеркаливается вверх; ветвь при \(x>-1\) уже выше оси и остаётся.
+
+\begin{center}
+\begin{minipage}{0.47\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=5.6cm,axis lines=middle,
+  xlabel={$x$},ylabel={$y$},label style={font=\small},
+  xmin=-4.6,xmax=4.6,ymin=-5.4,ymax=5.4,
+  title={\small Строим без модуля},title style={yshift=0.35em}]
+\addplot[thick,teal!50!black,domain=-4.4:-1.22,samples=120]{1/(x+1)};
+\addplot[thick,teal!50!black,domain=-0.78:4.4,samples=120]{1/(x+1)};
+\addplot[densely dotted,gray] coordinates {(-1,-5.2) (-1,5.2)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=5.6cm,axis lines=middle,
+  xlabel={$x$},ylabel={$y$},label style={font=\small},
+  xmin=-4.6,xmax=4.6,ymin=-5.4,ymax=5.4,
+  title={\small Накладываем модуль},title style={yshift=0.35em}]
+\addplot[thick,tealaccent,domain=-4.4:-1.22,samples=120]{-1/(x+1)};
+\addplot[thick,tealaccent,domain=-0.78:4.4,samples=120]{1/(x+1)};
+\addplot[densely dotted,gray] coordinates {(-1,-5.2) (-1,5.2)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\subsection*{Блок 2. Точность построения и типовые ошибки}
+
+\begin{itemize}[leftmargin=1.2em,itemsep=0.35em]
+\item Точка излома --- ключевая точка графика с модулем: её нужно строить \emph{точно}. Если под рукой линейка --- смело пользуйтесь ей и следите, чтобы она плотно прилегала к листу.
+\item Следим за знаками при вычислении точек: в записи \(y=-x+5\) перед \(x\) стоит минус, и его пропуск полностью меняет график: при \(x=1\) будет \(4\), а при \(x=-1\) будет \(6\) --- график «немножко поменяется».
+\item Ординаты точек считаем по формуле, а не «на глаз»: например, для параболы \(y=x^{2}-x-6\) вершина имеет ординату \(-6{,}25\), а не \(-6\). На экзамене такая замена считается ошибкой --- будьте внимательны.
+\item Оси не путать: горизонтальная ось --- это \(Ox\), вертикальная --- \(Oy\).
+\item Ветви гиперболы не «останавливаются» на оси \(Ox\): они приближаются к ней бесконечно (ось --- асимптота). Не обрезайте ветвь раньше времени.
+\end{itemize}
+
+\clearpage
+
+% ============================================================
+% СХЕМА 1
+% ============================================================
+\thispagestyle{fancy}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{tealaccent} Как построить график с модулем}
+\end{center}
+\vspace{0.6em}
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=0.62cm,
+  box/.style={rectangle,rounded corners=3pt,draw=tealaccent,thick,fill=tealfaint,
+              text width=13.4cm,align=left,inner sep=7pt,font=\normalsize},
+  dnode/.style={shape=diamond,aspect=2.6,draw=tealaccent,thick,fill=white,
+              text width=6.8cm,align=center,inner sep=5pt},
+  arr/.style={-{Stealth[length=3mm]},thick,tealaccent},
+  yes/.style={draw=none,fill=none,text=tealaccent!60!black,font=\bfseries\sffamily},
+  no/.style={draw=none,fill=none,text=red!70!black,font=\bfseries\sffamily}
+]
+\node[box] (a) {\textbf{1.} Посмотреть, что стоит под модулем: вся ли правая часть, есть ли внутри \(x\).};
+\node[dnode,below=of a] (q) {Модуль наложен на всю правую часть, и внутри него нет \(x\)?};
+\node[box,below=of q,text width=6.6cm] (d1) {\textbf{Да:} строим график без модуля и отзеркаливаем всё, что ниже оси \(Ox\). Выше оси --- ничего не трогаем. Абсциссы сохраняются, ординаты меняют знак.};
+\node[box,right=of d1,text width=6.2cm] (d2) {\textbf{Нет (модуль на фрагменте):} зеркалить нельзя. Раскрываем модуль по определению: подмодульное \(\ge0\) --- с плюсом, подмодульное \(<0\) --- с минусом.};
+\node[box,below=of d2,text width=6.2cm] (d3) {Каждая ветвь строится на \emph{своей} области определения; границы областей (водораздел) --- из неравенств на подмодульное выражение.};
+\node[box,below=of d1,text width=6.6cm] (d4) {В точке излома \(y=0\) график «переламывается» --- строим её точно, по линейке.};
+\draw[arr] (a) -- (q);
+\draw[arr] (q) -- node[left=0.2em,yes]{да} (d1);
+\draw[arr] (q.east) -| node[above,pos=0.25,no]{нет} (d2.north);
+\draw[arr] (d2) -- (d3);
+\draw[arr] (d1) -- (d4);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+
+\subsection*{Блок 3. Модуль наложен на фрагмент: раскрытие по определению}
+
+\begin{itemize}[leftmargin=1.2em,itemsep=0.35em]
+\item Если модуль стоит только на \emph{фрагменте} выражения (например, \(y=x^{2}-\left|x\right|-6\), где под модулем только \(x\)), отзеркаливать график целиком \emph{нельзя}.
+\item Раскрываем модуль по определению: если подмодульное выражение положительно (или равно нулю), модуль открывается \emph{с плюсом} --- просто исчезает; если отрицательно --- открывается \emph{с минусом}.
+\item Получаются \emph{две ветви}, и каждую нужно построить на \emph{своей} области определения. Границу областей («водораздел») находим, решив неравенство для подмодульного выражения.
+\end{itemize}
+
+\noindent\textbf{Пример 4.} \(y=x^{2}-\left|x\right|-6\). Подмодульное --- \(x\). Если \(x\ge0\): \(y=x^{2}-x-6\). Если \(x<0\): \(y=x^{2}+x-6\) (минус на минус даёт плюс). Правая ветвь --- парабола \(x^{2}-x-6\) при \(x\ge0\), левая --- парабола \(x^{2}+x-6\) при \(x<0\).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11.5cm,height=6.2cm,axis lines=middle,
+  xlabel={$x$},ylabel={$y$},label style={font=\small},
+  xmin=-5.2,xmax=5.2,ymin=-7.2,ymax=20,
+  xtick={-2,2},ytick={}]
+\addplot[thick,tealaccent,domain=0:5,samples=60]{x*x-x-6};
+\addplot[thick,tealaccent,domain=-5:0,samples=60]{x*x+x-6};
+\addplot[densely dotted,gray] coordinates {(-5.1,0) (5.1,0)};
+\addplot[only marks,mark=*,mark size=1.5pt] coordinates {(-2,0) (2,0) (0,-6)};
+\node[font=\scriptsize,anchor=south] at (axis cs:0,-5.6) {\((0;-6)\)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\noindent\textbf{Пример 5.} \(y=x^{2}-\left|x-6\right|\). Здесь модуль наложен на фрагмент \(x-6\). Раскрываем: если \(x-6\ge0\) (то есть \(x\ge6\)), то \(y=x^{2}-x+6\); если \(x-6<0\) (то есть \(x<6\)), то \(y=x^{2}-(x-6)\cdot(-1)=x^{2}+x-6\). Водораздел двух графиков --- число \(6\) (в примере~4 водоразделом был \(0\)). Обе ветви сходятся в точке \((6;\,36)\): слева и справа график «перестраивается», получается излом. Ветви очень похожи, но небольшая кривизна всё равно есть.
+
+\subsection*{Блок 4. Ключевая замена \(x^{2}=\left|x\right|^{2}\) и упрощение дроби}
+
+\begin{itemize}[leftmargin=1.2em,itemsep=0.35em]
+\item Основной инструмент: \(x^{2}=\left|x\right|^{2}\) --- верно для любых \(x\). Эта формула позволяет убрать \(x^{2}\) из выражения и сделать всю запись в одном «объекте» --- модуле.
+\item Когда везде повторяется один и тот же элемент (модуль \(x\)), его можно \emph{вынести за скобки}.
+\item Ограничения из знаменателя не забываем: знаменатель не должен равняться нулю, и эти точки \emph{выкалываются} на графике. Если график построить без выколотых точек --- он считается неправильным.
+\item Числовые ответы и координаты выколотых точек на экзамене записываем \emph{точными} обыкновенными (в том числе неправильными) дробями. Десятичные приближения вида \(0{,}67\) --- только для удобства построения по клеткам, в ответе их писать нельзя.
+\end{itemize}
+
+\noindent\textbf{Пример 6.} \(y=\dfrac{\left|x\right|-4}{x^{2}-4\left|x\right|}\). Заменяем \(x^{2}\) на \(\left|x\right|^{2}\): знаменатель становится \(\left|x\right|^{2}-4\left|x\right|=\left|x\right|\left(\left|x\right|-4\right)\). Теперь во всей дроби повторяется \(\left|x\right|\) --- выносим его и сокращаем на \(\left|x\right|-4\):
+\[
+y=\frac{\left|x\right|-4}{\left|x\right|\left(\left|x\right|-4\right)}=\frac{1}{\left|x\right|}.
+\]
+Ограничения: \(\left|x\right|\neq0\) (и так видно по графику --- гипербола не касается оси \(Oy\)) и \(\left|x\right|-4\neq0\), то есть \(x\neq\pm4\). Обе точки \(x=4\) и \(x=-4\) выкалываем. Их ординаты берём по упрощённой формуле: \(y(4)=\tfrac14\), \(y(-4)=\tfrac14\) --- выколотые точки \(\left(4;\tfrac14\right)\) и \(\left(-4;\tfrac14\right)\).
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=6.4cm,axis lines=middle,
+  xlabel={$x$},ylabel={$y$},label style={font=\small},
+  xmin=-8.6,xmax=8.6,ymin=-1.6,ymax=3.4,
+  xtick={-4,4},ytick={0.25},
+  restrict y to domain=-1.6:3.4,samples=240]
+\addplot[thick,tealaccent,domain=-8.4:-0.35,samples=200]{1/abs(x)};
+\addplot[thick,tealaccent,domain=0.35:8.4,samples=200]{1/abs(x)};
+\addplot[densely dotted,gray] coordinates {(-8.5,0) (8.5,0)};
+\addplot[densely dotted,gray] coordinates {(0,-1.5) (0,3.3)};
+\addplot[only marks,mark=*,mark size=2pt,mark options={fill=white,draw=tealaccent,thick}] coordinates {(4,0.25) (-4,0.25)};
+\node[font=\scriptsize,anchor=south west] at (axis cs:4.05,0.27) {\((4;\tfrac14)\)};
+\node[font=\scriptsize,anchor=south east] at (axis cs:-4.05,0.27) {\((-4;\tfrac14)\)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Блок 5. Прямая \(y=kx\) без общих точек с графиком}
+
+\begin{itemize}[leftmargin=1.2em,itemsep=0.35em]
+\item Прямая \(y=kx\) «крутится» вокруг начала координат. Общих точек с графиком не будет в двух случаях: во-первых, если прямая совпадает с осью \(Ox\) (это \(k=0\)) --- и при этом у самого графика нет общих точек с осью \(Ox\); во-вторых, если прямая проходит через \emph{выколотую} точку графика.
+\item Для каждой выколотой точки \(\left(x_{0};y_{0}\right)\) считаем коэффициент подстановкой в \(y=kx\): \(k=\dfrac{y_{0}}{x_{0}}\). Модуль даёт два значения --- положительное и отрицательное, поэтому выколотых точек обычно две и значений \(k\) --- два (с разными знаками).
+\item Во всех остальных случаях, как ни «крути» прямую, с графиком будет ровно одна общая точка.
+\end{itemize}
+
+\noindent\textbf{Пример 7 (продолжение примера 6).} График \(y=\dfrac1{\left|x\right|}\) с выколотыми точками \(\left(4;\tfrac14\right)\) и \(\left(-4;\tfrac14\right)\). Первая возможность: \(k=0\) --- прямая совпадает с осью \(Ox\), а у гиперболы общих точек с осью нет (значение \(y\) всегда положительно). Вторая и третья: через выколотые точки. Для точки \(\left(4;\tfrac14\right)\): \(\tfrac14=k\cdot4\), откуда \(k=\tfrac{1}{16}\). Для точки \(\left(-4;\tfrac14\right)\): \(\tfrac14=k\cdot(-4)\), откуда \(k=-\tfrac{1}{16}\). В ответ идём со всеми тремя значениями:
+\[
+k=-\frac{1}{16},\qquad k=0,\qquad k=\frac{1}{16}.
+\]
+
+\noindent\begin{minipage}{\linewidth}
+\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\textbf{Ключевое различение.} Отзеркаливание --- только когда модуль накрывает всю правую часть и внутри него нет \(x\). Модуль на фрагменте --- раскрытие по определению и две ветви на своих областях. Знаменатель --- всегда источник выколотых точек; после сокращения их координаты берём по упрощённой формуле.
+\end{minipage}}
+\end{minipage}
+
+\clearpage
+
+% ============================================================
+% СХЕМА 2
+% ============================================================
+\thispagestyle{fancy}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{tealaccent} Прямая \(y=kx\) без общих точек с графиком}
+\end{center}
+\vspace{0.6em}
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=0.62cm,
+  box/.style={rectangle,rounded corners=3pt,draw=tealaccent,thick,fill=tealfaint,
+              text width=13.6cm,align=left,inner sep=7pt,font=\normalsize},
+  arr/.style={-{Stealth[length=3mm]},thick,tealaccent}
+]
+\node[box] (a) {\textbf{1.} Построить график функции после всех упрощений (замена \(x^{2}=\left|x\right|^{2}\), вынесение, сокращение).};
+\node[box,below=of a] (b) {\textbf{2.} Найти все ограничения из знаменателя (знаменатель \(\ne0\)) --- это будущие выколотые точки. Выколотые точки обязательно поставить на графике.};
+\node[box,below=of b] (c) {\textbf{3.} Вычислить координаты выколотых точек: абсцисса --- из ограничения, ордината --- по \emph{упрощённой} формуле.};
+\node[box,below=of c] (d) {\textbf{4.} Случай «совпадает с осью \(Ox\)»: \(k=0\) подходит, если у графика нет общих точек с осью \(Ox\).};
+\node[box,below=of d] (e) {\textbf{5.} Случай «проходит через выколотую точку»: для каждой точки \(\left(x_{0};y_{0}\right)\) найти \(k=\dfrac{y_{0}}{x_{0}}\) подстановкой в \(y=kx\).};
+\node[box,below=of e] (f) {\textbf{6.} Собрать ответ: \(k=0\) (если подходит) плюс по одному значению на каждую выколотую точку.};
+\draw[arr] (a) -- (b);
+\draw[arr] (b) -- (c);
+\draw[arr] (c) -- (d);
+\draw[arr] (d) -- (e);
+\draw[arr] (e) -- (f);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+
+% ============================================================
+% ТРЕНИРОВОЧНЫЙ БЛОК
+% ============================================================
+\section{Тренировочный блок (путь А)}
+
+\noindent Решите упражнения самостоятельно, оформляя решение подробно: сначала график без модуля (или раскрытие по определению), затем нужное преобразование --- то, как это делалось на занятии. Точку излома стройте точно, по линейке; выколотые точки не забывайте.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.75em,label=\textbf{\arabic{excounter})}]
+\item Постройте график \(y=\left|x^{2}-2x-3\right|\). Укажите корни параболы и вершину до наложения модуля.
+\item Постройте график \(y=x^{2}-\left|x\right|-2\). Какая ветвь отвечает случаю \(x\ge0\), какая --- \(x<0\)?
+\item Постройте график \(y=x^{2}-\left|x-2\right|\). Найдите водораздел и точку излома; укажите, имеет ли корни ветвь при \(x\ge2\).
+\item Постройте график \(y=\dfrac{\left|x\right|-3}{x^{2}-3\left|x\right|}\). Упростите выражение (не забудьте замену \(x^{2}=\left|x\right|^{2}\)) и укажите все выколотые точки.
+\item При каких значениях \(k\) прямая \(y=kx\) не имеет с графиком из упражнения~4 ни одной общей точки?
+\end{enumerate}
+
+% ============================================================
+% ОТВЕТЫ
+% ============================================================
+\clearpage
+\section{Ответы}
+
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+1 & парабола \(y=x^{2}-2x-3\): корни \(-1\) и \(3\), вершина \((1;-4)\); кусок между корнями отзеркаливается вверх \\
+2 & при \(x\ge0\): ветвь \(x^{2}-x-2\) (корень \(x=2\)); при \(x<0\): ветвь \(x^{2}+x-2\) (корень \(x=-2\)); графики сходятся в точке \((0;-2)\) \\
+3 & водораздел \(x=2\); излом в точке \((2;4)\); при \(x\ge2\) ветвь \(x^{2}-x+2\) корней \emph{не} имеет (\(D<0\)); при \(x<2\) ветвь \(x^{2}+x-2\) с корнями \(x=1\) и \(x=-2\) \\
+4 & \(y=\dfrac1{\left|x\right|}\); выколотые точки \(\left(3;\tfrac13\right)\) и \(\left(-3;\tfrac13\right)\); точка \(x=0\) исключена знаменателем \\
+5 & \(k=-\dfrac19,\quad k=0,\quad k=\dfrac19\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================
+% ИТОГОВАЯ ПАМЯТКА
+% ============================================================
+\clearpage
+\section{Итоговая памятка}
+
+\begin{itemize}[leftmargin=1.2em,itemsep=0.4em]
+\item \textbf{Модуль на всю правую часть:} строим график без модуля, потом отзеркаливаем всё, что ниже оси \(Ox\). Абсциссы сохраняются, ординаты меняют знак.
+\item \textbf{Проверьте два условия} перед отзеркаливанием: модуль накрывает всю правую часть \emph{и} внутри него нет переменной \(x\).
+\item \textbf{Модуль на фрагменте:} раскрываем по определению --- подмодульное \(\ge0\) с плюсом, \(<0\) с минусом; каждая ветвь --- на своей области, водораздел ищем из неравенства на подмодульное выражение.
+\item \textbf{Точка излома} --- ключевая точка графика: строим её точно (линейка!), следим за знаками в вычислениях (\(-6{,}25\), а не \(-6\)) и не путаем оси \(Ox\) и \(Oy\).
+\item \textbf{Замена \(x^{2}=\left|x\right|^{2}\)} приводит выражение к одному повторяющемуся элементу --- модулю, который выносится за скобки; дробь после этого сокращается.
+\item \textbf{Выколотые точки обязательны:} их даёт знаменатель; если не выколоть --- график считается неправильным. Ординаты выколотых точек берём по упрощённой формуле; в ответе пишем точные обыкновенные дроби, а не десятичные приближения.
+\item \textbf{Ветви гиперболы не обрезаем:} они приближаются к оси бесконечно --- ось служит асимптотой.
+\item \textbf{Прямая \(y=kx\) без общих точек с графиком:} либо \(k=0\) и у графика нет общих точек с осью \(Ox\), либо прямая проходит через выколотую точку --- тогда \(k=\dfrac{y_{0}}{x_{0}}\) для каждой выколотой точки.
+\end{itemize}
+
+\vspace{0.8em}
+\noindent\begin{minipage}{\linewidth}
+\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\textbf{План на дальнейшее:} вся эта техника --- отзеркаливание, раскрытие по определению, выколотые точки и подбор \(k\) --- это единый блок заданий на графики (№23 ОГЭ). Прорешайте тренировочные упражнения с полным оформлением: на экзамене ценится именно аккуратный чертёж с выколотыми точками и точными координатами.
+\end{minipage}}
+\end{minipage}
+
+\end{document}
