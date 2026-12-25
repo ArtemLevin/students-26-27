@@ -1,5 +1,39 @@
 export const LESSONS=[
 {
+  "date": "2026-12-25",
+  "ktpRefs": [],
+  "href": "25.12.26.html",
+  "title": "Мощность, КПД, закон сохранения энергии",
+  "navTitle": "Мощность, КПД, закон сохранения энергии",
+  "navSubtitle": "Мощность, КПД, закон сохранения энергии",
+  "summary": "Мощность, КПД, закон сохранения энергии",
+  "topics": [
+    "Мощность, КПД, закон сохранения энергии"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "energy_06",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "energy_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "energy_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "25.12.26.html",
+    "pdf": "../pdf_docs/25.12.26.pdf",
+    "tex": "../tex_docs/25.12.26.tex"
+  }
+},
+{
   "date": "2026-12-22",
   "ktpRefs": [],
   "href": "22.12.26.html",
