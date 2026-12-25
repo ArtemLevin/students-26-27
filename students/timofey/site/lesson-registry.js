@@ -3,6 +3,46 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-25",
+  "ktpRefs": [],
+  "href": "25.12.26.html",
+  "title": "Неравенства повышенной сложности. Повторение",
+  "navTitle": "Неравенства повышенной сложности. Повторение",
+  "navSubtitle": "Неравенства повышенной сложности. Повторение",
+  "summary": "Неравенства повышенной сложности. Повторение",
+  "topics": [
+    "Неравенства повышенной сложности. Повторение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t6_log_properties",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Логарифмические преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_radical",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Неравенства с радикалами",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_exp",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Показательные неравенства",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "25.12.26.html",
+    "pdf": "../pdf_docs/25.12.26.pdf",
+    "tex": "../tex_docs/25.12.26.tex"
+  }
+},
+{
   "date": "2026-12-19",
   "ktpRefs": [],
   "href": "19.12.26.html",
