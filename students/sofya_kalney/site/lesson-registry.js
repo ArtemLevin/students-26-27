@@ -3,6 +3,39 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-25",
+  "ktpRefs": [],
+  "href": "25.12.26.html",
+  "title": "Касающиеся окружности",
+  "navTitle": "Касающиеся окружности",
+  "navSubtitle": "Касающиеся окружности",
+  "summary": "Касающиеся окружности",
+  "topics": [
+    "Касающиеся окружности"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_16_2_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Касательная, хорда, секущая и радиус: длины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_4_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Окружности: цепочка вычислений",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "25.12.26.html",
+    "pdf": "../pdf_docs/25.12.26.pdf",
+    "tex": "../tex_docs/25.12.26.tex"
+  }
+},
+{
   "date": "2026-12-20",
   "ktpRefs": [],
   "href": "20.12.26.html",
