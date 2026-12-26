@@ -475,6 +475,106 @@ export const LESSONS=[
   }
 },
 {
+  "date": "2026-11-26",
+  "ktpRefs": [],
+  "href": "26.11.26.html",
+  "title": "Десятичные дроби, уравнения, пропорции, проценты и масштаб",
+  "navTitle": "Десятичные дроби, уравнения, пропорции, проценты и масштаб",
+  "navSubtitle": "26 ноября: действия с десятичными дробями, уравнения, смешанные числа, проценты и масштаб через пропорцию. Путь А: 10 задач.",
+  "summary": "26 ноября: действия с десятичными дробями, уравнения, смешанные числа, проценты и масштаб через пропорцию. Путь А: 10 задач.",
+  "topics": [
+    "Десятичные дроби",
+    "Неизвестные компоненты уравнений",
+    "Смешанные числа",
+    "Прямая пропорциональность",
+    "Проценты",
+    "Масштаб"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "dec_15",
+      "evidenceAnchor": "decimal",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "dec_14",
+      "evidenceAnchor": "decimal",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "dec_10",
+      "evidenceAnchor": "decimal",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_06",
+      "evidenceAnchor": "equations",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_03",
+      "evidenceAnchor": "equations",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_05",
+      "evidenceAnchor": "equations",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_08",
+      "evidenceAnchor": "equations",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "frac_base_07",
+      "evidenceAnchor": "mixed",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "div_13",
+      "evidenceAnchor": "mixed",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_04",
+      "evidenceAnchor": "proportion",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_17",
+      "evidenceAnchor": "percent",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_18",
+      "evidenceAnchor": "percent",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "units_01",
+      "evidenceAnchor": "scale",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_02",
+      "evidenceAnchor": "scale",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_16",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "26.11.26.html",
+    "pdf": "../pdf_docs/26.11.26.pdf",
+    "tex": "../tex_docs/26.11.26.tex",
+    "lab": "26.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-24",
   "ktpRefs": [],
   "href": "24.11.26.html",
