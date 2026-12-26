@@ -70,12 +70,16 @@ export function registryRecordFromMetadata(metadata,{existing=null,practiceOutco
   };
 }
 
-export function deriveRegistrySource({source,metadata,practiceOutcomes=[]}={}){
+export function deriveRegistrySource({source,metadata,practiceOutcomes=[],refreshNavigation=false}={}){
   if(typeof source!=='string')throw new Error('registry builder: source is required');
   if(!metadata)throw new Error('registry builder: metadata is required');
   const lessons=parseLessonRegistrySource(source);
   const existing=lessons.find(item=>item.date===metadata.date)||null;
   const record=registryRecordFromMetadata(metadata,{existing,practiceOutcomes});
+  if(refreshNavigation){
+    record.navTitle=metadata.title;
+    record.navSubtitle=metadata.summary||'Материалы занятия';
+  }
   const nextSource=replaceLessonRegistrySource(source,record);
   return {
     source:nextSource,

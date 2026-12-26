@@ -29,9 +29,9 @@ function assertLocalLinks(source){
   }
 }
 
-test('23 November cylinder lesson is the newest registered record',()=>{
+test('23 November cylinder lesson remains uniquely registered in chronological order',()=>{
   validateLessonRegistry(LESSONS);
-  assert.equal(LESSONS[0].date,'2026-11-23');
+  assert.equal(LESSONS[0].date,[...LESSONS].map(x=>x.date).sort().at(-1),'newest lesson must be first');
   const record=LESSONS.find(x=>x.date==='2026-11-23');
   assert.ok(record);
   assert.equal(LESSONS.filter(x=>x.date===record.date).length,1);
@@ -115,8 +115,10 @@ test('reference mathematics and the answer key are independently consistent',()=
 });
 
 test('lesson evidence is anchored and introduces no unverified mastery claims',()=>{
-  assert.equal(meta.outcomes.length,4);
-  assert.equal(practice.outcomes.length,4);
+  const historical=[["t3_cylinder","basics","practiced",null],["t3_surface","section","practiced",null],["t3_composite_volume","composite","practiced",null],["t3_basic_sections","sectors","touched",null]];
+  for(const [id,anchor,relation,mastery] of historical)assert.ok(meta.outcomes.some(o=>o.competencyId===id&&o.evidenceAnchor===anchor&&o.relation===relation&&o.masteryClaim===mastery),'Missing historical evidence '+id);
+  assert.equal(practice.outcomes.length,meta.outcomes.length);
+  assert.equal(intent.outcomes.filter(o=>o.decision==='apply').length,meta.outcomes.length);
   for(const item of meta.outcomes){
     assert.equal(item.masteryClaim,null);
     assert.ok(['touched','practiced'].includes(item.relation));

@@ -1,5 +1,136 @@
 export const LESSONS=[
 {
+  "date": "2026-12-16",
+  "ktpRefs": [],
+  "href": "16.12.26.html",
+  "title": "Формулы сложения и двойного угла",
+  "navTitle": "Формулы сложения и двойного угла",
+  "navSubtitle": "Формулы синуса и косинуса суммы и разности, двойной угол, выбор преобразования, сокращение дробей и вынесение общего множителя. Десять тренировочных задач.",
+  "summary": "Формулы синуса и косинуса суммы и разности, двойной угол, выбор преобразования, сокращение дробей и вынесение общего множителя. Десять тренировочных задач.",
+  "topics": [
+    "Формулы синуса и косинуса суммы и разности",
+    "Вычисление нетабличных углов в градусах и радианах",
+    "Формулы двойного угла и обратные преобразования",
+    "Выбор стратегии, сокращение дробей и вынесение общего множителя"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "trig_08",
+      "evidenceAnchor": "addition",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_06",
+      "evidenceAnchor": "table-values",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_11",
+      "evidenceAnchor": "double",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_19",
+      "evidenceAnchor": "strategy",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_08",
+      "evidenceAnchor": "strategy",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_03",
+      "evidenceAnchor": "factor",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_05",
+      "evidenceAnchor": "double",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "expr_13",
+      "evidenceAnchor": "factor",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "16.12.26.html",
+    "pdf": "../pdf_docs/16.12.26.pdf",
+    "tex": "../tex_docs/16.12.26.tex"
+  }
+},
+{
+  "date": "2026-11-20",
+  "ktpRefs": [],
+  "href": "20.11.26.html",
+  "title": "Логарифмы. В действии.",
+  "navTitle": "Логарифмы. В действии.",
+  "navSubtitle": "Даниил Хрястов. Логарифмы: уравнения, графики и прикладные задачи. Первые шаги в тригонометрии. 10 тренировочных задач.",
+  "summary": "Даниил Хрястов. Логарифмы: уравнения, графики и прикладные задачи. Первые шаги в тригонометрии. 10 тренировочных задач.",
+  "topics": [
+    "Логарифмы с разными основаниями и перевод в показательную форму",
+    "ОДЗ и отбор корней логарифмических уравнений",
+    "Логарифмические модели температуры и работы при сжатии газа",
+    "Графики логарифмических функций и сдвиги по осям",
+    "Таблица тригонометрических функций для пяти стандартных углов",
+    "Тренировочный блок: десять задач"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "expr_17",
+      "evidenceAnchor": "foundation",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_10",
+      "evidenceAnchor": "equations",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "equations",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calc_07",
+      "evidenceAnchor": "applications",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_08",
+      "evidenceAnchor": "applications",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "func_14",
+      "evidenceAnchor": "graphs",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "func_17",
+      "evidenceAnchor": "graphs",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "func_15",
+      "evidenceAnchor": "trig",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_06",
+      "evidenceAnchor": "trig",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "20.11.26.html",
+    "pdf": "../pdf_docs/20.11.26.pdf",
+    "tex": "../tex_docs/20.11.26.tex"
+  }
+},
+{
   "date": "2026-11-13",
   "ktpRefs": [],
   "href": "13.11.26.html",
@@ -46,6 +177,20 @@ export const LESSONS=[
       "competencyId": "expr_07",
       "evidenceAnchor": "foundation",
       "relation": "touched"
+    },
+    {
+      "competencyId": "eq_18",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Равносильность преобразований уравнений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_19",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Проверка посторонних корней",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -95,6 +240,20 @@ export const LESSONS=[
       "competencyId": "expr_07",
       "evidenceAnchor": "domain",
       "relation": "touched"
+    },
+    {
+      "competencyId": "calc_13",
+      "evidenceAnchor": "even-power",
+      "relation": "touched",
+      "label": "Модуль числа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_12",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched",
+      "label": "Преобразование степенных выражений",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -147,6 +306,13 @@ export const LESSONS=[
       "competencyId": "calc_10",
       "evidenceAnchor": "types",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_09",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Показательные уравнения",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -195,6 +361,13 @@ export const LESSONS=[
       "competencyId": "eq_09",
       "evidenceAnchor": "decay",
       "relation": "touched"
+    },
+    {
+      "competencyId": "text_21",
+      "evidenceAnchor": "checks",
+      "relation": "touched",
+      "label": "Проверка физического смысла ответа",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -247,6 +420,13 @@ export const LESSONS=[
       "competencyId": "eq_09",
       "evidenceAnchor": "equations",
       "relation": "touched"
+    },
+    {
+      "competencyId": "expr_07",
+      "evidenceAnchor": "fractions",
+      "relation": "touched",
+      "label": "Алгебраические дроби: ОДЗ",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {

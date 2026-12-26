@@ -1,0 +1,297 @@
+{
+  "html": {
+    "themeToggle": "#theme",
+    "cases": [
+      {
+        "name": "Самопроверка направления ускорения с клавиатуры",
+        "hash": "#check",
+        "steps": [
+          {
+            "action": "press",
+            "selector": "#check-sign summary",
+            "value": "Enter"
+          },
+          {
+            "action": "expectAttribute",
+            "selector": "#check-sign",
+            "attribute": "open",
+            "value": ""
+          },
+          {
+            "action": "expectText",
+            "selector": "#check-answer",
+            "value": "Вниз вдоль склона: туда направлены и продольная составляющая тяжести, и трение скольжения."
+          }
+        ]
+      }
+    ]
+  },
+  "lab": {
+    "themeToggle": "#theme",
+    "cases": [
+      {
+        "name": "Трение удерживает брусок на склоне 30°",
+        "steps": [
+          {
+            "action": "click",
+            "selector": "#preset-rest"
+          },
+          {
+            "action": "expectText",
+            "selector": "#regime",
+            "value": "Покой"
+          },
+          {
+            "action": "expectText",
+            "selector": "#parallel",
+            "value": "10,00 Н"
+          },
+          {
+            "action": "expectText",
+            "selector": "#friction-result",
+            "value": "+10,00 Н"
+          },
+          {
+            "action": "expectText",
+            "selector": "#acceleration",
+            "value": "0,00 м/с²"
+          }
+        ]
+      },
+      {
+        "name": "На склоне 45° трения покоя недостаточно",
+        "steps": [
+          {
+            "action": "click",
+            "selector": "#preset-slip"
+          },
+          {
+            "action": "expectText",
+            "selector": "#regime",
+            "value": "Скольжение вниз"
+          },
+          {
+            "action": "expectText",
+            "selector": "#threshold",
+            "value": "6,36 Н"
+          },
+          {
+            "action": "expectText",
+            "selector": "#acceleration",
+            "value": "-5,66 м/с²"
+          }
+        ]
+      },
+      {
+        "name": "При подъёме трение и ускорение направлены вниз",
+        "steps": [
+          {
+            "action": "click",
+            "selector": "#preset-up"
+          },
+          {
+            "action": "expectText",
+            "selector": "#regime",
+            "value": "Скольжение вверх"
+          },
+          {
+            "action": "expectText",
+            "selector": "#friction-result",
+            "value": "-3,46 Н"
+          },
+          {
+            "action": "expectText",
+            "selector": "#acceleration",
+            "value": "-6,73 м/с²"
+          },
+          {
+            "action": "press",
+            "selector": "#prediction-choice",
+            "value": "Home"
+          },
+          {
+            "action": "press",
+            "selector": "#prediction-choice",
+            "value": "ArrowDown"
+          },
+          {
+            "action": "click",
+            "selector": "#check-prediction"
+          },
+          {
+            "action": "expectText",
+            "selector": "#prediction-result",
+            "value": "Проверь знак суммы проекций вдоль оси Ox."
+          },
+          {
+            "action": "press",
+            "selector": "#prediction-choice",
+            "value": "ArrowDown"
+          },
+          {
+            "action": "click",
+            "selector": "#check-prediction"
+          },
+          {
+            "action": "expectText",
+            "selector": "#prediction-result",
+            "value": "Верно. Знак ускорения согласуется с суммой проекций."
+          }
+        ]
+      },
+      {
+        "name": "На горизонтальной опоре тяжесть не тянет вдоль оси",
+        "steps": [
+          {
+            "action": "press",
+            "selector": "#angle",
+            "value": "Home"
+          },
+          {
+            "action": "expectText",
+            "selector": "#angle-value",
+            "value": "0°"
+          },
+          {
+            "action": "expectText",
+            "selector": "#parallel",
+            "value": "0,00 Н"
+          },
+          {
+            "action": "expectText",
+            "selector": "#normal",
+            "value": "20,00 Н"
+          }
+        ]
+      },
+      {
+        "name": "Коэффициент скольжения ограничен коэффициентом покоя",
+        "steps": [
+          {
+            "action": "press",
+            "selector": "#static-coefficient",
+            "value": "Home"
+          },
+          {
+            "action": "expectAttribute",
+            "selector": "#kinetic-coefficient",
+            "attribute": "max",
+            "value": "0"
+          },
+          {
+            "action": "expectText",
+            "selector": "#kinetic-value",
+            "value": "0,00"
+          },
+          {
+            "action": "expectText",
+            "selector": "#regime",
+            "value": "Скольжение вниз"
+          }
+        ]
+      },
+      {
+        "name": "Тяга уравновешивает силы при равномерном подъёме",
+        "steps": [
+          {
+            "action": "click",
+            "selector": "#preset-pull"
+          },
+          {
+            "action": "expectText",
+            "selector": "#regime",
+            "value": "Скольжение вверх"
+          },
+          {
+            "action": "expectText",
+            "selector": "#traction-result",
+            "value": "13,46 Н"
+          },
+          {
+            "action": "expectText",
+            "selector": "#friction-result",
+            "value": "-3,46 Н"
+          },
+          {
+            "action": "expectText",
+            "selector": "#acceleration",
+            "value": "0,00 м/с²"
+          },
+          {
+            "action": "expectText",
+            "selector": "#explanation",
+            "value": "Тяга уравновешивает продольную составляющую тяжести и трение. Брусок движется вверх с постоянной скоростью."
+          },
+          {
+            "action": "press",
+            "selector": "#traction",
+            "value": "End"
+          },
+          {
+            "action": "expectText",
+            "selector": "#acceleration",
+            "value": "+13,27 м/с²"
+          }
+        ]
+      },
+      {
+        "name": "Сильная тяга сдвигает покоящийся брусок вверх",
+        "steps": [
+          {
+            "action": "click",
+            "selector": "#preset-rest"
+          },
+          {
+            "action": "press",
+            "selector": "#traction",
+            "value": "End"
+          },
+          {
+            "action": "expectText",
+            "selector": "#regime",
+            "value": "Скольжение вверх"
+          },
+          {
+            "action": "expectText",
+            "selector": "#friction-result",
+            "value": "-3,46 Н"
+          },
+          {
+            "action": "expectText",
+            "selector": "#acceleration",
+            "value": "+13,27 м/с²"
+          }
+        ]
+      },
+      {
+        "name": "Модель воспроизводит ускорение в задаче 9",
+        "steps": [
+          {
+            "action": "click",
+            "selector": "#preset-task-nine"
+          },
+          {
+            "action": "expectText",
+            "selector": "#mass-value",
+            "value": "5 кг"
+          },
+          {
+            "action": "expectText",
+            "selector": "#traction-result",
+            "value": "60,00 Н"
+          },
+          {
+            "action": "expectText",
+            "selector": "#friction-result",
+            "value": "-10,00 Н"
+          },
+          {
+            "action": "expectText",
+            "selector": "#acceleration",
+            "value": "+4,00 м/с²"
+          }
+        ]
+      }
+    ]
+  }
+}

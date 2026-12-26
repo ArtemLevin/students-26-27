@@ -23,27 +23,40 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Select PDF lesson or historical checks
+        id: cabinet
+        env:
+          CABINET_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CABINET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/lesson-cabinet-scope.mjs
       - name: Validate student v2
+        if: steps.cabinet.outputs.pdf != 'true'
         run: node scripts/student.mjs validate ekaterina
       - name: Verify test syntax
+        if: steps.cabinet.outputs.pdf != 'true'
         run: |
           node --check students/ekaterina/site/tests/17.11.26.review.test.mjs
           node --check students/ekaterina/site/tests/17.11.26.browser.mjs
       - name: Run source, evidence and mathematical QA
+        if: steps.cabinet.outputs.pdf != 'true'
         run: node --test students/ekaterina/site/tests/17.11.26.review.test.mjs
       - name: Validate publication idempotence
+        if: steps.cabinet.outputs.pdf != 'true'
         run: |
           node scripts/publish-lesson.mjs ekaterina 17.11.26 \
             --intent students/ekaterina/site/data/lessons/2026-11-17.intent.json \
             --dry-run > /tmp/ekaterina-171126-plan.json
           node -e 'const p=require("/tmp/ekaterina-171126-plan.json"); if(!p.executable) {console.error(p);process.exit(1)} console.log("Publication plan executable; changed files:",p.changedFiles)'
       - name: Chromium responsive, MathML, keyboard and console QA
+        if: steps.cabinet.outputs.pdf != 'true'
         run: node students/ekaterina/site/tests/17.11.26.browser.mjs
       - name: Upload desktop/mobile review screenshots
-        if: always()
+        if: always() && steps.cabinet.outputs.pdf != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ekaterina-171126-review-screenshots

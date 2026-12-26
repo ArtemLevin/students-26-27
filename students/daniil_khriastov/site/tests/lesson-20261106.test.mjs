@@ -72,7 +72,19 @@ test('official publisher registered 6 November in canonical metadata and registr
   assert.equal(metadata.date,'2026-11-06');
   assert.equal(metadata.studentId,'daniil_khriastov');
   assert.equal(metadata.materials.html,'06.11.26.html');
-  assert.equal(metadata.outcomes.length,intent.outcomes.length);
+  // Historical audit may append reviewed coverage without changing original publication evidence.
+  for(const expected of intent.outcomes.filter(x=>x.decision==='apply')){
+    const actual=metadata.outcomes.find(x=>x.competencyId===expected.competencyId&&x.evidenceAnchor===expected.evidenceAnchor);
+    assert.ok(actual,expected.competencyId+' original evidence missing');
+    assert.equal(actual.relation,expected.relation);
+    assert.deepEqual(actual.masteryClaim,expected.masteryClaim);
+  }
+  const originalIds=new Set(intent.outcomes.filter(x=>x.decision==='apply').map(x=>x.competencyId));
+  for(const extra of metadata.outcomes.filter(x=>!originalIds.has(x.competencyId))){
+    assert.equal(extra.relation,'touched');
+    assert.equal(extra.masteryClaim,null);
+    assert.ok(lesson.includes('id="'+extra.evidenceAnchor+'"'),extra.evidenceAnchor);
+  }
   const registry=fs.readFileSync(path.join(ROOT,'lesson-registry.js'),'utf8');
   assert.match(registry,/2026-11-06/);
   assert.match(registry,/06\.11\.26\.html/);

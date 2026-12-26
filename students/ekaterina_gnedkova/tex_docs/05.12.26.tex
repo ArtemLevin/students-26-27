@@ -1,0 +1,291 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+\else
+  \usepackage{fontspec}
+  \setmainfont{FreeSerif}
+  \usepackage{polyglossia}
+  \setdefaultlanguage{russian}
+\fi
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{microtype,xcolor,tikz,tkz-euclide,pgfplots,booktabs,tabularx,enumitem,fancyhdr,setspace}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\pgfplotsset{compat=1.18}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=*}
+\setstretch{1.25}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Графики и стереометрия}
+\fancyhead[R]{\small Екатерина Гнедкова}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\section}[1]{\par\medskip{\Large\bfseries\color{darkaccent}#1}\par\smallskip\hrule height 0.35pt\smallskip}
+\newcommand{\key}[1]{\textcolor{darkaccent}{\textbf{#1}}}
+\newcommand{\example}[1]{\par\smallskip\textbf{#1}\par}
+\tikzset{flowstart/.style={ellipse,draw=accent,minimum height=10mm,align=center,inner sep=5pt},flowstep/.style={rectangle,rounded corners=2pt,draw=accent,align=center,text width=10.4cm,minimum height=13mm,inner sep=6pt},flowarrow/.style={-{Stealth[length=2.5mm]},thick,draw=darkaccent}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{14mm}
+{\huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Дробно-линейная функция,\\[2mm] метод интервалов и стереометрия\par}
+\vspace{14mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\large Екатерина Гнедкова\par}
+\vspace{9mm}
+5 декабря 2026 г.\par
+\vspace{3mm}
+{\small По материалам занятия 4 декабря 2026 г.\par}
+\vspace{13mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Екатерины Гнедковой\par}
+\vspace{16mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\end{tikzpicture}
+\vspace{4mm}
+\end{titlepage}
+\setcounter{page}{1}
+\section{1. Дробно-линейная функция}
+В общем виде
+\[ f(x)=\frac{k_1x+k_2}{k_3x+k_4},\qquad k_3\ne0,\quad k_2k_3-k_1k_4\ne0. \]
+График такой функции --- гипербола. Её асимптоты:
+\[ \boxed{x=-\frac{k_4}{k_3}},\qquad \boxed{y=\frac{k_1}{k_3}}. \]
+Вертикальная асимптота задаётся нулём знаменателя, горизонтальная --- отношением коэффициентов при $x$. При $k_2k_3-k_1k_4=0$ график становится горизонтальной прямой с выколотой точкой; правило о двух асимптотах для гиперболы тогда неприменимо.
+
+\key{Удобная форма для восстановления по графику:}
+\[ f(x)=\frac{mx+n}{x+r}=m+\frac{n-mr}{x+r},\qquad n-mr\ne0. \]
+Если асимптоты $x=p$ и $y=q$, то $r=-p$, $m=q$. Для точки $A(x_0;y_0)$ графика ($x_0\ne p$) получаем
+\[ y_0=\frac{mx_0+n}{x_0+r}\quad\Longrightarrow\quad n=y_0(x_0+r)-mx_0. \]
+Область определения и множество значений:
+\[ D(f)=\mathbb R\setminus\{-r\},\qquad E(f)=\mathbb R\setminus\{m\}. \]
+\example{Пример из занятия}
+Асимптоты $x=-2$, $y=1$; точка $A(0;3)$. Тогда $r=2$, $m=1$ и
+\[ 3=\frac{1\cdot0+n}{0+2}\quad\Longrightarrow\quad n=6. \]
+Следовательно,
+\[ f(x)=\frac{x+6}{x+2}=1+\frac4{x+2}. \]
+\[ D(f)=\mathbb R\setminus\{-2\},\quad E(f)=\mathbb R\setminus\{1\},\quad f(6)=\frac{12}{8}=\frac32. \]
+\key{Самопроверка.} Подставьте координаты известной точки, проверьте обе асимптоты и ограничение знаменателя.
+\clearpage
+\section{2. Чтение графика и знаков функции}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=13.2cm,height=9.3cm,axis lines=middle,xmin=-8,xmax=7,ymin=-5,ymax=7,xtick={-6,-4,-2,0,2,4,6},ytick={-4,-2,0,1,3,5},grid=major,grid style={gray!17},xlabel={$x$},ylabel={$y$},tick label style={font=\small},axis equal image,clip=true]
+\addplot[accent,very thick,domain=-8:-2.06,samples=220] {1+4/(x+2)};
+\addplot[accent,very thick,domain=-1.94:7,samples=220] {1+4/(x+2)};
+\draw[gray,dashed,thick] (axis cs:-2,-5)--(axis cs:-2,7);
+\draw[gray,dashed,thick] (axis cs:-8,1)--(axis cs:7,1);
+\addplot[only marks,mark=*,mark size=2.5pt,color=darkaccent] coordinates {(0,3) (-6,0)};
+\node[anchor=west,fill=white,inner sep=2pt] at (axis cs:0.2,3.3) {$A(0;3)$};
+\node[anchor=south east,fill=white,inner sep=2pt] at (axis cs:-6,0) {$(-6;0)$};
+\node[anchor=west,fill=white,inner sep=2pt] at (axis cs:-1.9,6.1) {$x=-2$};
+\node[anchor=south east,fill=white,inner sep=2pt] at (axis cs:6.7,1) {$y=1$};
+\end{axis}
+\end{tikzpicture}
+
+{\small График $f(x)=(x+6)/(x+2)$ из восстановленной формулы.}
+\end{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Условие} & \textbf{Где искать решение на графике}\\
+\midrule
+$f(x)>0$ & Участки выше оси $Ox$.\\
+$f(x)<0$ & Участки ниже оси $Ox$.\\
+$f(x)=0$ & Абсциссы точек пересечения с осью $Ox$.\\
+$f(x)\ge0$ & Участки выше оси и точки пересечения с ней.\\
+$f(x)\le0$ & Участки ниже оси и точки пересечения с ней.\\
+\bottomrule
+\end{tabularx}
+
+На данном графике $f(x)\ge0$ при $x\in(-\infty;-6]\cup(-2;+\infty)$. Точка $x=-2$ исключается при любом знаке неравенства.
+\clearpage
+\section{Алгоритм: восстановление функции по графику}
+\thispagestyle{empty}
+\vspace{10mm}
+\begin{center}
+\begin{tikzpicture}[node distance=8mm]
+\node[flowstart] (a) {График гиперболы};
+\node[flowstep,below=of a] (b) {Считайте асимптоты $x=p$, $y=q$};
+\node[flowstep,below=of b] (c) {Найдите $r=-p$ и $m=q$};
+\node[flowstep,below=of c] (d) {Выберите известную точку графика\\$A(x_0;y_0)$, где $x_0\ne p$};
+\node[flowstep,below=of d] (e) {Вычислите $n=y_0(x_0+r)-mx_0$};
+\node[flowstep,below=of e] (f) {Запишите $f(x)=\dfrac{mx+n}{x+r}$\\Проверьте $n-mr\ne0$ и точку $A$};
+\node[flowstep,below=of f] (g) {Укажите $D(f)=\mathbb R\setminus\{p\}$,\\$E(f)=\mathbb R\setminus\{q\}$; найдите требуемое значение};
+\node[flowstart,below=of g] (h) {Ответ};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,f/g,g/h}{\draw[flowarrow] (\u)--(\v);}
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section{3. Дробно-рациональные неравенства}
+Метод интервалов позволяет определить, на каких промежутках выражение сохраняет знак. Сначала зафиксируйте исходную ОДЗ и приведите неравенство к виду $P(x)/Q(x)\mathrel{\square}0$, где $\square$ --- один из знаков $>,<,\ge,\le$.
+
+\begin{enumerate}[label=\arabic*)]
+\item Укажите ограничения всех исходных знаменателей и знаменателя $Q(x)$; приведите дробь к указанному виду.
+\item Найдите нули числителя и знаменателя; по возможности разложите их на множители.
+\item Отметьте все найденные числа на оси. Нули знаменателя всегда выколоты. Допустимые нули числителя включаются в ответ только при нестрогом неравенстве.
+\item Определите знак на каждом промежутке подстановкой. При пересечении корня нечётной кратности знак меняется, чётной --- сохраняется. Кратность учитывайте после сокращения, сохраняя исходные ограничения.
+\item Выберите нужные интервалы и допустимые граничные точки.
+\end{enumerate}
+\example{Пример из занятия}
+\[ \frac{-x-4}{x-2}\ge0,\qquad x\ne2. \]
+Нули числителя и знаменателя: $-4$ и $2$. При $x=0$ дробь равна $(-4)/(-2)=2>0$. Оба корня простые, поэтому знаки чередуются.
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=1cm]
+\draw[-{Stealth}] (-7,0)--(6,0) node[right]{$x$};
+\draw[accent,very thick] (-4,0)--(2,0);
+\fill[accent] (-4,0) circle (2.6pt);
+\draw[accent,fill=white,thick] (2,0) circle (2.6pt);
+\node[below=4pt] at (-4,0) {$-4$};\node[below=4pt] at (2,0) {$2$};
+\node at (-5.5,.5) {$-$};\node[accent] at (-1,.5) {$+$};\node at (4,.5) {$-$};
+\end{tikzpicture}
+\end{center}
+\[ \boxed{x\in[-4;2)}. \]
+На графике это часть, расположенная выше оси $Ox$, вместе с точкой $(-4;0)$. Асимптота $x=2$ в ответ не входит.
+
+\key{Особое внимание.} Например, в дроби $(x-3)(x+2)/((x-3)(x-4))$ после сокращения остаётся $(x+2)/(x-4)$, но точки $3$ и $4$ по-прежнему запрещены. Не умножайте неравенство на знаменатель неизвестного знака без разбора случаев.
+\clearpage
+\section{Алгоритм: метод интервалов}
+\thispagestyle{empty}
+\vspace{8mm}
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+\node[flowstart] (a) {Исходное неравенство};
+\node[flowstep,below=of a] (b) {Зафиксируйте ограничения исходных знаменателей};
+\node[flowstep,below=of b] (c) {Приведите к виду $P(x)/Q(x)\mathrel{\square}0$;\\учтите $Q(x)\ne0$};
+\node[flowstep,below=of c] (d) {Найдите нули числителя и знаменателя;\\отметьте их и запрещённые точки на оси};
+\node[flowstep,below=of d] (e) {Определите знак на каждом интервале\\подстановкой пробного числа};
+\node[flowstep,below=of e] (f) {Выберите интервалы с требуемым знаком};
+\node[flowstep,below=of f] (g) {При $\ge$ или $\le$ добавьте допустимые нули числителя;\\все запрещённые точки исключите};
+\node[flowstart,below=of g] (h) {Запишите объединение промежутков};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,f/g,g/h}{\draw[flowarrow] (\u)--(\v);}
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section{4. Прямоугольный параллелепипед}
+Прямоугольный параллелепипед имеет шесть прямоугольных граней. Пусть $AB=a$, $AD=b$, $AA_1=c$ --- три ребра, выходящие из одной вершины ($a,b,c>0$).
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\tkzDefPoint(0,0){A}\tkzDefPoint(5,0){B}\tkzDefPoint(6.7,1.3){C}\tkzDefPoint(1.7,1.3){D}
+\tkzDefPoint(0,3){A1}\tkzDefPoint(5,3){B1}\tkzDefPoint(6.7,4.3){C1}\tkzDefPoint(1.7,4.3){D1}
+\tkzDrawSegments[gray,dashed](A,D D,C D,D1)
+\tkzDrawSegments[black,line width=.75pt](A,B B,C A,A1 B,B1 C,C1 A1,B1 B1,C1 C1,D1 D1,A1)
+\tkzDrawSegments[accent,line width=1.05pt,dashed](A,C1)
+\tkzDrawSegments[accent,line width=.85pt,dotted](A,C)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[right](C)
+\tkzLabelPoints[above left](D)
+\tkzLabelPoint[left](A1){$A_1$}\tkzLabelPoint[above left](B1){$B_1$}\tkzLabelPoint[above right](C1){$C_1$}\tkzLabelPoint[above](D1){$D_1$}
+\node[below] at (2.5,0) {$a$};\node[below right] at (5.85,.65) {$b$};\node[left] at (0,1.5) {$c$};
+\node[accent,fill=white,inner sep=1.5pt] at (3.4,2.4) {$d$};
+\end{tikzpicture}
+\end{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Величина} & \textbf{Формула}\\
+\midrule
+Объём & $V=S_{\text{осн}}h=abc$\\[2pt]
+Полная поверхность & $S=2(ab+ac+bc)$\\[2pt]
+Диагональ основания & $AC=\sqrt{a^2+b^2}$\\[2pt]
+Диагональ боковой грани & $BC_1=\sqrt{b^2+c^2}$\\[2pt]
+Пространственная диагональ & $d=AC_1=\sqrt{a^2+b^2+c^2}$\\
+\bottomrule
+\end{tabularx}
+
+\key{Почему работает формула диагонали?} Сначала по теореме Пифагора $AC^2=a^2+b^2$. Затем из прямоугольного треугольника $ACC_1$:
+\[ AC_1^2=AC^2+CC_1^2=a^2+b^2+c^2. \]
+Все четыре пространственные диагонали равны, пересекаются в центре параллелепипеда и делятся этой точкой пополам. Диагональ грани лежит в плоскости одной грани.
+\clearpage
+\section{5. Задачи на объём и площадь}
+\example{Пример 1. Площадь грани по объёму}
+Объём прямоугольного параллелепипеда равен $24$, ребро равно $3$. Найдите площадь грани, перпендикулярной этому ребру.
+\[ V=S_{\text{грани}}h\quad\Longrightarrow\quad S_{\text{грани}}=\frac{24}{3}=8. \]
+Любую грань можно выбрать основанием; высота должна быть перпендикулярна именно этой грани.
+\example{Пример 2. Объём по двум рёбрам и диагонали}
+Два ребра из одной вершины равны $2$ и $4$, пространственная диагональ равна $6$. Найдите объём.
+\[ 6^2=2^2+4^2+c^2,\quad c^2=36-4-16=16,\quad c=4. \]
+\[ V=2\cdot4\cdot4=32. \]
+Берём положительный корень, поскольку $c$ --- длина ребра.
+\section{6. Куб как частный случай параллелепипеда}
+У куба все рёбра одинаковой длины $a>0$. Подставляя $a=b=c$ в общие формулы, получаем:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Величина} & \textbf{Формула}\\
+\midrule
+Объём & $V=a^3$\\
+Полная поверхность & $S=6a^2$\\
+Диагональ грани & $d_{\text{гр}}=a\sqrt2$\\
+Пространственная диагональ & $d=a\sqrt3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\example{Пример 3. Из диагонали в площадь}
+Если $d=5\sqrt3$, то $a=d/\sqrt3=5$, поэтому $S=6\cdot25=150$.
+
+\key{Проверьте себя:} площадь имеет квадратные единицы, объём --- кубические. Для площади куба используется $6a^2$, для объёма --- $a^3$. Если в задаче говорится о диагонали куба без уточнения, обычно имеется в виду пространственная диагональ.
+\clearpage
+\section{Тренировочный блок}
+Выполняйте задания самостоятельно, записывая основные преобразования. Если формулу пришлось посмотреть, отметьте это рядом с решением.
+\medskip
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=8pt]
+\item Ребро куба равно $4$. Найдите объём и площадь полной поверхности.
+\item Рёбра прямоугольного параллелепипеда равны $3$, $4$ и $5$. Найдите площадь полной поверхности.
+\item Найдите область определения и множество значений функции $f(x)=\dfrac{2x-1}{x-3}$.
+\item Объём прямоугольного параллелепипеда равен $84$, одно из рёбер равно $7$. Найдите площадь грани, перпендикулярной этому ребру.
+\item Диагональ грани куба равна $6\sqrt2$. Найдите пространственную диагональ и объём куба.
+\item Решите неравенство $\dfrac{-x+5}{x+1}\ge0$.
+\item График $f(x)=\dfrac{mx+n}{x+r}$ имеет асимптоты $x=3$ и $y=-2$ и проходит через точку $A(1;4)$. Найдите $m,n,r$, $D(f)$, $E(f)$ и $f(5)$.
+\item Два ребра прямоугольного параллелепипеда, выходящие из одной вершины, равны $6$ и $8$, его пространственная диагональ равна $26$. Найдите объём.
+\item Решите неравенство $\dfrac{x^2-x-6}{(x-3)(x+5)(x-4)}\le0$.
+\item Гипербола $f(x)=\dfrac{mx+n}{x+r}$ имеет асимптоты $x=-1$ и $y=2$ и проходит через $A(2;5)$. Восстановите формулу, затем решите $f(x)\le0$.
+\end{enumerate}
+\clearpage
+\section{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}rX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ}\\
+\midrule
+1 & $V=64$, $S=96$\\
+2 & $94$\\
+3 & $D(f)=\mathbb R\setminus\{3\}$, $E(f)=\mathbb R\setminus\{2\}$\\
+4 & $12$\\
+5 & $d=6\sqrt3$, $V=216$\\
+6 & $(-1;5]$\\
+7 & $m=-2$, $n=-6$, $r=-3$; $D(f)=\mathbb R\setminus\{3\}$,\newline $E(f)=\mathbb R\setminus\{-2\}$, $f(5)=-8$\\
+8 & $1152$\\
+9 & $(-\infty;-5)\cup[-2;3)\cup(3;4)$\\
+10 & $f(x)=\dfrac{2x+11}{x+1}$; $x\in[-\tfrac{11}{2};-1)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\section{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{.37\linewidth}X@{}}
+\toprule
+\textbf{Сигнал в задаче} & \textbf{Полезное действие}\\
+\midrule
+Две асимптоты и точка & Найдите $r,m$ по асимптотам, затем $n$ подстановкой.\\
+Дробь и неравенство & Зафиксируйте ОДЗ, примените метод интервалов.\\
+Объём и ребро & Разделите объём на длину перпендикулярного ребра.\\
+Пространственная диагональ & Используйте сумму квадратов трёх рёбер.\\
+Диагональ грани & Используйте сумму квадратов двух рёбер этой грани.\\
+Куб & Подставьте одинаковые рёбра в формулы параллелепипеда.\\
+\bottomrule
+\end{tabularx}
+\end{document}

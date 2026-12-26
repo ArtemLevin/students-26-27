@@ -5,6 +5,363 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-25",
+  "ktpRefs": [],
+  "href": "25.12.26.html",
+  "title": "Цилиндр, конус",
+  "navTitle": "Цилиндр, конус",
+  "navSubtitle": "Цилиндр, конус",
+  "summary": "Цилиндр, конус",
+  "topics": [
+    "Цилиндр, конус"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_03_013",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_014",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "25.12.26.html",
+    "pdf": "../pdf_docs/25.12.26.pdf",
+    "tex": "../tex_docs/25.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-22",
+  "ktpRefs": [],
+  "href": "22.12.26.html",
+  "title": "Объем и площадь составных фигур",
+  "navTitle": "Объем и площадь составных фигур",
+  "navSubtitle": "Объем и площадь составных фигур",
+  "summary": "Объем и площадь составных фигур",
+  "topics": [
+    "Объем и площадь составных фигур"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_15_014",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_15_015",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "22.12.26.html",
+    "pdf": "../pdf_docs/22.12.26.pdf",
+    "tex": "../tex_docs/22.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-18",
+  "ktpRefs": [],
+  "href": "18.12.26.html",
+  "title": "Правильные пирамиды. Площади и объёмы",
+  "navTitle": "Правильные пирамиды. Площади и объёмы",
+  "navSubtitle": "Продолжение стереометрии: правильные пирамиды, геометрия основания, площадь поверхности, объём, подобие и отношения объёмов. Чек-лист с 10 упражнениями для закрепления.",
+  "summary": "Продолжение стереометрии: правильные пирамиды, геометрия основания, площадь поверхности, объём, подобие и отношения объёмов. Чек-лист с 10 упражнениями для закрепления.",
+  "topics": [
+    "Правильные пирамиды: высота, апофема и боковое ребро",
+    "Площади и объёмы треугольной, четырёхугольной и шестиугольной пирамид",
+    "Правильный тетраэдр и масштабирование",
+    "Сравнение объёмов части и целой пирамиды"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_03_004",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_005",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_006",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_03_010",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_03_012",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_016",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_01_002",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_006",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_01_009",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_01_020",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_022",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "18.12.26.html",
+    "pdf": "../pdf_docs/18.12.26.pdf",
+    "tex": "../tex_docs/18.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-15",
+  "ktpRefs": [],
+  "href": "15.12.26.html",
+  "title": "Правильная треугольная пирамида. Объём и площадь поверхности",
+  "navTitle": "Правильная треугольная пирамида. Объём и площадь поверхности",
+  "navSubtitle": "Высота, апофема и боковое ребро правильной треугольной пирамиды; три прямоугольных треугольника, объём, площадь поверхности и выбор основания тетраэдра. 10 задач и цифровая лаборатория.",
+  "summary": "Высота, апофема и боковое ребро правильной треугольной пирамиды; три прямоугольных треугольника, объём, площадь поверхности и выбор основания тетраэдра. 10 задач и цифровая лаборатория.",
+  "topics": [
+    "Объём призмы и отношение объёмов",
+    "Правильная треугольная пирамида: высота и апофема",
+    "Теорема Пифагора в стереометрии",
+    "Объём и площадь поверхности пирамиды",
+    "Тетраэдр: выбор удобной грани-основания"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_03_011",
+      "evidenceAnchor": "prism",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_004",
+      "evidenceAnchor": "geometry",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_005",
+      "evidenceAnchor": "geometry",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_010",
+      "evidenceAnchor": "surface",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_03_012",
+      "evidenceAnchor": "volume",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_006",
+      "evidenceAnchor": "tetrahedron",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "15.12.26.html",
+    "pdf": "../pdf_docs/15.12.26.pdf",
+    "tex": "../tex_docs/15.12.26.tex",
+    "lab": "15.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-11",
+  "ktpRefs": [],
+  "href": "11.12.26.html",
+  "title": "Куб и прямые призмы",
+  "navTitle": "Куб и прямые призмы",
+  "navSubtitle": "Площади, объёмы и сечения: куб, основания прямых призм, средняя линия треугольника, большая диагональ шестиугольника. 10 задач и цифровая лаборатория.",
+  "summary": "Площади, объёмы и сечения: куб, основания прямых призм, средняя линия треугольника, большая диагональ шестиугольника. 10 задач и цифровая лаборатория.",
+  "topics": [
+    "Куб: площади, объём и диагонали",
+    "Прямая призма: площадь основания, периметр и высота",
+    "Ромб: сторона и площадь по диагоналям",
+    "Правильный шестиугольник: диагонали и площадь",
+    "Сечения призм и отношения одноимённых величин"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_03_001",
+      "evidenceAnchor": "cube",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_003",
+      "evidenceAnchor": "sections",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_010",
+      "evidenceAnchor": "rhombus",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_011",
+      "evidenceAnchor": "prism",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_002",
+      "evidenceAnchor": "rhombus",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_006",
+      "evidenceAnchor": "prism",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_011",
+      "evidenceAnchor": "sections",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_020",
+      "evidenceAnchor": "rhombus",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_022",
+      "evidenceAnchor": "rhombus",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_010",
+      "evidenceAnchor": "sections",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "11.12.26.html",
+    "pdf": "../pdf_docs/11.12.26.pdf",
+    "tex": "../tex_docs/11.12.26.tex",
+    "lab": "11.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-05",
+  "ktpRefs": [],
+  "href": "05.12.26.html",
+  "title": "Дробно-линейная функция, метод интервалов и стереометрия",
+  "navTitle": "Дробно-линейная функция, метод интервалов и стереометрия",
+  "navSubtitle": "Восстановление гиперболы по асимптотам и точке, знаки дробно-рациональной функции, объём, площадь и диагонали параллелепипеда и куба. Материал занятия 4 декабря; 10 задач и цифровая лаборатория.",
+  "summary": "Восстановление гиперболы по асимптотам и точке, знаки дробно-рациональной функции, объём, площадь и диагонали параллелепипеда и куба. Материал занятия 4 декабря; 10 задач и цифровая лаборатория.",
+  "topics": [
+    "Дробно-линейная функция и асимптоты",
+    "Область определения и множество значений",
+    "Метод интервалов и ОДЗ",
+    "Прямоугольный параллелепипед: объём, площадь, диагонали",
+    "Куб"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_12_001",
+      "evidenceAnchor": "graphs",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_12_002",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_12_003",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_12_004",
+      "evidenceAnchor": "graphs",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_12_005",
+      "evidenceAnchor": "graphs",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_12_018",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_16_004",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_16_005",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_16_017",
+      "evidenceAnchor": "graphs",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_16_018",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_001",
+      "evidenceAnchor": "cube",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_002",
+      "evidenceAnchor": "solid",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_010",
+      "evidenceAnchor": "solid",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_011",
+      "evidenceAnchor": "solid",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "05.12.26.html",
+    "pdf": "../pdf_docs/05.12.26.pdf",
+    "tex": "../tex_docs/05.12.26.tex",
+    "lab": "05.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-11",
   "ktpRefs": [],
   "href": "11.11.26.html",
@@ -65,6 +422,41 @@ export const LESSONS=[
       "competencyId": "ege27_05_008",
       "evidenceAnchor": "bernoulli",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_05_004",
+      "evidenceAnchor": "conditional",
+      "relation": "touched",
+      "label": "Условная вероятность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_04_011",
+      "evidenceAnchor": "conditional",
+      "relation": "touched",
+      "label": "Схема с выбором без возвращения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_05_003",
+      "evidenceAnchor": "independent",
+      "relation": "touched",
+      "label": "Независимость событий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_05_006",
+      "evidenceAnchor": "bernoulli",
+      "relation": "touched",
+      "label": "Испытания Бернулли",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_04_010",
+      "evidenceAnchor": "bernoulli",
+      "relation": "touched",
+      "label": "Последовательные испытания",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -130,6 +522,20 @@ export const LESSONS=[
       "competencyId": "ege27_05_008",
       "evidenceAnchor": "bernoulli",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_05_003",
+      "evidenceAnchor": "events",
+      "relation": "touched",
+      "label": "Независимость событий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_05_011",
+      "evidenceAnchor": "complement",
+      "relation": "touched",
+      "label": "Хотя бы один успех через дополнение",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -166,6 +572,13 @@ export const LESSONS=[
       "competencyId": "ege27_20_015",
       "evidenceAnchor": "order",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_20_002",
+      "evidenceAnchor": "constraints",
+      "relation": "touched",
+      "label": "Признаки делимости",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -247,6 +660,20 @@ export const LESSONS=[
       "competencyId": "ege27_17_002",
       "evidenceAnchor": "domain",
       "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_07_001",
+      "evidenceAnchor": "rail",
+      "relation": "touched",
+      "label": "Линейные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_12_019",
+      "evidenceAnchor": "quadratic",
+      "relation": "touched",
+      "label": "Пересечение графиков и число решений",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -457,10 +884,18 @@ export const LESSONS=[
       "competencyId": "ege27_10_012",
       "evidenceAnchor": "annuity",
       "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_13_003",
+      "evidenceAnchor": "deposit",
+      "relation": "touched",
+      "label": "Ежегодное начисление процентов",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
-    "html": "20.10.26.html"
+    "html": "20.10.26.html",
+    "tex": "../tex_docs/20.10.26.tex"
   }
 },
 {
@@ -529,6 +964,13 @@ export const LESSONS=[
       "competencyId": "ege27_13_017",
       "evidenceAnchor": "choice",
       "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_13_003",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Ежегодное начисление процентов",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -539,251 +981,803 @@ export const LESSONS=[
   }
 },
   {
-    "date": "2026-10-13",
-    "ktpRefs": [],
-    "href": "13.10.26.html",
-    "title": "Произвольные схемы погашения кредита",
-    "navTitle": "Произвольные схемы погашения кредита",
-    "navSubtitle": "Произвольные схемы кредитования: таблица платежей, переплата, ограничения и смешанные схемы.",
-    "summary": "Произвольные схемы кредитования: таблица платежей, переплата, ограничения и смешанные схемы.",
-    "topics": [
-      "произвольная схема кредита",
-      "переплата по кредиту",
-      "ограничения на платежи",
-      "смешанная схема погашения"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "ege27_10_012",
-        "evidenceAnchor": "model",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "ege27_13_008",
-        "evidenceAnchor": "model",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "ege27_13_010",
-        "evidenceAnchor": "simulator",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "ege27_13_011",
-        "evidenceAnchor": "overpay",
-        "relation": "touched"
-      },
-      {
-        "competencyId": "ege27_13_012",
-        "evidenceAnchor": "overpay",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "ege27_13_014",
-        "evidenceAnchor": "model",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "ege27_13_015",
-        "evidenceAnchor": "bounds",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "ege27_13_017",
-        "evidenceAnchor": "mixed",
-        "relation": "touched"
-      }
-    ],
-    "materials": {
-      "html": "13.10.26.html",
-      "pdf": "../pdf_docs/13.10.26.pdf",
-      "tex": "../tex_docs/13.10.26.tex"
+  "date": "2026-10-13",
+  "ktpRefs": [],
+  "href": "13.10.26.html",
+  "title": "Произвольные схемы погашения кредита",
+  "navTitle": "Произвольные схемы погашения кредита",
+  "navSubtitle": "Произвольные схемы кредитования: таблица платежей, переплата, ограничения и смешанные схемы.",
+  "summary": "Произвольные схемы кредитования: таблица платежей, переплата, ограничения и смешанные схемы.",
+  "topics": [
+    "произвольная схема кредита",
+    "переплата по кредиту",
+    "ограничения на платежи",
+    "смешанная схема погашения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_10_012",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_13_008",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_13_010",
+      "evidenceAnchor": "simulator",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_13_011",
+      "evidenceAnchor": "overpay",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_13_012",
+      "evidenceAnchor": "overpay",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_13_014",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_13_015",
+      "evidenceAnchor": "bounds",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_13_017",
+      "evidenceAnchor": "mixed",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_13_009",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Процент от остатка долга",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_16_014",
+      "evidenceAnchor": "bounds",
+      "relation": "touched",
+      "label": "Системы неравенств",
+      "practiceDisposition": "manual"
     }
-  },
-  {
-    "date": "2026-10-09",
-    "ktpRefs": [],
-    "href": "09.10.26.html",
-    "title": "Кредитные задачи: три схемы погашения",
-    "navTitle": "Кредитные задачи: три схемы погашения",
-    "summary": "Аннуитетная, дифференцированная и произвольная схемы кредита: начисление процентов, таблица платежей, полное погашение и поиск ставки.",
-    "topics": [
-      "кредитные задачи",
-      "аннуитетные платежи",
-      "дифференцированное погашение",
-      "произвольные платежи",
-      "таблица кредита",
-      "поиск процентной ставки"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "ege27_10_012",
-        "evidenceAnchor": "model",
-        "relation": "practiced",
-        "masteryClaim": null
-      },
-      {
-        "competencyId": "ege27_13_006",
-        "evidenceAnchor": "annuity",
-        "relation": "practiced",
-        "masteryClaim": null
-      },
-      {
-        "competencyId": "ege27_13_007",
-        "evidenceAnchor": "differentiated",
-        "relation": "practiced",
-        "masteryClaim": null
-      },
-      {
-        "competencyId": "ege27_13_010",
-        "evidenceAnchor": "simulator",
-        "relation": "practiced",
-        "masteryClaim": null
-      },
-      {
-        "competencyId": "ege27_13_013",
-        "evidenceAnchor": "differentiated",
-        "relation": "practiced",
-        "masteryClaim": null
-      }
-    ],
-    "materials": {
-      "html": "09.10.26.html",
-      "pdf": "../pdf_docs/09.10.26.pdf",
-      "tex": "../tex_docs/09.10.26.tex"
-    }
-  },
-  {
-    "date": "2026-10-06",
-    "ktpRefs": [],
-    "href": "06.10.26.html",
-    "title": "Вклады и сложные проценты",
-    "navTitle": "Вклады и сложные проценты",
-    "summary": "Вклады и сложные проценты: таблица по годам, повышающий коэффициент, дополнительные взносы и связь с геометрической прогрессией. Персональный конспект Екатерины Гнедковой от 06.10.26.",
-    "topics": ["сложные проценты","вклады","дополнительные взносы","таблица по годам","геометрическая прогрессия"],
-    "outcomes": [
-      {"competencyId":"ege27_10_012","evidenceAnchor":"coeff","relation":"practiced","masteryClaim":null},
-      {"competencyId":"ege27_11_012","evidenceAnchor":"ledger","relation":"practiced","masteryClaim":null},
-      {"competencyId":"ege27_11_014","evidenceAnchor":"topup","relation":"touched","masteryClaim":null},
-      {"competencyId":"ege27_13_002","evidenceAnchor":"ledger","relation":"practiced","masteryClaim":null},
-      {"competencyId":"ege27_13_003","evidenceAnchor":"ledger","relation":"practiced","masteryClaim":null},
-      {"competencyId":"ege27_13_004","evidenceAnchor":"topup","relation":"practiced","masteryClaim":null}
-    ],
-    "materials": {
-      "html": "06.10.26.html",
-      "pdf": "../pdf_docs/06.10.26.pdf",
-      "tex": "../tex_docs/06.10.26.tex",
-      "lab": "06.10.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-29",
-    "ktpRefs": [],
-    "href": "29.09.26.html",
-    "title": "Смеси, растворы и проценты",
-    "navTitle": "Смеси, растворы и проценты",
-    "summary": "Смеси, растворы, сплавы и проценты: баланс массы компонента, концентрация, высушивание и последовательные изменения. Персональный конспект Екатерины Гнедковой от 29.09.26.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "29.09.26.html",
-      "pdf": "../pdf_docs/29.09.26.pdf",
-      "tex": "../tex_docs/29.09.26.tex"
-    }
-  },
-  {
-    "date": "2026-09-25",
-    "ktpRefs": [],
-    "href": "25.09.26.html",
-    "title": "Текстовые задачи",
-    "navTitle": "Текстовые задачи",
-    "summary": "Текстовые задачи: движение, средняя скорость, протяжённые тела и производительность. Персональный конспект Екатерины Гнедковой от 25.09.26.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "25.09.26.html",
-      "pdf": "../pdf_docs/25.09.26.pdf",
-      "tex": "../tex_docs/25.09.26.tex"
-    }
-  },
-  {
-    "date": "2026-09-22",
-    "ktpRefs": [],
-    "href": "22.09.26.html",
-    "title": "Векторы",
-    "navTitle": "Векторы",
-    "summary": "Векторы: координаты, длина, действия, скалярное произведение и угол между векторами. Персональный конспект Екатерины Гнедковой.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "22.09.26.html",
-      "pdf": "../pdf_docs/22.09.26.pdf",
-      "tex": "../tex_docs/22.09.26.tex"
-    }
-  },
-  {
-    "date": "2026-09-19",
-    "ktpRefs": [],
-    "href": "19.09.26.html",
-    "title": "Степени и показательная функция",
-    "navTitle": "Степени и показательная функция",
-    "summary": "Екатерина Гнедкова · степени, стандартный вид числа, прикладные задачи и показательная функция · 19.09.26",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "19.09.26.html",
-      "pdf": "../pdf_docs/19.09.26.pdf",
-      "tex": "../tex_docs/19.09.26.tex",
-      "lab": "19.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-15",
-    "ktpRefs": [],
-    "href": "15.09.26.html",
-    "title": "Степени в прикладных задачах",
-    "navTitle": "Степени в прикладных задачах",
-    "summary": "Интерактивное занятие Екатерины Гнедковой: степени в прикладных задачах",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "15.09.26.html",
-      "pdf": "../pdf_docs/15.09.26.pdf",
-      "tex": "../tex_docs/15.09.26.tex",
-      "lab": "15.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-11",
-    "ktpRefs": [],
-    "href": "11.09.26.html",
-    "title": "Степенные преобразования и показательные уравнения",
-    "navTitle": "Степенные преобразования и показательные уравнения",
-    "summary": "Интерактивное занятие Екатерины Гнедковой: степенные преобразования и показательные уравнения",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "11.09.26.html",
-      "pdf": "../pdf_docs/11.09.26.pdf",
-      "tex": "../tex_docs/11.09.26.tex",
-      "lab": "11.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-08",
-    "ktpRefs": [],
-    "href": "08.09.26.html",
-    "title": "Степени, корни и приведение к единому степенному виду",
-    "navTitle": "Степени, корни и приведение к единому степенному виду",
-    "summary": "Екатерина Гнедкова · степени, корни и приведение к единому степенному виду · 08.09.26",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "08.09.26.html",
-      "pdf": "../pdf_docs/08.09.26.pdf",
-      "tex": "../tex_docs/08.09.26.tex"
-    }
+  ],
+  "materials": {
+    "html": "13.10.26.html",
+    "pdf": "../pdf_docs/13.10.26.pdf",
+    "tex": "../tex_docs/13.10.26.tex"
   }
+},
+  {
+  "date": "2026-10-09",
+  "ktpRefs": [],
+  "href": "09.10.26.html",
+  "title": "Кредитные задачи: три схемы погашения",
+  "navTitle": "Кредитные задачи: три схемы погашения",
+  "navSubtitle": "Аннуитетная, дифференцированная и произвольная схемы кредита: начисление процентов, таблица платежей, полное погашение и поиск ставки.",
+  "summary": "Аннуитетная, дифференцированная и произвольная схемы кредита: начисление процентов, таблица платежей, полное погашение и поиск ставки.",
+  "topics": [
+    "кредитные задачи",
+    "аннуитетные платежи",
+    "дифференцированное погашение",
+    "произвольные платежи",
+    "таблица кредита",
+    "поиск процентной ставки"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_10_012",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_13_006",
+      "evidenceAnchor": "annuity",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_13_007",
+      "evidenceAnchor": "differentiated",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_13_010",
+      "evidenceAnchor": "simulator",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_13_013",
+      "evidenceAnchor": "differentiated",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_13_003",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Ежегодное начисление процентов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_13_009",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Процент от остатка долга",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_13_008",
+      "evidenceAnchor": "annuity",
+      "relation": "touched",
+      "label": "Долг после очередного платежа",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "09.10.26.html",
+    "pdf": "../pdf_docs/09.10.26.pdf",
+    "tex": "../tex_docs/09.10.26.tex"
+  }
+},
+  {
+  "date": "2026-10-06",
+  "ktpRefs": [],
+  "href": "06.10.26.html",
+  "title": "Вклады и сложные проценты",
+  "navTitle": "Вклады и сложные проценты",
+  "navSubtitle": "Вклады и сложные проценты: таблица по годам, повышающий коэффициент, дополнительные взносы и связь с геометрической прогрессией. Персональный конспект Екатерины Гнедковой от 06.10.26.",
+  "summary": "Вклады и сложные проценты: таблица по годам, повышающий коэффициент, дополнительные взносы и связь с геометрической прогрессией. Персональный конспект Екатерины Гнедковой от 06.10.26.",
+  "topics": [
+    "сложные проценты",
+    "вклады",
+    "дополнительные взносы",
+    "таблица по годам",
+    "геометрическая прогрессия"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_10_012",
+      "evidenceAnchor": "coeff",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_11_012",
+      "evidenceAnchor": "ledger",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_11_014",
+      "evidenceAnchor": "topup",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_13_002",
+      "evidenceAnchor": "ledger",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_13_003",
+      "evidenceAnchor": "ledger",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_13_004",
+      "evidenceAnchor": "topup",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_20_019",
+      "evidenceAnchor": "topup",
+      "relation": "touched",
+      "label": "Геометрическая прогрессия в нестандартной задаче",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "06.10.26.html",
+    "pdf": "../pdf_docs/06.10.26.pdf",
+    "tex": "../tex_docs/06.10.26.tex",
+    "lab": "06.10.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-29",
+  "ktpRefs": [],
+  "href": "29.09.26.html",
+  "title": "Смеси, растворы и проценты",
+  "navTitle": "Смеси, растворы и проценты",
+  "navSubtitle": "Смеси, растворы, сплавы и проценты: баланс массы компонента, концентрация, высушивание и последовательные изменения. Персональный конспект Екатерины Гнедковой от 29.09.26.",
+  "summary": "Смеси, растворы, сплавы и проценты: баланс массы компонента, концентрация, высушивание и последовательные изменения. Персональный конспект Екатерины Гнедковой от 29.09.26.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ege27_11_010",
+      "evidenceAnchor": "cases",
+      "relation": "touched",
+      "label": "Смеси и сплавы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_11_011",
+      "evidenceAnchor": "mixing",
+      "relation": "touched",
+      "label": "Растворы и концентрации · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_11_012",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Проценты и последовательные изменения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_003",
+      "evidenceAnchor": "percent",
+      "relation": "touched",
+      "label": "Проценты как числовые множители · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_11_015",
+      "evidenceAnchor": "cases",
+      "relation": "touched",
+      "label": "Моделирование условия уравнением · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_11_016",
+      "evidenceAnchor": "cases",
+      "relation": "touched",
+      "label": "Моделирование условия системой уравнений · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_10_011",
+      "evidenceAnchor": "model",
+      "relation": "touched",
+      "label": "Формулы процентов и концентраций",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "29.09.26.html",
+    "pdf": "../pdf_docs/29.09.26.pdf",
+    "tex": "../tex_docs/29.09.26.tex"
+  }
+},
+  {
+  "date": "2026-09-25",
+  "ktpRefs": [],
+  "href": "25.09.26.html",
+  "title": "Текстовые задачи",
+  "navTitle": "Текстовые задачи",
+  "navSubtitle": "Текстовые задачи: движение, средняя скорость, протяжённые тела и производительность. Персональный конспект Екатерины Гнедковой от 25.09.26.",
+  "summary": "Текстовые задачи: движение, средняя скорость, протяжённые тела и производительность. Персональный конспект Екатерины Гнедковой от 25.09.26.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ege27_11_001",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Равномерное движение по прямой · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_11_002",
+      "evidenceAnchor": "panel-meet",
+      "relation": "touched",
+      "label": "Движение навстречу · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_11_003",
+      "evidenceAnchor": "panel-catch",
+      "relation": "touched",
+      "label": "Движение вдогонку · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_11_004",
+      "evidenceAnchor": "panel-circle",
+      "relation": "touched",
+      "label": "Движение по окружности · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_11_005",
+      "evidenceAnchor": "panel-river",
+      "relation": "touched",
+      "label": "Движение по реке · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_11_006",
+      "evidenceAnchor": "special",
+      "relation": "touched",
+      "label": "Средняя скорость · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_11_008",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Производительность и время работы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_11_009",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Трубы и резервуары · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_10_003",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Перевод единиц измерения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_10_008",
+      "evidenceAnchor": "movement",
+      "relation": "touched",
+      "label": "Формулы движения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_17_002",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Выбор переменной и ограничений",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "25.09.26.html",
+    "pdf": "../pdf_docs/25.09.26.pdf",
+    "tex": "../tex_docs/25.09.26.tex"
+  }
+},
+  {
+  "date": "2026-09-22",
+  "ktpRefs": [],
+  "href": "22.09.26.html",
+  "title": "Векторы",
+  "navTitle": "Векторы",
+  "navSubtitle": "Векторы: координаты, длина, действия, скалярное произведение и угол между векторами. Персональный конспект Екатерины Гнедковой.",
+  "summary": "Векторы: координаты, длина, действия, скалярное произведение и угол между векторами. Персональный конспект Екатерины Гнедковой.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ege27_02_001",
+      "evidenceAnchor": "coordinates",
+      "relation": "touched",
+      "label": "Координаты вектора по координатам точек · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_02_002",
+      "evidenceAnchor": "coordinates",
+      "relation": "touched",
+      "label": "Длина вектора по координатам · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_02_003",
+      "evidenceAnchor": "operations",
+      "relation": "touched",
+      "label": "Сложение и вычитание векторов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_02_004",
+      "evidenceAnchor": "operations",
+      "relation": "touched",
+      "label": "Умножение вектора на число · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_02_005",
+      "evidenceAnchor": "operations",
+      "relation": "touched",
+      "label": "Координаты линейной комбинации векторов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_02_007",
+      "evidenceAnchor": "scalar",
+      "relation": "touched",
+      "label": "Скалярное произведение в координатах · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_02_008",
+      "evidenceAnchor": "scalar",
+      "relation": "touched",
+      "label": "Угол между векторами через скалярное произведение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_02_009",
+      "evidenceAnchor": "scalar",
+      "relation": "touched",
+      "label": "Перпендикулярность векторов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_01_002",
+      "evidenceAnchor": "coordinates",
+      "relation": "touched",
+      "label": "Прямоугольный треугольник: теорема Пифагора",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "22.09.26.html",
+    "pdf": "../pdf_docs/22.09.26.pdf",
+    "tex": "../tex_docs/22.09.26.tex"
+  }
+},
+  {
+  "date": "2026-09-19",
+  "ktpRefs": [],
+  "href": "19.09.26.html",
+  "title": "Степени и показательная функция",
+  "navTitle": "Степени и показательная функция",
+  "navSubtitle": "Екатерина Гнедкова · степени, стандартный вид числа, прикладные задачи и показательная функция · 19.09.26",
+  "summary": "Екатерина Гнедкова · степени, стандартный вид числа, прикладные задачи и показательная функция · 19.09.26",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ege27_08_005",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Свойство произведения степеней с одинаковым основанием · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_006",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Свойство частного степеней с одинаковым основанием · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_010",
+      "evidenceAnchor": "nodes",
+      "relation": "touched",
+      "label": "Нулевая степень · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_10_006",
+      "evidenceAnchor": "applied",
+      "relation": "touched",
+      "label": "Степенная зависимость в прикладной формуле · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_07_007",
+      "evidenceAnchor": "applied",
+      "relation": "touched",
+      "label": "Показательные уравнения с одинаковыми основаниями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_12_015",
+      "evidenceAnchor": "nodes",
+      "relation": "touched",
+      "label": "Графики показательных функций · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_007",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Степень степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_08_008",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Степень произведения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_08_011",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Отрицательная степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_07_015",
+      "evidenceAnchor": "nodes",
+      "relation": "touched",
+      "label": "Системы простых уравнений",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "19.09.26.html",
+    "pdf": "../pdf_docs/19.09.26.pdf",
+    "tex": "../tex_docs/19.09.26.tex",
+    "lab": "19.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-15",
+  "ktpRefs": [],
+  "href": "15.09.26.html",
+  "title": "Степени в прикладных задачах",
+  "navTitle": "Степени в прикладных задачах",
+  "navSubtitle": "Интерактивное занятие Екатерины Гнедковой: степени в прикладных задачах",
+  "summary": "Интерактивное занятие Екатерины Гнедковой: степени в прикладных задачах",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ege27_10_001",
+      "evidenceAnchor": "route",
+      "relation": "touched",
+      "label": "Подстановка чисел в формулу · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_10_002",
+      "evidenceAnchor": "route",
+      "relation": "touched",
+      "label": "Выражение неизвестной величины из формулы · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_10_006",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Степенная зависимость в прикладной формуле · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_004",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Разложение чисел на простые множители · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_011",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Отрицательная степень · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_005",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Свойство произведения степеней с одинаковым основанием",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_08_007",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Степень степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_08_012",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Дробная степень",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "15.09.26.html",
+    "pdf": "../pdf_docs/15.09.26.pdf",
+    "tex": "../tex_docs/15.09.26.tex",
+    "lab": "15.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-11",
+  "ktpRefs": [],
+  "href": "11.09.26.html",
+  "title": "Степенные преобразования и показательные уравнения",
+  "navTitle": "Степенные преобразования и показательные уравнения",
+  "navSubtitle": "Интерактивное занятие Екатерины Гнедковой: степенные преобразования и показательные уравнения",
+  "summary": "Интерактивное занятие Екатерины Гнедковой: степенные преобразования и показательные уравнения",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ege27_08_005",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Свойство произведения степеней с одинаковым основанием · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_006",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Свойство частного степеней с одинаковым основанием · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_007",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Степень степени · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_008",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Степень произведения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_07_007",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Показательные уравнения с одинаковыми основаниями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_012",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Дробная степень · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_013",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Переход от корня к дробной степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_08_015",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Приведение оснований к единому степенному виду",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_08_011",
+      "evidenceAnchor": "powers",
+      "relation": "touched",
+      "label": "Отрицательная степень",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "11.09.26.html",
+    "pdf": "../pdf_docs/11.09.26.pdf",
+    "tex": "../tex_docs/11.09.26.tex",
+    "lab": "11.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-08",
+  "ktpRefs": [],
+  "href": "08.09.26.html",
+  "title": "Степени, корни и приведение к единому степенному виду",
+  "navTitle": "Степени, корни и приведение к единому степенному виду",
+  "navSubtitle": "Екатерина Гнедкова · степени, корни и приведение к единому степенному виду · 08.09.26",
+  "summary": "Екатерина Гнедкова · степени, корни и приведение к единому степенному виду · 08.09.26",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ege27_08_005",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Свойство произведения степеней с одинаковым основанием · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_006",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Свойство частного степеней с одинаковым основанием · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_007",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Степень степени · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_008",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Степень произведения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_013",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Переход от корня к дробной степени · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_015",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Приведение оснований к единому степенному виду · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_016",
+      "evidenceAnchor": "idea",
+      "relation": "touched",
+      "label": "Десятичные показатели степени · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_017",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "ОДЗ выражений с корнями и степенями · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege27_08_009",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Степень частного",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_08_010",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Нулевая степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_08_011",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Отрицательная степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_08_012",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Дробная степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege27_08_014",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Преобразование корней",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "08.09.26.html",
+    "pdf": "../pdf_docs/08.09.26.pdf",
+    "tex": "../tex_docs/08.09.26.tex"
+  }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}

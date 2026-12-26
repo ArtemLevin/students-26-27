@@ -23,6 +23,10 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const port=server.address().port;
 const origin='http://127.0.0.1:'+port+basePath;
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+// Expected archive and latest lesson are derived independently from canonical metadata.
+const metadataDir=path.join(site,'data','lessons');
+const canonicalLessons=fs.readdirSync(metadataDir).filter(name=>name.endsWith('.lesson.json')).map(name=>JSON.parse(fs.readFileSync(path.join(metadataDir,name),'utf8'))).sort((a,b)=>b.date.localeCompare(a.date));
+const expectedLatest=canonicalLessons[0],expectedMonths=new Set(canonicalLessons.map(item=>item.date.slice(0,7))).size;
 const resolutions=[[1440,900],[1024,768],[768,1024],[390,844],[360,800]];
 const artifactDir=path.join(root,'.matvey-browser-qa');
 fs.mkdirSync(artifactDir,{recursive:true});
@@ -50,8 +54,14 @@ try{
   assert.equal(await page.locator('#competencyMap').getAttribute('role'),'group','interactive map should expose child buttons to assistive technology');
   assert.equal(await page.locator('#competencyMap .radial-cell').first().getAttribute('role'),'button','map cell accessibility semantics');
   assert.ok(basic.focus,'focus control missing '+width);
-  assert.ok(basic.lesson==='Плоскость в координатах','latest lesson wrong '+width);
+  assert.equal(basic.lesson,expectedLatest.title,'latest lesson wrong '+width);
+  assert.equal(await page.locator('#latestLessonCta').getAttribute('href'),expectedLatest.materials.html,'latest lesson link '+width);
   if(width===1440){
+    const legacyToggle=page.locator('[data-heatmap-legacy-toggle]');
+    if(await page.locator('script[data-heatmap-version="2"]').count()){
+      await page.waitForFunction(()=>document.querySelector('atlas-learning-coverage')?.dataset.status==='ready');
+      await legacyToggle.click();
+    }
     const cell=page.locator('#competencyMap .radial-cell').first();
     await cell.focus();
     await page.keyboard.press('Enter');
@@ -72,14 +82,23 @@ try{
     const derivHistory=await page.locator('#dialogHistory').innerText();
     assert.ok(derivHistory.includes('25.10.26'),'25 October derivative evidence absent from live map dialog');
     assert.equal(await page.locator('#dialogHistory a[href="25.10.26.html#extrema"]').count(),1,'derivative evidence must link to the correct section');
-    assert.ok(derivHistory.includes('25.10.26'),'derivative lesson history must be visible');
+    assert.ok(derivHistory.includes('26.11.26'),'26 November derivative evidence missing');
+    assert.equal(await page.locator('#dialogHistory a[href="26.11.26.html#extrema"]').count(),1,'26 November evidence link');
+    assert.ok(derivHistory.includes('29.11.26'),'29 November derivative evidence missing');
+    assert.equal(await page.locator('#dialogHistory a[href="29.11.26.html#extrema"]').count(),1,'29 November evidence link');
+    assert.ok(derivHistory.includes('03.12.26'),'3 December derivative evidence missing');
+    assert.equal(await page.locator('#dialogHistory a[href="03.12.26.html#extrema"]').count(),1,'3 December evidence link');
     await page.locator('#dialogClose').click();
     const repeatFilter=page.locator('.filter[data-filter="repeat"]');
     await repeatFilter.click();
     assert.equal(await repeatFilter.getAttribute('aria-pressed'),'true','repeat filter not selected');
     await page.locator('.filter[data-filter="all"]').click();
+    if(await legacyToggle.count())await legacyToggle.click();
   }
   if(width<=760){
+    // The original mobile menu and theme controls belong to the classic cabinet.
+    await page.locator('atlas-student-home footer a[href="?classic=1"]').click();
+    await page.waitForURL('**/index.html?classic=1');
     const button=page.locator('#menuButton');await button.click();
     assert.equal(await button.getAttribute('aria-expanded'),'true','menu did not open '+width);
     await page.waitForTimeout(280); // Respect the CSS transition before inspecting visibility.
@@ -114,8 +133,8 @@ try{
       titles:visible.filter(t=>t.querySelector('.archive-tile-title').scrollHeight>t.querySelector('.archive-tile-title').clientHeight+2).length};
   });
   assert.ok(archive.width<=archive.viewport+2,'archive overflow '+width+': '+JSON.stringify(archive));
-  assert.equal(archive.counts,16,'archive lesson count '+width);
-  assert.equal(archive.months,3,'archive month groups '+width);
+  assert.equal(archive.counts,canonicalLessons.length,'archive lesson count '+width);
+  assert.equal(archive.months,expectedMonths,'archive month groups '+width);
   assert.ok(Math.max(...archive.heights)-Math.min(...archive.heights)<=2,'unequal tiles '+width+': '+JSON.stringify(archive.heights));
   assert.equal(archive.clipped,0,'clipped archive card '+width);
   assert.equal(archive.titles,0,'clipped archive title '+width);
@@ -123,7 +142,7 @@ try{
   await page.locator('#archiveSearch').fill('вклады');
   assert.equal(await page.locator('.archive-tile:visible').count(),2,'archive search failed '+width);
   await page.locator('#archiveSearch').fill('');
-  assert.equal(await page.locator('.archive-tile:visible').count(),16,'archive reset failed '+width);
+  assert.equal(await page.locator('.archive-tile:visible').count(),canonicalLessons.length,'archive reset failed '+width);
   await page.screenshot({path:path.join(artifactDir,'archive-'+width+'.png'),fullPage:true});
   await page.goto(origin+'18.10.26.html',{waitUntil:'networkidle'});
   await page.locator('.poster img').scrollIntoViewIfNeeded();
@@ -459,6 +478,164 @@ try{
   }
   if(width===1440||width===390)await page.screenshot({path:path.join(artifactDir,'lesson-19-'+width+'.png'),fullPage:true});
 
+
+  // 26 November: derivative lesson and four mathematical laboratory modes.
+  await page.goto(origin+'26.11.26.html',{waitUntil:'networkidle'});
+  const lesson26=await page.evaluate(()=>({
+    width:document.documentElement.scrollWidth,viewport:innerWidth,
+    title:document.querySelector('h1')?.textContent.trim(),
+    tasks:document.querySelectorAll('#practice > ol > li').length,
+    answers:document.querySelectorAll('#practice tbody tr').length,
+    math:[...document.querySelectorAll('math')].every(el=>el.namespaceURI==='http://www.w3.org/1998/Math/MathML')
+  }));
+  assert.ok(lesson26.width<=lesson26.viewport+2,'26 Nov lesson overflow '+width+': '+JSON.stringify(lesson26));
+  assert.equal(lesson26.title,'Исследование функции с помощью производной');
+  assert.equal(lesson26.tasks,10);assert.equal(lesson26.answers,10);assert.ok(lesson26.math);
+  await page.locator('#quiz input[name="q0"][value="1"]').check();
+  assert.match(await page.locator('#q0feedback').textContent(),/^Верно/);
+  await page.locator('#quiz button[type="reset"]').click();
+  assert.equal(await page.locator('#q0feedback').textContent(),'');
+  await page.locator('#checklist input').first().check();
+  assert.match(await page.locator('#progress').textContent(),/1 из 6/);
+  await page.locator('#resetCheck').click();
+  assert.match(await page.locator('#progress').textContent(),/0 из 6/);
+  for(const mode of ['cubic','product','mono','trig']){
+    await page.goto(origin+'26.11.26-lab.html?mode='+mode,{waitUntil:'networkidle'});
+    assert.equal(await page.locator('#scenario').inputValue(),mode);
+    const lab26=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth}));
+    assert.ok(lab26.width<=lab26.viewport+2,'26 Nov lab overflow '+mode+' '+width);
+    const expected={cubic:'-2 / 18',product:'0 / 16',mono:'-325 / -4',trig:'6 / 9'};
+    if(mode==='cubic') assert.equal((await page.locator('#range').textContent()).replace('−','-'),expected.cubic);
+    if(mode==='mono') assert.match(await page.locator('#range').textContent(),/-325 \/ -4/);
+    const before=await page.locator('#range').textContent();
+    await page.locator('#right').evaluate(el=>{el.value=el.min;el.dispatchEvent(new Event('input',{bubbles:true}))});
+    assert.ok(await page.locator('#left').evaluate(el=>+el.value < +document.getElementById('right').value),'invalid interval');
+    await page.locator('#reset').click();
+    assert.equal(await page.locator('#range').textContent(),before,'reset '+mode);
+    if(width===1440||width===390)await page.screenshot({path:path.join(artifactDir,'lab-26-'+mode+'-'+width+'.png'),fullPage:true});
+  }
+  // 29 November: native MathML, practice and all three lab scenarios.
+  await page.goto(origin+'29.11.26.html',{waitUntil:'networkidle'});
+  assert.equal(await page.locator('h1').textContent(),'Экстремумы функций и исследование производной');
+  assert.equal(await page.locator('#practice > ol > li').count(),10);
+  assert.equal(await page.locator('#practice details').count(),10);
+  assert.ok(await page.locator('math').count()>30);
+  assert.ok(await page.locator('math').evaluateAll(nodes=>nodes.every(n=>n.namespaceURI==='http://www.w3.org/1998/Math/MathML')));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'29 Nov lesson overflow '+width);
+  await page.locator('#practice details summary').first().click();
+  assert.ok(await page.locator('#practice details').first().evaluate(el=>el.open));
+  const theme29=await page.locator('html').getAttribute('data-theme');
+  assert.ok(['light','dark'].includes(theme29),'29 Nov initial theme');
+  await page.locator('#theme').click();
+  assert.equal(await page.locator('html').getAttribute('data-theme'),theme29==='dark'?'light':'dark','29 Nov theme toggle');
+  await page.locator('#theme').click();
+  assert.equal(await page.locator('html').getAttribute('data-theme'),theme29,'29 Nov theme restore');
+  for(const mode of ['product','ends','bounds']){
+    await page.goto(origin+'29.11.26-lab.html#'+mode,{waitUntil:'networkidle'});
+    assert.equal(await page.locator('#scenario').inputValue(),mode);
+    assert.equal(await page.locator('#graph path').count(),2);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'29 Nov lab overflow '+mode+' '+width);
+    for(const value of ['0','500','1000']){
+      await page.locator('#position').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));},value);
+      assert.ok(!/NaN|Infinity/.test(await page.locator('#yVal').textContent()));
+      assert.ok(!/NaN|Infinity/.test(await page.locator('#dVal').textContent()));
+    }
+    if(mode==='ends'){
+      await page.getByRole('button',{name:'5',exact:true}).click();
+      assert.equal((await page.locator('#yVal').textContent()).replace('−','-'),'-2');
+      assert.equal(await page.locator('#dVal').textContent(),'0');
+    }
+    if(mode==='bounds'){
+      await page.getByRole('button',{name:'Правый конец',exact:true}).click();
+      assert.equal((await page.locator('#yVal').textContent()).replace('−','-'),'-10');
+      assert.ok((await page.locator('#trend').textContent()).includes('отрицательна'));
+    }
+    await page.locator('#reset').click();
+    assert.equal((await page.locator('#xVal').textContent()).replace('−','-'),mode==='product'?'0':mode==='ends'?'4':'-1,5708');
+    if(width===1440||width===390)await page.screenshot({path:path.join(artifactDir,'lab-29-'+mode+'-'+width+'.png'),fullPage:true});
+  }
+  // 3 December: lesson materials and the three source-grounded experiments.
+  await page.goto(origin+'03.12.26.html',{waitUntil:'networkidle'});
+  assert.equal(await page.locator('h1').textContent(),'Исследование функций и сложные тригонометрические уравнения');
+  assert.equal(await page.locator('#practice .task').count(),10);
+  assert.ok(await page.locator('math').count()>=40);
+  assert.ok(await page.locator('math').evaluateAll(nodes=>nodes.every(n=>n.namespaceURI==='http://www.w3.org/1998/Math/MathML')));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'3 Dec lesson overflow '+width);
+  await page.locator('#poster img').scrollIntoViewIfNeeded();
+  await page.locator('#poster img').evaluate(image=>image.decode());
+  await page.locator('.task summary').first().click();
+  assert.equal(await page.locator('.task details[open]').count(),1);
+  await page.locator('#clearChecks').click();
+  await page.locator('[data-skill="0"]').check();
+  assert.match(await page.locator('#progress').textContent(),/1 из 5/);
+  if(width===1440||width===390)await page.screenshot({path:path.join(artifactDir,'lesson-03dec-'+width+'.png'),fullPage:true});
+  await page.goto(origin+'03.12.26-lab.html#derivative',{waitUntil:'networkidle'});
+  assert.match(await page.locator('#dout').textContent(),/Точка максимума/);
+  await page.locator('#dx').focus();await page.keyboard.press('ArrowRight');
+  assert.match(await page.locator('#dout').textContent(),/убывает/);
+  await page.locator('#dreset').click();
+  assert.match(await page.locator('#dout').textContent(),/Точка максимума/);
+  await page.locator('#cmode').selectOption('log2');
+  assert.match(await page.locator('#cout').textContent(),/не определено/);
+  await page.locator('#cmode').selectOption('logthird');
+  assert.match(await page.locator('#cout').textContent(),/Наибольшее значение −1/);
+  await page.locator('#tfirst').click();
+  assert.match(await page.locator('#tout').textContent(),/Уравнение выполнено/);
+  await page.locator('#tsecond').click();
+  assert.match(await page.locator('#tout').textContent(),/Уравнение выполнено/);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'3 Dec lab overflow '+width);
+  if(width===1440||width===390)await page.screenshot({path:path.join(artifactDir,'lab-03dec-'+width+'.png'),fullPage:true});
+  // 6 December: source exercise parity, progress, exact roots and restriction selection.
+  await page.goto(origin+'06.12.26.html',{waitUntil:'networkidle'});
+  assert.equal(await page.locator('h1').textContent(),'Тригонометрические уравнения: однородные и комбинированные');
+  assert.equal(await page.locator('#practice .task').count(),10);
+  assert.equal(await page.locator('#practice .task details').count(),10);
+  assert.ok(await page.locator('math').count()>40);
+  assert.ok(await page.locator('math').evaluateAll(nodes=>nodes.every(n=>n.namespaceURI==='http://www.w3.org/1998/Math/MathML')));
+  for(const mode of ['light','dark']){
+    if(await page.locator('html').getAttribute('data-theme')!==mode)await page.locator('#theme').click();
+    assert.equal(await page.locator('html').getAttribute('data-theme'),mode);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'6 Dec lesson overflow '+width+' '+mode);
+  }
+  await page.locator('#reset').click();
+  await page.locator('[data-task="1"]').check();
+  assert.match(await page.locator('#progress').textContent(),/1 из 10/);
+  await page.locator('.task summary').first().click();
+  assert.equal(await page.locator('.task details[open]').count(),1);
+  await page.reload({waitUntil:'networkidle'});
+  assert.ok(await page.locator('[data-task="1"]').isChecked(),'6 Dec progress persisted');
+  await page.locator('#reset').click();
+  assert.match(await page.locator('#progress').textContent(),/0 из 10/);
+  if(width===1440||width===390)await page.screenshot({path:path.join(artifactDir,'lesson-06dec-'+width+'.png'),fullPage:true});
+  await page.goto(origin+'06.12.26-lab.html#homogeneous',{waitUntil:'networkidle'});
+  assert.equal(await page.evaluate(()=>location.hash),'#homogeneous');
+  await page.locator('[data-angle="90"]').click();
+  assert.match(await page.locator('#division').textContent(),/Деление невозможно/);
+  for(const root of ['0.5','5.5']){
+    await page.locator('[data-root="'+root+'"]').click();
+    assert.match(await page.locator('#match').textContent(),/^Точка удовлетворяет/);
+    await page.locator('#opposite').click();
+    assert.match(await page.locator('#match').textContent(),/^Точка удовлетворяет/);
+  }
+  await page.locator('#resetAngle').click();
+  assert.match(await page.locator('#angleOut').textContent(),/^0°/);
+  await page.locator('#angle').focus();await page.keyboard.press('ArrowRight');
+  assert.ok(Number(await page.locator('#angle').inputValue())>0);
+  await page.goto(origin+'06.12.26-lab.html#selection',{waitUntil:'networkidle'});
+  assert.equal(await page.evaluate(()=>location.hash),'#selection');
+  for(const [i,ok] of [[0,true],[1,true],[2,false],[3,true]]){
+    await page.locator('#candidate').selectOption(String(i));
+    await page.locator(ok?'#accept':'#reject').click();
+    assert.match(await page.locator('#selectionFeedback').textContent(),/^Верно/);
+  }
+  assert.match(await page.locator('#selectionProgress').textContent(),/4 из 4/);
+  await page.locator('#resetSelection').click();
+  assert.match(await page.locator('#selectionProgress').textContent(),/0 из 4/);
+  for(const mode of ['light','dark']){
+    if(await page.locator('html').getAttribute('data-theme')!==mode)await page.locator('#theme').click();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'6 Dec lab overflow '+width+' '+mode);
+  }
+  if(width===1440||width===390)await page.screenshot({path:path.join(artifactDir,'lab-06dec-'+width+'.png'),fullPage:true});
   assert.deepEqual(failures,[],'Matvey browser console/network failures '+width+': '+failures.join('; '));
   console.log('PASS',width+'x'+height,JSON.stringify({map:basic.map,tiles:archive.counts,heights:archive.heights,theme:width===390?'dark':'light'}));
   completed++;await page.close();

@@ -23,7 +23,18 @@ test('14.11.26 remains a registered lesson with consistent v2 metadata and mater
   assert.equal(meta.date,'2026-11-14');
   assert.equal(intent.lessonDate,meta.date);
   assert.equal(practice.lessonDate,meta.date);
-  assert.equal(meta.outcomes.length,5);
+  // Preserve every original outcome while allowing reviewed additive evidence.
+  const evidenceKey=o=>JSON.stringify([o.competencyId,o.evidenceAnchor,o.relation,o.masteryClaim]);
+  const historical=[["t19_remainders","remainders","practiced",null],["t19_parity","parity","practiced",null],["t19_divisibility","consecutive","practiced",null],["t19_invariants","consecutive","touched",null],["t19_integer_eq","equation","touched",null]];
+  const canonical=meta.outcomes.map(evidenceKey);
+  assert.equal(new Set(canonical).size,canonical.length,'duplicate canonical evidence');
+  for(const old of historical)assert.ok(canonical.includes(JSON.stringify(old)),'historical outcome lost: '+old[0]);
+  assert.deepEqual(intent.outcomes.map(evidenceKey).sort(),[...canonical].sort(),'intent and canonical evidence must agree');
+  for(const outcome of meta.outcomes)if(!historical.some(old=>JSON.stringify(old)===evidenceKey(outcome))) {
+    assert.equal(outcome.relation,'touched');assert.equal(outcome.masteryClaim,null);
+  }
+  assert.equal(practice.outcomes.length,canonical.length);
+  for(const outcome of meta.outcomes)assert.ok(practice.outcomes.some(o=>o.competencyId===outcome.competencyId&&o.evidenceAnchor===outcome.evidenceAnchor&&o.relation===outcome.relation&&o.practiceDisposition==='manual'));
   assert.equal(meta.outcomes.length,practice.outcomes.length);
   assert.equal(meta.outcomes.length,intent.outcomes.length);
   for(const outcome of meta.outcomes){

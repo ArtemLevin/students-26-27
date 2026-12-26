@@ -70,7 +70,10 @@ try{
  const page=await context.newPage();
  await page.goto(host+'/'+root+'index.html',{waitUntil:'networkidle',timeout:40000});
  await check(page,'dashboard');
- assert.match(await page.locator('#lesson-title').innerText(),/Статистические характеристики/);
+ const {LESSONS}=await import('../lesson-registry.js');
+ assert.ok(LESSONS.length>0,'registry must contain lessons');
+ assert.equal(await page.locator('#lesson-title').innerText(),LESSONS[0].title,'dashboard must show the current latest lesson');
+ assert.equal(LESSONS.filter(lesson=>lesson.date==='2026-10-31'&&lesson.href==='31.10.26.html').length,1,'October 31 lesson remains in the archive');
  for(const uri of ['31.10.26.html','31.10.26-lab.html','../pdf_docs/31.10.26.pdf','../tex_docs/31.10.26.tex']){
    const response=await page.request.get(new URL(uri,host+'/'+root+'index.html').toString());
    assert.equal(response.status(),200,'missing linked file '+uri);

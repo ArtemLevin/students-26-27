@@ -1,0 +1,190 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,geometry,microtype,booktabs,tabularx,enumitem,fancyhdr,setspace,xcolor,tikz,tkz-euclide}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\geometry{margin=22mm,headheight=15pt}
+\definecolor{accent}{HTML}{008080}\definecolor{darkaccent}{HTML}{004D4D}\definecolor{edge}{HTML}{839092}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setstretch{1.25}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=3pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=2pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Сечения и параллельность}\fancyhead[R]{\small Анна Трапезникова}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\topic}[1]{\section*{\color{darkaccent}#1}}
+\newcommand{\key}[1]{\textcolor{darkaccent}{\textbf{#1}}}
+\newcommand{\ck}{\(\square\)\enspace}
+\newcommand{\cuboid}{\tkzDefPoint(0,0){A}\tkzDefPoint(4.5,0){B}\tkzDefPoint(6.1,1.35){C}\tkzDefPoint(1.6,1.35){D}\tkzDefPoint(0,3.8){A1}\tkzDefPoint(4.5,3.8){B1}\tkzDefPoint(6.1,5.15){C1}\tkzDefPoint(1.6,5.15){D1}
+\tkzDrawSegments[color=edge,line width=.65pt](A,B B,C A,A1 B,B1 C,C1 A1,B1 B1,C1 C1,D1 D1,A1)
+\tkzDrawSegments[color=edge,dashed,line width=.65pt](A,D D,C D,D1)
+\tkzLabelPoints[below left,font=\small](A)\tkzLabelPoints[below,font=\small](B)\tkzLabelPoints[right,font=\small](C)\tkzLabelPoints[above left,font=\small](D)
+\tkzLabelPoint[left](A1){$A_1$}\tkzLabelPoint[above left](B1){$B_1$}\tkzLabelPoint[right](C1){$C_1$}\tkzLabelPoint[above](D1){$D_1$}}
+\begin{document}
+\begin{titlepage}\centering\vspace*{25mm}
+{\Large\color{darkaccent}МАТЕМАТИКА\par}\vspace{13mm}
+{\Huge Чек-лист\par}\vspace{10mm}
+{\LARGE\color{accent}Параллельность в пространстве\\[3pt] и сечения параллелепипеда\par}\vspace{14mm}
+{\large Стереометрия, 10 класс\\Углублённое изучение математики\par}\vfill
+{\large Анна Трапезникова\par}\vspace{8mm}
+3 декабря 2026 г.\par\vspace{14mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Анны Трапезниковой\par}\vspace{17mm}
+\begin{tikzpicture}\draw[accent,line width=.7pt](0,0)..controls(2,.8)and(3,-.8)..(5,0)..controls(7,.8)and(8,-.8)..(10,0);\end{tikzpicture}
+\end{titlepage}\setcounter{page}{1}
+\topic{1. Опорные факты стереометрии}
+Главная идея: найти плоскость, в которой пространственная задача сводится к знакомой задаче планиметрии. При построении сечения нужно найти линии пересечения секущей плоскости с гранями.
+\subsection*{Аксиомы и теоремы}
+\begin{itemize}
+\item Две пересекающиеся прямые определяют единственную плоскость.
+\item Если две точки прямой принадлежат плоскости, вся прямая принадлежит этой плоскости.
+\item Две различные плоскости, имеющие общую точку, пересекаются по прямой.
+\item Параллельные прямые лежат в одной плоскости и не пересекаются. Скрещивающиеся прямые не лежат в одной плоскости.
+\item Если две параллельные плоскости пересечены третьей, линии пересечения параллельны:
+\[\alpha\parallel\beta,\quad\alpha\cap\gamma=a,\quad\beta\cap\gamma=b\quad\Longrightarrow\quad a\parallel b.\]
+\end{itemize}
+\subsection*{Зачем нужна общая плоскость}
+Пусть $a\subset\alpha$, $b\subset\beta$, $\alpha\parallel\beta$. Прямые могут быть параллельными или скрещивающимися. Для доказательства параллельности установите, что существует плоскость $\gamma$, содержащая обе прямые. Тогда они лежат в одной плоскости и не имеют общих точек.
+\subsection*{Что записать в контрольной работе}
+\ck Укажите общую плоскость и обоснуйте её существование.\\
+\ck Назовите линии пересечения плоскостей.\\
+\ck Обоснуйте параллельность, равенство или подобие.\\
+\ck Только затем переходите к вычислениям.
+\subsection*{Важное ограничение}
+Из перпендикулярности двух плоскостей не следует перпендикулярность произвольных прямых, лежащих в этих плоскостях. Прямой угол необходимо обосновывать отдельно.
+\clearpage
+\topic{2. Две параллельные плоскости и подобие}
+Две различные прямые пересекаются в точке $D$ и пересекают $\alpha$ в $M_1,M_2$, а $\beta$ в $N_1,N_2$ соответственно. Здесь $\alpha\parallel\beta$, точка $D$ не принадлежит им.
+\begin{center}\begin{tikzpicture}[font=\small]
+\tkzDefPoint(0,0){O}\tkzDefPoint(-2.2,-2.5){M1}\tkzDefPoint(2.2,-2.5){M2}\tkzDefPoint(.88,1){N1}\tkzDefPoint(-.88,1){N2}
+\tkzDrawSegments[color=edge](M1,N1 M2,N2)\tkzDrawSegments[color=accent,line width=1pt](M1,M2 N1,N2)\tkzDrawPoints[color=accent,size=3](O,M1,M2,N1,N2)
+\tkzLabelPoint[below](M1){$M_1$}\tkzLabelPoint[below](M2){$M_2$}\tkzLabelPoint[above](N1){$N_1$}\tkzLabelPoint[above](N2){$N_2$}\tkzLabelPoint[right](O){$D$}
+\begin{scope}[xshift=7.5cm]
+\tkzDefPoint(0,0){O2}\tkzDefPoint(-.85,-1){P1}\tkzDefPoint(.85,-1){P2}\tkzDefPoint(-2.125,-2.5){R1}\tkzDefPoint(2.125,-2.5){R2}
+\tkzDrawSegments[color=edge](O2,R1 O2,R2)\tkzDrawSegments[color=accent,line width=1pt](P1,P2 R1,R2)\tkzDrawPoints[color=accent,size=3](O2,P1,P2,R1,R2)
+\tkzLabelPoint[above](O2){$D$}\tkzLabelPoint[left](P1){$N_1$}\tkzLabelPoint[right](P2){$N_2$}\tkzLabelPoint[below](R1){$M_1$}\tkzLabelPoint[below](R2){$M_2$}\end{scope}
+\end{tikzpicture}\\\small Слева: $D$ между плоскостями. Справа: $D$ вне промежутка.\\Оба рисунка показаны в плоскости $\gamma$ пересекающихся прямых.\end{center}
+\begin{enumerate}
+\item Прямые $M_1N_1$ и $M_2N_2$ пересекаются в $D$, поэтому определяют плоскость $\gamma$.
+\item $\alpha\cap\gamma=M_1M_2$, $\beta\cap\gamma=N_1N_2$. По теореме о пересечении параллельных плоскостей $M_1M_2\parallel N_1N_2$.
+\item $\triangle DM_1M_2\sim\triangle DN_1N_2$ по двум углам. Углы при $D$ вертикальные в первом случае и совпадающие во втором. Ещё одна пара углов равна по параллельности оснований (накрест лежащие или соответственные).
+\end{enumerate}
+\[\frac{M_1M_2}{N_1N_2}=\frac{DM_1}{DN_1}=\frac{DM_2}{DN_2}.\]
+Если $D$ между плоскостями, $M_1N_1=DM_1+DN_1$. Если $D$ вне промежутка, $M_1N_1=|DM_1-DN_1|$.
+\clearpage
+\topic{3. Вычисления по подобию}
+\key{Пример из занятия.} Точка $D$ между параллельными плоскостями. $M_1N_1=30$ см, $DN_1=5$ см, $M_1M_2$ на 8 см больше $N_1N_2$. Найдите $M_1M_2$.
+
+По подобию треугольников $DM_1M_2$ и $DN_1N_2$ (см. раздел 2):
+\[DM_1=30-5=25\text{ см},\qquad\frac{M_1M_2}{N_1N_2}=\frac{25}{5}=5.\]
+Пусть $M_1M_2=x$ см, тогда $N_1N_2=x-8$ см, где $x>8$.
+\[\frac{x}{x-8}=5\quad\Longrightarrow\quad x=5(x-8)\quad\Longrightarrow\quad x=10.\]
+\key{Проверка:} $N_1N_2=2$ см, $10-2=8$, $10:2=5$. Ответ: $10$ см.
+\subsection*{Учебный пример: точка вне промежутка}
+Пусть $O$ с одной стороны от обеих параллельных плоскостей. $OC_1=4$ см, $OD_1=6$ см, $D_1D_2$ на 5 см длиннее $C_1C_2$. Найдите $D_1D_2$.
+
+Треугольники $OC_1C_2$ и $OD_1D_2$ подобны по двум углам. Пусть $D_1D_2=x$, $C_1C_2=x-5$, $x>5$.
+\[\frac{x-5}{x}=\frac46\quad\Longrightarrow\quad6x-30=4x\quad\Longrightarrow\quad x=15.\]
+Ответ: $15$ см. Здесь $C_1D_1=6-4=2$ см; складывать расстояния до $O$ в такой конфигурации нельзя.
+\subsection*{Порядок действий}
+\begin{itemize}
+\item Установите положение точки пересечения прямых.
+\item Докажите подобие, записывая вершины в согласованном порядке.
+\item Выразите неизвестные длины через одну переменную.
+\item Составьте пропорцию; проверьте положительность длин и исходную разность.
+\end{itemize}
+\clearpage
+\topic{4. Сечение через диагональ основания}
+Сечение многогранника плоскостью --- фигура, общая для многогранника и секущей плоскости. В рассматриваемых задачах она является многоугольником. Если две точки секущей плоскости лежат на одной грани, соединяющий их отрезок лежит в сечении.
+
+\key{Пример из занятия.} В прямом параллелепипеде $ABCDA_1B_1C_1D_1$ основание --- ромб. $K$ --- середина $DD_1$. Постройте сечение через $A,C,K$ и найдите его периметр, если $AC=18$, $CK=20$.
+\begin{center}\begin{tikzpicture}[scale=.90,font=\small]\cuboid
+\tkzDefMidPoint(D,D1)\tkzGetPoint{K}\tkzFillPolygon[color=accent,opacity=.10](A,C,K)\tkzDrawSegments[color=accent,line width=1.15pt](A,C C,K K,A)\tkzDrawPoints[color=accent,size=3](A,C,K)\tkzLabelPoint[above left](K){$K$}
+\end{tikzpicture}\end{center}
+$AC$ лежит в основании, $AK$ --- в грани $ADD_1A_1$, $CK$ --- в грани $CDD_1C_1$. Получаем треугольник $ACK$: его контур замкнут и все стороны лежат в гранях.
+
+Так как параллелепипед прямой, $DD_1\perp(ABCD)$. Следовательно, $\angle ADK=\angle CDK=90^\circ$. В ромбе $AD=CD$, а $DK$ --- общая сторона. Поэтому $\triangle ADK=\triangle CDK$ по двум сторонам и углу между ними. Значит, $AK=CK=20$.
+\[P_{ACK}=AC+AK+CK=18+20+20=58.\]
+\key{Ответ:} $58$. Прямоугольность самого $\triangle ACK$ из условия не следует. Для наклонного параллелепипеда равенство $AK=CK$ без дополнительных данных не гарантировано.
+\clearpage
+\topic{5. Метод следов: пятиугольник}
+В параллелепипеде $ABCDA_1B_1C_1D_1$ точки $M,N,K$ --- середины рёбер $AB,BC,DD_1$. Построим сечение плоскостью $\sigma=(MNK)$.
+\begin{center}\begin{tikzpicture}[scale=.95,font=\small]\cuboid
+\tkzDefMidPoint(A,B)\tkzGetPoint{M}\tkzDefMidPoint(B,C)\tkzGetPoint{N}\tkzDefMidPoint(D,D1)\tkzGetPoint{K}
+\tkzInterLL(M,N)(A,D)\tkzGetPoint{X}\tkzInterLL(M,N)(C,D)\tkzGetPoint{Y}\tkzInterLL(X,K)(A,A1)\tkzGetPoint{L}\tkzInterLL(Y,K)(C,C1)\tkzGetPoint{Q}
+\tkzFillPolygon[color=accent,opacity=.10](M,N,Q,K,L)\tkzDrawSegments[color=edge,dashed](X,A C,Y X,M N,Y X,L Q,Y)\tkzDrawSegments[color=accent,line width=1.15pt](L,M M,N N,Q Q,K K,L)
+\tkzDrawPoints[color=accent,size=3](M,N,Q,K,L,X,Y)\tkzLabelPoint[below](M){$M$}\tkzLabelPoint[below right](N){$N$}\tkzLabelPoint[right](Q){$Q$}\tkzLabelPoint[above left](K){$K$}\tkzLabelPoint[left](L){$L$}\tkzLabelPoint[below left](X){$X$}\tkzLabelPoint[right](Y){$Y$}
+\end{tikzpicture}\end{center}
+\begin{enumerate}
+\item Соедините $M$ и $N$ в нижнем основании: $MN$ --- первый след.
+\item Продлите прямую $MN$ до пересечений $X=MN\cap AD$ и $Y=MN\cap CD$ (имеются в виду прямые, содержащие рёбра).
+\item В плоскости грани $ADD_1A_1$ проведите $XK$. Получите $L=XK\cap AA_1$.
+\item В плоскости грани $CDD_1C_1$ проведите $YK$. Получите $Q=YK\cap CC_1$.
+\item Замкните контур: соедините $M,N,Q,K,L$ последовательно.
+\end{enumerate}
+\key{Ответ:} пятиугольник $MNQKL$. Точки $X,Y$ вспомогательные: они лежат на продолжениях рёбер за пределами тела.
+
+Для проверки положения вершин: $XA=AD/2$, $XD=3AD/2$. По подобию $\triangle XAL$ и $\triangle XDK$ имеем $AL/DK=1/3$. Аналогично $CQ/DK=1/3$. Поэтому $AL=CQ=DD_1/6$.
+\clearpage
+\topic{6. Метод следов: шестиугольник}
+Теперь $M,N$ --- середины $AB,BC$, а $T$ --- середина $D_1C_1$. Построим сечение плоскостью $\sigma=(MNT)$.
+\begin{center}\begin{tikzpicture}[scale=.95,font=\small]\cuboid
+\tkzDefMidPoint(A,B)\tkzGetPoint{M}\tkzDefMidPoint(B,C)\tkzGetPoint{N}\tkzDefMidPoint(D1,C1)\tkzGetPoint{T}\tkzDefMidPoint(A1,D1)\tkzGetPoint{J}\tkzDefMidPoint(A,A1)\tkzGetPoint{L}\tkzDefMidPoint(C,C1)\tkzGetPoint{Q}
+\tkzFillPolygon[color=accent,opacity=.10](M,N,Q,T,J,L)\tkzDrawSegments[color=accent,line width=1.15pt](L,M M,N N,Q Q,T T,J J,L)\tkzDrawPoints[color=accent,size=3](M,N,Q,T,J,L)
+\tkzLabelPoint[below](M){$M$}\tkzLabelPoint[below right](N){$N$}\tkzLabelPoint[right](Q){$Q$}\tkzLabelPoint[above](T){$T$}\tkzLabelPoint[left](J){$J$}\tkzLabelPoint[left](L){$L$}
+\end{tikzpicture}\end{center}
+\begin{enumerate}
+\item Проведите $MN$ в нижнем основании. В верхнем основании через $T$ проведите прямую, параллельную $MN$. Она пересечёт $A_1D_1$ в середине $J$ (по теореме о средней линии треугольника).
+\item Основания параллельны, поэтому следы одной секущей плоскости на основаниях параллельны: $JT\parallel MN$.
+\item Как в разделе 5, найдите $Y=MN\cap CD$ и $X=MN\cap AD$. В боковых гранях проведите $YT$ и $XJ$.
+\item Найдите $Q=YT\cap CC_1$ и $L=XJ\cap AA_1$. Соедините точки в общих гранях.
+\end{enumerate}
+\key{Ответ:} шестиугольник $MNQTJL$. Точки $Q,L$ --- середины боковых рёбер: например, пусть $H$ --- середина $AD$. Тогда $HJ\parallel AA_1$, $HJ=AA_1$, $XA=AD/2$, $XH=AD$. По подобию $\triangle XAL$ и $\triangle XHJ$ имеем $AL/HJ=1/2$. Аналогично $CQ=CC_1/2$.
+\clearpage\thispagestyle{empty}
+\topic{Алгоритм: построение сечения}\vspace{8mm}
+\begin{center}\begin{tikzpicture}[node distance=10mm,every node/.style={font=\small,align=center},act/.style={draw=accent,rounded corners=2pt,text width=9.6cm,inner sep=8pt},term/.style={ellipse,draw=accent,text width=6.6cm,inner sep=5pt},arr/.style={-{Stealth[length=2.8mm]},draw=darkaccent,line width=.7pt}]
+\node[term](s){Три неколлинеарные точки\par секущей плоскости};
+\node[act,below=of s](a){Найдите две точки в одной плоскости грани.\par Проведите прямую через них.};
+\node[act,below=of a](b){Найдите следующий след: используйте известные точки и пересечения продолжений рёбер или параллельность следов на параллельных гранях.};
+\node[act,below=of b](c){Выделите часть следа внутри грани.\par Отметьте новые вершины на рёбрах.};
+\node[diamond,draw=accent,aspect=2.4,text width=4.4cm,inner sep=2pt,below=of c](d){Контур замкнут?};
+\node[act,below=of d](e){Проверьте принадлежность вершин секущей плоскости и каждой стороны соответствующей грани.};
+\node[term,below=of e](f){Запишите название сечения\par в порядке обхода вершин};
+\draw[arr](s)--(a);\draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--(d);\draw[arr](d)--node[right]{да}(e);\draw[arr](e)--(f);\draw[arr](d.east)--++(2.5,0)node[above left]{нет}|-(b.east);
+\end{tikzpicture}\end{center}
+\clearpage
+\topic{Тренировочный блок}
+В задачах на доказательство обоснуйте пространственные переходы. Для сечений постройте чертёж и запишите вершины в порядке обхода. Обозначения параллелепипеда стандартные: $AA_1,BB_1,CC_1,DD_1$ --- боковые рёбра.
+\begin{enumerate}[itemsep=5pt]
+\item $\alpha\parallel\beta$, $a\subset\alpha$, $b\subset\beta$. Какие два взаимных положения $a,b$ возможны? Какое условие гарантирует $a\parallel b$?
+\item Две прямые $M_1N_1$ и $M_2N_2$ пересекаются в $D$. Точки $M_1,M_2$ лежат в $\alpha$, $N_1,N_2$ --- в $\beta$, $\alpha\parallel\beta$. Точка $D$ не принадлежит этим плоскостям. Докажите $M_1M_2\parallel N_1N_2$.
+\item В конфигурации задания 2 $D$ между плоскостями. $DM_1=12$, $DN_1=4$, $N_1N_2=7$. Найдите $M_1M_2$.
+\item В той же конфигурации $D$ между плоскостями, $M_1N_1=24$, $DN_1=6$. Отрезок $M_1M_2$ на 10 длиннее $N_1N_2$. Найдите оба отрезка.
+\item Точка $D$ вне промежутка, $DM_1=15$, $DN_1=9$, $M_1M_2-N_1N_2=8$. Найдите оба основания подобных треугольников.
+\item В прямом параллелепипеде основание --- ромб. $K$ --- середина $DD_1$, $AC=14$, $CK=13$. Постройте сечение $ACK$ и найдите его периметр.
+\item В прямом параллелепипеде с основанием-ромбом $AD=12$, $DD_1=10$, $AC=16$. $K$ --- середина $DD_1$. Найдите периметр сечения $ACK$.
+\item Постройте сечение параллелепипеда через середины $AB,BC$ и точку $K\in DD_1$, для которой $DK=\tfrac34 DD_1$. Найдите доли боковых рёбер $AA_1,CC_1$, отсечённые от нижнего основания.
+\item Постройте сечение через точки $M\in AB$, $N\in BC$ и середину $T$ ребра $D_1C_1$, если $AM=\tfrac13 AB$, $BN=\tfrac23 BC$. Найдите положение остальных вершин сечения.
+\item В конфигурации задания 2 точка $D$ вне промежутка, $DM_1>DN_1$, $M_1N_1=12$, $M_1M_2=28$, $N_1N_2=16$. Найдите $DM_1$ и $DN_1$.
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}p{8mm}>{\raggedright\arraybackslash}X@{}}\toprule
+№ & Ответ \\\midrule
+1 & Параллельные или скрещивающиеся. Достаточное условие: обе прямые лежат в одной плоскости.\\
+2 & $\gamma=(M_1N_1,M_2N_2)$; $\alpha\cap\gamma=M_1M_2$, $\beta\cap\gamma=N_1N_2$; линии пересечения параллельны.\\
+3 & $21$.\\
+4 & $M_1M_2=15$, $N_1N_2=5$.\\
+5 & $M_1M_2=20$, $N_1N_2=12$.\\
+6 & Треугольник $ACK$; $P=40$.\\
+7 & $AK=CK=13$; $P=42$.\\
+8 & Пятиугольник $MNQKL$ (обозначения раздела 5); $AL/AA_1=CQ/CC_1=1/4$.\\
+9 & Шестиугольник $MNQTJL$ (обозначения раздела 6); $AL/AA_1=CQ/CC_1=2/5$, $J$ --- середина $A_1D_1$.\\
+10 & $DM_1=28$, $DN_1=16$.\\\bottomrule
+\end{tabularx}\vspace{8mm}
+\subsection*{Итоговая памятка перед контрольной}
+\ck Я различаю параллельные и скрещивающиеся прямые.\\
+\ck Я могу обосновать параллельность следов плоскости.\\
+\ck Я правильно записываю сходственные стороны подобных треугольников.\\
+\ck Я различаю положение точки между плоскостями и вне промежутка.\\
+\ck Я строю сечение по следам и отличаю вспомогательные точки от вершин.\\
+\ck Я проверяю все дополнительные условия и вычисления.
+\end{document}

@@ -15,7 +15,7 @@
   };
 
   const levelLabels = [
-    "0 / 4 · Ещё впереди",
+    "0 / 4 · Уровень пока не подтверждён",
     "1 / 4 · Нужна помощь",
     "2 / 4 · Пройдена с опорой",
     "3 / 4 · Почти уверенно",
@@ -63,14 +63,18 @@
     localStorage.setItem(KEYS.repeat, JSON.stringify([...repeatTopics]));
   }
 
+  function hasCoverage(id) {
+    return (byId.get(id)?.evidence || []).some(entry => ["touched", "practiced", "assessed"].includes(entry.relation));
+  }
+
   function stateFor(id) {
     if (repeatTopics.has(id)) return "repeat";
-    return Number(levels[id] || 0) > 0 ? "covered" : "future";
+    if (Number(levels[id] || 0) > 0) return "covered";
+    return hasCoverage(id) ? "touched" : "future";
   }
 
   function statusText(id) {
-    if (repeatTopics.has(id)) return "Пора повторить";
-    return Number(levels[id] || 0) > 0 ? "Пройдено" : "Ещё впереди";
+    return {repeat: "Пора повторить", covered: "Пройдено", touched: "Рассмотрено · уровень пока не оценён", future: "Ещё впереди"}[stateFor(id)];
   }
 
   function filterMatches(id) {
@@ -287,13 +291,13 @@
       row.classList.toggle("is-muted", !matchesFilter || !matchesSearch);
       row.classList.toggle("is-search-match", Boolean(searchQuery) && matchesSearch);
       const levelNode = row.querySelector("[data-level-for]");
-      if (levelNode) levelNode.textContent = repeatTopics.has(item.id) ? "повтор" : `${Number(levels[item.id] || 0)}/4`;
+      if (levelNode) levelNode.textContent = repeatTopics.has(item.id) ? "повтор" : stateFor(item.id) === "touched" ? "рассмотрено · 0/4" : `${Number(levels[item.id] || 0)}/4`;
     });
 
     data.groups.forEach(group => {
       const node = document.querySelector(`[data-group-count="${group.id}"]`);
       if (!node) return;
-      const touched = group.items.filter(item => Number(levels[item.id] || 0) > 0 || repeatTopics.has(item.id)).length;
+      const touched = group.items.filter(item => stateFor(item.id) !== "future").length;
       node.textContent = `${touched} / ${group.items.length}`;
     });
 
@@ -308,7 +312,7 @@
   function updateStats() {
     const covered = allItems.filter(item => Number(levels[item.id] || 0) > 0).length;
     const repeated = repeatTopics.size;
-    const touched = allItems.filter(item => Number(levels[item.id] || 0) > 0 || repeatTopics.has(item.id)).length;
+    const touched = allItems.filter(item => stateFor(item.id) !== "future").length;
     const coverage = Math.round(touched / allItems.length * 100);
 
     document.getElementById("coveredCount").textContent = covered;
@@ -335,7 +339,7 @@
     document.getElementById("dialogTitle").textContent = item.title;
     document.getElementById("dialogLevel").textContent = repeatTopics.has(id)
       ? `${levelLabels[level]} · Пора повторить`
-      : levelLabels[level];
+      : stateFor(id) === "touched" ? "0 / 4 · Рассмотрено, оценка не выставлена" : levelLabels[level];
     document.getElementById("dialogDescription").textContent = item.description;
     document.getElementById("dialogDiagnostic").textContent = item.diagnostic;
 
@@ -383,7 +387,7 @@
     let reason = "Сначала закрепить тему, отмеченную для повторения.";
 
     if (!item) {
-      item = allItems.find(candidate => Number(levels[candidate.id] || 0) === 0);
+      item = allItems.find(candidate => stateFor(candidate.id) === "future");
       reason = "Следующая ещё не затронутая тема по порядку каталога.";
     }
 

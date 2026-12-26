@@ -1,0 +1,36 @@
+name: Publication infrastructure retry
+
+on:
+  workflow_run:
+    workflows: ['Heatmap browser parity (23 cabinets)']
+    types: [completed]
+
+permissions:
+  actions: write
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: publication-retry-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # For workflow_run, github.sha is the trusted default-branch SHA.
+      # Never checkout the source pull request or consume its artifacts here.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Retry eligible failed Heatmap jobs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/ci/retry-controller.mjs

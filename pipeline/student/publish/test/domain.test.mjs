@@ -586,3 +586,14 @@ test('publication contribution equality ignores presentation fields but detects 
   right.ktpCoverage[0].coverage='partial';
   assert.equal(samePublicationContribution(left,right),false);
 });
+
+test('historical partial publication preserves the latest KTP summary',()=>{
+  const x=repoFixture();
+  const apply=(state,date,summary)=>applyKtpPublication({state,plan:x.plan,lessonDate:date,actualSummary:summary,matches:[{ktpId:'ktp-002',coverage:'partial'}]}).state;
+  const first=apply(x.state,'2026-10-07','Первая часть.');
+  const latest=apply(first,'2026-10-14','Повторение и продолжение.');
+  assert.deepEqual(apply(latest,'2026-10-07','Первая часть.'),latest);
+  const backfill=apply(latest,'2026-10-01','Ранний урок.');
+  assert.equal(backfill.records['ktp-002'].actualSummary,'Повторение и продолжение.');
+  assert.deepEqual(backfill.records['ktp-002'].lessonRefs,['2026-10-01','2026-10-07','2026-10-14']);
+});

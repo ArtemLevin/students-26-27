@@ -1,0 +1,377 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[left=22mm,right=22mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{microtype,xcolor,tikz,pgfplots,booktabs,tabularx,enumitem,fancyhdr,setspace,parskip}
+\usepackage{helvet}
+\DeclareFontFamily{T2A}{phv}{}
+\DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+\DeclareFontShape{T2A}{phv}{b}{n}{<->ssub*cmss/bx/n}{}
+\DeclareFontShape{T2A}{phv}{bx}{n}{<->ssub*cmss/bx/n}{}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\pgfplotsset{compat=1.18,lesson/.style={axis lines=middle,axis line style={-{Stealth}},xlabel=$x$,ylabel=$y$,grid=major,grid style={gray!17},tick label style={font=\footnotesize},label style={font=\small},samples=201,unit vector ratio=1 1,clip=false}}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{linealt}{HTML}{986B47}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small Графики функций и параметры}\fancyhead[R]{\small Ярослав Верещагин}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\onehalfspacing
+\newcommand{\heading}[1]{\par\medskip{\Large\bfseries\color{darkaccent}#1}\par\smallskip}
+\newcommand{\subheading}[1]{\par\smallskip{\bfseries\color{accent}#1}\par}
+\newcommand{\hole}[2]{\addplot[only marks,mark=o,mark size=3pt,mark options={solid,fill=white,draw=accent,line width=1.3pt}] coordinates {(#1,#2)};}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{29mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{17mm}
+{\LARGE Чек-лист\par}
+\vspace{9mm}
+{\LARGE\color{accent} Графики функций\\[2mm] и задачи с параметром\par}
+\vspace{13mm}
+{\large Подготовка к ОГЭ по математике\par}
+\vfill
+{\large Ярослав Верещагин\par}
+\vspace{8mm}
+14 декабря 2026 г.\par
+\vspace{17mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Ярослава Верещагина\par}
+\vspace{17mm}
+\begin{tikzpicture}
+\draw[accent,line width=.8pt] (0,0) .. controls (2,1) and (4,-.8) .. (6,0) .. controls (8,.8) and (10,-.8) .. (12,0);
+\end{tikzpicture}
+\vspace{5mm}
+\end{titlepage}
+\setcounter{page}{1}
+\heading{1. Линейная функция}
+График функции $y=kx+b$ --- прямая. Коэффициент $k$ задаёт её наклон, а свободный член $b$ --- ординату точки пересечения с осью $Oy$. При $b>0$ эта точка выше начала координат, при $b<0$ --- ниже.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Условие & Свойство графика\\\midrule
+$k>0$ & Функция возрастает.\\
+$k<0$ & Функция убывает.\\
+$k=0$ & Горизонтальная прямая $y=b$.\\
+$b=0$ & Прямая проходит через начало координат.\\\bottomrule
+\end{tabularx}
+\end{center}
+\subheading{Построение по двум точкам}
+Для $y=2x+1$ возьмём $x=0$ и $x=1$. Получаем $(0;1)$ и $(1;3)$. Отметьте эти точки и проведите через них прямую. Если $k\ne0$, пересечение с $Ox$ имеет координаты $(-b/k;0)$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[lesson,width=8cm,height=7cm,xmin=-2.5,xmax=2.5,ymin=-3.5,ymax=5.5,xtick={-2,-1,1,2},ytick={-3,-2,-1,1,2,3,4,5}]
+\addplot[accent,very thick,domain=-2.2:2.1]{2*x+1};
+\addplot[only marks,accent,mark=*] coordinates {(0,1)(1,3)};
+\node[anchor=east,font=\small] at (axis cs:0,1) {$(0;1)$};
+\node[anchor=west,font=\small] at (axis cs:1,3) {$(1;3)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\subheading{Два семейства прямых}
+$y=m$ --- горизонтальная прямая, которая при изменении $m$ перемещается вверх или вниз. При $m=0$ она совпадает с осью $Ox$.
+
+$y=kx$ --- прямая через начало координат; при изменении $k$ меняется её наклон. При $k=0$ это также ось $Ox$.
+\clearpage
+\heading{2. Квадратичная функция}
+График функции $y=ax^2+bx+c$, $a\ne0$, --- парабола. При $a>0$ её ветви направлены вверх, при $a<0$ --- вниз.
+\[
+ x_\text{в}=-\frac{b}{2a},\qquad y_\text{в}=f(x_\text{в}).
+\]
+Ось симметрии: $x=x_\text{в}$. Пересечение с $Oy$: $(0;c)$. Для пересечения с $Ox$ решите $ax^2+bx+c=0$. При $D>0$ получим две точки, при $D=0$ --- одну, при $D<0$ --- ни одной.
+\subheading{Пример. Постройте $y=x^2-x-6$}
+\[
+ x_\text{в}=\frac12,\quad y_\text{в}=\frac14-\frac12-6=-6{,}25.
+\]
+$(x-3)(x+2)=0$, поэтому нули функции: $-2$ и $3$. Пересечение с $Oy$: $(0;-6)$. Дополнительные точки удобно выбирать симметрично относительно $x=0{,}5$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+$x$ & $-2$ & $-1$ & $0$ & $0{,}5$ & $1$ & $2$ & $3$\\\midrule
+$y$ & $0$ & $-4$ & $-6$ & $-6{,}25$ & $-6$ & $-4$ & $0$\\\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{tikzpicture}
+\begin{axis}[lesson,width=11cm,height=9cm,xmin=-3.5,xmax=4.5,ymin=-7.2,ymax=4.3,xtick={-3,-2,-1,1,2,3,4},ytick={-6,-4,-2,2,4}]
+\addplot[gray,dashed,domain=-7:4] ({.5},{x});
+\addplot[accent,very thick,domain=-2.7:3.7]{x^2-x-6};
+\addplot[only marks,accent,mark=*] coordinates {(-2,0)(3,0)(0,-6)(.5,-6.25)(1,-6)};
+\node[font=\small,anchor=north west] at (axis cs:.65,-6.3) {$V(0{,}5;-6{,}25)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\clearpage
+\heading{3. График с выколотой точкой}
+Если функция задана дробью, сначала найдите ОДЗ исходной формулы. Сокращение общего множителя не возвращает запрещённые значения $x$.
+\subheading{Пример. Построение после сокращения}
+\[
+ f(x)=\frac{(x+4)(x^2+3x+2)}{x+1},\qquad x\ne-1.
+\]
+Разложим квадратный трёхчлен на множители. Если $x_1,x_2$ --- его корни, то $ax^2+bx+c=a(x-x_1)(x-x_2)$. Здесь получаем:
+\[
+ x^2+3x+2=(x+1)(x+2).
+\]
+Тогда на исходной области определения
+\[
+ f(x)=(x+4)(x+2)=x^2+6x+8=(x+3)^2-1.
+\]
+Обозначим упрощённую функцию $g(x)=(x+3)^2-1$. Её вершина $(-3;-1)$, нули $-4$ и $-2$, пересечение с $Oy$ --- $(0;8)$.
+
+При запрещённом $x=-1$ имеем $g(-1)=3$. Значит, из параболы нужно исключить точку $H(-1;3)$. Отметьте её пустым кружком, не проводя линию внутри кружка.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[lesson,width=11cm,height=10cm,xmin=-6.7,xmax=1,ymin=-2,ymax=9,xtick={-6,-5,-4,-3,-2,-1,1},ytick={-1,1,3,5,7,9}]
+\addplot[accent,very thick,domain=-6.1:.1]{(x+3)^2-1};
+\addplot[only marks,accent,mark=*] coordinates {(-3,-1)(-4,0)(-2,0)(0,8)};
+\hole{-1}{3}
+\node[anchor=west,font=\small] at (axis cs:-.85,3) {$H(-1;3)$};
+\node[anchor=north,font=\small] at (axis cs:-3,-1.05) {$V(-3;-1)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{Важно:} $g(-1)$ существует, но $f(-1)$ не существует. Если знаменатель запрещает два разных значения $x$, найдите и исключите обе соответствующие точки.
+\clearpage
+\heading{4. Параметр $m$: горизонтальная прямая}
+Чтобы графики $y=f(x)$ и $y=m$ имели ровно одну общую точку, уравнение $f(x)=m$ должно иметь ровно один допустимый корень.
+
+Для полной параболы особый уровень --- ордината вершины. На этом уровне прямая касается параболы. На других уровнях возможны два пересечения или ни одного. Выколотые точки меняют этот подсчёт.
+\subheading{Пример. Продолжение предыдущей задачи}
+\[
+ (x+3)^2-1=m,\qquad x\ne-1.
+\]
+При $m=-1$ получаем единственный допустимый корень $x=-3$. При $m=3$ получаем $x=-5$ и $x=-1$, но второй исключён из ОДЗ. Значит, остаётся одна общая точка $(-5;3)$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[lesson,width=12cm,height=9cm,xmin=-6.8,xmax=.6,ymin=-2,ymax=7.6,xtick={-6,-5,-4,-3,-2,-1},ytick={-1,1,3,5,7}]
+\addplot[linealt,thick,domain=-6.7:.5]{-1};
+\addplot[linealt,thick,domain=-6.7:.5]{3};
+\addplot[accent,very thick,domain=-5.85:-.15]{(x+3)^2-1};
+\addplot[only marks,accent,mark=*] coordinates {(-5,3)(-3,-1)};
+\hole{-1}{3}
+\node[anchor=south west,font=\small,text=linealt] at (axis cs:-6.65,3) {$m=3$};
+\node[anchor=south west,font=\small,text=linealt] at (axis cs:-6.65,-1) {$m=-1$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{Ответ:} $m\in\{-1;3\}$.
+
+\subheading{Если выколотых точек несколько}
+Проверьте уровень вершины и ординату каждой выколотой точки. Если обе симметричные точки параболы выколоты, соответствующая горизонтальная прямая не имеет общих точек с графиком. Если выколота вершина, её уровень тоже не подходит.
+\clearpage
+\heading{5. Параметр $k$: прямая через начало координат}
+Условие общей точки графиков $y=f(x)$ и $y=kx$ --- равенство их значений при одном и том же допустимом $x$.
+\subheading{Пример. Найдите все $k$ для одного пересечения}
+\[
+ f(x)=\frac{(x-2)(x^2+1)}{2-x}=-x^2-1,\qquad x\ne2.
+\]
+При сокращении учитываем $2-x=-(x-2)$. Выколота точка $(2;-5)$. Приравниваем функции:
+\[
+ -x^2-1=kx\quad\Longleftrightarrow\quad x^2+kx+1=0.
+\]
+\textbf{Касание.} $D=k^2-4=0$, значит, $k=\pm2$. При $k=2$ корень $x=-1$, при $k=-2$ корень $x=1$. Оба допустимы.
+
+\textbf{Прямая через выколотую точку.} $-5=2k$, откуда $k=-2{,}5$. При этом $(x-2)(x-\tfrac12)=0$, остаётся допустимый корень $x=\tfrac12$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[lesson,width=12cm,height=9cm,xmin=-2.8,xmax=3,ymin=-7,ymax=2.5,xtick={-2,-1,1,2},ytick={-6,-5,-4,-3,-2,-1,1,2},legend style={font=\footnotesize,draw=none,at={(0.5,-.1)},anchor=north,legend columns=2}]
+\addplot[accent,very thick,domain=-2.4:2.4]{-x^2-1};\addlegendentry{$f(x)$}
+\addplot[linealt,thick,domain=-2.7:1.1]{2*x};\addlegendentry{$k=2$}
+\addplot[linealt,densely dashed,thick,domain=-1.1:2.9]{-2*x};\addlegendentry{$k=-2$}
+\addplot[gray,dashdotted,thick,domain=-.85:2.7]{-2.5*x};\addlegendentry{$k=-2{,}5$}
+\addplot[only marks,accent,mark=*,forget plot] coordinates {(-1,-2)(1,-2)(.5,-1.25)};
+\addplot[only marks,mark=o,mark size=3pt,mark options={solid,fill=white,draw=accent,line width=1.3pt},forget plot] coordinates {(2,-5)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{Ответ:} $k\in\{-2{,}5;-2;2\}$.
+\clearpage
+\heading{6. Как не потерять случаи}
+Для задачи с параметром и графиком $y=g(x)$, где $g(x)=ax^2+bx+c$ на исходной ОДЗ, используйте два этапа: найдите кандидатов и проверьте число допустимых корней.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+ & $y=m$ & $y=kx$\\\midrule
+Уравнение & $g(x)-m=0$ & $g(x)-kx=0$\\
+Касание & $m=y_\text{в}$ & $(b-k)^2-4ac=0$\\
+Выколотая точка $(u;v)$ & $m=v$ & $k=v/u$, если $u\ne0$\\\bottomrule
+\end{tabularx}
+\end{center}
+Вне перечисленных случаев полная парабола имеет либо две различные общие точки, либо ни одной, а исключённые точки не меняют этот результат. Для каждого кандидата решите уравнение пересечения и удалите запрещённые корни. В частности, двойной корень считается одной точкой, но если он запрещён, пересечений нет.
+
+\textbf{Особый случай:} если выколота точка с абсциссой $u=0$, делить на $u$ нельзя. При $v\ne0$ через неё не проходит ни одна прямая $y=kx$, а при $v=0$ через неё проходят все такие прямые. В последнем случае $c=0$ и уравнение $x(ax+b-k)=0$ после исключения $x=0$ оставляет корень $x=(k-b)/a$. Подходят все $k$, при которых этот корень принадлежит исходной ОДЗ.
+\subheading{Контроль оформления}
+\begin{itemize}[leftmargin=*,nosep]
+\item Запишите ОДЗ до любых сокращений.
+\item Найдите вершину, пересечения с осями и при необходимости симметричные точки; покажите вычисления и таблицу для построения.
+\item Подпишите координаты выколотых точек; не закрашивайте их.
+\item Продлите ветви параболы за край построенного участка: таблица задаёт опорные точки, а не границы графика.
+\item Постройте все подходящие прямые и запишите значения параметра в порядке возрастания.
+\end{itemize}
+\clearpage
+\heading{Алгоритм: ровно одна общая точка}
+\vspace{8mm}
+\begin{center}
+\begin{tikzpicture}[node distance=8mm,base/.style={draw=accent,align=center,font=\small,text width=10.4cm,minimum height=12mm,inner sep=6pt},action/.style={base,rounded corners=3pt},terminal/.style={base,ellipse,text width=5.4cm},decision/.style={base,diamond,aspect=3,text width=4cm,inner sep=1pt},arr/.style={-{Stealth[length=2.6mm]},thick,draw=darkaccent}]
+\node[terminal] (start) {Исходная функция и семейство прямых};
+\node[action,below=of start] (domain) {Выпишите ОДЗ. Упростите формулу, сохранив ограничения.};
+\node[action,below=of domain] (graph) {Постройте параболу и обозначьте выколотые точки.};
+\node[action,below=of graph] (eq) {Приравняйте формулы графиков. Найдите кандидатов из касания и прохождения через выколотые точки. Учтите особый случай $u=0$ для $y=kx$.};
+\node[action,below=of eq] (check) {Для каждого кандидата решите уравнение и исключите корни вне ОДЗ.};
+\node[decision,below=9mm of check] (d) {Остался ровно один различный корень?};
+\node[action,text width=4.1cm,below left=12mm and -8mm of d] (yes) {Включите значение параметра в ответ.};
+\node[action,text width=4.1cm,below right=12mm and -8mm of d] (no) {Исключите значение параметра.};
+\node[terminal,below=43mm of d] (end) {После проверки всех случаев: постройте прямые и запишите ответ.};
+\draw[arr] (start)--(domain);\draw[arr] (domain)--(graph);\draw[arr] (graph)--(eq);\draw[arr] (eq)--(check);\draw[arr] (check)--(d);
+\draw[arr] (d.west)-| node[pos=.25,above,font=\small]{да} (yes.north);\draw[arr] (d.east)-| node[pos=.25,above,font=\small]{нет} (no.north);
+\draw[arr] (yes.south)|-(end.west);\draw[arr] (no.south)|-(end.east);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\heading{Тренировочный блок}
+Выполняйте построения в тетради. Для дробных функций сначала выпишите ОДЗ; в задачах с параметром покажите вычисления и изобразите все подходящие прямые.
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+\item Постройте график функции $y=-2x+4$. Найдите координаты точек пересечения с обеими осями координат.
+\item Постройте в одной системе координат прямые $y=-2$ и $y=3x$. Найдите координаты их общей точки.
+\item Постройте график функции $y=x^2-4x+3$. Найдите вершину и точки пересечения с осями координат.
+\item Постройте график функции $y=-x^2+2x-3$. Найдите вершину и укажите, пересекает ли график ось $Ox$.
+\item Постройте график функции $y=\dfrac{(x-3)(x^2-1)}{x-1}$. Укажите ОДЗ и координаты выколотой точки.
+\item Постройте график функции $y=\dfrac{(x-1)(x+2)(x^2-4x+3)}{(x-1)(x+2)}$. Укажите координаты всех выколотых точек.
+\item Постройте график функции $y=\dfrac{(x-3)(x^2+2x-3)}{x-3}$. Определите, при каких значениях $m$ прямая $y=m$ имеет с графиком ровно одну общую точку.
+\item Постройте график функции $y=\dfrac{(x+1)(x-3)(x^2-2x-3)}{(x+1)(x-3)}$. Определите, при каких значениях $m$ прямая $y=m$ имеет с графиком ровно одну общую точку.
+\item Постройте график функции $y=\dfrac{(x-1)(x^2+4)}{x-1}$. Определите, при каких значениях $k$ прямая $y=kx$ имеет с графиком ровно одну общую точку.
+\item Постройте график функции $y=\dfrac{(x-2)(x+1)(x^2+4)}{(2-x)(x+1)}$. Определите, при каких значениях $k$ прямая $y=kx$ имеет с графиком ровно одну общую точку.
+\end{enumerate}
+\clearpage
+\heading{Ответы}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}rX@{}}
+\toprule
+№ & Ответ и контрольные данные для построения\\\midrule
+1 & $(2;0)$, $(0;4)$; прямая убывает.\\
+2 & $(-\tfrac23;-2)$.\\
+3 & $V(2;-1)$; $(1;0)$, $(3;0)$, $(0;3)$.\\
+4 & $V(1;-2)$; с $Ox$ не пересекается; $(0;-3)$.\\
+5 & $y=x^2-2x-3$, $x\ne1$; выколота вершина $(1;-4)$.\\
+6 & $y=x^2-4x+3$, $x\ne1,-2$; выколоты $(1;0)$ и $(-2;15)$.\\
+7 & $y=(x+1)^2-4$, $x\ne3$; $m=-4;12$.\\
+8 & $y=(x-1)^2-4$, $x\ne-1,3$; $m=-4$.\\
+9 & $y=x^2+4$, $x\ne1$; $k=-4;4;5$.\\
+10 & $y=-x^2-4$, $x\ne2,-1$; $k=4;5$.\\\bottomrule
+\end{tabularx}
+\vspace{8mm}
+\subheading{Самопроверка}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Сигнал в условии & Что проверить\\\midrule
+Дробная функция & ОДЗ исходной формулы до сокращения.\\
+Парабола & Вершина, ось симметрии, нули, таблица точек.\\
+$y=m$ & Уровень вершины и уровни выколотых точек.\\
+$y=kx$ & Касание, прямые через выколотые точки.\\
+Ровно одна точка & Число различных допустимых корней.\\\bottomrule
+\end{tabularx}
+\end{document}
+% HAOS-BEGIN
+% {
+%   "format": "haos-material-1",
+%   "type": "checklist",
+%   "assignmentId": "jaroslav_vereschagin/2026-12-14",
+%   "input": {
+%     "teacherKey": null,
+%     "timezone": null,
+%     "hasFigures": false,
+%     "plan": {
+%       "version": 1,
+%       "studentKey": null,
+%       "checklistId": null,
+%       "subject": "math",
+%       "mode": "A",
+%       "days": [
+%         {
+%           "exercises": 10,
+%           "formulas": 0,
+%           "parts": []
+%         }
+%       ]
+%     },
+%     "blocks": [
+%       {
+%         "tasks": [
+%           {
+%             "stream": "exercise",
+%             "number": 1,
+%             "part": 0,
+%             "statement": "Постройте график функции $y=-2x+4$. Найдите координаты точек пересечения с обеими осями координат.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 2,
+%             "part": 0,
+%             "statement": "Постройте в одной системе координат прямые $y=-2$ и $y=3x$. Найдите координаты их общей точки.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 3,
+%             "part": 0,
+%             "statement": "Постройте график функции $y=x^2-4x+3$. Найдите вершину и точки пересечения с осями координат.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 4,
+%             "part": 0,
+%             "statement": "Постройте график функции $y=-x^2+2x-3$. Найдите вершину и укажите, пересекает ли график ось $Ox$.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 5,
+%             "part": 0,
+%             "statement": "Постройте график функции $y=\\dfrac{(x-3)(x^2-1)}{x-1}$. Укажите ОДЗ и координаты выколотой точки.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 6,
+%             "part": 0,
+%             "statement": "Постройте график функции $y=\\dfrac{(x-1)(x+2)(x^2-4x+3)}{(x-1)(x+2)}$. Укажите координаты всех выколотых точек.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 7,
+%             "part": 0,
+%             "statement": "Постройте график функции $y=\\dfrac{(x-3)(x^2+2x-3)}{x-3}$. Определите, при каких значениях $m$ прямая $y=m$ имеет с графиком ровно одну общую точку.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 8,
+%             "part": 0,
+%             "statement": "Постройте график функции $y=\\dfrac{(x+1)(x-3)(x^2-2x-3)}{(x+1)(x-3)}$. Определите, при каких значениях $m$ прямая $y=m$ имеет с графиком ровно одну общую точку.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 9,
+%             "part": 0,
+%             "statement": "Постройте график функции $y=\\dfrac{(x-1)(x^2+4)}{x-1}$. Определите, при каких значениях $k$ прямая $y=kx$ имеет с графиком ровно одну общую точку.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 10,
+%             "part": 0,
+%             "statement": "Постройте график функции $y=\\dfrac{(x-2)(x+1)(x^2+4)}{(2-x)(x+1)}$. Определите, при каких значениях $k$ прямая $y=kx$ имеет с графиком ровно одну общую точку.",
+%             "obligation": "required"
+%           }
+%         ]
+%       }
+%     ]
+%   }
+% }
+% HAOS-END

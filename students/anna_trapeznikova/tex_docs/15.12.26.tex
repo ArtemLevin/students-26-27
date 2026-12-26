@@ -1,0 +1,243 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{helvet}
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Noto Sans}
+  \setsansfont{Noto Sans}
+\fi
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,geometry,booktabs,tabularx,enumitem,fancyhdr,setspace,xcolor,tikz,pgfplots,titlesec}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\pgfplotsset{compat=1.18, every axis/.append style={axis lines=middle, axis line style={-Stealth,gray}, xlabel=$x$,ylabel=$y$,tick label style={font=\small},grid=major,grid style={gray!15},samples=200,unbounded coords=jump,restrict y to domain=-15:15}}
+\geometry{left=20mm,right=20mm,top=23mm,bottom=22mm,headheight=16pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\onehalfspacing
+\titleformat{\section}{\Large\bfseries\color{darkaccent}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{darkaccent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Показательная функция}
+\fancyhead[R]{\small Анна Трапезникова}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\ex}[1]{\par\medskip\textbf{\color{darkaccent}#1}\par}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{22mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{14mm}
+{\Huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Показательная функция\par Графики, сравнение степеней\par и неравенства\par}
+\vspace{14mm}
+{\large Подготовка к профильному ЕГЭ по математике\par}
+\vfill
+{\Large Анна Трапезникова\par}
+\vspace{8mm}
+{15 декабря 2026 г.\par}
+\vfill
+{\small Лёвин Артём Александрович\par эксклюзивно для Анны Трапезниковой\par}
+\vspace{16mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\end{tikzpicture}
+\vspace{3mm}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Показательная функция и её график}
+Показательной называется функция $y=a^x$, где $a>0$, $a\ne1$. Переменная $x$ может принимать любое действительное значение.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Свойство & $a>1$ & $0<a<1$\\ \midrule
+Монотонность & Возрастает & Убывает\\
+Область определения & $\mathbb R$ & $\mathbb R$\\
+Множество значений & $(0;+\infty)$ & $(0;+\infty)$\\
+Пересечение с $Oy$ & $(0;1)$ & $(0;1)$\\
+Асимптота & $y=0$ слева & $y=0$ справа\\ \bottomrule
+\end{tabularx}
+\end{center}
+График всегда лежит выше оси $Ox$. Он приближается к ней на одном из концов, но ни при каком конечном $x$ её не достигает. При $a=1$ получается постоянная функция $y=1$.
+\ex{Пример. Построение по опорным точкам}
+Для эскиза $y=3^x$ и $y=\left(\frac13\right)^x$ удобно взять $x=-1,0,1$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+$x$ & $-1$ & $0$ & $1$\\\midrule
+$3^x$ & $1/3$ & $1$ & $3$\\
+$(1/3)^x$ & $3$ & $1$ & $1/3$\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=7cm,xmin=-2.5,xmax=2.5,ymin=-.45,ymax=5.1,xtick={-2,-1,1,2},ytick={1,2,3,4,5},legend style={at={(.5,1.02)},anchor=south,legend columns=2,draw=none,font=\small}]
+\addplot[accent,very thick,domain=-2.5:2.5] {3^x};\addlegendentry{$y=3^x$}
+\addplot[darkaccent,very thick,dashed,domain=-2.5:2.5] {3^(-x)};\addlegendentry{$y=(1/3)^x$}
+\addplot[only marks,mark=*,accent,forget plot] coordinates {(-1,.333333)(0,1)(1,3)};
+\addplot[only marks,mark=*,darkaccent,forget plot] coordinates {(-1,3)(0,1)(1,.333333)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Отметьте точки, затем проведите плавную кривую с нужной монотонностью и асимптотой. Графики $a^x$ и $a^{-x}=(1/a)^x$ симметричны относительно $Oy$.
+\clearpage
+\section{Сравнение степени с единицей}
+Единицу удобно представить как $a^0=1$. Далее сравнивают показатель с нулём и учитывают монотонность функции $y=a^x$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Основание & $t<0$ & $t=0$ & $t>0$\\\midrule
+$a>1$ & $a^t<1$ & $a^t=1$ & $a^t>1$\\
+$0<a<1$ & $a^t>1$ & $a^t=1$ & $a^t<1$\\\bottomrule
+\end{tabular}
+\end{center}
+\ex{Пример 1. Основание меньше единицы}
+Сравним $(0{,}1)^{\sqrt2}$ с единицей. Функция $y=(0{,}1)^x$ убывает, поскольку $0<0{,}1<1$. Так как $\sqrt2>0$, имеем
+\[(0{,}1)^{\sqrt2}<(0{,}1)^0=1.\]
+\ex{Пример 2. Основание больше единицы}
+Функция $y=(1{,}1)^x$ возрастает. Поэтому из $\sqrt2>0$ следует
+\[(1{,}1)^{\sqrt2}>(1{,}1)^0=1.\]
+\ex{Пример 3. Отрицательный показатель}
+Поскольку $\pi>1$, функция $y=\pi^x$ возрастает. Из $-2{,}7<0$ следует $\pi^{-2{,}7}<\pi^0=1$. Можно также перейти к основанию $1/\pi$ и положительному показателю:
+\[\pi^{-2{,}7}=\left(\frac1\pi\right)^{2{,}7}<1.\]
+\ex{Пример 4. Корень и дробный показатель}
+Сравним с единицей $\left(\frac{\sqrt5}{5}\right)^{-1{,}2}$. При положительном основании применяем свойства степеней:
+\[\left(\frac{\sqrt5}{5}\right)^{-1{,}2}
+=\left(5^{\frac12-1}\right)^{-1{,}2}=5^{0{,}6}>5^0=1.\]
+\textbf{Как оформлять обоснование.} Назовите основание и характер монотонности, сравните показатели, запишите итоговое неравенство. При необходимости предварительно преобразуйте выражение.
+\clearpage
+\section{Переносы графика}
+Пусть $f(x)=a^x$. При переносе графика меняются координаты каждой его точки по одному и тому же правилу.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+Функция & Перенос ($c>0$) & Асимптота\\\midrule
+$f(x)+c$ & вверх на $c$ & $y=c$\\
+$f(x)-c$ & вниз на $c$ & $y=-c$\\
+$f(x-c)$ & вправо на $c$ & $y=0$\\
+$f(x+c)$ & влево на $c$ & $y=0$\\\bottomrule
+\end{tabularx}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7.7cm,height=6.5cm,xmin=-2.5,xmax=2.2,ymin=-2.8,ymax=5,xtick={-2,-1,1,2},ytick={-2,-1,1,2,3,4},title={Вертикальный перенос},title style={font=\small},legend style={at={(.5,-.17)},anchor=north,draw=none,font=\small}]
+\addplot[gray,dashed,domain=-2.5:2.2] {3^x};\addlegendentry{$3^x$}
+\addplot[accent,very thick,domain=-2.5:2.2] {3^x-2};\addlegendentry{$3^x-2$}
+\addplot[accent,dotted,domain=-2.5:2.2,forget plot] {-2};
+\addplot[only marks,mark=*,accent,forget plot] coordinates {(0,-1)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=7.7cm,height=6.5cm,xmin=-2.5,xmax=4.2,ymin=-.4,ymax=5,xtick={-2,-1,1,2,3,4},ytick={1,2,3,4},title={Горизонтальный перенос},title style={font=\small},legend style={at={(.5,-.17)},anchor=north,draw=none,font=\small}]
+\addplot[gray,dashed,domain=-2.5:4.2] {3^x};\addlegendentry{$3^x$}
+\addplot[accent,very thick,domain=-2.5:4.2] {3^(x-2)};\addlegendentry{$3^{x-2}$}
+\addplot[only marks,mark=*,accent,forget plot] coordinates {(2,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\vspace{6mm}
+\ex{Пример. $y=(1/2)^x+3$}
+Базовая функция убывает. При переносе вверх на 3 точки $(-1;2)$, $(0;1)$, $(1;1/2)$ переходят в $(-1;5)$, $(0;4)$, $(1;7/2)$. Новая асимптота: $y=3$; множество значений: $(3;+\infty)$.
+\textbf{Общее правило.} Для $y=a^{x-h}+k$ точка $(u;a^u)$ переходит в $(u+h;a^u+k)$. Асимптота $y=k$, множество значений $(k;+\infty)$; монотонность сохраняется.
+\clearpage
+\section{Графическое решение неравенств}
+Неравенство $f(x)>g(x)$ означает, что график $f$ расположен выше графика $g$ при одном и том же значении $x$. Для знака $<$ выбирают область, где график $f$ ниже графика $g$.
+\ex{Пример. Решите графически $\left(\frac13\right)^x>1$}
+Построим убывающую функцию $y_1=\left(\frac13\right)^x$ и горизонтальную прямую $y_2=1$. Точка пересечения имеет координаты $(0;1)$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=13cm,height=8.5cm,xmin=-2.5,xmax=2.5,ymin=-.6,ymax=5.2,xtick={-2,-1,0,1,2},ytick={1,2,3,4,5},legend style={at={(.5,1.02)},anchor=south,draw=none,legend columns=2,font=\small}]
+\addplot[accent,very thick,domain=-2.5:2.5] {3^(-x)};\addlegendentry{$y_1=(1/3)^x$}
+\addplot[gray,thick,dashed,domain=-2.5:2.5] {1};\addlegendentry{$y_2=1$}
+\addplot[only marks,mark=*,darkaccent,forget plot] coordinates {(0,1)};
+\addplot[accent,very thick,-Stealth,forget plot] coordinates {(0,0)(-2.4,0)};
+\addplot[only marks,mark=o,mark options={fill=white},accent,forget plot] coordinates {(0,0)};
+\node[anchor=west,font=\small] at (axis cs:.08,1.3) {$(0;1)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Слева от точки пересечения график $y_1$ выше прямой $y_2$. При $x=0$ значения равны, поэтому граница исключается.
+\[\boxed{x\in(-\infty;0)}.\]
+\textbf{Проверка.} При $x=-1$ получаем $3>1$, при $x=1$ получаем $1/3<1$.
+\subsection{Границы решения}
+При строгих знаках $<$ и $>$ точку равенства исключают, при нестрогих $\le$ и $\ge$ включают, если обе функции в ней определены. В ответ записывают значения аргумента $x$.
+\clearpage
+\section*{Алгоритм: графическое решение неравенства}
+\vfill
+\begin{center}
+\begin{tikzpicture}[node distance=10mm, every node/.style={font=\small,align=center}, action/.style={draw=accent,rounded corners=3pt,text width=9.7cm,inner sep=8pt}, terminal/.style={ellipse,draw=darkaccent,inner sep=6pt}, choice/.style={diamond,draw=accent,aspect=3,text width=4.2cm,inner sep=1pt}, edge/.style={-Stealth,thick,draw=darkaccent}]
+\node[terminal] (start) {Начало};
+\node[action,below=of start] (func) {Выделите левую и правую части: $y=f(x)$, $y=g(x)$.};
+\node[action,below=of func] (graph) {Постройте графики на одной координатной плоскости. Найдите точки пересечения.};
+\node[action,below=of graph] (interval) {Выберите участки, где $f(x)$ выше $g(x)$ для $>,\ge$ или ниже для $<,\le$.};
+\node[choice,below=of interval] (strict) {Знак строгий?};
+\node[action,text width=4.8cm,below left=12mm and -9mm of strict] (yes) {Исключите точки равенства.};
+\node[action,text width=4.8cm,below right=12mm and -9mm of strict] (no) {Включите точки равенства, если обе функции определены.};
+\node[action,below=45mm of strict] (ans) {Запишите множество значений $x$. Проверьте принадлежность контрольных точек.};
+\node[terminal,below=of ans] (end) {Ответ};
+\draw[edge] (start)--(func);\draw[edge] (func)--(graph);\draw[edge] (graph)--(interval);\draw[edge] (interval)--(strict);
+\draw[edge] (strict.west)-|node[pos=.25,above]{да}(yes.north);\draw[edge] (strict.east)-|node[pos=.25,above]{нет}(no.north);
+\draw[edge] (yes.south) -- ++(0,-5mm) -| ([xshift=-23mm]ans.north);\draw[edge] (no.south) -- ++(0,-5mm) -| ([xshift=23mm]ans.north);\draw[edge] (ans)--(end);
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\section*{Тренировочный блок}
+В заданиях на построение используйте таблицу опорных точек, отмечайте асимптоту и соблюдайте характер монотонности. В задачах на сравнение и неравенства обосновывайте выводы.
+\begin{enumerate}[label=\arabic*.,itemsep=8pt,leftmargin=*]
+\item Постройте график функции $y=4^x$.
+\item Постройте график функции $y=\left(\frac15\right)^x$.
+\item Сравните с единицей число $(0{,}4)^{\sqrt3}$.
+\item Сравните с единицей число $7^{-0{,}6}$.
+\item Сравните с единицей число $\left(\frac{\sqrt7}{7}\right)^{-1{,}4}$.
+\item Постройте график функции $y=2^x-3$.
+\item Постройте график функции $y=\left(\frac13\right)^{x+2}$.
+\item Постройте график функции $y=\left(\frac12\right)^{x-1}+2$.
+\item Решите графически неравенство $\left(\frac14\right)^x\ge1$.
+\item Решите графически неравенство $3^{x-1}-2<1$.
+\end{enumerate}
+\subsection{Перед завершением работы}
+Проверьте, где проходит асимптота, правильно ли выбран знак сравнения степеней и включена ли точка равенства в решение неравенства.
+\clearpage
+\section*{Ответы}
+Для построений указаны три опорные точки, асимптота и характер монотонности. Сверьте эти данные со своим чертежом.
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}rX@{}}\toprule
+№ & Ответ\\\midrule
+1 & $(-1;1/4)$, $(0;1)$, $(1;4)$; $y=0$; возрастает.\\
+2 & $(-1;5)$, $(0;1)$, $(1;1/5)$; $y=0$; убывает.\\
+3 & $<1$\\
+4 & $<1$\\
+5 & $>1$\\
+6 & $(-1;-5/2)$, $(0;-2)$, $(1;-1)$; $y=-3$; возрастает.\\
+7 & $(-3;3)$, $(-2;1)$, $(-1;1/3)$; $y=0$; убывает.\\
+8 & $(0;4)$, $(1;3)$, $(2;5/2)$; $y=2$; убывает.\\
+9 & $(-\infty;0]$\\
+10 & $(-\infty;2)$\\\bottomrule
+\end{tabularx}
+\end{center}
+\subsection{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Сигнал в задаче & Полезное действие\\\midrule
+Основание $0<a<1$ & Учитывайте убывание функции.\\
+Сравнение с единицей & Представьте $1=a^0$.\\
+Число вне показателя & Переносите график по вертикали.\\
+Число в показателе & Переносите график по горизонтали.\\
+Неравенство & Сравнивайте высоты графиков при одинаковом $x$.\\\bottomrule
+\end{tabularx}
+\end{document}
+% HAOS-BEGIN
+% {"format": "haos-material-1", "type": "checklist", "assignmentId": "anna_trapeznikova/2026-12-15", "input": {"teacherKey": null, "timezone": null, "hasFigures": false, "plan": {"version": 1, "studentKey": null, "checklistId": null, "subject": "math", "mode": "A", "days": [{"exercises": 10, "formulas": 0, "parts": []}]}, "blocks": [{"tasks": [{"stream": "exercise", "number": 1, "part": 0, "statement": "Постройте график функции $y=4^x$.", "obligation": "required"}, {"stream": "exercise", "number": 2, "part": 0, "statement": "Постройте график функции $y=\\left(\\frac15\\right)^x$.", "obligation": "required"}, {"stream": "exercise", "number": 3, "part": 0, "statement": "Сравните с единицей число $(0{,}4)^{\\sqrt3}$.", "obligation": "required"}, {"stream": "exercise", "number": 4, "part": 0, "statement": "Сравните с единицей число $7^{-0{,}6}$.", "obligation": "required"}, {"stream": "exercise", "number": 5, "part": 0, "statement": "Сравните с единицей число $\\left(\\frac{\\sqrt7}{7}\\right)^{-1{,}4}$.", "obligation": "required"}, {"stream": "exercise", "number": 6, "part": 0, "statement": "Постройте график функции $y=2^x-3$.", "obligation": "required"}, {"stream": "exercise", "number": 7, "part": 0, "statement": "Постройте график функции $y=\\left(\\frac13\\right)^{x+2}$.", "obligation": "required"}, {"stream": "exercise", "number": 8, "part": 0, "statement": "Постройте график функции $y=\\left(\\frac12\\right)^{x-1}+2$.", "obligation": "required"}, {"stream": "exercise", "number": 9, "part": 0, "statement": "Решите графически неравенство $\\left(\\frac14\\right)^x\\ge1$.", "obligation": "required"}, {"stream": "exercise", "number": 10, "part": 0, "statement": "Решите графически неравенство $3^{x-1}-2<1$.", "obligation": "required"}]}]}}
+% HAOS-END

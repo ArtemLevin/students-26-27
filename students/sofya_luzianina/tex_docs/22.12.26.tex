@@ -1,0 +1,657 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tabularx,booktabs,longtable}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkaccent,
+    urlcolor=darkaccent
+}
+
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=5pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.35}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Импульс тела и закон сохранения импульса}
+\fancyhead[R]{\small София Лузянина}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+    \par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+
+\newcommand{\important}[1]{%
+    \par\smallskip
+    {\color{darkaccent}\bfseries #1}
+    \par\smallskip
+}
+
+\tikzset{
+    flowstart/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=46mm,
+        minimum height=10mm,
+        align=center,
+        inner sep=3pt
+    },
+    flowproc/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=70mm,
+        minimum height=11mm,
+        align=center,
+        inner sep=4pt
+    },
+    flowcond/.style={
+        diamond,
+        aspect=2.7,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=42mm,
+        minimum height=14mm,
+        align=center,
+        inner sep=2pt
+    },
+    flowarrow/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    flowlabel/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small,
+        text=darkaccent
+    }
+}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульный лист
+%-----------------------------------------------------------------------
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+\vspace*{22mm}
+
+{\color{darkaccent}\Large\bfseries ФИЗИКА}
+
+\vspace{17mm}
+
+{\Huge\bfseries Чек-лист}
+
+\vspace{7mm}
+
+{\LARGE\color{accent}
+Импульс тела\\[2mm]
+изменение импульса и его геометрия}
+
+\vspace{10mm}
+
+{\large второй закон Ньютона в импульсной форме,\\
+реактивное движение, закон сохранения импульса}
+
+\vspace{14mm}
+
+{\large Подготовка к ЕГЭ по физике}
+
+\vfill
+
+{\large София Лузянина}
+
+\vspace{9mm}
+
+{\large 22.12.2026}
+
+\vspace{16mm}
+
+{\small
+Лёвин Артём Александрович\\
+эксклюзивно для Софии Лузяниной}
+
+\vspace{16mm}
+
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt]
+    (-6,0)
+    .. controls (-3.8,0.8) and (-2.1,-0.7) .. (0,0)
+    .. controls (2.2,0.7) and (4.0,-0.8) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.6pt);
+\end{tikzpicture}
+
+\end{center}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% Основной чек-лист
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}1. Импульс тела}
+\sectionline
+
+Импульс тела (количество движения)~--- векторная величина
+\[
+\vec p=m\vec v,
+\qquad
+p=mv .
+\]
+Единица измерения: \(1\ \text{кг}\cdot\text{м}/\text{с}\). Вектор \(\vec p\)
+направлен так же, как скорость тела.
+
+Импульс системы тел равен векторной сумме импульсов её частей:
+\[
+\vec p_{\text{сист}}=\vec p_1+\vec p_2+\ldots
+\]
+Модули складывать нельзя: сначала векторы, потом вычисления.
+
+\section*{\color{darkaccent}2. Изменение импульса}
+\sectionline
+
+По определению
+\[
+\Delta\vec p=\vec p_2-\vec p_1=m(\vec v_2-\vec v_1).
+\]
+Это вектор: он направлен так же, как разность \(\vec p_2-\vec p_1\), а не так же,
+как скорость тела.
+
+\important{Порядок действий}
+\begin{enumerate}
+    \item Выберите направление оси, например вертикально вверх.
+    \item Запишите проекции \(\vec p_1\) и \(\vec p_2\) со знаками.
+    \item Вычтите: \(\Delta p=p_{2}-p_{1}\) (проекция), модуль находите
+    по смыслу задачи.
+\end{enumerate}
+
+\important{Пример 1. Отскок по нормали}
+
+Мяч массой \(0{,}1\)~кг падает на горизонтальную поверхность со скоростью
+\(4\ \text{м}/\text{с}\) и упруго отскакивает. Ось \(Oy\) направлена вверх.
+Импульс мяча по модулю
+\[
+p=mv=0{,}1\cdot4=0{,}4\ \text{кг}\cdot\text{м}/\text{с}.
+\]
+Проекции: \(p_{1y}=-0{,}4\), \(p_{2y}=+0{,}4\). Тогда
+\[
+\Delta p_y=p_{2y}-p_{1y}=0{,}4-(-0{,}4)=0{,}8\ \text{кг}\cdot\text{м}/\text{с},
+\]
+изменение импульса направлено вверх. При упругом ударе по нормали модуль
+импульса не меняется, поэтому
+\[
+|\Delta\vec p|=2p=0{,}8\ \text{кг}\cdot\text{м}/\text{с}.
+\]
+
+\important{Важно}
+
+Формула \(|\Delta\vec p|=2p\) работает только при абсолютно упругом ударе,
+когда \(|\vec p_2|=|\vec p_1|\). При неупругом ударе модуль импульса меняется,
+и остаётся только общее определение \(\Delta\vec p=\vec p_2-\vec p_1\).
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\begin{scope}
+\draw[line width=1pt] (-2.2,0)--(1.9,0);
+\draw[-{Stealth},accent,line width=1.2pt] (-1.3,2.1)--(-1.3,0.1);
+\node[accent,left,inner sep=2pt] at (-1.35,1.15) {$\vec p_1$};
+\draw[-{Stealth},darkaccent,line width=1.2pt] (0.5,0.1)--(0.5,2.1);
+\node[darkaccent,right,inner sep=2pt] at (0.55,1.15) {$\vec p_2$};
+\node at (-0.2,-0.55) {\small а) удар по нормали};
+\end{scope}
+\begin{scope}[xshift=8.2cm]
+\draw[line width=1pt] (-2.0,0)--(2.2,0);
+\draw[dashed] (0.2,0)--(0.2,2.7);
+\node[above,inner sep=2pt] at (0.2,2.7) {\small нормаль};
+\draw[-{Stealth},accent,line width=1.2pt] (-1.6,1.9)--(0.2,0.1);
+\node[accent,above left,inner sep=1pt] at (-1.3,1.9) {$\vec p_1$};
+\draw[-{Stealth},darkaccent,line width=1.2pt] (0.2,0.1)--(2.0,1.9);
+\node[darkaccent,above right,inner sep=1pt] at (1.75,1.95) {$\vec p_2$};
+\draw (0.2,0.1) ++(45:0.75) arc (45:90:0.75);
+\node at (0.52,1.02) {\small $\alpha$};
+\node at (0.1,-0.55) {\small б) удар под углом к нормали};
+\end{scope}
+\end{tikzpicture}
+\\[1mm]
+{\small\itshape Рис. 1. Импульсы до и после удара о горизонтальную поверхность}
+\end{center}
+
+\section*{\color{darkaccent}3. Удар под углом к нормали}
+\sectionline
+
+Нормаль~--- прямая, перпендикулярная поверхности в точке удара.
+Угол \(\alpha\) отсчитывается от нормали, а не от поверхности.
+
+При абсолютно упругом ударе сохраняются не только модуль скорости, но и угол:
+мяч подлетает и отлетает под одним и тем же углом \(\alpha\) к нормали.
+Значит, \(|\vec p_1|=|\vec p_2|=p\), а угол между векторами \(\vec p_1\) и
+\(\vec p_2\) равен \(180^\circ-2\alpha\). По теореме косинусов
+\[
+|\Delta\vec p|
+=\sqrt{p^2+p^2-2p^2\cos(180^\circ-2\alpha)}
+=\sqrt{2p^2(1+\cos 2\alpha)}
+=2p\cos\alpha .
+\]
+Проверка по краям: при \(\alpha=0\) (удар по нормали) получаем \(2p\);
+при \(\alpha\to90^\circ\) (скольжение вдоль поверхности) изменение импульса
+стремится к нулю.
+
+\important{Пример 2}
+
+Мяч массой \(0{,}2\)~кг подлетает к стенке со скоростью \(10\ \text{м}/\text{с}\)
+под углом \(45^\circ\) к нормали и упруго отскакивает.
+\[
+p=0{,}2\cdot10=2\ \text{кг}\cdot\text{м}/\text{с},
+\qquad
+|\Delta\vec p|=2\cdot2\cdot\frac{\sqrt2}{2}=2\sqrt2\approx2{,}8\
+\text{кг}\cdot\text{м}/\text{с}.
+\]
+
+\important{Ловушка формулировки}
+
+Если в условии угол дан с поверхностью (\(\beta\)), перейдите к нормали:
+\(\alpha=90^\circ-\beta\). Например, при \(\beta=30^\circ\) имеем
+\(\alpha=60^\circ\) и \(\cos\alpha=0{,}5\), а не \(\frac{\sqrt3}{2}\).
+
+\section*{\color{darkaccent}4. Теоремы синусов и косинусов}
+\sectionline
+
+Это главный геометрический инструмент для задач об импульсе, когда треугольник
+не прямоугольный. Для треугольника со сторонами \(a\), \(b\), \(c\) и углами
+\(\alpha\), \(\beta\), \(\gamma\) против них:
+\[
+\frac{a}{\sin\alpha}=\frac{b}{\sin\beta}=\frac{c}{\sin\gamma},
+\]
+\[
+a^2=b^2+c^2-2bc\cos\alpha ,
+\]
+где \(\alpha\)~--- угол между сторонами \(b\) и \(c\).
+
+Теорема косинусов удобна, когда известны две стороны и угол между ними
+(сложение импульсов, разность импульсов). Теорема синусов~--- когда известны
+сторона и противолежащий угол. Для прямоугольного треугольника достаточно
+теоремы Пифагора.
+
+\section*{\color{darkaccent}5. Второй закон Ньютона в импульсной форме}
+\sectionline
+
+Ускорение выражается через скорости, поэтому
+\[
+\vec F=m\vec a
+=m\frac{\vec v_2-\vec v_1}{\Delta t}
+=\frac{\Delta\vec p}{\Delta t}.
+\]
+Отсюда основная рабочая запись:
+\[
+\Delta\vec p=\vec F\,\Delta t .
+\]
+
+\important{Термины}
+\begin{itemize}
+    \item \(\Delta\vec p\)~--- изменение импульса тела, единица
+    \(\text{кг}\cdot\text{м}/\text{с}\);
+    \item \(\vec F\Delta t\)~--- импульс силы, единица \(\text{Н}\cdot\text{с}\).
+\end{itemize}
+Численно при постоянной силе эти величины равны, но названия разные, и в задаче
+могут спросить именно «импульс силы». Для переменной силы \(F\) в формуле
+означает среднюю силу.
+
+\important{Пример 3}
+
+Сила \(10\)~Н действует на тело \(0{,}4\)~с. Импульс силы
+\[
+F\Delta t=10\cdot0{,}4=4\ \text{Н}\cdot\text{с},
+\]
+изменение импульса тела \(\Delta p=4\ \text{кг}\cdot\text{м}/\text{с}\).
+
+\section*{\color{darkaccent}6. Реактивное движение}
+\sectionline
+
+Импульс \(\vec p=m\vec v\) зависит и от массы, и от скорости. Значит, импульс
+может меняться и при постоянной скорости~--- за счёт изменения массы, когда от
+тела отделяется его часть. Именно так работает ракета: газы топлива уходят
+вниз, а ракета получает импульс вверх.
+
+Если за время \(\Delta t\) выброшена масса газов \(\Delta m\) со скоростью
+истечения \(u\), то
+\[
+\Delta p=\Delta m\cdot u,
+\qquad
+F=\frac{\Delta m}{\Delta t}\,u=Ma .
+\]
+Здесь \(F\)~--- сила тяги, \(M\)~--- масса ракеты, \(a\)~--- её ускорение,
+\(\frac{\Delta m}{\Delta t}\)~--- расход топлива (\(\text{кг}/\text{с}\)):
+масса газов, вылетающих за секунду.
+
+\important{Где это встречается}
+
+Ракета и реактивный двигатель; пожарный шланг (гидрант), который вырывается
+из рук; кальмар, осьминог и медуза, выбрасывающие воду; минога; даже «бешеный
+огурец», у которого семена вылетают из созревшего плода.
+
+\important{Пример 4}
+
+Расход топлива \(5\ \text{кг}/\text{с}\), скорость истечения газов
+\(600\ \text{м}/\text{с}\). Сила тяги
+\[
+F=5\cdot600=3000\ \text{Н}=3\ \text{кН}.
+\]
+
+\section*{\color{darkaccent}7. Сложение импульсов}
+\sectionline
+
+Импульсы складываются векторно: по правилу треугольника или параллелограмма.
+Модуль суммы
+\[
+|\vec p_1+\vec p_2|=\sqrt{p_1^2+p_2^2+2p_1p_2\cos\varphi},
+\]
+где \(\varphi\)~--- угол между векторами. Для перпендикулярных импульсов
+\(\cos\varphi=0\) и остаётся теорема Пифагора; для произвольного угла~---
+теорема косинусов. Складывать модули как числа нельзя.
+
+\important{Пример 5}
+
+Импульсы \(3\) и \(4\ \text{кг}\cdot\text{м}/\text{с}\) перпендикулярны:
+\[
+|\vec p_1+\vec p_2|=\sqrt{3^2+4^2}=5\ \text{кг}\cdot\text{м}/\text{с}.
+\]
+Два импульса по \(5\ \text{кг}\cdot\text{м}/\text{с}\) образуют угол
+\(120^\circ\):
+\[
+|\vec p_1+\vec p_2|
+=\sqrt{25+25+2\cdot25\cdot(-0{,}5)}=5\ \text{кг}\cdot\text{м}/\text{с}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\begin{scope}
+\draw[-{Stealth},accent,line width=1.2pt] (0,0)--(3,0) node[below,inner sep=3pt] {$\vec p_1$};
+\draw[-{Stealth},accent,line width=1.2pt] (0,0)--(0,4) node[left,inner sep=3pt] {$\vec p_2$};
+\draw[dashed] (3,0)--(3,4);
+\draw[dashed] (0,4)--(3,4);
+\draw[-{Stealth},darkaccent,line width=1.4pt] (0,0)--(3,4);
+\node[darkaccent,above right,inner sep=2pt] at (3.05,4.0) {$\vec p_1+\vec p_2$};
+\node at (1.5,-0.85) {\small а) перпендикулярные импульсы};
+\end{scope}
+\begin{scope}[xshift=9.2cm]
+\draw[-{Stealth},accent,line width=1.2pt] (0,0)--(3,0) node[below,inner sep=3pt] {$\vec p_1$};
+\draw[-{Stealth},accent,line width=1.2pt] (0,0)--(-1.5,2.6) node[above left,inner sep=2pt] {$\vec p_2$};
+\draw[dashed] (3,0)--(1.5,2.6);
+\draw[dashed] (-1.5,2.6)--(1.5,2.6);
+\draw[-{Stealth},darkaccent,line width=1.4pt] (0,0)--(1.5,2.6);
+\node[darkaccent,right,inner sep=2pt] at (1.55,2.55) {$\vec p_1+\vec p_2$};
+\draw (0.85,0) arc (0:120:0.85);
+\node at (0.28,1.0) {\small $\varphi$};
+\node at (0.75,-0.85) {\small б) произвольный угол};
+\end{scope}
+\end{tikzpicture}
+\\[1mm]
+{\small\itshape Рис. 2. Сложение импульсов по правилу параллелограмма}
+\end{center}
+
+\section*{\color{darkaccent}8. Закон сохранения импульса}
+\sectionline
+
+Если систему тел можно считать замкнутой (внешними силами пренебрегаем или
+время взаимодействия очень мало), то суммарный импульс не меняется:
+\[
+\vec p_1+\vec p_2=\vec p_1'+\vec p_2' .
+\]
+Это равенство векторное: приравнивать нужно векторы, а не их модули.
+Векторный путь часто короче, чем разложение по осям: если после удара тела
+разлетаются под прямым углом, суммарный импульс находится по теореме Пифагора.
+
+\important{Пример 6}
+
+Шар налетает на покоящийся шар. После упругого удара шары разлетаются под
+углом \(90^\circ\), их импульсы \(1{,}5\) и \(2\ \text{кг}\cdot\text{м}/\text{с}\).
+До удара двигался только первый шар, поэтому
+\[
+p=|\vec p_1'+\vec p_2'|
+=\sqrt{1{,}5^2+2^2}
+=\sqrt{2{,}25+4}
+=2{,}5\ \text{кг}\cdot\text{м}/\text{с}.
+\]
+
+\important{Следующий шаг}
+
+На занятии заложена база: изменение импульса, импульс силы, векторное сложение
+и сохранение импульса. Дальше~--- расчёт столкновений с учётом масс тел
+и более сложные комбинированные задачи.
+
+\section*{\color{darkaccent}9. Типичные ошибки}
+\sectionline
+
+\begin{itemize}
+    \item Угол отсчитан от поверхности, а не от нормали.
+    \item Формула \(|\Delta\vec p|=2p\) применена при неупругом ударе.
+    \item Изменение импульса найдено как разность модулей без учёта направления.
+    \item Импульсы сложены как числа, без построения векторов.
+    \item Перепутаны «импульс силы» (\(\text{Н}\cdot\text{с}\)) и «изменение
+    импульса» (\(\text{кг}\cdot\text{м}/\text{с}\)).
+    \item В задачах о реактивном движении учтено только изменение скорости,
+    хотя масса тоже меняется.
+    \item Закон сохранения импульса применён при заметных внешних силах.
+\end{itemize}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема
+%-----------------------------------------------------------------------
+
+\begin{center}
+{\color{darkaccent}\large\bfseries Алгоритм: как найти изменение импульса}
+\end{center}
+
+\vspace{4mm}
+
+\begin{center}
+\begin{tikzpicture}[node distance=7mm and 9mm, scale=0.94, transform shape]
+\node[flowstart] (s) {Задача об изменении импульса};
+\node[flowproc, below=of s] (p1) {Запишите импульсы до и после удара:\\ $\vec p_1=m\vec v_1$, \ $\vec p_2=m\vec v_2$};
+\node[flowproc, below=of p1] (p2) {Постройте вектор $\Delta\vec p=\vec p_2-\vec p_1$\\ или выберите ось и учтите знаки проекций};
+\node[flowcond, below=of p2] (d1) {Удар абсолютно упругий?};
+\node[flowproc, below=of d1] (p3) {Тогда $|\vec p_1|=|\vec p_2|=p$};
+\node[flowcond, below=of p3] (d2) {Скорость направлена по нормали?};
+\node[flowproc, below=of d2] (p4) {$|\Delta\vec p|=2p$};
+\node[flowproc, left=of d1, text width=34mm] (l1) {Общий случай: разность векторов, при необходимости теорема косинусов};
+\node[flowproc, right=of d2, text width=34mm] (r1) {$|\Delta\vec p|=2p\cos\alpha$, где $\alpha$~--- угол с нормалью};
+\node[flowstart, below=of p4] (e) {Ответ: модуль\\ и направление};
+
+\draw[flowarrow] (s)--(p1);
+\draw[flowarrow] (p1)--(p2);
+\draw[flowarrow] (p2)--(d1);
+\draw[flowarrow] (d1)-- node[flowlabel]{да} (p3);
+\draw[flowarrow] (p3)--(d2);
+\draw[flowarrow] (d2)-- node[flowlabel]{да} (p4);
+\draw[flowarrow] (p4)--(e);
+\draw[flowarrow] (d1.west)-- node[flowlabel,above]{нет} (l1.east);
+\draw[flowarrow] (d2.east)-- node[flowlabel,above]{нет} (r1.west);
+\draw[flowarrow] (l1.south) |- (e.west);
+\draw[flowarrow] (r1.south) |- (e.east);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Тренировочный блок: 10 задач повышенной сложности}
+\sectionline
+
+Каждая задача требует не одной формулы, а двух--трёх шагов: сначала
+перевести условие на язык векторов, затем выбрать закон и только потом
+считать. Записывайте решение так, как будете оформлять на экзамене:
+дано, рисунок с осями и векторами, формула, подстановка, ответ
+с единицами. Подсказок и промежуточных ответов нет~--- намеренно.
+
+\begin{enumerate}
+    \item Мяч массой \(0{,}2\)~кг подлетает к вертикальной стенке со
+    скоростью \(10\ \text{м}/\text{с}\) под углом \(30^\circ\) к
+    \emph{поверхности} стенки и упруго отскакивает. Удар длится
+    \(0{,}02\)~с. Найдите: 1) модуль изменения импульса мяча;
+    2) среднюю силу, действующую на мяч со стороны стенки.
+
+    \item Ракета массой \(1\)~т стартует вертикально вверх. Расход
+    топлива \(20\ \text{кг}/\text{с}\), скорость истечения газов
+    \(600\ \text{м}/\text{с}\). Найдите: 1) силу тяги двигателя;
+    2) ускорение ракеты в момент старта. Ускорение свободного падения
+    принять равным \(10\ \text{м}/\text{с}^2\).
+
+    \item Тело массой \(2\)~кг движется со скоростью \(3\ \text{м}/\text{с}\).
+    В течение \(2\)~с на него действует сила \(5\)~Н, направленная
+    перпендикулярно начальной скорости. Найдите модуль конечной скорости
+    тела.
+
+    \item Два пластилиновых шарика массами \(0{,}3\)~кг и \(0{,}2\)~кг
+    движутся по взаимно перпендикулярным направлениям со скоростями
+    \(10\ \text{м}/\text{с}\) и \(20\ \text{м}/\text{с}\) и при столкновении
+    слипаются. Найдите: 1) модуль скорости слипшегося шарика;
+    2) какая доля начальной кинетической энергии перешла во внутреннюю
+    энергию.
+
+    \item Тело массой \(3\)~кг брошено вертикально вверх со скоростью
+    \(20\ \text{м}/\text{с}\). Ось \(Oy\) направлена вверх. Найдите за
+    первые \(3\)~с полёта: 1) изменение импульса тела; 2) импульс силы
+    тяжести. Сопротивлением воздуха пренебречь, \(g=10\ \text{м}/\text{с}^2\).
+
+    \item Телу массой \(2\)~кг сообщили два импульса силы: \(6\ \text{Н}\cdot\text{с}\)
+    и \(10\ \text{Н}\cdot\text{с}\), угол между направлениями действия сил
+    \(60^\circ\). Тело до этого покоилось. Найдите модуль его скорости
+    после действия обеих сил.
+
+    \item Шар массой \(0{,}2\)~кг, летящий со скоростью \(20\ \text{м}/\text{с}\),
+    сталкивается с покоящимся шаром массой \(1\)~кг. После удара первый шар
+    отлетает в направлении, перпендикулярном первоначальному, со скоростью
+    \(15\ \text{м}/\text{с}\). Найдите: 1) скорость второго шара;
+    2) угол между его направлением движения и первоначальным направлением
+    первого шара.
+
+    \item Снаряд массой \(5\)~кг летит со скоростью \(100\ \text{м}/\text{с}\)
+    под углом \(60^\circ\) к горизонту и застревает в тележке с песком
+    массой \(20\)~кг, стоящей на гладких горизонтальных рельсах.
+    Найдите: 1) скорость тележки после попадания; 2) модуль импульса,
+    который при этом воспринимают рельсы и опора.
+
+    \item Ракета массой \(2\)~т (с топливом) стартует вертикально вверх.
+    Расход топлива \(20\ \text{кг}/\text{с}\), скорость истечения газов
+    \(1500\ \text{м}/\text{с}\). Найдите ускорение ракеты через \(20\)~с
+    после старта. Сопротивлением воздуха пренебречь,
+    \(g=10\ \text{м}/\text{с}^2\).
+
+    \item Шар массой \(2\)~кг, движущийся со скоростью \(6\ \text{м}/\text{с}\),
+    сталкивается с покоящимся шаром массой \(4\)~кг. После удара первый шар
+    продолжает двигаться в том же направлении со скоростью \(1\ \text{м}/\text{с}\).
+    Найдите: 1) скорость второго шара после удара; 2) долю кинетической
+    энергии, потерянной при ударе.
+\end{enumerate}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Ответы}
+\sectionline
+
+\begin{table}[ht]
+\centering
+\caption{Ответы к тренировочному блоку}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+1 & 1) \(2\ \text{кг}\cdot\text{м}/\text{с}\) (\(\alpha=60^\circ\) к нормали);
+2) \(100\ \text{Н}\) \\
+
+2 & 1) \(12\ \text{кН}\); 2) \(2\ \text{м}/\text{с}^2\) \\
+
+3 & \(\sqrt{34}\approx5{,}8\ \text{м}/\text{с}\) \\
+
+4 & 1) \(10\ \text{м}/\text{с}\); 2) \(\dfrac{30}{55}\approx0{,}55\), то есть около \(55\%\) \\
+
+5 & 1) \(-90\ \text{кг}\cdot\text{м}/\text{с}\) (направление вниз);
+2) \(90\ \text{Н}\cdot\text{с}\) \\
+
+6 & \(7\ \text{м}/\text{с}\) \\
+
+7 & 1) \(5\ \text{м}/\text{с}\); 2) около \(37^\circ\) \(\left(\cos\varphi=\dfrac45\right)\) \\
+
+8 & 1) \(10\ \text{м}/\text{с}\); 2) \(250\sqrt3\approx433\ \text{Н}\cdot\text{с}\)
+(вертикальный импульс) \\
+
+9 & \(8{,}75\ \text{м}/\text{с}^2\) (масса к этому моменту \(1600\)~кг) \\
+
+10 & 1) \(2{,}5\ \text{м}/\text{с}\); 2) \(\dfrac{22{,}5}{36}=0{,}625\), то есть \(62{,}5\%\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vfill
+
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+
+\vspace{3mm}
+
+\begin{tabularx}{0.95\linewidth}{@{}>{\bfseries}p{52mm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+Нужен импульс тела & \(\vec p=m\vec v\); направление~--- по скорости. \\
+
+Импульс меняет направление & Выберите ось и вычтите проекции с учётом знаков. \\
+
+Упругий отскок по нормали & \(|\Delta\vec p|=2p\). \\
+
+Удар под углом к нормали & \(|\Delta\vec p|=2p\cos\alpha\), \(\alpha\)~--- от нормали. \\
+
+Даны сила и время & \(\Delta\vec p=\vec F\Delta t\); импульс силы~--- \(\text{Н}\cdot\text{с}\). \\
+
+Даны скорость истечения и масса газов & \(F=\dfrac{\Delta m}{\Delta t}\,u\). \\
+
+Два импульса под углом & Векторное сложение; \(90^\circ\)~--- Пифагор, иначе теорема косинусов. \\
+
+Столкновение, внешними силами пренебрегаем & \(\vec p\) до \(=\) \(\vec p\) после, векторно. \\
+
+Ракета с расходом топлива & Масса убывает: \(m(t)=m_0-\dfrac{\Delta m}{\Delta t}\,t\). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

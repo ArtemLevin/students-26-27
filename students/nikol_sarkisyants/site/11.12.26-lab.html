@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Исследуйте знак и область допустимых значений на втором примере пособия."><title>Лаборатория · четыре формы неравенств · Николь Саркисьянц · 11.12.2026</title><style>
+  :root {
+    color-scheme: light;
+    --ground: #f5f1ed;
+    --paper: #fffcf8;
+    --ink: #252227;
+    --muted: #625a62;
+    --rule: #cfc4c9;
+    --accent: #783849;
+    --accent-soft: #efe3e7;
+    --accent-ink: #fffafc;
+    --signal: #176466;
+    --focus: #8d521b;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #19181c;
+    --paper: #26242b;
+    --ink: #f7eef2;
+    --muted: #cdc0c7;
+    --rule: #655963;
+    --accent: #f2b4c6;
+    --accent-soft: #433139;
+    --accent-ink: #301222;
+    --signal: #94dad4;
+    --focus: #ffd38b;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+  .frame { width: min(65rem, calc(100% - 2rem)); margin-inline: auto; }
+  a { color: var(--signal); text-underline-offset: .2em; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid var(--focus); outline-offset: 3px;
+  }
+  .skip { position: absolute; z-index: 1; inset: .5rem auto auto .5rem; transform: translateY(-160%); background: var(--paper); padding: .6rem; }
+  .skip:focus { transform: none; }
+  .topbar, .actions, .route, .lab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+  .topbar { justify-content: space-between; padding: .8rem 0; border-bottom: 1px solid var(--rule); }
+  .topbar a, .actions a, .route a { display: inline-flex; align-items: center; min-height: 44px; }
+  .action, button, select {
+    font: inherit; color: var(--ink); background: var(--paper);
+    border: 1px solid var(--rule); border-radius: .2rem; min-height: 44px; padding: .4rem .65rem;
+  }
+  button { cursor: pointer; }
+  button:hover, summary:hover { background: var(--accent-soft); }
+  .primary { padding: .45rem .8rem; background: var(--accent); color: var(--accent-ink); border-radius: .2rem; font-weight: 650; }
+  .masthead { padding: clamp(2rem, 6vw, 4.25rem) 0 1.7rem; }
+  .kicker { font: .85rem/1.5 ui-monospace, monospace; color: var(--accent); }
+  h1, h2, h3 { line-height: 1.16; }
+  h1 { max-width: 24ch; margin: .55rem 0 1rem; font-size: clamp(2rem, 5vw, 3.75rem); letter-spacing: -.025em; }
+  h2 { margin: 0 0 .85rem; font-size: clamp(1.46rem, 3vw, 2.15rem); color: var(--accent); }
+  h3 { margin: 1.15rem 0 .45rem; font-size: 1.14rem; }
+  p { margin: .45rem 0 .85rem; }
+  .lead { max-width: 54ch; color: var(--muted); font-size: 1.13rem; }
+  .route { border-block: 1px solid var(--rule); padding: .35rem 0; font-size: .92rem; }
+  section { padding: clamp(1.5rem, 4vw, 2.5rem) 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
+  .formula { min-width: 0; overflow-x: auto; background: var(--paper); border-inline-start: 3px solid var(--signal); margin: .7rem 0; padding: .5rem .85rem; }
+  .examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1.5rem; align-items: start; }
+  .examples > * { min-width: 0; }
+  figure { margin: .7rem 0; border: 1px solid var(--rule); background: var(--paper); padding: .75rem; }
+  figure svg, figure img { display: block; width: 100%; height: auto; }
+  figure svg { max-height: 14rem; }
+  figcaption, .note { color: var(--muted); }
+  .diagram, .highlight, .cut { stroke-width: 2; stroke-linejoin: round; }
+  .diagram { fill: none; stroke: var(--ink); }
+  .highlight { fill: none; stroke: var(--accent); stroke-width: 3; }
+  .cut { fill: var(--accent-soft); stroke: var(--accent); }
+  .hidden-edge { stroke-dasharray: 6 5; }
+  svg text { fill: var(--ink); font: 15px system-ui, sans-serif; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th, td { padding: .45rem .65rem; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+  .table-wrap { min-width: 0; overflow-x: auto; margin: .8rem 0; }
+  details { margin: .55rem 0; padding: 0 .45rem; border-left: 2px solid var(--rule); }
+  summary { min-height: 44px; padding: .5rem; color: var(--signal); cursor: pointer; }
+  .practice, .checklist { padding-inline-start: 1.5rem; }
+  .practice > li { padding: .65rem .15rem; border-bottom: 1px solid var(--rule); }
+  .practice > li:last-child { border-bottom: 0; }
+  .checklist label { display: flex; align-items: flex-start; gap: .7rem; min-height: 44px; padding: .35rem 0; }
+  input[type="checkbox"] { margin-top: .3rem; width: 1.1rem; height: 1.1rem; accent-color: var(--accent); flex: none; }
+  .quick-check { margin-top: 1.1rem; }
+  .quick-check label { display: block; font-weight: 650; margin-bottom: .35rem; }
+  select { max-width: 100%; }
+  .quick-check p { min-height: 1.6em; }
+  output { color: var(--signal); font-weight: 700; }
+  .lab-controls { align-items: end; padding: .7rem 0; }
+  .lab-controls label { display: block; font-weight: 650; }
+  .lab-controls select { display: block; margin-top: .3rem; }
+  .readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin-block: 1rem; }
+  .readout div { border-block-start: 2px solid var(--rule); padding: .55rem 0; }
+  .readout dd { margin: .15rem 0 0; font: 700 clamp(1rem, 3.25vw, 1.5rem)/1.4 ui-monospace, monospace; }
+  .lab-table tr[data-selected] { background: var(--accent-soft); }
+  .lab-table .weight { width: 31%; }
+  .lab-table meter { display: block; width: min(100%, 12rem); height: .85rem; accent-color: var(--signal); }
+  footer { padding: 1.5rem 0; color: var(--muted); font-size: .9rem; }
+  @media (max-width: 650px) {
+    .frame { width: calc(100% - 1.4rem); }
+    .examples { grid-template-columns: minmax(0, 1fr); }
+    .route { gap: .1rem .7rem; }
+    th, td { padding-inline: .35rem; }
+    .lab-table .weight { width: auto; }
+  }
+  @media print {
+    :root, :root[data-theme="dark"] { color-scheme: light; --ground: #fff; --paper: #fff; --ink: #111; --muted: #333; --rule: #aaa; --accent: #222; --signal: #222; --accent-soft: #eee; }
+    .frame { width: 100%; }
+    .topbar, .actions, .route, .skip, .lab-controls, .quick-check { display: none; }
+    section { padding-block: 1rem; }
+    .masthead { padding-top: 0; }
+    figure, .formula, tr { break-inside: avoid; }
+    details::details-content { content-visibility: visible; }
+  }
+
+.instrument{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);gap:1.5rem;align-items:start}.instrument>*{min-width:0}.station{font:.85rem/1.5 ui-monospace,monospace;color:var(--accent);border-top:2px solid var(--accent);padding-top:.6rem}.steps{padding-left:1.4rem}.steps li{padding:.35rem 0}.lab-panel{border-top:2px solid var(--accent);padding-top:1rem}.lab-panel input[type=range]{width:100%;accent-color:var(--accent)}.lab-panel button{margin:.2rem}.lab-panel label{display:block;margin:.5rem 0}.readout{grid-template-columns:repeat(2,minmax(0,1fr))}.readout dd{overflow-wrap:anywhere}@media(max-width:650px){.instrument{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}</style></head>
+<body><a class="skip" href="#content">К содержанию</a><div class="frame"><header class="topbar"><a href="index.html">← Кабинет</a><button type="button" id="theme" aria-pressed="false">Тёмная тема</button></header><main id="content" tabindex="-1"><header class="masthead"><p class="kicker">11 декабря 2026 · Николь Саркисьянц · цифровая лаборатория</p><h1>Границы, нули и знак</h1><p class="lead">Один пример, четыре положения корня. Измените x и форму выражения, чтобы проверить ОДЗ и знак.</p><div class="actions"><a href="11.12.26.html">← Вернуться к занятию</a><a href="11.12.26.html#example-two">Разобранный пример</a></div></header><section id="forms"><h2>Исследуйте самостоятельно</h2><div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>F</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>5</mn><mo>,</mo><mi>Q</mi><mo>=</mo><msup><mrow><mn>2</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>6</mn></mrow></msup><mo>−</mo><mn>9</mn><mo>·</mo><msup><mrow><mn>2</mn></mrow><mrow><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>9</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>+</mo><mn>1</mn></mrow></math></div><div class="instrument"><div class="lab-panel"><label for="form">Форма</label><select id="form"><option value="0">Корень в числителе (≥ 0)</option><option value="1">Корень в знаменателе (≥ 0)</option><option value="2">Произведение (≥ 0)</option><option value="3">Обратная дробь (> 0)</option></select><div class="formula" data-formula="0" ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msqrt><mrow><mi>F</mi></mrow></msqrt></mrow><mrow><mi>Q</mi></mrow></mfrac><mo>≥</mo><mn>0</mn></mrow></math></div><div class="formula" data-formula="1" hidden><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>Q</mi></mrow><mrow><msqrt><mrow><mi>F</mi></mrow></msqrt></mrow></mfrac><mo>≥</mo><mn>0</mn></mrow></math></div><div class="formula" data-formula="2" hidden><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>(</mo><mi>Q</mi><mo>)</mo><msqrt><mrow><mi>F</mi></mrow></msqrt><mo>≥</mo><mn>0</mn></mrow></math></div><div class="formula" data-formula="3" hidden><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mo>(</mo><mi>Q</mi><mo>)</mo><msqrt><mrow><mi>F</mi></mrow></msqrt></mrow></mfrac><mo>&gt;</mo><mn>0</mn></mrow></math></div><label for="x">Значение x</label><input id="x" type="range" min="-6" max="6" step="any" value="0"><p class="note">Точные граничные точки</p><div id="presets"><button type="button" data-point="-5">−5</button><button type="button" data-point="-3">−3</button><button type="button" data-point="-sqrt3">−√3</button><button type="button" data-point="0">0</button><button type="button" data-point="sqrt3">√3</button><button type="button" data-point="3">3</button><button type="button" id="reset">Сброс</button></div></div><div class="lab-panel" aria-live="polite"><dl class="readout"><div><dt>x</dt><dd id="rx">0</dd></div><div><dt>Подкоренное F</dt><dd id="rf">5</dd></div><div><dt>Знак Q</dt><dd id="rq"></dd></div><div><dt>Знак выражения</dt><dd id="rs"></dd></div></dl><p id="result"></p><p id="explain" class="note"></p></div></div><figure><svg id="number-line" viewBox="0 0 340 90" role="img" aria-label="Числовая прямая от минус шести до шести"><path d="M15 42H325l-8 -5m8 5-8 5" stroke="currentColor" fill="none"/><g id="marks"></g><circle id="point" cx="170" cy="42" r="6" fill="var(--accent)"/></svg><figcaption>Границы ОДЗ и нули Q. Передвиньте маркер с помощью ползунка или выберите точную точку.</figcaption></figure></section></main><footer>Лёвин Артём Александрович · эксклюзивно для Николь Саркисьянц</footer></div><script>
+(()=>{const b=document.getElementById('theme');function set(v){document.documentElement.dataset.theme=v;b.setAttribute('aria-pressed',String(v==='dark'));b.textContent=v==='dark'?'Светлая тема':'Тёмная тема';}let v='light';try{v=localStorage.getItem('nikol-lesson-theme')||'light';}catch{}set(v==='dark'?'dark':'light');b.addEventListener('click',()=>{const v=document.documentElement.dataset.theme==='dark'?'light':'dark';set(v);try{localStorage.setItem('nikol-lesson-theme',v)}catch{}});})();(()=>{const f=document.getElementById('form'),x=document.getElementById('x'),get=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:4}).format(n),ns='http://www.w3.org/2000/svg',pos=n=>15+(n+6)*310/12;let value=0,exact='0';for(const [v,l] of [[-5,'−5'],[-3,'−3'],[-Math.sqrt(3),'−√3'],[0,'0'],[Math.sqrt(3),'√3'],[3,'3']]){const a=document.createElementNS(ns,'path');a.setAttribute('d','M'+pos(v)+' 35v14');a.setAttribute('stroke','currentColor');get('marks').append(a);const t=document.createElementNS(ns,'text');t.setAttribute('x',pos(v));t.setAttribute('y','67');t.setAttribute('text-anchor','middle');t.textContent=l;get('marks').append(t)}function render(){const i=Number(f.value),F=value+5,z=value*value,qs=exact==='−√3'||exact==='√3'||z===9||z===3?0:z<3||z>9?1:-1;const radDen=i===1||i===3,qDen=i===0||i===3,valid=(radDen?F>0:F>=0)&&(!qDen||qs!==0);const sign=valid?((!radDen&&F===0)||(!qDen&&qs===0)?0:qs):null;const ok=valid&&(i===3?sign>0:sign>=0);document.querySelectorAll('[data-formula]').forEach(n=>n.hidden=Number(n.dataset.formula)!==i);get('rx').textContent=exact||fmt(value);get('rf').textContent=fmt(F);get('rq').textContent=qs===0?'0':qs>0?'+':'−';get('rs').textContent=valid?(sign===0?'0':sign>0?'+':'−'):'Не определён';get('result').textContent=ok?'Точка входит в множество решений.':'Точка не входит в множество решений.';get('explain').textContent=!valid?(F<0?'Подкоренное выражение отрицательно.':radDen&&F===0?'Корень в знаменателе равен нулю.':'Знаменатель Q равен нулю.'):sign===0?'Выражение равно нулю; проверьте строгость знака.':'При положительном корне знак определяется Q.';get('point').setAttribute('cx',pos(value));get('number-line').setAttribute('aria-label','Числовая прямая: x = '+(exact||fmt(value)));}x.addEventListener('input',()=>{value=Number(x.value);exact='';render()});f.addEventListener('change',render);document.querySelectorAll('[data-point]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.point;value=k==='sqrt3'?Math.sqrt(3):k==='-sqrt3'?-Math.sqrt(3):Number(k);exact=b.textContent;x.value=String(value);render()}));get('reset').addEventListener('click',()=>{value=0;exact='0';x.value='0';f.value='0';render()});render()})();
+</script></body></html>

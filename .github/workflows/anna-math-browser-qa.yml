@@ -1,0 +1,51 @@
+name: Anna cabinet math browser QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'students/anna_bannova/site/**'
+      - '.github/workflows/anna-math-browser-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Select PDF lesson or historical checks
+        id: cabinet
+        env:
+          CABINET_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CABINET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/lesson-cabinet-scope.mjs
+      - name: Math notation regression
+        if: steps.cabinet.outputs.pdf != 'true'
+        run: node --test students/anna_bannova/site/tests/math-notation.test.mjs
+      - name: Install browser harness
+        if: steps.cabinet.outputs.pdf != 'true'
+        run: |
+          npm install --prefix /tmp/anna-math --no-audit --no-fund playwright@1.56.1
+          /tmp/anna-math/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+      - name: Radial coverage dashboard QA
+        if: steps.cabinet.outputs.pdf != 'true'
+        env:
+          PLAYWRIGHT_MODULE: /tmp/anna-math/node_modules/playwright/index.mjs
+        run: node students/anna_bannova/site/tests/heatmap-coverage.browser.mjs
+      - name: Browser QA of all dated lesson and laboratory pages
+        if: steps.cabinet.outputs.pdf != 'true'
+        env:
+          PLAYWRIGHT_MODULE: /tmp/anna-math/node_modules/playwright/index.mjs
+        run: node students/anna_bannova/site/tests/math-notation.browser.mjs
+      - name: Upload browser report and screenshots
+        if: always() && steps.cabinet.outputs.pdf != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: anna-math-browser
+          path: anna-math-browser/
+          if-no-files-found: ignore

@@ -25,18 +25,31 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin='http://127.0.0.1:'+server.address().port;
 const profile=fs.mkdtempSync(path.join(os.tmpdir(),'xenia-browser-'));
 const chromeProcess=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage',
-'--disable-gpu','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile],{stdio:'ignore'});
+'--disable-gpu','--no-first-run','--disable-extensions','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});
+let chromeStderr='',chromeError;
+chromeProcess.stderr.on('data',chunk=>{chromeStderr=(chromeStderr+chunk.toString()).slice(-8000);});
+chromeProcess.on('error',error=>{chromeError=error;});
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let ws;const pending=new Map();let serial=0;const jsErrors=[],badRequests=[];
 try{
   let port=0;
-  for(let i=0;i<150;i++){
-    const active=path.join(profile,'DevToolsActivePort');
-    if(fs.existsSync(active)){port=Number(fs.readFileSync(active,'utf8').split('\n')[0]);break;}
-    if(chromeProcess.exitCode!==null)throw Error('Chrome terminated');
+  const active=path.join(profile,'DevToolsActivePort');
+  const deadline=Date.now()+60000;
+  while(Date.now()<deadline){
+    if(chromeError)throw Error('Chrome spawn failed: '+chromeError.message+'\n'+chromeStderr);
+    if(chromeProcess.exitCode!==null||chromeProcess.signalCode!==null)throw Error('Chrome terminated: '+chromeProcess.exitCode+'/'+chromeProcess.signalCode+'\n'+chromeStderr);
+    if(fs.existsSync(active)){
+      const candidate=Number(fs.readFileSync(active,'utf8').split('\n')[0]);
+      if(Number.isInteger(candidate)&&candidate>0&&candidate<=65535){
+        try{
+          const ready=await fetch('http://127.0.0.1:'+candidate+'/json/list',{signal:AbortSignal.timeout(1000)});
+          if(ready.ok&&(await ready.json()).some(t=>t.type==='page')){port=candidate;break;}
+        }catch{}
+      }
+    }
     await sleep(100);
   }
-  if(!port)throw Error('DevTools port unavailable');
+  if(!port)throw Error('DevTools port unavailable after 60s\n'+chromeStderr);
   const tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
   const target=tabs.find(x=>x.type==='page');
   assert.ok(target,'Page target missing');

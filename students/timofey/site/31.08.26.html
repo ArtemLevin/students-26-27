@@ -11,13 +11,364 @@
 </head>
 <body>
 <noscript><main style="max-width:760px;margin:40px auto;padding:20px;font-family:system-ui"><h1>Графики функций и метод узловых точек</h1><p>Для работы интерактивной лаборатории требуется JavaScript. PDF и TeX доступны из учебного кабинета Тимофея.</p></main></noscript>
-<div id="lessonRoot"></div>
-<script src="31.08.26-content-part1.js?v=20260831-lab4"></script>
-<script src="31.08.26-content-part2.js?v=20260831-lab4"></script>
+<div id="lessonRoot"><a class="skip" href="#main">К содержанию</a>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Интерактивное пособие · профильный ЕГЭ</div>
+  <h1>Графики функций<br>и метод узловых точек</h1>
+  <p>Главная цель занятия — научиться восстанавливать формулу по хорошо читаемым точкам графика, уверенно различать <b>f(a)</b> и <b>f(x)=c</b>, а также находить пересечения графиков.</p>
+  <div class="meta">
+    <span>Тимофей Васильченко</span><span>Лёвин Артём Александрович</span><span>31 августа 2026</span><span>уровень: уверенный</span><span>цель: ЕГЭ</span>
+  </div>
+  <div class="goal"><b>Учебная цель.</b> Один универсальный маршрут: <b>тип функции → узловые точки → система → формула → требуемая величина → проверка по рисунку.</b></div>
+  <nav class="route" aria-label="Маршрут занятия">
+    <a href="#theory">1 · Теория</a><a href="#linear">2 · Прямая</a><a href="#parabola">3 · Парабола</a><a href="#hyperbola">4 · Гипербола</a><a href="#practice">5 · Тренировка</a>
+  </nav>
+</header>
+
+<nav class="toolbar" aria-label="Управление страницей">
+  <a href="index.html">← К материалам</a>
+  <select id="detail" aria-label="Уровень подробности"><option value="brief">Кратко</option><option value="standard">Стандартно</option><option value="full" selected>Очень подробно</option></select>
+  <a href="../pdf_docs/31.08.26.pdf" download>↓ PDF</a>
+  <a href="../tex_docs/31.08.26.tex" download>↓ TeX</a>
+  <span class="grow"></span>
+  <button id="theme" type="button">◐ Тема</button>
+  <button id="printBtn" type="button">⎙ Печать</button>
+  <span id="sectionIndicator" class="muted" aria-live="polite">Раздел: Старт</span>
+</nav>
+
+<nav class="tabs" role="tablist" aria-label="Разделы занятия">
+  <button class="tab on" role="tab" aria-selected="true" data-tab="start">Старт</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="theory">Теория</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="linear">Прямая</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="parabola">Парабола</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="hyperbola">Гипербола</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="intersections">Пересечения</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="practice">Тренировка</button>
+</nav>
+
+<details class="poster-card">
+  <summary><span>Наглядная памятка к занятию</span><span class="muted">открыть акварельную карту</span></summary>
+  <div class="poster-content">
+    <p>Используйте памятку для быстрого повторения терминов, формул, алгоритма и типичных ошибок.</p>
+    <img id="poster" class="poster-image" src="../images/31.08.26.png" alt="Ментальная карта по графикам функций: метод узловых точек, формулы, алгоритм и типичные ошибки" loading="lazy">
+  </div>
+</details>
+
+<div class="layout">
+<main id="main">
+
+<section id="start" class="panel on" role="tabpanel" data-title="Старт">
+<article class="card">
+  <h2>Главная идея урока</h2>
+  <p class="lead">Графиков много, а основной метод один: считайте удобные координаты и превратите рисунок в систему уравнений.</p>
+  <div class="grid">
+    <div class="tile"><strong>1. Узнайте тип</strong><br>Прямая, парабола или гипербола определяют общую формулу.</div>
+    <div class="tile"><strong>2. Посчитайте неизвестные</strong><br>Обычно требуется столько независимых точек, сколько неизвестных коэффициентов.</div>
+    <div class="tile"><strong>3. Подставьте координаты</strong><br>Из точки <math><mrow><mo>(</mo><mi>x</mi><mo>;</mo><mi>y</mi><mo>)</mo></mrow></math> берём <math><mi>x</mi></math> как аргумент, а <math><mi>y</mi></math> как значение функции.</div>
+    <div class="tile"><strong>4. Проверьте</strong><br>Ответ должен согласовываться с исходными точками и с рисунком.</div>
+  </div>
+</article>
+<article class="card">
+  <h2>Что Вы должны уметь</h2>
+  <ul>
+    <li>узнавать основные типы функций;</li>
+    <li>восстанавливать формулу по узловым точкам;</li>
+    <li>находить <math><mrow><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math> и решать <math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>c</mi></mrow></math>;</li>
+    <li>находить координаты точек пересечения графиков;</li>
+    <li>проверять результат по смыслу и рисунку.</li>
+  </ul>
+</article>
+</section>
+
+<section id="theory" class="panel" role="tabpanel" data-title="Теория">
+<article class="card">
+  <h2>Основные понятия <span class="hint"><button type="button" aria-label="Подсказка о координатах">?</button><span class="tip" role="tooltip" aria-hidden="true"><button type="button" aria-label="Закрыть подсказку">×</button><b>Координаты всегда читаем в порядке x; y.</b><br>Абсцисса идёт первой, ордината — второй.</span></span></h2>
+  <div class="grid">
+    <div class="tile"><strong>Абсцисса</strong><br><math><mi>x</mi></math> — горизонтальная координата.</div>
+    <div class="tile"><strong>Ордината</strong><br><math><mi>y</mi></math> — вертикальная координата.</div>
+    <div class="tile"><strong>Запись f(a)</strong><br>Подставьте число <math><mi>a</mi></math> вместо <math><mi>x</mi></math>.</div>
+    <div class="tile"><strong>Запись f(x)=c</strong><br>Решите уравнение относительно <math><mi>x</mi></math>.</div>
+  </div>
+</article>
+<article class="card">
+  <h2>Формулы, которые полезно знать</h2>
+  <div class="grid">
+    <div class="tile"><strong>Постоянная</strong><div class="formula"><math><mrow><mi>y</mi><mo>=</mo><mi>c</mi></mrow></math></div>Горизонтальная прямая.</div>
+    <div class="tile"><strong>Прямая пропорциональность</strong><div class="formula"><math><mrow><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi></mrow></math></div>Проходит через начало координат.</div>
+    <div class="tile"><strong>Линейная</strong><div class="formula"><math><mrow><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></math></div><math><mi>k</mi></math> — наклон, <math><mi>b</mi></math> — сдвиг.</div>
+    <div class="tile"><strong>Квадратичная</strong><div class="formula"><math><mrow><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow></math></div>Парабола, <math><mrow><mi>a</mi><mo>≠</mo><mn>0</mn></mrow></math>.</div>
+    <div class="tile"><strong>Кубическая</strong><div class="formula"><math><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup></mrow></math></div>Нечётная функция.</div>
+    <div class="tile"><strong>Степенная</strong><div class="formula"><math><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mi>n</mi></msup></mrow></math></div>Вид зависит от <math><mi>n</mi></math>.</div>
+    <div class="tile"><strong>Обратная пропорциональность</strong><div class="formula"><math><mrow><mi>y</mi><mo>=</mo><mfrac><mi>k</mi><mi>x</mi></mfrac></mrow></math></div><math><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math>.</div>
+    <div class="tile"><strong>Сдвинутая гипербола</strong><div class="formula"><math><mrow><mi>y</mi><mo>=</mo><mfrac><mi>k</mi><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow></mfrac><mo>+</mo><mi>b</mi></mrow></math></div>Асимптоты <math><mrow><mi>x</mi><mo>=</mo><mi>a</mi></mrow></math>, <math><mrow><mi>y</mi><mo>=</mo><mi>b</mi></mrow></math>.</div>
+    <div class="tile"><strong>Модуль</strong><div class="formula"><math><mrow><mi>y</mi><mo>=</mo><mo>|</mo><mi>x</mi><mo>|</mo></mrow></math></div>V-образный график.</div>
+    <div class="tile"><strong>Корень</strong><div class="formula"><math><mrow><mi>y</mi><mo>=</mo><msqrt><mi>x</mi></msqrt></mrow></math></div><math><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></math>.</div>
+    <div class="tile"><strong>Экспонента</strong><div class="formula"><math><mrow><mi>y</mi><mo>=</mo><msup><mi>a</mi><mi>x</mi></msup></mrow></math></div><math><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mi>a</mi><mo>≠</mo><mn>1</mn></mrow></math>.</div>
+    <div class="tile"><strong>Логарифм</strong><div class="formula"><math><mrow><mi>y</mi><mo>=</mo><msub><mi>log</mi><mi>a</mi></msub><mi>x</mi></mrow></math></div><math><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math>.</div>
+    <div class="tile"><strong>Синус и косинус</strong><div class="formula"><math><mrow><mi>y</mi><mo>=</mo><mi>sin</mi><mi>x</mi></mrow></math>, <math><mrow><mi>y</mi><mo>=</mo><mi>cos</mi><mi>x</mi></mrow></math></div>Период <math><mrow><mn>2</mn><mi>π</mi></mrow></math>.</div>
+    <div class="tile"><strong>Тангенс</strong><div class="formula"><math><mrow><mi>y</mi><mo>=</mo><mi>tg</mi><mi>x</mi></mrow></math></div>Период <math><mi>π</mi></math>.</div>
+  </div>
+</article>
+<article class="card">
+  <h2>Сдвиги стандартного графика</h2>
+  <div class="grid">
+    <div class="tile"><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>a</mi></mrow></math><br><span class="muted">вертикальный перенос</span></div>
+    <div class="tile"><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mo>)</mo></mrow></math><br><span class="muted">горизонтальный перенос</span></div>
+    <div class="tile"><math><mrow><mo>−</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math><br><span class="muted">отражение относительно Ox</span></div>
+    <div class="tile"><math><mrow><mi>f</mi><mo>(</mo><mo>−</mo><mi>x</mi><mo>)</mo></mrow></math><br><span class="muted">отражение относительно Oy</span></div>
+  </div>
+</article>
+<article class="card">
+  <h2>Метод узловых точек</h2>
+  <div class="callout"><b>Главный принцип:</b> число независимых условий = число неизвестных коэффициентов.</div>
+  <p>Лучше выбирать точки с целыми координатами, с координатами близкими к нулю, а при возможности — с <math><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> или <math><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>.</p>
+  <ol>
+    <li>Определите тип функции.</li><li>Запишите общую формулу.</li><li>Посчитайте неизвестные коэффициенты.</li><li>Выберите нужное число узловых точек.</li><li>Считайте координаты в порядке <math><mrow><mo>(</mo><mi>x</mi><mo>;</mo><mi>y</mi><mo>)</mo></mrow></math>.</li><li>Подставьте координаты в формулу.</li><li>Решите систему.</li><li>Соберите формулу.</li><li>Выполните требуемое действие.</li><li>Проверьте результат по рисунку.</li>
+  </ol>
+</article>
+</section>
+
+<section id="linear" class="panel" role="tabpanel" data-title="Прямая">
+<article class="card">
+  <h2>Прямая: восстановление формулы <span class="hint"><button type="button" aria-label="Подсказка по пошаговому режиму">!</button><span class="tip" role="tooltip" aria-hidden="true"><button type="button" aria-label="Закрыть подсказку">×</button><b>Открывайте шаги по одному.</b><br>Справа модель подсвечивает точки текущего примера.</span></span></h2>
+  <div class="given"><strong>Что дано</strong>Прямая проходит через <math><mrow><mi>A</mi><mo>(</mo><mo>−</mo><mn>1</mn><mo>;</mo><mo>−</mo><mn>3</mn><mo>)</mo></mrow></math> и <math><mrow><mi>B</mi><mo>(</mo><mn>3</mn><mo>;</mo><mn>4</mn><mo>)</mo></mrow></math>.</div>
+  <div class="meaning"><strong>Смысл условий</strong>В формуле <math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></math> два неизвестных коэффициента, поэтому двух точек достаточно.</div>
+  <div class="idea"><strong>Идея решения</strong>Подставить обе пары координат → получить систему → найти <math><mi>k</mi></math> и <math><mi>b</mi></math> → подставить <math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>5</mn></mrow></math>.</div>
+  <div class="steps stepper" data-task="line-example">
+    <div class="step"><b>Первая точка.</b><div class="formula"><math><mrow><mo>−</mo><mn>3</mn><mo>=</mo><mo>−</mo><mi>k</mi><mo>+</mo><mi>b</mi></mrow></math></div></div>
+    <div class="step"><b>Вторая точка.</b><div class="formula"><math><mrow><mn>4</mn><mo>=</mo><mn>3</mn><mi>k</mi><mo>+</mo><mi>b</mi></mrow></math></div></div>
+    <div class="step"><b>Решаем систему.</b><div class="formula"><math><mrow><mi>k</mi><mo>=</mo><mfrac><mn>7</mn><mn>4</mn></mfrac><mo>,</mo><mspace width=".6em"/><mi>b</mi><mo>=</mo><mo>−</mo><mfrac><mn>5</mn><mn>4</mn></mfrac></mrow></math></div></div>
+    <div class="step"><b>Собираем функцию.</b><div class="formula"><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>7</mn><mn>4</mn></mfrac><mi>x</mi><mo>−</mo><mfrac><mn>5</mn><mn>4</mn></mfrac></mrow></math></div></div>
+    <div class="step"><b>Подставляем −5.</b><div class="formula"><math><mrow><mi>f</mi><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>10</mn></mrow></math></div></div>
+  </div>
+  <div class="stepper-controls"><button type="button" data-step="prev">← Предыдущий</button><button type="button" class="primary" data-step="next">Следующий шаг →</button><button type="button" data-step="all">Показать всё</button><button type="button" data-step="reset">Скрыть решение</button></div>
+  <div class="verify standard"><strong>Проверка</strong>Подстановка координат обеих исходных точек возвращает соответствующие значения функции; найденная прямая проходит через обе точки.</div>
+  <div class="answer"><strong>Ответ</strong><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>7</mn><mn>4</mn></mfrac><mi>x</mi><mo>−</mo><mfrac><mn>5</mn><mn>4</mn></mfrac><mo>,</mo><mspace width=".7em"/><mi>f</mi><mo>(</mo><mo>−</mo><mn>5</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>10</mn></mrow></math>.</div>
+</article>
+<article class="card">
+  <h2>Быстрый способ найти наклон</h2>
+  <div class="formula"><math><mrow><mi>k</mi><mo>=</mo><mfrac><mrow><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow></mfrac></mrow></math></div>
+  <p>Также <math><mrow><mi>k</mi><mo>=</mo><mi>tg</mi><mi>α</mi></mrow></math>. На занятии этот приём использовался как полезная проверка, а метод узловых точек остаётся универсальным.</p>
+</article>
+</section>
+
+<section id="parabola" class="panel" role="tabpanel" data-title="Парабола">
+<article class="card">
+  <h2>Парабола: используем точку x=0</h2>
+  <div class="given"><strong>Что дано</strong><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow></math>, точки <math><mrow><mo>(</mo><mn>0</mn><mo>;</mo><mo>−</mo><mn>4</mn><mo>)</mo></mrow></math> и <math><mrow><mo>(</mo><mn>1</mn><mo>;</mo><mn>1</mn><mo>)</mo></mrow></math>.</div>
+  <div class="meaning"><strong>Смысл условий</strong>При <math><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> все слагаемые с <math><mi>x</mi></math> исчезают, поэтому сразу видно <math><mrow><mi>c</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math>.</div>
+  <div class="idea"><strong>Идея решения</strong>Сначала взять точку с нулевой абсциссой → найти <math><mi>c</mi></math> → подставить вторую точку → найти <math><mi>b</mi></math>.</div>
+  <div class="steps stepper" data-task="parabola-example">
+    <div class="step"><b>Точка (0; −4).</b><div class="formula"><math><mrow><mi>c</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow></math></div></div>
+    <div class="step"><b>Точка (1; 1).</b><div class="formula"><math><mrow><mn>1</mn><mo>=</mo><mn>2</mn><mo>+</mo><mi>b</mi><mo>−</mo><mn>4</mn></mrow></math></div></div>
+    <div class="step"><b>Находим коэффициент.</b><div class="formula"><math><mrow><mi>b</mi><mo>=</mo><mn>3</mn></mrow></math></div></div>
+    <div class="step"><b>Собираем функцию.</b><div class="formula"><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>4</mn></mrow></math></div></div>
+  </div>
+  <div class="stepper-controls"><button type="button" data-step="prev">← Предыдущий</button><button type="button" class="primary" data-step="next">Следующий шаг →</button><button type="button" data-step="all">Показать всё</button><button type="button" data-step="reset">Скрыть решение</button></div>
+  <div class="answer"><strong>Ответ</strong><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>4</mn></mrow></math>.</div>
+</article>
+</section>
+
+<section id="hyperbola" class="panel" role="tabpanel" data-title="Гипербола">
+<article class="card">
+  <h2>Гипербола: помните ОДЗ</h2>
+  <div class="given"><strong>Что дано</strong><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mi>k</mi><mi>x</mi></mfrac><mo>+</mo><mi>a</mi></mrow></math>, точки <math><mrow><mo>(</mo><mo>−</mo><mn>3</mn><mo>;</mo><mn>0</mn><mo>)</mo></mrow></math> и <math><mrow><mo>(</mo><mn>1</mn><mo>;</mo><mn>4</mn><mo>)</mo></mrow></math>.</div>
+  <div class="meaning"><strong>Смысл условий</strong>В знаменателе стоит <math><mi>x</mi></math>, поэтому действует ограничение <math><mrow><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math>. Неизвестны <math><mi>k</mi></math> и <math><mi>a</mi></math>: нужны две точки.</div>
+  <div class="idea"><strong>Идея решения</strong>Подставить обе точки → избавиться от дроби в первом уравнении → решить систему → записать ОДЗ рядом с ответом.</div>
+  <div class="steps stepper" data-task="hyperbola-example">
+    <div class="step"><b>Первая точка.</b><div class="formula"><math><mrow><mn>0</mn><mo>=</mo><mo>−</mo><mfrac><mi>k</mi><mn>3</mn></mfrac><mo>+</mo><mi>a</mi></mrow></math></div></div>
+    <div class="step"><b>Вторая точка.</b><div class="formula"><math><mrow><mn>4</mn><mo>=</mo><mi>k</mi><mo>+</mo><mi>a</mi></mrow></math></div></div>
+    <div class="step"><b>Решаем систему.</b><div class="formula"><math><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>,</mo><mspace width=".6em"/><mi>k</mi><mo>=</mo><mn>3</mn></mrow></math></div></div>
+    <div class="step"><b>Собираем формулу.</b><div class="formula"><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>3</mn><mi>x</mi></mfrac><mo>+</mo><mn>1</mn><mo>,</mo><mspace width=".6em"/><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math></div></div>
+  </div>
+  <div class="stepper-controls"><button type="button" data-step="prev">← Предыдущий</button><button type="button" class="primary" data-step="next">Следующий шаг →</button><button type="button" data-step="all">Показать всё</button><button type="button" data-step="reset">Скрыть решение</button></div>
+  <div class="verify standard"><strong>Проверка</strong>Обе исходные точки удовлетворяют найденной формуле, а значение <math><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> исключено.</div>
+  <div class="answer"><strong>Ответ</strong><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>3</mn><mi>x</mi></mfrac><mo>+</mo><mn>1</mn><mo>,</mo><mspace width=".6em"/><mi>x</mi><mo>≠</mo><mn>0</mn></mrow></math>.</div>
+</article>
+</section>
+
+<section id="intersections" class="panel" role="tabpanel" data-title="Пересечения">
+<article class="card">
+  <h2>Пересечение графиков</h2>
+  <div class="callout">В точке пересечения значения функций совпадают: <math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>.</div>
+  <div class="given"><strong>Что дано</strong>В тренировочной задаче 4 первая прямая проходит через <math><mrow><mi>A</mi><mo>(</mo><mo>−</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo>)</mo></mrow></math>, <math><mrow><mi>B</mi><mo>(</mo><mn>2</mn><mo>;</mo><mn>8</mn><mo>)</mo></mrow></math>, вторая — через <math><mrow><mi>C</mi><mo>(</mo><mn>0</mn><mo>;</mo><mn>7</mn><mo>)</mo></mrow></math>, <math><mrow><mi>D</mi><mo>(</mo><mn>3</mn><mo>;</mo><mn>1</mn><mo>)</mo></mrow></math>.</div>
+  <div class="idea"><strong>Идея решения</strong>Восстановить обе прямые → приравнять формулы → решить одно линейное уравнение.</div>
+  <div class="steps stepper" data-task="intersection-example">
+    <div class="step"><b>Первая прямая.</b><div class="formula"><math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow></math></div></div>
+    <div class="step"><b>Вторая прямая.</b><div class="formula"><math><mrow><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow></math></div></div>
+    <div class="step"><b>Приравниваем.</b><div class="formula"><math><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>4</mn><mo>=</mo><mo>−</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow></math></div></div>
+    <div class="step"><b>Находим абсциссу.</b><div class="formula"><math><mrow><mi>x</mi><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow></math></div></div>
+  </div>
+  <div class="stepper-controls"><button type="button" data-step="prev">← Предыдущий</button><button type="button" class="primary" data-step="next">Следующий шаг →</button><button type="button" data-step="all">Показать всё</button><button type="button" data-step="reset">Скрыть решение</button></div>
+  <div class="answer"><strong>Ответ</strong>Абсцисса точки пересечения: <math><mrow><mi>x</mi><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow></math>.</div>
+</article>
+</section>
+
+<section id="practice" class="panel" role="tabpanel" data-title="Тренировка">
+<article class="card">
+  <h2>Тренировочный блок</h2>
+  <p class="lead">Во всех задачах координаты узловых точек считываются с интерактивной модели справа. Выберите номер задачи — модель переключится на соответствующий график.</p>
+  <div id="exerciseList"></div>
+</article>
+
+<article class="card quiz">
+  <h2>Мини-квиз</h2>
+  <div class="quiz-item" data-correct="1"><p><b>1.</b> Сколько узловых точек обычно нужно для <math><mrow><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></math>?</p><button type="button">1</button><button type="button">2</button><button type="button">3</button><p class="feedback" aria-live="polite"></p></div>
+  <div class="quiz-item" data-correct="0"><p><b>2.</b> Что означает <math><mrow><mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math>?</p><button type="button">Подставить a вместо x</button><button type="button">Приравнять x к f</button><button type="button">Найти только ординату пересечения</button><p class="feedback" aria-live="polite"></p></div>
+  <div class="quiz-item" data-correct="2"><p><b>3.</b> Как найти абсциссу пересечения двух графиков?</p><button type="button">Сложить формулы</button><button type="button">Подставить x=0</button><button type="button">Решить f(x)=g(x)</button><p class="feedback" aria-live="polite"></p></div>
+  <div class="quiz-item" data-correct="1"><p><b>4.</b> Какое ограничение обязательно для <math><mrow><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mi>k</mi><mi>x</mi></mfrac><mo>+</mo><mi>a</mi></mrow></math>?</p><button type="button">x≥0</button><button type="button">x≠0</button><button type="button">x≤1</button><p class="feedback" aria-live="polite"></p></div>
+  <div class="quiz-item" data-correct="0"><p><b>5.</b> Какая точка особенно удобна для многочлена?</p><button type="button">Точка с x=0</button><button type="button">Точка с самым большим x</button><button type="button">Любая дробная точка</button><p class="feedback" aria-live="polite"></p></div>
+  <div class="actions"><button id="quizReset" class="btn" type="button">Сбросить квиз</button><span id="quizScore" class="muted" aria-live="polite">0 / 5</span></div>
+</article>
+
+<article class="card">
+  <h2>Типичные ошибки</h2>
+  <div class="grid">
+    <div class="error"><strong>Путают x и y</strong>Всегда считывайте координаты в порядке <math><mrow><mo>(</mo><mi>x</mi><mo>;</mo><mi>y</mi><mo>)</mo></mrow></math>.</div>
+    <div class="error"><strong>Путают f(a) и f(x)=a</strong>В первом случае число идёт вместо аргумента; во втором получается уравнение.</div>
+    <div class="error"><strong>Теряют знак при переносе</strong>Записывайте промежуточные преобразования системы.</div>
+    <div class="error"><strong>Берут неудобные точки</strong>Ищите целые координаты и значения, близкие к нулю.</div>
+    <div class="error"><strong>Забывают ОДЗ</strong>У дробей, корней и логарифмов ограничения проверяются обязательно.</div>
+    <div class="error"><strong>Не проверяют ответ</strong>Сравните результат с рисунком и исходными точками.</div>
+  </div>
+</article>
+
+<article class="card">
+  <h2>Итоговая самопроверка</h2>
+  <p class="muted">Отметьте только то, что можете объяснить без подсказки. Состояние сохраняется на этом устройстве.</p>
+  <label class="check"><input type="checkbox" data-check="type">Я умею определить тип функции по формуле и виду графика.</label>
+  <label class="check"><input type="checkbox" data-check="nodes">Я могу выбрать удобные узловые точки.</label>
+  <label class="check"><input type="checkbox" data-check="system">Я умею составить и решить систему для коэффициентов.</label>
+  <label class="check"><input type="checkbox" data-check="fa">Я различаю f(a) и f(x)=c.</label>
+  <label class="check"><input type="checkbox" data-check="cross">Я могу найти пересечение графиков через f(x)=g(x).</label>
+  <label class="check"><input type="checkbox" data-check="domain">Я проверяю ОДЗ у дробей, корней и логарифмов.</label>
+  <div class="progress" aria-label="Готовность"><span id="readyBar"></span></div><p id="readyText" class="ready" aria-live="polite">Готовность: 0%</p>
+</article>
+</section>
+
+</main>
+
+<aside class="sticky">
+<section class="visual lab-shell" aria-labelledby="labTitle">
+  <header class="lab-head">
+    <div class="lab-head-row"><h2 id="labTitle">Лаборатория прямой</h2><span class="lab-badge" id="labAchievement">открытий 0/5</span></div>
+    <p id="labLead">Тяните узловые точки и наблюдайте, как меняются формула и свойства графика.</p>
+  </header>
+  <div class="lab-section-label">Что исследуем</div>
+  <div class="lab-mode-tabs" id="labModeTabs" role="tablist" aria-label="Режим лаборатории"></div>
+  <div class="lab-section-label">Готовые сценарии</div>
+  <div class="lab-scenarios" id="labScenarios"></div>
+  <div class="lab-stage-wrap">
+    <svg class="lab-stage" id="labStage" role="img" aria-label="Интерактивный координатный график. Узловые точки можно перетаскивать мышью или касанием."></svg>
+    <div class="lab-stage-note" id="labStageNote"><strong>Direct manipulation</strong><span>тяните точки</span></div>
+  </div>
+  <div class="lab-toolbar" aria-label="Управление видом и историей">
+    <button class="lab-icon-btn" id="labUndo" type="button" aria-label="Отменить изменение">↶ Назад</button>
+    <button class="lab-icon-btn" id="labRedo" type="button" aria-label="Вернуть изменение">↷ Вперёд</button>
+    <button class="lab-icon-btn" id="labZoomOut" type="button" aria-label="Уменьшить масштаб">−</button>
+    <button class="lab-icon-btn" id="labZoomIn" type="button" aria-label="Увеличить масштаб">+</button>
+    <button class="lab-icon-btn" id="labViewReset" type="button">Вид 1:1</button>
+    <button class="lab-icon-btn lab-expand" id="labExpand" type="button">⛶ Развернуть</button>
+  </div>
+  <div class="lab-kpis" id="labKpis" aria-live="polite"></div>
+  <div class="lab-formula" id="labFormula" aria-live="polite"></div>
+  <div class="lab-bars" id="labBars" aria-label="Визуальное сравнение ключевых величин"></div>
+  <div class="lab-insight" id="labInsight" aria-live="polite"></div>
+  <div class="lab-legend" id="labLegend" aria-label="Интерактивная легенда"></div>
+
+  <details class="lab-details">
+    <summary>Точные параметры</summary>
+    <div class="lab-controls" id="labControls"></div>
+    <div class="lab-switches" id="labSwitches"></div>
+  </details>
+
+  <details class="lab-details">
+    <summary>Пошаговое исследование</summary>
+    <div class="lab-guide">
+      <div class="lab-guide-copy" id="labGuideCopy"></div>
+      <div class="lab-stepper"><button class="lab-icon-btn" id="labStepPrev" type="button">← Шаг</button><button class="lab-icon-btn" id="labStepNext" type="button">Шаг →</button><button class="lab-icon-btn" id="labStepReset" type="button">Сначала</button></div>
+    </div>
+  </details>
+
+  <div class="lab-challenge" id="labChallenge">
+    <div class="lab-challenge-row"><span data-challenge-copy>Исследовательская цель</span><span class="lab-challenge-status" id="labChallengeStatus">в процессе</span></div>
+    <div class="lab-progress"><span id="labChallengeProgress" style="width:18%"></span></div>
+  </div>
+
+  <details class="lab-details">
+    <summary>Предскажи результат</summary>
+    <div class="lab-predict" id="labPrediction">
+      <p id="labPredictionPrompt"></p>
+      <div class="lab-predict-options" id="labPredictionOptions"></div>
+      <div class="lab-actions"><button class="lab-icon-btn" id="labPredictionRun" type="button">Проверить экспериментом</button><button class="lab-icon-btn" id="labPredictionReset" type="button">Вернуть</button></div>
+      <div class="lab-predict-result" id="labPredictionResult" aria-live="polite"></div>
+    </div>
+  </details>
+
+  <details class="lab-details">
+    <summary>Сравнить состояния A / B</summary>
+    <div class="lab-actions"><button class="lab-icon-btn" id="labSnapshot" type="button">Снимок A</button><button class="lab-icon-btn" id="labClearSnapshot" type="button">Очистить</button></div>
+    <div class="lab-compare" id="labCompare"></div>
+  </details>
+
+  <details class="lab-details">
+    <summary>Автоэксперимент</summary>
+    <div class="lab-auto"><button id="labAutoPlay" type="button">▶ Авто</button><button id="labAutoReset" type="button">↺</button><input id="labAutoSlider" type="range" min="0" max="100" value="0" aria-label="Ход автоэксперимента"><output id="labAutoValue">0%</output><select id="labAutoSpeed" aria-label="Скорость автоэксперимента"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+  </details>
+  <div class="lab-status" id="labStatus" aria-live="polite"></div>
+</section>
+</aside>
+</div>
+<footer class="footer">Лёвин Артём Александрович · персональный материал для Тимофея Васильченко · 31.08.2026</footer>
+</div>
+
+<div class="modal lab-modal" id="labModal" role="dialog" aria-modal="true" aria-labelledby="modalLabTitle">
+  <div class="modalin">
+    <button class="close" id="closeLabModal" type="button" aria-label="Закрыть лабораторию">×</button>
+    <div class="lab-modal-grid">
+      <div class="lab-modal-stage">
+        <h2 id="modalLabTitle">Исследовательская лаборатория</h2>
+        <p class="muted" id="modalLabLead"></p>
+        <div class="lab-stage-wrap"><svg class="lab-stage" id="modalLabStage" role="img" aria-label="Увеличенная интерактивная модель"></svg></div>
+        <div class="lab-legend" id="modalLabLegend"></div>
+      </div>
+      <aside class="lab-modal-side">
+        <div class="lab-mode-tabs" id="modalLabModeTabs"></div>
+        <div class="lab-scenarios" id="modalLabScenarios"></div>
+        <div class="lab-kpis" id="modalLabKpis"></div>
+        <div class="lab-formula" id="modalLabFormula"></div>
+        <div class="lab-insight" id="modalLabInsight"></div>
+        <div class="lab-controls" id="modalLabControls"></div>
+        <div class="lab-switches" id="modalLabSwitches"></div>
+      </aside>
+    </div>
+  </div>
+</div>
+<div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-labelledby="imageModalTitle">
+  <div class="modalin"><button class="close" id="closeImageModal" type="button" aria-label="Закрыть изображение">×</button><h2 id="imageModalTitle">Наглядная памятка</h2><img src="../images/31.08.26.png" alt="Увеличенная ментальная карта по графикам функций" style="display:block;max-width:100%;max-height:78vh;margin:auto"></div>
+</div></div>
 <script src="31.08.26-model.js?v=20260831-lab4"></script>
 <script src="31.08.26-simulator-part1.js?v=20260831-lab4"></script>
 <script src="31.08.26-simulator-part2.js?v=20260831-lab4"></script>
 <script src="31.08.26-simulator-part3.js?v=20260831-lab4"></script>
 <script src="31.08.26-simulator-part4.js?v=20260831-lab4"></script>
+<script>
+/* Activate the existing lesson tab when an evidence deep link targets a hidden panel. */
+(()=>{
+  function openEvidence(){
+    let id;try{id=decodeURIComponent(location.hash.slice(1));}catch(_){return;}
+    if(!id)return;
+    const target=document.getElementById(id),panel=target?.closest('.panel');
+    if(!panel)return;
+    const tab=[...document.querySelectorAll('.tab')].find(t=>t.dataset.tab===panel.id);
+    if(!tab)return;
+    if(!panel.classList.contains('on'))tab.click();
+    requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  }
+  addEventListener('hashchange',openEvidence);
+  openEvidence();
+})();
+</script>
 </body>
 </html>

@@ -30,9 +30,14 @@ test('06.11.26 publication and navigation are coherent',()=>{
  for(const x of meta.outcomes)assert.ok(declared.has(x.evidenceAnchor),'Missing evidence anchor '+x.evidenceAnchor);
  for(const x of meta.outcomes)assert.equal(x.masteryClaim,null,'Do not infer mastery from guided lesson');
  for(const dest of Object.values(meta.materials))assert.ok(fs.existsSync(path.resolve(site,dest)),'Missing material '+dest);
- assert.match(read('dashboard.js'),/lesson-registry\.js\?v=20261114/);
- assert.match(read('index.html'),/dashboard\.js\?v=20261114/);
- assert.match(read('archive.js'),/lesson-registry\.js\?v=20261114/);
+ // Historical lesson checks must survive publication of newer lessons.
+ const expectedCacheDate=LESSONS[0].date.replaceAll('-','');
+ const registryImport=/\bfrom\s+["']\.\/lesson-registry\.js\?v=(\d{8})(?:-\d+)?["']/;
+ const scriptVersion=name=>new RegExp('<script\\b[^>]*\\bsrc=["\\x27](?:\\./)?'+name+'\\.js\\?v=(\\d{8})(?:-\\d+)?["\\x27]');
+ assert.equal(read('dashboard.js').match(registryImport)?.[1],expectedCacheDate,'dashboard registry cache date');
+ assert.equal(read('index.html').match(scriptVersion('dashboard'))?.[1],expectedCacheDate,'homepage dashboard cache date');
+ assert.equal(read('archive.js').match(registryImport)?.[1],expectedCacheDate,'archive registry cache date');
+ assert.equal(read('archive.html').match(scriptVersion('archive'))?.[1],expectedCacheDate,'archive entrypoint cache date');
 });
 test('finance lesson and interactive model contain no duplicate anchors or dead local hash links',()=>{
  for(const [name,html] of [['lesson',lesson],['lab',lab]]){

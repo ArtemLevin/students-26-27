@@ -1,0 +1,418 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,left=20mm,right=20mm,top=23mm,bottom=22mm,headheight=25pt]{geometry}
+\usepackage{microtype,xcolor,tikz,tkz-euclide}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{booktabs,tabularx,enumitem,parskip,fancyhdr,titlesec,setspace}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{mirror}{HTML}{A05B42}
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=*}
+\titleformat{\section}{\Large\color{darkaccent}}{\thesection.}{0.5em}{}[\vspace{2pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{10pt}
+\newcommand{\ex}[1]{\par\medskip\textcolor{darkaccent}{\textbf{#1}}\par}
+\newcommand{\rulehead}[1]{\textcolor{darkaccent}{\textbf{#1}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Масштаб и осевая симметрия}
+\fancyhead[R]{\small Надя Клименко}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\arraystretch}{1.2}
+\tikzset{axisline/.style={accent,line width=1pt},orig/.style={darkaccent,line width=.9pt},imageedge/.style={mirror,line width=.9pt},guide/.style={gray,dashed,thin},
+ flow/.style={-{Stealth[length=2.5mm]},accent,line width=.7pt},action/.style={draw=accent,rounded corners=2pt,text width=8cm,align=center,inner sep=7pt,font=\small},terminal/.style={ellipse,draw=accent,align=center,inner xsep=12pt,inner ysep=5pt,font=\small},decision/.style={diamond,aspect=3,draw=accent,text width=4cm,align=center,inner sep=1pt,font=\small}}
+\newcommand{\cellgrid}{\draw[step=1,gray!45,thin] (0,0) grid (6,6);\draw[axisline,dashed] (3,-.15)--(3,6.15);\draw[axisline,dashed] (-.15,3)--(6.15,3);\foreach \x/\lab in {0/A,1/B,2/C,3/D,4/E,5/F}{\node[font=\scriptsize] at (\x+.5,-.35) {\lab};}\foreach \y in {1,...,6}{\node[font=\scriptsize] at (-.35,\y-.5) {\y};}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{29mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{15mm}
+{\Huge Чек-лист\par}
+\vspace{9mm}
+{\LARGE\color{accent} Масштаб и осевая симметрия\par}
+\vspace{4mm}
+{\large Пропорции и текстовые задачи\par}
+\vspace{13mm}
+{Подготовка к контрольной работе\par}
+\vfill
+{\large Надя Клименко\par}
+\vspace{8mm}
+{28 ноября 2026 г.\par}
+\vspace{16mm}
+{\small Лёвин Артём Александрович\par эксклюзивно для Нади Клименко\par}
+\vspace{16mm}
+\begin{tikzpicture}
+\draw[accent,line width=.8pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\end{tikzpicture}
+\vspace{4mm}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Масштаб и прямая пропорциональность}
+Масштаб --- отношение длины на карте, плане или чертеже к соответствующей длине в действительности. Обе длины выражают в одинаковых единицах.
+\[
+  M=a:b,\qquad \frac{l_{\text{черт}}}{l_{\text{реал}}}=\frac ab.
+\]
+Число $a$ относится к изображению, $b$ --- к реальному объекту. При $a<b$ изображение уменьшено, при $a>b$ увеличено, при $a=b$ размеры совпадают. На карте обычно используют масштаб $1:n$.
+
+\rulehead{Таблица пропорции.} Первая строка содержит масштаб, вторая --- длины. При постоянном масштабе величины прямо пропорциональны.
+\begin{center}
+\begin{tabular}{lcc}\toprule
+ & Карта & Местность\\\midrule
+Масштаб & $1$ & $n$\\
+Длина & $l$ & $L$\\\bottomrule
+\end{tabular}
+\end{center}
+\[
+ \frac{1}{n}=\frac{l}{L}\quad\Longrightarrow\quad L=nl,\qquad l=\frac Ln.
+\]
+При перемножении крест-накрест используйте правило $\frac ab=\frac cd\Longrightarrow ad=bc$ ($b,d\ne0$).
+
+\rulehead{Единицы длины}
+\[
+1\,\text{км}=1000\,\text{м}=100\,000\,\text{см},\qquad 1\,\text{м}=100\,\text{см}.
+\]
+\ex{Пример 1. Найти расстояние на местности}
+Масштаб $1:10\,000\,000$. На карте расстояние равно 4 см.
+\[
+ \frac{1}{10\,000\,000}=\frac4L,\quad L=40\,000\,000\,\text{см}=400\,\text{км}.
+\]
+\ex{Пример 2. Найти расстояние на карте}
+Масштаб $1:1\,000\,000$, расстояние на местности 5,2 км. Сначала $5{,}2\,\text{км}=520\,000\,\text{см}$, затем
+\[
+ l=\frac{520\,000}{1\,000\,000}=0{,}52\,\text{см}.
+\]
+При делении на миллион запятая сдвигается на шесть разрядов влево. При необходимости дописывайте нули.
+\clearpage
+\section{Как определить масштаб}
+Если известны обе длины, запишите отношение и приведите его к форме $1:n$, разделив обе части на длину изображения.
+\ex{Пример 3. Масштаб плана}
+Расстояние на плане равно 4 см, в действительности --- 3,5 м. Переведём метры в сантиметры: $3{,}5\,\text{м}=350\,\text{см}$.
+\begin{center}
+\begin{tabular}{lcc}\toprule
+ & План & Местность\\\midrule
+Масштаб & 1 & $n$\\
+Длина, см & 4 & 350\\\bottomrule
+\end{tabular}
+\end{center}
+\[
+ \frac1n=\frac4{350},\quad 4n=350,\quad n=87{,}5.
+\]
+Ответ: $1:87{,}5$. Равносильная запись с целыми числами --- $2:175$. Если требуется форма $1:n$, оставьте первую запись.
+
+\section{Два чертежа одной детали}
+Реальный размер детали остаётся постоянным. Он связывает две пропорции, даже если на одном чертеже деталь уменьшена, а на другом увеличена.
+\ex{Пример 4. Переход между масштабами}
+На чертеже масштаба $1:2$ длина детали 9,6 см. Какой будет длина на чертеже масштаба $5:1$?
+\begin{center}
+\begin{tabular}{lcc}\toprule
+ & Чертёж 1 & Деталь\\\midrule
+Масштаб & 1 & 2\\
+Длина, см & $9{,}6$ & $x$\\\bottomrule
+\end{tabular}\qquad
+\begin{tabular}{lcc}\toprule
+ & Чертёж 2 & Деталь\\\midrule
+Масштаб & 5 & 1\\
+Длина, см & $y$ & $19{,}2$\\\bottomrule
+\end{tabular}
+\end{center}
+\[
+ \frac12=\frac{9{,}6}{x}\Longrightarrow x=19{,}2\,\text{см},
+ \qquad \frac51=\frac{y}{19{,}2}\Longrightarrow y=96\,\text{см}.
+\]
+\rulehead{Проверка.} При масштабе $1:2$ рисунок вдвое меньше детали; при $5:1$ рисунок в пять раз больше детали. Оба результата согласуются с этим смыслом.
+
+Используйте разные переменные для разных неизвестных длин. Перед переходом ко второй пропорции найдите реальную длину.
+\clearpage
+\section*{Алгоритм: задачи на масштаб}
+\vspace{12mm}
+\begin{center}
+\begin{tikzpicture}[node distance=10mm]
+\node[terminal] (s) {Начало};
+\node[action,below=of s] (u) {Определите изображение и реальный объект. Приведите известные длины к одной единице.};
+\node[action,below=of u] (t) {Составьте таблицу: масштаб в первой строке, соответствующие длины во второй.};
+\node[decision,below=of t] (q) {Даны два масштаба?};
+\node[action,below=12mm of q,xshift=-40mm,text width=6.1cm] (yes) {Найдите реальный размер по первой пропорции; подставьте его во вторую.};
+\node[action,below=12mm of q,xshift=40mm,text width=6.1cm] (no) {Если ищете масштаб, обозначьте его $1:n$. Иначе обозначьте неизвестную длину.};
+\node[action,below=13mm of yes,xshift=40mm] (p) {Составьте пропорцию и перемножьте крест-накрест. Найдите неизвестное.};
+\node[action,below=of p] (v) {Проверьте смысл результата. Переведите длину в требуемые единицы, если нужно.};
+\node[terminal,below=of v] (e) {Ответ};
+\draw[flow] (s)--(u);\draw[flow] (u)--(t);\draw[flow] (t)--(q);
+\draw[flow] (q.west)-|node[pos=.25,above]{\small да}(yes.north);
+\draw[flow] (q.east)-|node[pos=.25,above]{\small нет}(no.north);
+\draw[flow] (yes.south) -- ++(0,-5mm) -| ([xshift=-15mm]p.north);
+\draw[flow] (no.south) -- ++(0,-5mm) -| ([xshift=15mm]p.north);
+\draw[flow] (p)--(v);\draw[flow] (v)--(e);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section{Осевая симметрия: построение точки}
+Точки $A$ и $A'$ симметричны относительно прямой $d$, если эта прямая является серединным перпендикуляром к отрезку $AA'$. Точка на оси симметрична самой себе.
+\[
+ AA'\perp d,\qquad AO=OA',\qquad O\in d.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){D}\tkzDefPoint(0,4){E}\tkzDefPoint(-2,2){A}\tkzDefPoint(0,2){O}\tkzDefPoint(2,2){Ap}
+\tkzDrawSegment[axisline](D,E)\tkzDrawSegment[orig](A,O)\tkzDrawSegment[imageedge](O,Ap)
+\tkzMarkRightAngle[size=.23](A,O,E)\tkzMarkSegments[mark=|,color=darkaccent](A,O O,Ap)
+\tkzDrawPoints[color=darkaccent](A,O)\tkzDrawPoints[color=mirror](Ap)
+\tkzLabelPoints[left](A)\tkzLabelPoints[below right](O)\tkzLabelPoint[right](Ap){$A'$}\tkzLabelPoint[above](E){$d$}
+\begin{scope}[xshift=7.5cm]
+\tkzDefPoint(0,0){Dtwo}\tkzDefPoint(4,4){Etwo}\tkzDefPoint(1,3){B}\tkzDefPoint(2,2){H}\tkzDefPoint(3,1){Bp}
+\draw[step=1,gray!25,thin] (0,0) grid (4,4);
+\tkzDrawSegment[axisline](Dtwo,Etwo)\tkzDrawSegment[orig](B,H)\tkzDrawSegment[imageedge](H,Bp)
+\tkzMarkRightAngle[size=.23](B,H,Etwo)\tkzMarkSegments[mark=|,color=darkaccent](B,H H,Bp)
+\tkzDrawPoints[color=darkaccent](B,H)\tkzDrawPoints[color=mirror](Bp)
+\tkzLabelPoints[above left](B)\tkzLabelPoints[below left](H)\tkzLabelPoint[below right](Bp){$B'$}\tkzLabelPoint[above](Etwo){$d$}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\rulehead{Как построить образ точки}
+\begin{enumerate}[label=\arabic*.]
+\item Проведите из точки $A$ перпендикуляр к оси $d$; обозначьте пересечение $O$.
+\item Продлите перпендикуляр за ось и отложите отрезок $OA'=AO$.
+\item Отметьте точку $A'$ и проверьте равенство длин и прямой угол.
+\end{enumerate}
+
+При наклонной оси действуют те же правила. Используйте угольник для прямого угла и линейку или циркуль для переноса расстояния. На клетчатой бумаге считайте равные шаги вдоль перпендикуляра. При произвольном наклоне оси удобнее измерить длину отрезка.
+
+\rulehead{Помните:} положение оси может быть любым. Точки по разные стороны оси должны лежать на одном перпендикуляре; одинакового расстояния до оси самого по себе недостаточно.
+\clearpage
+\section{Осевая симметрия: построение фигуры}
+Для построения симметричного многоугольника достаточно отразить все его вершины и соединить их в исходном порядке.
+\begin{center}
+\begin{tikzpicture}[scale=.93]
+\draw[step=1,gray!25,thin] (0,0) grid (8,5);
+\tkzDefPoint(4,0){D}\tkzDefPoint(4,5){E}
+\tkzDefPoint(1,4){A}\tkzDefPoint(2,1){B}\tkzDefPoint(5,2){C}
+\tkzDefPoint(7,4){Ap}\tkzDefPoint(6,1){Bp}\tkzDefPoint(3,2){Cp}
+\tkzDefPoint(4,4){Ha}\tkzDefPoint(4,1){Hb}\tkzDefPoint(4,2){Hc}
+\tkzDrawSegment[axisline](D,E)
+\tkzDrawSegments[guide](A,Ap B,Bp C,Cp)
+\tkzDrawPolygon[orig](A,B,C)\tkzDrawPolygon[imageedge](Ap,Bp,Cp)
+\tkzMarkRightAngle[size=.18](A,Ha,E)
+\tkzDrawPoints[color=darkaccent](A,B,C)\tkzDrawPoints[color=mirror](Ap,Bp,Cp)
+\tkzLabelPoints[above left](A)\tkzLabelPoints[below left](B)\tkzLabelPoints[right](C)
+\tkzLabelPoint[above right](Ap){$A'$}\tkzLabelPoint[below right](Bp){$B'$}\tkzLabelPoint[left](Cp){$C'$}\tkzLabelPoint[above](E){$d$}
+\end{tikzpicture}
+\end{center}
+На рисунке $A$ и $B$ находятся слева от оси, $C$ --- справа. Каждую вершину отражаем отдельно. Затем соединяем $A'B'$, $B'C'$ и $C'A'$.
+
+\rulehead{Что сохраняется при отражении?} Длины сторон, величины углов, периметр и площадь фигуры. Меняется её расположение и зеркальная ориентация. В частности, отражение треугольника даёт равный ему треугольник.
+
+Если вершина лежит на оси, её положение сохраняется. Образ одной вершины может совпадать с другой исходной вершиной. Например, если ось является серединным перпендикуляром к $AC$, то $A'=C$ и $C'=A$.
+
+\rulehead{Самопроверка}
+\begin{itemize}
+\item Все исходные вершины получили образы.
+\item Для каждой пары выполнено правило серединного перпендикуляра (или точка лежит на оси).
+\item Вершины соединены в правильном порядке, соответствующие стороны равны.
+\end{itemize}
+\clearpage
+\section*{Алгоритм: отражение фигуры относительно оси}
+\vspace{12mm}
+\begin{center}
+\begin{tikzpicture}[node distance=10mm]
+\node[terminal] (s) {Начало};
+\node[action,below=of s] (v) {Выберите ещё не отражённую вершину $A$.};
+\node[decision,below=of v] (q) {Точка $A$ лежит на оси?};
+\node[action,below=12mm of q,xshift=-40mm,text width=6cm] (yes) {Отметьте $A'=A$.};
+\node[action,below=12mm of q,xshift=40mm,text width=6cm] (no) {Проведите $AO\perp d$. За осью отметьте $A'$ так, чтобы $OA'=AO$.};
+\node[decision,below=18mm of no,xshift=-40mm] (all) {Все вершины отражены?};
+\node[action,below=of all] (p) {Соедините образы вершин в исходном порядке. Проверьте построение.};
+\node[terminal,below=of p] (e) {Симметричная фигура};
+\draw[flow] (s)--(v);\draw[flow] (v)--(q);
+\draw[flow] (q.west)-|node[pos=.25,above]{\small да}(yes.north);
+\draw[flow] (q.east)-|node[pos=.25,above]{\small нет}(no.north);
+\coordinate (join) at ([yshift=8mm]all.north);
+\draw[accent,line width=.7pt] (yes.south) |- (join) -| (no.south);
+\draw[flow] (join)--(all.north);
+\draw[flow] (all)--node[right]{\small да}(p);
+\draw[flow] (all.west) -- ++(-4.3,0) |- node[pos=.18,left]{\small нет} (v.west);
+\draw[flow] (p)--(e);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section{Собственные оси симметрии фигуры}
+Прямая является осью симметрии фигуры, если при отражении относительно неё вся фигура совмещается сама с собой. Мысленно сложите рисунок вдоль предполагаемой оси: обе части должны совпасть.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}XcX@{}}\toprule
+Фигура & Число осей & Где проходят оси\\\midrule
+Разносторонний треугольник & 0 & ---\\
+Равнобедренный (кроме равностороннего) & 1 & Через вершину и середину основания\\
+Равносторонний треугольник & 3 & По прямым, содержащим высоты\\
+Прямоугольник (кроме квадрата) & 2 & Через середины противоположных сторон\\
+Квадрат & 4 & Две диагонали и две прямые через середины сторон\\
+Окружность & Бесконечно & Любая прямая через центр\\\bottomrule
+\end{tabularx}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\tkzDefPoint(0,0){A}\tkzDefPoint(4,0){B}\tkzDefPoint(4,2.4){C}\tkzDefPoint(0,2.4){D}
+\tkzDrawPolygon[orig](A,B,C,D)
+\draw[axisline,dashed] (2,-.25)--(2,2.65) (-.25,1.2)--(4.25,1.2);
+\draw[mirror,thin] (A)--(C);\node[mirror,fill=white,inner sep=2pt,font=\small] at (2,.5) {диагональ};
+\node[font=\small] at (2,-.65) {2 оси};
+\begin{scope}[xshift=7cm]
+\tkzDefPoint(0,0){P}\tkzDefPoint(2.4,0){Q}\tkzDefPoint(2.4,2.4){R}\tkzDefPoint(0,2.4){S}
+\tkzDrawPolygon[orig](P,Q,R,S)
+\draw[axisline,dashed] (1.2,-.25)--(1.2,2.65) (-.25,1.2)--(2.65,1.2) (-.15,-.15)--(2.55,2.55) (-.15,2.55)--(2.55,-.15);
+\node[font=\small] at (1.2,-.65) {4 оси};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+У прямоугольника с неравными соседними сторонами диагонали не являются осями симметрии: отражение относительно диагонали не совмещает фигуру с собой. У квадрата диагонали обладают этим свойством.
+\clearpage
+\section{Минимальное число закрашенных клеток}
+Если нужно получить симметрию одновременно относительно вертикальной и горизонтальной осей, каждая закрашенная клетка должна иметь образ относительно обеих осей. Рассмотрим оси, проходящие по границам клеток.
+\ex{Пример 5. Одна исходная клетка}
+Закрашена клетка B5. Её образ при отражении относительно вертикальной оси --- E5, относительно горизонтальной --- B2. Для полной симметрии потребуется ещё E2 (образ при двух последовательных отражениях).
+\begin{center}
+\begin{tikzpicture}[scale=.64]
+\fill[darkaccent!75] (1,4) rectangle (2,5);\cellgrid
+\node[font=\small] at (3,-1) {Исходное состояние};
+\begin{scope}[xshift=9cm]
+\fill[darkaccent!75] (1,4) rectangle (2,5);
+\foreach \x/\y in {4/4,1/1,4/1}{\fill[accent!30] (\x,\y) rectangle (\x+1,\y+1);}
+\cellgrid
+\node[font=\small] at (3,-1) {Обе оси симметрии};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Добавлены три клетки. Меньше добавить невозможно, поскольку каждая из них обязательна для симметрии исходной клетки относительно одной или обеих осей.
+
+\rulehead{Правило минимальности}
+\begin{enumerate}[label=\arabic*.]
+\item Для каждой исходной клетки найдите её образ относительно вертикальной оси.
+\item Найдите образы исходных и новых клеток относительно горизонтальной оси.
+\item Закрасьте только отсутствующие клетки, уже закрашенные учитывайте один раз.
+\item Проверьте всю фигуру относительно каждой оси по отдельности.
+\end{enumerate}
+Если оси перпендикулярны, такая процедура завершает построение: два отражения можно выполнить в любом порядке. В рассмотренной сетке каждой клетке соответствует группа из четырёх клеток. Если несколько из них уже закрашены, добавьте только недостающие.
+\clearpage
+\section{Текстовые задачи: математическая модель}
+Удобно обозначить меньшую величину буквой $x$, большую --- буквой $y$. Затем перевести каждое условие на математический язык.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xc@{}}\toprule
+Условие & Запись\\\midrule
+$y$ в $k$ раз больше $x$ & $y=kx$\\
+$x$ в $k$ раз меньше $y$ & $x=y/k$ ($k>1$)\\
+$y$ на $b$ больше $x$ & $y=x+b$\\
+Разность большей и меньшей величин равна $b$ & $y-x=b$\\\bottomrule
+\end{tabularx}
+\end{center}
+\ex{Пример 6. Зерновозы}
+Автозерновоз вмещает в 3,54 раза меньше зерна, чем вагон-зерновоз. В вагон помещается на 50,8 т больше. Найдите вместимость каждого.
+
+Пусть $x$ т --- вместимость автозерновоза, $y$ т --- вместимость вагона. Из условий следует:
+\[
+ \begin{cases} y=3{,}54x,\\ y=x+50{,}8.\end{cases}
+\]
+Обе правые части выражают одну величину $y$. Подставим $3{,}54x$ вместо $y$ во второе равенство:
+\[
+\begin{aligned}
+3{,}54x&=x+50{,}8,\\
+3{,}54x-x&=50{,}8,\\
+(3{,}54-1)x&=50{,}8,\\
+2{,}54x&=50{,}8,\qquad x=20.
+\end{aligned}
+\]
+Так как $x=1x$, при приведении подобных слагаемых вычитаем коэффициенты. Теперь $y=3{,}54\cdot20=70{,}8$ т.
+
+\rulehead{Проверка:} $70{,}8-20=50{,}8$ т, $70{,}8:20=3{,}54$. Оба условия выполнены. Ответ: 20 т и 70,8 т.
+
+\rulehead{Общий приём.} Если $y=kx$ и $y=x+b$, где $k>1$, $b>0$, то $(k-1)x=b$, откуда $x=b/(k-1)$, $y=kx$.
+\clearpage
+\section*{Тренировочный блок}
+В задачах на масштаб записывайте пропорцию и следите за единицами длины. Для построений используйте линейку и угольник. Решения оформляйте в тетради.
+\ex{Базовый уровень}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=6pt]
+\item Масштаб карты $1:2\,000\,000$. Расстояние на карте 3,5 см. Найдите расстояние на местности в километрах.
+\item На местности расстояние равно 12 км. Найдите его длину на карте масштаба $1:300\,000$ в сантиметрах.
+\item Отрезку длиной 6 см на плане соответствует 4,5 м в действительности. Найдите масштаб в форме $1:n$.
+\item Укажите число осей симметрии у разностороннего треугольника, равнобедренного треугольника (кроме равностороннего), равностороннего треугольника, прямоугольника (кроме квадрата), квадрата и окружности.
+\item Перечертите рисунок. Постройте образы точек $A$ и $B$ относительно прямой $d$.
+\begin{center}
+\begin{tikzpicture}[scale=.60]
+\draw[step=1,gray!35,thin] (0,0) grid (6,4);
+\tkzDefPoint(3,0){D}\tkzDefPoint(3,4){E}\tkzDefPoint(1,3){A}\tkzDefPoint(3,1){B}
+\tkzDrawSegment[axisline](D,E)\tkzDrawPoints[color=darkaccent](A,B)\tkzLabelPoints[above left](A)\tkzLabelPoints[right](B)\tkzLabelPoint[above](E){$d$}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\ex{Средний уровень}
+\begin{enumerate}[label=\textbf{\arabic*.},start=6,itemsep=6pt]
+\item Перечертите треугольник и наклонную ось $d$. Постройте симметричный треугольник $A'B'C'$.
+\begin{center}
+\begin{tikzpicture}[scale=.60]
+\draw[step=1,gray!35,thin] (0,0) grid (5,5);
+\tkzDefPoint(0,0){D}\tkzDefPoint(5,5){E}\tkzDefPoint(1,3){A}\tkzDefPoint(2,4){B}\tkzDefPoint(4,3){C}
+\tkzDrawSegment[axisline](D,E)\tkzDrawPolygon[orig](A,B,C)\tkzDrawPoints[color=darkaccent](A,B,C)\tkzLabelPoints[left](A)\tkzLabelPoints[above left](B)\tkzLabelPoints[right](C)\tkzLabelPoint[above](E){$d$}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\clearpage
+\section*{Тренировочный блок (продолжение)}
+\begin{enumerate}[label=\textbf{\arabic*.},start=7,itemsep=10pt]
+\item На первом чертеже масштаба $1:4$ деталь имеет длину 7,5 см. Найдите длину той же детали на втором чертеже масштаба $3:2$.
+\item Перечертите сетку. Добавьте минимальное число закрашенных клеток, чтобы обе пунктирные прямые стали осями симметрии полученной фигуры. Назовите добавленные клетки и их количество.
+\begin{center}
+\begin{tikzpicture}[scale=.73]
+\foreach \x/\y in {1/4,4/4,2/1}{\fill[darkaccent!75] (\x,\y) rectangle (\x+1,\y+1);}
+\cellgrid
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\ex{Уровень выше среднего}
+\begin{enumerate}[label=\textbf{\arabic*.},start=9,itemsep=14pt]
+\item В одном баке в 2,8 раза больше воды, чем в другом. Разность объёмов воды составляет 32,4 л. Сколько литров воды в каждом баке? Составьте математическую модель и решите её подстановкой.
+\item Две машины перевозят зерно. Первая вмещает в 3,6 раза меньше зерна, чем вторая. Вторая вмещает на 46,8 т больше первой. Найдите вместимость каждой машины, затем найдите их общую вместимость. Проверьте выполнение обоих условий.
+\end{enumerate}
+\bigskip
+\rulehead{Перед проверкой ответов}
+\begin{itemize}
+\item Сверьте исходные числа, единицы измерения и направление отношения масштабов.
+\item Проверьте перпендикулярность и равенство расстояний при отражении.
+\item Подставьте найденные значения в оба условия текстовой задачи.
+\end{itemize}
+\clearpage
+\section*{Ответы}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}cX@{}}\toprule
+№ & Ответ\\\midrule
+1 & 70 км\\
+2 & 4 см\\
+3 & $1:75$\\
+4 & 0; 1; 3; 2; 4; бесконечно много (в порядке перечисления)\\
+5 & $A'$ --- на четыре клетки правее $A$; $B'=B$.\\
+6 & $A'$ --- на две клетки вправо и две вниз от $A$; $B'$ --- на две вправо и две вниз от $B$; $C'$ --- на одну влево и одну вверх от $C$.\\
+7 & 45 см\\
+8 & 5 клеток: B2, E2, D2, C5, D5.\\
+9 & 18 л и 50,4 л\\
+10 & 18 т и 64,8 т; всего 82,8 т.\\\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{6mm}
+\section*{Итоговая памятка}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{.37\linewidth}X@{}}\toprule
+Сигнал в задаче & Полезное действие\\\midrule
+Масштаб $a:b$ & Изображение относится к действительной длине как $a$ к $b$.\\
+Две разные единицы & Приведите длины к одной единице до пропорции.\\
+Два чертежа & Найдите реальный размер; используйте его во второй пропорции.\\
+Осевая симметрия & Постройте перпендикуляр и перенесите равное расстояние за ось.\\
+Две оси, минимум клеток & Добавьте все недостающие образы, учитывая повторы.\\
+«На» и «в» & Различайте разность и отношение. Примените подстановку.\\\bottomrule
+\end{tabularx}
+\end{center}
+\end{document}

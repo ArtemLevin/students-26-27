@@ -1,3 +1,4 @@
+import {projectPilotIndex} from './pilot-index.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -63,7 +64,7 @@ function metadataMapFromDir(metadataDir){
   }
   return map;
 }
-function validateCandidateMaterials({root,studentId,metadata}){
+function validateCandidateMaterials({root,studentId,metadata,plannedHtml}){
   const studentRoot=path.join(root,'students',studentId);
   const siteRoot=path.join(studentRoot,'site');
   for(const [kind,reference] of Object.entries(metadata.materials)){
@@ -72,7 +73,7 @@ function validateCandidateMaterials({root,studentId,metadata}){
     if(target!==studentRoot&&!target.startsWith(studentRoot+path.sep)){
       throw new Error('publication plan: material '+kind+' escapes the student directory');
     }
-    if(!fs.existsSync(target)){
+    if(!(kind==="html"&&target===plannedHtml)&&!fs.existsSync(target)){
       throw new Error('publication plan: material '+kind+' does not exist: '+relative(root,target));
     }
   }
@@ -92,12 +93,34 @@ function sameObject(left,right){
   return JSON.stringify(stableObject(left))===JSON.stringify(stableObject(right));
 }
 
+function dashboardCacheProjections(siteRoot,registrySource,studentId){
+  const latest=parseLessonRegistrySource(registrySource)
+    .map(lesson=>lesson.date).sort().at(-1);
+  if(!latest)return [];
+  const version=latest.replaceAll('-','');
+  const projections=[
+    ['dashboard.js',/(from\s+["']\.\/lesson-registry\.js)(?:\?v=[^"']*)?(["'])/g],
+    ['index.html',/(<script\b[^>]*\bsrc=["'](?:\.\/)?dashboard\.js)(?:\?v=[^"']*)?(["'])/g]
+  ];
+  return projections.map(([name,pattern])=>{
+    const file=path.join(siteRoot,name),snapshot=fileSnapshot(file);
+    let after=snapshot.source?.replace(pattern,`$1?v=${version}$2`)??null;
+    // The pilot imports the registry inline. Backfills leave the latest date unchanged.
+    if(studentId==='filipp_luzianin' && name==='index.html' && after){
+      after=projectPilotIndex(after,registrySource);
+    }
+    return {file,snapshot,after};
+  });
+}
+
 export function buildV2PublicationPlan({
   root=process.cwd(),
   studentId,
-  intent
+  intent,
+  pdfTitle=null
 }={}){
-  const preflight=preflightLessonPublication({root,studentId,intent});
+  const preflight=preflightLessonPublication({root,studentId,intent,pdfTitle});
+  const {pdfPage}=preflight;
   const studentRoot=path.join(root,'students',studentId);
   const contractPath=path.join(studentRoot,'student-contract.json');
   const contractSnapshot=fileSnapshot(contractPath);
@@ -132,7 +155,7 @@ export function buildV2PublicationPlan({
   const artifact=discoverLessonArtifact({
     root,
     studentId,
-    lessonDate:intent.lessonDate
+    lessonDate:intent.lessonDate,pdfPage
   });
   assertEvidenceAnchors(artifact.htmlSource,intent.outcomes,{
     label:'lesson '+intent.lessonDate
@@ -144,7 +167,7 @@ export function buildV2PublicationPlan({
       throw new Error('publication plan: competency '+outcome.competencyId+' is absent from the catalog');
     }
   }
-  validateCandidateMaterials({root,studentId,metadata});
+  validateCandidateMaterials({root,studentId,metadata,plannedHtml:pdfPage?path.resolve(artifact.htmlPath):null});
 
   const metadataPath=path.join(metadataDir,intent.lessonDate+'.lesson.json');
   const metadataSnapshot=fileSnapshot(metadataPath);
@@ -204,9 +227,14 @@ export function buildV2PublicationPlan({
   const registryResult=deriveRegistrySource({
     source:beforeRegistrySource,
     metadata,
+    refreshNavigation:Boolean(pdfPage),
     practiceOutcomes:reviewedPractice
   });
   if(practiceEnabled)assertPracticePublicationReady(registryResult.record,{outcomes:metadata.outcomes});
+  // Historical no-op publications must not migrate unrelated presentation refs.
+  // A changed registry and its consumers are published in one transaction.
+  const cacheProjections=beforeRegistrySource===registryResult.source?[]:
+    dashboardCacheProjections(path.dirname(registryPath),registryResult.source,studentId);
 
   const candidateMetadataMap=metadataMapFromDir(metadataDir);
   candidateMetadataMap.set(metadata.date,metadata);
@@ -222,6 +250,7 @@ export function buildV2PublicationPlan({
   const beforeMasterySource=masterySnapshot?.source??null;
 
   const candidates=[
+    ...(pdfPage?[{path:artifact.htmlPath,before:pdfPage.before,after:pdfPage.html}]:[]),
     {
       path:metadataPath,
       before:beforeMetadataSource,
@@ -241,7 +270,8 @@ export function buildV2PublicationPlan({
       path:registryPath,
       before:beforeRegistrySource,
       after:registryResult.source
-    }
+    },
+    ...cacheProjections.map(item=>({path:item.file,before:item.snapshot.source,after:item.after}))
   ];
   const writes=candidates
     .map(item=>({
@@ -277,13 +307,14 @@ export function buildV2PublicationPlan({
     {file:planPath,snapshot:planSnapshot},
     {file:statePath,snapshot:stateSnapshot},
     {file:registryPath,snapshot:registrySnapshot},
+    ...cacheProjections.map(({file,snapshot})=>({file,snapshot})),
     {file:metadataPath,snapshot:metadataSnapshot},
     ...(practiceSnapshot?[{file:practicePublicationPath,snapshot:practiceSnapshot}]:[]),
     {file:catalogPath,snapshot:catalogSnapshot},
     ...(masterySnapshot?[{file:masteryPath,snapshot:masterySnapshot}]:[]),
     {
       file:artifact.htmlPath,
-      snapshot:{exists:true,source:artifact.htmlSource}
+      snapshot:pdfPage?{exists:pdfPage.before!==null,source:pdfPage.before}:{exists:true,source:artifact.htmlSource}
     },
     ...Object.values(metadata.materials)
       .filter(reference=>reference!==metadata.materials.html)
@@ -292,7 +323,7 @@ export function buildV2PublicationPlan({
           path.dirname(registryPath),
           String(reference).split(/[?#]/,1)[0]
         ),
-        snapshot:null
+        snapshot:pdfPage&&reference===metadata.materials.pdf?{exists:true,source:pdfPage.bytes}:null
       }))
   ];
   const preconditions=[];
@@ -309,6 +340,7 @@ export function buildV2PublicationPlan({
     studentId,
     lessonDate:intent.lessonDate,
     executable,
+    ...(pdfPage?{generatedPdf:true}:{}),
     architectureVersion:preflight.architectureVersion,
     planningMode:preflight.planningMode,
     reviewItems,

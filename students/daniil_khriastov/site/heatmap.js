@@ -276,6 +276,30 @@
       try{localStorage.setItem(storageKey,v)}catch(_){}
     });
   }
+  // Keep the hero, library and journal on the same canonical latest lesson.
+  // Material links are limited to the expected local directories and extensions.
+  function renderFeaturedLesson(lesson){
+    const hero=$('currentLesson'), materials=$('latestMaterials'), links=$('latestMaterialLinks');
+    const date=String(lesson.date||'').split('-').reverse().join('.');
+    const title=lesson.title||'Занятие';
+    const pdf=lesson.materials?.pdf, tex=lesson.materials?.tex;
+    const validPdf=typeof pdf==='string' && /^\.\.\/pdf_docs\/[\w.-]+\.pdf$/.test(pdf);
+    const validTex=typeof tex==='string' && /^\.\.\/tex_docs\/[\w.-]+\.tex$/.test(tex);
+    hero.replaceChildren();
+    append(hero,'span','ТЕКУЩАЯ ТЕМА · '+date,'atlas-index');
+    append(hero,'h2',title);
+    if(lesson.summary)append(hero,'p',lesson.summary);
+    append(hero,'a','Открыть занятие ↗').href=lesson.href;
+    if(validPdf){hero.append(document.createTextNode(' '));append(hero,'a','PDF ↗').href=pdf;}
+    materials.replaceChildren();
+    append(materials,'span','МАТЕРИАЛЫ ПОСЛЕДНЕГО ЗАНЯТИЯ · '+date,'atlas-index');
+    append(materials,'h3',title).id='libraryTitle';
+    if(lesson.summary)append(materials,'p',lesson.summary);
+    links.replaceChildren();
+    append(links,'a','Страница занятия ↗').href=lesson.href;
+    if(validPdf)append(links,'a','PDF ↗').href=pdf;
+    if(validTex)append(links,'a','TeX ↗').href=tex;
+  }
   async function renderLessonData(contract){
     try{
       const module=await moduleData(contract.lessons.registry);
@@ -289,7 +313,7 @@
       if(lesson.summary)append(root,'p',lesson.summary);
       if(lesson.href && /^[\w.-]+\.html$/.test(lesson.href)){
         const r=await fetch(new URL(lesson.href,location.href),{method:'HEAD'});
-        if(r.ok){const a=append(root,'a','Открыть занятие ↗');a.href=lesson.href}
+        if(r.ok){renderFeaturedLesson(lesson);const a=append(root,'a','Открыть занятие ↗');a.href=lesson.href}
       }
       const arch=$('archive');arch.replaceChildren();
       for(const item of state.lessons.slice(1,15)){

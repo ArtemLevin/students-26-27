@@ -5,6 +5,499 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-24",
+  "ktpRefs": [],
+  "href": "24.12.26.html",
+  "title": "Исследование функций при помощи производной",
+  "navTitle": "Исследование функций при помощи производной",
+  "navSubtitle": "Исследование функций при помощи производной",
+  "summary": "Исследование функций при помощи производной",
+  "topics": [
+    "Исследование функций при помощи производной"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege09_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_10",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_14",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "24.12.26.html",
+    "pdf": "../pdf_docs/24.12.26.pdf",
+    "tex": "../tex_docs/24.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-21",
+  "ktpRefs": [],
+  "href": "21.12.26.html",
+  "title": "Векторы в планиметрии: сложение, вычитание, длина и скалярное произведение",
+  "navTitle": "Векторы в планиметрии: сложение, вычитание, длина и скалярное произведение",
+  "navSubtitle": "Векторы в планиметрии: сложение, вычитание, длина и скалярное произведение",
+  "summary": "Векторы в планиметрии: сложение, вычитание, длина и скалярное произведение",
+  "topics": [
+    "Векторы в планиметрии: сложение, вычитание, длина и скалярное произведение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege02_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege02_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege02_10",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege02_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "21.12.26.html",
+    "pdf": "../pdf_docs/21.12.26.pdf",
+    "tex": "../tex_docs/21.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-07",
+  "ktpRefs": [
+    "ktp-007",
+    "ktp-008",
+    "ktp-022",
+    "ktp-023",
+    "ktp-028",
+    "ktp-029"
+  ],
+  "href": "07.12.26.html",
+  "title": "Текстовые задачи. Векторы на плоскости",
+  "navTitle": "Текстовые задачи. Векторы на плоскости",
+  "navSubtitle": "7 декабря 2026 года: совместная работа, движение по реке, баланс массы и два опыта смешивания; координаты, длина, линейные операции, скалярное произведение и угол между векторами. 10 тренировочных задач.",
+  "summary": "7 декабря 2026 года: совместная работа, движение по реке, баланс массы и два опыта смешивания; координаты, длина, линейные операции, скалярное произведение и угол между векторами. 10 тренировочных задач.",
+  "topics": [
+    "Табличный метод: работа и движение по реке",
+    "Растворы, баланс массы и два опыта смешивания",
+    "Координаты вектора и его длина",
+    "Сложение, вычитание и умножение на число",
+    "Скалярное произведение и угол между векторами",
+    "10 тренировочных задач"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege11_07",
+      "evidenceAnchor": "work",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_08",
+      "evidenceAnchor": "work",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_05",
+      "evidenceAnchor": "river",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_12",
+      "evidenceAnchor": "mix",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege10_04",
+      "evidenceAnchor": "concentration",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_17",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_18",
+      "evidenceAnchor": "scenarios",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_19",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege11_20",
+      "evidenceAnchor": "check",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege02_01",
+      "evidenceAnchor": "coordinates",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege02_02",
+      "evidenceAnchor": "length",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege02_03",
+      "evidenceAnchor": "sum",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege02_04",
+      "evidenceAnchor": "operations",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege02_05",
+      "evidenceAnchor": "scalar",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege02_08",
+      "evidenceAnchor": "dot",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege02_09",
+      "evidenceAnchor": "angle",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "07.12.26.html",
+    "pdf": "../pdf_docs/07.12.26.pdf",
+    "tex": "../tex_docs/07.12.26.tex",
+    "lab": "07.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-03",
+  "ktpRefs": [
+    "ktp-022",
+    "ktp-023",
+    "ktp-028",
+    "ktp-029"
+  ],
+  "href": "03.12.26.html",
+  "title": "Текстовые задачи: смеси, движение и производительность",
+  "navTitle": "Текстовые задачи: смеси, движение и производительность",
+  "navSubtitle": "3 декабря 2026 года: табличный метод, два опыта с растворами, встреча и догонка, круг, река, средняя скорость, протяжённые тела, совместная работа и 10 тренировочных задач.",
+  "summary": "3 декабря 2026 года: табличный метод, два опыта с растворами, встреча и догонка, круг, река, средняя скорость, протяжённые тела, совместная работа и 10 тренировочных задач.",
+  "topics": [
+    "Табличный метод",
+    "Растворы: два опыта и неизвестные концентрации",
+    "Встречное движение, догонка и окружность",
+    "Движение по реке и средняя скорость",
+    "Протяжённые тела",
+    "Совместная работа и производительность",
+    "10 тренировочных задач"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege10_04",
+      "evidenceAnchor": "concentration",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_12",
+      "evidenceAnchor": "mix",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_01",
+      "evidenceAnchor": "motion",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_02",
+      "evidenceAnchor": "meeting",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_03",
+      "evidenceAnchor": "chase",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_04",
+      "evidenceAnchor": "circle",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_05",
+      "evidenceAnchor": "river",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_06",
+      "evidenceAnchor": "average",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_07",
+      "evidenceAnchor": "joint",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege11_08",
+      "evidenceAnchor": "work",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_17",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_18",
+      "evidenceAnchor": "scenarios",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_19",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege11_20",
+      "evidenceAnchor": "units",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege10_03",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Работа с единицами измерения",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "03.12.26.html",
+    "pdf": "../pdf_docs/03.12.26.pdf",
+    "tex": "../tex_docs/03.12.26.tex",
+    "lab": "03.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-11-30",
+  "ktpRefs": [
+    "ktp-029"
+  ],
+  "href": "30.11.26.html",
+  "title": "Растворы, сплавы и смеси",
+  "navTitle": "Растворы, сплавы и смеси",
+  "navSubtitle": "30 ноября 2026 года: массовая доля, таблица смеси, разбавление, сплавы, высушивание, два сценария смешивания и 10 тренировочных задач.",
+  "summary": "30 ноября 2026 года: массовая доля, таблица смеси, разбавление, сплавы, высушивание, два сценария смешивания и 10 тренировочных задач.",
+  "topics": [
+    "Массовая доля и концентрация",
+    "Табличный метод и баланс массы",
+    "Смешивание и разбавление",
+    "Равные массы",
+    "Сплавы и неизвестные массы",
+    "Высушивание и сухое вещество",
+    "Два сценария смешивания",
+    "10 тренировочных задач"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege10_04",
+      "evidenceAnchor": "concentration",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_11",
+      "evidenceAnchor": "alloys",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_12",
+      "evidenceAnchor": "mix",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_17",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_18",
+      "evidenceAnchor": "scenarios",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_19",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege11_20",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege07_14",
+      "evidenceAnchor": "scenarios",
+      "relation": "touched",
+      "label": "Система уравнений сложением",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege07_12",
+      "evidenceAnchor": "scenarios",
+      "relation": "touched",
+      "label": "Система двух линейных уравнений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege07_13",
+      "evidenceAnchor": "alloys",
+      "relation": "touched",
+      "label": "Система уравнений подстановкой",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "30.11.26.html",
+    "pdf": "../pdf_docs/30.11.26.pdf",
+    "tex": "../tex_docs/30.11.26.tex",
+    "lab": "30.11.26-lab.html"
+  }
+},
+{
+  "date": "2026-11-26",
+  "ktpRefs": [
+    "ktp-022",
+    "ktp-023",
+    "ktp-028"
+  ],
+  "href": "26.11.26.html",
+  "title": "Текстовые задачи на движение и производительность",
+  "navTitle": "Текстовые задачи на движение и производительность",
+  "navSubtitle": "26 ноября 2026 года: движение поездов, производительность, совместная и последовательная работа, план и факт, три пары исполнителей и 10 тренировочных задач.",
+  "summary": "26 ноября 2026 года: движение поездов, производительность, совместная и последовательная работа, план и факт, три пары исполнителей и 10 тренировочных задач.",
+  "topics": [
+    "Движение поездов и единицы измерения",
+    "Производительность, время, результат",
+    "Совместная работа",
+    "Разность времён и производительностей",
+    "План и факт",
+    "Последовательная работа",
+    "Три пары исполнителей",
+    "10 тренировочных задач"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege11_01",
+      "evidenceAnchor": "units",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege11_02",
+      "evidenceAnchor": "units",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_03",
+      "evidenceAnchor": "units",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege11_07",
+      "evidenceAnchor": "joint",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_08",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_09",
+      "evidenceAnchor": "sequence",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_17",
+      "evidenceAnchor": "plan",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege11_18",
+      "evidenceAnchor": "pairs",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege11_19",
+      "evidenceAnchor": "sequence",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege11_20",
+      "evidenceAnchor": "units",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege10_03",
+      "evidenceAnchor": "units",
+      "relation": "touched",
+      "label": "Работа с единицами измерения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege07_01",
+      "evidenceAnchor": "difference",
+      "relation": "touched",
+      "label": "Линейное уравнение",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "26.11.26.html",
+    "pdf": "../pdf_docs/26.11.26.pdf",
+    "tex": "../tex_docs/26.11.26.tex",
+    "lab": "26.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-23",
   "ktpRefs": [
     "ktp-022",
@@ -65,6 +558,13 @@ export const LESSONS=[
       "competencyId": "ege11_20",
       "evidenceAnchor": "units",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "ege10_03",
+      "evidenceAnchor": "units",
+      "relation": "touched",
+      "label": "Работа с единицами измерения",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -124,6 +624,13 @@ export const LESSONS=[
       "competencyId": "ege11_20",
       "evidenceAnchor": "units",
       "relation": "touched"
+    },
+    {
+      "competencyId": "ege10_03",
+      "evidenceAnchor": "units",
+      "relation": "touched",
+      "label": "Работа с единицами измерения",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -177,6 +684,13 @@ export const LESSONS=[
       "competencyId": "ege11_20",
       "evidenceAnchor": "speed",
       "relation": "touched"
+    },
+    {
+      "competencyId": "ege10_02",
+      "evidenceAnchor": "speed",
+      "relation": "touched",
+      "label": "Выражение неизвестной величины из формулы",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -264,6 +778,20 @@ export const LESSONS=[
       "competencyId": "ege10_11",
       "evidenceAnchor": "bucket",
       "relation": "touched"
+    },
+    {
+      "competencyId": "ege08_17",
+      "evidenceAnchor": "well",
+      "relation": "touched",
+      "label": "Формулы сокращённого умножения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege08_05",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Арифметический корень",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -367,6 +895,20 @@ export const LESSONS=[
       "competencyId": "ege10_10",
       "evidenceAnchor": "time",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "ege12_06",
+      "evidenceAnchor": "trig",
+      "relation": "touched",
+      "label": "Периодичность функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege12_05",
+      "evidenceAnchor": "trig",
+      "relation": "touched",
+      "label": "Чётность и нечётность функции",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -440,6 +982,20 @@ export const LESSONS=[
       "competencyId": "ege12_15",
       "evidenceAnchor": "graph",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "ege12_01",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Область определения функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege08_04",
+      "evidenceAnchor": "transform",
+      "relation": "touched",
+      "label": "Свойства степеней",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -593,6 +1149,13 @@ export const LESSONS=[
       "competencyId": "ege12_15",
       "evidenceAnchor": "graph",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "ege08_05",
+      "evidenceAnchor": "root",
+      "relation": "touched",
+      "label": "Арифметический корень",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -674,6 +1237,13 @@ export const LESSONS=[
       "competencyId": "ege08_15",
       "evidenceAnchor": "trig",
       "relation": "practiced"
+    },
+    {
+      "competencyId": "ege10_09",
+      "evidenceAnchor": "application",
+      "relation": "touched",
+      "label": "Ограничения на переменные в модели",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -737,6 +1307,20 @@ export const LESSONS=[
       "competencyId": "ege12_01",
       "evidenceAnchor": "tan",
       "relation": "touched"
+    },
+    {
+      "competencyId": "ege07_12",
+      "evidenceAnchor": "line",
+      "relation": "touched",
+      "label": "Система двух линейных уравнений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege12_06",
+      "evidenceAnchor": "sin",
+      "relation": "touched",
+      "label": "Периодичность функции",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -800,6 +1384,20 @@ export const LESSONS=[
       "competencyId": "ege08_15",
       "evidenceAnchor": "practice",
       "relation": "touched"
+    },
+    {
+      "competencyId": "ege08_14",
+      "evidenceAnchor": "day-13",
+      "relation": "touched",
+      "label": "Формулы приведения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege08_13",
+      "evidenceAnchor": "day-13",
+      "relation": "touched",
+      "label": "Основное тригонометрическое тождество",
+      "practiceDisposition": "manual"
     }
   ],
   "materials": {
@@ -810,113 +1408,324 @@ export const LESSONS=[
   }
 },
 {
-    "date": "2026-10-05",
-    "ktpRefs": [
-      "ktp-024"
-    ],
-    "href": "05.10.26.html",
-    "title": "Выбрать формулу. Удержать знак.",
-    "navTitle": "Тригонометрические преобразования",
-    "navSubtitle": "Выбор формулы, знака и ежедневная практика",
-    "summary": "Интерактивный конспект Ярослава Гаврилова: тригонометрические преобразования, выбор формулы, формулы двойного угла, приведения, знак по четверти и ежедневная практика.",
-    "topics": [
-      "Формулы двойного угла",
-      "Основное тригонометрическое тождество",
-      "Формулы приведения и знак по четверти",
-      "Тангенс и котангенс через синус и косинус",
-      "Выбор рационального преобразования",
-      "Ежедневная практика: формулы и упражнения"
-    ],
-    "outcomes": [
-      {
-        "competencyId": "ege08_13",
-        "evidenceAnchor": "formulas",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "ege08_14",
-        "evidenceAnchor": "reduction",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "ege08_15",
-        "evidenceAnchor": "formulas",
-        "relation": "practiced"
-      },
-      {
-        "competencyId": "ege14_15",
-        "evidenceAnchor": "reduction",
-        "relation": "practiced"
-      }
-    ],
-    "materials": {
-      "html": "05.10.26.html",
-      "pdf": "../pdf_docs/05.10.26.pdf",
-      "tex": "../tex_docs/05.10.26.tex"
+  "date": "2026-10-05",
+  "ktpRefs": [
+    "ktp-024"
+  ],
+  "href": "05.10.26.html",
+  "title": "Выбрать формулу. Удержать знак.",
+  "navTitle": "Тригонометрические преобразования",
+  "navSubtitle": "Выбор формулы, знака и ежедневная практика",
+  "summary": "Интерактивный конспект Ярослава Гаврилова: тригонометрические преобразования, выбор формулы, формулы двойного угла, приведения, знак по четверти и ежедневная практика.",
+  "topics": [
+    "Формулы двойного угла",
+    "Основное тригонометрическое тождество",
+    "Формулы приведения и знак по четверти",
+    "Тангенс и котангенс через синус и косинус",
+    "Выбор рационального преобразования",
+    "Ежедневная практика: формулы и упражнения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege08_13",
+      "evidenceAnchor": "formulas",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege08_14",
+      "evidenceAnchor": "reduction",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege08_15",
+      "evidenceAnchor": "formulas",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege14_15",
+      "evidenceAnchor": "reduction",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege14_01",
+      "evidenceAnchor": "errors",
+      "relation": "touched",
+      "label": "ОДЗ тригонометрического выражения",
+      "practiceDisposition": "manual"
     }
-  },
-  {
-    "date": "2026-09-28",
-    "ktpRefs": [],
-    "href": "28.09.26.html",
-    "title": "Тригонометри&shy;ческие функции",
-    "navTitle": "Тригонометри&shy;ческие функции",
-    "summary": "Интерактивный конспект Ярослава Гаврилова: периодичность тригонометрических функций, области значений, графики, неравенства и отбор корней.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "28.09.26.html",
-      "pdf": "../pdf_docs/28.09.26.pdf",
-      "tex": "../tex_docs/28.09.26.tex"
-    }
-  },
-  {
-    "date": "2026-09-24",
-    "ktpRefs": [],
-    "href": "24.09.26.html",
-    "title": "Увидеть структуру уравнения",
-    "navTitle": "Увидеть структуру уравнения",
-    "summary": "Интерактивный конспект Ярослава Гаврилова: тригонометрические уравнения, вынесение общего множителя, группировка, однородные уравнения первой степени и отбор корней.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "24.09.26.html",
-      "pdf": "../pdf_docs/24.09.26.pdf",
-      "tex": "../tex_docs/24.09.26.tex",
-      "lab": "24.09.26-lab.html"
-    }
-  },
-  {
-    "date": "2026-09-21",
-    "ktpRefs": [],
-    "href": "21.09.26.html",
-    "title": "Формулы как инструмент решения",
-    "navTitle": "Формулы как инструмент решения",
-    "summary": "Интерактивный конспект Ярослава Гаврилова: тригонометрические формулы и приведение уравнений к одной функции и одному аргументу.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "21.09.26.html",
-      "pdf": "../pdf_docs/21.09.26.pdf",
-      "tex": "../tex_docs/21.09.26.tex"
-    }
-  },
-  {
-    "date": "2026-09-19",
-    "ktpRefs": [],
-    "href": "19.09.26.html",
-    "title": "Тригонометрические уравнения",
-    "navTitle": "Тригонометрические уравнения",
-    "summary": "Тригонометрические уравнения: персональный материал Ярослава Гаврилова, 19.09.2026.",
-    "topics": [],
-    "outcomes": [],
-    "materials": {
-      "html": "19.09.26.html",
-      "pdf": "../pdf_docs/19.09.26.pdf",
-      "tex": "../tex_docs/19.09.26.tex",
-      "lab": "19.09.26-lab.html"
-    }
+  ],
+  "materials": {
+    "html": "05.10.26.html",
+    "pdf": "../pdf_docs/05.10.26.pdf",
+    "tex": "../tex_docs/05.10.26.tex"
   }
+},
+  {
+  "date": "2026-09-28",
+  "ktpRefs": [],
+  "href": "28.09.26.html",
+  "title": "Тригонометри&shy;ческие функции",
+  "navTitle": "Тригонометри&shy;ческие функции",
+  "navSubtitle": "Интерактивный конспект Ярослава Гаврилова: периодичность тригонометрических функций, области значений, графики, неравенства и отбор корней.",
+  "summary": "Интерактивный конспект Ярослава Гаврилова: периодичность тригонометрических функций, области значений, графики, неравенства и отбор корней.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ege12_06",
+      "evidenceAnchor": "period",
+      "relation": "touched",
+      "label": "Периодичность функции · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege12_01",
+      "evidenceAnchor": "range",
+      "relation": "touched",
+      "label": "Область определения функции · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege12_02",
+      "evidenceAnchor": "range",
+      "relation": "touched",
+      "label": "Множество значений функции · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege12_14",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Тригонометрические графики · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege12_15",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Преобразования графиков y=f(x)+a · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege12_17",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Растяжения и отражения графиков · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_14",
+      "evidenceAnchor": "selection",
+      "relation": "touched",
+      "label": "Отбор корней на отрезке · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_01",
+      "evidenceAnchor": "range",
+      "relation": "touched",
+      "label": "ОДЗ тригонометрического выражения",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "28.09.26.html",
+    "pdf": "../pdf_docs/28.09.26.pdf",
+    "tex": "../tex_docs/28.09.26.tex"
+  }
+},
+  {
+  "date": "2026-09-24",
+  "ktpRefs": [],
+  "href": "24.09.26.html",
+  "title": "Увидеть структуру уравнения",
+  "navTitle": "Увидеть структуру уравнения",
+  "navSubtitle": "Интерактивный конспект Ярослава Гаврилова: тригонометрические уравнения, вынесение общего множителя, группировка, однородные уравнения первой степени и отбор корней.",
+  "summary": "Интерактивный конспект Ярослава Гаврилова: тригонометрические уравнения, вынесение общего множителя, группировка, однородные уравнения первой степени и отбор корней.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ege14_04",
+      "evidenceAnchor": "factor",
+      "relation": "touched",
+      "label": "Формулы двойного аргумента в уравнении · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_02",
+      "evidenceAnchor": "group",
+      "relation": "touched",
+      "label": "Решение тригонометрического уравнения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_17",
+      "evidenceAnchor": "factor",
+      "relation": "touched",
+      "label": "Проверка потери корней при преобразованиях · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_06",
+      "evidenceAnchor": "homogeneous",
+      "relation": "touched",
+      "label": "Однородное тригонометрическое уравнение · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege07_11",
+      "evidenceAnchor": "homogeneous",
+      "relation": "touched",
+      "label": "Простейшее тригонометрическое уравнение tg x = a · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_14",
+      "evidenceAnchor": "selection",
+      "relation": "touched",
+      "label": "Отбор корней на отрезке · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_13",
+      "evidenceAnchor": "factor",
+      "relation": "touched",
+      "label": "Запись общей серии решений",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "24.09.26.html",
+    "pdf": "../pdf_docs/24.09.26.pdf",
+    "tex": "../tex_docs/24.09.26.tex",
+    "lab": "24.09.26-lab.html"
+  }
+},
+  {
+  "date": "2026-09-21",
+  "ktpRefs": [],
+  "href": "21.09.26.html",
+  "title": "Формулы как инструмент решения",
+  "navTitle": "Формулы как инструмент решения",
+  "navSubtitle": "Интерактивный конспект Ярослава Гаврилова: тригонометрические формулы и приведение уравнений к одной функции и одному аргументу.",
+  "summary": "Интерактивный конспект Ярослава Гаврилова: тригонометрические формулы и приведение уравнений к одной функции и одному аргументу.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ege08_13",
+      "evidenceAnchor": "identity",
+      "relation": "touched",
+      "label": "Основное тригонометрическое тождество · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege08_14",
+      "evidenceAnchor": "sum",
+      "relation": "touched",
+      "label": "Формулы приведения · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege08_15",
+      "evidenceAnchor": "double",
+      "relation": "touched",
+      "label": "Формулы двойного угла · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_04",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Формулы двойного аргумента в уравнении · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_07",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Замена переменной в тригонометрическом уравнении · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_02",
+      "evidenceAnchor": "method",
+      "relation": "touched",
+      "label": "Решение тригонометрического уравнения",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "21.09.26.html",
+    "pdf": "../pdf_docs/21.09.26.pdf",
+    "tex": "../tex_docs/21.09.26.tex"
+  }
+},
+  {
+  "date": "2026-09-19",
+  "ktpRefs": [],
+  "href": "19.09.26.html",
+  "title": "Тригонометрические уравнения",
+  "navTitle": "Тригонометрические уравнения",
+  "navSubtitle": "Тригонометрические уравнения: персональный материал Ярослава Гаврилова, 19.09.2026.",
+  "summary": "Тригонометрические уравнения: персональный материал Ярослава Гаврилова, 19.09.2026.",
+  "topics": [],
+  "outcomes": [
+    {
+      "competencyId": "ege08_12",
+      "evidenceAnchor": "theory",
+      "relation": "touched",
+      "label": "Тригонометрические значения табличных углов · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege07_09",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Простейшее тригонометрическое уравнение sin x = a · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege07_10",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Простейшее тригонометрическое уравнение cos x = a · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_13",
+      "evidenceAnchor": "examples",
+      "relation": "touched",
+      "label": "Запись общей серии решений · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege12_02",
+      "evidenceAnchor": "inverse",
+      "relation": "touched",
+      "label": "Множество значений функции · исторический охват",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "ege14_02",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Решение тригонометрического уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "ege12_06",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Периодичность функции",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "19.09.26.html",
+    "pdf": "../pdf_docs/19.09.26.pdf",
+    "tex": "../tex_docs/19.09.26.tex",
+    "lab": "19.09.26-lab.html"
+  }
+}
 ];
 
 export function compareLessonsNewestFirst(left,right){return right.date.localeCompare(left.date);}

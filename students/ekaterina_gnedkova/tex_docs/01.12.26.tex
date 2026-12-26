@@ -1,0 +1,226 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{geometry,microtype,setspace,parskip}
+\usepackage{xcolor,tikz,pgfplots,booktabs,tabularx,fancyhdr,enumitem}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\pgfplotsset{compat=1.18}
+\geometry{left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=15pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{secondary}{HTML}{94512F}
+\definecolor{textgray}{HTML}{333333}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small Графики функций}\fancyhead[R]{\small Екатерина Гнедкова}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\newcommand{\topic}[1]{\section*{\color{darkaccent}#1}}
+\newcommand{\key}[1]{\textcolor{darkaccent}{\textbf{#1}}}
+\newcommand{\checkitem}[1]{\par\(\square\)\enspace #1}
+\newcommand{\task}[3]{\noindent\begin{minipage}[c]{0.43\linewidth}\raggedright\textbf{#1.} #2\end{minipage}\hfill\begin{minipage}[c]{0.54\linewidth}\centering\pgfplotsset{school/.append style={width=8.6cm,height=8.6cm}} #3\end{minipage}\par\vspace{10mm}}
+\pgfplotsset{school/.style={width=7.7cm,height=7.0cm,axis lines=middle,axis line style={-Stealth,black!75},xlabel={$x$},ylabel={$y$},xtick distance=1,ytick distance=1,grid=major,major grid style={draw=black!13,line width=.3pt},tick label style={font=\scriptsize},tick style={black!50},unit vector ratio=1 1,samples=200,clip=true,axis on top=false,scaled ticks=false},curve/.style={accent,very thick,no marks},other/.style={secondary,very thick,no marks},dots/.style={only marks,mark=*,mark size=2pt,accent},asym/.style={black!55,dashed,thin,no marks}}
+% Graph windows are explicit. Points and formulas are defined in the same coordinate system.
+\newcommand{\graph}[5]{\begin{tikzpicture}\begin{axis}[school,xmin=#1,xmax=#2,ymin=#3,ymax=#4]#5\end{axis}\end{tikzpicture}}
+\newcommand{\pt}[3]{\addplot[dots] coordinates {(#1,#2)};\node[font=\scriptsize,anchor=south west,inner sep=2pt,fill=white,fill opacity=.9,text opacity=1] at (axis cs:#1,#2) {$#3$};}
+\begin{document}
+\shorthandoff{"}
+\begin{titlepage}
+\thispagestyle{empty}\centering\rmfamily
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{16mm}{\Huge Чек-лист\par}
+\vspace{10mm}{\LARGE\color{accent} Восстановление формул функций\\[2mm] по графикам\par}
+\vspace{14mm}{\large Прямая, парабола и гипербола\par}
+\vspace{5mm}Подготовка к ЕГЭ по профильной математике\par
+\vfill{\large Екатерина Гнедкова\par}
+\vspace{9mm}1 декабря 2026 г.\par
+\vspace{17mm}{\small Лёвин Артём Александрович\\эксклюзивно для Екатерины Гнедковой\par}
+\vspace{18mm}\begin{tikzpicture}\draw[accent,line width=.8pt] (0,0) .. controls (2,0.8) and (4,-.8) .. (6,0) .. controls (8,.8) and (10,-.8) .. (12,0);\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\topic{1. Узловые точки и уравнение прямой}
+\key{Главная идея.} Если график проходит через точку $(x_0;y_0)$, то $f(x_0)=y_0$. Узловой точкой будем называть точку графика с целыми координатами, которую можно точно считать по сетке. Для восстановления формулы удобно выбирать именно такие точки.
+
+Линейная функция $f(x)=kx+b$ определяется двумя коэффициентами. Достаточно двух точек с различными абсциссами.
+
+\key{Способ 1. Система уравнений.} На графике отмечены $A(-1;-3)$ и $B(3;4)$. Найдём $f(-5)$.
+
+\noindent\begin{minipage}[c]{.48\linewidth}
+\[
+\begin{cases}-k+b=-3,\\3k+b=4.\end{cases}
+\]
+Вычтем первое уравнение из второго:
+\[4k=7,\quad k=\frac74.\]
+Из первого уравнения:
+\[b=k-3=-\frac54.\]
+\end{minipage}\hfill\begin{minipage}[c]{.5\linewidth}\centering
+\graph{-3}{5}{-5}{6}{\addplot[curve,samples=2,domain=-3:5]{7*x/4-5/4};\pt{-1}{-3}{A}\pt{3}{4}{B}\draw[secondary,dashed,thick] (axis cs:-1,-3)--(axis cs:3,-3)--(axis cs:3,4);\node[font=\small,below] at (axis cs:1,-3){$4$};\node[font=\small,right] at (axis cs:3,.5){$7$};}
+\end{minipage}
+
+\key{Способ 2. Угловой коэффициент по клеткам.}
+\[ k=\frac{y_2-y_1}{x_2-x_1}=\frac{4-(-3)}{3-(-1)}=\frac74,\qquad b=y_1-kx_1=-\frac54.\]
+Восстановим формулу и подставим требуемый аргумент:
+\[f(x)=\frac74x-\frac54,\qquad f(-5)=-\frac{35}{4}-\frac54=-10.\]
+\key{Проверка.} Обе исходные точки удовлетворяют найденной формуле.
+\clearpage
+\topic{2. Быстрые способы и пересечение прямых}
+\key{Как определить знак $k$.} При движении слева направо возрастающая прямая имеет $k>0$, убывающая --- $k<0$, горизонтальная --- $k=0$. Для острого угла $\alpha$ между наклонной прямой и горизонталью $|k|=\tg\alpha$ (при одинаковых масштабах осей). При стандартном угле наклона $\varphi\in[0;180^\circ)$ к положительному направлению оси $Ox$ имеем $k=\tg\varphi$.
+
+\key{Свободный коэффициент.} $b=f(0)$ --- ордината точки пересечения прямой с осью $Oy$. Считывайте её непосредственно, если значение видно точно. Иначе найдите $b=y_0-kx_0$ по узловой точке.
+
+\key{Пересечение двух графиков.} Пусть $f(x)=kx+b$, $g(x)=mx+n$. Общая точка имеет одинаковые абсциссу и ординату на обоих графиках:
+\[ f(x)=g(x)\quad\Longleftrightarrow\quad kx+b=mx+n.\]
+Если $k\ne m$, то $x=\dfrac{n-b}{k-m}$. Подстановка в любую формулу даёт ординату. Если $k=m$, прямые параллельны при $b\ne n$ и совпадают при $b=n$.
+
+\begin{minipage}[c]{.47\linewidth}
+\key{Пример.} Даны $f(x)=2x-1$ и $g(x)=-x+4$.
+\[2x-1=-x+4,\]
+\[3x=5,\qquad x=\frac53.\]
+\[y=2\cdot\frac53-1=\frac73.\]
+Точка пересечения:
+\[P\left(\frac53;\frac73\right).\]
+\end{minipage}\hfill\begin{minipage}[c]{.51\linewidth}\centering
+\graph{-2}{5}{-4}{6}{\addplot[curve,samples=2,domain=-2:5]{2*x-1};\addplot[other,samples=2,domain=-2:5]{-x+4};\addplot[dots] coordinates {(1.6666667,2.3333333)};\node[above right,font=\scriptsize] at (axis cs:1.6666667,2.3333333){$P$};\node[accent,font=\small] at (axis cs:2.7,5){$f$};\node[secondary,font=\small] at (axis cs:4,1){$g$};}
+\end{minipage}
+
+\checkitem{Различаю абсциссу $x$ и ординату $y$.}
+\checkitem{Могу восстановить обе формулы и приравнять их правые части.}
+\clearpage
+\topic{3. Парабола: три коэффициента}
+Квадратичная функция имеет вид $f(x)=ax^2+bx+c$, где $a\ne0$. Вершину обозначим $V(h;v)$. Эквивалентная форма: $f(x)=a(x-h)^2+v$.
+
+\key{Три быстрых приёма.}
+\begin{itemize}
+\item $c=f(0)$ --- ордината пересечения с осью $Oy$.
+\item $a=f(h+1)-v$ (или $a=f(h-1)-v$). От вершины смещаемся по $x$ на единицу и измеряем изменение $y$ со знаком. В общем случае $a=\dfrac{y-v}{(x-h)^2}$ при $x\ne h$.
+\item $h=-\dfrac{b}{2a}$, следовательно, $b=-2ah$. Если $a>0$, ветви направлены вверх; если $a<0$, вниз.
+\end{itemize}
+\begin{minipage}[c]{.48\linewidth}
+\key{Пример.} $V(1;-2)$, $P(2;0)$.
+\[a=0-(-2)=2,\]
+\[b=-2\cdot2\cdot1=-4,\]
+\[c=f(0)=0.\]
+Получаем $f(x)=2x^2-4x$.
+\end{minipage}\hfill\begin{minipage}[c]{.5\linewidth}\centering
+\graph{-3}{5}{-4}{5}{\addplot[curve,domain=-3:5]{2*(x-1)^2-2};\pt{1}{-2}{V}\pt{2}{0}{P}\draw[secondary,dashed,thick] (axis cs:1,-2)--(axis cs:2,-2)--(axis cs:2,0);\node[below,font=\scriptsize] at (axis cs:1.5,-2){$1$};\node[right,font=\scriptsize] at (axis cs:2,-1){$2$};}
+\end{minipage}
+
+\key{Универсальный способ.} Если вершину или значение $c$ трудно считать точно, возьмите три узловые точки с разными абсциссами. Например, $(-2;3)$, $(0;-1)$, $(2;-1)$:
+\[
+\begin{cases}4a-2b+c=3,\\c=-1,\\4a+2b+c=-1.\end{cases}
+\quad\Longrightarrow\quad
+\begin{cases}4a-2b=4,\\4a+2b=0.\end{cases}
+\]
+Сложив уравнения, получим $a=\frac12$, затем $b=-1$. Итак, $f(x)=\frac12x^2-x-1$. Если часть коэффициентов уже найдена, достаточно подставить нужное число дополнительных точек.
+\clearpage
+\topic{4. Как сопоставить формулу и параболу}
+Сначала сравните направление ветвей по знаку $a$. Если этого недостаточно, вычислите абсциссу вершины $h=-b/(2a)$ и сравните с графиком. Для проверки используйте также $c=f(0)$ и любую точку графика. Если вершины совпадают, сравните $a$ по ширине параболы или по значению в другой точке.
+
+\key{Пример.} Какая из кривых соответствует формулам $f(x)=x^2-2x-3$ и $g(x)=x^2+4x+1$?
+\begin{center}
+\graph{-5}{4}{-5}{5}{\addplot[curve,domain=-5:4]{x^2-2*x-3};\addplot[other,domain=-5:4]{x^2+4*x+1};\addplot[dots] coordinates {(1,-4) (-2,-3)};\node[accent,font=\small] at (axis cs:3.2,3.8){I};\node[secondary,font=\small] at (axis cs:-4.3,3.8){II};}
+\end{center}
+\[h_f=-\frac{-2}{2\cdot1}=1,\qquad h_g=-\frac{4}{2\cdot1}=-2.\]
+Кривая I имеет вершину с абсциссой $1$, поэтому соответствует $f$. Кривая II соответствует $g$. Проверим свободные коэффициенты: $f(0)=-3$, $g(0)=1$. Оба значения согласуются с рисунком.
+
+\key{Контрольные вопросы к себе}
+\checkitem{Могу определить знак $a$ по направлению ветвей.}
+\checkitem{Понимаю, что $c$ связано с осью $Oy$, а координаты вершины вычисляются отдельно.}
+\checkitem{Использую смещение на одну единицу по оси $Ox$, учитывая масштаб сетки.}
+\checkitem{Если быстрый способ не даёт точного значения, составляю систему по узловым точкам.}
+\clearpage
+\topic{5. Гипербола и её асимптоты}
+Удобная форма дробно-линейной функции:
+\[f(x)=\frac{k}{x-p}+q,\qquad k\ne0,\qquad x\ne p.\]
+Вертикальная асимптота --- прямая $x=p$, горизонтальная --- $y=q$. Ветви графика приближаются к этим прямым. Для восстановления $k$ достаточно одной точки $(x_0;y_0)$:
+\[k=(x_0-p)(y_0-q).\]
+\begin{minipage}[c]{.47\linewidth}
+\key{Пример.} Асимптоты $x=1$ и $y=-1$, точка $A(3;2)$.
+\[k=(3-1)(2+1)=6.\]
+\[f(x)=\frac6{x-1}-1.\]
+Например, $f(4)=1$.
+\end{minipage}\hfill\begin{minipage}[c]{.51\linewidth}\centering
+\graph{-4}{6}{-6}{5}{\addplot[asym] coordinates {(1,-6)(1,5)};\addplot[asym] coordinates {(-4,-1)(6,-1)};\addplot[curve,domain=-4:.94]{6/(x-1)-1};\addplot[curve,domain=1.06:6]{6/(x-1)-1};\pt{3}{2}{A}}
+\end{minipage}
+
+\key{Если знаменатель имеет вид $ux+w$.} При $u\ne0$ вертикальная асимптота функции $\dfrac{k}{ux+w}+q$ ($k\ne0$) задаётся уравнением $x=-w/u$. Горизонтальная --- $y=q$.
+
+\key{Общий вид.} Для $f(x)=\dfrac{Ax+B}{Cx+D}$, если $C\ne0$ и $AD-BC\ne0$,
+\[x=-\frac DC,\qquad y=\frac AC,\qquad x\ne-\frac DC.\]
+Например, $\dfrac{2x-3}{4x-5}$ имеет асимптоты $x=\frac54$ и $y=\frac12$. Здесь $D=-5$. При $AD-BC=0$ получается постоянная функция с исключённой точкой, поэтому вертикальной асимптоты нет.
+
+\key{Важно.} При восстановлении общего вида все четыре коэффициента одновременно умножаются на одно ненулевое число без изменения функции. Удобно привести коэффициент при $x$ в знаменателе к единице. Если асимптоты не видны точно, подставляйте узловые точки в нормированную дробь $\dfrac{mx+n}{x+r}$ и решайте систему с проверкой ОДЗ.
+\clearpage
+\topic{6. Алгоритм: восстановление формулы по графику}
+\vspace{7mm}
+\begin{center}
+\begin{tikzpicture}[node distance=10mm,>=Stealth,arr/.style={->,thick,draw=darkaccent},term/.style={ellipse,draw=accent,align=center,text width=5.5cm,minimum height=10mm},act/.style={rounded corners=2pt,draw=accent,align=center,text width=9.7cm,inner sep=7pt},dec/.style={diamond,aspect=3,draw=accent,align=center,text width=4.3cm,inner sep=2pt}]
+\node[term] (start) {Определите тип графика};
+\node[act,below=of start] (form) {Запишите общий вид функции и её ограничения};
+\node[dec,below=of form] (choice) {Можно точно считать нужные параметры?};
+\node[act,text width=5.5cm,below left=14mm and -17mm of choice] (fast) {Используйте наклон прямой, вершину параболы, пересечение с $Oy$ или асимптоты};
+\node[act,text width=5.5cm,below right=14mm and -17mm of choice] (nodes) {Выберите узловые точки и составьте уравнения для неизвестных коэффициентов};
+\node[act,below=58mm of choice] (solve) {Найдите оставшиеся коэффициенты по узловым точкам, если они ещё неизвестны};
+\node[act,below=of solve] (verify) {Сверьте формулу с точками графика и ОДЗ};
+\node[term,below=of verify] (end) {Вычислите требуемое значение или координату};
+\draw[arr] (start)--(form);\draw[arr](form)--(choice);
+\draw[arr](choice.west)-|node[pos=.25,above,font=\small]{да}(fast.north);
+\draw[arr](choice.east)-|node[pos=.25,above,font=\small]{нет}(nodes.north);
+\draw[arr](fast.south) -- (fast.south |- solve.north);\draw[arr](nodes.south) -- (nodes.south |- solve.north);\draw[arr](solve)--(verify);\draw[arr](verify)--(end);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{Тренировочный блок}
+\textit{Путь А. 10 заданий.} Координаты отмеченных точек считывайте по сетке. В заданиях с гиперболами пунктир показывает асимптоты. Восстанавливайте формулы точно, используя дроби при необходимости.
+\subsection*{Прямые: базовые навыки}
+\task{1}{На рисунке изображён график линейной функции $f(x)=kx+b$. Используя отмеченные точки $A$ и $B$, найдите коэффициенты $k$ и $b$, затем вычислите $f(5)$.}{\graph{-4}{5}{-4}{5}{\addplot[curve,samples=2,domain=-4:5]{x+1};\pt{-2}{-1}{A}\pt{2}{3}{B}}}
+\task{2}{График функции $f(x)=kx+b$ убывает. Определите угловой коэффициент по точкам $A$ и $B$, восстановите формулу функции и найдите $f(5)$.}{\graph{-5}{5}{-3}{7}{\addplot[curve,samples=2,domain=-5:5]{-3*x/4+11/4};\pt{-3}{5}{A}\pt{1}{2}{B}}}
+\clearpage
+\topic{Тренировочный блок: пересечение и парабола}
+\task{3}{На рисунке представлены две прямые: $f$ (точки $A$, $B$) и $g$ (точки $C$, $D$). По отмеченным точкам восстановите формулы обеих функций. Вычислите абсциссу и ординату их точки пересечения.}{\graph{-2}{6}{-4}{6}{\addplot[curve,samples=2,domain=-2:6]{1.5*x-2};\addplot[other,samples=2,domain=-2:6]{-.5*x+3};\pt{0}{-2}{A}\pt{2}{1}{B}\addplot[only marks,mark=*,mark size=2pt,secondary] coordinates {(0,3)(4,1)};\node[font=\scriptsize,anchor=south west,inner sep=2pt,fill=white] at (axis cs:0,3){$C$};\node[font=\scriptsize,anchor=south west,inner sep=2pt,fill=white] at (axis cs:4,1){$D$};\node[accent,font=\small,anchor=south east] at (axis cs:4,4){$f$};\node[secondary,font=\small,anchor=south west] at (axis cs:5,.5){$g$};}}
+\task{4}{Изображена парабола $f(x)=ax^2+bx+c$. Используйте её вершину $V$ и точку $P$, чтобы определить коэффициент $a$. Восстановите формулу и найдите значение $f(-2)$.}{\graph{-3}{5}{-5}{7}{\addplot[curve,domain=-3:5]{(x-1)^2-3};\pt{1}{-3}{V}\pt{2}{-2}{P}}}
+\clearpage
+\topic{Тренировочный блок: параболы}
+\task{5}{Парабола имеет ветви, направленные вниз. По вершине $V$ и точке $P$ найдите $a$, затем вычислите $b$ и $c$ в формуле $f(x)=ax^2+bx+c$. Найдите $f(2)$.}{\graph{-5}{4}{-7}{5}{\addplot[curve,domain=-5:4]{-2*(x+1)^2+3};\pt{-1}{3}{V}\pt{0}{1}{P}}}
+\task{6}{На параболе $f(x)=ax^2+bx+c$ отмечены три узловые точки $A$, $B$ и $C$. Восстановите формулу функции с помощью системы уравнений и вычислите $f(4)$.}{\graph{-5}{5}{-5}{6}{\addplot[curve,domain=-5:5]{.5*x^2+x-2};\pt{-4}{2}{A}\pt{0}{-2}{B}\pt{2}{2}{C}}}
+\clearpage
+\topic{Тренировочный блок: сопоставление и гипербола}
+\task{7}{На координатной плоскости изображены две параболы I и II. Установите, какая из них соответствует каждой формуле: \[f(x)=x^2-4x+2,\]\[g(x)=x^2+2x-2.\] Обоснуйте ответ с помощью абсцисс вершин.}{\graph{-5}{6}{-5}{6}{\addplot[curve,domain=-5:6]{x^2-4*x+2};\addplot[other,domain=-5:6]{x^2+2*x-2};\node[accent,font=\small,anchor=south east] at (axis cs:4.5,4.25){I};\node[secondary,font=\small,anchor=south west] at (axis cs:-3.7,4.29){II};}}
+\task{8}{График задан формулой $f(x)=\dfrac{k}{x}+q$. По пунктирной горизонтальной асимптоте найдите $q$, а по отмеченной точке $A$ вычислите $k$. Определите $f(-4)$.}{\graph{-5}{5}{-6}{5}{\addplot[asym] coordinates {(0,-6)(0,5)};\addplot[asym] coordinates {(-5,-1)(5,-1)};\addplot[curve,domain=-5:-.04]{4/x-1};\addplot[curve,domain=.04:5]{4/x-1};\pt{2}{1}{A}}}
+\clearpage
+\topic{Тренировочный блок: дробно-линейные функции}
+\task{9}{На рисунке изображён график $f(x)=\dfrac{k}{x-p}+q$. Считайте значения $p$ и $q$ по асимптотам, затем определите $k$ с помощью точки $A$. Запишите формулу, область определения и найдите $f(4)$.}{\graph{-5}{6}{-6}{6}{\addplot[asym] coordinates {(1,-6)(1,6)};\addplot[asym] coordinates {(-5,2)(6,2)};\addplot[curve,domain=-5:.94]{-6/(x-1)+2};\addplot[curve,domain=1.06:6]{-6/(x-1)+2};\pt{3}{-1}{A}}}
+\task{10}{График дробно-линейной функции имеет вид $f(x)=\dfrac{mx+n}{x+r}$. По двум асимптотам и точке $A$ восстановите коэффициенты $m,n,r$. Укажите область определения и вычислите $f(6)$.}{\graph{-7}{5}{-5}{6}{\addplot[asym] coordinates {(-2,-5)(-2,6)};\addplot[asym] coordinates {(-7,1)(5,1)};\addplot[curve,domain=-7:-2.06]{1+4/(x+2)};\addplot[curve,domain=-1.94:5]{1+4/(x+2)};\pt{0}{3}{A}}}
+\clearpage
+\topic{Ответы}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule № & Ответ \\\midrule
+1 & $k=1$, $b=1$; $f(x)=x+1$; $f(5)=6$.\\
+2 & $k=-\frac34$, $b=\frac{11}{4}$; $f(x)=-\frac34x+\frac{11}{4}$; $f(5)=-1$.\\
+3 & $f(x)=\frac32x-2$, $g(x)=-\frac12x+3$; $P\left(\frac52;\frac74\right)$.\\
+4 & $a=1$, $b=-2$, $c=-2$; $f(x)=x^2-2x-2$; $f(-2)=6$.\\
+5 & $a=-2$, $b=-4$, $c=1$; $f(x)=-2x^2-4x+1$; $f(2)=-15$.\\
+6 & $a=\frac12$, $b=1$, $c=-2$; $f(x)=\frac12x^2+x-2$; $f(4)=10$.\\
+7 & $f$ --- I ($h=2$); $g$ --- II ($h=-1$).\\
+8 & $q=-1$, $k=4$; $f(x)=\frac4x-1$; $f(-4)=-2$.\\
+9 & $p=1$, $q=2$, $k=-6$; $f(x)=-\frac6{x-1}+2$; $x\ne1$; $f(4)=0$.\\
+10 & $m=1$, $n=6$, $r=2$; $f(x)=\frac{x+6}{x+2}$; $x\ne-2$; $f(6)=\frac32$.\\
+\bottomrule
+\end{tabularx}
+\vspace{6mm}
+\topic{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule График & Быстрый маршрут \\\midrule
+Прямая & $k=\dfrac{\Delta y}{\Delta x}$, $b=y_0-kx_0$.\\
+Парабола & $a=\dfrac{y-v}{(x-h)^2}$ при $x\ne h$, $b=-2ah$, $c=f(0)$.\\
+Гипербола & $x=p$, $y=q$, $k=(x_0-p)(y_0-q)$.\\
+Пересечение & Приравняйте формулы; найденный $x$ подставьте в одну из них.\\
+\bottomrule
+\end{tabularx}
+\end{document}

@@ -1,0 +1,446 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{helvet}
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage{fontspec}
+  \setmainfont{DejaVu Sans}
+  \setsansfont{DejaVu Sans}
+  \renewcommand{\familydefault}{\sfdefault}
+\fi
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{icomma}
+\usepackage[a4paper,margin=23mm,headheight=16pt]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{parskip,fancyhdr,setspace,xcolor}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=*,itemsep=12pt,topsep=6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Логарифмические неравенства}
+\rhead{\small Николь Саркисьянц}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\sect}[1]{\par\medskip{\Large\bfseries\color{darkaccent}#1}\par\smallskip}
+\newcommand{\key}[1]{\textcolor{darkaccent}{\textbf{#1}}}
+\tikzset{flowstart/.style={ellipse,draw=accent,fill=accent!6,minimum width=38mm,minimum height=10mm,align=center},flowaction/.style={rectangle,rounded corners=3pt,draw=accent,fill=accent!4,text width=75mm,minimum height=12mm,align=center,inner sep=5pt},flowchoice/.style={diamond,aspect=3,draw=accent,fill=accent!4,text width=44mm,align=center,inner sep=1pt},flowarrow/.style={-{Stealth[length=2.7mm]},thick,draw=darkaccent}}
+\begin{document}
+\raggedright
+\setlength{\emergencystretch}{3em}
+\begin{titlepage}
+\centering
+\vspace*{18mm}
+{\large\color{accent}\bfseries МАТЕМАТИКА\par}
+\vspace{22mm}
+{\Huge\bfseries Чек-лист\par}
+\vspace{8mm}
+{\LARGE\color{darkaccent} Сложные логарифмические\\ и показательные неравенства\par}
+\vspace{13mm}
+{\large Подготовка к профильному ЕГЭ по математике\par}
+\vspace{18mm}
+{\Large Николь Саркисьянц\par}
+\vspace{6mm}
+{\large 18 декабря 2026 г.\par}
+\vfill
+{\large Лёвин Артём Александрович\par}
+{\large эксклюзивно для Николь Саркисьянц\par}
+\vspace{13mm}
+\begin{tikzpicture}
+\draw[accent,line width=1.1pt] (0,0) .. controls (3,1.3) and (5,-1) .. (8,0.3);
+\draw[accent!45,line width=.6pt] (0,.15) .. controls (3,.9) and (5,-.7) .. (8,.45);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+
+\sect{1. Область допустимых значений}
+В сложных неравенствах сначала определите, при каких значениях переменной существует исходное выражение.
+\[
+ \log_a b\text{ существует при }a>0,\quad a\ne1,\quad b>0.
+\]
+Знаменатели должны отличаться от нуля. Например,
+\[
+\frac{1}{\log_3(x-2)}:\quad x-2>0,\quad x-2\ne1,
+\qquad x>2,\quad x\ne3.
+\]
+После упрощения сохраняйте все ограничения исходной записи. Сокращение дроби может скрыть запрещённую точку.
+
+\sect{2. Формулы преобразования логарифмов}
+При допустимых основаниях и положительных аргументах:
+\begin{align*}
+\log_a(uv)&=\log_a u+\log_a v,\\
+\log_a\frac{u}{v}&=\log_a u-\log_a v,\\
+\log_a(u^r)&=r\log_a u,\\
+\log_{a^k}u&=\frac{1}{k}\log_a u\quad(k\ne0),\\
+\frac{\log_a u}{\log_a v}&=\log_v u\quad(v\ne1),\\
+\log_a b&=\frac{1}{\log_b a}\quad(b\ne1).
+\end{align*}
+В частности, для любого $u\ne0$ и натурального $m$:
+\[
+\log_a(u^{2m})=2m\log_a|u|.
+\]
+При положительном $u$ модуль раскрывается как $u$.
+\[
+\log_{1/6}u=-\log_6u,\qquad
+\log_{1/6}(u^2)=-2\log_6|u|.
+\]
+\key{Следите за скобками:} $(\log_a u)^2$ означает квадрат значения логарифма; $\log_a(u^2)$ означает логарифм квадрата аргумента.
+
+\clearpage
+\sect{3. Метод интервалов}
+Для дробно-рационального неравенства перенесите все слагаемые в одну часть и приведите к общему знаменателю. Найдите нули числителя и знаменателя; отметьте их на числовой прямой, учитывая ОДЗ. Определите знак на каждом промежутке, подставляя пробную точку.
+
+\key{Пример.} Решите $\dfrac{x+2}{x-4}\ge0$.
+\[
+x+2=0\Rightarrow x=-2,\qquad x-4=0\Rightarrow x=4.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+\draw[-{Stealth}] (-4,0)--(6,0) node[right]{$x$};
+\draw[accent,very thick] (-3.9,.13)--(-2,.13);
+\draw[accent,very thick] (4,.13)--(5.8,.13);
+\fill[accent] (-2,0) circle(2.4pt);
+\draw[accent,thick,fill=white] (4,0) circle(2.6pt);
+\node[below=4pt] at (-2,0){$-2$};
+\node[below=4pt] at (4,0){$4$};
+\node[above=7pt] at (-3,0){$+$};
+\node[above=7pt] at (1,0){$-$};
+\node[above=7pt] at (5,0){$+$};
+\end{tikzpicture}
+\end{center}
+В точке $x=0$ дробь равна $-\tfrac12$. Слева от $-2$ и справа от $4$ знаки положительные.
+\[
+\boxed{x\in(-\infty;-2]\cup(4;+\infty)}
+\]
+Нуль знаменателя всегда исключается. Нуль числителя включается при нестрогом неравенстве, если он принадлежит ОДЗ. При корнях чётной кратности знак множителя при переходе через корень сохраняется.
+
+\sect{4. Когда знаменатель заведомо положителен}
+Если $B(x)\ne0$, то $B(x)^2>0$. Поэтому
+\[
+\frac{A(x)}{B(x)^2}\le0
+\iff
+\begin{cases}
+A(x)\le0,\\
+B(x)\ne0
+\end{cases}
+\quad\text{на исходной ОДЗ.}
+\]
+В общем случае для положительной дроби возможны два сочетания: оба выражения положительны или оба отрицательны. Для отрицательной дроби знаки противоположны. Для нестрогого знака отдельно учитывайте нуль числителя.
+
+\clearpage
+\sect{5. Разложение квадратного трёхчлена}
+Если $x_1,x_2$ --- действительные корни $ax^2+bx+c=0$, где $a\ne0$, то
+\[
+ax^2+bx+c=a(x-x_1)(x-x_2).
+\]
+Для приведённого квадратного уравнения $t^2+pt+q=0$ по теореме Виета:
+\[
+t_1+t_2=-p,\qquad t_1t_2=q.
+\]
+В общем случае сумма равна $-b/a$, произведение --- $c/a$.
+
+\key{Пример.} Разложим числитель из сложного неравенства:
+\[
+9^x-3^{x+2}+8=(3^x)^2-9\cdot3^x+8.
+\]
+При $t=3^x>0$ имеем $t^2-9t+8$. Корни $1$ и $8$, следовательно
+\[
+9^x-3^{x+2}+8=(3^x-1)(3^x-8).
+\]
+
+\sect{6. Сравнение логарифмов}
+При $a>1$ функция $\log_a x$ возрастает; при $0<a<1$ убывает. При одинаковом основании сравнивайте аргументы с учётом монотонности.
+\[
+\log_5 2<\log_5 5=1<\log_5 8.
+\]
+Чтобы сравнить $\log_5 8$ и $\log_3 8$, воспользуйтесь обратным логарифмом:
+\[
+\log_8 5>\log_8 3>0
+\quad\Rightarrow\quad
+\frac1{\log_8 5}<\frac1{\log_8 3}.
+\]
+Получаем $\log_5 8<\log_3 8$. При переходе к обратным положительным числам знак меняется.
+\[
+\boxed{0<\log_5 2<1<\log_5 8<\log_3 8}
+\]
+Так можно обосновать взаимное расположение границ без приближённых вычислений.
+
+\clearpage
+\sect{7. Пример: квадрат в знаменателе}
+Рассмотрим неравенство с числителем и знаменателем, изученными на занятии:
+\[
+\frac{9^x-3^{x+2}+8}
+ {\left(\log_6(5^x-2)-1\right)^2}\le0.
+\]
+К такому знаменателю приводит свёртывание полного квадрата: при $u=5^x-2>0$,
+\[
+(\log_6u)^2-2\log_6u+1=(\log_6u-1)^2.
+\]
+\key{Шаг 1.} ОДЗ: $5^x-2>0$, то есть $x>\log_5 2$.
+Знаменатель не равен нулю:
+\[
+\log_6(5^x-2)\ne1\Rightarrow 5^x\ne8\Rightarrow x\ne\log_5 8.
+\]
+\key{Шаг 2.} На ОДЗ знаменатель строго положителен. Решаем
+\[
+(3^x-8)(3^x-1)\le0.
+\]
+Поскольку $3^x$ возрастает, нули множителей равны $0$ и $\log_3 8$. Пробная точка $x=1$ даёт отрицательный знак. Решение числителя: $[0;\log_3 8]$.
+
+\key{Шаг 3.} Пересекаем с ОДЗ и исключаем запрещённую точку. Порядок границ обоснован в разделе 6.
+\begin{center}
+\begin{tikzpicture}[x=1cm]
+\draw[-{Stealth}] (0,0)--(13.5,0) node[right]{$x$};
+\draw[accent,very thick] (3,.13)--(11.5,.13);
+\foreach \p in {3,7.3}{\draw[accent,thick,fill=white] (\p,0) circle(2.5pt);}
+\fill[accent] (11.5,0) circle(2.5pt);
+\draw (1,-.09)--(1,.09);
+\node[below=4pt] at (1,0){$0$};
+\node[below=4pt] at (3,0){$\log_5 2$};
+\node[below=4pt] at (7.3,0){$\log_5 8$};
+\node[below=4pt] at (11.5,0){$\log_3 8$};
+\end{tikzpicture}
+\end{center}
+\[
+\boxed{(\log_5 2;\log_5 8)\cup(\log_5 8;\log_3 8]}
+\]
+Схема показывает порядок границ; расстояния условны.
+
+\clearpage
+\sect{8. Пример: единое основание}
+Начните с узнавания формул. Например, на исходной ОДЗ:
+\[
+\frac{\log_2 27}{\log_2(x/81)}
+=\frac{\log_3 27}{\log_3(x/81)}
+=\frac{3}{\log_3x-4},
+\]
+\[
+\frac{\log_5 9}{\log_5(x/27)}
+=\frac{2}{\log_3x-3}.
+\]
+Условия: $x>0$, $x\ne81$, $x\ne27$. В разобранном ходе решения после приведения логарифмов и работы со знаками получилось
+\[
+\frac{3}{\log_3x-4}\le
+\left(1+\frac{1}{\log_3x-4}\right)\frac{2}{\log_3x-3}.
+\]
+Заметим, что $\log_3x-3=(\log_3x-4)+1$.
+Положим $t=\log_3x-4$; тогда $t\ne0$, $t\ne-1$.
+\[
+\frac3t\le\left(1+\frac1t\right)\frac2{t+1}
+=\frac{t+1}{t}\cdot\frac2{t+1}=\frac2t.
+\]
+\[
+\frac1t\le0\iff t<0.
+\]
+При обратной замене:
+\[
+\log_3x-4<0\iff 0<x<3^4=81.
+\]
+Сокращённый множитель $t+1$ сохраняет запрет $t\ne-1$, то есть $x\ne27$.
+\[
+\boxed{x\in(0;27)\cup(27;81)}
+\]
+
+\key{Проверяйте перед записью ответа}
+\begin{itemize}
+\item Все ли исходные логарифмы существуют?
+\item Учтены ли нули всех исходных знаменателей?
+\item Верно ли вынесены знаки и степени?
+\item Обоснована ли монотонность при обратной замене?
+\item Сохранены ли исключённые точки после сокращения?
+\end{itemize}
+
+\clearpage
+\sect{9. Алгоритм решения сложного неравенства}
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+\node[flowstart] (start) {Начало};
+\node[flowaction,below=of start] (odz) {Выписать исходную ОДЗ};
+\node[flowaction,below=of odz] (simpl) {Упростить степени и логарифмы, привести основания};
+\node[flowchoice,below=of simpl] (repeat) {Есть повторяющийся фрагмент?};
+\node[flowaction,below=of repeat] (subst) {Ввести замену и её ограничения};
+\node[flowaction,below=of subst] (frac) {Привести к удобному неравенству; разложить на множители};
+\node[flowaction,below=of frac] (interval) {Найти границы, расставить знаки и выбрать интервалы};
+\node[flowaction,below=of interval] (back) {При наличии замены выполнить обратный переход};
+\node[flowaction,below=of back] (filter) {Пересечь с исходной ОДЗ, исключить запрещённые точки};
+\node[flowstart,below=of filter] (end) {Записать ответ};
+\draw[flowarrow](start)--(odz);
+\draw[flowarrow](odz)--(simpl);
+\draw[flowarrow](simpl)--(repeat);
+\draw[flowarrow](repeat)--node[right,font=\small]{да}(subst);
+\draw[flowarrow](subst)--(frac);
+\draw[flowarrow](repeat.east)--++(13mm,0) node[above,font=\small]{нет}|-(frac.east);
+\draw[flowarrow](frac)--(interval);
+\draw[flowarrow](interval)--(back);
+\draw[flowarrow](back)--(filter);
+\draw[flowarrow](filter)--(end);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\section*{\color{darkaccent}Тренировочный блок}
+Решайте последовательно. В неравенствах обосновывайте выбор интервалов и сохраняйте исходную ОДЗ. В заданиях на преобразование указывайте ограничения.
+\begin{enumerate}
+\item Сравните числа $\log_2 9$ и $\log_5 9$ без калькулятора.
+\item Представьте выражение $\log_{1/4}(u^2)$ через логарифм с основанием $4$ и укажите допустимые значения $u$.
+\item Разложите на множители выражение $4^x-5\cdot2^x+4$.
+\item Решите неравенство $\displaystyle\frac{x-3}{x+1}\ge0$.
+\item Решите неравенство $(3^x-9)(3^x-1)\le0$.
+\item Решите неравенство $\displaystyle\frac{2^x-8}{(\log_3(x-1))^2}\le0$.
+\item Решите неравенство $\displaystyle\frac{4^x-9\cdot2^x+8}{(\log_4(3^x-2)-1)^2}\le0$.
+\item Преобразуйте дробь $\displaystyle\frac{\log_5 16}{\log_5(x/64)}$ к записи с логарифмом по основанию $2$ и укажите ОДЗ.
+\item Решите неравенство $\displaystyle\frac{\log_2x-3}{\log_2x-1}\ge0$.
+\item Решите неравенство $\displaystyle\frac{\log_7 16}{\log_7(x/32)}\le\left(1+\frac1{\log_2(x/32)}\right)\frac{\log_3 8}{\log_3(x/16)}$.
+\end{enumerate}
+
+\clearpage
+\section*{\color{darkaccent}Ответы}
+\renewcommand{\arraystretch}{1.45}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}r X@{}}
+\toprule
+№ & Ответ\\
+\midrule
+1 & $\log_2 9>\log_5 9$\\
+2 & $-2\log_4|u|$, $u\ne0$\\
+3 & $(2^x-1)(2^x-4)$\\
+4 & $(-\infty;-1)\cup[3;+\infty)$\\
+5 & $[0;2]$\\
+6 & $(1;2)\cup(2;3]$\\
+7 & $(\log_3 2;\log_3 6)\cup(\log_3 6;3]$\\
+8 & $\dfrac4{\log_2x-6}$; $x>0$, $x\ne64$\\
+9 & $(0;2)\cup[8;+\infty)$\\
+10 & $(0;16)\cup(16;32)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\sect{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{.37\linewidth} X@{}}
+\toprule
+Сигнал в задаче & Полезное действие\\
+\midrule
+Разные основания & Перейдите к удобному общему основанию.\\
+Квадрат знаменателя & Установите его ненулевое значение.\\
+Повторяющийся фрагмент & Обозначьте его новой переменной.\\
+Дробь и неравенство & Примените метод интервалов.\\
+Сокращение дроби & Сохраните исходные ограничения.\\
+Разные границы & Обоснуйте их порядок.\\
+\bottomrule
+\end{tabularx}
+\end{document}
+% HAOS-BEGIN
+% {
+%   "format": "haos-material-1",
+%   "type": "checklist",
+%   "assignmentId": "nikol_sarkisyants/2026-12-18",
+%   "input": {
+%     "teacherKey": null,
+%     "timezone": null,
+%     "hasFigures": false,
+%     "plan": {
+%       "version": 1,
+%       "studentKey": null,
+%       "checklistId": null,
+%       "subject": "math",
+%       "mode": "A",
+%       "days": [
+%         {
+%           "exercises": 10,
+%           "formulas": 0,
+%           "parts": []
+%         }
+%       ]
+%     },
+%     "blocks": [
+%       {
+%         "tasks": [
+%           {
+%             "stream": "exercise",
+%             "number": 1,
+%             "part": 0,
+%             "statement": "Сравните числа $\\log_2 9$ и $\\log_5 9$ без калькулятора.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 2,
+%             "part": 0,
+%             "statement": "Представьте выражение $\\log_{1/4}(u^2)$ через логарифм с основанием $4$ и укажите допустимые значения $u$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 3,
+%             "part": 0,
+%             "statement": "Разложите на множители выражение $4^x-5\\cdot2^x+4$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 4,
+%             "part": 0,
+%             "statement": "Решите неравенство $\\displaystyle\\frac{x-3}{x+1}\\ge0$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 5,
+%             "part": 0,
+%             "statement": "Решите неравенство $(3^x-9)(3^x-1)\\le0$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 6,
+%             "part": 0,
+%             "statement": "Решите неравенство $\\displaystyle\\frac{2^x-8}{(\\log_3(x-1))^2}\\le0$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 7,
+%             "part": 0,
+%             "statement": "Решите неравенство $\\displaystyle\\frac{4^x-9\\cdot2^x+8}{(\\log_4(3^x-2)-1)^2}\\le0$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 8,
+%             "part": 0,
+%             "statement": "Преобразуйте дробь $\\displaystyle\\frac{\\log_5 16}{\\log_5(x/64)}$ к записи с логарифмом по основанию $2$ и укажите ОДЗ.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 9,
+%             "part": 0,
+%             "statement": "Решите неравенство $\\displaystyle\\frac{\\log_2x-3}{\\log_2x-1}\\ge0$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 10,
+%             "part": 0,
+%             "statement": "Решите неравенство $\\displaystyle\\frac{\\log_7 16}{\\log_7(x/32)}\\le\\left(1+\\frac1{\\log_2(x/32)}\\right)\\frac{\\log_3 8}{\\log_3(x/16)}$.",
+%             "obligation": null
+%           }
+%         ]
+%       }
+%     ]
+%   }
+% }
+% HAOS-END

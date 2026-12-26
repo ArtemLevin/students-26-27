@@ -62,7 +62,10 @@ test('Darya design-reference surface matches the approved migration snapshot',()
   ];
   const paths=snapshot.files.map(item=>item.path).sort((a,b)=>a.localeCompare(b,'en'));
   assert.equal(new Set(paths).size,paths.length);
-  assert.deepEqual(paths,referenceFiles());
+  // The retired cabinet may be absent. Preserve the reference and enforce it on restoration.
+  const active=fs.existsSync(path.join(ROOT,'students',snapshot.studentId));
+  if(active)assert.deepEqual(paths,referenceFiles());
+  else assert.ok(!fs.readFileSync(path.join(ROOT,'teacher/index.html'),'utf8').includes('students/'+snapshot.studentId+'/'));
   for(const value of required)assert.ok(paths.includes(value),value);
 
   for(const item of snapshot.files){
@@ -70,6 +73,8 @@ test('Darya design-reference surface matches the approved migration snapshot',()
     assert.equal(item.path.includes('/site/data/'),false);
     assert.equal(item.path.includes('/site/tests/'),false);
     assert.notEqual(item.path,'students/darya_savenkova/site/lesson-registry.js');
+    assert.match(item.sha256,/^[a-f0-9]{64}$/);
+    if(!active)continue;
     const file=path.join(ROOT,...item.path.split('/'));
     assert.ok(fs.existsSync(file),'missing design-reference file: '+item.path);
     assert.equal(sha256(file),item.sha256,'design-reference drift: '+item.path);

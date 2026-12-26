@@ -42,7 +42,7 @@
     for (const tile of ordered) {
       const favorite = pinned.has(tile.dataset.slug);
       const visible = (!query || normalize(tile.dataset.search).includes(query))
-        && (!level.value || tile.dataset.level === level.value)
+        && (!level.value || tile.dataset.level === level.value || tile.dataset.grade === level.value || (tile.dataset.levels||'').split('|').includes(level.value))
         && (!subject.value || tile.dataset.topics.split(" ").includes(subject.value))
         && (!favoriteFilter || favorite);
       tile.hidden = !visible;

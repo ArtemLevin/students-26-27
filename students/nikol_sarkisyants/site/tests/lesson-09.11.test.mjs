@@ -32,8 +32,10 @@ test('9 November lesson remains uniquely registered as new lessons publish',()=>
 });
 
 test('competence evidence links are exact and never claim unassessed mastery',()=>{
- assert.equal(metadata.outcomes.length,5);
- assert.equal(practice.outcomes.length,5);
+ const historical=[["t3_cube","cube","touched",null],["t3_box","box","touched",null],["t3_prism","prism","touched",null],["t3_surface","surface","touched",null],["t3_scale","scale","touched",null]];
+  for(const [id,anchor,relation,mastery] of historical)assert.ok(metadata.outcomes.some(o=>o.competencyId===id&&o.evidenceAnchor===anchor&&o.relation===relation&&o.masteryClaim===mastery),'Missing historical evidence '+id);
+  assert.equal(practice.outcomes.length,metadata.outcomes.length);
+  assert.equal(intent.outcomes.filter(o=>o.decision==='apply').length,metadata.outcomes.length);
  for(const item of metadata.outcomes){
   assert.equal(item.relation,'touched');
   assert.equal(item.masteryClaim,null);
@@ -42,8 +44,11 @@ test('competence evidence links are exact and never claim unassessed mastery',()
  }
  const evidence=read('dashboard-data-09.11.js');
  for(const item of metadata.outcomes){
-  assert.ok(evidence.includes(item.competencyId+':'),item.competencyId);
+  if(historical.some(([id])=>id===item.competencyId)){
+    assert.ok(evidence.includes(item.competencyId+':'),item.competencyId);
   assert.ok(evidence.includes('09.11.26.html#'+item.evidenceAnchor),item.evidenceAnchor);
+  }
+  assert.ok(intent.outcomes.some(o=>o.competencyId===item.competencyId&&o.evidenceAnchor===item.evidenceAnchor&&o.relation===item.relation&&o.decision==='apply'&&o.confidence==='exact'));
  }
  assert.match(read('index.html'),/dashboard-data-09\.11\.js/);
  assert.match(read('dashboard.js'),/lesson-registry\.js\?v=20\d{6}(?:-[\w-]+)?/);

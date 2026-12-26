@@ -1,0 +1,40 @@
+name: Publication gate shadow
+
+on:
+  workflow_run:
+    workflows: [Publication impact shadow]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: publication-gate-shadow-${{ github.event.workflow_run.id }}
+  cancel-in-progress: true
+
+jobs:
+  observe:
+    if: github.event.workflow_run.event == 'pull_request'
+    name: Observe the publication gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the YAML parser
+        run: npm install --prefix "$RUNNER_TEMP/publication-gate" --no-audit --no-fund yaml@2.8.2
+      - name: Observe the PR checks using default-branch code
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          PUBLICATION_YAML_MODULE="$RUNNER_TEMP/publication-gate/node_modules/yaml/dist/index.js" \
+            node scripts/ci/publication-gate-shadow.mjs

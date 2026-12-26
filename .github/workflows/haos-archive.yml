@@ -1,0 +1,38 @@
+name: HAOS archive
+on:
+  pull_request:
+    paths: &inputs
+      - 'students/*/homework/**'
+      - 'services/homework/**'
+      - 'pipeline/homework/**'
+      - 'contracts/homework-analytics-v1/**'
+      - 'shared/homework/**'
+      - '.github/workflows/haos-archive.yml'
+  push:
+    branches: [main]
+    paths: *inputs
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /students/*/homework/
+            /students/*/student-contract.json
+            /contracts/homework-analytics-v1/
+            /pipeline/homework/
+            /services/homework/
+            /shared/homework/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node services/homework/check-public.mjs
+      - name: Check teacher analytics on five screen widths
+        run: |
+          npm install --no-save --no-audit --no-fund --package-lock=false --ignore-scripts playwright-core@1.56.1
+          node services/homework/test/archive.browser.mjs

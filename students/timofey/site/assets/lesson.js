@@ -20,6 +20,10 @@ function recordCompetency(ok) {
   localStorage.setItem(COMPETENCY_KEY, JSON.stringify(map));
 }
 const root = document.getElementById('lessonRoot');
+// Static evidence markers in each HTML wrapper declare the reviewed heading.
+// Transfer their IDs to the corresponding rendered articles, once content exists.
+const evidenceMarkers = [...root.querySelectorAll('[data-evidence-heading][id]')]
+  .map(marker => ({id: marker.id, heading: marker.dataset.evidenceHeading}));
 const title = (text) => String(text || '').replace(/[&<>]/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
 const lessonPath = (path) => path ? path.replace(/^\.\.\//, '../../') : '';
 
@@ -187,6 +191,14 @@ function renderLesson() {
       </div>
     </div>
   `;
+  const articles = [...root.querySelectorAll('.lesson-main > article.lesson-panel')];
+  for (const marker of evidenceMarkers) {
+    const matches = articles.filter(article => article.querySelector(':scope > h2')?.textContent === marker.heading);
+    if (matches.length === 1 && !matches[0].id && !document.getElementById(marker.id)) {
+      matches[0].id = marker.id;
+      matches[0].style.scrollMarginTop = '6rem';
+    }
+  }
   document.getElementById('printPage').addEventListener('click', () => window.print());
   setupQuiz();
   setupSelfCheck();
@@ -313,3 +325,11 @@ function drawCircle(canvas, angle, outId, valuesId) {
 }
 
 renderLesson();
+function openReviewedEvidence(){
+  const fragment = location.hash.slice(1);
+  if (!evidenceMarkers.some(marker => marker.id === fragment)) return;
+  const target = document.getElementById(fragment);
+  if (target?.matches('article.lesson-panel')) requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+}
+window.addEventListener('hashchange', openReviewedEvidence);
+openReviewedEvidence();

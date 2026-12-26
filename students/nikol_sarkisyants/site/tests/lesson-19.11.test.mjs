@@ -85,8 +85,10 @@ test('laboratory uses a single geometry model and computes every output from par
 });
 
 test('evidence and practice decisions are anchored without unverified mastery',()=>{
-  assert.equal(meta.outcomes.length,4);
-  assert.equal(practice.outcomes.length,4);
+  const historical=[["t3_pyramid","pyramid","practiced",null],["t3_surface","surface","practiced",null],["t3_regular","hexagon","touched",null],["t3_scale","scale","practiced",null]];
+  for(const [id,anchor,relation,mastery] of historical)assert.ok(meta.outcomes.some(o=>o.competencyId===id&&o.evidenceAnchor===anchor&&o.relation===relation&&o.masteryClaim===mastery),'Missing historical evidence '+id);
+  assert.equal(practice.outcomes.length,meta.outcomes.length);
+  assert.equal(intent.outcomes.filter(o=>o.decision==='apply').length,meta.outcomes.length);
   for(const e of meta.outcomes){
     assert.ok(lesson.includes('id="'+e.evidenceAnchor+'"'));
     assert.equal(e.masteryClaim,null);
@@ -94,6 +96,9 @@ test('evidence and practice decisions are anchored without unverified mastery',(
     assert.ok(intent.outcomes.some(x=>x.competencyId===e.competencyId&&x.evidenceAnchor===e.evidenceAnchor&&x.relation===e.relation&&x.decision==='apply'&&x.confidence==='exact'));
     assert.ok(practice.outcomes.some(x=>x.competencyId===e.competencyId&&x.evidenceAnchor===e.evidenceAnchor&&x.relation===e.relation&&x.practiceDisposition==='manual'));
   }
-  assert.match(read('dashboard.js'),/lesson-registry\.js\?v=20261123-1/);
-  assert.match(read('index.html'),/dashboard\.js\?v=20261123-1/);
+  const registryVersion=read('dashboard.js').match(/lesson-registry\.js\?v=(20\d{6}(?:-\d+)?)(?=['"])/)?.[1];
+  const dashboardVersion=read('index.html').match(/dashboard\.js\?v=(20\d{6}(?:-\d+)?)(?=['"])/)?.[1];
+  assert.ok(registryVersion,'Missing versioned registry import');
+  assert.equal(dashboardVersion,registryVersion,'Dashboard and registry versions must agree');
+  assert.ok(registryVersion.slice(0,8)>=LESSONS[0].date.replaceAll('-',''),'Registry version must cover latest lesson');
 });

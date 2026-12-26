@@ -122,10 +122,22 @@ try{
     if(i===159)throw Error('Cabinet did not load published lesson and canonical catalog: '+JSON.stringify(status));
     await pause(100);
   }
-  const cabinet=await run("(()=>{const latest=document.querySelector('#latestLesson a[href$=\\\".html\\\"]')?.getAttribute('href');return {scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,lesson:document.querySelector('#latestLesson')?.textContent.slice(0,150),direct:!!latest&&[...document.querySelectorAll('.atlas-current-topic a')].some(a=>a.getAttribute('href')===latest),sectors:document.querySelectorAll('#radialMap [data-id]').length};})()");
+  const registry=await import('../lesson-registry.js');
+  const expectedLesson=[...registry.LESSONS].sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const cabinet=await run("(()=>{const latest=document.querySelector('#latestLesson a[href$=\".html\"]')?.getAttribute('href');const hrefs=selector=>[...document.querySelectorAll(selector)].map(a=>a.getAttribute('href'));return {scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,lesson:document.querySelector('#latestLesson h3')?.textContent,latest,direct:!!latest&&hrefs('.atlas-current-topic a').includes(latest),heroTitle:document.querySelector('#currentLesson h2')?.textContent,heroDate:document.querySelector('#currentLesson .atlas-index')?.textContent,heroLinks:hrefs('#currentLesson a'),libraryTitle:document.querySelector('#libraryTitle')?.textContent,libraryDate:document.querySelector('#latestMaterials .atlas-index')?.textContent,libraryLinks:hrefs('#latestMaterialLinks a'),archiveLinks:hrefs('#archive a'),sectors:document.querySelectorAll('#radialMap [data-id]').length};})()");
   assert.ok(cabinet.scroll<=cabinet.client+2,'Cabinet horizontal overflow: '+JSON.stringify(cabinet));
   assert.equal(cabinet.direct,true,'Cabinet must expose direct HTML lesson link');
-  assert.ok(cabinet.lesson.includes('Логарифмы'));
+  // Assert the canonical identity of the lesson in each navigation surface.
+  assert.equal(cabinet.latest,expectedLesson.href);
+  assert.equal(cabinet.lesson,expectedLesson.title);
+  assert.equal(cabinet.heroTitle,expectedLesson.title);
+  assert.equal(cabinet.libraryTitle,expectedLesson.title);
+  const expectedDate=expectedLesson.date.split('-').reverse().join('.');
+  assert.ok(cabinet.heroDate.endsWith(expectedDate));
+  assert.ok(cabinet.libraryDate.endsWith(expectedDate));
+  assert.deepEqual(cabinet.heroLinks,[expectedLesson.href,expectedLesson.materials?.pdf].filter(Boolean));
+  assert.deepEqual(cabinet.libraryLinks,[expectedLesson.href,expectedLesson.materials?.pdf,expectedLesson.materials?.tex].filter(Boolean));
+  assert.ok(cabinet.archiveLinks.includes('13.11.26.html'),'Historical lesson must remain reachable in the archive');
   fs.writeFileSync(path.join(artifact,'home-mobile.png'),Buffer.from((await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
   // Browser release gate for the new 11 November logarithm lesson.
   const newLesson=origin+'/students/daniil_khriastov/site/11.11.26.html';

@@ -181,7 +181,19 @@ try{
  console.log('✓ Sofia browser QA: tabs, search №26, details, states, fetch errors, mastery, theme, responsive');
 }finally{
  if(websocket)websocket.close();
- browser.kill('SIGKILL');
+ if(browser.exitCode===null&&browser.signalCode===null){
+  const exited=new Promise(resolve=>{
+   const timeout=setTimeout(resolve,3000);
+   browser.once('exit',()=>{clearTimeout(timeout);resolve()});
+  });
+  browser.kill('SIGKILL');
+  await exited;
+ }
  await new Promise(resolve=>server.close(resolve));
- fs.rmSync(profile,{recursive:true,force:true});
+ try{
+  await fs.promises.rm(profile,{recursive:true,force:true,maxRetries:15,retryDelay:100});
+ }catch(error){
+  if(error.code!=='ENOTEMPTY'&&error.code!=='EBUSY')throw error;
+  console.warn('Chromium profile cleanup deferred to ephemeral CI runner');
+ }
 }

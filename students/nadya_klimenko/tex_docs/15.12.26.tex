@@ -1,0 +1,202 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{helvet}
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Noto Sans}
+  \setsansfont{Noto Sans}
+\fi
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,left=20mm,right=20mm,top=23mm,bottom=22mm,headheight=25pt]{geometry}
+\usepackage{microtype,xcolor,tikz,booktabs,tabularx,array,fancyhdr,setspace}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.25}
+\onehalfspacing
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Задачи на движение}
+\fancyhead[R]{\small Надя Клименко}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height\headrulewidth\hfill}}
+\newcommand{\topic}[1]{\par\vspace{5pt}{\large\color{darkaccent}\bfseries #1}\par\vspace{2pt}{\color{accent}\hrule height 0.45pt}\vspace{4pt}}
+\newcommand{\lead}[1]{\par\textcolor{darkaccent}{\textbf{#1}}\par}
+\newcommand{\km}{\,\text{км}}
+\newcommand{\hr}{\,\text{ч}}
+\newcommand{\speed}{\,\text{км/ч}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{29mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{15mm}
+{\LARGE Чек-лист\par}
+\vspace{9mm}
+{\LARGE\color{accent} Задачи на движение:\\ математическая модель\\ и составление уравнений\par}
+\vspace{14mm}
+{\large Повышение успеваемости по математике\\ 6 класс\par}
+\vfill
+{\large Надя Клименко\par}
+\vspace{9mm}
+{15 декабря 2026 г.\par}
+\vspace{17mm}
+{\small Лёвин Артём Александрович\\ эксклюзивно для Нади Клименко\par}
+\vspace{16mm}
+\begin{tikzpicture}
+\draw[accent,line width=.7pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\end{tikzpicture}
+\vspace{5mm}
+\end{titlepage}
+\setcounter{page}{1}
+\topic{1. Скорость, время и путь}
+При движении с постоянной скоростью путь равен произведению скорости и времени. Обозначим путь через $s$, скорость через $v$, время через $t$.
+\[s=vt,\qquad v=\frac{s}{t}\;(t>0),\qquad t=\frac{s}{v}\;(v>0).\]
+\lead{Единицы измерения}
+Согласуйте единицы до вычислений. Если скорость дана в километрах в час, время выражайте в часах, а путь --- в километрах.
+\[1\hr=60\,\text{мин},\qquad 45\,\text{мин}=\frac{45}{60}\hr=0,75\hr.\]
+Например, при скорости $36\speed$ за $45$ минут пройден путь $36\cdot0,75=27\km$.
+\topic{2. Как изменяется расстояние между объектами}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\foreach \y/\txt in {0/Навстречу,-1.35/В разные стороны,-2.7/Вдогонку} {
+\draw[gray!55] (0,\y)--(7,\y);
+\fill[darkaccent] (2,\y) circle (2pt) (5,\y) circle (2pt);
+\node[anchor=west] at (7.4,\y) {\txt};}
+\draw[->,accent,thick] (2,0.13)--(3.2,0.13);\draw[->,accent,thick] (5,0.13)--(3.8,0.13);
+\draw[->,accent,thick] (2,-1.22)--(.8,-1.22);\draw[->,accent,thick] (5,-1.22)--(6.2,-1.22);
+\draw[->,accent,thick] (2,-2.57)--(3.8,-2.57);\draw[->,accent,thick] (5,-2.57)--(6,-2.57);
+\node[anchor=west,text=darkaccent] at (0,0.55) {Направления движения};
+\end{tikzpicture}
+\end{center}
+\begin{tabularx}{\linewidth}{@{}X l@{}}
+\toprule
+Ситуация & Скорость изменения расстояния\\
+\midrule
+Навстречу до встречи & $v_1+v_2$ (сближение)\\
+В разные стороны, удаляясь друг от друга & $v_1+v_2$ (удаление)\\
+Вдогонку, если задний быстрее & $v_{\text{быстр}}-v_{\text{медл}}$ (сближение)\\
+\bottomrule
+\end{tabularx}
+\par\vspace{4pt}
+Если начальное расстояние равно $s_0$, время до встречи при постоянной положительной скорости сближения $v_{\text{сбл}}$ равно $t=s_0/v_{\text{сбл}}$. При движении в одном направлении одинаковые скорости сохраняют расстояние.
+\clearpage
+\topic{3. Движение в противоположных направлениях}
+При одновременном выезде из разных пунктов в противоположные стороны, когда объекты удаляются друг от друга, расстояние между ними растёт:
+\[D=s_1+s_0+s_2=s_0+(v_1+v_2)t.\]
+Если оба объекта стартуют из одного пункта, $s_0=0$.
+\lead{Пример. Скорость одного автомобиля на 25\% больше}
+Из одного города одновременно выехали два автомобиля в противоположных направлениях. Скорость первого $64\speed$, скорость второго на $25\%$ больше. Найдём расстояние между ними через $2,5\hr$.
+Увеличение величины на $25\%$ означает, что новая величина составляет $125\%$ от исходной:
+\[v_2=64\cdot\left(1+\frac{25}{100}\right)=64\cdot1,25=80\speed.\]
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+Автомобиль & $v$, км/ч & $t$, ч & $s$, км\\
+\midrule
+Первый & 64 & 2,5 & $64\cdot2,5=160$\\
+Второй & 80 & 2,5 & $80\cdot2,5=200$\\
+\bottomrule
+\end{tabularx}
+\vspace{7mm}
+\begin{tikzpicture}[x=1cm,>=Stealth,font=\small]
+\draw[gray!55] (-4.2,0)--(5.2,0);
+\draw[accent,thick,<-] (-4,0.12)--(0,0.12) node[midway,above] {$160\km$};
+\draw[accent,thick,->] (0,0.12)--(5,0.12) node[midway,above] {$200\km$};
+\fill[darkaccent] (-4,0) circle (2pt) (0,0) circle (2pt) (5,0) circle (2pt);
+\node[below] at (0,0) {Город};
+\draw[<->,gray!80] (-4,-.9)--(5,-.9) node[midway,below] {$D=360\km$};
+\end{tikzpicture}
+\end{center}
+\[D=160+200=360\km.\]
+\textbf{Ответ:} 360 км.
+\lead{Проверка}
+Через скорость удаления получаем тот же результат:
+\[(64+80)\cdot2,5=144\cdot2,5=360\km.\]
+Если начальные пункты различны и автомобили удаляются друг от друга, к сумме пройденных путей добавьте начальное расстояние.
+\clearpage
+\topic{4. Неодновременный выезд: задача на догонку}
+Велосипедист выехал из посёлка со скоростью $12\speed$. Через $1,5\hr$ из того же посёлка в том же направлении выехал мотоциклист со скоростью $36\speed$. Найдём время от выезда мотоциклиста до встречи и расстояние от посёлка до места встречи.
+\lead{Способ 1. Через скорость сближения}
+К моменту выезда мотоциклиста велосипедист успел проехать $12\cdot1,5=18\km$. Скорость сближения равна $36-12=24\speed$.
+\[t=\frac{18}{24}=\frac34=0,75\hr,\qquad s=36\cdot0,75=27\km.\]
+\lead{Способ 2. С помощью таблицы и уравнения}
+Пусть $x$ --- время движения мотоциклиста до встречи (в часах). Тогда велосипедист ехал $x+1,5$ часа. В момент встречи оба находятся на одинаковом расстоянии от общего старта.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+Участник & $v$, км/ч & $t$, ч & $s$, км\\
+\midrule
+Велосипедист & 12 & $x+1,5$ & $12(x+1,5)$\\
+Мотоциклист & 36 & $x$ & $36x$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Приравниваем пути и делим обе части уравнения на 12:
+\[\begin{aligned}
+12(x+1,5)&=36x,\\
+x+1,5&=3x,\\
+1,5&=2x,\\
+x&=0,75.
+\end{aligned}\]
+Путь мотоциклиста равен $36\cdot0,75=27\km$.
+\lead{Проверка и ответ}
+Велосипедист двигался $0,75+1,5=2,25\hr$. Его путь: $12\cdot2,25=27\km$. Пути совпали. Встреча произойдёт через 45 минут после выезда мотоциклиста, в 27 км от посёлка.
+\clearpage
+\topic{5. Полезные преобразования уравнений}
+\lead{Общий множитель и деление обеих частей}
+Если все слагаемые одной части содержат общий ненулевой множитель, его удобно вынести за скобки и разделить обе части уравнения на этот множитель. Так уменьшается объём вычислений.
+\[\begin{aligned}
+1,5\cdot0,8x+1,5x&=216,\\
+1,5(0,8x+x)&=216,\\
+0,8x+x&=216:1,5,\\
+1,8x&=144,\\
+x&=144:1,8=80.
+\end{aligned}\]
+\textbf{Проверка:} $1,5\cdot0,8\cdot80+1,5\cdot80=96+120=216$.
+При делении суммы на число необходимо разделить каждое её слагаемое. После деления на $1,5$ коэффициент $1,5$ исчезает в обоих слагаемых.
+\lead{Обыкновенные и десятичные дроби}
+Для перевода дроби $\frac34$ в десятичную удобно получить знаменатель 100. Домножайте числитель и знаменатель на одно и то же ненулевое число:
+\[\frac34=\frac{3\cdot25}{4\cdot25}=\frac{75}{100}=0,75.\]
+При сложении дробей приводите их к общему знаменателю. При делении на ненулевую дробь умножайте на обратную; смешанные числа предварительно переводите в неправильные дроби.
+\topic{6. Что проверять при составлении модели}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item У всех величин согласованы единицы измерения.
+\item Учтены направление движения, начальное расстояние и задержка выезда.
+\item Для каждого участника правильно записаны скорость, время и путь.
+\item Уравнение выражает условие задачи: равенство путей, их сумму или другое заданное соотношение.
+\item При преобразованиях сохранено равенство обеих частей; время и путь имеют допустимые значения.
+\end{itemize}
+\clearpage
+\topic{Алгоритм: от условия к математической модели}
+\vspace{8mm}
+\begin{center}
+\begin{tikzpicture}[node distance=7mm,>=Stealth,
+flowstep/.style={draw=accent,rounded corners=2pt,text width=10.4cm,align=center,inner sep=7pt,font=\normalsize},
+terminal/.style={draw=darkaccent,ellipse,inner xsep=12pt,inner ysep=5pt,align=center,font=\normalsize},
+arrow/.style={->,line width=.7pt,color=darkaccent}]
+\node[terminal] (start) {Прочитать условие};
+\node[flowstep,below=of start] (scheme) {Изобразить движение: старт, направление,\\начальное расстояние, задержка выезда};
+\node[flowstep,below=of scheme] (units) {Согласовать единицы измерения};
+\node[flowstep,below=of units] (variable) {Выбрать неизвестную величину $x$\\и выразить через неё связанные величины};
+\node[flowstep,below=of variable] (table) {Заполнить таблицу $v$, $t$, $s$ для каждого участника.\\Недостающие пути выразить по формуле $s=vt$};
+\node[flowstep,below=of table] (equation) {Записать уравнение по условию задачи:\\равенство путей, сумма с учётом $s_0$ или другое соотношение};
+\node[flowstep,below=of equation] (solve) {Решить уравнение.\\При необходимости упростить обе его части};
+\node[flowstep,below=of solve] (check) {Проверить найденные величины по условию\\и записать ответ с единицами измерения};
+\node[terminal,below=of check] (finish) {Ответ};
+\foreach \a/\b in {start/scheme,scheme/units,units/variable,variable/table,table/equation,equation/solve,solve/check,check/finish}{\draw[arrow] (\a)--(\b);}
+\end{tikzpicture}
+\end{center}
+\end{document}

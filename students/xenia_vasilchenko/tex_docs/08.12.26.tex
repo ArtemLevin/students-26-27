@@ -1,0 +1,294 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{helvet}
+\DeclareFontFamily{T2A}{phv}{}
+\DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+\DeclareFontShape{T2A}{phv}{b}{n}{<->ssub*cmss/bx/n}{}
+\DeclareFontShape{T2A}{phv}{bx}{n}{<->ssub*cmss/bx/n}{}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{icomma}
+\usepackage[a4paper,margin=22mm,headheight=16pt]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{tabularx,booktabs,enumitem}
+\usepackage{parskip,fancyhdr,setspace,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.35}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Уравнения и текстовые задачи}
+\fancyhead[R]{\small Ксения Васильченко}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\topic}[1]{\section*{\color{darkaccent}#1}}
+\newcommand{\idea}[1]{\textcolor{darkaccent}{\textbf{#1}}}
+\newcommand{\ex}[1]{\par\medskip\noindent\textbf{#1}\par\nobreak}
+\newcommand{\checkitem}{\item[$\square$]}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{15mm}
+{\LARGE Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Уравнения: обратные действия,\\ дроби и текстовые задачи\par}
+\vspace{13mm}
+{\large Основы решения уравнений\par}
+\vfill
+{\large Ксения Васильченко\par}
+\vspace{8mm}
+8 декабря 2026 г.\par
+\vspace{15mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Ксении Васильченко\par}
+\vspace{18mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,0.8) and (4,-.8) .. (6,0) .. controls (8,.8) and (10,-.8) .. (12,0);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\hypersetup{pageanchor=true}
+\topic{1. Четыре базовых вида уравнений}
+\idea{Главная идея.} Уравнение — равенство с неизвестным числом. Корень уравнения — значение неизвестного, при подстановке которого получается верное равенство.
+
+В каждом из четырёх видов найдите, какую роль играет неизвестное: $a$ или $b$. Буквы могут обозначать не только числа, но и целые выражения.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X c c@{}}
+\toprule
+Вид & Названия компонентов & Найти $a$ & Найти $b$\\
+\midrule
+$a+b=c$ & Слагаемые, сумма & $a=c-b$ & $b=c-a$\\
+$a-b=c$ & Уменьшаемое, вычитаемое, разность & $a=c+b$ & $b=a-c$\\
+$ab=c$ & Множители, произведение & $a=c:b$ & $b=c:a$\\
+$a:b=c$ & Делимое, делитель, частное & $a=cb$ & $b=a:c$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+В формулах с делением делитель не должен быть равен нулю. В последней строке при нахождении $b$ необходимо, чтобы $c\ne0$ и полученный $b\ne0$. Если возникает деление на ноль, формулу применять нельзя: нужно отдельно рассмотреть исходное равенство.
+
+\ex{Разминка: неизвестное в разных позициях}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Уравнение & Решение\\\midrule
+$2x=10$ & $x=10:2=5$\\
+$x\cdot2=10$ & $x=10:2=5$\\
+$2:x=10$ & $x=2:10=\dfrac15$\\
+$x:2=10$ & $x=10\cdot2=20$\\
+$x+2=10$ & $x=10-2=8$\\
+$2+x=10$ & $x=10-2=8$\\
+$x-2=10$ & $x=10+2=12$\\
+$10-x=2$ & $x=10-2=8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\idea{Не перепутайте:} в уравнении $2x=10$ нужно делить $10$ на $2$, а в уравнении $2:x=10$ — делить $2$ на $10$.
+\clearpage
+\topic{2. Как работать со скобками и дробной чертой}
+Сначала определите \idea{внешнее действие} — то, которое выполнялось бы последним при вычислении левой части. Выразите весь фрагмент с $x$, затем повторите приём для нового уравнения.
+\ex{Пример 1. Неизвестное внутри скобок}
+\[2(x-2)=10.\]
+Внешнее действие — умножение. В модели $ab=c$ роль $b$ играет вся скобка $x-2$. Применяем $b=c:a$:
+\[x-2=10:2=5.\]
+Теперь имеем модель $a-b=c$. Применяем $a=c+b$:
+\[x=5+2=7.\]
+Проверка: $2(7-2)=2\cdot5=10$.
+\ex{Пример 2. Неизвестное в числителе}
+\[\frac{x-2}{3}=5.\]
+В модели $a:b=c$ числитель $x-2$ является делимым $a$ целиком. Поэтому
+\[x-2=5\cdot3=15,\qquad x=15+2=17.\]
+Проверка: $(17-2):3=5$.
+\ex{Пример 3. Неизвестное в знаменателе}
+\[104:(x+4)=8,\qquad x+4\ne0.\]
+Двоеточие означает деление: $\dfrac{104}{x+4}=8$. Выражаем делитель $b$ по формуле $b=a:c$:
+\[x+4=104:8=13,\qquad x=13-4=9.\]
+Проверка: $104:(9+4)=104:13=8$.
+
+\idea{Важно.} Числитель, знаменатель и скобки могут быть составными. Не разбивайте их раньше времени. Если неизвестное находится в знаменателе, обязательно проверьте, что при найденном $x$ знаменатель не равен нулю.
+\clearpage
+\topic{3. Уравнения с дробями}
+\ex{Пример 4. Обыкновенные дроби}
+\[\frac35x-\frac14=1\frac14.\]
+Внешнее действие — вычитание. Выражаем уменьшаемое по формуле $a=c+b$:
+\[\frac35x=1\frac14+\frac14=\frac54+\frac14=\frac64=\frac32.\]
+Теперь выражаем неизвестный множитель. При делении на дробь умножаем на обратную к ней дробь:
+\[x=\frac32:\frac35=\frac32\cdot\frac53=\frac52=2\frac12.\]
+Проверка: $\frac35\cdot\frac52-\frac14=\frac32-\frac14=\frac54=1\frac14$.
+
+\idea{Запомните.} Чтобы перевести смешанное число в неправильную дробь, умножьте целую часть на знаменатель, прибавьте числитель и сохраните знаменатель. При сложении дробей с разными знаменателями сначала найдите общий знаменатель.
+\ex{Пример 5. Десятичные дроби}
+\[x-2,75=6,4,\qquad x=6,4+2,75.\]
+При сложении в столбик выравнивайте числа по запятой. Недостающие разряды можно заполнить нулями.
+\begin{center}
+\begin{tabular}{r@{,}l}
+$6$ & $40$\\
+$+\;2$ & $75$\\\midrule
+$9$ & $15$\\
+\end{tabular}
+\end{center}
+Следовательно, $x=9,15$. Проверка: $9,15-2,75=6,4$.
+\ex{Если частное не является целым числом}
+\[84:13=\frac{84}{13}=6\frac6{13},\qquad 84=13\cdot6+6.\]
+Не округляйте ответ без требования условия. Дробь можно оставить в точном виде или выделить целую часть.
+\clearpage
+\topic{4. Несколько последовательных действий}
+\ex{Пример 6. От внешнего действия к неизвестному}
+\[\frac{4x+3}{5}-3=4.\]
+\begin{align*}
+\frac{4x+3}{5}&=4+3=7 &&(a-b=c)\\
+4x+3&=7\cdot5=35 &&(a:b=c)\\
+4x&=35-3=32 &&(a+b=c)\\
+x&=32:4=8 &&(ab=c).
+\end{align*}
+Проверка: $\dfrac{4\cdot8+3}{5}-3=\dfrac{35}{5}-3=7-3=4$.
+
+На каждом шаге записывайте новое уравнение и указывайте используемую базовую модель. Важно сохранить ход вычислений, а не только окончательный ответ.
+\topic{5. Приведение подобных слагаемых}
+Подобные слагаемые имеют одинаковую буквенную часть. Их коэффициенты можно сложить или вычесть, а буквенную часть сохранить:
+\[6x+7x=(6+7)x=13x,\qquad x+3x=4x.\]
+Если перед $x$ не написано число, его коэффициент равен $1$. Число без буквы нельзя объединять с слагаемым, содержащим $x$.
+\ex{Пример 7. Сначала упростите левую часть}
+\begin{align*}
+6x+7x+11&=76,\\
+13x+11&=76,\\
+13x&=76-11=65,\\
+x&=65:13=5.
+\end{align*}
+Проверка: $6\cdot5+7\cdot5+11=30+35+11=76$.
+
+\idea{Частая ошибка.} При переписывании не изменяйте коэффициенты: если получилось $12x$, в следующей строке не должно появиться $13x$ без обоснованного преобразования.
+\clearpage
+\topic{Алгоритм: решение уравнений изученных видов}
+\vspace{4mm}
+\begin{center}
+\begin{tikzpicture}[
+font=\small,
+start/.style={ellipse,draw=accent,minimum width=38mm,minimum height=9mm,align=center},
+actionnode/.style={rectangle,rounded corners=2pt,draw=darkaccent!65,text width=68mm,minimum height=12mm,align=center,inner sep=5pt},
+choice/.style={diamond,aspect=2.8,draw=accent,text width=45mm,align=center,inner sep=1pt},
+arr/.style={-{Stealth[length=2.5mm]},draw=darkaccent,line width=.65pt},node distance=7mm]
+\node[start] (s) {Начало};
+\node[actionnode,below=of s] (a) {Запишите уравнение. Отметьте ограничения на знаменатели.};
+\node[actionnode,below=of a] (b) {Если есть подобные слагаемые, приведите их.};
+\node[choice,below=of b] (c) {Неизвестное уже выражено?};
+\node[actionnode,below=of c] (d) {Определите внешнее действие и роль фрагмента с $x$: $a$ или $b$.};
+\node[actionnode,below=of d] (e) {Выразите весь фрагмент по подходящей базовой формуле. Запишите новое уравнение.};
+\node[actionnode,text width=40mm,right=12mm of d] (f) {Подставьте ответ в исходное уравнение. Проверьте ограничения.};
+\node[start,below=of f] (g) {Запишите ответ};
+\draw[arr] (s)--(a);
+\draw[arr] (a)--(b);
+\draw[arr] (b)--(c);
+\draw[arr] (c)--node[right]{Нет}(d);
+\draw[arr] (d)--(e);
+\draw[arr] (e.west)--++(-8mm,0)|-(b.west);
+\draw[arr] (c.east)-|node[pos=.25,above]{Да}(f.north);
+\draw[arr] (f)--(g);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{6. Текстовая задача: от слов к уравнению}
+\ex{Пример 8. Карандаши в двух коробках}
+В двух коробках всего 72 карандаша. Во второй коробке на 8 карандашей больше, чем утроенное количество карандашей в первой. Сколько карандашей в каждой коробке?
+
+Обозначим через $x$ количество карандашей в первой коробке. Именно относительно первой коробки описано количество карандашей во второй.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Коробка & Количество карандашей\\\midrule
+Первая & $x$\\
+Вторая & $3x+8$\\
+Всего & $72$\\\bottomrule
+\end{tabularx}
+\end{center}
+Слова «утроенное количество» означают $3x$, «на 8 больше» — прибавить $8$, «всего» — сложить количества. Получаем уравнение:
+\begin{align*}
+x+(3x+8)&=72,\\
+4x+8&=72,\\
+4x&=64,\\
+x&=16.
+\end{align*}
+В первой коробке 16 карандашей. Во второй: $3\cdot16+8=56$ карандашей.
+
+Проверка обоих условий: $16+56=72$; $56-3\cdot16=8$. Количества — целые неотрицательные числа.\par
+\idea{Ответ:} 16 и 56 карандашей.
+\ex{Словарь математического языка}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}X l@{}}
+\toprule
+Фраза & Выражение\\\midrule
+На $k$ больше / меньше, чем $x$ & $x+k$ / $x-k$\\
+В $k$ раз больше / меньше, чем $x$ ($k>1$) & $kx$ / $x:k$\\
+Утроенное количество & $3x$\\
+Всего две величины $x$ и $y$ & $x+y$\\\bottomrule
+\end{tabularx}
+\end{center}
+\clearpage
+\topic{Тренировочный блок}
+В заданиях 1--9 решите уравнения. Записывайте промежуточные действия, ограничения на знаменатели и проверяйте корни. В задании 10 составьте таблицу и уравнение.
+\ex{Базовый уровень}
+\begin{enumerate}
+\item $7x=63$.
+\item $48-x=19$.
+\item $18:x=6$.
+\end{enumerate}
+\ex{Средний уровень}
+\begin{enumerate}[resume]
+\item $5(x+3)=45$.
+\item $\dfrac{x-4}{6}=7$.
+\item $x-3,85=7,6$.
+\item $\dfrac47x-\dfrac13=1\dfrac23$.
+\end{enumerate}
+\ex{Уровень выше среднего}
+\begin{enumerate}[resume]
+\item $84:(x-2)=7$.
+\item $\dfrac{3x+2x+10}{4}-2=8$.
+\end{enumerate}
+\ex{Текстовая задача}
+\begin{enumerate}[resume]
+\item На двух полках всего 86 книг. На второй полке на 6 книг больше, чем утроенное количество книг на первой полке. Сколько книг на каждой полке?
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+№ & Ответ\\\midrule
+1 & $x=9$\\
+2 & $x=29$\\
+3 & $x=3$\\
+4 & $x=6$\\
+5 & $x=46$\\
+6 & $x=11,45$\\
+7 & $x=\dfrac72=3\dfrac12$\\
+8 & $x=14$\\
+9 & $x=6$\\
+10 & 20 книг на первой полке, 66 книг на второй\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{Итоговая памятка для самопроверки}
+\begin{itemize}
+\checkitem Я определяю внешнее действие, а не просто ближайший к $x$ знак.
+\checkitem Я правильно различаю неизвестное делимое и неизвестный делитель, уменьшаемое и вычитаемое.
+\checkitem Я рассматриваю скобку, числитель или знаменатель как целое выражение.
+\checkitem Я сохраняю исходные числа, знаки и коэффициенты при переписывании.
+\checkitem Я выполняю вычисления с дробями в основном решении, а не на отдельном черновике.
+\checkitem Я объединяю только подобные слагаемые.
+\checkitem В текстовой задаче я составляю таблицу, выбираю $x$, записываю выражения и отвечаю на все вопросы условия.
+\checkitem Я подставляю корень в исходное уравнение и проверяю ограничения.
+\end{itemize}
+\end{document}

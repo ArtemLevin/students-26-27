@@ -76,4 +76,8 @@ function openM(id){$('#'+id).classList.add('show');document.body.style.overflow=
 $$('.quiz').forEach(q=>$$('button',q).forEach(b=>b.onclick=()=>{let ok=b.dataset.v===q.dataset.ok;$$('button',q).forEach(x=>x.classList.remove('good','bad'));b.classList.add(ok?'good':'bad');$('.feedback',q).textContent=ok?'Верно.':'Проверьте правило и схему ещё раз.'}));let checks=$$('.check input');checks.forEach(c=>{c.checked=st.get('k15-'+c.dataset.k)==='1';c.onchange=()=>{st.set('k15-'+c.dataset.k,c.checked?'1':'0');progress()}});function progress(){let n=checks.filter(c=>c.checked).length;$('#prog').style.width=n/checks.length*100+'%';$('#progText').textContent=`Отмечено ${n} из ${checks.length}.`+(n===checks.length?' Можно переходить к самостоятельной работе.':'')}progress();
 })();
 </script>
+
+<script id="historical-evidence-navigation">
+(()=>{function openEvidence(){const id=location.hash.slice(1);const panel=document.getElementById(id);if(!panel)return;const tab=[...document.querySelectorAll('button[data-tab]')].find(t=>t.dataset.tab===id);if(tab&&(!panel.getClientRects().length||panel.hidden))tab.click();}window.addEventListener('hashchange',openEvidence);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openEvidence,{once:true});else openEvidence();})();
+</script>
 </body></html>

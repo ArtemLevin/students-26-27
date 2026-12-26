@@ -1,0 +1,122 @@
+name: HAOS materials
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'students/**/*.tex'
+      - 'students/**/*.pdf'
+      - 'students/**/*.TEX'
+      - 'students/**/*.PDF'
+      - 'students/*/homework/**/*.json'
+      - 'students/*/student-contract.json'
+      - 'students/*/site/data/competency-catalog.json'
+      - 'students/*/site/data/lessons/*.lesson.json'
+      - 'services/homework/**'
+      - 'pipeline/homework/**'
+      - 'contracts/homework-analytics-v1/**'
+      - 'shared/homework/**'
+      - '.github/workflows/haos-materials.yml'
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Repository path of a single TeX or PDF to retry (blank rebuilds HTML only)
+        required: false
+        type: string
+permissions:
+  contents: write
+jobs:
+  ingest:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.source != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /students/*/homework/
+            /contracts/homework-analytics-v1/
+            /pipeline/homework/
+            /services/homework/
+            /shared/homework/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Read materials and stage only new JSON
+        env:
+          BEFORE: ${{ github.event.before }}
+          SOURCE: ${{ inputs.source }}
+        run: |
+          if [ -z "$SOURCE" ]; then
+            git fetch --no-tags --depth=1 --filter=blob:none origin "$BEFORE"
+          fi
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          node services/homework/ingest.mjs
+          node services/homework/check-public.mjs
+      - name: Publish new inputs
+        env:
+          RETRY_SOURCE: ${{ inputs.source }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'HAOS: sync new homework inputs'
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          for try in 1 2 3; do
+            if git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:main; then exit 0; fi
+            if [ "$try" = 3 ]; then exit 1; fi
+            git fetch --no-tags --filter=blob:none --depth=1 origin main
+            # Replay only the original event paths, reading the current blobs.
+            # Rebasing a generated JSON would preserve superseded TeX results.
+            git checkout --detach FETCH_HEAD
+            BEFORE="${{ github.event.before }}" SOURCE="$RETRY_SOURCE" node services/homework/ingest.mjs
+            node services/homework/check-public.mjs
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'HAOS: sync new homework inputs'
+          done
+          exit 1
+
+  # GITHUB_TOKEN pushes do not dispatch another push workflow. Always build
+  # after ingestion, including direct JSON pushes and the HTML-only retry.
+  portable:
+    needs: ingest
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main' &&
+          (needs.ingest.result == 'success' || needs.ingest.result == 'skipped') }}
+    concurrency:
+      group: haos-portable-main
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /homework.html
+            /students/*/homework/
+            /contracts/homework-analytics-v1/
+            /pipeline/homework/
+            /services/homework/
+            /shared/homework/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install PDF reader
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+      - name: Build and publish the verified offline snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash services/homework/portable/publish.sh

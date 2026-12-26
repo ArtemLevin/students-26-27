@@ -50,6 +50,7 @@ math{font-family:"Cambria Math","STIX Two Math",serif;vertical-align:middle}
 #substitution math{font-size:1.02rem}
 #coefficients math{font-size:1.6rem}
 </style>
+<link rel="stylesheet" href="math-notation.css">
 </head>
 <body data-atlas data-atlas-adapter="universal" data-atlas-composition="archive" data-atlas-accent="graphite" data-atlas-density="airy" data-atlas-motion="calm">
 <a class="skip" href="#experiment">К исследованию</a>
@@ -77,7 +78,7 @@ math{font-family:"Cambria Math","STIX Two Math",serif;vertical-align:middle}
 'use strict';
 const MATH_NS='http://www.w3.org/1998/Math/MathML';
 function mathNode(expr){
- const ts=String(expr).replace(/−/g,'-').match(/sqrt|root|\d+(?:[.,]\d+)?|[a-zA-Z]+|≠|→|[()+\-*/^=;,<>]/g)||[];
+ const source=String(expr).replace(/−/g,'-');const ts=[];const lexer=/\s+|sqrt|root|\d+(?:[.,]\d+)?|[a-zA-Z]+|≠|→|[()+\-*/^=;,<>]/gy;for(let pos=0;pos<source.length;){lexer.lastIndex=pos;const token=lexer.exec(source);if(!token)throw Error('Unsupported math token at '+pos+' in '+expr);if(!/^\s+$/.test(token[0]))ts.push(token[0]);pos=lexer.lastIndex;}
  let k=0;const peek=()=>ts[k],pop=()=>ts[k++],E=(t,...children)=>{const e=document.createElementNS(MATH_NS,t);for(const c of children){if(c===undefined||c===null)continue;e.append(typeof c==='string'?document.createTextNode(c):c);}return e},O=x=>E('mo',x),R=(...x)=>E('mrow',...x);
  function atom(){
   let t=pop();if(t==='('){let a=rel();if(pop()!==')')throw Error('math )');return R(O('('),a,O(')'))}
@@ -86,9 +87,9 @@ function mathNode(expr){
   if(t&&/^[a-zA-Z]/.test(t)){let a=E('mi',t);if(peek()==='('){pop();let b=rel();if(pop()!==')')throw Error('math fn )');return R(a,O('('),b,O(')'));}return a}
   throw Error('Unexpected math token '+t+' in '+expr);
  }
- function unary(){if(peek()==='-'||peek()==='+'){let t=pop();return R(O(t==='-'?'−':t),unary())}return atom()}
- function pow(){let a=unary();if(peek()==='^'){pop();a=E('msup',a,pow())}return a}
- function mul(){let a=pow();while(peek()==='*'||peek()==='/'){let t=pop(),b=pow();a=t==='/'?E('mfrac',a,b):R(a,O('·'),b)}return a}
+ function unary(){if(peek()==='-'||peek()==='+'){let t=pop();return R(O(t==='-'?'−':t),unary())}return pow()}
+ function pow(){let a=atom();if(peek()==='^'){pop();a=E('msup',a,unary())}return a}
+ function mul(){let a=unary();while(peek()==='*'||peek()==='/'){let t=pop(),b=unary();a=t==='/'?E('mfrac',a,b):R(a,O('·'),b)}return a}
  function sum(){let a=mul();while(peek()==='+'||peek()==='-'){let t=pop();a=R(a,O(t==='-'?'−':t),mul())}return a}
  function rel(){let a=sum();while(['=','<','>','≠','→',';'].includes(peek())){let t=pop();a=R(a,O(t),sum())}return a}
  const content=rel();if(k!==ts.length)throw Error('Unparsed math '+expr);

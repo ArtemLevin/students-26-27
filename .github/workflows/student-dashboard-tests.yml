@@ -16,6 +16,7 @@ on:
       - 'pipeline/practice/**'
       - 'pipeline/lessons/**'
       - 'pipeline/student/**'
+      - 'pipeline/fs/**'
       - 'pipeline/migration/**'
       - 'pipeline/prompts/web_page_design.md'
       - 'pipeline/prompts/extract_lesson_evidence.md'
@@ -27,8 +28,7 @@ on:
       - 'scripts/create-student.mjs'
       - 'scripts/publish-lesson.mjs'
       - 'scripts/student.mjs'
-      - 'scripts/ci/student-dashboard-scope.mjs'
-      - 'scripts/ci/test-student-dashboard-scope.mjs'
+      - 'scripts/ci/**'
       - 'SITE_GENERATION_PROMPT.md'
       - '.github/workflows/student-dashboard-tests.yml'
 
@@ -46,6 +46,11 @@ jobs:
     outputs:
       heavy: ${{ steps.scope.outputs.heavy }}
       migration_recovery: ${{ steps.scope.outputs.migration_recovery }}
+      student: ${{ steps.cabinet.outputs.student }}
+      mode: ${{ steps.cabinet.outputs.mode }}
+      review: ${{ steps.cabinet.outputs.review }}
+      pdf: ${{ steps.cabinet.outputs.pdf }}
+      date: ${{ steps.cabinet.outputs.date }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,30 +58,37 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Select a cabinet from the tested revision
+        id: cabinet
+        env:
+          CABINET_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CABINET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/lesson-cabinet-scope.mjs
       - name: Verify change classifier
+        if: steps.cabinet.outputs.mode == 'full'
         run: |
           node --check scripts/ci/student-dashboard-scope.mjs
-          node --test scripts/ci/test-student-dashboard-scope.mjs
+          node --test scripts/ci/test-*.mjs
       - name: Classify changed paths
         id: scope
         shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          HEAD_SHA: ${{ github.sha }}
         run: |
           if ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
             echo "heavy=true" >> "${GITHUB_OUTPUT}"
             echo "migration_recovery=true" >> "${GITHUB_OUTPUT}"
             echo '{"heavy":true,"migrationRecovery":true,"reason":"base commit unavailable"}'
           else
-            git diff --name-only "${BASE_SHA}" "${HEAD_SHA}" | node scripts/ci/student-dashboard-scope.mjs
+            git diff --name-only --no-renames "${BASE_SHA}" "${HEAD_SHA}" | node scripts/ci/student-dashboard-scope.mjs
           fi
 
   production-workflow:
     name: production workflow contract
     needs: scope
-    if: needs.scope.outputs.heavy == 'true'
+    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -95,7 +107,7 @@ jobs:
   student-contract:
     name: student platform v2 contract
     needs: scope
-    if: needs.scope.outputs.heavy == 'true'
+    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -145,6 +157,12 @@ jobs:
           cat student-platform-steady-state.md >> "$GITHUB_STEP_SUMMARY"
       - name: Validate all v2 students
         run: node scripts/student.mjs validate
+      - name: Verify cumulative learning coverage in every cabinet
+        run: |
+          node --test shared/student-dashboard/learning-coverage.test.mjs
+          node scripts/sync-learning-coverage.mjs --check
+      - name: Browser QA — cumulative coverage across all canonical cabinets
+        run: node shared/student-dashboard/learning-coverage.browser.mjs
       - name: Run Sofia physics KTP and competency map regression
         run: node --test students/sofya_luzianina/site/tests/*.test.mjs
       - name: Browser QA — Sofia physics KTP and atlas
@@ -185,7 +203,7 @@ jobs:
   atlas-contract:
     name: LEVIN / ATLAS contract
     needs: scope
-    if: needs.scope.outputs.heavy == 'true'
+    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -204,7 +222,7 @@ jobs:
   dashboard:
     name: dashboard / ${{ matrix.student }}
     needs: scope
-    if: needs.scope.outputs.heavy == 'true'
+    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -216,8 +234,8 @@ jobs:
             test: node --test students/ekaterina_gnedkova/site/tests/*.test.mjs
           - student: anna_bannova
             test: node students/anna_bannova/site/tests/student-platform-v2.test.mjs
-          - student: grisha_arkhipov
-            test: node students/grisha_arkhipov/site/tests/student-platform-v2.test.mjs
+          - student: nadya_klimenko
+            test: node students/nadya_klimenko/site/tests/student-platform-v2.test.mjs
           - student: kirill_zinoviev
             test: node students/kirill_zinoviev/site/tests/dashboard-regression.mjs
           - student: sofya_kalney
@@ -283,6 +301,13 @@ jobs:
           node scripts/student.mjs validate volodia_khachaturian_math
       - name: Run regression suite
         run: ${{ matrix.test }}
+      - name: Upload Volodia statics browser screenshots
+        if: always() && matrix.student == 'volodia_khachaturian'
+        uses: actions/upload-artifact@v4
+        with:
+          name: volodia-statics-20261128
+          path: volodia-statics-20261128-artifacts/*.png
+          if-no-files-found: warn
       - name: Browser QA for Daniil 23 October lesson
         if: matrix.student == 'daniil_khriastov'
         run: node students/daniil_khriastov/site/tests/browser-20261023.mjs
@@ -370,7 +395,7 @@ jobs:
   index-inventory:
     name: index inventory
     needs: scope
-    if: needs.scope.outputs.heavy == 'true'
+    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -389,7 +414,7 @@ jobs:
   practice:
     name: shared practice engine
     needs: scope
-    if: needs.scope.outputs.heavy == 'true'
+    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -408,7 +433,7 @@ jobs:
   practice-coverage:
     name: practice coverage audit
     needs: scope
-    if: needs.scope.outputs.heavy == 'true'
+    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -448,7 +473,7 @@ jobs:
   stage-04:
     name: post-lesson Stage 04
     needs: scope
-    if: needs.scope.outputs.heavy == 'true'
+    if: needs.scope.outputs.heavy == 'true' && needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -463,11 +488,30 @@ jobs:
       - name: Run Stage 04 regression suite
         run: node --test pipeline/practice/test/*.test.mjs
 
+  cabinet:
+    name: Verify the affected student cabinet
+    needs: scope
+    if: needs.scope.outputs.mode == 'cabinet'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run cabinet contract, practice and dashboard checks
+        env:
+          CABINET_STUDENT: ${{ needs.scope.outputs.student }}
+          CABINET_DATE: ${{ needs.scope.outputs.date }}
+          CABINET_REVIEW: ${{ needs.scope.outputs.review }}
+          CABINET_PDF: ${{ needs.scope.outputs.pdf }}
+        run: node scripts/ci/check-lesson-cabinet.mjs
+
   merge-gate:
     name: merge gate
     if: always()
     needs:
       - scope
+      - cabinet
       - production-workflow
       - student-contract
       - atlas-contract
@@ -478,40 +522,13 @@ jobs:
       - stage-04
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Enforce required job results
-        shell: bash
         env:
-          SCOPE: ${{ needs.scope.result }}
-          PRODUCTION: ${{ needs.production-workflow.result }}
-          STUDENT_CONTRACT: ${{ needs.student-contract.result }}
-          ATLAS: ${{ needs.atlas-contract.result }}
-          DASHBOARD: ${{ needs.dashboard.result }}
-          INVENTORY: ${{ needs.index-inventory.result }}
-          PRACTICE: ${{ needs.practice.result }}
-          COVERAGE: ${{ needs.practice-coverage.result }}
-          STAGE04: ${{ needs.stage-04.result }}
-        run: |
-          if [ "$SCOPE" != "success" ]; then
-            echo "change scope failed: $SCOPE"
-            exit 1
-          fi
-          for item in \
-            "production workflow contract=$PRODUCTION" \
-            "student platform v2 contract=$STUDENT_CONTRACT" \
-            "LEVIN / ATLAS contract=$ATLAS" \
-            "dashboard matrix=$DASHBOARD" \
-            "index inventory=$INVENTORY" \
-            "shared practice engine=$PRACTICE" \
-            "practice coverage audit=$COVERAGE" \
-            "post-lesson Stage 04=$STAGE04"
-          do
-            result="${item#*=}"
-            case "$result" in
-              success|skipped) ;;
-              *)
-                echo "required job did not pass: $item"
-                exit 1
-                ;;
-            esac
-          done
-          echo "merge gate passed"
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: node scripts/ci/merge-gate.mjs

@@ -18,10 +18,19 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Select PDF lesson or historical checks
+        id: cabinet
+        env:
+          CABINET_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CABINET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/lesson-cabinet-scope.mjs
       - name: Static syntax checks
+        if: steps.cabinet.outputs.pdf != 'true'
         run: |
           node --check students/jaroslav_gavrilov/site/archive.js
           node --check students/jaroslav_gavrilov/site/editorial-dashboard.js
@@ -30,11 +39,12 @@ jobs:
           node --check students/jaroslav_gavrilov/site/tests/09.11.26.release.browser.mjs
           node scripts/student.mjs validate jaroslav_gavrilov
       - name: Desktop and mobile Chromium regression
+        if: steps.cabinet.outputs.pdf != 'true'
         run: |
           node students/jaroslav_gavrilov/site/tests/editorial-archive.browser.mjs
           node students/jaroslav_gavrilov/site/tests/09.11.26.release.browser.mjs
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.cabinet.outputs.pdf != 'true'
         with:
           name: jaroslav-editorial-browser-screenshots
           path: |

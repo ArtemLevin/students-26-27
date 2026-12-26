@@ -53,9 +53,13 @@ test('canonical Sofya 16 November lesson publication has registry, KTP and evide
     assert.equal(state.records[id].lessonRefs.filter(date=>date==='2026-11-16').length,1,id+' duplicate original lesson');
   }
   assert.equal(state.records['ktp-001'].status,'planned','Uncovered KTP must remain planned');
+  const historical=[{"competencyId":"kinematics_02","evidenceAnchor":"path","relation":"practiced","masteryClaim":null},{"competencyId":"kinematics_03","evidenceAnchor":"projections","relation":"practiced","masteryClaim":null},{"competencyId":"kinematics_04","evidenceAnchor":"coordinate","relation":"practiced","masteryClaim":null},{"competencyId":"kinematics_05","evidenceAnchor":"coordinate","relation":"practiced","masteryClaim":null},{"competencyId":"kinematics_08","evidenceAnchor":"coordinate","relation":"practiced","masteryClaim":null},{"competencyId":"kinematics_09","evidenceAnchor":"coordinate","relation":"practiced","masteryClaim":null},{"competencyId":"kinematics_10","evidenceAnchor":"graph","relation":"practiced","masteryClaim":null},{"competencyId":"kinematics_14","evidenceAnchor":"horizontal","relation":"practiced","masteryClaim":null}];
+  for(const original of historical)assert.ok(lesson.outcomes.some(o=>o.competencyId===original.competencyId&&o.evidenceAnchor===original.evidenceAnchor&&o.relation===original.relation&&o.masteryClaim===original.masteryClaim),'Missing historical evidence '+original.competencyId);
+  const intent=JSON.parse(fs.readFileSync(path.join(root,'students/sofya_luzianina/16.11.26.intent.json'),'utf8'));
+  assert.deepEqual(intent.outcomes.filter(o=>o.decision==='apply').map(({competencyId,evidenceAnchor,relation,masteryClaim})=>({competencyId,evidenceAnchor,relation,masteryClaim})),lesson.outcomes);
   for(const outcome of lesson.outcomes){
     assert.equal(outcome.masteryClaim,null,'No unverified mastery');
-    assert.equal(outcome.relation,'practiced');
+    assert.ok(['practiced','touched'].includes(outcome.relation));
     assert.ok(html.includes('id="'+outcome.evidenceAnchor+'"'),'Missing evidence anchor');
   }
   assert.equal((registry.match(/"date": "2026-11-16"/g)||[]).length,1,'Lesson registry must contain exactly one dated entry');

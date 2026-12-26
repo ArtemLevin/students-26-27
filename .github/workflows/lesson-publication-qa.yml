@@ -1,0 +1,149 @@
+name: Lesson publication QA pilot
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/lesson-publication-qa.yml'
+      - 'scripts/ci/lesson-browser-qa.mjs'
+      - 'scripts/ci/publication-candidate-browser-qa.mjs'
+      - 'scripts/ci/test-publication-candidate-browser-qa.mjs'
+      - 'scripts/ci/publication-release-scope.mjs'
+      - 'scripts/ci/lesson-browser-scenarios/**'
+      - 'pipeline/student/**'
+      - 'pipeline/publication-intents/**'
+      - 'students/*/site/data/lessons/*.lesson.json'
+      - 'students/*/site/data/homework-reviews.json'
+      - 'students/jaroslav_gavrilov/**'
+      - 'students/xenia_vasilchenko/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    name: Lesson contract and browser fixtures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout: |
+            design-system
+            pipeline
+            scripts
+            shared
+            students/jaroslav_gavrilov
+            students/xenia_vasilchenko
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Select a cabinet from the tested revision
+        id: cabinet
+        env:
+          CABINET_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CABINET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/lesson-cabinet-scope.mjs
+      - name: Require a valid lesson scope
+        env:
+          SCOPE_MODE: ${{ steps.cabinet.outputs.mode }}
+          CABINET_STUDENT: ${{ steps.cabinet.outputs.student }}
+          CABINET_DATE: ${{ steps.cabinet.outputs.date }}
+        run: |
+          case "$SCOPE_MODE" in
+            full) test -z "$CABINET_STUDENT$CABINET_DATE" ;;
+            cabinet) test -n "$CABINET_STUDENT" && test -n "$CABINET_DATE" ;;
+            *) exit 1 ;;
+          esac
+      - name: Configure the browser harness paths
+        if: steps.cabinet.outputs.pdf != 'true'
+        run: |
+          echo "PLAYWRIGHT_MODULE=$RUNNER_TEMP/lesson-qa/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
+          echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/lesson-qa-browsers" >> "$GITHUB_ENV"
+      - uses: actions/cache@v4
+        if: steps.cabinet.outputs.pdf != 'true'
+        with:
+          path: ${{ runner.temp }}/lesson-qa-browsers
+          key: lesson-qa-chromium-${{ runner.os }}-${{ runner.arch }}-playwright-1.56.1
+      - name: Install Chromium harness
+        if: steps.cabinet.outputs.pdf != 'true'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lesson-qa" --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/lesson-qa/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+      - name: Check synthetic controls and real lesson scenarios
+        if: steps.cabinet.outputs.mode == 'full'
+        run: |
+          node --test scripts/ci/lesson-browser-scenarios/browser.test.mjs scripts/ci/test-publication-candidate-browser-qa.mjs
+          node scripts/ci/lesson-browser-qa.mjs --student jaroslav_gavrilov --date 2026-12-03 --require-intent
+          node scripts/ci/lesson-browser-qa.mjs --student xenia_vasilchenko --date 2026-12-08
+      - name: Verify the canonical publisher dry-run, apply and replay
+        if: steps.cabinet.outputs.mode == 'full'
+        shell: bash
+        run: |
+          set -euo pipefail
+          checkout="$RUNNER_TEMP/lesson-qa-replay"
+          plan="$RUNNER_TEMP/lesson-qa-plan.json"
+          intent=pipeline/publication-intents/jaroslav_gavrilov/2026-12-03.json
+          git worktree add --detach --no-checkout "$checkout" HEAD
+          trap 'git worktree remove --force "$checkout"' EXIT
+          # The publisher checks every cabinet index even for a single-lesson replay.
+          # Include the exact inventory inputs while keeping unrelated lesson media sparse.
+          git -C "$checkout" sparse-checkout set --no-cone --stdin <<'PATTERNS'
+          /*
+          !/*/
+          /design-system/
+          /pipeline/
+          /scripts/
+          /shared/
+          /students/jaroslav_gavrilov/
+          /students/**/index.html
+          /students/**/design.json
+          /students/**/dashboard.js
+          /students/**/lesson-registry.js
+          /students/**/competence-config.js
+          PATTERNS
+          git -C "$checkout" reset --hard HEAD
+          (
+            cd "$checkout"
+            publish=(node scripts/publish-lesson.mjs jaroslav_gavrilov 03.12.26 --intent "$intent")
+            "${publish[@]}" --dry-run > "$plan"
+            node -e '
+              const p = require(process.argv[1]);
+              const clean = values => Array.isArray(values) && values.length === 0;
+              if (p.executable !== true || !clean(p.conflicts) || !clean(p.reviewItems) ||
+                  !clean(p.warnings) || !p.masteryChanges || Object.keys(p.masteryChanges).length) process.exit(1);
+            ' "$plan"
+            "${publish[@]}"
+            "${publish[@]}"
+            test -z "$(git status --porcelain --untracked-files=all)"
+          )
+
+      - name: Check the published lesson in the affected cabinet
+        if: steps.cabinet.outputs.mode == 'cabinet' && steps.cabinet.outputs.pdf != 'true'
+        env:
+          CABINET_STUDENT: ${{ steps.cabinet.outputs.student }}
+          CABINET_DATE: ${{ steps.cabinet.outputs.date }}
+        run: |
+          git sparse-checkout add -- "students/$CABINET_STUDENT"
+          node scripts/ci/lesson-browser-qa.mjs --student "$CABINET_STUDENT" --date "$CABINET_DATE" --require-intent --check-cabinet
+
+      - uses: actions/checkout@v4
+        if: steps.cabinet.outputs.mode == 'full' && startsWith(github.head_ref, 'publication/')
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          sparse-checkout: |
+            design-system
+            pipeline
+            scripts
+            shared
+      - name: Run browser scenarios for the candidate lesson
+        if: steps.cabinet.outputs.mode == 'full' && startsWith(github.head_ref, 'publication/')
+        env:
+          PUBLICATION_PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+          PUBLICATION_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUBLICATION_PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/ci/publication-candidate-browser-qa.mjs

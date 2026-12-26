@@ -1,0 +1,260 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,geometry,microtype,xcolor,tikz,booktabs,tabularx,enumitem,fancyhdr,setspace,parskip}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,angles,quotes}
+\geometry{top=24mm,bottom=22mm,left=22mm,right=22mm,headheight=16pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{warm}{HTML}{A84D36}
+\color{textgray}
+\onehalfspacing
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=*,itemsep=5pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small Импульс и реактивное движение}\fancyhead[R]{\small Володя Хачатурян}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\sect}[1]{\par\medskip{\Large\bfseries\color{darkaccent}#1}\par\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\bfseries\color{darkaccent}#1}\par}
+\newcommand{\key}[1]{\textcolor{darkaccent}{\textbf{#1}}}
+\newcommand{\punit}{\text{кг}\cdot\text{м}/\text{с}}
+\newcommand{\vunit}{\text{м}/\text{с}}
+\newcommand{\aunit}{\text{м}/\text{с}^2}
+\newcommand{\funit}{\text{Н}}
+\newcommand{\junit}{\text{Н}\cdot\text{с}}
+\newcommand{\kg}{\text{кг}}
+\newcommand{\secunit}{\text{с}}
+\providecommand{\tgr}{\operatorname{tg}}
+\providecommand{\ctgr}{\operatorname{ctg}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{28mm}
+{\Large\color{darkaccent} ФИЗИКА\par}
+\vspace{13mm}
+{\Huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Импульс тела и силы\\[3pt] Упругий удар. Реактивное движение\par}
+\vspace{12mm}
+{\large Механика\par}
+\vfill
+{\large Володя Хачатурян\par}
+\vspace{9mm}
+5 декабря 2026 г.\par
+\vspace{17mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Володи Хачатуряна\par}
+\vspace{14mm}
+\begin{tikzpicture}
+\draw[accent,line width=.8pt] (0,0) .. controls (2,0.65) and (4,-0.65) .. (6,0) .. controls (8,0.65) and (10,-0.65) .. (12,0);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\sect{1. Импульс и его изменение}
+Импульс тела — векторная физическая величина, равная произведению массы тела на его скорость:
+\[\vec p=m\vec v,\qquad p=mv,\qquad [p]=\punit.\]
+Вектор импульса сонаправлен с вектором скорости. Изменение импульса определяется векторным вычитанием:
+\[\Delta\vec p=\vec p_2-\vec p_1=\vec p_2+(-\vec p_1).\]
+Чтобы построить разность, приложите векторы к общему началу и проведите стрелку от конца начального импульса к концу конечного.
+\sub{Абсолютно упругий удар о неподвижную гладкую поверхность}
+Модуль скорости сохраняется, касательная составляющая импульса сохраняется, нормальная меняет знак. Нормаль — прямая, перпендикулярная поверхности. Обозначим через $\alpha$ острый угол падения к нормали, через $\beta$ — угол к поверхности: $\alpha+\beta=90^\circ$.
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=1.05, every node/.style={font=\small}]
+\draw[gray!65,line width=.8pt] (-3.4,0)--(3.4,0);
+\foreach \x in {-3.3,-3,...,3.3}{\draw[gray!50] (\x,0)--++(-.12,-.15);}
+\draw[dashed,gray] (0,-.55)--(0,3.35) node[above]{нормаль};
+\coordinate (O) at (0,0);\coordinate (I) at (-2,2.4);\coordinate (R) at (2,2.4);\coordinate (N) at (0,2.4);
+\draw[->,accent,line width=1.3pt] (I)--(O) node[pos=.30,left]{$\vec p_1$};
+\draw[->,accent,line width=1.3pt] (O)--(R) node[pos=.7,right]{$\vec p_2$};
+\draw[accent] (0,.8) arc (90:129.8:.8) node[pos=.5,above left]{$\alpha$};
+\draw[accent] (.512,.614) arc (50.2:90:.8) node[pos=.4,above right]{$\alpha$};
+\draw[gray] (-1.12,0) arc (180:129.8:1.12) node[pos=.55,left]{$\beta$};
+\node[below=4pt] at (0,-.1){поверхность};
+\begin{scope}[xshift=8.1cm,yshift=1.4cm]
+\coordinate (A) at (0,0);\coordinate (B) at (1.6,1.92);\coordinate (C) at (1.6,-1.92);
+\draw[->,accent,thick] (A)--(C) node[midway,below left]{$\vec p_1$};
+\draw[->,accent,thick] (A)--(B) node[midway,above left]{$\vec p_2$};
+\draw[->,warm,very thick] (C)--(B) node[midway,right]{$\Delta\vec p$};
+\fill (A) circle (1.5pt);\node[left] at (A){$O$};
+\draw[dotted,gray] (A)--(1.6,0);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+При выборе положительного направления нормали от поверхности $p_{1n}=-p\cos\alpha$, $p_{2n}=p\cos\alpha$. Поэтому
+\[\boxed{\lvert\Delta\vec p\rvert=2mv\cos\alpha=2mv\sin\beta.}\]
+При ненулевом изменении импульса вектор $\Delta\vec p$ направлен от поверхности по нормали.
+\clearpage
+\sect{2. Геометрия упругого удара}
+\sub{Теоремы синусов и косинусов}
+Для треугольника со сторонами $a,b,c$, лежащими напротив углов $A,B,C$, и радиусом описанной окружности $R$:
+\[\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R.\]
+\[a^2=b^2+c^2-2bc\cos A.\]
+Аналогичные формулы для $b^2$ и $c^2$ получаются циклической перестановкой обозначений.
+\sub{Формулы приведения}
+{\renewcommand{\arraystretch}{1.2}\begin{tabularx}{\linewidth}{@{}XX@{}}
+\toprule Угол $180^\circ-\alpha$ & Угол $90^\circ-\alpha$\\\midrule
+$\sin(180^\circ-\alpha)=\sin\alpha$ & $\sin(90^\circ-\alpha)=\cos\alpha$\\
+$\cos(180^\circ-\alpha)=-\cos\alpha$ & $\cos(90^\circ-\alpha)=\sin\alpha$\\
+$\tgr(180^\circ-\alpha)=-\tgr\alpha$ & $\tgr(90^\circ-\alpha)=\ctgr\alpha$\\
+$\ctgr(180^\circ-\alpha)=-\ctgr\alpha$ & $\ctgr(90^\circ-\alpha)=\tgr\alpha$\\\bottomrule
+\end{tabularx}}
+Формулы для тангенса и котангенса применяются там, где обе части определены.
+\sub{Вывод через теорему синусов}
+В треугольнике векторов на предыдущей странице две стороны равны $p$, а угол между ними равен $180^\circ-2\alpha$. Углы при основании равны $\alpha$. Для $0^\circ<\alpha<90^\circ$:
+\[\frac{\lvert\Delta\vec p\rvert}{\sin(180^\circ-2\alpha)}=\frac{p}{\sin\alpha}.\]
+Используем формулы $\sin(180^\circ-2\alpha)=\sin2\alpha$ и $\sin2\alpha=2\sin\alpha\cos\alpha$:
+\[\lvert\Delta\vec p\rvert=p\frac{\sin2\alpha}{\sin\alpha}=2p\cos\alpha.\]
+При $\alpha=0^\circ$ результат $2p$ следует из противоположности векторов; при касательном движении ($\alpha=90^\circ$) изменение равно нулю.
+\sub{Самопроверка через теорему косинусов}
+\[\lvert\Delta\vec p\rvert^2=2p^2-2p^2\cos(180^\circ-2\alpha)=4p^2\cos^2\alpha.\]
+\clearpage
+\sect{3. Упругий удар: типовые задачи}
+\sub{Пример 1. Угол к платформе $45^\circ$}
+Шар массой 200 г летит со скоростью 10 м/с под углом $45^\circ$ к неподвижной горизонтальной платформе и абсолютно упруго отскакивает от неё. Найдите модуль изменения импульса.
+
+Переведём массу в СИ: $m=0{,}2\ \kg$. Угол с поверхностью $\beta=45^\circ$, значит $\alpha=45^\circ$.
+\[p=0{,}2\cdot10=2\ \punit,\]
+\[\lvert\Delta\vec p\rvert=2\cdot0{,}2\cdot10\cdot\frac{\sqrt2}{2}
+=2\sqrt2\approx2{,}83\ \punit.\]
+\sub{Пример 2. Угол к плоскости $30^\circ$}
+Шарик массой 100 г со скоростью 1 м/с абсолютно упруго ударяется о горизонтальную плоскость. Угол между направлением скорости и плоскостью равен $30^\circ$.
+\[m=0{,}1\ \kg,\quad \beta=30^\circ,\quad \alpha=60^\circ.\]
+\[\lvert\Delta\vec p\rvert=2\cdot0{,}1\cdot1\cdot\sin30^\circ=0{,}1\ \punit.\]
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=1.1,every node/.style={font=\small}]
+\draw[gray] (-3.1,0)--(3.1,0);\draw[dashed,gray] (0,-.2)--(0,2.2);
+\draw[->,accent,thick] (-2.6,1.5)--(0,0) node[pos=.25,above]{$\vec p_1$};
+\draw[->,accent,thick] (0,0)--(2.6,1.5) node[pos=.75,above]{$\vec p_2$};
+\draw[accent] (-1.4,0) arc (180:150:1.4) node[pos=.5,left]{$30^\circ$};
+\draw[accent] (0,.95) arc (90:150:.95) node[pos=.45,above left]{$60^\circ$};
+\end{tikzpicture}
+\end{center}
+\sub{Проверьте перед записью ответа}
+\begin{itemize}
+\item Уточните, от какой линии отсчитывается угол. При неоднозначной формулировке ориентируйтесь на условие и рисунок.
+\item Угол к нормали требует косинуса, угол к поверхности — синуса.
+\item Изменение модуля импульса при таком ударе равно нулю; модуль изменения вектора импульса обычно отличен от нуля.
+\item Результат должен лежать в пределах от $0$ до $2mv$.
+\end{itemize}
+\clearpage
+\sect{4. Импульс силы}
+Второй закон Ньютона для тела постоянной массы при постоянной равнодействующей силе:
+\[\vec F_{\text{рез}}=m\vec a=m\frac{\vec v_2-\vec v_1}{\Delta t}
+=\frac{\vec p_2-\vec p_1}{\Delta t}.\]
+Отсюда импульсный вид второго закона Ньютона:
+\[\boxed{\vec F_{\text{рез}}\Delta t=\Delta\vec p.}\]
+При переменной силе та же формула справедлива для средней равнодействующей силы за рассматриваемый интервал. Импульс постоянной силы $\vec J=\vec F\Delta t$. Его единицы: $1\ \junit=1\ \punit$.
+\sub{Пример 3. Найти импульс силы}
+Тело массой 2,5 кг покоилось. Под действием постоянной равнодействующей силы оно приобрело скорость 4 м/с.
+\[J=\lvert\Delta\vec p\rvert=m(v_2-v_1)=2{,}5\cdot(4-0)=10\ \junit.\]
+\sub{Пример 4. Найти силу}
+За 3 с импульс тела изменился на $6\ \punit$. Модуль постоянной равнодействующей силы равен
+\[F=\frac{\lvert\Delta\vec p\rvert}{\Delta t}=\frac63=2\ \funit.\]
+\sub{Пример 5. Найти конечный импульс}
+Начальный импульс равен $10\ \punit$. Сила 5 Н действует 4 с в направлении движения.
+\[p_2=p_1+F\Delta t=10+5\cdot4=30\ \punit.\]
+Если сила направлена против движения, её проекция отрицательна. Всегда используйте одну ось и учитывайте знаки:
+\[p_{2x}=p_{1x}+F_x\Delta t.\]
+\key{Главное:} внимательно различайте формулировки «импульс стал равен», «импульс изменился на», «импульс силы» и «модуль силы».
+\clearpage
+\sect{5. Реактивное движение}
+Реактивное движение возникает при отделении части массы тела. Ракета выбрасывает газ в одну сторону и получает реактивную тягу в противоположную. Аналогичный принцип действует при выбросе воды из реактивного движителя.
+
+Обозначим $M$ — текущую массу аппарата, $\Delta m>0$ — массу выброшенного газа за время $\Delta t$, $u$ — модуль скорости истечения газа относительно аппарата.
+\[q=\frac{\Delta m}{\Delta t},\qquad [q]=\kg/\secunit,\qquad F_{\text{тяги}}=qu.\]
+Это формула идеальной реактивной тяги для школьной модели (без добавочной тяги из-за перепада давления). При пренебрежимо малых внешних силах $Ma=qu$. Если изменением массы аппарата за время движения можно пренебречь, то
+\[a\approx\frac{qu}{M},\qquad v=v_0+at,\qquad s=v_0t+\frac{at^2}{2}.\]
+Последние формулы применяются при постоянном ускорении вдоль прямой; $s$ здесь — проекция перемещения, совпадающая с путём при движении без смены направления вдоль выбранной оси.
+\sub{Пример 6. Скорость космического корабля}
+$M=3000\ \kg$, $q=3\ \kg/\secunit$, $u=600\ \vunit$, $v_0=0$, $t=20\ \secunit$. Внешними силами и изменением массы пренебрегаем.
+\[F_{\text{тяги}}=3\cdot600=1800\ \funit,\quad a=\frac{1800}{3000}=0{,}6\ \aunit,\]
+\[v=0+0{,}6\cdot20=12\ \vunit.\]
+\sub{Пример 7. Масса аппарата}
+$q=2\ \kg/\secunit$, $u=500\ \vunit$, $s=64\ \text{м}$, $t=8\ \secunit$, $v_0=0$. При тех же допущениях:
+\[64=0\cdot8+\frac{a\cdot8^2}{2}=32a\quad\Rightarrow\quad a=2\ \aunit,\]
+\[M=\frac{qu}{a}=\frac{2\cdot500}{2}=500\ \kg.\]
+При решении сложной задачи удобно сначала вычислять недостающие промежуточные величины и только затем искомую. Не путайте массу аппарата $M$ с массой выброшенного газа $\Delta m$.
+\clearpage
+\sect{Алгоритм: масса, ускорение и скорость аппарата}
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=10mm, every node/.style={font=\small,align=center},
+term/.style={ellipse,draw=accent,minimum width=46mm,minimum height=9mm},
+act/.style={draw=accent,rounded corners=2pt,text width=65mm,minimum height=12mm,inner sep=5pt},
+choice/.style={diamond,draw=accent,aspect=2.7,text width=35mm,inner sep=2pt},
+arr/.style={->,draw=darkaccent,thick}]
+\node[term] (start) {Начало};
+\node[act,below=of start] (data) {Записать дано в СИ.\\Выделить известные величины и искомое};
+\node[act,below=of data] (force) {Найти расход $q=\Delta m/\Delta t$,\\если он не дан; вычислить $F=qu$};
+\node[choice,below=of force] (mass) {Ищем массу $M$?};
+\node[act,below left=12mm and -9mm of mass,text width=55mm] (a1) {Найти $a$ из кинематики:\\$a=(v-v_0)/t$ или\\$a=2(s-v_0t)/t^2$};
+\node[act,below right=12mm and -9mm of mass,text width=55mm] (a2) {При известной массе:\\$a=F/M$};
+\node[act,below=of a1,text width=55mm] (m) {Вычислить $M=F/a$};
+\node[act,below=of a2,text width=55mm] (v) {Если требуется, найти\\$v=v_0+at$ или\\$s=v_0t+at^2/2$};
+\node[act,below=22mm of mass,yshift=-66mm] (check) {Проверить единицы, направление,\\разумность ответа и допущения};
+\node[term,below=of check] (end) {Ответ};
+\draw[arr] (start)--(data);\draw[arr] (data)--(force);\draw[arr] (force)--(mass);
+\draw[arr] (mass.west)-| node[pos=.25,above]{да} (a1.north);
+\draw[arr] (mass.east)-| node[pos=.25,above]{нет} (a2.north);
+\draw[arr] (a1)--(m);\draw[arr] (a2)--(v);
+\draw[arr] (m.south)|- ([yshift=5mm]check.north)-|(check.north);
+\draw[arr] (v.south)|- ([yshift=5mm]check.north)-|(check.north);
+\draw[arr] (check)--(end);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\sect{Тренировочный блок}
+В задачах на удар поверхность неподвижная и гладкая, удар абсолютно упругий. В задачах на реактивное движение считайте массу аппарата постоянной в пределах рассматриваемого интервала; внешними силами пренебрегайте.
+\sub{Базовый уровень}
+\begin{enumerate}
+\item Тело массой 1,5 кг движется со скоростью 6 м/с. Найдите модуль импульса.
+\item Шар массой 300 г ударяется о стену по нормали со скоростью 4 м/с. Найдите модуль изменения импульса.
+\item Тело массой 4 кг из состояния покоя разогналось до 3 м/с. Найдите модуль импульса равнодействующей силы.
+\item За 5 с импульс тела изменился на $15\ \punit$. Найдите модуль постоянной равнодействующей силы.
+\end{enumerate}
+\sub{Средний уровень}
+\begin{enumerate}[resume]
+\item Шар массой 250 г летит со скоростью 8 м/с под углом $60^\circ$ к нормали. Найдите модуль изменения импульса при отражении.
+\item Шар массой 400 г движется со скоростью 5 м/с под углом $30^\circ$ к поверхности. Найдите модуль изменения импульса при отражении.
+\item Начальная проекция импульса тела равна $-8\ \punit$. Постоянная равнодействующая имеет проекцию $+3$ Н и действует 4 с. Найдите конечную проекцию импульса.
+\item Двигатель выбрасывает 2,5 кг газа ежесекундно со скоростью 400 м/с относительно аппарата. Найдите модуль реактивной тяги.
+\end{enumerate}
+\sub{Повышенный уровень}
+\begin{enumerate}[resume]
+\item Корабль массой 2400 кг начинает разгон из покоя. Расход газа 4 кг/с, скорость истечения 600 м/с. Найдите скорость через 15 с.
+\item Аппарат из состояния покоя прошёл 90 м за 10 с. Расход газа 3 кг/с, скорость истечения 480 м/с. Найдите массу аппарата.
+\end{enumerate}
+\clearpage
+\sect{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{.85\linewidth}{@{}rX@{}}
+\toprule № & Ответ\\\midrule
+1 & $9\ \punit$\\
+2 & $2{,}4\ \punit$\\
+3 & $12\ \junit$\\
+4 & $3\ \funit$\\
+5 & $2\ \punit$\\
+6 & $2\ \punit$\\
+7 & $+4\ \punit$\\
+8 & $1000\ \funit$\\
+9 & $15\ \vunit$\\
+10 & $800\ \kg$\\\bottomrule
+\end{tabularx}
+\end{center}
+\sect{Итоговая памятка}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}p{.43\linewidth}X@{}}
+\toprule Что требуется найти & Формула\\\midrule
+Импульс тела & $\vec p=m\vec v$\\
+Изменение импульса & $\Delta\vec p=\vec p_2-\vec p_1$\\
+Упругий удар & $\lvert\Delta\vec p\rvert=2mv\cos\alpha=2mv\sin\beta$\\
+Импульс равнодействующей & $\vec F_{\text{рез}}\Delta t=\Delta\vec p$\\
+Расход газа и тяга & $q=\Delta m/\Delta t$, $F=qu$\\
+Разгон аппарата & $a=qu/M$, $v=v_0+at$\\
+Перемещение при разгоне & $s=v_0t+at^2/2$\\\bottomrule
+\end{tabularx}
+\end{document}

@@ -25,7 +25,18 @@ test('one canonical 17 October lesson and all older lessons retained',()=>{
   assert.equal(current.href,'17.10.26.html');
   assert.deepEqual(current.materials,metadata.materials);
   assert.ok(metadata.materials.pdf && metadata.materials.tex);
-  assert.equal(metadata.outcomes.length,9);
+  // Preserve every original outcome while allowing reviewed additive evidence.
+  const evidenceKey=o=>JSON.stringify([o.competencyId,o.evidenceAnchor,o.relation,o.masteryClaim]);
+  const historical=[["t1_areas","area","practiced",null],["t2_dot","vectors","practiced",null],["t5_sum","probability","practiced",null],["t5_product","probability","practiced",null],["ege2027_t6_expectation","expectation","practiced",null],["t7_power_actions","powers","touched",null],["t9_power","trajectory","practiced",null],["t10_line","motion","practiced",null],["t9_units","motion","practiced",null]];
+  const canonical=metadata.outcomes.map(evidenceKey);
+  assert.equal(new Set(canonical).size,canonical.length,'duplicate canonical evidence');
+  for(const old of historical)assert.ok(canonical.includes(JSON.stringify(old)),'historical outcome lost: '+old[0]);
+  assert.deepEqual(intent.outcomes.map(evidenceKey).sort(),[...canonical].sort(),'intent and canonical evidence must agree');
+  for(const outcome of metadata.outcomes)if(!historical.some(old=>JSON.stringify(old)===evidenceKey(outcome))) {
+    assert.equal(outcome.relation,'touched');assert.equal(outcome.masteryClaim,null);
+  }
+  assert.equal(practice.outcomes.length,canonical.length);
+  for(const outcome of metadata.outcomes)assert.ok(practice.outcomes.some(o=>o.competencyId===outcome.competencyId&&o.evidenceAnchor===outcome.evidenceAnchor&&o.relation===outcome.relation&&o.practiceDisposition==='manual'));
 });
 test('verified competency evidence and practice decisions preserve mastery',()=>{
   const ids=new Set(catalog.groups.flatMap(group=>group.items.map(item=>item.id)));

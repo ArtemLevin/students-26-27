@@ -3,12 +3,20 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {parseLessonRegistrySource} from '../../publication-contract.mjs';
 import {buildV2PublicationPlan} from '../plan.mjs';
 import {
   executeV2Publication,
   StalePublicationPlanError
 } from '../transaction.mjs';
 import {validateStudentPackage} from '../../contract.mjs';
+
+function addDashboardCacheFixture(x){
+  const dashboard=path.join(x.site,'dashboard.js'),index=path.join(x.site,'index.html');
+  fs.writeFileSync(dashboard,"import {LESSONS} from './lesson-registry.js?v=20260930';\n");
+  fs.writeFileSync(index,'<script type="module" src="dashboard.js?v=20260930"></script>\n');
+  return {dashboard,index};
+}
 
 function writeJson(file,value){
   fs.mkdirSync(path.dirname(file),{recursive:true});
@@ -427,5 +435,92 @@ test('non-executable plan is rejected without touching files',()=>{
     ()=>executeV2Publication({root:x.root,plan}),
     /plan is not executable/
   );
+  assertSnapshot(before);
+});
+
+test('v2 publication updates both dashboard cache references atomically and remains idempotent',()=>{
+  const x=fixture(),files=addDashboardCacheFixture(x);
+  const plan=buildV2PublicationPlan({root:x.root,studentId:x.studentId,intent:intent(x.studentId)});
+  assert.equal(fs.readFileSync(files.dashboard,'utf8').includes('20261007'),false,'dry-run must not write');
+  for(const file of Object.values(files))assert.ok(plan.writes.some(w=>path.resolve(x.root,w.path)===file));
+  executeV2Publication({root:x.root,plan});
+  assert.match(fs.readFileSync(files.dashboard,'utf8'),/lesson-registry\.js\?v=20261007/);
+  assert.match(fs.readFileSync(files.index,'utf8'),/dashboard\.js\?v=20261007/);
+  const rerun=buildV2PublicationPlan({root:x.root,studentId:x.studentId,intent:intent(x.studentId)});
+  assert.deepEqual(rerun.writes,[]);
+});
+
+test('dashboard edits after planning reject stale publication before any writes',()=>{
+  const x=fixture(),files=addDashboardCacheFixture(x);
+  const plan=buildV2PublicationPlan({root:x.root,studentId:x.studentId,intent:intent(x.studentId)});
+  fs.appendFileSync(files.index,'<!-- concurrent edit -->\n');
+  const before=snapshot([x.metadataPath,x.statePath,x.masteryPath,x.registryPath,...Object.values(files)]);
+  assert.throws(()=>executeV2Publication({root:x.root,plan}),StalePublicationPlanError);
+  assertSnapshot(before);
+});
+
+test('failed postflight restores cache references together with lesson and planning state',()=>{
+  const x=fixture(),files=addDashboardCacheFixture(x);
+  const before=snapshot([x.metadataPath,x.statePath,x.masteryPath,x.registryPath,...Object.values(files)]);
+  const plan=buildV2PublicationPlan({root:x.root,studentId:x.studentId,intent:intent(x.studentId)});
+  assert.throws(()=>executeV2Publication({root:x.root,plan,postflight:()=>{throw new Error('cache rollback probe')}}),/cache rollback probe/);
+  assertSnapshot(before);
+});
+
+test('unchanged historical publication preserves existing presentation cache refs',()=>{
+  const x=fixture(),files=addDashboardCacheFixture(x);
+  executeV2Publication({root:x.root,plan:buildV2PublicationPlan({root:x.root,studentId:x.studentId,intent:intent(x.studentId)})});
+  fs.writeFileSync(files.dashboard,"import {LESSONS} from './lesson-registry.js?v=historical';\n");
+  const plan=buildV2PublicationPlan({root:x.root,studentId:x.studentId,intent:intent(x.studentId)});
+  assert.deepEqual(plan.writes,[]);
+});
+
+function pdfFixture(t){
+  const x=fixture();
+  t.after(()=>fs.rmSync(x.root,{recursive:true,force:true}));
+  fs.unlinkSync(x.htmlPath);
+  const pdf=path.join(x.studentRoot,'pdf_docs','07.10.26.pdf');
+  fs.mkdirSync(path.dirname(pdf),{recursive:true});
+  fs.writeFileSync(pdf,'%PDF-1.7\n%%EOF');
+  const data=intent(x.studentId);
+  Object.assign(data.outcomes[0],{evidenceAnchor:'lesson-pdf',relation:'touched',masteryClaim:null});
+  const build=(pdfTitle='Графики & функции')=>buildV2PublicationPlan({...x,intent:data,pdfTitle});
+  return {...x,pdf,data,build};
+}
+test('PDF plan is read-only, writes the viewer atomically and replays without duplicates',t=>{
+  const x=pdfFixture(t);
+  const before=fs.readFileSync(x.masteryPath);
+  const plan=x.build();
+  assert.ok(!fs.existsSync(x.htmlPath));
+  executeV2Publication({root:x.root,plan});
+  const html=fs.readFileSync(x.htmlPath,'utf8');
+  assert.match(html,/<h1>Графики &amp; функции<\/h1>/);
+  assert.match(html,/src="\.\.\/pdf_docs\/07\.10\.26\.pdf"/);
+  assert.equal(x.build().writes.length,0);
+  assert.deepEqual(fs.readFileSync(x.masteryPath),before);
+  executeV2Publication({root:x.root,plan:x.build('Новая тема')});
+  const registry=fs.readFileSync(x.registryPath,'utf8');
+  const tiles=parseLessonRegistrySource(registry).filter(item=>item.href==='07.10.26.html');
+  assert.equal(tiles.length,1);
+  assert.equal(tiles[0].title,'Новая тема');
+  assert.ok(!registry.includes('Графики & функции'));
+});
+test('PDF plan rejects custom pages, broken PDF, missing PDF and stale files',t=>{
+  const x=pdfFixture(t);
+  const plan=x.build();
+  fs.writeFileSync(x.htmlPath,'<h1>Авторский урок</h1>');
+  assert.throws(()=>x.build(),/protected/);
+  assert.throws(()=>executeV2Publication({root:x.root,plan}),StalePublicationPlanError);
+  fs.unlinkSync(x.htmlPath);
+  fs.writeFileSync(x.pdf,'invalid');
+  assert.throws(()=>executeV2Publication({root:x.root,plan}),StalePublicationPlanError);
+  assert.throws(()=>x.build(),/Invalid PDF/);
+  fs.unlinkSync(x.pdf);
+  assert.throws(()=>x.build(),/Missing PDF/);
+});
+test('PDF failure restores registry and removes newly created viewer',t=>{
+  const x=pdfFixture(t);
+  const before=snapshot([x.registryPath,x.htmlPath,x.metadataPath,x.statePath,x.masteryPath]);
+  assert.throws(()=>executeV2Publication({root:x.root,plan:x.build(),postflight(){throw Error('map error');}}),/map error/);
   assertSnapshot(before);
 });
