@@ -28,6 +28,8 @@ try{
     await page.locator('[data-heatmap-legacy-toggle]').click();
   }
   await page.locator('#radialMap .cell').first().waitFor();
+  await page.waitForFunction(href=>document.querySelector('#latestLink')?.getAttribute('href')===href,LESSONS[0].href);
+  assert.equal(await page.locator('#latestLink').getAttribute('href'),LESSONS[0].href);
   assert.equal(await page.locator('#radialMap .cell').count(),catalog.ids.size);
   assert.equal(await page.locator('#centerAssessed').textContent(),model.byId.size+' / '+catalog.ids.size);
   for(const [id,e] of model.byId){const cell=page.locator('#radialMap [data-id="'+id+'"]');assert.match(await cell.getAttribute('class'),new RegExp('coverage-'+e.relation));}
@@ -50,6 +52,13 @@ try{
    fs.mkdirSync('anna-math-browser',{recursive:true});await page.screenshot({path:'anna-math-browser/heatmap-'+width+'-'+theme+'.png',fullPage:true});
   }
  }
+ // Verify the real historical lesson navigation from the current cabinet, not an outdated latest date.
+ await page.goto(url);
+ await page.locator('a[href="lessons.html"]').first().click();
+ await page.locator('a[href="23.10.26.html"]').first().waitFor();
+ await page.locator('a[href="23.10.26.html"]').first().click();
+ assert.ok(page.url().endsWith('/23.10.26.html'));
+ assert.equal(await page.locator('#steps li:not([hidden])').count(),1);
  assert.deepEqual(errors,[]);
  console.log('Anna radial heatmap: all coverage cells, new filter, historical links, mastery switch and responsive widths passed');
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
