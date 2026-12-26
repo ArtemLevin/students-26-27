@@ -5,6 +5,60 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-26",
+  "ktpRefs": [],
+  "href": "26.12.26.html",
+  "title": "Исследование функций при помощи производной",
+  "navTitle": "Исследование функций при помощи производной",
+  "navSubtitle": "Исследование функций при помощи производной",
+  "summary": "Исследование функций при помощи производной",
+  "topics": [
+    "Исследование функций при помощи производной"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t8_monotonicity",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Возрастание и убывание",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_extrema",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Точки экстремума",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_elementary_derivatives",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Производные элементарных функций",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_derivative_rules",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Правила дифференцирования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_internal_extreme",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Экстремум внутри отрезка",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "26.12.26.html",
+    "pdf": "../pdf_docs/26.12.26.pdf",
+    "tex": "../tex_docs/26.12.26.tex"
+  }
+},
+{
   "date": "2026-12-23",
   "ktpRefs": [],
   "href": "23.12.26.html",
