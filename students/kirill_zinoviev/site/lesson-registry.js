@@ -960,6 +960,86 @@ export const LESSONS=[
   }
 },
 {
+  "date": "2026-11-25",
+  "ktpRefs": [],
+  "href": "25.11.26.html",
+  "title": "Степень с натуральным показателем. Квадраты и кубы чисел",
+  "navTitle": "Степень с натуральным показателем. Квадраты и кубы чисел",
+  "navSubtitle": "Алгебра, 7 класс: основание и показатель, знак степени, дроби, квадраты и кубы, степени десяти и разложение на простые множители. 10 заданий для самостоятельной работы.",
+  "summary": "Алгебра, 7 класс: основание и показатель, знак степени, дроби, квадраты и кубы, степени десяти и разложение на простые множители. 10 заданий для самостоятельной работы.",
+  "topics": [
+    "основание и показатель степени",
+    "знак степени и роль скобок",
+    "возведение дробей в степень",
+    "квадраты и кубы чисел",
+    "степени десяти",
+    "разложение на простые множители"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "powers_1",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Понимать основание и показатель степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_2",
+      "evidenceAnchor": "base",
+      "relation": "practiced",
+      "label": "Вычислять степень натурального числа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_3",
+      "evidenceAnchor": "sign",
+      "relation": "practiced",
+      "label": "Вычислять степень отрицательного числа в скобках",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_4",
+      "evidenceAnchor": "sign",
+      "relation": "practiced",
+      "label": "Учитывать чётность показателя при определении знака",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_8",
+      "evidenceAnchor": "factor",
+      "relation": "practiced",
+      "label": "Возводить произведение в степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_9",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced",
+      "label": "Возводить частное в степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_10",
+      "evidenceAnchor": "tens",
+      "relation": "practiced",
+      "label": "Вычислять степени десяти",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_11",
+      "evidenceAnchor": "sign",
+      "relation": "practiced",
+      "label": "Соблюдать порядок действий в выражениях со степенями",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "25.11.26.html",
+    "pdf": "../pdf_docs/25.11.26.pdf",
+    "tex": "../tex_docs/25.11.26.tex"
+  }
+},
+{
   "date": "2026-11-19",
   "ktpRefs": [],
   "href": "19.11.26.html",
