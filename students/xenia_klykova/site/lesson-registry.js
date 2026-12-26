@@ -617,6 +617,52 @@ export const LESSONS=[
   }
 },
 {
+  "date": "2026-11-25",
+  "ktpRefs": [],
+  "href": "25.11.26.html",
+  "title": "Арифметика остатков и сравнения по модулю",
+  "navTitle": "Арифметика остатков и сравнения по модулю",
+  "navSubtitle": "Ксения Клыкова · 25 ноября 2026: свойства сравнений, вычисление остатков, сокращение через НОД, делимость, последние цифры и большие степени.",
+  "summary": "Ксения Клыкова · 25 ноября 2026: свойства сравнений, вычисление остатков, сокращение через НОД, делимость, последние цифры и большие степени.",
+  "topics": [
+    "Остатки и сравнения по модулю",
+    "Арифметические свойства и многочлены",
+    "Сокращение сравнений через НОД",
+    "Доказательство делимости",
+    "Последняя цифра и полный перебор",
+    "Большие степени и чётность"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t19_remainders",
+      "evidenceAnchor": "remainders",
+      "relation": "practiced",
+      "label": "Остатки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_divisibility",
+      "evidenceAnchor": "divisibility",
+      "relation": "practiced",
+      "label": "Делимость и разложения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_digits",
+      "evidenceAnchor": "digits",
+      "relation": "touched",
+      "label": "Цифры и запись числа",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "25.11.26.html",
+    "pdf": "../pdf_docs/25.11.26.pdf",
+    "tex": "../tex_docs/25.11.26.tex",
+    "lab": "25.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-24",
   "ktpRefs": [],
   "href": "24.11.26.html",
