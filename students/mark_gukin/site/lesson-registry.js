@@ -673,6 +673,87 @@ export const LESSONS=[
   }
 },
 {
+  "date": "2026-11-15",
+  "ktpRefs": [],
+  "href": "15.11.26.html",
+  "title": "Классическая вероятность и комбинаторика",
+  "navTitle": "Классическая вероятность и комбинаторика",
+  "navSubtitle": "Классическая вероятность, сочетания, порядок исходов, выбор пар, диагонали и независимые испытания. Марк Гукин, 15 ноября 2026.",
+  "summary": "Классическая вероятность, сочетания, порядок исходов, выбор пар, диагонали и независимые испытания. Марк Гукин, 15 ноября 2026.",
+  "topics": [
+    "Классическая вероятность и равновозможные исходы",
+    "Порядок и повторения в комбинаторике",
+    "Сочетания при выборе групп",
+    "Подсчёт через противоположное событие и таблицу",
+    "Соседство и неразличимые пары",
+    "Диагонали многоугольника и независимые испытания",
+    "Признак делимости на четыре"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege04_01",
+      "evidenceAnchor": "probability",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege04_02",
+      "evidenceAnchor": "probability",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege04_03",
+      "evidenceAnchor": "table",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege04_11",
+      "evidenceAnchor": "probability",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege05_10",
+      "evidenceAnchor": "combinations",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_11",
+      "evidenceAnchor": "order",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege05_12",
+      "evidenceAnchor": "order",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_13",
+      "evidenceAnchor": "combinations",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_14",
+      "evidenceAnchor": "table",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege05_16",
+      "evidenceAnchor": "table",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege05_08",
+      "evidenceAnchor": "trials",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "15.11.26.html",
+    "pdf": "../pdf_docs/15.11.26.pdf",
+    "tex": "../tex_docs/15.11.26.tex",
+    "lab": "15.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-13",
   "ktpRefs": [],
   "href": "13.11.26.html",
