@@ -362,6 +362,96 @@ export const LESSONS=[
   }
 },
 {
+  "date": "2026-11-17",
+  "ktpRefs": [],
+  "href": "17.11.26.html",
+  "title": "Деревья вероятностей",
+  "navTitle": "Деревья вероятностей",
+  "navSubtitle": "Екатерина Гнедкова. Деревья вероятностей, полная вероятность, медицинские тесты, игры, последовательные испытания и десять тренировочных задач. 17 ноября 2026 года.",
+  "summary": "Екатерина Гнедкова. Деревья вероятностей, полная вероятность, медицинские тесты, игры, последовательные испытания и десять тренировочных задач. 17 ноября 2026 года.",
+  "topics": [
+    "дерево вероятностей и последовательные испытания",
+    "формула полной вероятности и диагностические тесты",
+    "обратные задачи с неизвестной долей группы",
+    "таблица исходов двух игр",
+    "повторные попытки и противоположное событие",
+    "извлечение без возвращения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_04_003",
+      "evidenceAnchor": "rules",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_04_004",
+      "evidenceAnchor": "rules",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_04_007",
+      "evidenceAnchor": "rules",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_04_008",
+      "evidenceAnchor": "draw",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_04_009",
+      "evidenceAnchor": "tree",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_04_010",
+      "evidenceAnchor": "trials",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_04_011",
+      "evidenceAnchor": "draw",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_04_013",
+      "evidenceAnchor": "trials",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_05_001",
+      "evidenceAnchor": "diagnostics",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_05_005",
+      "evidenceAnchor": "tree",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_05_011",
+      "evidenceAnchor": "trials",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_05_015",
+      "evidenceAnchor": "draw",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_05_016",
+      "evidenceAnchor": "tree",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "17.11.26.html",
+    "pdf": "../pdf_docs/17.11.26.pdf",
+    "tex": "../tex_docs/17.11.26.tex",
+    "lab": "17.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-11",
   "ktpRefs": [],
   "href": "11.11.26.html",
