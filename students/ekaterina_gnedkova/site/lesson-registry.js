@@ -5,6 +5,35 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-25",
+  "ktpRefs": [],
+  "href": "25.12.26.html",
+  "title": "Цилиндр, конус",
+  "navTitle": "Цилиндр, конус",
+  "navSubtitle": "Цилиндр, конус",
+  "summary": "Цилиндр, конус",
+  "topics": [
+    "Цилиндр, конус"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_03_013",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_014",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "25.12.26.html",
+    "pdf": "../pdf_docs/25.12.26.pdf",
+    "tex": "../tex_docs/25.12.26.tex"
+  }
+},
+{
   "date": "2026-12-22",
   "ktpRefs": [],
   "href": "22.12.26.html",
