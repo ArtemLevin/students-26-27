@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { inspectPage } from '../lesson-browser-qa.mjs';
+import { inspectPage, checkCabinetLink } from '../lesson-browser-qa.mjs';
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
@@ -19,4 +19,20 @@ test('accepts native MathML and detects invalid markup and a collapsed formula',
   await inspectPage(page, 'http://lesson.example/ok');
   await assert.rejects(inspectPage(page, 'http://lesson.example/duplicate'), /Duplicate IDs/);
   await assert.rejects(inspectPage(page, 'http://lesson.example/collapsed'), /Non-native visible MathML/);
+});
+
+test('follows a linked separate archive and still rejects an absent lesson', async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const origin = 'http://lesson.example';
+  await page.route(origin + '/**', route => {
+    const url = new URL(route.request().url());
+    const html = url.pathname.endsWith('/index.html') ? '<a href="archive.html">Архив</a>' :
+      '<a href="26.10.26.html">Занятие</a>';
+    return route.fulfill({ contentType: 'text/html; charset=utf-8', body: html });
+  });
+  const directory = origin + '/students/fixture/site/';
+  await checkCabinetLink(page, directory + '26.10.26.html');
+  await assert.rejects(checkCabinetLink(page, directory + '01.11.26.html'), /Cabinet does not link/);
 });
