@@ -3,6 +3,46 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-23",
+  "ktpRefs": [],
+  "href": "23.12.26.html",
+  "title": "Работа, мощность, КПД",
+  "navTitle": "Работа, мощность, КПД",
+  "navSubtitle": "Работа, мощность, КПД",
+  "summary": "Работа, мощность, КПД",
+  "topics": [
+    "Работа, мощность, КПД"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "mech_18",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Мощность P = A/t",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_16",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Работа силы A = Fs",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_32",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Расчёт КПД η = A_пол/A_зат",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "23.12.26.html",
+    "pdf": "../pdf_docs/23.12.26.pdf",
+    "tex": "../tex_docs/23.12.26.tex"
+  }
+},
+{
   "date": "2026-12-19",
   "ktpRefs": [],
   "href": "19.12.26.html",
