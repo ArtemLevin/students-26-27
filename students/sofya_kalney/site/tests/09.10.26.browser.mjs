@@ -126,12 +126,34 @@ try{
   await snapshot('sofya-lesson-mobile-dark');
   await navigate('index.html',390,844);
   await sleep(400);
-  assert.equal(await run("document.querySelector('#lesson-title')?.textContent.includes('Биссектриса и отношения отрезков')"),true,'New lesson not shown in dashboard');
+  const registrySource=fs.readFileSync(path.join(root,'students/sofya_kalney/site/lesson-registry.js'),'utf8');
+  const expectedLatestTitle=registrySource.match(/"title": "([^"]+)"/)?.[1];
+  assert.ok(expectedLatestTitle,'Latest lesson title not found in registry');
+  const currentLessonTitle=await run("document.querySelector('#lesson-title')?.textContent || ''");
+  assert.ok(currentLessonTitle.includes(expectedLatestTitle),'Latest lesson in dashboard differs from registry: '+currentLessonTitle);
   await snapshot('sofya-index-mobile');
   await navigate('index.html',1440,900);
   await sleep(400);
-  assert.equal(await run("document.querySelector('a[href^=\"09.10.26.html\"]')!==null"),true,'Previous lesson missing from archive');
-  assert.equal(await run("document.querySelector('a[href^=\"11.10.26.html\"]')!==null"),true,'New lesson missing from navigator');
+  // Walk the actual paginated archive; old lessons may be beyond the first page.
+  const registryStart=registrySource.indexOf('[',registrySource.indexOf('export const LESSONS='));
+  const registryEntries=JSON.parse(registrySource.slice(registryStart,registrySource.indexOf('\n];',registryStart)+2));
+  assert.deepEqual(await run("Array.from(document.querySelectorAll('#recentLessons a'),a=>a.getAttribute('href'))"),registryEntries.slice(0,3).map(x=>x.href),'Recent lesson links differ from registry');
+  const archived=[];
+  if(registryEntries.length>3){
+    await run("document.querySelector('#archiveToggle').click()");
+    assert.equal(await run("document.querySelector('#archiveMore').hidden"),false,'Archive must open');
+    const pageCount=Math.ceil((registryEntries.length-3)/10);
+    for(let page=0;page<pageCount;page++){
+      archived.push(...await run("Array.from(document.querySelectorAll('#archivePage a'),a=>a.getAttribute('href'))"));
+      const last=page===pageCount-1;
+      assert.equal(await run("document.querySelector('#archiveNext').disabled"),last,'Archive next control disagrees with page count');
+      if(!last)await run("document.querySelector('#archiveNext').click()");
+    }
+  }
+  assert.deepEqual(archived,registryEntries.slice(3).map(x=>x.href),'Archive lost, duplicated or reordered lessons');
+  const visibleAndArchived=registryEntries.slice(0,3).map(x=>x.href).concat(archived);
+  for(const href of ['09.10.26.html','11.10.26.html','05.12.26.html','06.12.26.html'])
+    assert.ok(visibleAndArchived.includes(href),'Lesson missing from navigator: '+href);
   await snapshot('sofya-index-desktop');
   // New lesson and 11 October laboratory: responsive, theme and interaction checks.
   for(const [w,h] of [[375,812],[768,1024],[1440,900]]){
@@ -244,6 +266,58 @@ try{
   await navigate('21.10.26-lab.html',390,844,true);
   await snapshot('sofya-20261021-lab-mobile-dark');
 
+  // 1 November: new lesson + piecewise-graph laboratory; verify responsive and exact boundaries.
+  for(const [w,h] of [[375,812],[768,1024],[1440,900]]){
+    for(const name of ['01.11.26.html','01.11.26-lab.html']){
+      await navigate(name,w,h,false);
+      await navigate(name,w,h,true);
+    }
+  }
+  await navigate('01.11.26.html',1440,900);
+  assert.equal(await run("document.querySelectorAll('.workbook article').length"),10,'November 1 training must have ten tasks');
+  assert.equal(await run("['substitution','motion','theory','parameter','discontinuity','practice'].every(id=>!!document.getElementById(id))"),true,'November 1 evidence anchors missing');
+  assert.equal(await run("document.querySelector('a[href=\"../images/01.11.26.svg\"]')!==null"),true,'November 1 poster missing');
+  await snapshot('sofya-20261101-lesson-desktop');
+  await navigate('01.11.26-lab.html',1440,900);
+  assert.equal(await run("document.querySelector('#count').textContent"),'3 точки','At k=-1 f must have three intersections');
+  await run("(()=>{document.querySelector('#k').value='-1.5';document.querySelector('#k').dispatchEvent(new Event('input',{bubbles:true}));return true})()");
+  assert.equal(await run("document.querySelector('#count').textContent"),'2 точки','At k=-1.5 f must have two intersections');
+  await run("document.querySelector('#modeG').click()");
+  await run("(()=>{document.querySelector('#k').value='-2';document.querySelector('#k').dispatchEvent(new Event('input',{bubbles:true}));return true})()");
+  assert.equal(await run("document.querySelector('#count').textContent"),'0 точек','At k=-2 g must have no intersections');
+  await run("(()=>{document.querySelector('#k').value='0.75';document.querySelector('#k').dispatchEvent(new Event('input',{bubbles:true}));return true})()");
+  assert.equal(await run("document.querySelector('#count').textContent"),'2 точки','At k=0.75 g must have two intersections');
+  await run("document.querySelector('#reset').click()");
+  assert.equal(await run("document.querySelector('#count').textContent"),'3 точки','November 1 lab reset must restore initial state');
+  await snapshot('sofya-20261101-lab-desktop');
+  await navigate('01.11.26-lab.html',390,844,true);
+  await snapshot('sofya-20261101-lab-mobile-dark');
+
+  // 5 December geometry: verify the new pages, both themes, and live geometry.
+  for(const [w,h] of [[375,812],[768,1024],[1440,900]]){
+    for(const name of ['05.12.26.html','05.12.26-lab.html']){
+      await navigate(name,w,h,false);
+      await navigate(name,w,h,true);
+    }
+  }
+  await navigate('05.12.26.html',1440,900);
+  assert.equal(await run("document.querySelectorAll('.tasks>li').length"),10,'December 5 training must contain ten tasks');
+  assert.equal(await run("document.querySelectorAll('.tasks details').length"),10,'December 5 answers must all be available');
+  assert.ok(await run("['tangent','two-circles','equal-tangents','parallel','height','three-tangents','incircle'].every(id=>!!document.getElementById(id))"),'December 5 evidence anchors missing');
+  await snapshot('sofya-20261205-lesson-desktop');
+  await navigate('05.12.26-lab.html',1440,900);
+  assert.equal(await run("document.querySelector('#diff').textContent"),'10');
+  assert.equal(await run("document.querySelector('#sum').textContent"),'22');
+  await run("document.querySelector('#side').value='opposite';document.querySelector('#side').dispatchEvent(new Event('input',{bubbles:true}))");
+  assert.ok(await run("document.querySelector('#circle-formula').textContent.endsWith('22')"),'Opposite-side distance');
+  assert.equal(await run("document.querySelector('#q-val').textContent"),'9');
+  assert.equal(await run("document.querySelector('#area-val').textContent"),'39');
+  await run("document.querySelector('#radius').value='8';document.querySelector('#radius').dispatchEvent(new Event('input',{bubbles:true}))");
+  assert.equal(await run("document.querySelector('#q-val').textContent"),'16');
+  assert.equal(await run("document.querySelector('#area-val').textContent"),'80');
+  await run("document.querySelector('#reset-three').click()");
+  assert.equal(await run("document.querySelector('#q-val').textContent"),'9');
+  await snapshot('sofya-20261205-lab-desktop');
   assert.deepEqual(jsErrors,[],'JavaScript errors');
   assert.deepEqual(badRequests,[],'Network errors');
   console.log('Browser QA PASS: 5 viewports × 2 pages × 2 themes + interactive checks');

@@ -32,10 +32,13 @@ test('registry hrefs exactly match dated lesson HTML files in site directory',()
 test('latest lesson has complete dashboard detail and all referenced material files are real',()=>{
   const latest=registry.getLatestLesson();
   assert.ok(latest.summary);
-  assert.ok(latest.topics.length>=3);
-  assert.ok(latest.outcomes.length>=1);
+  const canonical=JSON.parse(readFileSync(join(siteDir,'data','lessons',`${latest.date}.lesson.json`),'utf8'));
+  assert.ok(latest.topics.length>=1);
+  assert.deepEqual(latest.topics,canonical.topics);
+  assert.ok(Array.isArray(latest.outcomes));
+  assert.deepEqual(latest.outcomes,canonical.outcomes);
   assert.ok(latest.materials.tex);
-  assert.ok(latest.materials.lab);
+  // A lab is optional; every declared lesson material must exist.
 
   const referencedFiles=[latest.href,...Object.values(latest.materials).filter(Boolean)];
   for(const href of referencedFiles){

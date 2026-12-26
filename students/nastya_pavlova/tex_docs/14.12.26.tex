@@ -1,0 +1,263 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[left=20mm,right=20mm,top=23mm,bottom=22mm,headheight=25pt]{geometry}
+\usepackage{microtype,xcolor,tikz,tkz-euclide,booktabs,tabularx,enumitem,fancyhdr,setspace,titlesec}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=3pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\onehalfspacing
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Векторы, корни и степени}
+\fancyhead[R]{\small Анастасия Павлова}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height\headrulewidth\hfill}}
+\titleformat{\section}{\Large\color{darkaccent}\normalfont}{\thesection.}{0.5em}{}[\vspace{2pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{9pt}
+\newcommand{\subhead}[1]{\par\medskip\textcolor{darkaccent}{\textbf{#1}}\par\smallskip}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\tikzset{flowstart/.style={ellipse,draw=accent,minimum height=9mm,minimum width=30mm,align=center},flowaction/.style={rectangle,rounded corners=2pt,draw=accent,text width=69mm,minimum height=12mm,align=center,inner sep=5pt},flowdecision/.style={diamond,aspect=2.6,draw=accent,text width=36mm,align=center,inner sep=2pt},flowarrow/.style={-{Stealth[length=2.5mm]},draw=darkaccent,thick}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{27mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{15mm}
+{\huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Векторы, иррациональные уравнения\\[2mm] и степенные преобразования\par}
+\vspace{15mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\large Анастасия Павлова\par}
+\vspace{8mm}
+14 декабря 2026 г.\par
+\vspace{3mm}
+{\small По материалам занятия от 13 декабря\par}
+\vspace{15mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Анастасии Павловой\par}
+\vspace{16mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,0.9) and (4,-0.9) .. (6,0) .. controls (8,0.9) and (10,-0.9) .. (12,0);
+\end{tikzpicture}
+\vspace{5mm}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Скалярное произведение векторов}
+Для ненулевых векторов $\vec a$ и $\vec b$ с углом $\varphi$ между ними действуют формулы:
+\[
+\vec a\cdot\vec b=|\vec a|\,|\vec b|\cos\varphi,
+\qquad \vec a\cdot\vec b=x_ax_b+y_ay_b.
+\]
+Вторая формула справедлива и для нулевых векторов. Если известны координаты $\vec a=(x_a;y_a)$ и $\vec b=(x_b;y_b)$, то
+\[
+|\vec a|=\sqrt{x_a^2+y_a^2},\qquad
+\cos\varphi=\frac{x_ax_b+y_ay_b}{\sqrt{x_a^2+y_a^2}\,\sqrt{x_b^2+y_b^2}}.
+\]
+Координаты с одинаковыми названиями перемножаются, произведения складываются. Внутри каждого корня стоит сумма квадратов, между корнями --- умножение.
+\subhead{Пример 1. Равносторонний треугольник}
+В правильном треугольнике $ABC$ сторона $BC=35$. Найдите $\vv{AB}\cdot\vv{AC}$.
+\begin{center}
+\begin{minipage}{0.38\linewidth}\centering
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}\tkzDefPoint(4,0){B}\tkzDefPoint(2,3.464101615){C}
+\tkzDrawSegments[thin,color=textgray](A,B B,C C,A)
+\draw[-{Stealth[length=3mm]},very thick,accent] (A)--(B);
+\draw[-{Stealth[length=3mm]},very thick,accent] (A)--(C);
+\tkzDrawPoints[size=3,color=darkaccent](A,B,C)
+\tkzLabelPoints[below](A,B)\tkzLabelPoints[above](C)
+\tkzMarkAngle[size=.7,color=accent](B,A,C)
+\tkzLabelAngle[pos=1.2](B,A,C){$60^\circ$}
+\tkzLabelSegment[right](B,C){$35$}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.57\linewidth}
+Все стороны равны $35$, угол $BAC$ равен $60^\circ$. Поэтому
+\[35\cdot35\cdot\frac12=\frac{1225}{2}=612{,}5.\]
+Число $35$ уже является длиной стороны. Делить его на три не требуется.
+\end{minipage}
+\end{center}
+\subhead{Пример 2. Косинус по координатам}
+Для $\vec a=(7;1)$ и $\vec b=(-1;-7)$ имеем
+\[
+\cos\varphi=\frac{7(-1)+1(-7)}{\sqrt{49+1}\,\sqrt{1+49}}
+=\frac{-14}{50}=-\frac7{25}=-0{,}28.
+\]
+Отрицательный косинус означает тупой угол. При сокращении дроби сохраняйте знак; результат должен принадлежать отрезку $[-1;1]$.
+\clearpage
+\section{Иррациональные уравнения}
+Арифметический квадратный корень всегда неотрицателен. Поэтому для действительных выражений $f(x)$ и $g(x)$ справедлива равносильность (при условии, что оба выражения определены):
+\[
+\sqrt{f(x)}=g(x)\quad\Longleftrightarrow\quad
+\begin{cases}g(x)\ge0,\\f(x)=\bigl(g(x)\bigr)^2.\end{cases}
+\]
+Условие $f(x)\ge0$ автоматически выполняется при $f(x)=g(x)^2$. Если есть дополнительные знаменатели или корни, их ограничения сохраняются.
+\subhead{Пример 3. Оба корня подходят}
+Решите уравнение $\sqrt{-36-13x}=-x$.
+\[
+\begin{cases}-x\ge0,\\-36-13x=(-x)^2\end{cases}
+\quad\Longleftrightarrow\quad
+\begin{cases}x\le0,\\x^2+13x+36=0.\end{cases}
+\]
+При возведении всей правой части в квадрат используйте скобки: $(-x)^2=x^2$, тогда как $-x^2=-(x^2)$.
+
+Запишите коэффициенты квадратного уравнения: $a=1$, $b=13$, $c=36$.
+\[
+D=b^2-4ac=169-144=25,\qquad
+x_{1,2}=\frac{-13\pm5}{2}.
+\]
+Получаем $x_1=-4$, $x_2=-9$. Оба удовлетворяют $x\le0$. Если в задании требуется больший корень, ответ равен $-4$.
+\subhead{Пример 4. Отбор корней}
+\[
+\sqrt{5x+6}=x\quad\Longleftrightarrow\quad
+\begin{cases}x\ge0,\\x^2-5x-6=0.\end{cases}
+\]
+Разложим квадратный трёхчлен: $(x-6)(x+1)=0$. Получаем $6$ и $-1$. Второе число нарушает условие $x\ge0$. Ответ: $6$.
+\subhead{Стандартный вид и дискриминант}
+\[
+ax^2+bx+c=0\quad(a\ne0),\qquad D=b^2-4ac.
+\]
+Записывайте слагаемые по убыванию степени, учитывайте знаки коэффициентов. При $D>0$ два корня, при $D=0$ один, при $D<0$ действительных корней нет. Для $D\ge0$ используйте $x_{1,2}=\dfrac{-b\pm\sqrt D}{2a}$.
+\clearpage
+\section*{Алгоритм: решение иррационального уравнения}
+\vfill
+\begin{center}
+\begin{tikzpicture}[node distance=10mm,font=\small]
+\node[flowstart] (start) {Начало: $\sqrt{f(x)}=g(x)$};
+\node[flowaction,below=of start] (dom) {Записать ограничения выражений и условие $g(x)\ge0$};
+\node[flowaction,below=of dom] (sq) {Возвести обе части в квадрат:\\ $f(x)=(g(x))^2$};
+\node[flowaction,below=of sq] (solve) {Привести уравнение к стандартному виду и найти все действительные корни};
+\node[flowaction,below=of solve] (filter) {Проверить все найденные корни по ограничениям; исключить неподходящие};
+\node[flowdecision,below=of filter] (test) {Есть подходящие корни?};
+\node[flowstart,text width=48mm,below=28mm of test,xshift=-36mm] (keep) {Записать корни с учётом требования задачи};
+\node[flowstart,text width=37mm,below=28mm of test,xshift=36mm] (drop) {Ответ: корней нет};
+\draw[flowarrow] (start)--(dom);\draw[flowarrow] (dom)--(sq);\draw[flowarrow] (sq)--(solve);\draw[flowarrow] (solve)--(filter);\draw[flowarrow] (filter)--(test);
+\draw[flowarrow] (test.west)-| node[pos=.22,above]{да}(keep.north);
+\draw[flowarrow] (test.east)-| node[pos=.22,above]{нет}(drop.north);
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\section{Степени и корни: единый способ записи}
+Для положительных оснований $a,b$ и рациональных показателей $m,n$:
+\[
+\begin{gathered}
+\sqrt[n]{a}=a^{1/n}\quad(n\in\mathbb N,\ n\ge2),\qquad
+\sqrt[n]{a^m}=a^{m/n}\quad(m\in\mathbb Z),\\
+a^m a^n=a^{m+n},\qquad \frac{a^m}{a^n}=a^{m-n},\qquad (a^m)^n=a^{mn},\\
+(ab)^n=a^nb^n,\qquad \left(\frac ab\right)^n=\frac{a^n}{b^n},\qquad a^{-n}=\frac1{a^n}.
+\end{gathered}
+\]
+\subhead{Пример 5. Отдельно числитель и знаменатель}
+\[
+\frac{\sqrt[15]{5}\cdot5\cdot\sqrt[10]{5}}{\sqrt[6]{5}}
+=\frac{5^{1/15+1+1/10}}{5^{1/6}}
+=\frac{5^{35/30}}{5^{1/6}}
+=5^{7/6-1/6}=5.
+\]
+Промежуточный расчёт: $\frac1{15}+1+\frac1{10}=\frac2{30}+\frac{30}{30}+\frac3{30}=\frac76$.
+\subhead{Пример 6. Разложение составных оснований}
+Вычислим выражение
+\[
+(0{,}6)^{1/8}\cdot5^{1/4}\cdot15^{7/8}.
+\]
+Преобразуем $0{,}6=\frac35$, $15=3\cdot5$. Затем раскроем степени произведения и дроби:
+\[
+\begin{aligned}
+\left(\frac35\right)^{1/8}5^{1/4}(3\cdot5)^{7/8}
+&=\frac{3^{1/8}\cdot5^{1/4}\cdot3^{7/8}\cdot5^{7/8}}{5^{1/8}}\\
+&=3^{1/8+7/8}\cdot5^{1/4+7/8-1/8}\\
+&=3\cdot5=15.
+\end{aligned}
+\]
+Полезное преобразование: $\displaystyle \frac ab\cdot c=\frac{ac}{b}$ при $b\ne0$. Собирайте степени каждого простого основания отдельно. При работе с буквенными основаниями проверяйте допустимость корней и дробных степеней.
+\clearpage
+\section{Задачи с готовыми формулами}
+Если известна формула и все величины, кроме одной, подставьте числовые данные, затем решите полученное уравнение. Перед подстановкой убедитесь, что единицы измерения согласованы с формулой.
+\subhead{Пример 7. Вычисление по формуле}
+Пусть зависимость скорости $v$ от пути $l$ и ускорения $a$ задаётся формулой $v=\sqrt{2la}$. При $v=110$, $l=1$ (в согласованных единицах) найдите $a$.
+\[
+110=\sqrt{2\cdot1\cdot a},\qquad 110^2=2a,
+\qquad a=\frac{12100}{2}=6050.
+\]
+Проверка: $\sqrt{2\cdot1\cdot6050}=\sqrt{12100}=110$. Единица ускорения определяется единицами исходных величин. Например, для км/ч и км она будет км/ч$^2$.
+\section{Чек-лист самопроверки}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{}p{.30\linewidth}X@{}}
+\toprule
+\textbf{Что проверять} & \textbf{Контрольное действие}\\
+\midrule
+Условие & Выделите, что дано: сторона, периметр, координаты, скорость; уточните, что требуется найти.\\
+Векторы & В числителе сложите произведения координат; под корнями сложите квадраты; длины перемножьте.\\
+Знаки и скобки & Сохраняйте минус в дроби. Возводите в квадрат всю часть уравнения, включая скобки.\\
+Квадратное уравнение & Запишите $ax^2+bx+c=0$, отдельно выпишите коэффициенты со знаками, пересчитайте $D$.\\
+Корни уравнения & Проверьте ограничения и требование к ответу (например, больший корень).\\
+Степенные дроби & Приведите основания к простым числам, отдельно обработайте числитель и знаменатель.\\
+Итог & Сократите дробь; проверьте знак, единицы и соответствие результата вопросу.\\
+\bottomrule
+\end{tabularx}
+\clearpage
+\section*{Тренировочный блок}
+Выполняйте преобразования последовательно. В заданиях на уравнения записывайте ограничения и проверяйте найденные корни.
+\subhead{Базовый уровень}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=6pt]
+\item Сторона равностороннего треугольника $ABC$ равна $18$. Найдите $\vv{AB}\cdot\vv{AC}$.
+\item Даны векторы $\vec a=(4;-3)$ и $\vec b=(-2;5)$. Найдите их скалярное произведение.
+\item Найдите косинус угла между векторами $\vec a=(3;-4)$ и $\vec b=(4;-3)$.
+\item Скорость тела определяется формулой $v=\sqrt{2la}$. Найдите ускорение, если $v=20$ м/с, а пройденный путь $l=50$ м.
+\end{enumerate}
+\subhead{Средний уровень}
+\begin{enumerate}[label=\textbf{\arabic*.},start=5,itemsep=9pt]
+\item Вычислите: $\displaystyle\frac{\sqrt[12]{7}\cdot7\cdot\sqrt[4]{7}}{\sqrt[3]{7}}$.
+\item Найдите больший корень уравнения $\sqrt{-20-9x}=-x$.
+\item Решите уравнение $\sqrt{7x+8}=x$.
+\item Вычислите: $\displaystyle(0{,}4)^{1/3}\cdot5^{2/3}\cdot10^{2/3}$.
+\end{enumerate}
+\subhead{Повышенный уровень}
+\begin{enumerate}[label=\textbf{\arabic*.},start=9,itemsep=7pt]
+\item Найдите косинус угла между векторами $\vec a=(5;12)$ и $\vec b=(3;-4)$. Ответ запишите несократимой дробью.
+\item Решите уравнение $\sqrt{4x+33}=2x-1$.
+\end{enumerate}
+\clearpage
+\section*{Ответы}
+\renewcommand{\arraystretch}{1.55}
+\begin{center}
+\begin{tabular}{@{}r@{\hspace{15mm}}l@{}}
+\toprule
+\textbf{№} & \textbf{Ответ}\\
+\midrule
+1 & $162$\\
+2 & $-23$\\
+3 & $\dfrac{24}{25}$\\
+4 & $4$ м/с$^2$\\
+5 & $7$\\
+6 & $-4$\\
+7 & $8$\\
+8 & $10$\\
+9 & $-\dfrac{33}{65}$\\
+10 & $4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{12mm}
+\subhead{Итоговая памятка}
+\begin{itemize}
+\item Геометрия: длина стороны и угол между векторами.
+\item Координаты: произведения в числителе, суммы квадратов под корнями.
+\item Иррациональное уравнение: условие неотрицательности правой части, квадрат обеих частей, отбор корней.
+\item Степени: простые основания, общие знаменатели показателей, отдельная работа с каждой группой множителей.
+\item Формула: согласованные единицы, подстановка, решение, проверка.
+\end{itemize}
+\vfill
+\begin{center}\small\color{darkaccent} Лёвин Артём Александрович\\эксклюзивно для Анастасии Павловой\end{center}
+\end{document}

@@ -1,0 +1,307 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{helvet}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Noto Sans}
+  \setsansfont{Noto Sans}
+\fi
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,geometry,microtype,xcolor,tikz,tkz-euclide,booktabs,tabularx,enumitem,fancyhdr,setspace,parskip}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\geometry{left=20mm,right=20mm,top=23mm,bottom=22mm,headheight=25pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\onehalfspacing
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Пирамида. Объём и поверхность}
+\fancyhead[R]{\small Екатерина Гнедкова}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height 0.4pt\hfill}}
+\newcommand{\topic}[1]{\par\medskip{\Large\color{darkaccent}#1}\par\smallskip{\color{accent}\hrule height 0.45pt}\medskip}
+\newcommand{\ex}[1]{\par\smallskip\textcolor{darkaccent}{\textbf{#1}}\par}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{14mm}
+{\huge Чек-лист\par}
+\vspace{9mm}
+{\LARGE\color{accent} Правильная треугольная пирамида\\[2mm]Объём и площадь поверхности\par}
+\vspace{14mm}
+Подготовка к ЕГЭ по профильной математике\par
+\vfill
+{\large Екатерина Гнедкова\par}
+\vspace{9mm}
+15 декабря 2026 г.\par
+\vfill
+{\small Лёвин Артём Александрович\\эксклюзивно для Екатерины Гнедковой\par}
+\vspace{13mm}
+\begin{tikzpicture}
+\draw[accent, line width=0.65pt] (0,0) .. controls (2,0.65) and (4,-0.65) .. (6,0) .. controls (8,0.65) and (10,-0.65) .. (12,0);
+\end{tikzpicture}
+\vspace{7mm}
+\end{titlepage}
+\setcounter{page}{1}
+\topic{1. Повторение: объём призмы}
+Для любой призмы $V=S_{\text{осн}}h$, где $h$ — расстояние между плоскостями оснований. Для куба с ребром $a$: $V_{\text{куба}}=a^3$.
+\ex{Пример 1. Погружение детали}
+В сосуде с постоянной площадью горизонтального сечения $92\,\text{см}^2$ уровень воды поднялся с $25\,\text{см}$ до $27\,\text{см}$ после полного погружения детали. Вода не вылилась. Объём детали равен объёму добавочного слоя воды:
+\[V=92(27-25)=184\,\text{см}^3.\]
+\ex{Пример 2. Отношение объёмов}
+Объём куба равен 12. У прямой призмы высота равна ребру куба $a$, а основание — прямоугольный треугольник с катетами $a/2$.
+\[V_{\text{пр}}=\frac12\cdot\frac a2\cdot\frac a2\cdot a=\frac{a^3}{8},\qquad
+\frac{V_{\text{пр}}}{V_{\text{куба}}}=\frac18.\]
+Поэтому $V_{\text{пр}}=12/8=1{,}5$. Находить само ребро куба не требуется.
+\topic{2. Пирамида: основные величины}
+\textbf{Высота} — перпендикуляр из вершины к плоскости основания. Для любой пирамиды
+\[V=\frac13 S_{\text{осн}}h,\qquad S_{\text{полн}}=S_{\text{осн}}+S_{\text{бок}}.\]
+В правильной пирамиде основание — правильный многоугольник, а основание высоты совпадает с его центром. Боковые рёбра равны. Апофема $l$ — высота боковой грани, проведённая из вершины пирамиды к середине ребра основания. Только при общей апофеме всех боковых граней применима формула
+\[S_{\text{бок}}=\frac12 P_{\text{осн}}l.\]
+\clearpage
+\topic{3. Геометрия правильной треугольной пирамиды}
+Пусть $SABC$ — правильная треугольная пирамида, $a$ — ребро основания, $b$ — боковое ребро, $O$ — центр основания, $M$ — середина $AC$. Тогда $SO=h$, $SM=l$, $SB=b$.
+\begin{center}
+\begin{tikzpicture}[scale=1.04]
+\tkzDefPoint(-3,0){A}\tkzDefPoint(3,0){C}\tkzDefPoint(-0.9,-1.7){B}
+\tkzDefPoint(0,0){M}\tkzDefPoint(-0.3,-0.5667){O}\tkzDefPoint(-0.3,3.8){S}
+\tkzDrawSegments[line width=.9pt](A,B B,C S,A S,B S,C)
+\tkzDrawSegments[dashed,gray](A,C B,M)
+\tkzDrawSegments[dashed,accent,line width=1.05pt](S,O O,C)
+\tkzDrawSegment[accent,line width=1.05pt](S,M)
+\tkzDrawPoints[size=3](S,A,B,C,O,M)
+\tkzLabelPoints[above](S)\tkzLabelPoints[left](A)\tkzLabelPoints[right](C)\tkzLabelPoints[below](B)\tkzLabelPoints[below left](O)\tkzLabelPoints[right](M)
+\end{tikzpicture}
+\par{\small Схематическая проекция: $SO\perp(ABC)$, $SM\perp AC$.}
+\end{center}
+В равностороннем треугольнике медиана $BM$ одновременно является высотой. Медианы делятся точкой пересечения в отношении $2:1$, считая от вершины.
+\[BM=\frac{a\sqrt3}{2},\quad BO=\frac23 BM=\frac{a}{\sqrt3},\quad OM=\frac13 BM=\frac{a\sqrt3}{6}.\]
+Площадь основания и периметр:
+\[S_{\text{осн}}=\frac{a^2\sqrt3}{4},\qquad P_{\text{осн}}=3a.\]
+\textbf{Обратите внимание:} равенство боковых рёбер само по себе не доказывает, что основание равностороннее. Для такого вывода нужны дополнительные условия, например равенство углов между всеми парами боковых рёбер треугольной пирамиды (по теореме косинусов).
+\clearpage
+\topic{4. Три прямоугольных треугольника}
+\begin{center}
+\begin{tikzpicture}[scale=.83]
+\tkzDefPoint(0,0){M}\tkzDefPoint(2,0){C}\tkzDefPoint(0,3){S}
+\tkzDrawPolygon(S,M,C)\tkzMarkRightAngle[size=.23](S,M,C)
+\tkzLabelPoints[above](S)\tkzLabelPoints[below](M,C)
+\tkzLabelSegment[left](S,M){$l$}\tkzLabelSegment[below=9pt](M,C){$a/2$}\tkzLabelSegment[above right](S,C){$b$}
+\begin{scope}[xshift=5cm]
+\tkzDefPoint(0,0){O}\tkzDefPoint(2.31,0){B}\tkzDefPoint(0,2.769){T}
+\tkzDrawPolygon(T,O,B)\tkzMarkRightAngle[size=.23](T,O,B)
+\tkzLabelPoint[above](T){$S$}\tkzLabelPoints[below](O,B)
+\tkzLabelSegment[left](T,O){$h$}\tkzLabelSegment[below=9pt](O,B){$a/\sqrt3$}\tkzLabelSegment[above right](T,B){$b$}
+\end{scope}
+\begin{scope}[xshift=10.4cm]
+\tkzDefPoint(0,0){Q}\tkzDefPoint(1.15,0){N}\tkzDefPoint(0,2.769){U}
+\tkzDrawPolygon(U,Q,N)\tkzMarkRightAngle[size=.23](U,Q,N)
+\tkzLabelPoint[above](U){$S$}\tkzLabelPoint[below](Q){$O$}\tkzLabelPoint[below](N){$M$}
+\tkzLabelSegment[left](U,Q){$h$}\tkzLabelSegment[below=9pt](Q,N){$a\sqrt3/6$}\tkzLabelSegment[above right](U,N){$l$}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+По теореме Пифагора получаем три связи:
+\begin{align*}
+l^2&=b^2-\frac{a^2}{4} &&(\triangle SMC),\\
+h^2&=b^2-\frac{a^2}{3} &&(\triangle SOB),\\
+l^2&=h^2+\frac{a^2}{12} &&(\triangle SOM).
+\end{align*}
+В невырожденной правильной треугольной пирамиде $b>a/\sqrt3$, а $h<l<b$. Длины извлекаем как положительные квадратные корни.
+\ex{Пример 3. Найти боковое ребро и апофему}
+Если $a=1$, $h=\sqrt3$, то
+\[b=\sqrt{h^2+\frac{a^2}{3}}=\sqrt{\frac{10}{3}},\qquad
+l=\sqrt{\frac{10}{3}-\frac14}=\sqrt{\frac{37}{12}}.\]
+Проверка по независимой связи: $l^2=h^2+a^2/12=3+1/12=37/12$.
+\ex{Формулы для запоминания}
+\[\boxed{V=\frac{a^2\sqrt3}{12}h}\qquad
+\boxed{S_{\text{бок}}=\frac{3al}{2}}\qquad
+\boxed{S_{\text{полн}}=\frac{a^2\sqrt3}{4}+\frac{3al}{2}}.\]
+\clearpage
+\topic{5. Выбор удобного основания}
+В треугольной пирамиде (тетраэдре) любую из четырёх граней можно принять за основание. Высоту нужно проводить к плоскости именно выбранной грани. Это особенно выгодно, когда уже известен перпендикуляр к этой плоскости.
+\ex{Пример 4. Три попарно перпендикулярных ребра}
+Пусть $SA=SB=SC=3$ и эти рёбра попарно перпендикулярны. Найдём объём тетраэдра $SABC$.
+\begin{center}
+\begin{tikzpicture}[scale=1.04]
+\tkzDefPoint(0,0){S}\tkzDefPoint(0,3.0){A}\tkzDefPoint(-2,-1.25){B}\tkzDefPoint(3,-.55){C}
+\fill[accent!11] (S)--(B)--(C)--cycle;
+\tkzDrawSegments[line width=.9pt](A,B A,C B,C S,B S,C)
+\tkzDrawSegment[color=accent,line width=1.4pt](S,A)
+\tkzDrawPoints[size=3](S,A,B,C)
+\tkzLabelPoints[above](A)\tkzLabelPoints[below](S,B,C)
+\end{tikzpicture}
+\par{\small Схематическая проекция: прямые углы заданы условием.}
+\end{center}
+Выбираем основанием $SBC$. Так как $SA\perp SB$ и $SA\perp SC$, а $SB$ и $SC$ пересекаются и лежат в плоскости $SBC$, по признаку перпендикулярности прямой и плоскости получаем $SA\perp(SBC)$.
+\[S_{SBC}=\frac12\cdot3\cdot3=\frac92,\qquad V=\frac13\cdot\frac92\cdot3=\frac92=4{,}5.\]
+Если длины трёх попарно перпендикулярных рёбер равны $p,q,r$, то $V=pqr/6$.
+\topic{6. Самопроверка}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Убедитесь, что для объёма используете высоту пирамиды $h$, для боковой площади — апофему $l$.
+\item Проверьте, доказана ли правильность пирамиды перед использованием специальных формул.
+\item В формулах объёма проверяйте множитель $1/3$, в площади боковой поверхности — $1/2$.
+\item Площадь измеряется в квадратных единицах, объём — в кубических.
+\end{itemize}
+\clearpage
+\topic{Алгоритм: вычисление объёма пирамиды}
+\vspace{8mm}
+\begin{center}
+\begin{tikzpicture}[font=\small,node distance=10mm, action/.style={draw=accent,rounded corners=2pt,text width=8cm,align=center,inner sep=7pt}, decision/.style={diamond,draw=accent,aspect=2.8,text width=5.1cm,align=center,inner sep=2pt}, terminal/.style={ellipse,draw=accent,inner xsep=12pt,inner ysep=5pt},arr/.style={-{Stealth[length=2.2mm]},draw=darkaccent,line width=.65pt}]
+\node[terminal] (start) {Начало};
+\node[action,below=of start] (base) {Выберите грань-основание и определите её площадь $S_{\text{осн}}$};
+\node[decision,below=of base] (known) {Известна высота к выбранной грани?};
+\node[action,below=of known,text width=6.9cm] (calc) {Найдите высоту $h$ по прямоугольным треугольникам или признаку перпендикулярности};
+\node[action,below=of calc] (volume) {Вычислите $V=\frac13 S_{\text{осн}}h$};
+\node[action,below=of volume] (check) {Проверьте положительность высоты и кубические единицы объёма};
+\node[terminal,below=of check] (end) {Ответ};
+\draw[arr] (start)--(base);\draw[arr] (base)--(known);\draw[arr] (known)--node[right]{нет}(calc);\draw[arr] (calc)--(volume);\draw[arr] (known.east)--++(1.2,0) node[above,midway]{да}|-(volume.east);\draw[arr] (volume)--(check);\draw[arr] (check)--(end);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{Тренировочный блок}
+Путь А. Выполняйте задания последовательно. Все пирамиды невырожденные. Записывайте формулы и промежуточные вычисления.
+\begin{enumerate}[leftmargin=*,itemsep=6pt]
+\item В сосуде с постоянной площадью горизонтального сечения $72\,\text{см}^2$ уровень воды поднялся с $18\,\text{см}$ до $21\,\text{см}$ после полного погружения детали. Вода не вылилась. Найдите объём детали в кубических сантиметрах.
+\item Объём куба с ребром $a$ равен 96. Высота прямой призмы равна $a$, а её основание --- прямоугольный треугольник с катетами $a/2$. Найдите объём призмы.
+\item Ребро основания правильной треугольной пирамиды равно 8, высота равна 9. Найдите её объём.
+\item Ребро основания правильной треугольной пирамиды равно 6, боковое ребро равно 5. Найдите апофему.
+\item Ребро основания правильной треугольной пирамиды равно 9, боковое ребро равно 6. Найдите высоту пирамиды.
+\item Ребро основания правильной треугольной пирамиды равно 12, высота равна 8. Найдите боковое ребро.
+\item Ребро основания правильной треугольной пирамиды равно 10, апофема равна 13. Найдите площадь её полной поверхности.
+\item Ребро основания правильной треугольной пирамиды равно 6, боковое ребро равно 4. Найдите объём пирамиды.
+\item Ребро основания правильной треугольной пирамиды равно 6, площадь полной поверхности равна $45+9\sqrt3$. Найдите объём пирамиды.
+\item В тетраэдре $SABC$ рёбра $SA$, $SB$ и $SC$ попарно перпендикулярны. Их длины равны соответственно 4, 6 и 9. Найдите объём тетраэдра.
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabularx}{.8\linewidth}{c X}
+\toprule № & Ответ \\\midrule
+1 & $216\,\text{см}^3$ \\
+2 & $12$ \\
+3 & $48\sqrt3$ \\
+4 & $4$ \\
+5 & $3$ \\
+6 & $4\sqrt7$ \\
+7 & $195+25\sqrt3$ \\
+8 & $6\sqrt3$ \\
+9 & $3\sqrt{66}$ \\
+10 & $36$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{document}
+% HAOS-BEGIN
+% {
+%   "format": "haos-material-1",
+%   "type": "checklist",
+%   "assignmentId": "ekaterina_gnedkova/2026-12-15",
+%   "input": {
+%     "teacherKey": null,
+%     "timezone": null,
+%     "hasFigures": false,
+%     "plan": {
+%       "version": 1,
+%       "studentKey": null,
+%       "checklistId": null,
+%       "subject": "math",
+%       "mode": "A",
+%       "days": [
+%         {
+%           "exercises": 10,
+%           "formulas": 0,
+%           "parts": []
+%         }
+%       ]
+%     },
+%     "blocks": [
+%       {
+%         "tasks": [
+%           {
+%             "stream": "exercise",
+%             "number": 1,
+%             "part": 0,
+%             "statement": "В сосуде с постоянной площадью горизонтального сечения $72\\,\\text{см}^2$ уровень воды поднялся с $18\\,\\text{см}$ до $21\\,\\text{см}$ после полного погружения детали. Вода не вылилась. Найдите объём детали в кубических сантиметрах.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 2,
+%             "part": 0,
+%             "statement": "Объём куба с ребром $a$ равен 96. Высота прямой призмы равна $a$, а её основание --- прямоугольный треугольник с катетами $a/2$. Найдите объём призмы.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 3,
+%             "part": 0,
+%             "statement": "Ребро основания правильной треугольной пирамиды равно 8, высота равна 9. Найдите её объём.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 4,
+%             "part": 0,
+%             "statement": "Ребро основания правильной треугольной пирамиды равно 6, боковое ребро равно 5. Найдите апофему.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 5,
+%             "part": 0,
+%             "statement": "Ребро основания правильной треугольной пирамиды равно 9, боковое ребро равно 6. Найдите высоту пирамиды.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 6,
+%             "part": 0,
+%             "statement": "Ребро основания правильной треугольной пирамиды равно 12, высота равна 8. Найдите боковое ребро.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 7,
+%             "part": 0,
+%             "statement": "Ребро основания правильной треугольной пирамиды равно 10, апофема равна 13. Найдите площадь её полной поверхности.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 8,
+%             "part": 0,
+%             "statement": "Ребро основания правильной треугольной пирамиды равно 6, боковое ребро равно 4. Найдите объём пирамиды.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 9,
+%             "part": 0,
+%             "statement": "Ребро основания правильной треугольной пирамиды равно 6, площадь полной поверхности равна $45+9\\sqrt3$. Найдите объём пирамиды.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 10,
+%             "part": 0,
+%             "statement": "В тетраэдре $SABC$ рёбра $SA$, $SB$ и $SC$ попарно перпендикулярны. Их длины равны соответственно 4, 6 и 9. Найдите объём тетраэдра.",
+%             "obligation": "required"
+%           }
+%         ]
+%       }
+%     ]
+%   }
+% }
+% HAOS-END

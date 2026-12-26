@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'students/jaroslav_vereschagin/site/index.html'
+      - 'students/jaroslav_vereschagin/site/09.11.26.html'
+      - 'students/jaroslav_vereschagin/site/09.11.26-lab.html'
       - 'students/jaroslav_vereschagin/site/atlas-editorial.css'
       - 'students/jaroslav_vereschagin/site/dashboard-editorial.js'
       - 'students/jaroslav_vereschagin/site/archive.html'
@@ -27,10 +29,19 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Select PDF lesson or historical checks
+        id: cabinet
+        env:
+          CABINET_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CABINET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/lesson-cabinet-scope.mjs
       - name: Check JavaScript syntax and student contract tests
+        if: steps.cabinet.outputs.pdf != 'true'
         run: |
           node --check students/jaroslav_vereschagin/site/archive.js
           node --check students/jaroslav_vereschagin/site/dashboard-editorial.js
@@ -38,9 +49,10 @@ jobs:
           node --check students/jaroslav_vereschagin/site/tests/editorial-browser.mjs
           node --test students/jaroslav_vereschagin/site/tests/student-platform-v2.test.mjs
       - name: Validate desktop, tablet, mobile, dark theme and interaction
+        if: steps.cabinet.outputs.pdf != 'true'
         run: node students/jaroslav_vereschagin/site/tests/editorial-browser.mjs
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.cabinet.outputs.pdf != 'true'
         with:
           name: jaroslav-editorial-browser-screenshots
           path: jaroslav-editorial-browser-artifacts/*.png

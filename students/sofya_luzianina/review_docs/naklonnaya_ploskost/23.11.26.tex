@@ -1,0 +1,266 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{geometry}
+\usepackage{needspace}
+\geometry{left=24mm,right=22mm,top=24mm,bottom=23mm}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype,booktabs,tabularx,enumitem,xcolor,tikz,fancyhdr,hyperref}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{graytext}{HTML}{42484A}
+\definecolor{error}{HTML}{A33333}
+\hypersetup{colorlinks=true,linkcolor=darkaccent,urlcolor=darkaccent,
+  pdfauthor={Лёвин Артём Александрович},
+  pdftitle={Ревью домашней работы — София Лузянина — 23.11.2026},
+  pdfsubject={Кинематика: проекции ускорения и дальность на наклонной плоскости}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.08}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{graytext}Физика · Ревью домашней работы}
+\fancyhead[R]{\footnotesize\color{graytext}София Лузянина}
+\fancyfoot[C]{\footnotesize\color{graytext}\thepage}
+\fancyfoot[L]{\scriptsize Лёвин Артём Александрович · эксклюзивно для Софии Лузяниной}
+\renewcommand{\headrulewidth}{0.25pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\err}[1]{\textcolor{error}{\textbf{Ошибка:} #1}}
+\newcommand{\idea}[1]{\textcolor{darkaccent}{\textbf{Ключевая идея:} #1}}
+\newcommand{\result}[1]{\textcolor{darkaccent}{\textbf{Итог:} #1}}
+\newcommand{\practice}{\medskip\textbf{Задача на закрепление.}~}
+\newcommand{\task}[1]{\clearpage\phantomsection\label{task:#1}\section*{Задание №\,#1}}
+
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{trajectory}{HTML}{0E7275}
+\definecolor{velocity}{HTML}{1763A0}
+\definecolor{gravity}{HTML}{A13B38}
+\definecolor{softline}{HTML}{9FA9A9}
+\tikzset{
+  baseplane/.style={line width=1.25pt,draw=graytext},
+  traj/.style={line width=1.65pt,draw=trajectory},
+  vel/.style={-Latex,line width=1.3pt,draw=velocity},
+  grav/.style={-Latex,line width=1.3pt,draw=gravity},
+  guide/.style={dashed,line width=.7pt,draw=softline},
+  axs/.style={-Latex,line width=.85pt,draw=graytext},
+  pinpoint/.style={circle,draw=darkaccent,fill=white,inner sep=0pt,minimum size=4pt},
+}
+\newcommand{\schemename}[1]{\par\vspace{2mm}{\bfseries\small\color{darkaccent}#1}\par\vspace{1mm}}
+\newcommand{\schemenote}[1]{\par\vspace{1mm}{\small\raggedright\color{graytext}#1\par}\vspace{1mm}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{24mm}
+{\large\color{darkaccent}ФИЗИКА}\par
+\vspace{22mm}
+{\LARGE Ревью домашней работы}\par
+\vspace{12mm}
+{\Large\color{accent}Проекции ускорения и дальность\par на наклонной плоскости}\par
+\vspace{19mm}
+{\normalsize Разбор ошибок · Механика}\par
+\vfill
+{\large София Лузянина}\par
+\vspace{10mm}
+{\normalsize 23 ноября 2026 г.}\par
+\vspace{25mm}
+{\small Лёвин Артём Александрович}\par
+{\small эксклюзивно для Софии Лузяниной}\par
+\vspace{14mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \draw[accent,line width=0.7pt] (-4,0) .. controls (-2.5,0.75) and (-0.8,-0.8) .. (0,0) .. controls (1.3,0.75) and (2.9,-0.6) .. (4,0);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section*{Сводка проверки}
+В пособии разобраны ошибки в заданиях по теме движения над наклонной плоскостью. Для каждого задания показаны причина ошибки, правильный ход решения и упражнение на закрепление. Чертежи сопровождают соответствующие шаги объяснения.
+\par\medskip\noindent\begin{tabularx}{\linewidth}{@{}p{17mm}X p{40mm}@{}}
+\toprule
+\textbf{№} & \textbf{Главный навык} & \textbf{Что требуется исправить}\\
+\midrule
+\hyperref[task:1]{\textbf{1}} & Проецирование скорости и ускорения в осях, связанных со склоном & Знаки и значения $a_x$, $a_y$; уравнения движения\\
+\hyperref[task:4]{\textbf{4}} & Нахождение угла запуска по дальности полёта над наклонной плоскостью & Применение формулы горизонтальной дальности\\
+\bottomrule
+\end{tabularx}\par
+\medskip\textbf{Физическая модель.} В рассматриваемых задачах примем $g=10$ м/с$^2$ и пренебрежём сопротивлением воздуха. Выбираем склон, понижающийся в направлении $A\to B$: ось $Ox$ идёт вниз по склону, ось $Oy$ направлена по внешней нормали. В первоначальных формулировках направление наклона относительно $A\to B$ не уточнено; все численные выводы ниже относятся к указанной модели.
+\medskip\idea{Начинайте решение с выбора осей и проекций тяжести. При поиске дальности сначала находите время возвращения из нормального движения, затем вычисляйте координату вдоль склона.}
+
+\task{1}
+\textbf{Условие.} Шайба стартует со скоростью $8$ м/с под углом $\beta=30^\circ$ к линии $AB$. Плоскость наклонена на $\alpha=30^\circ$. Найти $v_{0x}$, $v_{0y}$, $a_x$, $a_y$, $x(t)$ и $y(t)$ для осей вдоль плоскости и по нормали к ней.
+
+\textbf{Ваше решение.} Найдены $v_{0x}=4\sqrt3$ м/с и $v_{0y}=4$ м/с, после чего принято $a_x=0$, $a_y=-5$ м/с$^2$ и записаны $x(t)=4\sqrt3\,t$, $y(t)=4t-2{,}5t^2$.
+
+\err{Для наклонных осей компоненты ускорения нельзя брать как для горизонтальной и вертикальной системы.}
+
+\textbf{Последний правильный шаг:} $v_{0x}=8\cos30^\circ=4\sqrt3$ м/с, $v_{0y}=8\sin30^\circ=4$ м/с.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{Первый неверный шаг:} $a_x=0$ и $a_y=-g\sin\alpha=-5$ м/с$^2$. Так получилось, потому что на рисунке оси изображены горизонтально и вертикально, хотя условие требует ось $Ox$ вдоль наклона, а $Oy$ перпендикулярно ему.
+\par\smallskip
+\schemename{1.1. Разложение начальной скорости в повёрнутой системе осей}\begin{center}\vspace{-1mm}
+\begin{tikzpicture}[x=.86cm,y=.86cm,>=Latex]
+\draw[guide] (1.15,4.65) -- (6.60,4.65);
+\draw[baseplane] (0.550,5.487) -- (10.200,-0.084);
+\draw[axs] (2.0,4.65) -- (7.15,1.68) node[below right,font=\small] {$+x$};
+\draw[axs] (2.0,4.65) -- (3.15,6.642) node[above,font=\small] {$+y$};
+\draw[vel] (2.0,4.65) -- (5.85,4.65) node[above,font=\small] {$\vec v_0$};
+\draw[vel] (2.0,4.65) -- (4.887,2.983);
+\node[anchor=north,font=\small,fill=white,inner sep=1.2pt] at (3.450,3.370) {$v_{0x}=v_0\cos\beta$};
+\draw[vel] (4.887,2.983) -- (5.85,4.65) node[midway,right,font=\small] {$v_{0y}$};
+\draw[guide] (2.0,4.65) -- (4.887,2.983);
+\draw[graytext,line width=.8pt] (2.94,4.65) arc[start angle=0,end angle=-30,radius=.94];
+\draw[graytext,line width=.8pt] (3.10,4.015) arc[start angle=-30,end angle=0,radius=1.27];
+\node[anchor=north west,font=\small,fill=white,inner sep=1.2pt] at (3.280,4.390) {$\beta=30^\circ$};
+\node[anchor=south west,font=\small,fill=white,inner sep=1.2pt] at (2.820,4.810) {$\alpha=30^\circ$};
+\node[anchor=east,font=\small] at (1.840,4.610) {$A$};
+\node[anchor=center,font=\small,fill=white,inner sep=1.2pt] at (8.300,1.040) {$AB$ — наклонная поверхность};
+\node[anchor=center,font=\small,fill=white,inner sep=1.2pt] at (8.600,5.800) {$v_0=8\ \text{м/с}$};
+
+\end{tikzpicture}
+\end{center}\vspace{-1mm}
+\schemenote{Сначала поворачиваем оси вместе с поверхностью. Для угла $\beta$ от линии склона получаем $v_{0x}=4\sqrt3$, $v_{0y}=4$ м/с.}
+\end{minipage}\par\medskip
+
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\idea{Сила тяжести направлена строго вертикально вниз. Для осей вдоль наклона и по нормали её компоненты равны $g\sin\alpha$ вдоль склона и $-g\cos\alpha$ по внешней нормали.}
+\par\smallskip
+\schemename{1.2. Проекции ускорения свободного падения}\begin{center}\vspace{-1mm}
+\begin{tikzpicture}[x=.86cm,y=.86cm,>=Latex]
+\draw[baseplane] (1.250,7.292) -- (12.800,0.624);
+\draw[axs] (6,4.55) -- (9.2,2.703) node[below right,font=\small] {$+x$};
+\draw[axs] (6,4.55) -- (7.13,6.51) node[above,font=\small] {$+y$};
+\draw[grav] (6,4.55) -- (6,1.75) node[below left,font=\small] {$\vec g$};
+\draw[grav] (6,4.55) -- (7.212,3.850);
+\draw[grav] (7.212,3.850) -- (6,1.75);
+\draw[guide] (6,4.55) -- (6,1.75);
+\node[anchor=center,font=\small,fill=white,inner sep=1.2pt] at (9.200,6.250) {Тяжесть всегда вертикальна};
+\node[anchor=center,font=\small,fill=white,inner sep=1.2pt] at (9.300,5.780) {$\vec g=\vec a_x+\vec a_y$};
+\node[anchor=center,font=\small,fill=white,inner sep=1.2pt] at (10.000,5.220) {$g=10\ \text{м/с}^2$};
+\node[anchor=center,font=\small,fill=white,inner sep=1.2pt] at (10.400,4.550) {$a_x=g\sin\alpha$};
+\node[anchor=center,font=\small,fill=white,inner sep=1.2pt] at (10.400,3.900) {$a_y=-g\cos\alpha$};
+
+\end{tikzpicture}
+\end{center}\vspace{-1mm}
+\schemenote{Знак $a_y$ отрицателен, поскольку тяжесть направлена внутрь плоскости. Проекция $a_x$ направлена вниз по склону, её величина $5$ м/с$^2$.}
+\end{minipage}\par\medskip
+
+
+\textbf{Исправление и полное решение.} При направлении $Ox$ вниз по склону:
+\[
+\begin{aligned}
+ v_{0x}&=8\cos30^\circ=4\sqrt3\ \text{м/с},&
+ a_x&=10\sin30^\circ=5\ \text{м/с}^2,\\
+ v_{0y}&=8\sin30^\circ=4\ \text{м/с},&
+ a_y&=-10\cos30^\circ=-5\sqrt3\ \text{м/с}^2.
+\end{aligned}
+\]
+При $x_0=y_0=0$ уравнения равноускоренного движения имеют вид:
+\[
+\boxed{x(t)=4\sqrt3\,t+\frac52t^2},\qquad
+\boxed{y(t)=4t-\frac{5\sqrt3}{2}t^2}.
+\]
+\textbf{Проверка знаков.} При движении вниз по склону $a_x>0$; нормальная составляющая ускорения направлена к плоскости, поэтому $a_y<0$. Если для той же траектории развернуть только ось $Ox$ вверх по склону, то $v_{0x}=-4\sqrt3$ м/с и $a_x=-5$ м/с$^2$; тогда $x_{\uparrow}(t)=-4\sqrt3\,t-\tfrac52t^2=-x_{\downarrow}(t)$. Нормальная координата $y(t)$ остаётся прежней.
+
+\result{Проекции начальной скорости найдены верно. Исправить необходимо обе проекции ускорения и, следовательно, оба уравнения движения.}
+
+\practice Шайба движется с начальной скоростью $10$ м/с под углом $60^\circ$ к линии склона вниз при $\alpha=30^\circ$. Выберите те же оси и запишите $v_{0x}$, $v_{0y}$, $a_x$, $a_y$, $x(t)$, $y(t)$ для $g=10$ м/с$^2$.
+
+
+\task{4}
+\textbf{Условие.} Шайба вылетает со скоростью $10$ м/с над наклонной поверхностью $\alpha=30^\circ$ и возвращается на линию $AB$ на расстоянии $20$ м. Найти угол запуска $0^\circ<\beta<90^\circ$.
+
+\textbf{Ваше решение.} Взято $L=v_0^2\sin(2\beta)/a_y$ и получено $\beta=45^\circ$.
+
+\err{Формула $L=v_0^2\sin(2\beta)/g$ относится к возвращению на горизонтальный уровень при стандартном выборе осей. Для наклонной плоскости она неприменима.}
+
+\textbf{Последний правильный шаг:} Вы верно распознали, что нужно найти угол из условия возвращения в заданную точку.
+
+\textbf{Первый неверный шаг:} подстановка $g\sin\alpha$ в формулу горизонтальной дальности. Такое действие игнорирует ненулевое ускорение вдоль $AB$ и не учитывает $g\cos\alpha$ при нахождении времени.
+
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\idea{Сначала получить время возвращения из нормального движения, затем подставить его в $x(t)$.}
+\par\smallskip
+\schemename{4.1. Какой угол ведёт к цели на расстоянии 20 м}\begin{center}\vspace{-1mm}
+\begin{tikzpicture}[x=.86cm,y=.86cm,>=Latex]
+\draw[baseplane] (0.450,6.118) -- (12.250,-0.695);
+\draw[traj] plot[smooth] coordinates {(1.000,5.800) (1.132,5.873) (1.263,5.940) (1.395,6.001) (1.527,6.055) (1.658,6.104) (1.790,6.147) (1.921,6.183) (2.053,6.213) (2.185,6.238) (2.316,6.256) (2.448,6.268) (2.580,6.274) (2.711,6.274) (2.843,6.268) (2.975,6.256) (3.106,6.238) (3.238,6.213) (3.369,6.183) (3.501,6.147) (3.633,6.104) (3.764,6.055) (3.896,6.001) (4.028,5.940) (4.159,5.873) (4.291,5.800) (4.423,5.721) (4.554,5.636) (4.686,5.545) (4.817,5.447) (4.949,5.344) (5.081,5.235) (5.212,5.119) (5.344,4.997) (5.476,4.870) (5.607,4.736) (5.739,4.596) (5.871,4.450) (6.002,4.298) (6.134,4.140) (6.265,3.976) (6.397,3.806) (6.529,3.629) (6.660,3.447) (6.792,3.259) (6.924,3.064) (7.055,2.863) (7.187,2.657) (7.319,2.444) (7.450,2.225) (7.582,2.000)};
+\draw[vel] (1.0,5.8) -- (2.99,6.95) node[above,font=\small] {$\vec v_0$};
+\draw[guide] (1.0,5.8) -- (3.15,5.8);
+\fill[darkaccent] (1.000,5.800) circle (1.8pt);
+\fill[darkaccent] (7.582,2.000) circle (1.8pt);
+\node[anchor=south east,font=\small] at (0.840,5.920) {$A$};
+\node[anchor=west,font=\small,fill=white,inner sep=1.2pt] at (7.752,2.000) {$B$};
+\node[anchor=center,font=\small,fill=white,inner sep=1.2pt] at (5.100,6.700) {$\beta=60^\circ$ к линии $AB$};
+\node[anchor=center,font=\small,fill=white,inner sep=1.2pt] at (8.500,5.900) {$\theta=30^\circ$ к горизонту};
+\node[anchor=north,font=\small,fill=white,inner sep=1.2pt] at (6.482,1.300) {$L=AB=20\ \text{м}$};
+
+\end{tikzpicture}
+\end{center}\vspace{-1mm}
+\schemenote{В момент $t=2$ с обе координаты отвечают точке $B$: $y(t)=0$, $x(t)=20$ м. Показанная траектория вычислена из уравнений движения.}
+\end{minipage}\par\medskip
+
+
+\textbf{Полное правильное решение.} Для склона вниз к $B$:
+\[
+t=\frac{2v_0\sin\beta}{g\cos\alpha},\qquad
+L=v_0\cos\beta\,t+\frac{g\sin\alpha}{2}t^2.
+\]
+После подстановки и приведения:
+\[
+L=\frac{2v_0^2\sin\beta\cos(\beta-\alpha)}
+{g\cos^2\alpha}.
+\]
+Применим формулу произведения синусов и косинусов:
+\[
+L=\frac{v_0^2}{g\cos^2\alpha}
+\left[\sin(2\beta-\alpha)+\sin\alpha\right].
+\]
+При $v_0=10$, $g=10$, $\alpha=30^\circ$, $L=20$:
+\[
+20=\frac{40}{3}\left[\sin(2\beta-30^\circ)+\frac12\right],
+\quad \sin(2\beta-30^\circ)=1.
+\]
+С учётом $0^\circ<\beta<90^\circ$:
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\[
+2\beta-30^\circ=90^\circ,
+\qquad\boxed{\beta=60^\circ}.
+\]
+\par\smallskip
+\schemename{4.2. Дальность как функция угла: где находится максимум}\begin{center}\vspace{-1mm}
+\begin{tikzpicture}[x=.86cm,y=.86cm,>=Latex]
+\draw[axs] (1.1,1.12) -- (12.85,1.12) node[below left] {угол, градусы};
+\draw[axs] (1.1,.78) -- (1.1,5.55) node[above] {$L$, м};
+\draw[guide] (1.1,5.05) -- (12.2,5.05);
+\draw[traj] plot[smooth] coordinates {(1.100,1.120) (1.470,1.364) (1.840,1.620) (2.210,1.885) (2.580,2.156) (2.950,2.430) (3.320,2.704) (3.690,2.975) (4.060,3.240) (4.430,3.496) (4.800,3.740) (5.170,3.970) (5.540,4.183) (5.910,4.377) (6.280,4.550) (6.650,4.699) (7.020,4.823) (7.390,4.922) (7.760,4.993) (8.130,5.036) (8.500,5.050) (8.870,5.036) (9.240,4.993) (9.610,4.922) (9.980,4.823) (10.350,4.699) (10.720,4.550) (11.090,4.377) (11.460,4.183) (11.830,3.970) (12.200,3.740)};
+\draw[softline,dashed,line width=1.2pt] plot[smooth] coordinates {(1.100,1.120) (1.470,1.325) (1.840,1.529) (2.210,1.727) (2.580,1.919) (2.950,2.103) (3.320,2.275) (3.690,2.435) (4.060,2.580) (4.430,2.710) (4.800,2.822) (5.170,2.915) (5.540,2.989) (5.910,3.042) (6.280,3.074) (6.650,3.085) (7.020,3.074) (7.390,3.042) (7.760,2.989) (8.130,2.915) (8.500,2.822) (8.870,2.710) (9.240,2.580) (9.610,2.435) (9.980,2.275) (10.350,2.103) (10.720,1.919) (11.090,1.727) (11.460,1.529) (11.830,1.325) (12.200,1.120)};
+\draw[guide] (8.5,1.12) -- (8.5,5.05);
+\fill[trajectory] (8.500,5.050) circle (1.8pt);
+\node[anchor=north,font=\small,fill=white,inner sep=1.2pt] at (8.500,0.880) {$60^\circ$};
+\node[anchor=north,font=\small,fill=white,inner sep=1.2pt] at (6.650,0.880) {$45^\circ$};
+\node[anchor=east,font=\small] at (0.850,5.050) {$20$};
+\node[anchor=center,font=\small,fill=white,inner sep=1.2pt] at (10.000,4.250) {Наклон $\alpha=30^\circ$};
+\node[anchor=center,font=\small,fill=white,inner sep=1.2pt] at (9.500,2.350) {Горизонтальная поверхность};
+
+\end{tikzpicture}
+\end{center}\vspace{-1mm}
+\schemenote{Бирюзовая линия — дальность вдоль склона ($\beta$ измеряется от склона); пунктир — горизонтальная дальность (для неё угол измеряется от горизонта). Для своего способа отсчёта максимумы соответствуют соответственно $60^\circ$ и $45^\circ$.}
+\end{minipage}\par\medskip
+
+\textbf{Проверка подстановкой.} $t=2$ с, $x=10\cos60^\circ\cdot2+\tfrac52\cdot2^2=10+10=20$ м. При выборе противоположного направления наклона положительное решение для $L=20$ м отсутствует: максимальная дальность тогда составляет $20/3$ м.
+
+\result{Для заданной дальности на склоне вниз правильный угол равен $60^\circ$. Направление наклона должно быть указано в исходной формулировке.}
+
+\practice При той же скорости $10$ м/с и наклоне вниз $30^\circ$ найдите угол $0^\circ<\beta<90^\circ$, обеспечивающий возвращение на расстоянии $40/3$ м по склону.
+
+
+\end{document}

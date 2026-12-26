@@ -5,6 +5,7 @@ import path from 'node:path';
 import http from 'node:http';
 import {spawn,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {getLatestLesson} from '../lesson-registry.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../../');
 const lessonHTML=fs.readFileSync(path.join(root,'students/ekaterina_gnedkova/site/09.10.26.html'),'utf8');
@@ -188,14 +189,205 @@ try{
       evidence:credit.map(i=>({title:i.title,exists:i.evidence?.some(e=>e.date==='09.10.26')})),
       horizontalOverflow:document.documentElement.scrollWidth>innerWidth+2};
   });
-  assert.equal(home.latest,'23.10.26');
-  assert.match(home.visibleLatest,/Комплексное повторение/);
+  const current=getLatestLesson();
+  const currentShortDate=current.date.slice(8,10)+'.'+current.date.slice(5,7)+'.'+current.date.slice(2,4);
+  assert.equal(home.latest,currentShortDate);
+  assert.equal(home.visibleLatest.trim(),current.title);
    assert.ok(home.latestLinks>=4,'New lesson links missing');
   assert.ok(home.links>=4);
   assert.equal(home.evidence.length,3);
   assert.ok(home.evidence.every(x=>x.exists),'Missing credit evidence '+JSON.stringify(home.evidence));
   assert.equal(home.horizontalOverflow,false);
   await screenshot('home-desktop');
+
+
+
+  // November 6: responsive page and live Bernoulli model.
+  for (const view of [
+    {w:390,h:844,mobile:true,label:'390'},
+    {w:1440,h:900,mobile:false,label:'1440'}
+  ]) {
+    await call('Emulation.setDeviceMetricsOverride',{width:view.w,height:view.h,deviceScaleFactor:1,mobile:view.mobile});
+    for (const theme of ['light','dark']) {
+      await navigate('06.11.26.html');
+      await run('document.documentElement.dataset.theme="'+theme+'"');
+      const lesson06=await execute(()=>({
+        title:document.querySelector('h1')?.textContent||'',
+        exercises:document.querySelectorAll('.exercise').length,
+        answers:document.querySelectorAll('.exercise details').length,
+        hasAllChapters:['outcomes','events','complement','trials','bernoulli','practice','recap'].every(x=>!!document.getElementById(x)),
+        labLinks:document.querySelectorAll('a[href*="06.11.26-lab.html"]').length,
+        overflow:document.documentElement.scrollWidth>innerWidth+2
+      }));
+      assert.match(lesson06.title,/Независимые/);
+      assert.equal(lesson06.exercises,10);
+      assert.equal(lesson06.answers,10);
+      assert.ok(lesson06.hasAllChapters&&lesson06.labLinks>=2);
+      assert.equal(lesson06.overflow,false,'Nov 6 lesson overflow '+view.label+'/'+theme);
+      await navigate('06.11.26-lab.html#bernoulli');
+      await run('document.documentElement.dataset.theme="'+theme+'"');
+      const laboratory06=await execute(()=>{
+        const result={
+          initial:document.querySelector('#result')?.textContent,
+          chartCount:document.querySelectorAll('#bars .bar').length,
+          overflow:document.documentElement.scrollWidth>innerWidth+2
+        };
+        document.querySelector('[data-n="3"][data-p="0.5"]').click();
+        result.coin= document.querySelector('#result').textContent;
+        result.outcomes=document.querySelectorAll('#outcomes span').length;
+        result.coinHighlights=document.querySelectorAll('#outcomes span.hit').length;
+        document.querySelector('[data-n="2"][data-p="0.2"]').click();
+        result.coffeeAtLeast=document.querySelector('#atleast').textContent;
+        document.querySelector('#reset').click();
+        result.reset=document.querySelector('#result').textContent;
+        result.seq=document.querySelectorAll('#sequence span').length;
+        return result;
+      });
+      assert.equal(laboratory06.initial,'0,05120');
+      assert.equal(laboratory06.chartCount,6);
+      assert.equal(laboratory06.coin,'0,37500');
+      assert.equal(laboratory06.outcomes,8);
+      assert.equal(laboratory06.coinHighlights,3);
+      assert.equal(laboratory06.coffeeAtLeast,'0,36000');
+      assert.equal(laboratory06.reset,'0,05120');
+      assert.equal(laboratory06.seq,5);
+      assert.equal(laboratory06.overflow,false,'Nov 6 lab overflow '+view.label+'/'+theme);
+      await screenshot('lab-06-'+view.label+'-'+theme);
+    }
+  }
+  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+
+  // October 28 release gate: mathematics, responsive presentation, theme and lab state.
+  for (const view of [
+    {w:375,h:812,mobile:true,label:'375'},
+    {w:390,h:844,mobile:true,label:'390'},
+    {w:768,h:1024,mobile:false,label:'768'},
+    {w:1024,h:768,mobile:false,label:'1024'},
+    {w:1366,h:768,mobile:false,label:'1366'},
+    {w:1440,h:900,mobile:false,label:'1440'},
+    {w:1920,h:1080,mobile:false,label:'1920'}
+  ]) {
+    await call('Emulation.setDeviceMetricsOverride',{width:view.w,height:view.h,deviceScaleFactor:1,mobile:view.mobile});
+    for (const theme of ['light','dark']) {
+      await navigate('28.10.26.html');
+      await run('document.documentElement.dataset.theme="'+theme+'"');
+      const lesson28=await execute(()=>{
+        const ids=[...document.querySelectorAll('[id]')].map(el=>el.id);
+        return {
+          overflow:document.documentElement.scrollWidth>innerWidth+2,
+          sections:['positions','repeats','order','constraints','geometry','practice','recap'].every(id=>!!document.getElementById(id)),
+          tasks:document.querySelectorAll('.exercise').length,
+          answers:document.querySelectorAll('.exercise details').length,
+          mathml:[...document.querySelectorAll('math')].every(m=>m.namespaceURI==='http://www.w3.org/1998/Math/MathML'),
+          mathCount:document.querySelectorAll('math').length,
+          idsUnique:ids.length===new Set(ids).size,
+          hasLab:!!document.querySelector('a[href="28.10.26-lab.html"]')
+        };
+      });
+      assert.equal(lesson28.overflow,false,'28 Oct lesson overflow '+view.label+'/'+theme);
+      assert.ok(lesson28.sections&&lesson28.idsUnique&&lesson28.hasLab,'28 Oct document architecture');
+      assert.equal(lesson28.tasks,10);assert.equal(lesson28.answers,10);
+      assert.ok(lesson28.mathml&&lesson28.mathCount>=5,'MathML incorrect on 28 Oct');
+      if(view.label==='1440'||view.label==='390')await screenshot('lesson-28-'+view.label+'-'+theme);
+      await navigate('28.10.26-lab.html#diagonals');
+      await run('document.documentElement.dataset.theme="'+theme+'"');
+      const initialLab=await execute(()=>({
+        visible:!document.getElementById('panel-diagonals').hidden,
+        count:document.querySelectorAll('#polygon line').length,
+        aria:[...document.querySelectorAll('[role="tab"]')].map(el=>[el.getAttribute('aria-selected'),el.tabIndex]),
+        overflow:document.documentElement.scrollWidth>innerWidth+2
+      }));
+      assert.equal(initialLab.visible,true);
+      assert.equal(initialLab.count,9);
+      assert.equal(initialLab.overflow,false,'28 Oct lab overflow '+view.label+'/'+theme);
+      assert.deepEqual(initialLab.aria,[['false',-1],['false',-1],['true',0]]);
+      const labModes=await execute(()=>{
+        const result={};
+        document.querySelector('[data-vertices="20"]').click();
+        result.twenty=document.querySelectorAll('#polygon line').length;
+        document.querySelector('[data-vertices="15"]').click();
+        result.fifteen=document.querySelectorAll('#polygon line').length;
+        document.querySelector('#tab-order').click();
+        document.querySelector('[data-order="no"]').click();
+        result.pairs=document.getElementById('order-math').textContent;
+        document.querySelector('#tab-numbers').click();
+        document.querySelector('[data-number-mode="3"]').click();
+        result.noRepeats=document.getElementById('number-list').children.length;
+        result.count=document.getElementById('count').textContent;
+        document.getElementById('resetLab').click();
+        result.reset=document.getElementById('count').textContent;
+        result.resetTab=document.getElementById('tab-numbers').getAttribute('aria-selected');
+        return result;
+      });
+      assert.equal(labModes.twenty,170);assert.equal(labModes.fifteen,90);
+      assert.match(labModes.pairs,/45/);
+      assert.equal(labModes.noRepeats,18);assert.match(labModes.count,/18/);
+      assert.match(labModes.reset,/12/);assert.equal(labModes.resetTab,'true');
+      if(view.label==='1440'||view.label==='390')await screenshot('lab-28-'+view.label+'-'+theme);
+    }
+  }
+  await call('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+  await navigate('28.10.26.html');
+  const print28=await execute(()=>{
+    const details=[...document.querySelectorAll('.exercise details')];
+    const before=details.map(el=>el.open);
+    window.dispatchEvent(new Event('beforeprint'));
+    const openForPrint=details.every(el=>el.open);
+    window.dispatchEvent(new Event('afterprint'));
+    return {openForPrint,restored:details.every((el,i)=>el.open===before[i])};
+  });
+  assert.ok(print28.openForPrint&&print28.restored,'28 Oct print state incorrect');
+
+  // Current lesson: modelling, deep links, and the physically bounded lab.
+  await navigate('27.10.26.html');
+  const currentLesson=await execute(()=>({
+    title:document.querySelector('h1')?.textContent||'',
+    sections:['algorithm','linear','quadratic','temperature','domain','check'].every(id=>!!document.getElementById(id)),
+    examples:document.querySelectorAll('.example').length,
+    labLinks:document.querySelectorAll('a[href^="27.10.26-lab.html"]').length,
+    overflow:document.documentElement.scrollWidth>innerWidth+2
+  }));
+  assert.match(currentLesson.title,/Задачи прикладного характера/);
+  assert.equal(currentLesson.sections,true);
+  assert.equal(currentLesson.examples,8);
+  assert.ok(currentLesson.labLinks>=3);
+  assert.equal(currentLesson.overflow,false);
+  await screenshot('lesson-27-desktop');
+  await navigate('27.10.26-lab.html#tank');
+  await wait('document.querySelector("#parameter") && document.querySelector("#formula").textContent.includes("500")');
+  const newLab=await execute(()=>{
+    const slider=document.querySelector('#parameter');
+    const startingLevel=document.querySelector('#metric1').textContent;
+    slider.value='1000';slider.dispatchEvent(new Event('input',{bubbles:true}));
+    const emptyLevel=document.querySelector('#metric1').textContent;
+    const message=document.querySelector('#conclusion').textContent;
+    document.querySelector('[data-mode="ball"]').click();
+    const ballLabel=document.querySelector('#modelTitle').textContent;
+    const ballThreshold=document.querySelector('#metric2').textContent;
+    return {startingLevel,emptyLevel,message,ballLabel,ballThreshold,overflow:document.documentElement.scrollWidth>innerWidth+2};
+  });
+  assert.equal(newLab.startingLevel,'5,00 м');
+  assert.equal(newLab.emptyLevel,'0,00 м');
+  assert.match(newLab.message,/Бак опустошён/);
+  assert.match(newLab.ballLabel,/Подброшенный мяч/);
+  assert.equal(newLab.ballThreshold,'от 0,2 до 1,6 с');
+  assert.equal(newLab.overflow,false);
+  await screenshot('lab-27-desktop');
+  await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await navigate('27.10.26.html');
+  const currentMobile=await execute(()=>({overflow:document.documentElement.scrollWidth>innerWidth+2}));
+  assert.equal(currentMobile.overflow,false,'27 Oct lesson mobile overflow');
+  await screenshot('lesson-27-mobile');
+  await navigate('27.10.26-lab.html#rail');
+  const currentLabMobile=await execute(()=>({
+    overflow:document.documentElement.scrollWidth>innerWidth+2,
+    rail:document.querySelector('#metric1').textContent
+  }));
+  assert.equal(currentLabMobile.overflow,false,'27 Oct lab mobile overflow');
+  assert.equal(currentLabMobile.rail,'3,00 мм');
+  await screenshot('lab-27-mobile');
+  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+
 
   // 23 October lesson: revision, interactive motion and work models.
   await navigate('23.10.26.html');
@@ -239,6 +431,51 @@ try{
   assert.equal(mobile23.overflow,false,'23 Oct mobile overflow');
   assert.equal(mobile23.ranges,2);
   await screenshot('lesson-23-mobile');
+  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+
+  // Release-gate pass: responsive light/dark, MathML, exact vector scale, and ARIA progress.
+  for (const view of [
+    {width:1280,height:900,mobile:false,theme:'light',label:'desktop-light'},
+    {width:1280,height:900,mobile:false,theme:'dark',label:'desktop-dark'},
+    {width:390,height:844,mobile:true,theme:'light',label:'mobile-light'},
+    {width:390,height:844,mobile:true,theme:'dark',label:'mobile-dark'},
+    {width:320,height:720,mobile:true,theme:'light',label:'narrow-light'}
+  ]) {
+    await call('Emulation.setDeviceMetricsOverride',{width:view.width,height:view.height,
+      deviceScaleFactor:1,mobile:view.mobile});
+    await navigate('23.10.26.html');
+    await run('document.documentElement.dataset.theme="'+view.theme+'"');
+    const scan=await execute(()=>{
+      const ids=[...document.querySelectorAll('[id]')].map(n=>n.id);
+      const v=document.querySelector('svg.plot path[marker-end]');
+      const d=document.getElementById('drive-range'),p=document.getElementById('pump-range');
+      d.value='1';d.dispatchEvent(new Event('input',{bubbles:true}));
+      const drive=document.getElementById('drive-track');
+      p.value='120';p.dispatchEvent(new Event('input',{bubbles:true}));
+      const pump=document.getElementById('pump-track');
+      return {
+        overflow:document.documentElement.scrollWidth>innerWidth+2,
+        mathCount:document.querySelectorAll('math').length,
+        fractions:document.querySelectorAll('mfrac').length,
+        svgPath:v?.getAttribute('d'),
+        uniqueIds:ids.length===new Set(ids).size,
+        progress:drive?.getAttribute('aria-valuenow'),
+        capacity:pump?.getAttribute('aria-valuenow'),
+        labelledRanges:[...document.querySelectorAll('input[type="range"]')].every(el=>!!document.querySelector('label[for="'+el.id+'"]')),
+        headings:document.querySelectorAll('h1').length,
+        backgrounds:getComputedStyle(document.body).backgroundColor
+      };
+    });
+    assert.equal(scan.overflow,false,'23 Oct layout '+view.label);
+    assert.equal(scan.uniqueIds,true,'Duplicate IDs '+view.label);
+    assert.ok(scan.mathCount>=5 && scan.fractions>=10,'Missing native math fractions '+view.label);
+    assert.equal(scan.svgPath,'M104 210 L224 50','Vector plotted in wrong scale');
+    assert.equal(scan.progress,'60');
+    assert.equal(scan.capacity,'56');
+    assert.equal(scan.labelledRanges,true);
+    assert.equal(scan.headings,1);
+    await screenshot('lesson-23-review-'+view.label);
+  }
   await call('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
 
   // Previous 20 October lesson: formulas, interactive credit comparison and controlled answers.

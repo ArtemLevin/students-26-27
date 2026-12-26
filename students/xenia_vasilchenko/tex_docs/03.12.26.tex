@@ -1,0 +1,364 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,left=20mm,right=20mm,top=22mm,bottom=22mm,headheight=25pt,headsep=6mm]{geometry}
+\usepackage{microtype,xcolor,booktabs,tabularx,enumitem,parskip,fancyhdr,setspace,titlesec}
+\usepackage{tikz,tkz-euclide}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{original}{HTML}{9A5147}
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=6mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=5pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Осевая симметрия и буквенные выражения}
+\fancyhead[R]{\small Ксения Васильченко}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\titleformat{\section}{\Large\normalfont\color{darkaccent}}{\thesection.}{0.5em}{}[\vspace{4pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{9pt}
+\newcommand{\sub}[1]{\par\medskip{\color{darkaccent}\textbf{#1}}\par\smallskip}
+\newcommand{\idea}[1]{\textcolor{darkaccent}{\textbf{Главная идея:}} #1}
+\tikzset{flowstart/.style={ellipse,draw=accent,thick,text width=38mm,align=center,minimum height=10mm,font=\small},flowact/.style={rectangle,rounded corners=2pt,draw=accent,thick,text width=59mm,align=center,minimum height=11mm,inner sep=5pt,font=\small},flowdec/.style={diamond,aspect=2.2,draw=accent,thick,text width=36mm,align=center,inner sep=2pt,font=\small},flowarr/.style={-{Stealth[length=2.5mm]},thick,draw=darkaccent},flowlab/.style={font=\small,fill=white,inner sep=2pt}}
+\newcommand{\gridone}[1]{%
+\begin{tikzpicture}[scale=.70]
+\draw[step=1,gray!27,very thin] (-4,-3) grid (4,3);
+\ifnum#1=2
+\tkzDefPoint(-3,1){A}\tkzDefPoint(-1,-2){B}\tkzDefPoint(2,2){C}
+\else
+\tkzDefPoint(-3,2){A}\tkzDefPoint(-2,-1){B}\tkzDefPoint(1,1){C}
+\fi
+\tkzDefPoint(0,-3.15){L}\tkzDefPoint(0,3.15){M}
+\tkzDrawSegment[color=darkaccent,thick](L,M)
+\node[above right,inner sep=1pt] at (M) {$l$};
+\tkzDrawPolygon[color=original,thick](A,B,C)
+\tkzDrawPoints[color=original,size=3](A,B,C)
+\tkzLabelPoint[above left](A){$A$}\tkzLabelPoint[below left](B){$B$}\tkzLabelPoint[above right](C){$C$}
+\ifnum#1>0
+\ifnum#1=2
+\tkzDefPoint(3,1){AA}\tkzDefPoint(1,-2){BB}\tkzDefPoint(-2,2){CC}
+\else
+\tkzDefPoint(3,2){AA}\tkzDefPoint(2,-1){BB}\tkzDefPoint(-1,1){CC}
+\fi
+\tkzDrawPolygon[color=accent,thick](AA,BB,CC)
+\tkzDrawPoints[color=accent,size=3](AA,BB,CC)
+\tkzLabelPoint[above right](AA){$A'$}\tkzLabelPoint[below right](BB){$B'$}\tkzLabelPoint[above left](CC){$C'$}
+\fi
+\end{tikzpicture}}
+\newcommand{\gridtwo}[1]{%
+\begin{tikzpicture}[scale=.76]
+\draw[step=1,gray!27,very thin] (-3,-3) grid (3,3);
+\tkzDefPoint(-2,1){A}\tkzDefPoint(-2,-1){B}\tkzDefPoint(1,-2){C}
+\tkzDefPoint(-3,-3){L}\tkzDefPoint(3,3){M}
+\tkzDrawSegment[color=darkaccent,thick](L,M)
+\node[above right,inner sep=1pt] at (M) {$l$};
+\tkzDrawPolygon[color=original,thick](A,B,C)
+\tkzDrawPoints[color=original,size=3](A,B,C)
+\ifnum#1=1
+\tkzDefPoint(-1,-2){BB}
+\tkzDrawPolygon[color=accent,thick](C,BB,A)
+\tkzDrawPoint[color=accent,size=3](BB)
+\tkzLabelPoint[above left](A){$A=C'$}\tkzLabelPoint[right](C){$C=A'$}
+\tkzLabelPoint[below left](BB){$B'$}
+\else
+\tkzLabelPoint[above left](A){$A$}\tkzLabelPoint[right](C){$C$}
+\fi
+\tkzLabelPoint[left](B){$B$}
+\end{tikzpicture}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{28mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{16mm}
+{\Huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Осевая симметрия\par и буквенные выражения\par}
+\vspace{16mm}
+{\large Построения и алгебраические преобразования\par}
+\vfill
+{\large Ксения Васильченко\par}
+\vspace{9mm}
+3 декабря 2026 г.\par
+\vspace{17mm}
+{\small Лёвин Артём Александрович\par эксклюзивно для Ксении Васильченко\par}
+\vspace{15mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,1) and (4,-1) .. (6,0) .. controls (8,1) and (10,-1) .. (12,0);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Осевая симметрия}
+\idea{построить зеркальный образ каждой вершины относительно одной и той же прямой.}
+
+Точки $P$ и $P'$ симметричны относительно прямой $l$, если $l$ является серединным перпендикуляром к отрезку $PP'$. Если точка $P$ лежит на оси, её образ совпадает с ней: $P'=P$.
+\sub{Построение образа точки}
+\begin{enumerate}
+\item Проведите из $P$ перпендикуляр к оси $l$. Обозначьте точку пересечения через $H$.
+\item На продолжении перпендикуляра за осью отложите от $H$ отрезок $HP'=HP$.
+\item Проверьте: $PP'\perp l$, $PH=HP'$. Следовательно, $H$~--- середина $PP'$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+\tkzDefPoint(-3,0){P}\tkzDefPoint(0,0){H}\tkzDefPoint(3,0){Q}\tkzDefPoint(0,-1.2){L}\tkzDefPoint(0,1.3){M}
+\tkzDrawSegment[color=darkaccent,thick](L,M)
+\tkzDrawSegment[color=textgray,thick](P,Q)
+\tkzMarkSegments[mark=|,color=accent](P,H H,Q)
+\tkzMarkRightAngle[size=.23](P,H,M)
+\tkzDrawPoints[color=original,size=4](P)\tkzDrawPoints[color=accent,size=4](Q)\tkzDrawPoint[size=3](H)
+\tkzLabelPoint[above left](P){$P$}\tkzLabelPoint[below right](H){$H$}\tkzLabelPoint[above right](Q){$P'$}\tkzLabelPoint[above right](M){$l$}
+\end{tikzpicture}
+\end{center}
+\sub{Образ треугольника}
+Постройте образы $A'$, $B'$, $C'$ отдельно, затем соедините их в порядке $A'B'C'A'$. Если вершины находятся по разные стороны оси, порядок действий не меняется. Наклон оси также не меняет правила: перпендикуляр строят именно к оси, а не к краю листа.
+\begin{center}\gridone{2}\par\smallskip
+{\small \textcolor{original}{Исходный треугольник} \quad / \quad \textcolor{accent}{Его образ}}
+\end{center}
+\textbf{Особый случай.} Если $A$ и $C$ симметричны друг другу, то $A'=C$ и $C'=A$. Отрезок $A'C'$ совпадает с $AC$; смещать эти вершины не нужно. Длины сторон и углы при симметрии сохраняются.
+\clearpage
+\thispagestyle{empty}
+\section*{Алгоритм: построение образа треугольника}
+\vfill
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 12mm]
+\node[flowstart] (start) {Начало: $ABC$, ось $l$};
+\node[flowact,below=of start] (choose) {Выберите очередную вершину $P$};
+\node[flowdec,below=of choose] (test) {$P$ лежит на оси?};
+\node[flowact,below left=13mm and 1mm of test,text width=48mm] (same) {Положите $P'=P$};
+\node[flowact,below right=13mm and 1mm of test,text width=51mm] (perp) {Проведите $PH\perp l$, $H\in l$};
+\node[flowact,below=of perp,text width=51mm] (mirror) {За осью отложите $HP'=HP$ на том же перпендикуляре};
+\node[flowdec,below=19mm of test,yshift=-28mm] (all) {Все три образа построены?};
+\node[flowact,below=of all] (join) {Соедините $A'$, $B'$, $C'$};
+\node[flowstart,below=of join] (end) {Образ $A'B'C'$};
+\draw[flowarr] (start)--(choose);\draw[flowarr] (choose)--(test);
+\draw[flowarr] (test.west)-|node[flowlab,pos=.25,above]{да}(same.north);
+\draw[flowarr] (test.east)-|node[flowlab,pos=.25,above]{нет}(perp.north);
+\draw[flowarr] (perp)--(mirror);
+\draw[flowarr] (same.south)|-(all.west);
+\draw[flowarr] (mirror.south)|-(all.east);
+\draw[flowarr] (all)--node[flowlab,right]{да}(join);
+\draw[flowarr] (join)--(end);
+\draw[flowarr] (all.south west) -- ++(-.65,-.45) -| ([xshift=-12mm]same.west) |- node[flowlab,pos=.9,above]{нет} (choose.west);
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\section{Буквенные выражения}
+Буквенное выражение содержит числа, буквы и знаки действий. Буква обозначает число, значение которого может быть задано отдельно. Значение выражения находят подстановкой этих чисел и последующим вычислением.
+\sub{Перевод с русского языка на математический}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}X l@{}}
+\toprule
+Словесная формулировка & Математическая запись\\
+\midrule
+Сумма чисел $a$ и $17$ & $a+17$\\
+Разность утроенного числа $x$ и числа $8$ & $3x-8$\\
+Произведение чисел $a$ и $b$ & $ab$\\
+Частное суммы чисел $m$ и $n$ и числа $5$ & $(m+n):5=\dfrac{m+n}{5}$\\
+\bottomrule
+\end{tabularx}
+
+\sub{Как выбрать скобки}
+Если действие выполняется над целой суммой или разностью, при записи в строку выделите её скобками. Дробная черта сама объединяет весь числитель и знаменатель.
+\[
+(m+n):5=\frac{m+n}{5},\qquad
+m+n:5=m+\frac n5.
+\]
+Это разные выражения. Например, при $m=10$, $n=15$ первое равно $5$, второе~--- $13$. В разности и частном важно сохранять порядок чисел: из первого вычитают второе; первое делят на второе. Делитель не должен равняться нулю.
+\sub{Подстановка и вычисление}
+Найдите значение $4ab+a-b$ при $a=3$, $b=5$.
+\begin{align*}
+4ab+a-b&=4\cdot3\cdot5+3-5\\
+&=60+3-5=58.
+\end{align*}
+Сначала замените все буквы их значениями. Затем выполните действия в скобках, возведение в степень (если есть), умножение и деление, сложение и вычитание. Действия одинакового приоритета выполняйте слева направо.
+
+\textbf{Самопроверка.} Сохранены ли все знаки, числа и скобки исходного выражения? Выполнено ли умножение до сложения?
+\clearpage
+\section{Числовой коэффициент}
+Числовой коэффициент~--- числовой множитель при буквенной части произведения. Чтобы его найти, перемножьте все числовые множители в пределах одного произведения.
+\[
+5\cdot b\cdot4=\underbrace{20}_{\text{коэффициент}}\cdot\underbrace{b}_{\text{буквенная часть}},
+\qquad 0,4\cdot y\cdot9=3,6y.
+\]
+Коэффициенты равны $20$ и $3,6$. В выражении $4a+3$ коэффициент при $a$ равен $4$, а число $3$~--- отдельное слагаемое. Складывать $4$ и $3$ для получения $7a$ нельзя.
+\[
+a=1a,\qquad -a=-1a.
+\]
+Если коэффициент $1$ не написан, он подразумевается. Запись $-a$ означает противоположное выражение, то есть $(-1)\cdot a$.
+\section{Подобные слагаемые}
+\idea{подобные слагаемые имеют одинаковую буквенную часть, включая степени букв.}
+Приведение подобных~--- сложение или вычитание подобных слагаемых. Складывайте или вычитайте коэффициенты, а буквенную часть оставляйте неизменной.
+\[
+5a+2a=(5+2)a=7a,\qquad 9b-4b=5b.
+\]
+Равенство объясняется распределительным свойством умножения. Запись $5a+2a^2$ нельзя привести к одному подобному слагаемому: $a$ и $a^2$~--- разные буквенные части.
+
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Выражение & Что можно сделать\\
+\midrule
+$5+2$ & Сложить числа: $7$.\\
+$5a+2$ & Слагаемые не подобны.\\
+$5a+2b$ & Разные буквы; не подобны.\\
+$5a+2a^2$ & Разные степени; не подобны.\\
+$5a+2a$ & Одинаковая буквенная часть: $7a$.\\
+\bottomrule
+\end{tabularx}
+\sub{Несколько групп подобных}
+\[
+3a+5b-a+7b=(3a-a)+(5b+7b)=2a+12b.
+\]
+При перегруппировке записывайте слагаемое вместе со знаком перед ним. Приведение подобных относится к сложению и вычитанию; при умножении действуют другие правила.
+\clearpage
+\section{Раскрытие скобок}
+\idea{учитывайте знак и множитель непосредственно перед скобками.}
+\sub{Четыре базовых случая}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Запись & Результат и правило\\
+\midrule
+$+(a-b)=a-b$ & Плюс: знаки внутри сохраняются.\\
+$-(a-b)=-a+b$ & Минус: знак каждого слагаемого меняется.\\
+$5(a-b)=5a-5b$ & Множитель $5$ умножается на каждое слагаемое.\\
+$-5(a-b)=-5a+5b$ & Множитель $-5$ меняет знаки и умножает коэффициенты на $5$.\\
+\bottomrule
+\end{tabularx}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node (k) at (-2.4,0) {$-5$};
+\node (a) at (-.5,0) {$a$};
+\node at (-1.1,0) {$($};\node at (.3,0) {$-$};
+\node (b) at (1.0,0) {$b$};\node at (1.6,0) {$)$};
+\draw[->,accent,thick] (k.north) to[bend left=40] (a.north);
+\draw[->,accent,thick] (k.south) to[bend right=34] (b.south);
+\node[right] at (2.1,0) {$=-5a+5b$};
+\end{tikzpicture}
+\end{center}
+Распределительное свойство: $k(u+v)=ku+kv$, $k(u-v)=ku-kv$. Минус перед скобками соответствует множителю $-1$.
+\sub{Примеры с упрощением}
+\begin{align*}
+8+(-5+3x)&=8-5+3x=3+3x,\\
+12-(4a+7)&=12-4a-7=5-4a,\\
+10(-t+k)&=-10t+10k,\\
+-10(-t+k)&=10t-10k.
+\end{align*}
+\sub{Типичные ошибки}
+\begin{itemize}
+\item Перед скобками плюс, но знаки поменялись: $+(-t+k)\ne t-k$ в общем случае. Верно: $-t+k$.
+\item Перед скобками минус, но изменился только первый знак: $-(a+b)\ne -a+b$ в общем случае. Верно: $-a-b$.
+\item Множитель применён только к первому слагаемому: $5(a+b)\ne5a+b$ в общем случае. Верно: $5a+5b$.
+\end{itemize}
+\textbf{Проверка подстановкой.} Для $a=2$, $b=1$ выражения $-5(a-b)$ и $-5a+5b$ оба равны $-5$. Такая проверка помогает обнаружить ошибку, но сама по себе не доказывает тождество.
+\clearpage
+\thispagestyle{empty}
+\section*{Алгоритм: упрощение буквенного выражения}
+\vfill
+\begin{center}
+\begin{tikzpicture}[node distance=10mm and 13mm]
+\node[flowstart] (s) {Исходное выражение};
+\node[flowdec,below=of s] (d) {Есть скобки, которые нужно раскрыть?};
+\node[flowact,below=of d] (a) {Определите множитель перед скобками: $1$, $-1$ или другое число};
+\node[flowact,below=of a] (b) {Умножьте каждое слагаемое внутри скобок на этот множитель};
+\node[flowact,below=of b] (c) {Упростите числовые произведения; сохраните буквенные части};
+\node[flowact,below=of c] (e) {Сгруппируйте подобные слагаемые вместе с их знаками};
+\node[flowact,below=of e] (f) {Сложите или вычтите коэффициенты каждой группы; вычислите свободные числа};
+\node[flowstart,below=of f] (g) {Упрощённое выражение};
+\draw[flowarr] (s)--(d);
+\draw[flowarr] (d)--node[flowlab,right]{да}(a);
+\draw[flowarr] (a)--(b);
+\draw[flowarr] (b.east)--++(1.0,0)|-(d.east);
+\draw[flowarr] (d.west)--++(-2.2,0) node[flowlab,above,pos=.55]{нет}|-(c.west);
+\draw[flowarr] (c)--(e);\draw[flowarr] (e)--(f);\draw[flowarr] (f)--(g);
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\section*{Тренировочный блок}
+Выполняйте построения линейкой и угольником; равные расстояния откладывайте по клеткам или с помощью циркуля. Алгебраические вычисления выполняйте без калькулятора, записывая промежуточные шаги.
+\sub{Начальный уровень}
+\begin{enumerate}
+\item Постройте образ треугольника $ABC$ относительно прямой $l$.
+\begin{center}\gridone{0}\end{center}
+\item Постройте образ треугольника $ABC$ относительно наклонной прямой $l$. Подпишите все три образа вершин, даже если некоторые точки совпали.
+\begin{center}\gridtwo{0}\end{center}
+\item Запишите в виде буквенных выражений: а) сумму $p$ и $19$; б) разность учетверённого числа $y$ и $11$; в) частное суммы $m$ и $n$ и числа $7$.
+\item Найдите значение $3ab+a-b$, если $a=4$, $b=6$.
+\item Упростите произведения и укажите их числовые коэффициенты:
+\[6\cdot m\cdot5,\qquad 0,3\cdot y\cdot8.\]
+\end{enumerate}
+\clearpage
+\section*{Тренировочный блок (продолжение)}
+\sub{Средний уровень}
+\begin{enumerate}[start=6,itemsep=13pt]
+\item Определите, какие пары слагаемых являются подобными. Объясните свой выбор.
+\[4a\text{ и }7a;\qquad 3b\text{ и }5b^2;\qquad 9x\text{ и }4y;\qquad 6m\text{ и }m.\]
+\item Приведите подобные слагаемые:
+\[7a+4b-2a+9b.\]
+\item Раскройте скобки:
+\[+(-p+q),\qquad -(-p+q),\qquad -(p+q).\]
+\item Раскройте скобки:
+\[6(-t+k),\qquad -4(-t+k).\]
+\end{enumerate}
+\sub{Уровень выше среднего}
+\begin{enumerate}[start=10]
+\item Раскройте скобки и приведите подобные слагаемые:
+\[18-(3a+8)+2(4a-3).\]
+\end{enumerate}
+\vfill
+\textcolor{darkaccent}{\textbf{Контроль перед завершением}}
+\begin{itemize}[label=$\square$]
+\item При построении все пары вершин находятся на равных расстояниях от оси по перпендикуляру к ней.
+\item При переводе словесной формулировки сохранены порядок действий и необходимые скобки.
+\item Числовые коэффициенты собраны только в пределах одного произведения.
+\item Подобные слагаемые имеют одинаковую буквенную часть.
+\item При раскрытии скобок множитель применён ко всем слагаемым; знаки проверены.
+\end{itemize}
+\clearpage
+\section*{Ответы}
+\begin{center}
+\begin{tabular}{@{}cc@{}}
+\textbf{1.} & \textbf{2.}\\[3pt]
+\gridone{1} & \gridtwo{1}\\
+\end{tabular}
+\par\smallskip
+{\small \textcolor{original}{Исходные треугольники} \quad / \quad \textcolor{accent}{Образы треугольников}}\par
+{\small В задании 2: $A'=C$, $C'=A$.}
+\end{center}
+\begin{tabularx}{\linewidth}{@{}r X@{}}
+\toprule
+№ & Ответ\\
+\midrule
+1--2 & См. построения над таблицей.\\
+3 & а) $p+19$; б) $4y-11$; в) $(m+n):7$ или $\dfrac{m+n}{7}$.\\
+4 & $70$.\\
+5 & $30m$ (коэффициент $30$); $2,4y$ (коэффициент $2,4$).\\
+6 & Подобны первая и четвёртая пары.\\
+7 & $5a+13b$.\\
+8 & $-p+q$; $p-q$; $-p-q$.\\
+9 & $-6t+6k$; $4t-4k$.\\
+10 & $5a+4$.\\
+\bottomrule
+\end{tabularx}
+\sub{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Сигнал в задаче & Полезное действие\\
+\midrule
+Осевая симметрия & Перпендикуляр к оси, равные расстояния.\\
+Сумма целиком & Скобки или дробная черта.\\
+Произведение & Соберите числовые множители.\\
+Подобные слагаемые & Сложите коэффициенты, сохраните буквы.\\
+Минус перед скобками & Измените каждый знак.\\
+\bottomrule
+\end{tabularx}
+\end{document}

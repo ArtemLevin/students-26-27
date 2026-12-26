@@ -1,0 +1,718 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\DeclareFontFamily{T2A}{phv}{}
+\DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+\DeclareFontShape{T2A}{phv}{bx}{n}{<->ssub*cmss/bx/n}{}
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkaccent,
+    urlcolor=darkaccent
+}
+
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=5pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.35}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Показательные уравнения}
+\fancyhead[R]{\small Аня Трапезникова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+    \par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+
+\newcommand{\important}[1]{%
+    \par\smallskip
+    {\color{darkaccent}\bfseries #1}
+    \par\smallskip
+}
+
+\tikzset{
+    flowstart/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=35mm,
+        minimum height=10mm,
+        align=center,
+        inner sep=4pt
+    },
+    flowproc/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=78mm,
+        minimum height=12mm,
+        align=center,
+        inner sep=5pt
+    },
+    flowcond/.style={
+        diamond,
+        aspect=2.4,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=34mm,
+        minimum height=14mm,
+        align=center,
+        inner sep=2pt
+    },
+    flowarrow/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    flowlabel/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small,
+        text=darkaccent
+    }
+}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульный лист
+%-----------------------------------------------------------------------
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+\vspace*{22mm}
+
+{\color{darkaccent}\Large\bfseries МАТЕМАТИКА}
+
+\vspace{17mm}
+
+{\Huge\bfseries Чек-лист}
+
+\vspace{7mm}
+
+{\LARGE\color{accent}
+Показательные уравнения:\\[2mm]
+замена переменной и равносильные переходы}
+
+\vspace{16mm}
+
+{\large Алгебра, 10 класс (углублённый уровень). Подготовка к ЕГЭ}
+
+\vfill
+
+{\large Аня Трапезникова}
+
+\vspace{9mm}
+
+{\large 22.12.2026}
+
+\vspace{16mm}
+
+{\small
+Лёвин Артём Александрович\\
+эксклюзивно для Ани Трапезниковой}
+
+\vspace{16mm}
+
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt]
+    (-6,0)
+    .. controls (-3.8,0.8) and (-2.1,-0.7) .. (0,0)
+    .. controls (2.2,0.7) and (4.0,-0.8) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.6pt);
+\end{tikzpicture}
+
+\end{center}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% Основной чек-лист
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}1. Равносильный переход для корня}
+\sectionline
+
+Уравнение с корнем решается одним стандартным переходом:
+\[
+\sqrt{f(x)}=g(x)
+\quad\Longleftrightarrow\quad
+\begin{cases}
+g(x)\ge 0,\\[1mm]
+f(x)=g^2(x).
+\end{cases}
+\]
+
+\important{Пример 1}
+
+\[
+\sqrt{x^2-1}=2.
+\]
+Правая часть положительна, поэтому возводим обе части в квадрат:
+\[
+x^2-1=4,
+\qquad
+x^2=5,
+\qquad
+x=\pm\sqrt5.
+\]
+
+\important{Когда ОДЗ писать не нужно}
+
+Если после возведения в квадрат правая часть оказывается неотрицательным
+числом (здесь это $4$), условие $g(x)\ge0$ выполняется автоматически:
+подкоренное выражение равно квадрату, а квадрат не бывает отрицательным.
+Отдельную строку с ОДЗ в таком случае писать не нужно.
+
+Если же справа стоит не число, а выражение с переменной (например,
+$\sqrt{2x+3}=x$), проверка правой части обязательна: она отсеивает
+посторонние корни.
+
+\important{Типичная ошибка}
+
+Вместо условия на подкоренное выражение написано $x\ge0$. Условие
+неотрицательности относится именно к подкоренному выражению, а не к самому
+$x$. Такие равносильные переходы нужно знать наизусть: на экзамене многие
+задачи заточены именно на них, это не лайфхак и не приятное дополнение,
+а самая важная теория темы.
+
+\section*{\color{darkaccent}2. Модуль: метод совокупности}
+\sectionline
+
+Модуль раскрывается двояко: подмодульное выражение может быть как
+неотрицательным, так и отрицательным. Поэтому
+\[
+\lvert f(x)\rvert=a
+\quad\Longleftrightarrow\quad
+\left[\begin{array}{l}
+f(x)=a,\\[1mm]
+f(x)=-a.
+\end{array}\right.
+\]
+Квадратная скобка обозначает совокупность: верно хотя бы одно из двух
+уравнений.
+
+\important{Пример 2}
+
+\[
+\lvert x-3\rvert=2
+\quad\Longrightarrow\quad
+\left[\begin{array}{l}
+x-3=2,\\
+x-3=-2,
+\end{array}\right.
+\qquad
+x=5 \ \text{ или }\ x=1.
+\]
+
+\important{Типичная ошибка}
+
+При раскрытии модуля «с минусом» меняется знак всего выражения:
+\[
+-(x-3)=-x+3=3-x,
+\]
+а не $-3-x$. Знак «минус» ставится перед скобкой целиком.
+
+Существует и другой приём: сразу записать $x-3=\pm2$. Он работает только
+в одном случае --- когда слева модуль, а справа число. Стоит подкрутить
+задачу (например, поставить переменную справа), и приём перестанет
+работать. Метод с совокупностью универсален, его и стоит применять;
+смешивать две записи не нужно.
+
+\section*{\color{darkaccent}3. Сравнение показателей}
+\sectionline
+
+Показательным называется уравнение, в котором переменная стоит в
+показателе степени. Если
+\[
+a^{f(x)}=a^{g(x)},
+\qquad a>0,\qquad a\ne1,
+\]
+то показатели равны:
+\[
+f(x)=g(x).
+\]
+
+\important{Пример 3}
+
+\[
+\left(\frac32\right)^t=\frac{27}{8}.
+\]
+Приводим правую часть к тому же основанию:
+\[
+27=3^3,
+\qquad
+8=2^3,
+\qquad
+\frac{27}{8}=\left(\frac32\right)^3.
+\]
+Следовательно, $t=3$.
+
+\important{Отрицательные показатели}
+
+\[
+\frac{8}{125}=\frac{2^3}{5^3}
+=\left(\frac25\right)^3
+=\left(\frac52\right)^{-3}.
+\]
+Если уравнение имеет вид $\left(\dfrac52\right)^t=\dfrac{8}{125}$, то
+$t=-3$. Умение узнавать такие дроби (например, $\dfrac18=\dfrac{1}{2^3}$)
+сильно ускоряет решение --- это полезный навык, и он встречается на
+экзамене.
+
+\section*{\color{darkaccent}4. Замена переменной}
+\sectionline
+
+Главный инструмент сложных показательных уравнений --- замена. Большинство
+таких уравнений решаются именно через неё. Идея: обозначить повторяющийся
+фрагмент показателя новой переменной.
+
+\important{Пример 4. Сдвиги показателя}
+
+Рассмотрим уравнение
+\[
+9^{x^2-x-5}+6^{x^2-x-4}-180\cdot4^{x^2-x-7}=0.
+\]
+Здесь две трудности: основания $9$, $6$, $4$ несводимы друг в друга, а
+показатели --- квадратные трёхчлены. Обозначим
+\[
+t=x^2-x-5.
+\]
+Тогда соседние показатели выражаются через $t$ сдвигами:
+\[
+x^2-x-4=(x^2-x-5)+1=t+1,
+\qquad
+x^2-x-7=(x^2-x-5)-2=t-2.
+\]
+Уравнение принимает вид
+\[
+9^{t}+6^{t+1}-180\cdot4^{t-2}=0.
+\]
+Замена визуально упрощает запись, но главная проблема --- разные
+основания --- ещё не решена.
+
+\section*{\color{darkaccent}5. Неоднородные основания}
+\sectionline
+
+Если основания не сводятся друг к другу, нужно сделать одинаковыми
+\emph{степени}. Раскладываем основания на простые множители:
+\[
+9=3^2,
+\qquad
+6=3\cdot2,
+\qquad
+4=2^2.
+\]
+Чтобы коэффициенты стали удобными, домножим обе части на $4$:
+\[
+4\cdot9^{t}+24\cdot6^{t}-45\cdot4^{t}=0.
+\]
+Замечание: $180\cdot4^{t-2}\cdot4=180\cdot4^{t-1}
+=\dfrac{180}{4}\cdot4^{t}=45\cdot4^{t}$, а делить на $16$ не пришлось бы:
+получились бы дроби вида $11{,}25$, с которыми работать неудобно.
+
+После разложения оснований:
+\[
+4\cdot3^{2t}+24\cdot3^{t}\cdot2^{t}-45\cdot2^{2t}=0.
+\]
+Все три слагаемых имеют степени $2t$, $t+t$ и $2t$. Делим обе части на
+наибольшую степень наименьшего основания, то есть на $2^{2t}$.
+
+\important{Почему делить можно}
+
+Делить на выражение с переменной «просто так» нельзя: вдруг оно равно
+нулю. Но показательная функция строго положительна:
+\[
+2^{2t}>0
+\quad\text{при любых } t,
+\]
+поэтому деление безопасно и корней не теряет.
+
+После деления выносим степень $t$ за скобки и сокращаем:
+\[
+4\cdot\left(\frac32\right)^{2t}
++24\cdot\frac{3^{t}\cdot2^{t}}{2^{2t}}
+-45=0
+\quad\Longrightarrow\quad
+4\cdot\left(\frac32\right)^{2t}
++24\cdot\left(\frac32\right)^{t}
+-45=0.
+\]
+Теперь основания одинаковые --- можно делать замену.
+
+\section*{\color{darkaccent}6. Разобранная задача урока}
+\sectionline
+
+Решим уравнение из примера 4 до конца.
+
+\important{Шаг 1. Замена показателя}
+
+\[
+t=x^2-x-5:
+\qquad
+9^{t}+6^{t+1}-180\cdot4^{t-2}=0.
+\]
+
+\important{Шаг 2. Приведение степеней}
+
+Домножаем на $4$, раскладываем основания и делим на $2^{2t}$:
+\[
+4\cdot\left(\frac32\right)^{2t}
++24\cdot\left(\frac32\right)^{t}
+-45=0.
+\]
+
+\important{Шаг 3. Замена с ограничением}
+
+Обозначим $k=\left(\dfrac32\right)^{t}$ и пометим, что $k>0$:
+\[
+4k^2+24k-45=0.
+\]
+
+\important{Шаг 4. Квадратное уравнение}
+
+\[
+D=24^2+4\cdot4\cdot45=576+720=1296=36^2,
+\]
+\[
+k=\frac{-24\pm36}{8}
+\quad\Longrightarrow\quad
+k_1=\frac{3}{2},
+\qquad
+k_2=-\frac{15}{2}.
+\]
+Второй корень отрицателен, а $k>0$, поэтому он не подходит.
+
+\important{Шаг 5. Обратная подстановка}
+
+\[
+\left(\frac32\right)^{t}=\frac32
+\quad\Longrightarrow\quad
+t=1.
+\]
+Возвращаемся к $x$:
+\[
+x^2-x-5=1
+\quad\Longrightarrow\quad
+x^2-x-6=0
+\quad\Longrightarrow\quad
+x=3 \ \text{ или }\ x=-2.
+\]
+
+\important{Контрольный приём}
+
+Полученный корень $k$ должен быть положительным и являться степенью
+основания $\dfrac32$. Например, $\dfrac34$ степенью $\dfrac32$ не является
+ни в каком формате --- значит, где-то арифметическая ошибка, и стоит
+пересчитать дискриминант и корни. Такие случаи на экзамене встречаются,
+поэтому проверка полезна всегда.
+
+\section*{\color{darkaccent}7. Каскад замен}
+\sectionline
+
+Иногда одной замены мало --- после неё получается уравнение, требующее
+ещё одной замены.
+
+\important{Пример 5}
+
+\[
+8^{x}-5\cdot2^{x+1}+\frac{16}{2^{x}}=0.
+\]
+Приводим всё к степеням $2^x$:
+\[
+8^{x}=\left(2^{x}\right)^{3},
+\qquad
+2^{x+1}=2\cdot2^{x},
+\qquad
+\frac{16}{2^{x}}=16\cdot2^{-x}.
+\]
+Пусть $t=2^x$, причём $t>0$:
+\[
+t^{3}-10t+\frac{16}{t}=0.
+\]
+Так как $t>0$, обе части можно домножить на $t$ без потери корней:
+\[
+t^{4}-10t^{2}+16=0.
+\]
+Это биквадратное уравнение. Вторая замена: $k=t^2$, причём $k>0$
+(ведь $t$ положительно):
+\[
+k^2-10k+16=0
+\quad\Longrightarrow\quad
+k=2 \ \text{ или }\ k=8
+\]
+(по теореме Виета: $2+8=10$, $2\cdot8=16$).
+
+Обратная замена $k=t^2$:
+\[
+t^2=2 \ \Longrightarrow\ t=\pm\sqrt2,
+\qquad
+t^2=8 \ \Longrightarrow\ t=\pm2\sqrt2.
+\]
+Отрицательные значения противоречат условию $t>0$.
+
+Последняя подстановка $t=2^x$:
+\[
+2^{x}=\sqrt2=2^{1/2}
+\quad\Longrightarrow\quad
+x=\frac12,
+\]
+\[
+2^{x}=2\sqrt2=2^{3/2}
+\quad\Longrightarrow\quad
+x=\frac32.
+\]
+
+\[
+\boxed{\ x=\frac12 \ \text{ или }\ x=\frac32\ }
+\]
+
+Задача не очень сложная: идея одна --- сделать замену. Важно только
+аккуратно вести учёт ограничений на каждом этапе.
+
+\section*{\color{darkaccent}8. Отбор корней и оформление}
+\sectionline
+
+\begin{itemize}
+    \item Все появившиеся корни выписываются полностью, даже те, что
+    будут отброшены. На экзамене отрицательный или посторонний корень
+    нельзя молча стереть: нужно записать его и ниже подписать
+    «не подходит» с указанием причины ($t>0$, условие ОДЗ и т.\,п.).
+    Это показывает, что вы понимаете, о чём говорите, --- иначе решение
+    считается неполным.
+    \item Делить на выражение с переменной и домножать на него можно
+    только с обоснованием: показательные степени всегда строго
+    положительны, поэтому $t>0$ и $2^{2t}>0$.
+    \item Корень $k$ после замены должен быть степенью основания замены ---
+    иначе обратная подстановка обычным методом невозможна.
+\end{itemize}
+
+\section*{\color{darkaccent}9. Типичные ошибки}
+\sectionline
+
+\begin{itemize}
+    \item Написать $x\ge0$ вместо условия на подкоренное выражение
+    (или написать лишнее ОДЗ там, где оно выполняется автоматически).
+    \item При раскрытии модуля «с минусом» потерять смену знака:
+    $-(x-3)=3-x$, а не $-3-x$.
+    \item Сравнивать показатели при разных основаниях.
+    \item Делить на выражение с переменной, не проверив, что оно не
+    обращается в нуль.
+    \item Отбрасывать корень без записи и пояснения «не подходит».
+    \item Не заметить, что полученный корень замены не является степенью
+    основания, и продолжать решение.
+    \item Считать дискриминант и корни в уме: аккуратные вычисления
+    (в том числе с калькулятором при подготовке) избавляют от
+    «ненормальных» чисел и потерянных решений.
+\end{itemize}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема
+%-----------------------------------------------------------------------
+
+\begin{center}
+{\large\bfseries\color{darkaccent}
+Алгоритм решения показательного уравнения}
+\end{center}
+
+\vspace{6mm}
+
+\begin{center}
+\begin{tikzpicture}[node distance=7mm and 10mm]
+
+\node[flowstart] (start) {Начало};
+
+\node[flowproc, below=of start] (p1)
+    {Привести основания к одному виду\\ либо собрать одинаковые показатели};
+
+\node[flowproc, below=of p1] (p2)
+    {Сделать замену $t=\dots$\\ и пометить ограничение $t>0$};
+
+\node[flowproc, below=of p2] (p3)
+    {Решить уравнение относительно $t$\\ (квадратное или биквадратное)};
+
+\node[flowcond, below=of p3] (c1)
+    {Есть корни с $t\le0$\,?};
+
+\node[flowproc, left=10mm of c1, text width=36mm] (p4)
+    {Выписать их и\\ подписать «не подходит»};
+
+\node[flowproc, below=of c1] (p5)
+    {Обратная подстановка:\\ подставить $t=f(x)$};
+
+\node[flowproc, below=of p5] (p6)
+    {Решить итоговое уравнение\\ (обычно квадратное)};
+
+\node[flowstart, below=of p6] (fin) {Записать ответ};
+
+\draw[flowarrow] (start) -- (p1);
+\draw[flowarrow] (p1) -- (p2);
+\draw[flowarrow] (p2) -- (p3);
+\draw[flowarrow] (p3) -- (c1);
+\draw[flowarrow] (c1) -- node[flowlabel, above]{да} (p4);
+\draw[flowarrow] (c1) -- node[flowlabel, right]{нет} (p5);
+\draw[flowarrow] (p4.south) |- (p5.west);
+\draw[flowarrow] (p5) -- (p6);
+\draw[flowarrow] (p6) -- (fin);
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{6mm}
+
+\begin{center}
+\small\color{darkaccent}
+Замена делается только один раз на каждом уровне: сначала по показателю,
+затем (для биквадратного уравнения) по $k=t^2$.\\
+Каждый отбор корней сопровождается пояснением, а не молчаливым удалением.
+\end{center}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Тренировочный блок}
+\sectionline
+
+Во всех заданиях запишите полное решение: приведение оснований или
+замену, ограничение на новую переменную, отбор корней с пояснением
+«не подходит» и обратную подстановку.
+
+\subsection*{\color{darkaccent}Базовый уровень}
+
+\begin{enumerate}
+    \item Решите уравнение:
+    \[
+    \sqrt{2x+3}=x.
+    \]
+
+    \item Решите уравнение:
+    \[
+    \bigl\lvert x^2-5x\bigr\rvert=6.
+    \]
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Средний уровень}
+
+\begin{enumerate}[resume]
+    \item Решите уравнение:
+    \[
+    9^{x+1}-28\cdot3^{x}+3=0.
+    \]
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Уровень выше среднего}
+
+\begin{enumerate}[resume]
+    \item Решите уравнение:
+    \[
+    9^{\,x^2-4x+3}
+    +6^{\,x^2-4x+3}
+    -2\cdot4^{\,x^2-4x+3}=0.
+    \]
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Сложный уровень}
+
+\begin{enumerate}[resume]
+    \item Решите уравнение:
+    \[
+    27^{x}-10\cdot3^{x+1}+\frac{81}{3^{x}}=0.
+    \]
+\end{enumerate}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Ответы}
+\sectionline
+
+\begin{table}[ht]
+\centering
+\caption{Ответы к тренировочному блоку}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+1 & $x=3$ \\
+
+2 & $x=-1,\ 2,\ 3,\ 6$ \\
+
+3 & $x=1,\ x=-2$ \\
+
+4 & $x=1,\ x=3$ \\
+
+5 & $x=\dfrac12,\ x=\dfrac32$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vfill
+
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+
+\vspace{3mm}
+
+\begin{tabularx}{0.92\linewidth}{@{}>{\bfseries}p{52mm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+Уравнение с корнем & Проверьте правую часть ($g\ge0$) и возведите в квадрат. \\
+
+Уравнение с модулем & Совокупность: раскрытие «с плюсом» и «с минусом», следите за знаками. \\
+
+Одинаковые основания & Сравните показатели. \\
+
+Одинаковые показатели & Объедините основания в одно. \\
+
+Повторяющийся показатель & Сделайте замену $t=\dots$ и пометьте $t>0$. \\
+
+Разные основания ($9$, $6$, $4$) & Разложите на множители, сделайте степени одинаковыми, разделите на наибольшую степень наименьшего основания. \\
+
+Отрицательный корень замены & Выписать и подписать «не подходит». \\
+
+Корень не является степенью основания & Пересчитайте: вероятно, арифметическая ошибка. \\
+
+Уравнение после замены требует ещё одной замены & Каскад: сначала по $t$, затем по $k=t^2$. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

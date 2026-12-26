@@ -1,0 +1,47 @@
+<dialog id="lesson" aria-labelledby="lessonHeading">
+  <header class="ls-header">
+    <div><label for="ls-student">Ученик и предмет</label> <select id="ls-student"></select><h2 id="lessonHeading">Добавить занятие</h2></div>
+    <button id="ls-close" type="button" aria-label="Закрыть">×</button>
+  </header>
+  <div class="ls-grid">
+    <form id="ls-form">
+      <section id="ls-job" aria-live="polite" hidden></section>
+      <fieldset id="ls-fields">
+        <legend>01 &nbsp; Материалы</legend>
+        <button type="button" id="ls-drop">Выберите PDF и TeX<span>или перетащите оба файла сюда</span></button>
+        <input hidden id="ls-picker" type="file" accept=".pdf,.tex" multiple>
+        <div class="ls-files"><button type="button" id="ls-pdf">+ PDF до 50 МБ</button><button type="button" id="ls-tex">+ TeX до 25 МБ</button></div>
+        <div id="ls-reviewFields" hidden>
+          <label for="ls-lesson">К какому занятию относится работа?</label>
+          <select id="ls-lesson"><option value="">Выберите занятие</option></select>
+          <p class="ls-note">Выберите дату урока, на котором выдали задание. Загрузите PDF с разбором и TeX с блоком HAOS. Оба файла будут доступны ученику.</p>
+        </div>
+        <div id="ls-lessonFields">
+        <label for="ls-title">Тема занятия</label>
+        <input id="ls-title" required maxlength="160" placeholder="Например, движение по окружности">
+        <label for="ls-date">Дата занятия</label>
+        <input type="date" id="ls-date" min="2000-01-01" max="2099-12-31" required>
+        <h3>02 &nbsp; Компетенции</h3>
+        <div id="ls-skills"></div>
+        <input type="search" id="ls-search" placeholder="Найти навык по названию" aria-label="Поиск компетенций" autocomplete="off">
+        <div id="ls-results"></div>
+        <label class="ls-check" id="ls-empty"><input type="checkbox" id="ls-allow">Оставить охват без изменений</label>
+        <label id="ls-practiceLabel" hidden>Практика по выбранным навыкам
+          <select id="ls-practice"><option value="">Выберите вариант</option><option value="manual">Назначу вручную</option><option value="none">Не назначать</option></select>
+        </label>
+        <p class="ls-note">Оценки освоения сохранятся. После публикации ученику будет доступен исходник TeX.</p>
+        </div>
+        <button class="ls-primary" id="ls-run" disabled>Проверить занятие</button>
+        <button type="button" id="ls-reset">Очистить форму</button>
+      </fieldset>
+      <p role="status" id="ls-status"></p>
+    </form>
+    <section class="ls-view" aria-label="Предпросмотр материалов">
+      <div class="ls-tabs"><button type="button" data-pane="pdf">PDF</button><button type="button" data-pane="tex">TeX</button><button type="button" data-pane="summary" disabled>Итог проверки</button></div>
+      <div id="ls-placeholder"><strong>Предпросмотр</strong><p>Загрузите пособие, чтобы проверить страницы и исходник. Пробная сборка выполняется на этом компьютере.</p></div>
+      <iframe id="ls-frame" hidden title="Просмотр PDF"></iframe>
+      <pre id="ls-source" hidden></pre>
+      <div id="ls-summary" hidden></div>
+    </section>
+  </div>
+</dialog>

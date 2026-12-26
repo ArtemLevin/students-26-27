@@ -1,0 +1,244 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,geometry,booktabs,tabularx,enumitem,fancyhdr,setspace,xcolor,tikz,tkz-euclide}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\renewcommand{\familydefault}{\sfdefault}
+\geometry{margin=22mm,headheight=16pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\onehalfspacing
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small Углы треугольника}\fancyhead[R]{\small Кирилл Зиновьев}\fancyfoot[C]{\thepage}
+\newcommand{\topic}[1]{\section*{\color{darkaccent}#1}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{14mm}{\Huge Чек-лист\par}
+\vspace{9mm}{\LARGE\color{accent} Сумма углов треугольника\\ и внешний угол\par}
+\vspace{14mm}Повышение успеваемости по математике, 7 класс\par
+\vfill{\large Кирилл Зиновьев\par}\vspace{8mm}16 декабря 2026 г.\par
+\vfill{\small Лёвин Артём Александрович\\ эксклюзивно для Кирилла Зиновьева\par}
+\vspace{15mm}\begin{tikzpicture}\draw[accent, line width=.7pt] (0,0) .. controls (2,1) and (4,-1) .. (6,0) .. controls (8,1) and (10,-1) .. (12,0);\end{tikzpicture}
+\end{titlepage}
+\topic{1. Внутренние углы треугольника}
+В названии угла из трёх букв средняя буква обозначает его вершину. Например, $\angle ABC$ — угол при вершине $B$.
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}\tkzDefPoint(2,2.4){B}\tkzDefPoint(5,0){C}
+\tkzDrawPolygon[thick](A,B,C)
+\tkzLabelPoints[below](A,C)\tkzLabelPoints[above](B)
+\tkzMarkAngle[size=.65,color=accent](C,A,B)
+\tkzMarkAngle[size=.55,color=accent](A,B,C)
+\tkzMarkAngle[size=.65,color=accent](B,C,A)
+\end{tikzpicture}
+\end{center}
+\textbf{Теорема.} Сумма внутренних углов любого треугольника равна $180^\circ$:
+\[\angle BAC+\angle ABC+\angle ACB=180^\circ.\]
+\textbf{Пример.} Два угла равны $43^\circ$ и $71^\circ$. Обозначим градусную меру третьего угла через $x$.
+\[43+71+x=180,\qquad x=180-114=66.\]
+Ответ: $66^\circ$.
+\topic{2. Вид треугольника по углам}
+\begin{tabularx}{\linewidth}{lX}\toprule
+Вид & Признак \\ \midrule
+Остроугольный & Все три угла меньше $90^\circ$.\\
+Прямоугольный & Один угол равен $90^\circ$.\\
+Тупоугольный & Один угол больше $90^\circ$.\\ \bottomrule
+\end{tabularx}
+У треугольника не может быть двух прямых или тупых углов: тогда сумма углов была бы не меньше $180^\circ$ уже без третьего угла.
+\clearpage
+\topic{3. Внешний угол треугольника}
+Продлим сторону $AC$ за вершину $C$ до точки $D$. Угол $BCD$ — внешний угол при вершине $C$, смежный с внутренним углом $ACB$.
+\begin{center}
+\begin{tikzpicture}
+\tkzDefPoint(0,0){A}\tkzDefPoint(2,2.5){B}\tkzDefPoint(5,0){C}\tkzDefPoint(7,0){D}
+\tkzDrawPolygon[thick](A,B,C)\tkzDrawSegment[thick](C,D)
+\tkzLabelPoints[below](A,C,D)\tkzLabelPoints[above](B)
+\tkzMarkAngle[size=.65,color=accent](B,C,A)\tkzLabelAngle[pos=1.05](B,C,A){$\gamma$}
+\tkzMarkAngle[size=.85,color=darkaccent](D,C,B)\tkzLabelAngle[pos=1.2](D,C,B){$\delta$}
+\end{tikzpicture}
+\end{center}
+\textbf{Смежные углы:} $\gamma+\delta=180^\circ$.
+
+\textbf{Пример.} Если внутренний угол равен $117^\circ$, внешний равен $180^\circ-117^\circ=63^\circ$. Если внешний равен $142^\circ$, внутренний равен $38^\circ$.
+\topic{4. Теорема о внешнем угле}
+Внешний угол равен сумме двух внутренних углов, не смежных с ним:
+\[\angle BCD=\angle BAC+\angle ABC.\]
+Действительно, обе части равны $180^\circ-\angle ACB$.
+
+\textbf{Пример.} $\angle BAC=55^\circ$, $\angle ABC=60^\circ$.
+\[\angle BCD=55^\circ+60^\circ=115^\circ.\]
+Для проверки найдём внутренний угол: $180^\circ-115^\circ=65^\circ$.
+\clearpage
+\topic{5. Равнобедренный треугольник}
+Если $AB=BC$, основание треугольника — сторона $AC$, а углы при основании равны: $\angle BAC=\angle ACB$.
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\tkzDefPoint(0,0){A}\tkzDefPoint(2,3){B}\tkzDefPoint(4,0){C}
+\tkzDrawPolygon[thick](A,B,C)\tkzMarkSegments[mark=|](A,B B,C)
+\tkzMarkAngle[size=.6,color=accent](C,A,B)\tkzMarkAngle[size=.6,color=accent](B,C,A)
+\tkzLabelPoints[below](A,C)\tkzLabelPoints[above](B)
+\end{tikzpicture}
+\end{center}
+\textbf{Пример.} Угол при основании равен $68^\circ$. Тогда угол при вершине равен $180^\circ-2\cdot68^\circ=44^\circ$, а внешний при этой вершине — $136^\circ$.
+\topic{6. Углы, заданные отношением}
+Если углы относятся как $2:3:4$, их градусные меры можно обозначить $2x$, $3x$, $4x$, где $x>0$.
+\[2x+3x+4x=180,\qquad 9x=180,\qquad x=20.\]
+Следовательно, углы равны $40^\circ$, $60^\circ$, $80^\circ$.
+
+\textbf{Проверяйте себя:} найденное $x$ — величина одной части. Нужно вычислить каждый угол и проверить, что их сумма равна $180^\circ$.
+\clearpage
+\topic{Алгоритм: углы, заданные отношением}
+\vspace{12mm}
+\begin{center}
+\begin{tikzpicture}[node distance=12mm, every node/.style={align=center}, action/.style={draw=accent,rounded corners=3pt,text width=10cm,minimum height=13mm}, terminal/.style={ellipse,draw=darkaccent,minimum height=12mm,minimum width=6cm}, arr/.style={-{Stealth[length=3mm]},thick,accent}]
+\node[terminal] (s) {Дано отношение $a:b:c$};
+\node[action,below=of s] (a) {Обозначить градусные меры углов\\ $ax$, $bx$, $cx$, где $x>0$};
+\node[action,below=of a] (b) {Составить уравнение\\ $(a+b+c)x=180$};
+\node[action,below=of b] (c) {Найти величину одной части\\ $x=\dfrac{180}{a+b+c}$};
+\node[action,below=of c] (d) {Вычислить все три угла};
+\node[action,below=of d] (e) {Проверить положительность углов,\\ их сумму и заданное отношение};
+\node[terminal,below=of e] (f) {Записать ответ};
+\foreach \u/\v in {s/a,a/b,b/c,c/d,d/e,e/f} \draw[arr] (\u)--(\v);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{Тренировочный блок}
+Выполняйте чертежи к задачам, отмечайте известные углы и записывайте используемое равенство.
+\begin{enumerate}[label=\arabic*.,itemsep=5pt]
+\item В треугольнике два угла равны $36^\circ$ и $79^\circ$. Найдите третий угол.
+\item Внутренний угол треугольника равен $124^\circ$. Найдите смежный с ним внешний угол.
+\item Внешний угол треугольника равен $137^\circ$. Найдите внутренний угол при той же вершине.
+\item В треугольнике $KLM$ сторону $LM$ продолжили за точку $M$ до точки $N$. Назовите внешний угол при вершине $M$ и смежный с ним внутренний угол.
+\item В треугольнике $ABC$ углы при вершинах $A$ и $B$ равны $48^\circ$ и $67^\circ$. Найдите внешний угол при вершине $C$.
+\item Внешний угол при вершине $C$ треугольника $ABC$ равен $128^\circ$, а $\angle BAC=54^\circ$. Найдите угол $ABC$.
+\item В треугольнике $PQR$ углы при вершинах $P$ и $Q$ равны $24^\circ$ и $39^\circ$. Найдите внутренний и внешний углы при вершине $R$. Определите вид треугольника по углам.
+\item Угол при основании равнобедренного треугольника равен $73^\circ$. Найдите угол при вершине, противоположной основанию, и внешний угол при этой вершине.
+\item Углы треугольника относятся как $3:4:8$. Найдите все углы и определите вид треугольника по углам.
+\item В равнобедренном треугольнике $ABC$ с основанием $AC$ внешний угол при вершине $B$ равен $148^\circ$. Найдите все внутренние углы треугольника.
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{rX}\toprule
+№ & Ответ \\ \midrule
+1 & $65^\circ$ \\
+2 & $56^\circ$ \\
+3 & $43^\circ$ \\
+4 & Внешний: $\angle KMN$; внутренний: $\angle KML$. \\
+5 & $115^\circ$ \\
+6 & $74^\circ$ \\
+7 & $117^\circ$, $63^\circ$; тупоугольный. \\
+8 & $34^\circ$, $146^\circ$ \\
+9 & $36^\circ$, $48^\circ$, $96^\circ$; тупоугольный. \\
+10 & $\angle A=74^\circ$, $\angle B=32^\circ$, $\angle C=74^\circ$. \\
+\bottomrule
+\end{tabularx}
+\end{document}
+% HAOS-BEGIN
+% {
+%   "format": "haos-material-1",
+%   "type": "checklist",
+%   "assignmentId": "kirill_zinoviev/2026-12-16",
+%   "input": {
+%     "teacherKey": null,
+%     "timezone": null,
+%     "hasFigures": false,
+%     "plan": {
+%       "version": 1,
+%       "studentKey": null,
+%       "checklistId": null,
+%       "subject": "math",
+%       "mode": "A",
+%       "days": [
+%         {
+%           "exercises": 10,
+%           "formulas": 0,
+%           "parts": []
+%         }
+%       ]
+%     },
+%     "blocks": [
+%       {
+%         "tasks": [
+%           {
+%             "stream": "exercise",
+%             "number": 1,
+%             "part": 0,
+%             "statement": "В треугольнике два угла равны $36^\\circ$ и $79^\\circ$. Найдите третий угол.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 2,
+%             "part": 0,
+%             "statement": "Внутренний угол треугольника равен $124^\\circ$. Найдите смежный с ним внешний угол.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 3,
+%             "part": 0,
+%             "statement": "Внешний угол треугольника равен $137^\\circ$. Найдите внутренний угол при той же вершине.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 4,
+%             "part": 0,
+%             "statement": "В треугольнике $KLM$ сторону $LM$ продолжили за точку $M$ до точки $N$. Назовите внешний угол при вершине $M$ и смежный с ним внутренний угол.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 5,
+%             "part": 0,
+%             "statement": "В треугольнике $ABC$ углы при вершинах $A$ и $B$ равны $48^\\circ$ и $67^\\circ$. Найдите внешний угол при вершине $C$.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 6,
+%             "part": 0,
+%             "statement": "Внешний угол при вершине $C$ треугольника $ABC$ равен $128^\\circ$, а $\\angle BAC=54^\\circ$. Найдите угол $ABC$.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 7,
+%             "part": 0,
+%             "statement": "В треугольнике $PQR$ углы при вершинах $P$ и $Q$ равны $24^\\circ$ и $39^\\circ$. Найдите внутренний и внешний углы при вершине $R$. Определите вид треугольника по углам.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 8,
+%             "part": 0,
+%             "statement": "Угол при основании равнобедренного треугольника равен $73^\\circ$. Найдите угол при вершине, противоположной основанию, и внешний угол при этой вершине.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 9,
+%             "part": 0,
+%             "statement": "Углы треугольника относятся как $3:4:8$. Найдите все углы и определите вид треугольника по углам.",
+%             "obligation": "required"
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 10,
+%             "part": 0,
+%             "statement": "В равнобедренном треугольнике $ABC$ с основанием $AC$ внешний угол при вершине $B$ равен $148^\\circ$. Найдите все внутренние углы треугольника.",
+%             "obligation": "required"
+%           }
+%         ]
+%       }
+%     ]
+%   }
+% }
+% HAOS-END

@@ -28,7 +28,8 @@ test('canonical lesson registry is the only archive source',()=>{
   assert.ok(LESSONS.length>=11);
   assert.ok(LESSONS.some(lesson=>lesson.date==='2026-10-15'));
   const js=read('archive.js');
-  assert.match(js,/import \{LESSONS\} from '\.\/lesson-registry\.js'/);
+  // A versioned URL still imports the same canonical registry; reject other paths.
+  assert.match(js,/import \{LESSONS\} from '\.\/lesson-registry\.js(?:\?v=\d{8}(?:-\d+)?)?'/);
   assert.match(js,/groupLessonsByMonth\(LESSONS\)/);
   assert.match(js,/equalizeTiles\(\)/);
   assert.doesNotMatch(js,/LESSON_0710|composeLessons|xenia_klykova/);

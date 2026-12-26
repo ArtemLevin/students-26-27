@@ -1,0 +1,298 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{microtype,setspace,parskip}
+\usepackage{xcolor,booktabs,tabularx,enumitem,fancyhdr,titlesec}
+\usepackage{tikz,tkz-euclide}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\onehalfspacing
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=*}
+\titleformat{\section}{\large\bfseries\color{darkaccent}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Окружность и касательные}
+\fancyhead[R]{\small София Кальней}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\idea}[1]{\par\textcolor{darkaccent}{\textbf{Ключевая идея.}} #1\par}
+\newcommand{\answer}[1]{\par\textbf{Ответ:} #1\par}
+\newcommand{\figcap}[1]{\par\smallskip{\small\color{darkaccent}#1}\par}
+\tkzSetUpLine[color=textgray,line width=0.8pt]
+\tkzSetUpPoint[color=textgray,fill=textgray,size=3]
+\tkzSetUpLabel[color=textgray,font=\small]
+\begin{document}
+\begin{titlepage}
+\centering\normalfont\rmfamily
+\vspace*{20mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{15mm}
+{\huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Окружность и касательные\\[2mm] Дополнительные построения\par}
+\vspace{16mm}
+{\large Подготовка к ОГЭ по математике\par}
+\vfill
+{\large София Кальней\par}
+\vspace{9mm}
+{\large 27 ноября 2026 г.\par}
+\vspace{16mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Софии Кальней\par}
+\vspace{17mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\end{tikzpicture}
+\vspace{5mm}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Основные понятия и свойства}
+Окружность с центром $O$ состоит из всех точек плоскости, удалённых от $O$ на одно и то же расстояние $R$.
+\begin{itemize}
+\item \textbf{Радиус} соединяет центр с точкой окружности: $OA=R$.
+\item \textbf{Хорда} соединяет две точки окружности. Диаметр --- хорда, проходящая через центр; его длина равна $2R$.
+\item \textbf{Касательная} имеет с окружностью ровно одну общую точку (точку касания).
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=1.10]
+\tkzDefPoint(0,0){O}\tkzDefPoint(-2,0){A}\tkzDefPoint(2,0){B}\tkzDefPoint(0,2){Q}\tkzDefPoint(2,3){C}\tkzDefPoint(2,-2.5){D}
+\tkzDrawCircle[accent,line width=1pt](O,A)
+\tkzDrawSegments(A,B A,Q Q,B C,D)
+\tkzMarkRightAngle[size=.23](A,Q,B)
+\tkzMarkRightAngle[size=.25](O,B,C)
+\tkzDrawPoints(O,A,B,Q)
+\tkzLabelPoints[below](O)\tkzLabelPoints[left](A)\tkzLabelPoints[below right](B)\tkzLabelPoints[above](Q)
+\end{tikzpicture}
+\figcap{Диаметр $AB$, хорды $AQ$ и $BQ$, касательная в точке $B$.}
+\end{center}
+\textbf{Три факта, которые следует замечать сразу:}
+\begin{enumerate}
+\item Все радиусы одной окружности равны. Поэтому $OA=OB$ и треугольник $AOB$ равнобедренный, если $AB$ не диаметр и $A\ne B$.
+\item Радиус, проведённый в точку касания, перпендикулярен касательной: $OB\perp BC$.
+\item Если $AB$ --- диаметр, а $Q$ --- другая точка окружности, то $\angle AQB=90^\circ$ (вписанный угол, опирающийся на диаметр).
+\end{enumerate}
+\idea{При появлении прямого угла ищите прямоугольный треугольник, а при равных сторонах --- равнобедренный. В них легче всего вычислять углы и длины.}
+\clearpage
+\section{Диаметр и медиана к гипотенузе}
+В прямоугольном треугольнике медиана, проведённая из вершины прямого угла к гипотенузе, равна половине гипотенузы. Если $ABC$ прямоугольный при $B$, а $Q$ --- середина $AC$, то
+\[ BQ=AQ=CQ=\frac{AC}{2}. \]
+\textbf{Пример 1 (задача 8.1).} В окружности проведён диаметр $AB$. Прямая через $A$ пересекает касательную в точке $B$ в точке $C$. Окружность пересекает отрезок $AC$ в его середине $Q$. Найдите $\angle BAC$.
+\begin{center}
+\begin{tikzpicture}[scale=1.08]
+\tkzDefPoint(-2,0){A}\tkzDefPoint(2,0){B}\tkzDefPoint(0,0){O}\tkzDefPoint(0,2){Q}\tkzDefPoint(2,4){C}\tkzDefPoint(2,-.8){D}
+\tkzDrawCircle[accent,line width=1pt](O,A)
+\tkzDrawSegments(A,B A,C C,D)
+\tkzDrawSegment[accent,line width=1.1pt](B,Q)
+\tkzMarkRightAngle[size=.24](A,B,C)
+\tkzMarkRightAngle[size=.23](A,Q,B)
+\tkzMarkSegments[mark=|](A,Q Q,C B,Q)
+\tkzMarkAngle[size=.55](B,A,Q)\tkzLabelAngle[pos=.85](B,A,Q){$\alpha$}
+\tkzMarkAngle[size=.55](Q,B,A)\tkzLabelAngle[pos=.85](Q,B,A){$\alpha$}
+\tkzDrawPoints(A,B,O,Q,C)
+\tkzLabelPoints[left](A)\tkzLabelPoints[below](O)\tkzLabelPoints[below right](B)\tkzLabelPoints[above left](Q)\tkzLabelPoints[right](C)
+\end{tikzpicture}
+\figcap{Дополнительное построение: медиана $BQ$.}
+\end{center}
+\begin{enumerate}[label=\arabic*.]
+\item $AB\perp BC$, поскольку $BC$ --- касательная, а $OB$ лежит на диаметре $AB$. Следовательно, $\triangle ABC$ прямоугольный.
+\item По условию $AQ=QC$, поэтому $BQ$ --- медиана к гипотенузе. Отсюда $BQ=AQ$.
+\item Угол $AQB$ прямой, поскольку опирается на диаметр $AB$. Значит, $\triangle ABQ$ одновременно прямоугольный и равнобедренный.
+\item Его острые углы равны: $2\alpha=90^\circ$, откуда $\alpha=45^\circ$. Лучи $AQ$ и $AC$ совпадают.
+\end{enumerate}
+\answer{$45^\circ$.}
+\clearpage
+\section{Две касательные из одной точки}
+Пусть из внешней точки $C$ проведены касательные $CA$ и $CB$ к окружности с центром $O$. Соедините $O$ с точками касания, проведите $CO$ и хорду $AB$.
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+\tkzDefPoint(0,0){O}\tkzDefPoint(-4,0){C}\tkzDefPoint(-1,1.7320508){A}\tkzDefPoint(-1,-1.7320508){B}\tkzDefPoint(-1,0){H}
+\tkzDrawCircle[accent,line width=1pt](O,A)
+\tkzDrawSegments(C,A C,B O,A O,B)
+\tkzDrawSegments[accent](C,O A,B)
+\tkzMarkRightAngle[size=.19](C,A,O)\tkzMarkRightAngle[size=.19](O,B,C)\tkzMarkRightAngle[size=.18](A,H,O)
+\tkzMarkSegments[mark=|](O,A O,B)\tkzMarkSegments[mark=||](C,A C,B)
+\tkzDrawPoints(O,C,A,B,H)\tkzLabelPoints[right](O)\tkzLabelPoints[left](C)\tkzLabelPoints[above](A)\tkzLabelPoints[below](B)\tkzLabelPoints[below left](H)
+\end{tikzpicture}
+\figcap{Радиусы, хорда точек касания и ось симметрии фигуры.}
+\end{center}
+\textbf{Доказательство.} Треугольники $CAO$ и $CBO$ прямоугольные. Их гипотенуза $CO$ общая, а катеты $OA=OB$ равны как радиусы. Следовательно,
+\[\triangle CAO=\triangle CBO\quad\text{(по гипотенузе и катету)}.\]
+Из равенства треугольников получаем:
+\begin{itemize}
+\item $CA=CB$ --- отрезки касательных из одной точки равны;
+\item $\angle ACO=\angle OCB$ --- $CO$ делит угол $ACB$ пополам;
+\item $\angle AOC=\angle COB$ --- $OC$ делит угол $AOB$ пополам.
+\end{itemize}
+Если $H=AB\cap CO$, то в равнобедренном треугольнике $AOB$ биссектриса $OH$ одновременно является высотой и медианой:
+\[ CO\perp AB,\qquad AH=HB. \]
+\idea{Центр окружности, касающейся обеих сторон угла внутри него, лежит на биссектрисе этого угла.}
+\clearpage
+\section{Углы между касательными}
+\textbf{Пример 2 (задача 8.2).} Две прямые касаются окружности с центром $O$ в точках $A$ и $B$ и пересекаются в точке $C$. Найдите угол между прямыми, если $\angle ABO=40^\circ$.
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+\tkzDefPoint(0,0){O}\tkzDefPoint(-1.28557522,1.53208889){A}\tkzDefPoint(-1.28557522,-1.53208889){B}\tkzDefPoint(-3.11144765,0){C}
+\tkzDrawCircle[accent,line width=1pt](O,A)\tkzDrawSegments(C,A C,B A,O B,O)\tkzDrawSegment[accent](A,B)
+\tkzMarkRightAngle[size=.19](C,A,O)\tkzMarkRightAngle[size=.19](O,B,C)
+\tkzMarkAngle[size=.42](O,B,A)\tkzLabelAngle[pos=.82](O,B,A){$40^\circ$}
+\tkzDrawPoints(O,A,B,C)\tkzLabelPoints[right](O)\tkzLabelPoints[left](C)\tkzLabelPoints[above](A)\tkzLabelPoints[below](B)
+\end{tikzpicture}
+\end{center}
+Так как $OA=OB$, в треугольнике $AOB$ углы при основании равны:
+\[\angle BAO=\angle ABO=40^\circ.\]
+Сумма углов треугольника равна $180^\circ$, поэтому
+\[\angle AOB=180^\circ-40^\circ-40^\circ=100^\circ.\]
+В четырёхугольнике $ACBO$ два угла прямые. Сумма внутренних углов выпуклого четырёхугольника равна $360^\circ$:
+\[\angle ACB=360^\circ-90^\circ-90^\circ-100^\circ=80^\circ.\]
+\answer{$80^\circ$.}
+\textbf{Общие зависимости:}
+\[\angle ACB=180^\circ-\angle AOB=2\angle ABO.\]
+Вторая формула также следует из равенства $CA=CB$: $\angle CBA=90^\circ-\angle ABO$, а углы при основании $AB$ одинаковы.
+
+Если требуется именно угол между \textbf{прямыми}, берите меньший из двух смежных углов: $\min(\angle ACB,180^\circ-\angle ACB)$. В данном примере $80^\circ<100^\circ$.
+\clearpage
+\section{Концентрические окружности и хорда}
+Концентрические окружности имеют общий центр. Если $R$ --- больший радиус, $r$ --- меньший, то ширина кольца равна $R-r$.
+
+\textbf{Пример 3 (задача 8.3).} В большей из двух концентрических окружностей проведена хорда длиной 32, касающаяся меньшей окружности. Ширина кольца равна 8. Найдите оба радиуса.
+\begin{center}
+\begin{tikzpicture}[scale=1.13]
+\tkzDefPoint(0,0){O}\tkzDefPoint(2.5,0){P}\tkzDefPoint(1.5,0){Q}\tkzDefPoint(-2,1.5){A}\tkzDefPoint(2,1.5){B}\tkzDefPoint(0,1.5){T}
+\tkzDrawCircle[accent,line width=1pt](O,P)\tkzDrawCircle[textgray](O,Q)
+\tkzDrawSegments(A,B O,B O,P)\tkzDrawSegment[accent,line width=1.1pt](O,T)
+\tkzMarkRightAngle[size=.2](O,T,B)\tkzMarkSegments[mark=|](A,T T,B)
+\tkzDrawPoints(O,A,B,T,P,Q)\tkzLabelPoints[below left](O)\tkzLabelPoints[above left](A)\tkzLabelPoints[above right](B)\tkzLabelPoints[above](T)\tkzLabelPoints[right](P)\tkzLabelPoints[below](Q)
+\end{tikzpicture}
+\figcap{Радиус $OT$ перпендикулярен хорде $AB$ и делит её пополам.}
+\end{center}
+Пусть $T$ --- точка касания. Так как $OT\perp AB$, перпендикуляр из центра большей окружности делит её хорду пополам: $AT=TB=16$.
+
+В прямоугольном треугольнике $OTB$ гипотенуза $OB=R$, катет $OT=r$. По теореме Пифагора
+\[R^2=r^2+16^2,\qquad R-r=8.\]
+Разложим разность квадратов на множители:
+\[(R-r)(R+r)=256\quad\Longrightarrow\quad R+r=32.\]
+Сложив уравнения $R-r=8$ и $R+r=32$, получаем $2R=40$, то есть $R=20$, $r=12$.
+\answer{Больший радиус --- 20; меньший --- 12.}
+\clearpage
+\section{Хорда точек касания и отношение отрезков}
+\textbf{Пример 4 (задача 8.4).} Из точки $M$ вне окружности проведены касательные $MA$ и $MB$. Окружность делит $OM$ пополам. В каком отношении хорда $AB$ делит отрезок $OM$?
+\begin{center}
+\begin{tikzpicture}[scale=1.30]
+\tkzDefPoint(0,0){O}\tkzDefPoint(-4,0){M}\tkzDefPoint(-2,0){J}\tkzDefPoint(-1,0){H}\tkzDefPoint(-1,1.7320508){A}\tkzDefPoint(-1,-1.7320508){B}
+\tkzDrawCircle[accent,line width=1pt](O,A)\tkzDrawSegments(M,A M,B O,A O,B M,O)\tkzDrawSegments[accent,line width=1pt](A,B A,J)
+\tkzMarkRightAngle[size=.18](M,A,O)\tkzMarkRightAngle[size=.18](A,H,O)\tkzMarkSegments[mark=|](A,J J,O O,A M,J)
+\tkzDrawPoints(M,J,H,O,A,B)\tkzLabelPoints[left](M)\tkzLabelPoints[right](O)\tkzLabelPoints[below left](J)\tkzLabelPoints[below right](H)\tkzLabelPoints[above](A)\tkzLabelPoints[below](B)
+\end{tikzpicture}
+\end{center}
+Пусть $J$ --- середина $MO$, $H$ --- пересечение $AB$ и $MO$. По условию $JO=R$ и $MJ=JO$.
+\begin{enumerate}[label=\arabic*.]
+\item $\triangle MAO$ прямоугольный при $A$, поэтому медиана $AJ$ равна половине гипотенузы: $AJ=MJ=JO=R$.
+\item Так как $OA=R$, получаем $AJ=JO=OA$. Треугольник $AJO$ равносторонний.
+\item Из свойств двух касательных $AB\perp MO$. Следовательно, $AH$ --- высота равностороннего треугольника $AJO$, а значит, также его медиана. Поэтому $JH=HO$.
+\item Пусть $HO=x$. Тогда $JH=x$, $JO=2x$, $MJ=2x$. Получаем $MH=MJ+JH=3x$.
+\end{enumerate}
+\[\frac{MH}{HO}=\frac{3x}{x}=3.\]
+\answer{$MH:HO=3:1$.}
+\clearpage
+\section{Подобие как универсальный способ}
+Для двух касательных можно получить зависимость, которая работает при любом положении внешней точки $M$. Пусть $MO=d$, радиус $OA=R$, а $H=AB\cap MO$.
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+\tkzDefPoint(0,0){O}\tkzDefPoint(-4,0){M}\tkzDefPoint(-1,0){H}\tkzDefPoint(-1,1.7320508){A}\tkzDefPoint(-1,-1.7320508){B}
+\tkzDrawCircle[accent](O,A)\tkzDrawSegments(M,A M,B A,O B,O M,O)\tkzDrawSegment[accent,line width=1.2pt](A,B)
+\tkzMarkRightAngle[size=.18](M,A,O)\tkzMarkRightAngle[size=.18](A,H,O)
+\tkzDrawPoints(M,H,O,A,B)\tkzLabelPoints[left](M)\tkzLabelPoints[right](O)\tkzLabelPoints[below right](H)\tkzLabelPoints[above](A)\tkzLabelPoints[below](B)
+\end{tikzpicture}
+\end{center}
+Треугольники $OHA$ и $OAM$ подобны по двум углам: угол при $O$ общий, а углы $OHA$ и $OAM$ прямые. Записывайте соответствующие стороны в одном порядке:
+\[\frac{OH}{OA}=\frac{OA}{OM}.\]
+Отсюда следует
+\[\boxed{OH=\frac{R^2}{d}},\qquad MH=d-OH.\]
+\textbf{Дополнительный пример.} Из точки $M$ на расстоянии 16 от центра окружности радиуса 8 проведены две касательные. Найдите $OH$ и $MH$.
+\[OH=\frac{8^2}{16}=4,\qquad MH=16-4=12.\]
+\answer{$OH=4$, $MH=12$.}
+\section{Самопроверка чертежа и решения}
+\begin{itemize}[label=$\square$]
+\item Проведены радиусы в точки касания, отмечены прямые углы.
+\item Равные отрезки и углы обоснованы свойствами фигур.
+\item Для хорды проведён перпендикуляр из центра, если он полезен.
+\item В подобии соблюдён порядок соответствующих вершин.
+\item В отношении отрезков соблюдён порядок, указанный в вопросе.
+\end{itemize}
+\clearpage
+\section*{Алгоритм: поиск дополнительных построений}
+\vfill
+\begin{center}
+\begin{tikzpicture}[node distance=8mm,>=Stealth, every node/.style={font=\small},
+ start/.style={ellipse,draw=accent,align=center,minimum height=10mm,text width=6cm},
+ actionnode/.style={draw=darkaccent,rounded corners=2pt,align=center,text width=11.4cm,minimum height=13mm,inner sep=5pt},
+ arr/.style={->,line width=.8pt,draw=accent}]
+\node[start] (s) {Прочитайте условие};
+\node[actionnode,below=of s] (a) {Постройте окружность и отметьте центр, точки касания, хорды и данные длины или углы.};
+\node[actionnode,below=of a] (b) {Проведите радиусы в точки касания. Если касательных две, соедините внешнюю точку с центром и точки касания между собой.};
+\node[actionnode,below=of b] (c) {Отметьте прямые углы, равные радиусы и отрезки касательных. При наличии середины гипотенузы проведите медиану.};
+\node[actionnode,below=of c] (d) {Найдите прямоугольные, равнобедренные, равносторонние или подобные треугольники. Выберите те, которые связывают известные и искомые величины.};
+\node[actionnode,below=of d] (e) {Примените нужное свойство: сумму углов, теорему Пифагора, равенство или подобие треугольников.};
+\node[actionnode,below=of e] (f) {Обоснуйте вычисления и проверьте, что полученный ответ соответствует вопросу и геометрической конфигурации.};
+\node[start,below=of f] (g) {Запишите ответ};
+\foreach \u/\v in {s/a,a/b,b/c,c/d,d/e,e/f,f/g}{\draw[arr] (\u)--(\v);}
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\section*{Тренировочный блок}
+Выполняйте задачи с самостоятельным чертежом. На нём отмечайте прямые углы и равные элементы только после их обоснования. Решения оформляйте последовательно.
+\textbf{Базовый уровень}
+\begin{enumerate}[itemsep=8pt]
+\item Из точки $C$, расположенной вне окружности с центром $O$, проведена касательная $CA$. Известно, что $\angle ACO=35^\circ$. Найдите угол $AOC$.
+\item Отрезок $AB$ является диаметром окружности. Точка $P$ лежит на окружности и отличается от $A$ и $B$. Найдите угол $ABP$, если $\angle BAP=32^\circ$.
+\item Из внешней точки $C$ проведены две касательные $CA$ и $CB$ к окружности. Длина $CA$ равна 13 см, а периметр треугольника $ACB$ равен 36 см. Найдите длину хорды $AB$.
+\end{enumerate}
+\textbf{Средний уровень}
+\begin{enumerate}[start=4,itemsep=8pt]
+\item Две касательные из точки $C$ касаются окружности с центром $O$ в точках $A$ и $B$. Центральный угол $AOB$ равен $126^\circ$. Найдите угол $ACB$.
+\item Прямые $CA$ и $CB$ касаются окружности с центром $O$ в точках $A$ и $B$. Известно, что $\angle ABO=28^\circ$. Найдите угол между этими прямыми.
+\item В окружности проведён диаметр $AB$. Касательная в точке $B$ пересекает прямую $AC$ в точке $C$. Окружность пересекает отрезок $AC$ в его середине $Q$. Длина $AC$ равна 20 см. Найдите длину отрезка $BQ$.
+\end{enumerate}
+\clearpage
+\section*{Тренировочный блок (продолжение)}
+\textbf{Уровень выше среднего}
+\begin{enumerate}[start=7,itemsep=13pt]
+\item Две окружности имеют общий центр. Хорда большей окружности длиной 24 см касается меньшей окружности. Ширина кольца между ними составляет 6 см. Найдите радиусы обеих окружностей.
+\item Радиус большей из двух концентрических окружностей равен 13 см, а ширина кольца между ними составляет 8 см. В большей окружности проведена хорда, касающаяся меньшей окружности. Найдите длину этой хорды.
+\item Из точки $M$ вне окружности с центром $O$ проведены касательные $MA$ и $MB$. Отрезок $MO$ длиной 24 см делится окружностью пополам. Прямая $AB$ пересекает отрезок $MO$ в точке $H$. Найдите длины $MH$ и $HO$, обосновав их отношение.
+\end{enumerate}
+\textbf{Сложный уровень}
+\begin{enumerate}[start=10,itemsep=13pt]
+\item Из точки $M$, находящейся на расстоянии 25 см от центра $O$ окружности радиуса 15 см, проведены касательные $MA$ и $MB$. Хорда $AB$ пересекает отрезок $MO$ в точке $H$. Используя подобие треугольников, найдите отношение $MH:HO$.
+\end{enumerate}
+\clearpage
+\section*{Ответы}
+\begin{center}
+{\small Таблица ответов к тренировочному блоку}\par\smallskip
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{.9\linewidth}{@{}lX@{}}
+\toprule № & Ответ \\ \midrule
+1 & $55^\circ$ \\ 2 & $58^\circ$ \\ 3 & 10 см \\ 4 & $54^\circ$ \\ 5 & $56^\circ$ \\ 6 & 10 см \\ 7 & $R=15$ см, $r=9$ см \\ 8 & 24 см \\ 9 & $MH=18$ см, $HO=6$ см \\ 10 & $16:9$ \\ \bottomrule
+\end{tabularx}
+\end{center}
+\section*{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}X@{}}
+\toprule Сигнал в задаче & Полезное действие \\ \midrule
+Касательная & Проведите радиус в точку касания. \\
+Диаметр и вписанный угол & Отметьте прямой угол, опирающийся на диаметр. \\
+Середина гипотенузы & Проведите медиану; она равна половине гипотенузы. \\
+Две касательные & Соедините центр с внешней точкой и точки касания между собой. \\
+Хорда и общий центр & Опустите перпендикуляр из центра; он делит хорду пополам. \\
+Пропорция отрезков & Проверьте подобие и порядок соответствующих сторон. \\
+\bottomrule
+\end{tabularx}
+\end{document}

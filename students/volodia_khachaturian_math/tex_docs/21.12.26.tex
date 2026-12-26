@@ -1,0 +1,463 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{helvet}
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage{fontspec}
+  \setmainfont{DejaVu Sans}
+  \setsansfont{DejaVu Sans}
+  \usepackage{babel}
+  \babelprovide[import,main]{russian}
+\fi
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{booktabs,tabularx}
+\usepackage{enumitem}
+\usepackage{parskip,fancyhdr,setspace}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\geometry{a4paper,top=23mm,bottom=22mm,left=22mm,right=22mm,headheight=16pt}
+\onehalfspacing
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{darkaccent}Метод интервалов}
+\fancyhead[R]{\small\color{darkaccent}Володя Хачатурян}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\newcommand{\sect}[1]{\section{\color{darkaccent}#1}}
+\newcommand{\ans}[1]{\par\textcolor{darkaccent}{\textbf{Ответ:}} \(#1\).}
+\newcommand{\example}[1]{\par\medskip\textbf{\color{darkaccent}#1}\par}
+\newcommand{\openpt}[2]{\draw[accent,thick,fill=white] (#1,0) circle (2.5pt) node[below=4pt,black]{\(#2\)};}
+\newcommand{\closedpt}[2]{\fill[accent] (#1,0) circle (2.5pt) node[below=4pt,black]{\(#2\)};}
+\newcommand{\sgn}[2]{\node[above=4pt] at (#1,0) {\( #2 \)};}
+\newenvironment{axisline}{\begin{center}\begin{tikzpicture}[x=1.2cm,y=1cm]\draw[-{Stealth},thick] (-4.2,0)--(4.4,0) node[right]{\(x\)};}{\end{tikzpicture}\end{center}}
+\tikzset{startstop/.style={ellipse,draw=accent,thick,align=center,minimum width=30mm,minimum height=9mm},action/.style={rounded corners=3pt,draw=accent,thick,align=center,text width=99mm,minimum height=11mm,inner sep=4pt},decision/.style={diamond,aspect=3,draw=accent,thick,align=center,inner sep=1pt,text width=36mm},arrow/.style={-{Stealth[length=2.5mm]},thick,draw=darkaccent}}
+\begin{document}
+\color{textgray}
+\sloppy
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\color{accent}\bfseries МАТЕМАТИКА\par}
+\vspace{19mm}
+{\Huge\bfseries Чек-лист\par}
+\vspace{9mm}
+{\LARGE\color{darkaccent}\bfseries Метод интервалов.\\[2mm] Дробно-рациональные неравенства\par}
+\vspace{13mm}
+{\large Подготовка к ОГЭ по математике\par}
+\vspace{9mm}
+{\Large Володя Хачатурян\par}
+\vspace{5mm}
+{\large 21 декабря 2026 г.\par}
+\vfill
+{\large Лёвин Артём Александрович\par}
+{\large эксклюзивно для Володи Хачатуряна\par}
+\vspace{14mm}
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt] (0,0) .. controls (3,1.3) and (5,-0.8) .. (8,0.2) .. controls (9,0.6) and (10,0.4) .. (11,0.8);
+\draw[darkaccent,line width=.45pt] (0,-.2) .. controls (3,0.8) and (6,-1) .. (11,.4);
+\end{tikzpicture}
+\vspace{12mm}
+\end{titlepage}
+\setcounter{page}{1}
+\sect{Кратность корней и знаки}
+Метод интервалов позволяет определить, на каких промежутках выражение положительно, отрицательно или равно нулю. Сначала приведите неравенство к виду \(F(x)>0\), \(F(x)<0\), \(F(x)\ge0\) или \(F(x)\le0\).
+
+Если множитель имеет вид \((x-a)^m\), то число \(a\) является корнем кратности \(m\). При переходе через него (если других множителей с тем же корнем нет):
+\begin{itemize}
+\item при нечётной кратности знак произведения меняется;
+\item при чётной кратности знак сохраняется.
+\end{itemize}
+Если одинаковые множители повторяются, сложите их показатели. Для строгого неравенства корни исключаются; для нестрогого допустимые нули включаются.
+
+\example{Пример 1. Большие показатели степеней}
+\[
+(x-12)^{100}(x-12)^{1001}\ge0.
+\]
+Сложим показатели: \((x-12)^{1101}\ge0\). Кратность единственного корня \(12\) нечётная. Справа выражение положительно, слева отрицательно; число \(12\) включается.
+\begin{axisline}
+\draw[accent,line width=2pt] (0,0)--(4.15,0);
+\closedpt{0}{12}\sgn{-2}{-}\sgn{2}{+}
+\end{axisline}
+\ans{[12;+\infty)}
+\example{Самопроверка}
+В произведении \((x+4)^3(x+6)^2(x+5)\) корни \(-6,-5,-4\) имеют кратности \(2,1,3\). Знак при переходе через \(-6\) сохраняется, через \(-5\) и \(-4\) меняется.
+\clearpage
+\sect{Дробно-рациональные неравенства}
+Общий вид:
+\[
+\frac{P(x)}{Q(x)}\ge0,\qquad Q(x)\ne0.
+\]
+Аналогично рассматриваются знаки \(>,<,\le\). Область допустимых значений (ОДЗ) исключает все нули исходных знаменателей.
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Граничная точка}&\textbf{Как отмечать на оси}\\
+\midrule
+Нуль знаменателя & Всегда выколотая точка: делить на ноль нельзя.\\
+Допустимый нуль числителя & Выколотая при \(<,>\); закрашенная при \(\le,\ge\).\\
+\bottomrule
+\end{tabularx}
+
+\example{Пример 2. Дробь с линейными множителями}
+\[
+\frac{x+5}{x-3}\ge0.
+\]
+ОДЗ: \(x\ne3\). Приравняем числитель к нулю: \(x=-5\). Знаменатель равен нулю при \(x=3\). Подставим \(x=0\) в дробь: \(5/(-3)=-5/3<0\). Оба граничных числа имеют нечётную кратность, поэтому знаки чередуются.
+\begin{axisline}
+\draw[accent,line width=2pt] (-4.1,0)--(-1.5,0);
+\draw[accent,line width=2pt] (1.5,0)--(4.15,0);
+\closedpt{-1.5}{-5}\openpt{1.5}{3}
+\sgn{-2.8}{+}\sgn{0}{-}\sgn{2.8}{+}
+\end{axisline}
+\ans{(-\infty;-5]\cup(3;+\infty)}
+\example{Пример 3. Числитель и знаменатель}
+\[
+\frac{x-10}{x+12}\le0.
+\]
+Границы: \(-12\) исключаем, \(10\) включаем. При \(x=0\) дробь отрицательна; крайние интервалы положительны.
+\ans{(-12;10]}
+\clearpage
+\sect{Алгоритм метода интервалов}
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+\node[startstop] (start) {Начало};
+\node[action,below=of start] (a) {Записать ОДЗ исходного выражения.};
+\node[action,below=of a] (b) {Перенести всё в левую часть, привести к одной дроби или произведению.};
+\node[action,below=of b] (c) {Найти нули числителя и знаменателя; расположить граничные точки по порядку.};
+\node[action,below=of c] (d) {Исключить точки вне ОДЗ; отметить допустимые нули по знаку неравенства.};
+\node[action,below=of d] (e) {Определить знак выражения на каждом интервале подстановкой или по кратности.};
+\node[action,below=of e] (f) {Выбрать подходящие интервалы и допустимые нули; записать их объединение.};
+\node[decision,below=9mm of f] (g) {ОДЗ и скобки проверены?};
+\node[startstop,below=9mm of g] (h) {Ответ};
+\foreach \u/\v in {start/a,a/b,b/c,c/d,d/e,e/f,f/g}{\draw[arrow] (\u)--(\v);}
+\draw[arrow] (g)--node[right]{\small да}(h);
+\draw[arrow] (g.east)--++(2.5,0) node[above,near start]{\small нет} |- (d.east);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\sect{Несколько множителей}
+\example{Пример 4. Три граничных числа}
+\[
+\frac{(x+3)(x-2)}{x+1}\le0.
+\]
+ОДЗ: \(x\ne-1\). Нули числителя: \(-3\), \(2\). В крайнем правом интервале все множители положительны. Все три кратности нечётные, поэтому знаки чередуются.
+\begin{axisline}
+\draw[accent,line width=2pt] (-4.1,0)--(-2,0);
+\draw[accent,line width=2pt] (0,0)--(2,0);
+\closedpt{-2}{-3}\openpt{0}{-1}\closedpt{2}{2}
+\sgn{-3}{-}\sgn{-1}{+}\sgn{1}{-}\sgn{3}{+}
+\end{axisline}
+\ans{(-\infty;-3]\cup(-1;2]}
+\example{Пример 5. Числитель без переменной}
+\[
+\frac{5}{x+1}\ge0.
+\]
+Числитель всегда положителен, поэтому дробь положительна при \(x+1>0\). Равенство нулю невозможно. ОДЗ: \(x\ne-1\).
+\ans{(-1;+\infty)}
+\example{Пример 6. Знаменатель с квадратом}
+\[
+\frac{-12}{(x+1)^2-3}\ge0.
+\]
+Границы найдём из \((x+1)^2=3\):
+\[
+x=-1-\sqrt3,\qquad x=-1+\sqrt3.
+\]
+При \(x=0\) знаменатель равен \(-2\), дробь положительна. На крайних интервалах знаменатель положителен, дробь отрицательна. Нули знаменателя исключаются.
+\ans{(-1-\sqrt3;-1+\sqrt3)}
+\clearpage
+\sect{Квадратные уравнения внутри метода}
+Если знаменатель содержит \(ax^2+bx+c\), где \(a\ne0\), найдите его нули. Используйте дискриминант:
+\[
+D=b^2-4ac,\qquad x_{1,2}=\frac{-b\pm\sqrt D}{2a}\quad(D\ge0).
+\]
+При \(D>0\) два различных корня, при \(D=0\) один корень кратности два, при \(D<0\) действительных корней нет.
+
+\example{Пример 7. Положительные постоянные множители}
+\[
+\frac{\sqrt{1056}+\sqrt{3274}}{\sqrt{1111}\,(x^2-x-6)}\ge0.
+\]
+Числитель положителен, множитель \(\sqrt{1111}\) также положителен. Знак дроби совпадает со знаком \(x^2-x-6\). Приравняем знаменатель к нулю:
+\[
+x^2-x-6=0,\quad D=25,\quad
+x_{1,2}=\frac{1\pm5}{2}.
+\]
+Получаем \(-2\) и \(3\). При \(x=0\) квадратный трёхчлен равен \(-6\). Обе границы исключены.
+\begin{axisline}
+\draw[accent,line width=2pt] (-4.1,0)--(-1.5,0);
+\draw[accent,line width=2pt] (1.5,0)--(4.15,0);
+\openpt{-1.5}{-2}\openpt{1.5}{3}
+\sgn{-2.8}{+}\sgn{0}{-}\sgn{2.8}{+}
+\end{axisline}
+\ans{(-\infty;-2)\cup(3;+\infty)}
+\example{Что важно при вычислении границ}
+\begin{itemize}
+\item Из \(2x=-3\) следует \(x=-3/2\). Проверяйте деление обратной подстановкой.
+\item Из \(x^2=a\) при \(a>0\) получаются два числа: \(\pm\sqrt a\).
+\item Сохраняйте дробные и иррациональные границы точно, без округления.
+\end{itemize}
+\clearpage
+\sect{Если справа стоит дробь}
+Перенесите правую часть влево. Приведите дроби к общему знаменателю, сохраняя исходную ОДЗ. Особенно внимательно раскрывайте скобки после минуса. Умножать неравенство на выражение неизвестного знака без разбора случаев нельзя.
+
+\example{Пример 8. Приведение к общему знаменателю}
+\[
+\frac{x-1}{x+1}\ge\frac{x+1}{x-1}.
+\]
+ОДЗ: \(x\ne-1,\;x\ne1\).
+\begin{align*}
+\frac{x-1}{x+1}-\frac{x+1}{x-1}&\ge0,\\
+\frac{(x-1)^2-(x+1)^2}{(x+1)(x-1)}&\ge0,\\
+\frac{x^2-2x+1-(x^2+2x+1)}{x^2-1}&\ge0,\\
+\frac{-4x}{x^2-1}&\ge0.
+\end{align*}
+Границы: \(-1,0,1\). При \(x=10\) знак отрицательный. Все кратности нечётные.
+\begin{axisline}
+\draw[accent,line width=2pt] (-4.1,0)--(-2,0);
+\draw[accent,line width=2pt] (0,0)--(2,0);
+\openpt{-2}{-1}\closedpt{0}{0}\openpt{2}{1}
+\sgn{-3}{+}\sgn{-1}{-}\sgn{1}{+}\sgn{3}{-}
+\end{axisline}
+\ans{(-\infty;-1)\cup[0;1)}
+\example{Пример 9. Закрепление}
+\[
+\frac{x+2}{x-2}\le\frac{x-1}{x+2},\quad x\ne\pm2.
+\]
+\[
+\frac{(x+2)^2-(x-1)(x-2)}{(x-2)(x+2)}
+=\frac{7x+2}{x^2-4}\le0.
+\]
+Упорядочим границы: \(-2<-2/7<2\). Справа знак положительный, затем знаки чередуются.
+\ans{(-\infty;-2)\cup[-2/7;2)}
+\clearpage
+\section*{\color{darkaccent}Чек-лист самопроверки}
+Перед сдачей развёрнутого решения убедитесь, что Вы:
+\begin{itemize}
+\item записали исходную ОДЗ, включая все знаменатели;
+\item получили ноль в правой части и упростили левую;
+\item сохранили скобки вычитаемого при приведении дробей;
+\item нашли все корни, включая корни квадратных уравнений;
+\item расположили границы в правильном порядке и подписали ось \(x\);
+\item всегда исключили нули знаменателей;
+\item правильно отметили нули числителя с учётом строгости;
+\item выбрали пробное число внутри интервала, отличное от корня;
+\item учли кратность каждого корня, прежде чем менять знак;
+\item проверили, что отрицательное число при умножении записано в скобках;
+\item записали объединение подходящих промежутков и использовали круглые скобки у бесконечности.
+\end{itemize}
+
+\medskip
+\textbf{Определение знака дроби.} Знак дроби совпадает с произведением знаков её числителя и знаменателя:
+\[
+\frac{+}{+}=+ ,\qquad \frac{-}{-}=+ ,\qquad
+\frac{+}{-}=- ,\qquad \frac{-}{+}=-.
+\]
+При совпадении нуля числителя и знаменателя исходная точка остаётся вне ОДЗ даже после сокращения. Если множители имеют кратный корень, используйте суммарную кратность числителя и знаменателя для перехода знака либо проверьте каждый интервал отдельно.
+
+\clearpage
+\section*{\color{darkaccent}Тренировочный блок}
+\textbf{Путь А.} Решите неравенства, оформляя числовую прямую и ответ в виде промежутков.
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=7pt]
+\item Решите неравенство \((x-3)(x+4)<0\).
+\item Решите неравенство \((x+2)^2(x-5)\ge0\).
+\item Решите неравенство \((x-4)^{100}(x-4)^{101}\le0\).
+\item Решите неравенство \(\dfrac{x+6}{x-2}\ge0\).
+\item Решите неравенство \(\dfrac{2x-3}{3x+4}<0\).
+\item Решите неравенство \(\dfrac{(x+4)(x-1)}{x+2}\le0\).
+\item Решите неравенство \(\dfrac{-8}{(x-2)^2-5}\ge0\).
+\item Решите неравенство \(\dfrac{\sqrt7+\sqrt{11}}{\sqrt3\,(x^2+x-12)}>0\).
+\item Решите неравенство \(\dfrac{x-2}{x+2}>\dfrac{x+2}{x-2}\).
+\item Решите неравенство \(\dfrac{x+3}{x-1}\le\dfrac{x-2}{x+3}\).
+\end{enumerate}
+\clearpage
+\section*{\color{darkaccent}Ответы}
+\renewcommand{\arraystretch}{1.65}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{№}&\textbf{Множество решений}\\
+\midrule
+1 & \((-4;3)\)\\
+2 & \(\{-2\}\cup[5;+\infty)\)\\
+3 & \((-\infty;4]\)\\
+4 & \((-\infty;-6]\cup(2;+\infty)\)\\
+5 & \((-4/3;3/2)\)\\
+6 & \((-\infty;-4]\cup(-2;1]\)\\
+7 & \((2-\sqrt5;2+\sqrt5)\)\\
+8 & \((-\infty;-4)\cup(3;+\infty)\)\\
+9 & \((-\infty;-2)\cup(0;2)\)\\
+10 & \((-\infty;-3)\cup[-7/9;1)\)\\
+\bottomrule
+\end{tabularx}
+\end{document}
+
+% HAOS-BEGIN
+% {
+%   "format": "haos-material-1",
+%   "type": "checklist",
+%   "assignmentId": "volodia_khachaturian_math/2026-12-21",
+%   "input": {
+%     "teacherKey": null,
+%     "timezone": null,
+%     "hasFigures": false,
+%     "plan": {
+%       "version": 1,
+%       "studentKey": null,
+%       "checklistId": null,
+%       "subject": "math",
+%       "mode": "A",
+%       "days": [
+%         {
+%           "exercises": 10,
+%           "formulas": 0,
+%           "parts": []
+%         }
+%       ]
+%     },
+%     "blocks": [
+%       {
+%         "tasks": [
+%           {
+%             "stream": "exercise",
+%             "number": 1,
+%             "part": 0,
+%             "statement": "Решите неравенство \\((x-3)(x+4)<0\\).",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 2,
+%             "part": 0,
+%             "statement": "Решите неравенство \\((x+2)^2(x-5)\\ge0\\).",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 3,
+%             "part": 0,
+%             "statement": "Решите неравенство \\((x-4)^{100}(x-4)^{101}\\le0\\).",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 4,
+%             "part": 0,
+%             "statement": "Решите неравенство \\(\\dfrac{x+6}{x-2}\\ge0\\).",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 5,
+%             "part": 0,
+%             "statement": "Решите неравенство \\(\\dfrac{2x-3}{3x+4}<0\\).",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 6,
+%             "part": 0,
+%             "statement": "Решите неравенство \\(\\dfrac{(x+4)(x-1)}{x+2}\\le0\\).",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 7,
+%             "part": 0,
+%             "statement": "Решите неравенство \\(\\dfrac{-8}{(x-2)^2-5}\\ge0\\).",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 8,
+%             "part": 0,
+%             "statement": "Решите неравенство \\(\\dfrac{\\sqrt7+\\sqrt{11}}{\\sqrt3\\,(x^2+x-12)}>0\\).",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 9,
+%             "part": 0,
+%             "statement": "Решите неравенство \\(\\dfrac{x-2}{x+2}>\\dfrac{x+2}{x-2}\\).",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 10,
+%             "part": 0,
+%             "statement": "Решите неравенство \\(\\dfrac{x+3}{x-1}\\le\\dfrac{x-2}{x+3}\\).",
+%             "obligation": null
+%           }
+%         ]
+%       }
+%     ]
+%   }
+% }
+% HAOS-END
+
+% LESSON_METADATA_BEGIN
+% {
+%   "version": 1,
+%   "studentId": "volodia_khachaturian_math",
+%   "lessonDate": "2026-12-21",
+%   "title": "Метод интервалов. Дробно-рациональные неравенства",
+%   "skills": [
+%     {
+%       "competencyId": "oge_20_2_1",
+%       "relation": "practiced",
+%       "basis": "Разделы 1–3: выбор метода интервалов"
+%     },
+%     {
+%       "competencyId": "oge_20_2_2",
+%       "relation": "practiced",
+%       "basis": "Примеры 2–5: исключение нулей знаменателя"
+%     },
+%     {
+%       "competencyId": "oge_20_2_3",
+%       "relation": "touched",
+%       "basis": "Пример 8: перенос и приведение дробей к общему знаменателю"
+%     },
+%     {
+%       "competencyId": "oge_20_2_4",
+%       "relation": "practiced",
+%       "basis": "Примеры 2–7: границы и знаки на интервалах"
+%     },
+%     {
+%       "competencyId": "oge_20_2_5",
+%       "relation": "practiced",
+%       "basis": "Примеры 2–7: выбор промежутков и запись ответа"
+%     },
+%     {
+%       "competencyId": "oge_9_2_2",
+%       "relation": "practiced",
+%       "basis": "Пример 7: выбор дискриминанта для квадратного уравнения"
+%     },
+%     {
+%       "competencyId": "oge_9_2_3",
+%       "relation": "practiced",
+%       "basis": "Пример 7: вычисление двух корней"
+%     },
+%     {
+%       "competencyId": "oge_9_1_3",
+%       "relation": "touched",
+%       "basis": "Раздел 5: вычисление корня линейного уравнения"
+%     },
+%     {
+%       "competencyId": "oge_8_3_2",
+%       "relation": "touched",
+%       "basis": "Пример 8: раскрытие скобок и приведение подобных"
+%     }
+%   ]
+% }
+% LESSON_METADATA_END

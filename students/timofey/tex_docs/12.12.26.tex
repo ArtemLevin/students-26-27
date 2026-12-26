@@ -1,0 +1,332 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry,microtype,parskip,setspace,fancyhdr,xcolor}
+\usepackage{tikz,tkz-euclide}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{booktabs,tabularx,enumitem}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=15pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\onehalfspacing
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Трапеция: ключевые методы}
+\fancyhead[R]{\small Тимофей Васильченко}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\topic}[1]{\section*{\color{darkaccent}#1}}
+\newcommand{\subtopic}[1]{\par\medskip\textbf{\color{darkaccent}#1}\par\smallskip}
+\newcommand{\ans}[1]{\textcolor{darkaccent}{\textbf{Ответ:}} #1.}
+\tikzset{mainline/.style={draw=darkaccent,line width=.9pt},auxline/.style={draw=accent,dashed,line width=.75pt},focusline/.style={draw=accent,line width=1.15pt},diagram/.style={font=\small}}
+\hypersetup{pdftitle={Трапеция: ключевые методы},pdfauthor={Лёвин Артём Александрович}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{23mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{17mm}
+{\huge Чек-лист\par}
+\vspace{9mm}
+{\LARGE\color{accent} Трапеция:\\[2mm] ключевые методы решения задач\par}
+\vspace{14mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\large Тимофей Васильченко\par}
+\vspace{8mm}
+12 декабря 2026 г.\par
+\vfill
+{\small Лёвин Артём Александрович\\эксклюзивно для Тимофея Васильченко\par}
+\vspace{13mm}
+\begin{tikzpicture}
+\draw[accent,line width=.8pt] (0,0) .. controls (2,0.65) and (3.9,-0.65) .. (6,0) .. controls (8,0.65) and (9.9,-0.65) .. (12,0);
+\end{tikzpicture}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\setcounter{page}{1}
+\topic{1. Равнобедренная трапеция и её проекции}
+Пусть $ABCD$ --- трапеция с основаниями $AD=a$, $BC=b$, где $a>b>0$. Высоту обозначим $h$, среднюю линию --- $m$, площадь --- $S$.
+\[
+ m=\frac{a+b}{2},\qquad S=mh=\frac{a+b}{2}h.
+\]
+В равнобедренной трапеции $AB=CD$, углы при каждом основании равны, диагонали $AC=BD$. Опустим высоты $BJ$ и $CH$ на большее основание.
+\begin{center}
+\begin{tikzpicture}[diagram,scale=.88]
+\tkzDefPoint(0,0){A} \tkzDefPoint(2,2.4){B} \tkzDefPoint(6,2.4){C} \tkzDefPoint(8,0){D}
+\tkzDefPoint(2,0){J} \tkzDefPoint(6,0){H}
+\tkzDrawPolygon[mainline](A,B,C,D)
+\tkzDrawSegments[auxline](B,J C,H)
+\tkzDrawSegment[focusline](A,C)
+\tkzMarkRightAngle[size=.21](A,J,B) \tkzMarkRightAngle[size=.21](C,H,D)
+\tkzLabelPoints[below left](A) \tkzLabelPoints[above left](B) \tkzLabelPoints[above right](C) \tkzLabelPoints[below right](D)
+\tkzLabelPoints[below](J,H)
+\node[above] at (4,2.4) {$b$}; \node[below=7mm] at (4,0) {$a$};
+\node[below] at (1,0) {$x$}; \node[below] at (7,0) {$x$};
+\node[right] at (6,1.1) {$h$};
+\end{tikzpicture}
+\end{center}
+Прямоугольные треугольники $ABJ$ и $DCH$ равны по гипотенузе и катету: $AB=CD$, $BJ=CH$. Поэтому $AJ=HD=x$. Четырёхугольник $JBCH$ --- прямоугольник, значит $JH=BC=b$.
+\[
+ a=x+b+x\quad\Longrightarrow\quad x=\frac{a-b}{2}.
+\]
+Тогда $AH=AJ+JH=x+b=\dfrac{a+b}{2}$. Итак,
+\[
+ \boxed{AJ=HD=\frac{a-b}{2}},\qquad
+ \boxed{AH=m=\frac{a+b}{2}}.
+\]
+\textbf{Ключевая идея.} Проекция диагонали $AC$ на большее основание равна средней линии; проекция боковой стороны равна полуразности оснований. Эти равенства относятся к равнобедренной трапеции. В задаче с доказательством их следует обосновать.
+\clearpage
+\topic{2. Диагональ, высота и площадь}
+В прямоугольном треугольнике $ACH$ обозначим угол $\angle CAD=\varphi$, диагональ $AC=d$. Используя равенство $AH=m$, получаем
+\[
+ m=d\cos\varphi,\qquad h=d\sin\varphi,
+ \qquad h=m\tg\varphi.
+\]
+\subtopic{Пример 1. Диагональ образует угол $60^\circ$}
+Диагональ равнобедренной трапеции равна $10$ и образует с основанием угол $60^\circ$. Найдите среднюю линию.
+
+В треугольнике $ACH$ угол $\angle ACH=30^\circ$. Катет $AH$, лежащий напротив угла $30^\circ$, равен половине гипотенузы. Следовательно,
+\[
+ m=AH=\frac{AC}{2}=\frac{10}{2}=5.
+\]
+\ans{$5$}
+\subtopic{Пример 2. Средняя линия и угол диагонали}
+Средняя линия равнобедренной трапеции равна $8$, диагональ образует с основанием угол $45^\circ$. Найдите площадь.
+
+В треугольнике $ACH$ оба острых угла равны $45^\circ$, поэтому $CH=AH=8$. Тогда $S=mh=8\cdot8=64$.
+
+\ans{$64$}
+\subtopic{Пример 3. Угол между боковой стороной и основанием}
+В равнобедренной трапеции основания равны $a$ и $b$ ($a>b$), острый угол при большем основании равен $45^\circ$. Найдите площадь.
+
+Треугольник $DCH$ прямоугольный и равнобедренный, поэтому $h=HD=(a-b)/2$. Подставим в формулу площади:
+\[
+ S=\frac{a+b}{2}\cdot\frac{a-b}{2}=\frac{a^2-b^2}{4}.
+\]
+\ans{$\dfrac{a^2-b^2}{4}$}
+
+В общем случае для острого угла $\alpha=\angle CDA$ имеем $h=\frac{a-b}{2}\tg\alpha$. Углы $\alpha$ и $\varphi$ относятся к разным отрезкам; различайте их на чертеже.
+\clearpage
+\topic{3. Середины диагоналей}
+Пусть $M$ и $K$ --- середины боковых сторон $AB$ и $CD$ произвольной трапеции, $P$ --- середина $AC$, $Q$ --- середина $BD$. Основания $AD=a$, $BC=b$, $a>b$.
+\begin{center}
+\begin{tikzpicture}[diagram,scale=.90]
+\tkzDefPoint(0,0){A} \tkzDefPoint(1.3,2.8){B} \tkzDefPoint(5.3,2.8){C} \tkzDefPoint(8,0){D}
+\tkzDefMidPoint(A,B)\tkzGetPoint{M} \tkzDefMidPoint(C,D)\tkzGetPoint{K}
+\tkzDefMidPoint(A,C)\tkzGetPoint{P} \tkzDefMidPoint(B,D)\tkzGetPoint{Q}
+\tkzDrawPolygon[mainline](A,B,C,D)
+\tkzDrawSegments[gray,line width=.65pt](A,C B,D)
+\tkzDrawSegment[auxline](M,K) \tkzDrawSegment[focusline](P,Q)
+\tkzDrawPoints[accent,size=3](M,K,P,Q)
+\tkzLabelPoints[below left](A) \tkzLabelPoints[above left](B) \tkzLabelPoints[above right](C) \tkzLabelPoints[below right](D)
+\tkzLabelPoints[left](M) \tkzLabelPoints[right](K)
+\tkzLabelPoints[below](P,Q)
+\node[above] at (3.3,2.8) {$b$}; \node[below] at (4,0) {$a$};
+\end{tikzpicture}
+\end{center}
+\subtopic{Пример 4. Вывод формулы}
+Найдите длину отрезка, соединяющего середины диагоналей трапеции, если известны основания $a$ и $b$.
+
+В треугольнике $ABC$ отрезок $MP$ соединяет середины двух сторон. По теореме о средней линии треугольника
+\[
+ MP\parallel BC,\qquad MP=\frac{BC}{2}=\frac b2.
+\]
+В треугольнике $ABD$ отрезок $MQ$ также является средней линией:
+\[
+ MQ\parallel AD,\qquad MQ=\frac{AD}{2}=\frac a2.
+\]
+Так как основания параллельны, точки $M,P,Q$ лежат на одной прямой. При $a>b$ точка $P$ лежит между $M$ и $Q$. Получаем
+\[
+ PQ=MQ-MP=\frac a2-\frac b2=\boxed{\frac{a-b}{2}}.
+\]
+\textbf{Проверка смысла.} Средняя линия всей трапеции $MK$ равна полусумме оснований, а отрезок $PQ$ --- полуразности. Для этой формулы равнобедренность не требуется.
+
+Например, при основаниях $17$ и $9$ получаем $PQ=4$, тогда как $MK=13$.
+\clearpage
+\topic{4. Трапеция, описанная около окружности}
+Если окружность касается всех четырёх сторон трапеции, её центр $O$ лежит на биссектрисах внутренних углов. Радиус $r$ перпендикулярен стороне в точке касания; расстояние между основаниями равно диаметру: $h=2r$.
+\begin{center}
+\begin{tikzpicture}[diagram,scale=.92]
+\tkzDefPoint(0,0){A} \tkzDefPoint(1,2.828427){B} \tkzDefPoint(3,2.828427){C} \tkzDefPoint(4,0){D}
+\tkzDefPoint(2,1.414214){O} \tkzDefPoint(2,0){T}
+\tkzDefPoint(.666667,1.885618){F}
+\tkzDrawPolygon[mainline](A,B,C,D)
+\tkzDrawCircle[accent,line width=.85pt](O,T)
+\tkzDrawSegments[focusline](A,O B,O) \tkzDrawSegment[auxline](O,F)
+\tkzMarkRightAngle[size=.18](A,O,B) \tkzMarkRightAngle[size=.16](O,F,B)
+\tkzLabelPoints[below left](A) \tkzLabelPoints[above left](B) \tkzLabelPoints[above right](C) \tkzLabelPoints[below right](D)
+\tkzLabelPoints[right](O) \tkzLabelPoints[left](F)
+\end{tikzpicture}
+\end{center}
+\subtopic{Пример 5. Почему $\angle AOB=90^\circ$?}
+Углы $\angle BAD$ и $\angle ABC$ --- внутренние односторонние при параллельных основаниях и секущей $AB$. Их сумма равна $180^\circ$. Биссектрисы $AO$ и $BO$ делят эти углы пополам, поэтому
+\[
+ \angle AOB=180^\circ-\tfrac12(\angle BAD+\angle ABC)=90^\circ.
+\]
+В прямоугольном треугольнике $AOB$ радиус $OF$ является высотой к гипотенузе $AB$. В частности, $r^2=AF\cdot FB$ по свойству высоты к гипотенузе.
+\subtopic{Сумма противоположных сторон}
+Отрезки касательных, проведённых из одной вершины к окружности, равны. Складывая соответствующие отрезки, получаем
+\[
+ AD+BC=AB+CD.
+\]
+Если трапеция ещё и равнобедренная, $AB=CD=c$, поэтому
+\[
+ m=\frac{AD+BC}{2}=\frac{2c}{2}=\boxed{c}.
+\]
+Равенство средней линии и боковой стороны требует обоих условий: равнобедренности и наличия вписанной окружности.
+\clearpage
+\topic{5. Площадь трапеции с вписанной окружностью}
+\subtopic{Пример 6. Площадь и острый угол}
+Площадь равнобедренной трапеции, описанной около окружности, равна $S$. Острый угол при основании равен $\alpha$. Найдите среднюю линию.
+\begin{center}
+\begin{tikzpicture}[diagram,scale=1.05]
+\tkzDefPoint(0,0){A} \tkzDefPoint(1,2.828427){B} \tkzDefPoint(3,2.828427){C} \tkzDefPoint(4,0){D}
+\tkzDefPoint(2,1.414214){O} \tkzDefPoint(2,0){T} \tkzDefPoint(1,0){H}
+\tkzDrawPolygon[mainline](A,B,C,D) \tkzDrawCircle[accent](O,T)
+\tkzDrawSegment[auxline](B,H) \tkzMarkRightAngle[size=.19](B,H,D)
+\tkzMarkAngle[size=.55,color=accent](H,A,B) \tkzLabelAngle[pos=.9](H,A,B){$\alpha$}
+\tkzLabelPoints[below left](A) \tkzLabelPoints[above left](B) \tkzLabelPoints[above right](C) \tkzLabelPoints[below right](D)
+\tkzLabelPoints[below](H) \tkzLabelPoints[right](O)
+\node[left] at (.5,1.414) {$c$}; \node[right] at (1,1.414) {$h$};
+\end{tikzpicture}
+\end{center}
+Из свойства описанного четырёхугольника и равенства боковых сторон следует $c=m$. В прямоугольном треугольнике $ABH$ высота $BH$ лежит напротив угла $\alpha$, поэтому
+\[
+ \sin\alpha=\frac{h}{c},\qquad h=c\sin\alpha=m\sin\alpha.
+\]
+Подставим в формулу площади:
+\[
+ S=mh=m^2\sin\alpha.
+\]
+Так как $S>0$, $0^\circ<\alpha<90^\circ$ и $m>0$, выбираем положительный корень:
+\[
+ \boxed{m=\sqrt{\frac{S}{\sin\alpha}}}.
+\]
+\subtopic{Численная иллюстрация}
+Пусть $S=72$, $\alpha=30^\circ$. Тогда $m=\sqrt{72/(1/2)}=12$. Высота $h=12\cdot\frac12=6$, радиус $r=3$.
+
+Проверка: $mh=12\cdot6=72$.
+\clearpage
+\topic{6. Дополнительное построение и отношение площадей}
+\subtopic{Пример 7. Задача 4.12}
+В трапеции $ABCD$ углы при основании $AD$ равны $\angle A=60^\circ$ и $\angle D=90^\circ$. Точка $N$ лежит на $BC$, причём $BN:BC=2:3$. Точка $M$ лежит на $AD$, $MN\parallel AB$. Отрезок $MN$ делит площадь трапеции пополам. Найдите $AB:BC$.
+\begin{center}
+\begin{tikzpicture}[diagram,scale=.95]
+\tkzDefPoint(0,0){A} \tkzDefPoint(2,3.464102){B} \tkzDefPoint(5,3.464102){C} \tkzDefPoint(5,0){D}
+\tkzDefPoint(4,3.464102){N} \tkzDefPoint(2,0){M} \tkzDefPoint(4,0){H}
+\tkzDrawPolygon[mainline](A,B,C,D)
+\tkzDrawSegment[focusline](M,N) \tkzDrawSegments[auxline](N,H B,M)
+\tkzMarkRightAngle[size=.18](N,H,D) \tkzMarkRightAngle[size=.18](A,D,C)
+\tkzMarkAngle[size=.45,color=accent](M,A,B) \tkzLabelAngle[pos=.78](M,A,B){$60^\circ$}
+\tkzLabelPoints[below left](A) \tkzLabelPoints[above](B,N,C) \tkzLabelPoints[below right](D) \tkzLabelPoints[below](M,H)
+\node[above=5mm] at (3,3.464102) {$2k$}; \node[above=5mm] at (4.5,3.464102) {$k$};
+\end{tikzpicture}
+\end{center}
+Положим $BC=3k$, $BN=2k$, $NC=k$ ($k>0$). Четырёхугольник $ABNM$ --- параллограмм, значит $AM=2k$, $AB=MN=x$.
+
+Опустим высоту $NH$. В прямоугольном треугольнике $MNH$ угол при $M$ равен $60^\circ$, поэтому $MH=x/2$. Четырёхугольник $NHDC$ --- прямоугольник, значит $HD=NC=k$. Получаем
+\[
+ AD=AM+MH+HD=2k+\frac x2+k=3k+\frac x2.
+\]
+Обе фигуры имеют общую высоту $h=NH>0$. Условие равенства площадей частей даёт $S_{ABCD}=2S_{ABNM}$, откуда
+\[
+ \frac{BC+AD}{2}h=2AM\cdot h\quad\Longrightarrow\quad BC+AD=4AM.
+\]
+Подставляем: $3k+3k+x/2=8k$, откуда $x/2=2k$, $x=4k$. Поэтому $AB:BC=4k:3k=4:3$.
+
+\ans{$4:3$}
+
+На итоговом чертеже основание высоты из $B$ совпадает с $M$, что следует из $AB\cos60^\circ=2k=AM$.
+\clearpage
+\topic{Алгоритм: решение задачи о трапеции}
+\vfill
+\begin{center}
+\begin{tikzpicture}[
+ font=\small, node distance=8mm,
+ action/.style={draw=accent,rounded corners=3pt,align=center,text width=10.6cm,inner sep=7pt},
+ terminal/.style={ellipse,draw=darkaccent,align=center,inner sep=7pt,text width=5.6cm},
+ choice/.style={diamond,aspect=3,draw=accent,align=center,inner sep=2pt,text width=5.2cm},
+ arrow/.style={-{Stealth[length=2.6mm]},draw=darkaccent,line width=.65pt}]
+\node[terminal] (start) {Прочитайте условие};
+\node[action,below=of start] (draw) {Постройте трапецию, подпишите вершины, основания, углы и искомую величину.};
+\node[choice,below=of draw] (type) {Есть вписанная\\окружность?};
+\node[action,below=of type] (circle) {Используйте $h=2r$, биссектрисы углов и равенство сумм противоположных сторон.};
+\node[action,below=of circle] (construct) {Выберите построение: высота, диагонали, их середины или отрезок, параллельный боковой стороне.};
+\node[action,below=of construct] (equation) {Выразите нужные отрезки через прямоугольные треугольники, средние линии и площади. Составьте уравнение при необходимости.};
+\node[choice,below=of equation] (check) {Все существенные условия\\использованы?};
+\node[terminal,below=of check] (finish) {Проверьте длины, углы,\\площадь и запишите ответ};
+\draw[arrow] (start)--(draw); \draw[arrow] (draw)--(type);
+\draw[arrow] (type)--node[right]{да}(circle);
+\draw[arrow] (type.east) -- ++(1.5,0) node[above,pos=.5]{нет} |- (construct.east);
+\draw[arrow] (circle)--(construct); \draw[arrow] (construct)--(equation); \draw[arrow] (equation)--(check);
+\draw[arrow] (check)--node[right]{да}(finish);
+\draw[arrow] (check.west) -- ++(-1.5,0) node[above,pos=.5]{нет} |- (construct.west);
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\topic{Тренировочный блок}
+\textcolor{accent}{\textbf{Путь А / 10 заданий}}\par
+Для каждой задачи выполните чертёж, обозначьте искомые величины и обоснуйте применяемые свойства. Если условие содержит угол, отмечайте его тремя буквами или однозначно указывайте вершину. Ответы для самопроверки приведены в конце пособия.
+\subtopic{Базовый и средний уровни}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=12pt]
+\item В равнобедренной трапеции $ABCD$ большее основание $AD$ равно $18$ см, меньшее основание $BC$ равно $10$ см. Из вершины $C$ на основание $AD$ опущена высота $CH$. Найдите длины отрезков $AH$ и $HD$.
+\item Диагональ равнобедренной трапеции равна $16$ см и образует с большим основанием угол $60^\circ$. Найдите длину средней линии трапеции.
+\item Средняя линия равнобедренной трапеции равна $11$ см. Одна из её диагоналей образует с большим основанием угол $45^\circ$. Найдите площадь трапеции.
+\item В трапеции $ABCD$ основания $AD$ и $BC$ равны соответственно $22$ см и $14$ см. Точки $P$ и $Q$ являются серединами диагоналей $AC$ и $BD$. Найдите длину отрезка $PQ$.
+\item Основания равнобедренной трапеции равны $20$ см и $8$ см, острый угол при большем основании равен $45^\circ$. Найдите площадь трапеции.
+\end{enumerate}
+\clearpage
+\topic{Тренировочный блок. Продолжение}
+\subtopic{Уровень выше среднего}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,start=6,itemsep=12pt]
+\item Трапеция $ABCD$ с основаниями $AD$ и $BC$ описана около окружности с центром $O$. Известно, что $\angle BAD=72^\circ$. Найдите углы $\angle BAO$, $\angle ABO$ и $\angle AOB$.
+\item Равнобедренная трапеция описана около окружности. Длины её большего и меньшего оснований равны $18$ см и $8$ см соответственно. Найдите длину боковой стороны, радиус вписанной окружности и площадь трапеции.
+\item Площадь равнобедренной трапеции, описанной около окружности, равна $98$ см$^2$, а острый угол при большем основании равен $30^\circ$. Найдите среднюю линию и высоту трапеции.
+\end{enumerate}
+\subtopic{Повышенный уровень}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,start=9,itemsep=12pt]
+\item В трапеции $ABCD$ с основаниями $AD$ и $BC$ углы $\angle BAD$ и $\angle CDA$ равны соответственно $60^\circ$ и $90^\circ$. На основании $BC$ выбрана точка $N$ так, что $BN:BC=3:5$. Через $N$ проведён отрезок $NM$, параллельный $AB$, где $M$ лежит на $AD$. Известно, что $NM$ делит трапецию на две равновеликие части. Найдите отношение $AB:BC$.
+\item В прямоугольной трапеции $ABCD$ основания $AD$ и $BC$ параллельны, $\angle CDA=90^\circ$, $\angle BAD=45^\circ$. Точка $N$ делит основание $BC$ в отношении $BN:NC=5:3$. Через $N$ проведён отрезок $NM\parallel AB$, пересекающий $AD$ в точке $M$. Площади четырёхугольников $ABNM$ и $MNCD$ равны. Найдите отношение $AB:BC$.
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}r X@{}}
+\toprule
+\textbf{№} & \textbf{Ответ}\\
+\midrule
+1 & $AH=14$ см; $HD=4$ см.\\
+2 & $8$ см.\\
+3 & $121$ см$^2$.\\
+4 & $4$ см.\\
+5 & $84$ см$^2$.\\
+6 & $\angle BAO=36^\circ$; $\angle ABO=54^\circ$; $\angle AOB=90^\circ$.\\
+7 & Боковая сторона $13$ см; $r=6$ см; $S=156$ см$^2$.\\
+8 & $m=14$ см; $h=7$ см.\\
+9 & $4:5$.\\
+10 & $\sqrt2:2$ (то есть $AB/BC=\sqrt2/2$).\\
+\bottomrule
+\end{tabularx}
+\subtopic{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{.39\linewidth} X@{}}
+\toprule
+\textbf{Сигнал в условии} & \textbf{Полезное действие}\\
+\midrule
+Равнобедренная трапеция & Опустите высоты; используйте полусумму и полуразность оснований.\\
+Диагональ и угол & Рассмотрите прямоугольный треугольник с диагональю в роли гипотенузы.\\
+Середины диагоналей & Найдите средние линии двух треугольников.\\
+Вписанная окружность & Вспомните биссектрисы, касательные, $h=2r$ и равенство сумм противоположных сторон.\\
+Равные площади & Запишите обе площади через общую высоту; сократите ненулевой множитель.\\
+\bottomrule
+\end{tabularx}
+\end{document}

@@ -1,0 +1,313 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{microtype,booktabs,tabularx,enumitem,fancyhdr,setspace,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Иррациональные уравнения},pdfauthor={Лёвин Артём Александрович}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=*,topsep=5pt,itemsep=3pt}
+\onehalfspacing
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Иррациональные уравнения}
+\fancyhead[R]{\small Анна Трапезникова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\topic}[1]{\section*{\color{darkaccent}#1}}
+\newcommand{\ex}[1]{\par\medskip\textbf{\color{darkaccent}#1}\par}
+\newcommand{\checkitem}{\item[$\square$]}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{16mm}
+{\Huge Чек-лист\par}
+\vspace{11mm}
+{\LARGE\color{accent} Решение иррациональных\\[2mm] уравнений\par}
+\vspace{15mm}
+{\large Алгебра, 10 класс. Углублённый уровень\par}
+\vfill
+{\large Анна Трапезникова\par}
+\vspace{9mm}
+{1 декабря 2026 г.\par}
+\vspace{17mm}
+{\small Лёвин Артём Александрович\\ эксклюзивно для Анны Трапезниковой\par}
+\vspace{18mm}
+\begin{tikzpicture}
+\draw[accent,line width=.7pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\topic{1. Главная идея и область допустимых значений}
+Иррациональное уравнение содержит переменную под знаком корня. В этом занятии рассматриваются квадратные корни в действительных числах.
+\[\sqrt{a}\ge 0\quad(a\ge0),\qquad (\sqrt a)^2=a,\qquad \sqrt{a^2}=|a|.\]
+\textbf{Главная цель:} избавиться от радикалов, сохранив все условия, при которых преобразования равносильны.
+
+ОДЗ --- множество значений переменной, при которых определены все выражения исходного уравнения. Для каждого квадратного корня подкоренное выражение должно быть неотрицательным. Все ограничения выполняются одновременно.
+\ex{Пример 1. Произведение двух корней}
+\[\sqrt{-x-1}\cdot\sqrt{2-x}=2.\]
+\[
+\begin{cases}-x-1\ge0,\\2-x\ge0\end{cases}
+\quad\Longleftrightarrow\quad
+\begin{cases}x\le-1,\\x\le2\end{cases}
+\quad\Longleftrightarrow\quad x\le-1.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1cm,>=Stealth]
+\draw[->] (-4.2,0)--(3.1,0) node[right]{$x$};
+\foreach \x in {-3,-2,-1,0,1,2}{\draw (\x,.07)--(\x,-.07) node[below]{$\x$};}
+\draw[accent,very thick,<-] (-4.1,.35)--(-1,.35);\draw[accent] (-1,.35)--(-1,.08);\fill[accent] (-1,0) circle(2pt);
+\node[accent,above] at (-2.5,.4){$x\le-1$};
+\draw[gray,thick,<-] (-4.1,.95)--(2,.95);\draw[gray] (2,.95)--(2,.1);\fill[gray] (2,0) circle(2pt);
+\node[gray,above] at (0,.97){$x\le2$};
+\end{tikzpicture}
+\end{center}
+На ОДЗ обе части неотрицательны, поэтому квадратирование равносильно:
+\begin{align*}
+(-x-1)(2-x)&=4,\\
+(x+1)(x-2)&=4,\\
+x^2-x-6&=0,\\
+(x+2)(x-3)&=0.
+\end{align*}
+Кандидаты: $-2$ и $3$. Условие $x\le-1$ выполняется только для $-2$. Проверка: $\sqrt1\cdot\sqrt4=2$.
+
+\textbf{Ответ:} $x=-2$.
+\clearpage
+\topic{2. Как отбирать корни}
+Ограничения можно оставить системой до окончания алгебраических вычислений. Выбирайте способ фильтрации в зависимости от вида полученных корней.
+\begin{itemize}
+\item Простые числа: подставьте каждый кандидат во все сохранённые ограничения.
+\item Сложные выражения с радикалами: часто удобнее решить систему ограничений и сравнить кандидат с границей интервала.
+\end{itemize}
+\ex{Пример 2. Сравнение без десятичных приближений}
+Пусть ограничение имеет вид $x\le-3$, а кандидаты равны
+\[x_1=\frac{-1-\sqrt{177}}{2},\qquad x_2=\frac{-1+\sqrt{177}}{2}.\]
+Проверим первый кандидат:
+\begin{align*}
+\frac{-1-\sqrt{177}}{2}&\le-3\\
+-1-\sqrt{177}&\le-6\\
+\sqrt{177}&\ge5.
+\end{align*}
+Последнее неравенство верно, поскольку $177>25$. Значит, $x_1<-3$. Второй кандидат положителен, поэтому ограничение нарушает.
+
+При умножении или делении неравенства на отрицательное число знак неравенства меняется. При сравнении двух неотрицательных чисел можно сравнить их квадраты.
+\topic{3. Корень равен выражению}
+\[
+\boxed{\sqrt{f(x)}=g(x)\quad\Longleftrightarrow\quad
+\begin{cases}g(x)\ge0,\\ f(x)=g^2(x).\end{cases}}
+\]
+Предполагается, что сами $f(x)$ и $g(x)$ определены. Если внутри них есть дроби или другие корни, их ограничения сохраняются. Условие $f(x)\ge0$ отдельно можно не писать: оно следует из $f(x)=g^2(x)$.
+
+\textbf{Почему это верно?} Квадратный корень неотрицателен. Обратно, из $f=g^2$ и $g\ge0$ получаем $\sqrt f=\sqrt{g^2}=|g|=g$.
+
+\textbf{Внимание:} квадратирование без условия на знак может дать посторонний корень. Например, $\sqrt{x}=-2$ решений не имеет, хотя $x=4$ удовлетворяет уравнению после квадратирования.
+\clearpage
+\topic{4. Применение первого равносильного перехода}
+\ex{Пример 3. Корень и линейное выражение}
+\[\sqrt{x^2+16}=4-3x.\]
+\[\Longleftrightarrow\quad\begin{cases}4-3x\ge0,\\x^2+16=(4-3x)^2.\end{cases}\]
+\begin{align*}
+x^2+16&=16-24x+9x^2,\\
+-8x^2+24x&=0,\\
+-8x(x-3)&=0.
+\end{align*}
+Кандидаты: $x=0$ и $x=3$. При $x=0$ правая часть равна $4$; при $x=3$ она равна $-5$, поэтому тройку исключаем. Проверка: $\sqrt{16}=4$.
+
+\textbf{Ответ:} $x=0$.
+\ex{Пример 4. Сначала уедините радикал}
+\[4+\sqrt{26-x^2}=x\quad\Longleftrightarrow\quad\sqrt{26-x^2}=x-4.\]
+\[\Longleftrightarrow\quad\begin{cases}x-4\ge0,\\26-x^2=(x-4)^2.\end{cases}\]
+\begin{align*}
+26-x^2&=x^2-8x+16,\\
+2x^2-8x-10&=0,\\
+(x-5)(x+1)&=0.
+\end{align*}
+Кандидаты $5$ и $-1$. Условие $x\ge4$ выполняется только для $5$.
+Проверка: $4+\sqrt{26-25}=5$.
+
+\textbf{Ответ:} $x=5$.
+\ex{Полезное преобразование знаков}
+\[(-3x-2)^2=\bigl(-(3x+2)\bigr)^2=(3x+2)^2=9x^2+12x+4.\]
+В квадрат возводится вся скобка, включая коэффициенты и свободные члены.
+\clearpage
+\topic{5. Равенство двух квадратных корней}
+\[
+\boxed{\sqrt{f(x)}=\sqrt{g(x)}\quad\Longleftrightarrow\quad
+\begin{cases}g(x)\ge0,\\f(x)=g(x).\end{cases}}
+\]
+Вместо $g(x)\ge0$ разрешается выбрать $f(x)\ge0$: при равенстве подкоренных выражений второе условие выполняется автоматически. Выбирайте более простое ограничение, сохраняя область определения самих выражений $f$ и $g$.
+\ex{Пример 5. Выбор удобного ограничения}
+\[\sqrt{x^2-4}=\sqrt{x+2}.\]
+\[\Longleftrightarrow\quad\begin{cases}x+2\ge0,\\x^2-4=x+2.\end{cases}\]
+\[x^2-x-6=0\quad\Longleftrightarrow\quad(x+2)(x-3)=0.\]
+Оба кандидата $-2$ и $3$ удовлетворяют $x\ge-2$. При $-2$ обе части равны нулю; при $3$ обе части равны $\sqrt5$.
+
+\textbf{Ответ:} $-2;\ 3$. Если требуется меньший корень, запишите $-2$.
+\topic{6. Сокращение одинаковых радикалов}
+\[\sqrt{x^2-3x}+\sqrt{x-1}=\sqrt{x+5}+\sqrt{x-1}.\]
+Сначала фиксируем ОДЗ:
+\[\begin{cases}x^2-3x\ge0,\\x-1\ge0,\\x+5\ge0.\end{cases}\]
+На этой области вычитаем $\sqrt{x-1}$ из обеих частей, получая
+\[\sqrt{x^2-3x}=\sqrt{x+5}.\]
+\[x^2-3x=x+5\quad\Longleftrightarrow\quad(x-5)(x+1)=0.\]
+Кандидаты $5$ и $-1$. При $5$ все ограничения выполнены; при $-1$ нарушено $x-1\ge0$. Проверка для $5$: обе части равны $\sqrt{10}+2$.
+
+\textbf{Ответ:} $x=5$. Ограничение для исчезнувшего радикала обязательно сохраняется.
+\clearpage
+\topic{7. Два радикала: уединение одного корня}
+\ex{Пример 6. Предпочтительный способ}
+\[3\sqrt{x+3}-\sqrt{x-2}=7.\]
+ОДЗ: $x\ge2$. Перенесём второй корень вправо:
+\[3\sqrt{x+3}=7+\sqrt{x-2}.\]
+Обе части неотрицательны на ОДЗ. Возведём их в квадрат:
+\begin{align*}
+9(x+3)&=(7+\sqrt{x-2})^2,\\
+9x+27&=49+14\sqrt{x-2}+x-2,\\
+8x-20&=14\sqrt{x-2},\\
+7\sqrt{x-2}&=4x-10.
+\end{align*}
+Перед вторым квадратированием появляется новое ограничение: $4x-10\ge0$, то есть $x\ge\frac52$.
+\[\begin{cases}x\ge\frac52,\\49(x-2)=(4x-10)^2.\end{cases}\]
+\begin{align*}
+49x-98&=16x^2-80x+100,\\
+16x^2-129x+198&=0,\\
+D&=129^2-4\cdot16\cdot198=3969=63^2,\\
+x_{1,2}&=\frac{129\pm63}{32}.
+\end{align*}
+Получаем $x_1=6$ и $x_2=\frac{33}{16}$. Второй кандидат меньше $\frac52$, поэтому является посторонним.
+
+Проверка исходного уравнения при $x=6$:
+\[3\sqrt9-\sqrt4=9-2=7.\]
+\textbf{Ответ:} $x=6$.
+
+\textbf{Почему удобно уединять корень?} После первого квадратирования остаётся один радикал. При этом знак правой части $7+\sqrt{x-2}$ известен сразу, что упрощает контроль равносильности.
+\clearpage
+\topic{8. Альтернативный способ: квадрат разности}
+Решим то же уравнение другим способом:
+\[3\sqrt{x+3}-\sqrt{x-2}=7,\qquad x\ge2.\]
+На ОДЗ $3\sqrt{x+3}\ge\sqrt{x-2}$, поскольку $9(x+3)-(x-2)=8x+29>0$. Следовательно, левая часть положительна, и первое квадратирование равносильно.
+\begin{align*}
+\bigl(3\sqrt{x+3}-\sqrt{x-2}\bigr)^2&=49,\\
+9(x+3)-6\sqrt{x+3}\sqrt{x-2}+x-2&=49,\\
+10x+25-6\sqrt{(x+3)(x-2)}&=49,\\
+3\sqrt{(x+3)(x-2)}&=5x-12.
+\end{align*}
+Сохраняем $x\ge2$ и добавляем $5x-12\ge0$, то есть $x\ge\frac{12}{5}$. Повторно возводим в квадрат:
+\begin{align*}
+9(x+3)(x-2)&=(5x-12)^2,\\
+9x^2+9x-54&=25x^2-120x+144,\\
+16x^2-129x+198&=0.
+\end{align*}
+Получаем те же кандидаты: $6$ и $\frac{33}{16}$. Только $6$ проходит ограничения. Ответ совпадает с первым способом.
+\ex{Правило квадрата разности}
+\[(a-b)^2=a^2-2ab+b^2.\]
+Если $a=3\sqrt{x+3}$, $b=\sqrt{x-2}$, смешанное произведение равно
+\[-2ab=-6\sqrt{x+3}\sqrt{x-2}.\]
+Коэффициент $3$ участвует и в квадрате первого слагаемого, и в смешанном произведении.
+\ex{Как выбирать способ?}
+\begin{itemize}
+\item Если один корень легко уединить, начните с переноса слагаемых.
+\item Если возводите в квадрат всю разность, контролируйте знак всей части уравнения либо выполняйте обязательную проверку в исходном уравнении.
+\item Перед каждым следующим квадратированием проверяйте новые условия.
+\end{itemize}
+\clearpage
+\topic{9. Алгоритм решения иррационального уравнения}
+\thispagestyle{empty}
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth, node distance=8mm,
+ action/.style={draw=accent!75!black,rounded corners=2pt,text width=8.2cm,align=center,inner sep=6pt},
+ endnode/.style={ellipse,draw=accent!75!black,align=center,inner xsep=12pt,inner ysep=5pt},
+ decision/.style={diamond,aspect=3,draw=accent!75!black,align=center,inner sep=2pt,text width=3.5cm},
+ arr/.style={->,thick,draw=darkaccent}]
+\node[endnode] (start) {Исходное уравнение};
+\node[action,below=of start] (domain) {Запишите ОДЗ всех радикалов.\\Сохраните ограничения исчезающих выражений.};
+\node[action,below=of domain] (iso) {Упростите уравнение: сократите одинаковые\\слагаемые, уедините один радикал.};
+\node[action,below=of iso] (square) {Проверьте знаки обеих частей.\\Добавьте нужные ограничения\\и возведите обе части в квадрат.};
+\node[decision,below=of square] (more) {Остались\\радикалы?};
+\node[action,below=12mm of more] (solve) {Решите полученное уравнение.\\Найдите все кандидаты.};
+\node[action,below=of solve] (filter) {Отберите кандидатов по всем ограничениям.\\Проверьте в исходном уравнении.};
+\node[endnode,below=of filter] (finish) {Запишите ответ};
+\draw[arr] (start)--(domain);\draw[arr] (domain)--(iso);\draw[arr] (iso)--(square);\draw[arr] (square)--(more);
+\draw[arr] (more)--node[right]{нет}(solve);\draw[arr] (solve)--(filter);\draw[arr] (filter)--(finish);
+\draw[arr] (more.east)--++(2.4,0) node[above,pos=.45]{да} |- (iso.east);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{10. Самопроверка перед записью ответа}
+\begin{itemize}[itemsep=7pt]
+\checkitem Все корни переписаны точно: знаки, коэффициенты и границы радикалов.
+\checkitem Для каждого исходного радикала учтена его область определения.
+\checkitem При переходе $\sqrt{f}=g$ записано $g\ge0$.
+\checkitem При равенстве двух корней выбрано удобное подкоренное ограничение.
+\checkitem При сокращении одинаковых радикалов исходная ОДЗ сохранена.
+\checkitem При квадратировании суммы или разности учтено удвоенное произведение.
+\checkitem Перед повторным квадратированием добавлены новые ограничения, если они нужны.
+\checkitem Все кандидаты проверены; посторонние корни исключены.
+\checkitem Если требуется меньший или больший корень, он выбран среди действительных решений исходного уравнения.
+\end{itemize}
+\medskip
+\ex{Краткая памятка}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}p{.37\linewidth}X@{}}
+\toprule Сигнал в задаче & Действие\\\midrule
+$\sqrt{f}=g$ & Проверьте $g\ge0$, затем $f=g^2$.\\
+$\sqrt{f}=\sqrt{g}$ & Выберите одно подкоренное ограничение и приравняйте $f$ и $g$.\\
+Произведение корней & Сохраните оба подкоренных ограничения.\\
+Одинаковые радикалы & Сократите слагаемые на исходной ОДЗ.\\
+Два разных радикала & Уедините один; затем контролируйте знаки.\\
+Сложный кандидат & Сравните с границей интервала точно.\\
+\bottomrule
+\end{tabularx}
+\clearpage
+\topic{Тренировочный блок}
+Решите уравнения в действительных числах. Записывайте ограничения и все допустимые корни. В заданиях 9 и 10 внимательно контролируйте повторное квадратирование.
+\ex{Средний уровень}
+\begin{enumerate}[itemsep=8pt]
+\item $\sqrt{x+5}=4.$
+\item $\sqrt{x^2+9}=3-2x.$
+\item $\sqrt{x^2-9}=\sqrt{x+3}.$
+\item $\sqrt{-x-2}\cdot\sqrt{3-x}=\sqrt6.$
+\end{enumerate}
+\ex{Уровень выше среднего}
+\begin{enumerate}[start=5,itemsep=8pt]
+\item $2+\sqrt{18-x^2}=x.$
+\item $\sqrt{x^2-2x}+\sqrt{x-2}=\sqrt{x+4}+\sqrt{x-2}.$
+\item $\sqrt{-x-3}\cdot\sqrt{1-x}=5.$
+\item $\sqrt{x+7}-\sqrt{x-2}=3.$
+\end{enumerate}
+\ex{Сложный уровень}
+\begin{enumerate}[start=9,itemsep=8pt]
+\item $\sqrt{2x+1}-\sqrt{x-1}=2.$
+\item $2\sqrt{x+3}-\sqrt{x-1}=4.$
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.65}
+\begin{tabularx}{.85\linewidth}{@{}r X@{}}
+\toprule № & Ответ\\\midrule
+1 & $11$\\
+2 & $0$\\
+3 & $-3;\ 4$\\
+4 & $-3$\\
+5 & $1+2\sqrt2$\\
+6 & $4$\\
+7 & $-1-\sqrt{29}$\\
+8 & $2$\\
+9 & $10+4\sqrt5$\\
+10 & $1;\ \dfrac{73}{9}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{5mm}
+\textbf{Критерий освоения темы:} Вы можете объяснить, почему каждое квадратирование допустимо, самостоятельно выбрать удобный равносильный переход и обосновать отбор каждого корня.
+\end{document}

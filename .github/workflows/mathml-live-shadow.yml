@@ -1,0 +1,125 @@
+name: MathML live PR shadow
+
+on:
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: Open pull request number targeting main
+        required: true
+        type: number
+  workflow_call:
+    inputs:
+      pull_request:
+        required: true
+        type: number
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    name: Pin the live PR merge revision
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      base: ${{ steps.pin.outputs.base }}
+      pr_head: ${{ steps.pin.outputs.pr_head }}
+      merge: ${{ steps.pin.outputs.merge }}
+      chromium: ${{ steps.pin.outputs.chromium }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            pipeline/student/publish
+            scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pin main, PR head and the generated merge
+        id: pin
+        env:
+          MATHML_SHADOW_PR: ${{ inputs.pull_request }}
+        run: node scripts/ci/mathml-shadow-snapshot.mjs
+
+  browser:
+    name: Live shadow ${{ matrix.arm }} / shard ${{ matrix.shard }}
+    needs: snapshot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [full, inline]
+        shard: [0, 1, 2, 3, 4, 5]
+    env:
+      MATHML_SHADOW_PR: ${{ inputs.pull_request }}
+      MATHML_SHADOW_BASE: ${{ needs.snapshot.outputs.base }}
+      MATHML_SHADOW_PR_HEAD: ${{ needs.snapshot.outputs.pr_head }}
+      MATHML_SHADOW_MERGE: ${{ needs.snapshot.outputs.merge }}
+      MATHML_SHADOW_CHROMIUM: ${{ needs.snapshot.outputs.chromium }}
+      BENCHMARK_ARM: ${{ matrix.arm }}
+      MATHML_SHARD: ${{ matrix.shard }}
+      PLAYWRIGHT_MODULE: /tmp/mathml-browser/node_modules/playwright/index.mjs
+    steps:
+      - name: Start measuring runner time
+        run: echo "BENCHMARK_STARTED_MS=$(date +%s%3N)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            pipeline/student/publish
+            scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare the pinned checkout and decide in this shard
+        id: preflight
+        run: node scripts/ci/mathml-inline-shard-benchmark.mjs prepare
+      - name: Install Chromium browser harness
+        if: steps.preflight.outputs.run_browser != 'false'
+        run: |
+          npm install --prefix /tmp/mathml-browser --no-audit --no-fund playwright@1.56.1
+          /tmp/mathml-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Run the shard or record the proven empty scope
+        run: node scripts/ci/mathml-inline-shard-benchmark.mjs run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathml-live-${{ inputs.pull_request }}-report-${{ matrix.arm }}-${{ matrix.shard }}
+          path: mathml-inline-benchmark/report.json
+          if-no-files-found: error
+          overwrite: true
+
+  compare:
+    name: Compare live PR coverage and elapsed time
+    needs: [snapshot, browser]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      MATHML_SHADOW_PR: ${{ inputs.pull_request }}
+      MATHML_SHADOW_BASE: ${{ needs.snapshot.outputs.base }}
+      MATHML_SHADOW_PR_HEAD: ${{ needs.snapshot.outputs.pr_head }}
+      MATHML_SHADOW_MERGE: ${{ needs.snapshot.outputs.merge }}
+      MATHML_SHADOW_CHROMIUM: ${{ needs.snapshot.outputs.chromium }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            pipeline/student/publish
+            scripts/ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/ci/test-mathml-inline-shard-benchmark.mjs scripts/ci/test-mathml-shadow-snapshot.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mathml-live-${{ inputs.pull_request }}-report-*
+          path: mathml-inline-benchmark/reports
+      - run: node scripts/ci/mathml-inline-shard-benchmark.mjs compare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mathml-live-${{ inputs.pull_request }}-results
+          path: mathml-inline-benchmark/summary.json
+          if-no-files-found: error
+          overwrite: true

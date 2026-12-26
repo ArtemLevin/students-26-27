@@ -100,6 +100,7 @@
         <button class="btn" id="showAllBtn" type="button">Показать всё</button>
         <button class="btn" id="resetStepsBtn" type="button">Свернуть</button>
       </div>
+      <div aria-hidden="true"><span id="evidence-avg"></span><span id="evidence-trains"></span><span id="evidence-overtake"></span><span id="evidence-work"></span></div>
       <div id="topicContent"></div>
     </article>
   </section>
@@ -431,6 +432,10 @@
   document.addEventListener('click',e=>{if(!e.target.closest('.hint-pop')&&!e.target.closest('.hint-trigger'))hideHint()});
   setTimeout(()=>{if(!sessionStorage.getItem('visualMathHint')){sessionStorage.setItem('visualMathHint','1');const el=document.querySelector('[data-hint="viz"]');if(el)showHint('viz',el)}},3000);
   renderAll();
+</script>
+
+<script id="historical-evidence-navigation">
+(()=>{function openEvidence(){const id=location.hash.slice(1);const allowed=['evidence-avg','evidence-trains','evidence-overtake','evidence-work'];if(!allowed.includes(id))return;const topic=id.slice('evidence-'.length);if(current!==topic)setTopic(topic);document.getElementById('topicContent').scrollIntoView({block:'start'});}window.addEventListener('hashchange',openEvidence);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openEvidence,{once:true});else openEvidence();})();
 </script>
 </body>
 </html>

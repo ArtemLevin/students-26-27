@@ -78,4 +78,21 @@
 <div class="modal" id="labModal" role="dialog" aria-modal="true" aria-labelledby="modalLabTitle"><div class="modalin"><button class="close" type="button" aria-label="Закрыть лабораторию">×</button><h2 id="modalLabTitle">Исследовательская геометрическая лаборатория</h2><div class="sim-stage"><svg id="simModalSvg" viewBox="0 0 720 405" aria-label="Увеличенная интерактивная модель"></svg></div></div></div>
 <div class="modal" id="posterModal" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle"><div class="modalin"><button class="close" type="button" aria-label="Закрыть плакат">×</button><h2 id="posterModalTitle">Наглядная памятка</h2><img class="poster-image" src="../images/25.08.26.png" alt="Увеличенная ментальная карта по планиметрии"></div></div>
 <script src="25.08.26-model.js?v=20260825-2"></script>
+<script>
+/* Heatmap evidence links: use the existing tab handler, without altering teaching content. */
+(() => {
+  const reviewed = new Set(["right","areas","circle"]);
+  function openEvidence() {
+    const id = location.hash.slice(1);
+    if (!reviewed.has(id)) return;
+    const target = document.getElementById(id);
+    const tab = [...document.querySelectorAll('button[data-tab]')].find(b => b.dataset.tab === id || b.getAttribute('aria-controls') === id);
+    if (!target || !tab) return;
+    if (!target.getClientRects().length || target.hidden) tab.click();
+    requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
+  }
+  window.addEventListener('hashchange', openEvidence);
+  openEvidence();
+})();
+</script>
 </body></html>

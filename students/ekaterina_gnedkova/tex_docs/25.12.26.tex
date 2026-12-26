@@ -1,0 +1,732 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tkz-euclide}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tabularx,booktabs,longtable}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{softgray}{HTML}{F1F4F4}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkaccent,
+    urlcolor=darkaccent
+}
+
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=5pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.35}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Стереометрия: цилиндр и конус}
+\fancyhead[R]{\small Екатерина Гнедкова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+    \par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+
+\newcommand{\important}[1]{%
+    \par\smallskip
+    {\color{darkaccent}\bfseries #1}
+    \par\smallskip
+}
+
+\tikzset{
+    flowstart/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=35mm,
+        minimum height=10mm,
+        align=center,
+        inner sep=4pt
+    },
+    flowproc/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=74mm,
+        minimum height=12mm,
+        align=center,
+        inner sep=5pt
+    },
+    flowcond/.style={
+        diamond,
+        aspect=2.7,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=45mm,
+        minimum height=15mm,
+        align=center,
+        inner sep=2pt
+    },
+    flowarrow/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    flowlabel/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small,
+        text=darkaccent
+    }
+}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульный лист
+%-----------------------------------------------------------------------
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+\vspace*{22mm}
+
+{\color{darkaccent}\Large\bfseries МАТЕМАТИКА}
+
+\vspace{17mm}
+
+{\Huge\bfseries Чек-лист}
+
+\vspace{7mm}
+
+{\LARGE\color{accent}
+Стереометрия: цилиндр\\[2mm]
+и конус}
+
+\vspace{16mm}
+
+{\large Подготовка к ЕГЭ по профильной математике}
+
+\vfill
+
+{\large Екатерина Гнедкова}
+
+\vspace{9mm}
+
+{\large 25.12.2026}
+
+\vspace{16mm}
+
+{\small
+Лёвин Артём Александрович\\
+эксклюзивно для Екатерины Гнедковой}
+
+\vspace{16mm}
+
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt]
+    (-6,0)
+    .. controls (-3.8,0.8) and (-2.1,-0.7) .. (0,0)
+    .. controls (2.2,0.7) and (4.0,-0.8) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.6pt);
+\end{tikzpicture}
+
+\end{center}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% Основной чек-лист
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}1. Площадь поверхности с вырезом}
+\sectionline
+
+Если из тела вырезают сквозную часть, площадь полной поверхности
+считается по трём слагаемым:
+\[
+\boxed{S_{\text{итог}}=S_{\text{исходная}}+S_{\text{добавочные}}-S_{\text{удалённые}}}.
+\]
+
+\begin{itemize}
+    \item \emph{Исходная} --- площадь полной поверхности фигуры до вырезания.
+    Для параллелепипеда с рёбрами \(a\), \(b\), \(c\):
+    \[
+    S=2(ab+ac+bc).
+    \]
+    \item \emph{Добавочные} --- стенки, которые появляются <<из воздуха>>
+    внутри выреза и вносят вклад в общую площадь.
+    \item \emph{Удалённые} --- куски исходной поверхности, которые вырезаются
+    безвозвратно (например, проёмы на передней и задней гранях).
+\end{itemize}
+
+\important{Пример 1. Параллелепипед со сквозным вырезом}
+
+Параллелепипед имеет размеры \(5\times7\times1\). Через него проходит
+сквозной вырез так, что внутри появляются две боковые стенки размером
+\(1\times1\), две стенки размером \(2\times1\), а на передней и задней
+гранях удаляются проёмы площадью \(2\) каждый.
+
+\emph{Шаг 1.} Площадь до вырезания:
+\[
+S_0=2(5\cdot7+5\cdot1+7\cdot1)=2(35+5+7)=2\cdot47=94.
+\]
+
+\emph{Шаг 2.} Добавочные стенки:
+\[
+\underbrace{1\cdot1+1\cdot1}_{\text{левая и правая}}
++
+\underbrace{2\cdot1+2\cdot1}_{\text{нижняя и верхняя}}
+=2+4=6.
+\]
+
+\emph{Шаг 3.} Удалённые проёмы:
+\[
+2+2=4.
+\]
+
+\emph{Итог:}
+\[
+S=94+6-4=96.
+\]
+
+\important{Важно про объём}
+
+Площадь поверхности после вырезания \emph{может} стать больше исходной ---
+это нормально. С объёмом так не бывает: если из тела что-то вырезали,
+объём только уменьшается.
+
+\section*{\color{darkaccent}2. Пирамида по вершинам куба}
+\sectionline
+
+Полезный приём: пирамиду можно рассматривать не только <<стоящей на полу>>.
+Если выбрать удобное основание, высота часто становится просто ребром фигуры.
+
+\important{Пример 2. Четыре вершины единичного куба}
+
+Возьмём вершины единичного куба \(A\), \(B\), \(B_1\), \(C_1\). Соединив их
+попарно, получаем тетраэдр. Его удобно рассматривать как пирамиду
+с основанием \(\triangle AB_1B\) и вершиной \(C_1\).
+
+Рёбра \(BA\), \(BB_1\) и \(B_1C_1\) --- это три взаимно перпендикулярных
+ребра куба длиной \(1\). Поэтому:
+\[
+S_{\text{осн}}=\frac12\cdot BA\cdot BB_1=\frac12\cdot1\cdot1=\frac12,
+\qquad
+h=B_1C_1=1.
+\]
+\[
+V=\frac13\cdot S_{\text{осн}}\cdot h
+=\frac13\cdot\frac12\cdot1=\frac16.
+\]
+
+Тот же ответ даёт и прямое вычисление: тетраэдр на трёх взаимно
+перпендикулярных рёбрах куба занимает ровно \(\frac16\) объёма куба.
+
+\section*{\color{darkaccent}3. Цилиндр: объём и площадь поверхности}
+\sectionline
+
+Цилиндр образован вращением прямоугольника вокруг одной из его сторон.
+В основании --- круг радиуса \(r\), высота цилиндра --- \(h\).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+    % нижнее основание
+    \draw[accent,line width=1pt] (-2,0) arc (180:360:2 and 0.55);
+    \draw[darkaccent,line width=1pt,dashed] (-2,0) arc (180:0:2 and 0.55);
+    \draw[accent,line width=1pt] (2,0) -- (2,4);
+    \draw[accent,line width=1pt] (-2,0) -- (-2,4);
+    % верхнее основание
+    \draw[accent,line width=1pt] (0,4) ellipse (2 and 0.55);
+    % радиус
+    \draw[thick,-{Stealth[length=2.4mm,width=1.8mm]}] (0,0) -- (2,0);
+    \node[below] at (1,-0.05) {\small \(r\)};
+    % высота
+    \draw[thick,-{Stealth[length=2.4mm,width=1.8mm]}] (2.9,0) -- (2.9,4);
+    \node[right] at (2.9,2) {\small \(h\)};
+    \fill[darkaccent] (0,0) circle (1.6pt);
+    \fill[darkaccent] (0,4) circle (1.6pt);
+\end{tikzpicture}
+\end{center}
+
+Объём и площади:
+\[
+V=S_{\text{осн}}\cdot h=\pi r^2 h,
+\]
+\[
+S_{\text{бок}}=2\pi r h
+\qquad\text{(длина окружности \(2\pi r\), умноженная на высоту)},
+\]
+\[
+S_{\text{полн}}=S_{\text{бок}}+2S_{\text{осн}}
+=2\pi r h+2\pi r^2=2\pi r\,(h+r).
+\]
+
+Вынесение общего множителя \(2\pi r\) за скобки делать каждый раз
+не обязательно, но полезно знать: иногда так удаётся сократить выражение.
+
+\important{Осевое сечение цилиндра}
+
+Если цилиндр распилить плоскостью через ось, получится прямоугольник
+со сторонами \(2r\) и \(h\):
+\[
+S_{\text{сечения}}=2rh.
+\]
+
+\important{Пример 3. Боковая поверхность через сечение}
+
+Площадь осевого сечения цилиндра равна \(\dfrac{2}{\pi}\).
+Найдём площадь его боковой поверхности.
+
+Сравним две формулы:
+\[
+S_{\text{сечения}}=2rh,
+\qquad
+S_{\text{бок}}=2\pi rh.
+\]
+Поделим вторую на первую --- множители \(2rh\) сокращаются:
+\[
+\frac{S_{\text{бок}}}{S_{\text{сечения}}}=\frac{2\pi rh}{2rh}=\pi.
+\]
+Отсюда
+\[
+S_{\text{бок}}=\pi\cdot S_{\text{сечения}}
+=\pi\cdot\frac{2}{\pi}=2.
+\]
+
+Приём <<поделить формулу на формулу>> работает всегда, когда в двух
+величинах участвуют одни и те же множители: лишнее сокращается,
+и от данных остаются только нужные.
+
+\section*{\color{darkaccent}4. Уровень воды и погружённая деталь}
+\sectionline
+
+Если в цилиндрический сосуд с водой опустить деталь, которая полностью
+скрыта водой, объём детали равен объёму <<добавочного цилиндра>> ---
+насколько поднялся уровень воды.
+
+\[
+\frac{V_{\text{детали}}}{V_{\text{воды}}}
+=\frac{H_{\text{прирост}}}{H_{\text{воды}}},
+\]
+поскольку площади оснований сосуда одинаковы и сокращаются.
+
+\important{Пример 4. Деталь в сосуде}
+
+Уровень воды в цилиндрическом сосуде был \(H_1=12\), после погружения
+детали стал на \(H_d=9\) выше. Тогда
+\[
+\frac{V_{\text{детали}}}{V_{\text{воды}}}=\frac{H_d}{H_1}=\frac{9}{12}=\frac34,
+\]
+то есть объём детали составляет \(\dfrac34\) объёма исходной воды.
+
+\section*{\color{darkaccent}5. Часть цилиндра и составные фигуры}
+\sectionline
+
+Объём части цилиндра, ограниченной двумя радиусами с центральным углом
+\(\alpha\), составляет ту же долю от объёма всего цилиндра, какую угол
+\(\alpha\) составляет от полного круга:
+\[
+\boxed{V_{\text{части}}=V_{\text{цилиндра}}\cdot\frac{\alpha}{360^\circ}}.
+\]
+
+\important{Пример 5. Часть цилиндра}
+
+Радиус основания цилиндра равен \(12\), высота равна \(6\). Найдём объём
+части цилиндра с центральным углом \(\alpha=60^\circ\). Ответ требуется
+в виде значения \(\dfrac{V}{\pi}\).
+
+\[
+V_{\text{части}}=\pi r^2 h\cdot\frac{\alpha}{360^\circ}
+=\pi\cdot144\cdot6\cdot\frac{60}{360}
+=864\pi\cdot\frac16=144\pi.
+\]
+В бланк записываем \(V/\pi=144\).
+
+\important{Противоположная часть}
+
+Если на чертеже цветом выделена часть, \emph{дополняющая} найденную до
+полного круга, её угол равен \(360^\circ-\alpha\). Например, если
+\(\alpha=90^\circ\), у противоположной части угол \(270^\circ\), и её объём
+в \(3\) раза больше объёма исходной части. Всегда смотрите, какая именно
+часть выделена на рисунке.
+
+\important{Пример 6. Составная фигура}
+
+Фигура состоит из двух частей: нижнего цилиндра с \(r=2\), \(h=3\)
+и верхней половины цилиндра с \(r=2\), \(h=1\).
+
+\[
+V_{\text{нижний}}=\pi\cdot2^2\cdot3=12\pi,
+\qquad
+V_{\text{верхний}}=\frac12\cdot\pi\cdot2^2\cdot1=2\pi.
+\]
+\[
+V=12\pi+2\pi=14\pi.
+\]
+
+Составную фигуру всегда режем на стандартные куски, считаем объём каждого
+и складываем. Если кусок --- половина или другая доля цилиндра, не забывайте
+множитель-долю.
+
+\section*{\color{darkaccent}6. Конус: объём и площадь поверхности}
+\sectionline
+
+Объём конуса:
+\[
+V=\frac13\pi r^2h.
+\]
+
+У конуса, кроме радиуса и высоты, есть третья важная линия ---
+\emph{образующая} \(l\): отрезок от вершины конуса до точки на окружности
+основания.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \draw[accent,line width=1pt] (-2,0) arc (180:360:2 and 0.5);
+    \draw[darkaccent,line width=1pt,dashed] (-2,0) arc (180:0:2 and 0.5);
+    \draw[accent,line width=1pt] (0,4) -- (-2,0);
+    \draw[accent,line width=1pt] (0,4) -- (2,0);
+    \draw[darkaccent,line width=1pt,dashed] (0,0) -- (0,4);
+    \draw[thick,-{Stealth[length=2.4mm,width=1.8mm]}] (0,0) -- (2,0);
+    \node[below] at (1,-0.05) {\small \(r\)};
+    \node[right] at (0.05,2) {\small \(h\)};
+    \node[left] at (-1.1,2.2) {\small \(l\)};
+    \fill[darkaccent] (0,0) circle (1.6pt);
+    \fill[darkaccent] (0,4) circle (1.6pt);
+\end{tikzpicture}
+\end{center}
+
+Площади поверхности:
+\[
+S_{\text{бок}}=\pi r l,
+\qquad
+S_{\text{полн}}=\pi r l+\pi r^2=\pi r\,(l+r).
+\]
+
+\important{Связь \(r\), \(h\) и \(l\)}
+
+Проведём радиус в точку основания, через которую проходит образующая.
+Получаем прямоугольный треугольник, в котором образующая --- гипотенуза:
+\[
+l^2=r^2+h^2.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoints{0/0/O, 4/0/B, 4/3/A}
+\tkzDrawSegments[accent,line width=1pt](O,B B,A A,O)
+\tkzDrawPoints[color=accent,fill=accent,size=3pt](O,B,A)
+\tkzLabelPoints[below,font=\small](O,B)
+\tkzLabelPoints[above right,font=\small](A)
+\tkzMarkRightAngle[accent,size=0.35](O,B,A)
+\tkzLabelSegment[below,color=black,font=\small,pos=0.5](O,B){$r$}
+\tkzLabelSegment[right,color=black,font=\small,pos=0.5](B,A){$h$}
+\tkzLabelSegment[above left,color=black,font=\small,pos=0.5](A,O){$l$}
+\end{tikzpicture}
+\end{center}
+
+Сечение конуса плоскостью через ось --- круг, а вместе с радиусами оно
+задаёт такие прямоугольные треугольники. Эта тройка \(r,h,l\) встречается
+почти в каждой задаче на конус.
+
+\section*{\color{darkaccent}7. Сечение конуса и подобие}
+\sectionline
+
+Если конус пересечь плоскостью, параллельной основанию, он делится на
+маленький конус сверху и усечённый конус снизу.
+
+\important{Ключевая идея}
+
+Пусть плоскость делит высоту конуса так, что коэффициент подобия равен
+\(k\). Тогда одновременно:
+\[
+h_{\text{мал}}=k\,h,\qquad
+r_{\text{мал}}=k\,r,\qquad
+l_{\text{мал}}=k\,l.
+\]
+Одно и то же \(k\) действует на высоту, радиус и образующую ---
+это прямое следствие подобия треугольников в осевом сечении.
+Если высота поделена в отношении \(m:n\) от вершины, то \(k=\dfrac{m}{m+n}\);
+при делении пополам \(k=\dfrac12\).
+
+\important{Пример 7. Объём отсечённого конуса}
+
+Плоскость, параллельная основанию, делит высоту конуса пополам. Объём
+исходного конуса равен \(12\). Найдём объём отсечённого (верхнего) конуса.
+
+Здесь \(k=\dfrac12\). Радиус уменьшится в \(2\) раза, высота --- в \(2\) раза,
+но в формуле объёма радиус стоит \emph{в квадрате}:
+\[
+V_{\text{мал}}=\frac13\pi(kr)^2(kh)=k^3\cdot V=\frac{1}{8}\cdot12=1{,}5.
+\]
+Объём уменьшился в \(k^3=8\) раз.
+
+Можно решать и честно: записать формулы объёмов для большого и малого
+конусов, поделить одну на другую и подставить зависимости. Ответ будет
+тем же, решение --- более строгим, но заметно более долгим. На экзамене
+экономим время и ищем хитрые, но аккуратные пути.
+
+\important{Пример 8. Боковая поверхность отсечённого конуса}
+
+Та же задача, только теперь площадь боковой поверхности исходного конуса
+равна \(12\). Какой будет площадь боковой поверхности отсечённого конуса?
+
+\[
+S_{\text{бок}}=\pi r l=\pi(kr)(kl)=k^2\cdot\pi rl,
+\]
+то есть боковая поверхность уменьшается в \(k^2=4\) раза:
+\[
+S_{\text{бок, мал}}=\frac{12}{4}=3.
+\]
+
+\important{Правило экспресс-анализа}
+
+Если все линейные размеры фигуры уменьшаются в \(k\) раз:
+\begin{itemize}
+    \item длины (высота, радиус, образующая) --- в \(k\) раз;
+    \item площади (боковая, полная поверхности, сечения) --- в \(k^2\) раз;
+    \item объёмы --- в \(k^3\) раз.
+\end{itemize}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема 1
+%-----------------------------------------------------------------------
+
+\clearpage
+
+\begin{center}
+{\large\bfseries\color{darkaccent}
+Алгоритм: площадь поверхности тела с вырезом}
+\end{center}
+
+\vspace{4mm}
+
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 12mm]
+    \node[flowstart] (start) {Есть тело с вырезом};
+    \node[flowproc, below=of start] (step1) {Посчитать площадь полной поверхности фигуры ДО вырезания};
+    \node[flowproc, below=of step1] (step2) {Найти добавочные стенки, появившиеся внутри выреза};
+    \node[flowproc, below=of step2] (step3) {Найти удалённые куски исходной поверхности};
+    \node[flowcond, below=of step3] (check) {Все стенки учтены?};
+    \node[flowproc, below=of check, text width=64mm] (step4) {$S=S_{\text{исх}}+S_{\text{доб}}-S_{\text{удал}}$};
+    \node[flowstart, below=of step4] (end) {Ответ};
+
+    \draw[flowarrow] (start) -- (step1);
+    \draw[flowarrow] (step1) -- (step2);
+    \draw[flowarrow] (step2) -- (step3);
+    \draw[flowarrow] (step3) -- (check);
+    \draw[flowarrow] (check) -- node[flowlabel, right] {да} (step4);
+    \draw[flowarrow] (check.west) -| node[flowlabel, above, pos=0.25] {нет} ++(-4.6,0) |- (step2.west);
+    \draw[flowarrow] (step4) -- (end);
+\end{tikzpicture}
+\end{center}
+
+\important{Напоминание}
+
+Площадь после вырезания может вырасти --- это нормально. Объём после
+вырезания всегда только уменьшается.
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема 2
+%-----------------------------------------------------------------------
+
+\begin{center}
+{\large\bfseries\color{darkaccent}
+Алгоритм: отсечённый конус через коэффициент подобия}
+\end{center}
+
+\vspace{4mm}
+
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 12mm]
+    \node[flowstart] (start) {Плоскость параллельна основанию};
+    \node[flowproc, below=of start] (step1) {Определить коэффициент $k$ по высоте};
+    \node[flowproc, below=of step1] (step2) {Малый конус: $h=kh$, $r=kr$, $l=kl$};
+    \node[flowcond, below=of step2] (check) {Что требуется?};
+    \node[flowproc, below left=10mm and -32mm of check, text width=44mm] (vol)
+        {Объём: $V_{\text{мал}}=k^3V$};
+    \node[flowproc, below right=10mm and -32mm of check, text width=44mm] (surf)
+        {Площади: $S_{\text{мал}}=k^2S$};
+    \node[flowstart, below=18mm of vol] (volend) {Ответ};
+    \node[flowstart, below=18mm of surf] (surfend) {Ответ};
+
+    \draw[flowarrow] (start) -- (step1);
+    \draw[flowarrow] (step1) -- (step2);
+    \draw[flowarrow] (step2) -- (check);
+    \draw[flowarrow] (check.south west) -| (vol.north);
+    \draw[flowarrow] (check.south east) -| (surf.north);
+    \draw[flowarrow] (vol) -- (volend);
+    \draw[flowarrow] (surf) -- (surfend);
+\end{tikzpicture}
+\end{center}
+
+\important{Проверка здравым смыслом}
+
+При \(k=\frac12\): объём уменьшается в \(8\) раз, площади --- в \(4\) раза.
+Если полученный объём оказался больше исходного --- где-то потерян множитель
+\(k^3\).
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Тренировочный блок}
+\sectionline
+
+Во всех заданиях, если ответ содержит \(\pi\), записывайте его в виде
+\(a\pi\). В задании 6 ответ требуется в виде значения \(\dfrac{V}{\pi}\).
+Чертёж делайте там, где он помогает увидеть сечение или подобие.
+
+\subsection*{\color{darkaccent}Базовый уровень}
+
+\begin{enumerate}
+    \item Радиус основания цилиндра равен \(5\), высота равна \(4\).
+    Найдите объём цилиндра.
+
+    \item Радиус основания цилиндра равен \(2\), высота равна \(7\).
+    Найдите площадь боковой поверхности цилиндра.
+
+    \item Радиус основания цилиндра равен \(3\), высота равна \(4\).
+    Найдите площадь полной поверхности цилиндра.
+
+    \item Осевое сечение цилиндра --- квадрат площадью \(64\).
+    Найдите площадь боковой поверхности цилиндра.
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Уровень выше среднего}
+
+\begin{enumerate}[resume]
+    \item В цилиндрический сосуд налили \(1200\ \text{см}^3\) воды. Уровень
+    воды достигал \(10\ \text{см}\). В сосуд полностью погрузили деталь,
+    после чего уровень воды поднялся до \(16\ \text{см}\). Найдите объём
+    детали. Ответ дайте в кубических сантиметрах.
+
+    \item Радиус основания цилиндра равен \(9\), высота равна \(4\). Найдите
+    объём части цилиндра, ограниченной двумя радиусами с центральным углом
+    \(60^\circ\). Ответ укажите в виде значения \(\dfrac{V}{\pi}\).
+
+    \item Фигура состоит из двух частей: нижнего цилиндра с радиусом \(3\)
+    и высотой \(2\) и верхней половины цилиндра с тем же радиусом \(3\)
+    и высотой \(2\). Найдите объём фигуры.
+
+    \item Радиус основания конуса равен \(3\), высота равна \(4\).
+    Найдите объём конуса.
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Сложный уровень}
+
+\begin{enumerate}[resume]
+    \item Радиус основания конуса равен \(6\), образующая равна \(10\).
+    Найдите площадь полной поверхности конуса.
+
+    \item Объём конуса равен \(96\). Плоскость, параллельная основанию,
+    делит высоту конуса пополам. Найдите объём отсечённого конуса.
+\end{enumerate}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Ответы}
+\sectionline
+
+\begin{longtable}{@{}cX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+\endhead
+1 & \(100\pi\) \\
+
+2 & \(28\pi\) \\
+
+3 & \(42\pi\) \\
+
+4 & \(64\pi\) \\
+
+5 & \(720\ \text{см}^3\) \\
+
+6 & \(54\) \\
+
+7 & \(27\pi\) \\
+
+8 & \(12\pi\) \\
+
+9 & \(96\pi\) \\
+
+10 & \(12\) \\
+\bottomrule
+\end{longtable}
+
+\vfill
+
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+
+\vspace{3mm}
+
+\begin{tabularx}{0.92\linewidth}{@{}>{\bfseries}p{43mm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+Тело с вырезом &
+Считайте: исходная площадь, плюс добавочные стенки, минус удалённые куски. \\
+
+Объём после вырезания &
+Он может только уменьшиться. Если вырос --- ошибка в вычислениях. \\
+
+Осевое сечение цилиндра &
+Прямоугольник \(2r\times h\); делите \(S_{\text{бок}}\) на \(S_{\text{сечения}}\), чтобы сократить \(2rh\). \\
+
+Уровень воды поднялся &
+Объём детали относится к объёму воды как прирост уровня к исходному уровню. \\
+
+Часть цилиндра &
+Умножьте объём цилиндра на \(\dfrac{\alpha}{360^\circ}\); следите, какая часть выделена на рисунке. \\
+
+Составная фигура &
+Разрежьте на стандартные куски и сложите их объёмы. \\
+
+В конусе даны \(r\) и \(h\) &
+Образующая из теоремы Пифагора: \(l^2=r^2+h^2\). \\
+
+Плоскость делит высоту &
+Один коэффициент \(k\) действует на \(r\), \(h\), \(l\): объём --- \(k^3\), площади --- \(k^2\). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

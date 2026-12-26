@@ -1,0 +1,241 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{geometry,microtype,icomma,booktabs,tabularx,enumitem,parskip,fancyhdr,setspace,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\geometry{left=23mm,right=23mm,top=23mm,bottom=22mm,headheight=16pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\onehalfspacing
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=*,itemsep=8pt,topsep=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Исследование функций}
+\fancyhead[R]{\small Марк Гукин}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\topic}[1]{\section*{\color{darkaccent}#1}}
+\newcommand{\checkitem}{\item[$\square$]}
+\newcommand{\ex}[1]{\par\medskip\textbf{\color{darkaccent}#1}\par}
+\tikzset{flow/.style={draw=accent,rounded corners=2pt,align=center,text width=10.4cm,minimum height=11mm,inner sep=5pt,font=\small},branch/.style={flow,text width=6.4cm},decision/.style={diamond,draw=accent,aspect=3,align=center,inner sep=2pt,font=\small,text width=4.1cm},terminal/.style={ellipse,draw=accent,align=center,minimum width=35mm,minimum height=9mm,font=\small},arr/.style={-{Stealth[length=2.6mm]},draw=darkaccent,thick}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{28mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{14mm}
+{\Huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Исследование функций\par
+\vspace{2mm} Экстремумы и наибольшее\\[2mm] и наименьшее значения\par}
+\vspace{15mm}
+{\large Производная и её применение\par}
+\vfill
+{\large Марк Гукин\par}
+\vspace{9mm}
+{6 декабря 2026 г.\par}
+\vspace{15mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Марка Гукина\par}
+\vspace{15mm}
+\begin{tikzpicture}
+\draw[accent,line width=.8pt] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\topic{1. Что требуется найти?}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Формулировка & Что записать в ответ \\
+\midrule
+Точка максимума & Значение $x_0$, при котором рост сменяется убыванием.\\
+Точка минимума & Значение $x_0$, при котором убывание сменяется ростом.\\
+Наибольшее значение на отрезке & Самое большое из подходящих значений $f(x)$.\\
+Наименьшее значение на отрезке & Самое маленькое из подходящих значений $f(x)$.\\
+\bottomrule
+\end{tabularx}
+
+\topic{2. Знаки производной и поведение функции}
+На промежутке, где $f'(x)>0$, функция возрастает; где $f'(x)<0$ — убывает. Если непрерывная в точке $x_0$ функция меняет характер монотонности, получаем экстремум.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \s/\l/\r/\m/\n/\txt in {0/+/ -/1/-1/Максимум,7/-/+/ -1/1/Минимум}{
+\begin{scope}[xshift=\s cm]
+\draw[->,gray] (0,0)--(5.5,0) node[right]{$x$};
+\draw (2.65,.12)--(2.65,-.12) node[below]{$x_0$};
+\node[accent] at (1.3,.55){$\l$};\node[accent] at (4,.55){$\r$};
+\draw[->,accent,thick] (.6,{1.0-.35*\m})--(2.25,{1.0+.35*\m});
+\draw[->,accent,thick] (3.05,{1.0-.35*\n})--(4.7,{1.0+.35*\n});
+\node[font=\small] at (2.65,-.95){\txt};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\ex{Пример 1. Точка максимума многочлена}
+Найдите точку максимума $f(x)=x^3-48x$.
+\[ f'(x)=3x^2-48=3(x-4)(x+4). \]
+\[f'(x)=0\quad\Longleftrightarrow\quad x=-4\ \text{или}\ x=4.\]
+В центральном интервале удобно взять $x=0$: $f'(0)=-48<0$. По обе стороны от корней производная положительна (корни простые).
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\draw[->] (0,0)--(12,0) node[right]{$x$};
+\foreach \x/\lab in {4/-4,8/4}{\draw (\x,.12)--(\x,-.12) node[below]{$\lab$};}
+\foreach \x/\sig in {2/+,6/-,10/+}{\node[accent] at (\x,.47){$\sig$};}
+\draw[->,accent,thick] (1,0.85)--(3,1.35);\draw[->,accent,thick] (5,1.35)--(7,.85);\draw[->,accent,thick] (9,.85)--(11,1.35);
+\end{tikzpicture}
+\end{center}
+Рост сменяется убыванием при $x=-4$. \textbf{Ответ: $-4$.}
+
+\ex{Выбор пробной точки}
+Если $f'(x)=-3(x-2)(x-3)$, то ноль лежит в левом интервале $(-\infty;2)$. Поэтому $f'(0)=-18<0$ определяет знак именно слева. В интервале $(2;3)$ знак плюс, справа от тройки --- минус.
+\clearpage
+\topic{3. Наибольшее и наименьшее значения на отрезке}
+Если функция непрерывна на $[a;b]$, для поиска её наибольшего и наименьшего значений:
+\begin{enumerate}[itemsep=2pt]
+\item Найдите производную и решите уравнение $f'(x)=0$.
+\item Оставьте внутренние точки отрезка; учтите также точки, где функция определена, но производная не существует.
+\item Найдите значения исходной функции в этих точках и на концах $a$, $b$.
+\item Сравните результаты. Если знаки производной однозначно показывают, где достигается нужный экстремум, можно ограничиться необходимыми вычислениями.
+\end{enumerate}
+\ex{Пример 2. Минимальное значение на отрезке}
+Найдите наименьшее значение $f(x)=x^3-27x$ на $[0;4]$.
+\[f'(x)=3x^2-27,\qquad f'(x)=0\Longleftrightarrow x=\pm3.\]
+Внутри заданного отрезка находится только $x=3$. До тройки производная отрицательна, после тройки положительна.
+\[ f(0)=0,\qquad f(3)=27-81=-54,\qquad f(4)=64-108=-44.\]
+\textbf{Ответ: $-54$.} Если бы требовалась точка минимума, ответом было бы число $3$.
+\topic{4. Как правильно расставлять знаки}
+\begin{itemize}
+\checkitem Отметьте нули производной и точки, в которых она не определена. Точки вне ОДЗ отметьте выколотыми и исключите из кандидатов на экстремум.
+\checkitem Для проверки берите любое удобное число строго внутри рассматриваемого интервала. Подстановка нуля удобна только тогда, когда ноль принадлежит этому интервалу и допустим.
+\checkitem Подставляйте пробное число в производную. Если сомневаетесь, проверяйте каждый интервал отдельно.
+\checkitem Для рациональной производной, записанной в виде произведения степеней линейных множителей, знак меняется при переходе через корень нечётной кратности и сохраняется при чётной кратности (после сокращения общих множителей). Исходные ограничения при сокращении сохраняются.
+\end{itemize}
+\textbf{Важно:} равенство $f'(x_0)=0$ само по себе не гарантирует экстремум. Например, у $f(x)=x^3$ производная $3x^2$ положительна с обеих сторон от нуля.
+\clearpage
+\topic{5. Дробные функции: производная частного}
+В используемом на занятии алгоритме сначала приведите выражение с дробью к общему знаменателю, запишите ОДЗ, затем примените правило:
+\[\left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2},\qquad v\ne0.\]
+\ex{Пример 3. Найдите точку минимума}
+\[ f(x)=x+25+\frac{25}{x}=\frac{x^2+25x+25}{x},\quad x\ne0.\]
+\[u=x^2+25x+25,\quad u'=2x+25,\qquad v=x,\quad v'=1.\]
+Подставьте вычисленные производные сразу в формулу:
+\begin{align*}
+f'(x)&=\frac{(2x+25)x-1\cdot(x^2+25x+25)}{x^2}\\
+&=\frac{2x^2+25x-x^2-25x-25}{x^2}\\
+&=\frac{x^2-25}{x^2}=\frac{(x-5)(x+5)}{x^2}.
+\end{align*}
+Дробь равна нулю, когда числитель равен нулю, а знаменатель отличен от нуля. Получаем $x=-5$ и $x=5$. Точка $0$ исключена из ОДЗ: отметьте её выколотой.
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\draw[->] (0,0)--(13,0) node[right]{$x$};
+\foreach \x/\lab in {3.25/-5,9.75/5}{\draw (\x,.12)--(\x,-.12) node[below]{$\lab$};}
+\draw[fill=white,accent,thick] (6.5,0) circle (2.4pt);\node[below] at (6.5,-.12){$0$};
+\foreach \x/\sig in {1.6/+,4.85/-,8.1/-,11.4/+}{\node[accent] at (\x,.5){$\sig$};}
+\foreach \a/\b/\y/\z in {.7/2.5/.9/1.4,4/5.8/1.4/.9,7.2/9/1.4/.9,10.5/12.3/.9/1.4}{\draw[->,accent,thick] (\a,\y)--(\b,\z);}
+\end{tikzpicture}
+\end{center}
+При $x\ne0$ знаменатель $x^2$ всегда положителен. Например, $f'(1)=f'(-1)=-24$. Поэтому знак у нуля сохраняется. Сам ноль не является точкой экстремума. При $x=5$ знак меняется с минуса на плюс.
+
+\textbf{Ответ: $5$.}
+
+\textbf{Самопроверка.} Минус перед $uv'$ относится ко всему произведению. При раскрытии скобок меняются знаки всех его слагаемых.
+\clearpage
+\topic{6. Степенные функции с корнем}
+\[ (x^r)'=rx^{r-1}\ (x>0),\qquad x^{3/2}=x\sqrt{x}\ (x\ge0).\]
+Для $x>0$ производная $x\sqrt{x}$ равна $\dfrac{3\sqrt{x}}{2}$. При исследовании функции с таким корнем учитывайте границу области определения $x=0$.
+\ex{Пример 4. Найдите наименьшее значение на $[1;9]$}
+\[ f(x)=x^{3/2}-3x+1,\qquad x\ge0.\]
+\[ f'(x)=\frac32\sqrt{x}-3=\frac{3\sqrt{x}-6}{2}.\]
+\[f'(x)=0\Longleftrightarrow \sqrt{x}=2\Longleftrightarrow x=4.\]
+На $(0;4)$ производная отрицательна, на $(4;+\infty)$ положительна. На отрезке $[1;9]$ функция сначала убывает, затем возрастает.
+\[f(4)=4^{3/2}-12+1=(2^2)^{3/2}-12+1=8-12+1=-3.\]
+\textbf{Ответ: $-3$.}
+\topic{7. Тригонометрические функции}
+\[ (\sin x)'=\cos x,\qquad (\cos x)'=-\sin x.\]
+При исследовании тригонометрической функции на отрезке выбирайте корни уравнения $f'(x)=0$ только внутри этого отрезка. Знаки проверяйте на каждом полученном промежутке. Используйте табличные значения в радианах.
+\ex{Пример 5. Найдите наибольшее значение на $[0;\pi/2]$}
+\[f(x)=4\sqrt2\cos x+4x-\pi+4.\]
+\[f'(x)=-4\sqrt2\sin x+4=0\Longleftrightarrow \sin x=\frac{\sqrt2}{2}.\]
+Единственный корень на отрезке: $x=\pi/4$. До него производная положительна, после него отрицательна (синус возрастает на $[0;\pi/2]$).
+\[ f\left(\frac\pi4\right)=4\sqrt2\cdot\frac{\sqrt2}{2}+\pi-\pi+4=8.\]
+\textbf{Ответ: $8$.} Даже единственный корень производной требует проверки типа экстремума.
+\clearpage
+\topic{Алгоритм: исследование функции}
+\thispagestyle{empty}
+\begin{center}
+\vspace{5mm}
+\begin{tikzpicture}[node distance=7mm]
+\node[terminal] (start) {Начало};
+\node[flow,below=of start] (domain) {Запишите ОДЗ и при наличии заданный отрезок};
+\node[flow,below=of domain] (deriv) {Найдите $f'(x)$; упростите выражение};
+\node[flow,below=of deriv] (zeros) {Решите $f'(x)=0$; отметьте нули, точки неопределённости и границы области исследования};
+\node[flow,below=of zeros] (sign) {Определите знаки $f'(x)$ на промежутках и характер монотонности};
+\node[decision,below=9mm of sign] (choose) {Требуется точка экстремума?};
+\node[branch,below=14mm of choose,xshift=-3.85cm] (point) {Найдите нужную внутреннюю точку смены монотонности: $+\to-$ или $-\to+$};
+\node[branch,below=14mm of choose,xshift=3.85cm] (value) {Вычислите $f(x)$ в допустимых внутренних критических точках и на концах отрезка; сравните};
+\node[branch,below=of point] (ansx) {Запишите абсциссу $x_0$ (или сообщите об отсутствии нужной точки)};
+\node[branch,below=of value] (ansy) {Запишите наибольшее или наименьшее значение функции};
+\node[terminal,below=12mm of $(ansx.south)!0.5!(ansy.south)$] (end) {Ответ};
+\foreach \a/\b in {start/domain,domain/deriv,deriv/zeros,zeros/sign,sign/choose,point/ansx,value/ansy}{\draw[arr] (\a)--(\b);}
+\draw[arr] (choose.west) -| node[pos=.25,above,font=\small]{Да} (point.north);
+\draw[arr] (choose.east) -| node[pos=.25,above,font=\small]{Нет} (value.north);
+\draw[arr] (ansx.south) |- (end.west);
+\draw[arr] (ansy.south) |- (end.east);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\topic{Тренировочный блок}
+В каждом задании найдите производную, отметьте необходимые точки и определите знаки. Если требуется значение на отрезке, учитывайте его концы. Запишите ответ в требуемой форме.
+\begin{enumerate}[itemsep=8pt]
+\item Найдите точку максимума функции $f(x)=x^3-12x$.
+\item Найдите точку минимума функции $f(x)=-x^3+27x$.
+\item Найдите наименьшее значение функции $f(x)=x^3-12x$ на отрезке $[0;3]$.
+\item Найдите наибольшее значение функции $f(x)=x^3-12x$ на отрезке $[-3;5]$.
+\item Найдите точку минимума функции $f(x)=x+7+\dfrac{16}{x}$.
+\item Найдите точку максимума функции $f(x)=x-2+\dfrac{36}{x}$.
+\item Найдите наименьшее значение функции $f(x)=x\sqrt{x}-6x+5$ на отрезке $[1;25]$.
+\item Найдите точку максимума функции $f(x)=-x^{3/2}+\dfrac92 x+1$.
+\item Найдите наибольшее значение функции
+\[f(x)=2\sqrt2\cos x+2x-\frac\pi2\]
+на отрезке $\left[0;\dfrac\pi2\right]$.
+\item Найдите наименьшее значение функции
+\[f(x)=-4\cos x-2\sqrt3\,x+\frac{2\sqrt3\pi}{3}\]
+на отрезке $\left[0;\dfrac\pi2\right]$.
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{.9\linewidth}{@{}r X l@{}}
+\toprule
+№ & Что требуется найти & Ответ\\
+\midrule
+1 & Точка максимума & $-2$\\
+2 & Точка минимума & $-3$\\
+3 & Наименьшее значение & $-16$\\
+4 & Наибольшее значение & $65$\\
+5 & Точка минимума & $4$\\
+6 & Точка максимума & $-6$\\
+7 & Наименьшее значение & $-27$\\
+8 & Точка максимума & $9$\\
+9 & Наибольшее значение & $2$\\
+10 & Наименьшее значение & $-2$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\topic{Итоговый чек-лист самопроверки}
+\begin{itemize}[itemsep=5pt]
+\checkitem Я различаю точку экстремума и значение функции.
+\checkitem Я записываю ОДЗ и отмечаю выколотые точки.
+\checkitem Я вычисляю $u'$ и $v'$ перед подстановкой в правило частного; раскрываю скобки со знаком минус аккуратно.
+\checkitem Я проверяю знаки производной числами из нужных интервалов и учитываю кратность корней.
+\checkitem Я отбираю корни с учётом области исследования и проверяю концы отрезка.
+\checkitem Я подставляю найденную абсциссу в исходную функцию, если требуется её значение.
+\end{itemize}
+\end{document}

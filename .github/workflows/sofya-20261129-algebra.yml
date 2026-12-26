@@ -1,0 +1,34 @@
+name: Sofia 29 November algebra
+on:
+  pull_request:
+    paths:
+      - 'students/sofya_kalney/site/29.11.26*.html'
+      - 'students/sofya_kalney/site/tests/29.11.26.browser.mjs'
+      - '.github/workflows/sofya-20261129-algebra.yml'
+  push:
+    branches: [main, lesson/sofya-kalney-2026-11-29]
+    paths:
+      - 'students/sofya_kalney/site/29.11.26*.html'
+      - 'students/sofya_kalney/site/tests/29.11.26.browser.mjs'
+      - '.github/workflows/sofya-20261129-algebra.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    name: Algebra and inverse substitution browser QA
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SOFYA_REVIEW_ARTIFACTS: sofya-20261129-review-artifacts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node students/sofya_kalney/site/tests/29.11.26.browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sofya-20261129-browser-review
+          path: sofya-20261129-review-artifacts/*.png
+          if-no-files-found: warn

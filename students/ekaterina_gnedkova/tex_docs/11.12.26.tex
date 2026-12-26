@@ -1,0 +1,352 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=20mm,headheight=25pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{microtype,xcolor,tikz,tkz-euclide,booktabs,tabularx,enumitem,fancyhdr,setspace,titlesec}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\onehalfspacing
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=5pt,topsep=4pt}
+\titleformat{\section}{\Large\color{darkaccent}}{\thesection.}{0.45em}{}[\vspace{3pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{9pt}
+\newcommand{\subhead}[1]{\par\medskip\textcolor{darkaccent}{\textbf{#1}}\par\smallskip}
+\newcommand{\Sb}{S_{\text{бок}}}
+\newcommand{\Sp}{S_{\text{полн}}}
+\newcommand{\So}{S_{\text{осн}}}
+\newcommand{\Po}{P_{\text{осн}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Куб и прямые призмы}
+\fancyhead[R]{\small Екатерина Гнедкова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height\headrulewidth\hfill}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{28mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{16mm}
+{\huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Куб и прямые призмы\\[3pt] Площади, объёмы и сечения\par}
+\vspace{16mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\large Екатерина Гнедкова\par}
+\vspace{9mm}
+11 декабря 2026 г.\par
+\vspace{15mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Екатерины Гнедковой\par}
+\vspace{17mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,0.75) and (4,-0.75) .. (6,0) .. controls (8,0.75) and (10,-0.75) .. (12,0);
+\end{tikzpicture}
+\vspace{4mm}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Куб: четыре основные формулы}
+Пусть $a>0$ — ребро куба. Каждая грань является квадратом со стороной $a$.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+\toprule
+Величина & Формула \\
+\midrule
+Объём & $V=a^3$ \\
+Площадь полной поверхности (6 граней) & $\Sp=6a^2$ \\
+Диагональ грани (квадрата) & $d=a\sqrt2$ \\
+Диагональ куба (пространственная) & $D=a\sqrt3$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\begin{minipage}[t]{.48\linewidth}
+\vspace{0pt}
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){A}\tkzDefPoint(3,0){B}\tkzDefPoint(3.9,.95){C}\tkzDefPoint(.9,.95){D}
+\tkzDefPoint(0,3){E}\tkzDefPoint(3,3){F}\tkzDefPoint(3.9,3.95){G}\tkzDefPoint(.9,3.95){H}
+\tkzDrawSegments[line width=.7pt](A,B B,C C,G G,H H,E E,A E,F F,B F,G)
+\tkzDrawSegments[dashed,gray](A,D D,C D,H)
+\tkzDrawSegment[accent,line width=1.1pt](A,F)
+\tkzDrawSegment[darkaccent,dashed,line width=1.1pt](A,G)
+\tkzLabelPoints[below](A,B)\tkzLabelPoints[right](C,G)\tkzLabelPoints[above](E,F,H)
+\tkzLabelPoints[left](D)
+\node[below] at (1.5,0) {$a$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\vspace{0pt}
+\textcolor{accent}{$AF=d$} — диагональ грани.\\
+\textcolor{darkaccent}{$AG=D$} — диагональ куба.
+\[
+ d^2=a^2+a^2,
+\]
+\[
+ D^2=d^2+a^2=3a^2.
+\]
+\end{minipage}
+\subhead{Пример. Увеличение ребра в три раза}
+Если $a_2=3a_1$, то запишем отношение объёмов:
+\[
+\frac{V_2}{V_1}=\frac{a_2^3}{a_1^3}=\left(\frac{a_2}{a_1}\right)^3=3^3=27.
+\]
+Объём увеличится в 27 раз. Площадь поверхности при этом увеличится в $3^2=9$ раз. Вообще при увеличении ребра в $k$ раз ($k>1$) объём увеличивается в $k^3$ раз, площадь — в $k^2$ раз.
+\textbf{Проверяйте формулировку:} «в 3 раза» означает $a_2=3a_1$; «на 3» означает $a_2=a_1+3$.
+\clearpage
+\section{Прямая призма: единая система формул}
+Призма имеет два равных многоугольных основания в параллельных плоскостях. У прямой призмы боковые рёбра перпендикулярны основаниям, поэтому длина бокового ребра равна высоте $h$. Правильная призма — прямая призма с правильным многоугольником в основании.
+\[
+V=\So h,\qquad
+\Sb=\Po h,\qquad
+\Sp=\Sb+2\So.
+\]
+Вторая формула следует из того, что боковые грани прямой призмы — прямоугольники высоты $h$. Их площади складываются: $a_1h+\dots+a_nh=(a_1+\dots+a_n)h$.
+\subhead{Формулы планиметрии для основания}
+\begin{center}
+\renewcommand{\arraystretch}{1.65}
+\begin{tabularx}{\linewidth}{@{}Xll@{}}
+\toprule
+Основание & Периметр $P$ & Площадь $S$\\
+\midrule
+Равносторонний треугольник & $3a$ & $\dfrac{\sqrt3}{4}a^2$\\
+Квадрат & $4a$ & $a^2$\\
+Ромб & $4a$ & $\dfrac{d_1d_2}{2}=a^2\sin\alpha$\\
+Параллелограмм & $2(a+b)$ & $ab\sin\alpha$\\
+Правильный шестиугольник & $6a$ & $\dfrac{3\sqrt3}{2}a^2$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Здесь $a,b$ — длины сторон, $d_1,d_2$ — диагонали ромба, $\alpha$ — угол между соседними сторонами. У правильной четырёхугольной призмы в основании лежит квадрат; ромб произвольного вида также может быть основанием прямой призмы.
+\subhead{Пример. Объём правильной треугольной призмы}
+Все рёбра равны $\sqrt3$. Значит, $a=h=\sqrt3$, а в основании — равносторонний треугольник.
+\[
+\So=\frac{\sqrt3}{4}(\sqrt3)^2=\frac{3\sqrt3}{4},
+\qquad V=\frac{3\sqrt3}{4}\cdot\sqrt3=\frac94=2{,}25.
+\]
+\textbf{Ключевая идея:} сначала определите фигуру в основании, затем выберите формулу площади или периметра. Боковое ребро и сторона основания в общем случае различны.
+\clearpage
+\section{Ромб в основании призмы}
+\begin{minipage}[t]{.38\linewidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=.95]
+\tkzDefPoint(-2,0){A}\tkzDefPoint(0,1.5){B}\tkzDefPoint(2,0){C}\tkzDefPoint(0,-1.5){D}\tkzDefPoint(0,0){O}
+\tkzDrawPolygon[line width=.8pt](A,B,C,D)
+\tkzDrawSegments[accent](A,C B,D)
+\tkzMarkRightAngle[size=.23](C,O,B)
+\tkzLabelPoints[left](A)\tkzLabelPoints[above](B)\tkzLabelPoints[right](C)\tkzLabelPoints[below](D)\tkzLabelPoints[below left](O)
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.57\linewidth}
+\vspace{0pt}
+Диагонали ромба перпендикулярны и делятся точкой пересечения пополам. По теореме Пифагора сторона ромба равна
+\[
+a=\sqrt{\left(\frac{d_1}{2}\right)^2+\left(\frac{d_2}{2}\right)^2}.
+\]
+Отсюда можно найти и периметр $4a$.
+\end{minipage}
+\subhead{Пример. Площадь полной поверхности}
+В основании прямой призмы лежит ромб с диагоналями 3 и 4. Боковое ребро равно 5. Найдите площадь полной поверхности.
+\begin{enumerate}[label=\arabic*)]
+\item Найдём сторону ромба:
+\[
+a=\sqrt{\left(\frac32\right)^2+\left(\frac42\right)^2}=\sqrt{2{,}25+4}=2{,}5.
+\]
+\item Найдём периметр основания и боковую поверхность:
+\[
+\Po=4\cdot2{,}5=10,\qquad \Sb=10\cdot5=50.
+\]
+\item Найдём площадь одного основания:
+\[
+\So=\frac{3\cdot4}{2}=6.
+\]
+\item Сложим площади всех граней:
+\[
+\Sp=50+2\cdot6=62.
+\]
+\end{enumerate}
+\textbf{Ответ:} 62.
+\subhead{Если требуется объём или высота}
+В этой же призме $V=6\cdot5=30$. Если известен объём и площадь основания, высота равна $h=V/\So$. При известных боковой поверхности и периметре основания используйте $h=\Sb/\Po$.
+\clearpage
+\section{Правильный шестиугольник}
+\begin{minipage}[t]{.48\linewidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=1.02]
+\tkzDefPoint(-2.2,0){A}\tkzDefPoint(-1.1,1.9052559){B}\tkzDefPoint(1.1,1.9052559){C}\tkzDefPoint(2.2,0){D}\tkzDefPoint(1.1,-1.9052559){E}\tkzDefPoint(-1.1,-1.9052559){F}\tkzDefPoint(0,0){O}
+\fill[accent!7] (A)--(B)--(C)--(D)--cycle;
+\tkzDrawPolygon[line width=.8pt](A,B,C,D,E,F)
+\tkzDrawSegments[gray,dashed](O,B O,C O,E O,F)
+\tkzDrawSegment[accent,line width=1pt](A,D)
+\tkzDrawSegment[darkaccent,dashed,line width=1pt](B,F)
+\tkzLabelPoints[left](A)\tkzLabelPoints[above](B,C)\tkzLabelPoints[right](D)\tkzLabelPoints[below](E,F,O)
+\node[above] at (0,1.9052559) {$a$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\vspace{0pt}
+Все стороны равны $a$, все внутренние углы равны $120^\circ$. Отрезки, соединяющие центр $O$ с вершинами, делят шестиугольник на шесть равносторонних треугольников со стороной $a$.
+\[
+P=6a,\qquad S=\frac{3\sqrt3}{2}a^2.
+\]
+\end{minipage}
+\subhead{Два вида диагоналей}
+Малая диагональ $BF$ соединяет вершины через одну. По теореме косинусов в треугольнике $ABF$:
+\begin{align*}
+BF^2&=AB^2+AF^2-2AB\cdot AF\cos120^\circ\\
+&=a^2+a^2-2a^2\left(-\frac12\right)=3a^2,\\
+BF&=a\sqrt3.
+\end{align*}
+Большая диагональ $AD$ соединяет противоположные вершины и проходит через центр. Так как $AO=OD=a$, получаем $AD=2a$.
+\subhead{Половина шестиугольника — трапеция}
+Диагональ $AD$ делит правильный шестиугольник на две равные трапеции. Для трапеции $ABCD$:
+\[
+P_{ABCD}=AB+BC+CD+DA=5a,
+\qquad S_{ABCD}=\frac{3\sqrt3}{4}a^2.
+\]
+\textbf{Важно:} площадь половины шестиугольника составляет половину исходной площади; периметр этой трапеции составляет $5/6$ исходного периметра. Диагональ $AD$ становится новой стороной трапеции.
+\clearpage
+\section{Метод отношения величин}
+Если известна величина исходной фигуры и требуется найти одноимённую величину другой фигуры, полезно разделить соответствующие формулы. Это позволяет сократить общие множители и избежать лишних вычислений.
+Для двух прямых призм положительной высоты $h_1,h_2$:
+\[
+\frac{V_2}{V_1}=\frac{S_2h_2}{S_1h_1},\qquad
+\frac{S_{\text{бок},2}}{S_{\text{бок},1}}=\frac{P_2h_2}{P_1h_1},
+\]
+где $S_i,P_i$ — площадь и периметр основания соответствующей призмы. При равных высотах сокращается $h$.
+\subhead{Пример 1. Сечение через среднюю линию треугольника}
+\begin{minipage}[t]{.38\linewidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=.87]
+\tkzDefPoint(1.9,3.25){A}\tkzDefPoint(0,0){B}\tkzDefPoint(4.1,0){C}
+\tkzDefMidPoint(A,B)\tkzGetPoint{M}\tkzDefMidPoint(A,C)\tkzGetPoint{T}
+\fill[accent!9] (A)--(M)--(T)--cycle;
+\tkzDrawPolygon(A,B,C)\tkzDrawSegment[accent,line width=1pt](M,T)
+\tkzLabelPoints[above](A)\tkzLabelPoints[below](B,C)\tkzLabelPoints[left](M)\tkzLabelPoints[right](T)
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.57\linewidth}
+\vspace{0pt}
+Плоскость проходит через среднюю линию $MT$ основания прямой треугольной призмы параллельно боковым рёбрам. Исходная боковая поверхность равна 12. Найдём боковую поверхность отсечённой призмы с основанием $AMT$.
+\end{minipage}
+По свойству средней линии $AM=AB/2$, $AT=AC/2$, $MT=BC/2$. Высоты двух призм совпадают.
+\[
+\frac{S_{\text{бок},2}}{S_{\text{бок},1}}
+=\frac{(AM+MT+AT)h}{(AB+BC+AC)h}
+=\frac12.
+\]
+Следовательно, $S_{\text{бок},2}=12/2=6$. При этом площади оснований относятся как $1:4$, поскольку коэффициент подобия равен $1/2$. Объём отсечённой призмы составляет $1/4$ исходного объёма.
+\subhead{Пример 2. Сечение правильной шестиугольной призмы}
+\begin{minipage}[t]{.39\linewidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}[scale=.82]
+\tkzDefPoint(-2,0){A}\tkzDefPoint(-1,.72){B}\tkzDefPoint(1,.72){C}\tkzDefPoint(2,0){D}\tkzDefPoint(1,-.72){E}\tkzDefPoint(-1,-.72){F}
+\tkzDefPoint(-2,2.4){AA}\tkzDefPoint(-1,3.12){BB}\tkzDefPoint(1,3.12){CC}\tkzDefPoint(2,2.4){DD}\tkzDefPoint(1,1.68){EE}\tkzDefPoint(-1,1.68){FF}
+\fill[accent!12] (A)--(D)--(DD)--(AA)--cycle;
+\tkzDrawSegments[dashed,gray](A,B B,C C,D B,BB C,CC)
+\tkzDrawSegments[line width=.7pt](D,E E,F F,A A,AA D,DD E,EE F,FF)
+\tkzDrawPolygon[line width=.7pt](AA,BB,CC,DD,EE,FF)
+\tkzDrawSegments[accent,line width=1pt](A,AA AA,DD DD,D)
+\tkzDrawSegment[accent,dashed,line width=.9pt](A,D)
+\tkzLabelPoints[left](A)\tkzLabelPoints[right](D)
+\tkzLabelPoint[left](AA){$A_1$}\tkzLabelPoint[right](DD){$D_1$}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.56\linewidth}
+\vspace{0pt}
+Плоскость через большую диагональ $AD$ и параллельно боковым рёбрам отсекает призму с основанием-трапецией $ABCD$. Пусть исходная боковая поверхность равна 36.
+\end{minipage}
+\[
+\frac{S_{\text{бок},2}}{S_{\text{бок},1}}=\frac{5ah}{6ah}=\frac56,
+\qquad S_{\text{бок},2}=36\cdot\frac56=30.
+\]
+Новая грань сечения входит в боковую поверхность отсечённой призмы. Поэтому половина объёма не означает половину боковой поверхности.
+\clearpage
+\section*{Алгоритм: отношение площадей и объёмов}
+\vfill
+\begin{center}
+\begin{tikzpicture}[
+node distance=8mm,
+start/.style={ellipse,draw=accent,minimum width=7cm,minimum height=9mm,align=center},
+act/.style={rounded corners=2pt,draw=accent,align=center,text width=10.4cm,minimum height=12mm,inner sep=5pt},
+arr/.style={-{Stealth[length=2.7mm]},draw=darkaccent,line width=.7pt}]
+\node[start] (s) {Известна величина первой фигуры};
+\node[act,below=of s] (a) {Определите, что требуется найти: объём, боковую или полную поверхность второй фигуры.};
+\node[act,below=of a] (b) {Постройте чертёж оснований. Определите связи между сторонами, площадями, периметрами и высотами.};
+\node[act,below=of b] (c) {Запишите формулы двух одноимённых величин $Q_1$ и $Q_2$. Для полной поверхности учтите оба основания.};
+\node[act,below=of c] (d) {Составьте дробь $Q_2/Q_1$ и подставьте известные соотношения. Сократите общие ненулевые множители.};
+\node[act,below=of d] (e) {Найдите отношение $r=Q_2/Q_1$. Вычислите искомую величину: $Q_2=rQ_1$.};
+\node[act,below=of e] (f) {Проверьте, включены ли новые грани сечения в площадь поверхности, и запишите ответ.};
+\node[start,below=of f] (g) {Искомая величина найдена};
+\foreach \u/\v in {s/a,a/b,b/c,c/d,d/e,e/f,f/g}{\draw[arr] (\u) -- (\v);}
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\section*{Тренировочный блок}
+В каждом задании выпишите исходную формулу, выполните подстановку и запишите ответ. В задачах на сечения сделайте чертёж основания. Все длины даны в одинаковых единицах.
+\subhead{Базовый и средний уровни}
+\begin{enumerate}[label=\arabic*.]
+\item Ребро куба увеличили в 4 раза. Во сколько раз увеличился объём куба?
+\item Площадь полной поверхности куба равна 96. Найдите длину диагонали грани куба.
+\item Диагональ грани куба равна $5\sqrt2$. Найдите длину пространственной диагонали и объём куба.
+\item Найдите объём правильной треугольной призмы, все рёбра которой равны $2\sqrt3$.
+\item Объём правильной треугольной призмы равен $36\sqrt3$, а сторона её основания равна 6. Найдите высоту призмы.
+\item Основание прямой призмы — ромб с диагоналями 6 и 8. Боковое ребро равно 7. Найдите площадь полной поверхности призмы.
+\end{enumerate}
+\subhead{Уровень выше среднего}
+\begin{enumerate}[label=\arabic*.,start=7]
+\item Сторона основания правильной шестиугольной призмы равна 4, высота равна 3. Найдите объём призмы и площадь её боковой поверхности.
+\item В правильном шестиугольнике малая диагональ равна $6\sqrt3$. Найдите большую диагональ и площадь шестиугольника.
+\item Боковая поверхность прямой треугольной призмы равна 40, объём равен 96. Плоскость, проходящая через среднюю линию основания параллельно боковым рёбрам, отсекает призму с треугольным основанием. Найдите её боковую поверхность и объём.
+\item Боковая поверхность правильной шестиугольной призмы равна 54, объём равен 120. Через большую диагональ основания проведена плоскость, параллельная боковым рёбрам. Найдите боковую поверхность и объём одной из двух полученных призм.
+\end{enumerate}
+\clearpage
+\section*{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}rX@{}}
+\toprule
+№ & Ответ\\
+\midrule
+1 & В 64 раза\\
+2 & $4\sqrt2$\\
+3 & $D=5\sqrt3$, $V=125$\\
+4 & $18$\\
+5 & $4$\\
+6 & $188$\\
+7 & $V=72\sqrt3$, $\Sb=72$\\
+8 & Большая диагональ: $12$; площадь: $54\sqrt3$\\
+9 & $\Sb=20$, $V=24$\\
+10 & $\Sb=45$, $V=60$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\subhead{Итоговая памятка}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие\\
+\midrule
+Куб, диагональ & Уточните, диагональ грани это или диагональ куба.\\
+Боковая поверхность & Найдите периметр основания и умножьте на высоту.\\
+Полная поверхность & Добавьте две площади оснований к боковой поверхности.\\
+Ромб и диагонали & Используйте их половины для вычисления стороны.\\
+Сечение призмы & Найдите новый периметр и площадь основания.\\
+Известна одноимённая величина & Запишите отношение формул, сократите общие множители.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{document}

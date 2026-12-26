@@ -16,14 +16,18 @@ const EXACT_PATHS=new Set([
   'scripts/publish-lesson.mjs',
   'scripts/student.mjs',
   'scripts/ci/student-dashboard-scope.mjs',
-  'scripts/ci/test-student-dashboard-scope.mjs'
+  'scripts/ci/test-student-dashboard-scope.mjs',
+  'scripts/ci/merge-gate.mjs',
+  'scripts/ci/test-merge-gate.mjs'
 ]);
 const PREFIXES=[
+  'scripts/ci/',
   'shared/student-dashboard/',
   'shared/practice/',
   'pipeline/practice/',
   'pipeline/lessons/',
   'pipeline/student/',
+  'pipeline/fs/',
   'pipeline/migration/',
   'pipeline/schemas/',
   'design-system/'

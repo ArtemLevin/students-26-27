@@ -1,0 +1,565 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+% Замена шрифта для корректной компиляции кириллицы sans-serif
+\DeclareFontFamily{T2A}{phv}{}
+\DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+\DeclareFontShape{T2A}{phv}{bx}{n}{<->ssub*cmss/bx/n}{}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{softgray}{HTML}{F1F4F4}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkaccent,
+    urlcolor=darkaccent
+}
+
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=5pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.35}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Квадрат суммы и квадрат разности}
+\fancyhead[R]{\small Кирилл Зиновьев}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+    \par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+
+\newcommand{\important}[1]{%
+    \par\smallskip
+    {\color{darkaccent}\bfseries #1}
+    \par\smallskip
+}
+
+\tikzset{
+    flowstart/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=52mm,
+        minimum height=10mm,
+        align=center,
+        inner sep=4pt
+    },
+    flowproc/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=66mm,
+        minimum height=12mm,
+        align=center,
+        inner sep=5pt
+    },
+    flowprocside/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=42mm,
+        minimum height=12mm,
+        align=center,
+        inner sep=5pt
+    },
+    flowcond/.style={
+        diamond,
+        aspect=2,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=30mm,
+        minimum height=14mm,
+        align=center,
+        inner sep=2pt
+    },
+    flowarrow/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    flowlabel/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small,
+        text=darkaccent
+    }
+}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульный лист
+%-----------------------------------------------------------------------
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+\vspace*{22mm}
+
+{\color{darkaccent}\Large\bfseries АЛГЕБРА · 7 КЛАСС}
+
+\vspace{17mm}
+
+{\Huge\bfseries Чек-лист}
+
+\vspace{7mm}
+
+{\LARGE\color{accent}
+Квадрат суммы\\[2mm]
+и квадрат разности}
+
+\vspace{16mm}
+
+{\large Формулы сокращённого умножения}
+
+\vfill
+
+{\large Кирилл Зиновьев}
+
+\vspace{9mm}
+
+{\large 23.12.2026}
+
+\vspace{16mm}
+
+{\small
+Лёвин Артём Александрович\\
+эксклюзивно для Кирилла Зиновьева}
+
+\vspace{16mm}
+
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt]
+    (-6,0)
+    .. controls (-3.8,0.8) and (-2.1,-0.7) .. (0,0)
+    .. controls (2.2,0.7) and (4.0,-0.8) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.6pt);
+\end{tikzpicture}
+
+\end{center}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% Основной чек-лист
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}1. О чём этот чек-лист}
+\sectionline
+
+Начата тема «формулы сокращённого умножения». Это одна из самых важных тем
+курса: без неё не обходится почти ни одно преобразование дальше. На занятии
+разобрали первые две формулы --- квадрат суммы и квадрат разности. Задача
+этого чек-листа --- закрепить их так, чтобы раскрывать скобки уверенно
+и без почленного перемножения.
+
+\important{Ключевая мысль}
+
+Чтобы возвести двучлен в квадрат, не нужно перемножать скобку на скобку.
+Достаточно подставить свои выражения в готовую формулу.
+
+\section*{\color{darkaccent}2. Формула квадрата суммы}
+\sectionline
+
+\[
+\boxed{(a+b)^2=a^2+2ab+b^2.}
+\]
+
+Читается так: возводим \(a\) в квадрат, возводим \(b\) в квадрат, между ними
+пишем удвоенное произведение \(2ab\) и всё складываем.
+
+\important{Как найти \(a\) и \(b\)}
+
+Смотрите на знаки внутри скобки:
+\begin{itemize}
+    \item позицию \(a\) занимает то, что стоит \emph{до} знака плюс;
+    \item позицию \(b\) занимает то, что стоит \emph{после} него.
+\end{itemize}
+
+Например, в выражении \((5+y)^2\) позицию \(a\) занимает пятёрка,
+а позицию \(b\) --- буква \(y\). Подставляем в формулу:
+\[
+(5+y)^2=5^2+2\cdot5\cdot y+y^2.
+\]
+
+\section*{\color{darkaccent}3. Два шага работы с формулой}
+\sectionline
+
+\important{Шаг 1. Подстановка}
+
+Вместо \(a\) и \(b\) подставляем то, что занимает их позиции. Например:
+\[
+(x+3)^2=x^2+2\cdot x\cdot3+3^2.
+\]
+
+\important{Шаг 2. «Причёсывание»}
+
+Перемножаем всё, что можно перемножить, и возводим в квадрат всё, что можно
+возвести:
+\[
+x^2+2\cdot x\cdot 3+3^2=x^2+6x+9.
+\]
+
+\important{Разобранные на занятии примеры}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+\textbf{Выражение} & \textbf{Результат} \\
+\midrule
+\((x+3)^2\) & \(x^2+6x+9\) \\
+\((5+y)^2\) & \(25+10y+y^2\) \\
+\((t+10)^2\) & \(t^2+20t+100\) \\
+\((7+k)^2\) & \(49+14k+k^2\) \\
+\((6+p)^2\) & \(36+12p+p^2\) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Слагаемые можно записывать в любом порядке --- это один и тот же многочлен.
+На первых порах удобнее сохранять порядок формулы \(a^2+2ab+b^2\), чтобы она
+хорошо закрепилась в памяти. От перестановки множителей произведение не
+меняется, поэтому, например, в \((n+9)^2\) средний член можно записать
+и как \(2\cdot n\cdot9\), и как \(2\cdot9\cdot n\).
+
+\section*{\color{darkaccent}4. Усложнение: коэффициент перед переменной}
+\sectionline
+
+Если в скобке не просто буква, а произведение, например \(5p\), то позицию
+\(b\) занимает оно \emph{целиком}:
+\[
+(6+5p)^2=6^2+2\cdot6\cdot(5p)+(5p)^2.
+\]
+Возводим в квадрат выражение целиком --- с помощью скобок:
+\[
+(5p)^2=5p\cdot5p=25p^2,
+\]
+и после «причёсывания» получаем
+\[
+(6+5p)^2=36+60p+25p^2.
+\]
+
+\important{Пример из занятия: \((2x+3)^2\)}
+
+\[
+(2x+3)^2=(2x)^2+2\cdot(2x)\cdot3+3^2=4x^2+12x+9.
+\]
+Здесь пришлось исправить две ошибки: не забыть, что в квадрат возводится всё
+выражение \(2x\) целиком, а не только \(x\), и не потерять \(x\) в среднем
+слагаемом.
+
+\important{Ключевое различие}
+
+\[
+2x^2 \ne (2x)^2.
+\]
+В первом случае квадрат относится только к \(x\). Во втором --- ко всему
+выражению \(2x\), поэтому
+\[
+(2x)^2=2x\cdot2x=4x^2.
+\]
+Точно так же \((3k)^2=9k^2\) и \((4t)^2=16t^2\). Это правило будет постоянно
+встречаться дальше, поэтому его нужно запомнить крепко.
+
+\section*{\color{darkaccent}5. Формула квадрата разности}
+\sectionline
+
+\[
+\boxed{(a-b)^2=a^2-2ab+b^2.}
+\]
+
+От формулы квадрата суммы она отличается ровно одним: знак минус появляется
+в среднем слагаемом.
+
+\important{Особенность: минус существует отдельно}
+
+В этой формуле минус не приклеен к \(b\). Здесь всё трое: \(a\) отдельно,
+минус отдельно, \(b\) отдельно. Поэтому позицию \(b\) занимает только само
+выражение без минуса:
+\begin{itemize}
+    \item в \((x-3)^2\) позицию \(b\) занимает тройка;
+    \item в \((5-t)^2\) позицию \(b\) занимает \(t\).
+\end{itemize}
+
+Подставляем:
+\[
+(x-3)^2=x^2-2\cdot x\cdot3+3^2=x^2-6x+9.
+\]
+\[
+(5-t)^2=5^2-2\cdot5\cdot t+t^2=25-10t+t^2.
+\]
+
+Обратите внимание: последнее слагаемое всегда со знаком \emph{плюс}, даже
+если в скобке был минус. Минус живёт только в среднем члене \(-2ab\), больше
+нигде он себя не проявляет.
+
+\important{Откуда это берётся}
+
+Если переписать разность как сумму, \(a-b=a+(-b)\), то сработает формула
+квадрата суммы:
+\[
+(a-b)^2=\bigl(a+(-b)\bigr)^2=a^2+2a\cdot(-b)+(-b)^2=a^2-2ab+b^2.
+\]
+Здесь минус ушёл в средний член, а в последнем слагаемом исчез: отрицательное
+число в чётной степени теряет минус. Вывод запоминать не нужно --- проще
+запомнить правило: «\(a\) отдельно, минус отдельно, \(b\) отдельно».
+
+\important{Разобранные на занятии примеры}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+\textbf{Выражение} & \textbf{Результат} \\
+\midrule
+\((x-3)^2\) & \(x^2-6x+9\) \\
+\((5-t)^2\) & \(25-10t+t^2\) \\
+\((k-4)^2\) & \(k^2-8k+16\) \\
+\((3k-4)^2\) & \((3k)^2-2\cdot3k\cdot4+4^2=9k^2-24k+16\) \\
+\((3k-4t)^2\) & \((3k)^2-2\cdot3k\cdot4t+(4t)^2=9k^2-24kt+16t^2\) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+В последних двух примерах главное --- не потерять квадрат коэффициента:
+\(3k\) в квадрате даёт \(9k^2\), а \(4t\) в квадрате даёт \(16t^2\).
+
+\section*{\color{darkaccent}6. Типичные ошибки}
+\sectionline
+
+\begin{itemize}
+    \item Потерять второй множитель в среднем члене:
+    \[
+    (x+3)^2\ne x^2+2x+9
+    \]
+    --- между \(2\) и \(b\) всегда стоит произведение \(a\cdot b\).
+    \item Возвести в квадрат не всё выражение:
+    \[
+    (2x)^2=4x^2,\qquad\text{а не }2x^2.
+    \]
+    \item Поставить минус в последнем слагаемом квадрата разности:
+    \[
+    (5-t)^2=25-10t+t^2,
+    \]
+    последнее слагаемое --- всегда со знаком плюс.
+    \item Забыть скобки при подстановке составного выражения: в \((6+5p)^2\)
+    квадратом накрывается именно \(5p\) целиком, поэтому пишем \((5p)^2\).
+    \item Забыть возвести в квадрат последнее слагаемое: \(3^2=9\), \(4^2=16\),
+    \(10^2=100\) --- это отдельные числа, их нельзя оставлять в квадрате.
+\end{itemize}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Как раскрыть скобки по формуле}
+\sectionline
+
+\begin{center}
+\begin{tikzpicture}[node distance=8mm and 9mm]
+
+\node[flowstart] (s) {Дано: двучлен в квадрате,\\ например \((2x+3)^2\) или \((x-3)^2\)};
+
+\node[flowproc, below=of s] (p1)
+    {Определите, что занимает позицию \(a\) (до знака «плюс» или «минус»)
+     и что занимает позицию \(b\) (после знака)};
+
+\node[flowcond, below=of p1] (c1)
+    {Множитель с коэффициентом?};
+
+\node[flowprocside, right=of c1] (p2)
+    {Возведите его в квадрат целиком:\\ \((2x)^2=4x^2,\quad(5p)^2=25p^2\)};
+
+\node[flowproc, below=of c1] (p3)
+    {Запишите \(a^2\pm2ab+b^2\): знак «плюс-минус» ставится только в среднем
+     слагаемом};
+
+\node[flowproc, below=of p3] (p4)
+    {Перемножьте всё, что можно перемножить, и возведите в квадрат всё, что
+     можно возвести в квадрат};
+
+\node[flowstart, below=of p4] (e)
+    {Готово: многочлен без скобок};
+
+\draw[flowarrow] (s) -- (p1);
+\draw[flowarrow] (p1) -- (c1);
+\draw[flowarrow] (c1) -- node[flowlabel, above=0.5mm]{да} (p2);
+\draw[flowarrow] (p2.south) |- (p3.east);
+\draw[flowarrow] (c1) -- node[flowlabel, right=1mm]{нет} (p3);
+\draw[flowarrow] (p3) -- (p4);
+\draw[flowarrow] (p4) -- (e);
+
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Тренировочный блок}
+\sectionline
+
+Во всех заданиях 1--9 раскройте скобки с помощью формулы сокращённого
+умножения и доведите запись до состояния, в котором больше ничего нельзя
+посчитать. Выполняйте письменно, поэтапно: сначала подстановка в формулу,
+затем «причёсывание».
+
+\subsection*{\color{darkaccent}Базовый уровень}
+
+\begin{enumerate}
+    \item Раскройте скобки:
+    \[
+    (b+6)^2.
+    \]
+
+    \item Раскройте скобки:
+    \[
+    (9+c)^2.
+    \]
+
+    \item Раскройте скобки:
+    \[
+    (x+12)^2.
+    \]
+
+    \item Раскройте скобки:
+    \[
+    (n-5)^2.
+    \]
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Уровень с коэффициентами}
+
+\begin{enumerate}[resume]
+    \item Раскройте скобки:
+    \[
+    (3y+2)^2.
+    \]
+
+    \item Раскройте скобки:
+    \[
+    (5k+2)^2.
+    \]
+
+    \item Раскройте скобки:
+    \[
+    (2p-3)^2.
+    \]
+
+    \item Раскройте скобки:
+    \[
+    (4a-5)^2.
+    \]
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Сложный уровень}
+
+\begin{enumerate}[resume]
+    \item Раскройте скобки:
+    \[
+    (3m-4n)^2.
+    \]
+
+    \item Вычислите \(98^2\), представив выражение в виде квадрата разности:
+    \[
+    98^2=(100-2)^2.
+    \]
+\end{enumerate}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Ответы}
+\sectionline
+
+\begin{table}[ht]
+\centering
+\caption{Ответы к тренировочному блоку}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+1 & \(b^2+12b+36\) \\
+
+2 & \(c^2+18c+81\) \\
+
+3 & \(x^2+24x+144\) \\
+
+4 & \(n^2-10n+25\) \\
+
+5 & \(9y^2+12y+4\) \\
+
+6 & \(25k^2+20k+4\) \\
+
+7 & \(4p^2-12p+9\) \\
+
+8 & \(16a^2-40a+25\) \\
+
+9 & \(9m^2-24mn+16n^2\) \\
+
+10 & \(10000-400+4=9604\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vfill
+
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+
+\vspace{3mm}
+
+\begin{tabularx}{0.92\linewidth}{@{}>{\bfseries}p{52mm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+Скобка с плюсом в квадрате & Примените \(a^2+2ab+b^2\). \\
+
+Скобка с минусом в квадрате & Примените \(a^2-2ab+b^2\): минус --- только в среднем слагаемом. \\
+
+Коэффициент перед переменной & Возведите его в квадрат вместе с переменной: \((2x)^2=4x^2\). \\
+
+Составная позиция \(b\) & Возьмите её в скобки перед возведением в квадрат. \\
+
+Последнее слагаемое & Всегда плюс; не забудьте возвести число в квадрат. \\
+
+Среднее слагаемое & Удвоенное произведение: \(2\cdot a\cdot b\). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

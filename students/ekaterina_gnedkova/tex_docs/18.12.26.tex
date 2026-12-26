@@ -1,0 +1,411 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{helvet}
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage{fontspec}
+  \setmainfont{DejaVu Sans}
+  \setsansfont{DejaVu Sans}
+  \renewcommand{\familydefault}{\sfdefault}
+  \usepackage{babel}
+  \babelprovide[main,import]{russian}
+\fi
+\usepackage{amsmath,amssymb,mathtools,icomma}
+\usepackage[a4paper,margin=22mm,headheight=16pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor,tikz,tkz-euclide}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{tabularx,booktabs,enumitem,parskip,fancyhdr,setspace,array}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=3pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{darkaccent}Правильные пирамиды}
+\fancyhead[R]{\small Екатерина Гнедкова}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\sect}[1]{\section*{\color{darkaccent}#1}}
+\newcommand{\sub}[1]{\subsection*{\color{accent}#1}}
+\newcommand{\Sbase}{S_{\text{осн}}}
+\newcommand{\Slat}{S_{\text{бок}}}
+\newcommand{\Stotal}{S_{\text{полн}}}
+\tkzSetUpLine[line width=1pt,color=accent]
+\tkzSetUpPoint[color=accent,fill=accent,size=3]
+\tkzSetUpLabel[color=black,font=\small]
+\tikzset{flowstart/.style={ellipse,draw=accent,thick,align=center,minimum width=36mm,minimum height=10mm},
+ flowstep/.style={rounded corners,draw=accent,thick,align=center,text width=77mm,minimum height=12mm},
+ flowdecision/.style={diamond,aspect=3,draw=accent,thick,align=center,text width=47mm,inner sep=2pt},
+ flowarrow/.style={-{Stealth[length=2.5mm]},thick,draw=darkaccent}}
+\begin{document}
+\raggedright
+\setlength{\emergencystretch}{3em}
+\begin{titlepage}
+\centering
+\vspace*{23mm}
+{\large\color{accent}\bfseries МАТЕМАТИКА\par}
+\vspace{18mm}
+{\Huge\bfseries Чек-лист\par}
+\vspace{5mm}
+{\LARGE\color{darkaccent} Правильные пирамиды.\\[2mm] Площади и объёмы\par}
+\vspace{10mm}
+{\large Подготовка к профильному ЕГЭ по математике\par}
+\vspace{16mm}
+{\Large Екатерина Гнедкова\par}
+\vspace{3mm}
+18 декабря 2026 г.
+\vfill
+{\large Лёвин Артём Александрович\par}
+эксклюзивно для Екатерины Гнедковой
+\vspace{13mm}
+
+\begin{tikzpicture}
+\draw[accent,line width=1pt] (0,0) .. controls (3,1.1) and (7,-0.65) .. (12,0.2);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+
+\sect{1. Что нужно знать о правильной пирамиде}
+Правильная пирамида имеет правильный многоугольник в основании. Вершина $S$ проецируется в центр основания $O$. Все боковые рёбра равны, боковые грани являются равными равнобедренными треугольниками.
+\[
+ V=\frac13\Sbase h,\qquad
+ \Slat=\frac12 P_{\text{осн}}l,\qquad
+ \Stotal=\Slat+\Sbase.
+\]
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Обозначение & Геометрический смысл\\
+\midrule
+$a$ & сторона основания\\
+$h=SO$ & высота пирамиды, перпендикулярная плоскости основания\\
+$b=SA$ & боковое ребро; $A$ — вершина основания\\
+$l=SH$ & апофема, высота боковой грани; $H$ — середина её основания\\
+$R=OA$ & расстояние от центра до вершины основания\\
+$r=OH$ & расстояние от центра до стороны основания\\
+\bottomrule
+\end{tabularx}
+
+\sub{Три прямоугольных треугольника}
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){O}\tkzDefPoint(3,0){A}\tkzDefPoint(0,2.4){S}
+\tkzDrawPolygon(S,O,A)\tkzMarkRightAngle[size=.23](S,O,A)
+\tkzDrawPoints(S,O,A)\tkzLabelPoints[below](O,A)\tkzLabelPoints[above](S)
+\node[left] at (0,1.2) {$h$}; \node[below] at (1.5,0) {$R$}; \node[above right] at (1.5,1.2) {$b$};
+\begin{scope}[xshift=5cm]
+\tkzDefPoint(0,0){O}\tkzDefPoint(2,0){H}\tkzDefPoint(0,2.4){S}
+\tkzDrawPolygon(S,O,H)\tkzMarkRightAngle[size=.23](S,O,H)
+\tkzDrawPoints(S,O,H)\tkzLabelPoints[below](O,H)\tkzLabelPoints[above](S)
+\node[left] at (0,1.2) {$h$}; \node[below] at (1,0) {$r$}; \node[above right] at (1,1.2) {$l$};
+\end{scope}
+\begin{scope}[xshift=9cm]
+\tkzDefPoint(0,0){H}\tkzDefPoint(2,0){A}\tkzDefPoint(0,2.4){S}
+\tkzDrawPolygon(S,H,A)\tkzMarkRightAngle[size=.23](S,H,A)
+\tkzDrawPoints(S,H,A)\tkzLabelPoints[below](H,A)\tkzLabelPoints[above](S)
+\node[left] at (0,1.2) {$l$}; \node[below] at (1,0) {$a/2$}; \node[above right] at (1,1.2) {$b$};
+\end{scope}
+\end{tikzpicture}
+
+\small Схематические сечения; треугольники изображены отдельно.
+\end{center}
+\[
+ b^2=h^2+R^2,\qquad l^2=h^2+r^2,
+ \qquad b^2=l^2+\frac{a^2}{4}.
+\]
+\textbf{Запомните:} выбирайте треугольник по известным и искомым отрезкам. Высота пирамиды, апофема и боковое ребро — разные величины.
+
+\clearpage
+\sect{2. Геометрия основания}
+Обозначим через $d$ диагональ квадрата. Для правильных многоугольников, изученных на занятии:
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Треугольник & Квадрат & Шестиугольник\\
+\midrule
+$\Sbase$ & $\dfrac{a^2\sqrt3}{4}$ & $a^2=\dfrac{d^2}{2}$ & $\dfrac{3a^2\sqrt3}{2}$\\[3pt]
+$P_{\text{осн}}$ & $3a$ & $4a$ & $6a$\\
+$R$ & $\dfrac{a\sqrt3}{3}$ & $\dfrac{d}{2}$ & $a$\\[3pt]
+$r$ & $\dfrac{a\sqrt3}{6}$ & $\dfrac a2$ & $\dfrac{a\sqrt3}{2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+В правильном шестиугольнике шесть равносторонних треугольников со стороной $a$. Поэтому $R=a$, а площадь равна сумме их площадей.
+
+\sub{Пример 1. Боковое ребро треугольной пирамиды}
+В правильной треугольной пирамиде $SO=2\sqrt3$, $AC=1$. Найдём боковое ребро $SB$.
+\[
+ OB=\frac{1}{\sqrt3},\qquad
+ SB^2=SO^2+OB^2=12+\frac13=\frac{37}{3}.
+\]
+\[
+ \boxed{SB=\frac{\sqrt{111}}{3}}.
+\]
+Сохраняйте точное значение корня до завершения вычислений. Округление на промежуточном шаге приводит к потере точности.
+
+\sub{Пример 2. Объём четырёхугольной пирамиды}
+Диагональ квадрата $AC=8$, боковое ребро $SA=5$. Тогда $OA=4$.
+\[
+ SO=\sqrt{5^2-4^2}=3,\qquad \Sbase=\frac{8^2}{2}=32.
+\]
+\[
+ V=\frac13\cdot32\cdot3=\boxed{32}.
+\]
+Обратная задача решается той же формулой: из известного объёма можно выразить высоту $h=3V/\Sbase$ или площадь основания $\Sbase=3V/h$.
+
+\clearpage
+\sect{3. Площадь поверхности. Шестиугольник}
+\sub{Пример 3. Полная площадь поверхности}
+Сторона основания правильной четырёхугольной пирамиды равна $6$, боковое ребро равно $5$. Найдём полную площадь поверхности.
+
+В боковой грани $SBH$ (точка $H$ — середина стороны основания) имеем $BH=3$ и $SB=5$.
+\[
+ l=SH=\sqrt{5^2-3^2}=4.
+\]
+Периметр основания равен $24$, площадь основания равна $36$. Следовательно,
+\[
+ \Slat=\frac12\cdot24\cdot4=48,
+ \qquad \Stotal=48+36=\boxed{84}.
+\]
+Если в условии требуется площадь всей поверхности, включайте основание. При запросе боковой поверхности достаточно суммы площадей боковых граней.
+
+\sub{Пример 4. Боковое ребро шестиугольной пирамиды}
+Объём правильной шестиугольной пирамиды равен $6$, сторона основания равна $1$. Найдём боковое ребро.
+\[
+ \Sbase=\frac{3\sqrt3}{2},\qquad
+ h=\frac{3V}{\Sbase}=\frac{18}{3\sqrt3/2}
+ =\frac{12}{\sqrt3}=4\sqrt3.
+\]
+Для правильного шестиугольника $OA=a=1$. По теореме Пифагора
+\[
+ SA=\sqrt{(4\sqrt3)^2+1^2}=\sqrt{49}=\boxed7.
+\]
+\sub{Контроль вычислений}
+\begin{itemize}
+\item Сначала установите, дана сторона основания или его площадь.
+\item При возведении $4\sqrt3$ в квадрат получите $16\cdot3=48$.
+\item Для нахождения высоты из бокового ребра вычитайте $R^2$; для нахождения самого ребра складывайте квадраты.
+\end{itemize}
+
+\clearpage
+\sect{4. Изменение размеров и сравнение объёмов}
+\sub{Правильный тетраэдр}
+У правильного тетраэдра все шесть рёбер имеют одинаковую длину $a$. Его основание — равносторонний треугольник.
+\[
+ h=\sqrt{a^2-\frac{a^2}{3}}=\frac{a\sqrt6}{3},
+ \qquad V=\frac13\cdot\frac{a^2\sqrt3}{4}\cdot\frac{a\sqrt6}{3}
+ =\frac{a^3\sqrt2}{12}.
+\]
+Площадь полной поверхности: $\Stotal=4\cdot a^2\sqrt3/4=a^2\sqrt3$.
+
+Если все линейные размеры подобного тела умножить на $k>0$, площади умножатся на $k^2$, объёмы — на $k^3$. Например, при удвоении рёбер тетраэдра площадь возрастёт в $4$ раза, объём — в $8$ раз.
+
+\sub{Пример 5. Часть исходной пирамиды}
+Объём правильной четырёхугольной пирамиды $SABCD$ равен $12$. Точка $M$ — середина ребра $SB$. Найдём объём пирамиды $MABC$.
+
+Пусть $O$ — центр квадрата, а $T$ — проекция $M$ на плоскость основания. Тогда $T$ лежит на отрезке $OB$.
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\tkzDefPoint(0,0){O}\tkzDefPoint(5,0){B}\tkzDefPoint(0,3){S}
+\tkzDefMidPoint(S,B)\tkzGetPoint{M}
+\tkzDefMidPoint(O,B)\tkzGetPoint{T}
+\tkzDrawPolygon(S,O,B)\tkzDrawSegment(M,T)
+\tkzMarkRightAngle[size=.2](S,O,B)\tkzMarkRightAngle[size=.2](M,T,B)
+\tkzDrawPoints(S,O,B,M,T)\tkzLabelPoints[below](O,T,B)
+\tkzLabelPoints[above](S,M)
+\end{tikzpicture}
+\end{center}
+Треугольники $MTB$ и $SOB$ подобны по двум углам. Так как $MB/SB=1/2$, то $MT/SO=1/2$. Диагональ квадрата делит его на два равных по площади треугольника, поэтому $S_{ABC}/S_{ABCD}=1/2$.
+\[
+ \frac{V_{MABC}}{V_{SABCD}}
+ =\frac{S_{ABC}}{S_{ABCD}}\cdot\frac{MT}{SO}
+ =\frac14,\qquad V_{MABC}=\boxed3.
+\]
+При сравнении объёмов через площади оснований и высоты подобие самих пирамид не требуется.
+
+\clearpage
+\sect{5. Маршрут решения задач о пирамиде}
+\vspace{12mm}
+\begin{center}
+\begin{tikzpicture}[node distance=10mm]
+\node[flowstart] (start) {Начало};
+\node[flowstep,below=of start] (data) {Запишите данные и вид основания};
+\node[flowstep,below=of data] (formula) {Выберите формулу для искомой величины};
+\node[flowdecision,below=of formula] (known) {Все величины для подстановки известны?};
+\node[flowstep,below=18mm of known] (calc) {Подставьте значения и вычислите результат};
+\node[flowstep,right=17mm of known,text width=38mm] (find) {Найдите недостающие отрезки или площадь};
+\node[flowstep,below=of calc] (verify) {Проверьте арифметику, единицы и смысл ответа};
+\node[flowstart,below=of verify] (end) {Ответ};
+\draw[flowarrow] (start)--(data);
+\draw[flowarrow] (data)--(formula);
+\draw[flowarrow] (formula)--(known);
+\draw[flowarrow] (known)--node[left]{да}(calc);
+\draw[flowarrow] (known.east)--node[above]{нет}(find.west);
+\draw[flowarrow] (find.north) |- (formula.east);
+\draw[flowarrow] (calc)--(verify);
+\draw[flowarrow] (verify)--(end);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\sect{Тренировочный блок}
+\textbf{Путь А.} 10 упражнений для закрепления. Выполняйте вычисления точно. В задачах на пирамиды делайте вспомогательный чертёж по необходимости.
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=8pt]
+\item Площадь основания пирамиды равна $45$, а высота равна $4$. Найдите объём пирамиды.
+\item Периметр основания правильной пирамиды равен $30$, апофема равна $7$. Найдите площадь её боковой поверхности.
+\item Объём пирамиды равен $96$, площадь основания равна $48$. Найдите высоту пирамиды.
+\item В правильной треугольной пирамиде сторона основания равна $6$, высота равна $4$. Найдите длину бокового ребра.
+\item Диагональ основания правильной четырёхугольной пирамиды равна $12$, боковое ребро равно $10$. Найдите объём пирамиды.
+\item Сторона основания правильной четырёхугольной пирамиды равна $10$, боковое ребро равно $13$. Найдите полную площадь поверхности.
+\item Объём правильной четырёхугольной пирамиды равен $100$, сторона основания равна $5\sqrt2$. Найдите боковое ребро.
+\item В правильной шестиугольной пирамиде сторона основания равна $2$, а объём равен $12\sqrt3$. Найдите боковое ребро.
+\item Каждое ребро правильного тетраэдра увеличили в три раза. Во сколько раз увеличился его объём?
+\item Объём правильной четырёхугольной пирамиды $SABCD$ равен $60$. Точка $M$ лежит на ребре $SB$, причём $BM:MS=2:3$. Найдите объём пирамиды $MABC$.
+\end{enumerate}
+\clearpage
+\sect{Ответы}
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+\toprule
+№ & Ответ\\
+\midrule
+1 & $60$\\
+2 & $105$\\
+3 & $6$\\
+4 & $2\sqrt7$\\
+5 & $192$\\
+6 & $340$\\
+7 & $\sqrt{61}$\\
+8 & $2\sqrt{10}$\\
+9 & в $27$ раз\\
+10 & $12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Искомая величина & Полезное действие\\
+\midrule
+Объём & Найдите площадь основания и высоту.\\
+Боковая поверхность & Найдите периметр основания и апофему.\\
+Полная поверхность & Добавьте площадь основания к боковой поверхности.\\
+Боковое ребро & Используйте высоту и радиус описанной окружности основания.\\
+Апофема & Используйте боковое ребро и половину стороны основания либо высоту и радиус вписанной окружности.\\
+Отношение объёмов & Сравните площади оснований и высоты; для подобных тел используйте куб коэффициента подобия.\\
+\bottomrule
+\end{tabularx}
+\end{document}
+% HAOS-BEGIN
+% {
+%   "format": "haos-material-1",
+%   "type": "checklist",
+%   "assignmentId": "ekaterina_gnedkova/2026-12-18",
+%   "input": {
+%     "teacherKey": null,
+%     "timezone": null,
+%     "hasFigures": false,
+%     "plan": {
+%       "version": 1,
+%       "studentKey": null,
+%       "checklistId": null,
+%       "subject": "math",
+%       "mode": "A",
+%       "days": [
+%         {
+%           "exercises": 10,
+%           "formulas": 0,
+%           "parts": []
+%         }
+%       ]
+%     },
+%     "blocks": [
+%       {
+%         "tasks": [
+%           {
+%             "stream": "exercise",
+%             "number": 1,
+%             "part": 0,
+%             "statement": "Площадь основания пирамиды равна $45$, а высота равна $4$. Найдите объём пирамиды.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 2,
+%             "part": 0,
+%             "statement": "Периметр основания правильной пирамиды равен $30$, апофема равна $7$. Найдите площадь её боковой поверхности.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 3,
+%             "part": 0,
+%             "statement": "Объём пирамиды равен $96$, площадь основания равна $48$. Найдите высоту пирамиды.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 4,
+%             "part": 0,
+%             "statement": "В правильной треугольной пирамиде сторона основания равна $6$, высота равна $4$. Найдите длину бокового ребра.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 5,
+%             "part": 0,
+%             "statement": "Диагональ основания правильной четырёхугольной пирамиды равна $12$, боковое ребро равно $10$. Найдите объём пирамиды.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 6,
+%             "part": 0,
+%             "statement": "Сторона основания правильной четырёхугольной пирамиды равна $10$, боковое ребро равно $13$. Найдите полную площадь поверхности.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 7,
+%             "part": 0,
+%             "statement": "Объём правильной четырёхугольной пирамиды равен $100$, сторона основания равна $5\\sqrt2$. Найдите боковое ребро.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 8,
+%             "part": 0,
+%             "statement": "В правильной шестиугольной пирамиде сторона основания равна $2$, а объём равен $12\\sqrt3$. Найдите боковое ребро.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 9,
+%             "part": 0,
+%             "statement": "Каждое ребро правильного тетраэдра увеличили в три раза. Во сколько раз увеличился его объём?",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 10,
+%             "part": 0,
+%             "statement": "Объём правильной четырёхугольной пирамиды $SABCD$ равен $60$. Точка $M$ лежит на ребре $SB$, причём $BM:MS=2:3$. Найдите объём пирамиды $MABC$.",
+%             "obligation": null
+%           }
+%         ]
+%       }
+%     ]
+%   }
+% }
+% HAOS-END

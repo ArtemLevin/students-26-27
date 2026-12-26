@@ -25,19 +25,21 @@ const server=http.createServer((req,res)=>{
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
 const origin='http://127.0.0.1:'+server.address().port;
 const profile=fs.mkdtempSync(path.join(os.tmpdir(),'daniil-browser-'));
-const browser=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-first-run','--no-zygote','--disable-extensions','--remote-debugging-port=0','--user-data-dir='+profile],{stdio:'ignore'});
+const browser=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-first-run','--disable-extensions','--remote-debugging-port=0','--user-data-dir='+profile],{stdio:['ignore','pipe','pipe']});
+let chromeLog='';
+for(const stream of [browser.stdout,browser.stderr])stream.on('data',chunk=>{chromeLog=(chromeLog+chunk.toString()).slice(-12000);});
 const pause=ms=>new Promise(ok=>setTimeout(ok,ms));
 const artifact=path.join(root,'daniil-site-review-artifacts');
 let ws;
 try{
   let port=0;
-  for(let tries=0;tries<150;tries++){
+  for(let tries=0;tries<600;tries++){
     const file=path.join(profile,'DevToolsActivePort');
     if(fs.existsSync(file)){port=Number(fs.readFileSync(file,'utf8').split('\n')[0]);break;}
-    if(browser.exitCode!==null)throw Error('Chromium exited early');
+    if(browser.exitCode!==null)throw Error('Chromium exited early: '+chromeLog);
     await pause(100);
   }
-  if(!port)throw Error('DevToolsActivePort unavailable');
+  if(!port)throw Error('DevToolsActivePort unavailable; binary='+chrome+' exit='+browser.exitCode+' output='+chromeLog);
   const tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
   const target=tabs.find(x=>x.type==='page');
   assert.ok(target,'Chromium did not expose a page target');
@@ -110,21 +112,55 @@ try{
     const image=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
     fs.writeFileSync(path.join(artifact,file+'.png'),Buffer.from(image.data,'base64'));
   }
-  // Post-publication cabinet integration: latest lesson, heatmap and local route.
+  // Post-publication cabinet integration: check the actual newest lesson while retaining the October lesson checks.
   await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   const cabinetUrl=origin+'/students/daniil_khriastov/site/index.html';
   await call('Page.navigate',{url:cabinetUrl});
   for(let i=0;i<160;i++){
-    const status=await run("({url:location.href,ready:document.readyState,lesson:!!document.querySelector('#latestLesson a[href=\\\"23.10.26.html\\\"]'),count:document.querySelector('#totalCount')?.textContent})");
+    const status=await run("({url:location.href,ready:document.readyState,lesson:!!document.querySelector('#latestLesson a[href$=\\\".html\\\"]'),count:document.querySelector('#totalCount')?.textContent})");
     if(status.url.startsWith(cabinetUrl)&&status.ready==='complete'&&status.lesson&&Number(status.count)>250)break;
     if(i===159)throw Error('Cabinet did not load published lesson and canonical catalog: '+JSON.stringify(status));
     await pause(100);
   }
-  const cabinet=await run("({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,lesson:document.querySelector('#latestLesson')?.textContent.slice(0,150),direct:!!document.querySelector('.atlas-current-topic a[href=\\\"23.10.26.html\\\"]'),sectors:document.querySelectorAll('#radialMap [data-id]').length})");
+  const registry=await import('../lesson-registry.js');
+  const expectedLesson=[...registry.LESSONS].sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const cabinet=await run("(()=>{const latest=document.querySelector('#latestLesson a[href$=\".html\"]')?.getAttribute('href');const hrefs=selector=>[...document.querySelectorAll(selector)].map(a=>a.getAttribute('href'));return {scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,lesson:document.querySelector('#latestLesson h3')?.textContent,latest,direct:!!latest&&hrefs('.atlas-current-topic a').includes(latest),heroTitle:document.querySelector('#currentLesson h2')?.textContent,heroDate:document.querySelector('#currentLesson .atlas-index')?.textContent,heroLinks:hrefs('#currentLesson a'),libraryTitle:document.querySelector('#libraryTitle')?.textContent,libraryDate:document.querySelector('#latestMaterials .atlas-index')?.textContent,libraryLinks:hrefs('#latestMaterialLinks a'),archiveLinks:hrefs('#archive a'),sectors:document.querySelectorAll('#radialMap [data-id]').length};})()");
   assert.ok(cabinet.scroll<=cabinet.client+2,'Cabinet horizontal overflow: '+JSON.stringify(cabinet));
   assert.equal(cabinet.direct,true,'Cabinet must expose direct HTML lesson link');
-  assert.ok(cabinet.lesson.includes('Степени и их свойства'));
+  // Assert the canonical identity of the lesson in each navigation surface.
+  assert.equal(cabinet.latest,expectedLesson.href);
+  assert.equal(cabinet.lesson,expectedLesson.title);
+  assert.equal(cabinet.heroTitle,expectedLesson.title);
+  assert.equal(cabinet.libraryTitle,expectedLesson.title);
+  const expectedDate=expectedLesson.date.split('-').reverse().join('.');
+  assert.ok(cabinet.heroDate.endsWith(expectedDate));
+  assert.ok(cabinet.libraryDate.endsWith(expectedDate));
+  assert.deepEqual(cabinet.heroLinks,[expectedLesson.href,expectedLesson.materials?.pdf].filter(Boolean));
+  assert.deepEqual(cabinet.libraryLinks,[expectedLesson.href,expectedLesson.materials?.pdf,expectedLesson.materials?.tex].filter(Boolean));
+  assert.ok(cabinet.archiveLinks.includes('13.11.26.html'),'Historical lesson must remain reachable in the archive');
   fs.writeFileSync(path.join(artifact,'home-mobile.png'),Buffer.from((await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false})).data,'base64'));
+  // Browser release gate for the new 11 November logarithm lesson.
+  const newLesson=origin+'/students/daniil_khriastov/site/11.11.26.html';
+  await call('Page.navigate',{url:newLesson});
+  for(let i=0;i<100;i++){
+    const state=await run('({url:location.href,ready:document.readyState})');
+    if(state.url===newLesson&&state.ready==='complete')break;
+    if(i===99)throw Error('11 November lesson failed to load');
+    await pause(80);
+  }
+  await pause(200);
+  for(const [width,height,dark] of [[390,844,false],[390,844,true],[1440,900,false],[1440,900,true]]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=768});
+    const data=await run("(()=>{const requested='"+(dark?'dark':'light')+"';if(document.documentElement.dataset.theme!==requested)document.getElementById('theme-toggle').click();return {theme:document.documentElement.dataset.theme,scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,math:document.querySelectorAll('main math').length,tasks:document.querySelectorAll('.task-list li').length}})()");
+    assert.equal(data.theme,dark?'dark':'light');
+    assert.ok(data.scroll<=data.client+2,'11 Nov horizontal overflow: '+JSON.stringify({width,height,data}));
+    assert.ok(data.math>=40,'Missing MathML: '+JSON.stringify(data));
+    assert.equal(data.tasks,10);
+  }
+  const interaction=await run("(()=>{document.getElementById('step-next').click();document.querySelector('[data-check-x=\\\"5\\\"]').click();return {step:document.getElementById('step-count').textContent,domain:document.getElementById('domain-result').textContent}})()");
+  assert.equal(interaction.step,'2 из 5');
+  assert.ok(interaction.domain.includes('не определено'),JSON.stringify(interaction));
+  console.log('Daniil 11.11.26 browser QA PASS: 390/1440 widths, light/dark, MathML, ten tasks, interactions');
   assert.deepEqual(errors,[],'JavaScript exceptions');
   assert.deepEqual(badRequests,[],'Network 4xx/5xx errors');
   console.log('Daniil 23.10.26 browser QA PASS: 7 sizes, 2 themes, MathML, model, print, links, screenshots');

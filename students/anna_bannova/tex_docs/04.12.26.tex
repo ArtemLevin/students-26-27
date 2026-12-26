@@ -1,0 +1,306 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+\else
+  \usepackage{fontspec}
+  \setmainfont{DejaVu Serif}
+  \usepackage[russian]{babel}
+\fi
+\usepackage{amsmath,amssymb,geometry,microtype,tikz,tkz-euclide,booktabs,tabularx,enumitem,fancyhdr,xcolor,setspace,parskip,titlesec}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\geometry{left=20mm,right=20mm,top=23mm,bottom=20mm,headheight=25pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\setstretch{1.22}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=5pt,topsep=3pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\titleformat{\section}{\Large\color{darkaccent}\normalfont}{\thesection.}{.5em}{}[\vspace{3pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{11pt}{9pt}
+\newcommand{\example}[1]{\par\medskip\textcolor{darkaccent}{\textbf{#1}}\par\smallskip}
+\newcommand{\key}[1]{\textcolor{darkaccent}{\textbf{#1}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Матрицы и определители}
+\fancyhead[R]{\small Анна Баннова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height\headrulewidth\hfill}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{27mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{18mm}
+{\Huge Чек-лист\par}
+\vspace{12mm}
+{\LARGE\color{accent} Матрицы и определители\\[4pt] Транспонирование, векторы,\\[4pt] уравнения и неравенства\par}
+\vspace{14mm}
+{\large Алгебра и координатная геометрия\par}
+\vfill
+{\large Анна Баннова\par}
+\vspace{8mm}
+{4 декабря 2026 г.\par}
+\vspace{18mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Анны Банновой\par}
+\vspace{15mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,1) and (4,-1) .. (6,0) .. controls (8,1) and (10,-1) .. (12,0);
+\fill[accent] (6,0) circle (1.2pt);
+\end{tikzpicture}
+\vspace{5mm}
+\end{titlepage}
+\setcounter{page}{1}
+\section{Матрица и транспонирование}
+Матрица $A=(a_{ij})$ --- прямоугольная таблица чисел или выражений. Первый индекс $i$ задаёт номер строки, второй $j$ --- номер столбца. Размер $m\times n$ означает $m$ строк и $n$ столбцов. Матрица квадратная, если $m=n$.
+\[
+ A=\begin{pmatrix}7&\frac13\\-2{,}3&4{,}5\end{pmatrix},\qquad
+ a_{12}=\frac13,\quad a_{21}=-2{,}3.
+\]
+\key{Транспонирование:} каждую строку исходной матрицы записываем столбцом с тем же номером. Если $B=A^T$, то $b_{ji}=a_{ij}$; размер меняется с $m\times n$ на $n\times m$.
+\example{Пример 1. Квадратная матрица}
+\[
+ A=\begin{pmatrix}7&\frac13\\-2{,}3&4{,}5\end{pmatrix},\qquad
+ A^T=\begin{pmatrix}7&-2{,}3\\\frac13&4{,}5\end{pmatrix}.
+\]
+Элементы главной диагонали $a_{11}$ и $a_{22}$ сохраняют позиции. Остальные элементы меняются симметрично относительно главной диагонали.
+\example{Пример 2. Прямоугольная матрица}
+\[
+ B=\begin{pmatrix}1&0\\-6&23\\42&-6\end{pmatrix},\qquad
+ B^T=\begin{pmatrix}1&-6&42\\0&23&-6\end{pmatrix}.
+\]
+Размеры: $3\times2\longrightarrow2\times3$. Аналогично при транспонировании матрицы $2\times3$ получаем матрицу $3\times2$.
+
+\key{Самопроверка:} $(A^T)^T=A$. Для квадратной матрицы каждый элемент $a_{ii}$ остаётся на месте. Записывайте $A$ и $A^T$ отдельно: равенство $A=A^T$ выполняется только для симметричных матриц.
+
+\key{Обозначения:} круглые скобки обозначают матрицу; вертикальные черты вокруг квадратной таблицы обозначают её определитель (число при заданных элементах).
+\clearpage
+\section{Определитель второго порядка}
+Определитель квадратной матрицы $2\times2$ равен произведению элементов главной диагонали за вычетом произведения элементов побочной диагонали:
+\[
+ \det A=\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc.
+\]
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.9]
+\node (a) at (0,1) {$a$}; \node (b) at (2,1) {$b$};
+\node (c) at (0,-1) {$c$}; \node (d) at (2,-1) {$d$};
+\draw[accent,->,thick] (a.south east)--(d.north west);
+\draw[black!55,->,thick,dashed] (b.south west)--(c.north east);
+\draw (-.45,-1.4)--(-.45,1.4) (2.45,-1.4)--(2.45,1.4);
+\node[right,align=left] at (3,.45) {\textcolor{accent}{Главная: $ad$}};
+\node[right,align=left] at (3,-.45) {Побочная: $bc$};
+\end{tikzpicture}
+\end{center}
+\example{Пример 3. Уравнение с определителем}
+\[
+ \begin{vmatrix}x&3\\2x&5\end{vmatrix}=-4.
+\]
+Раскрываем определитель и решаем обычное линейное уравнение:
+\[
+ 5x-3\cdot2x=-4,\qquad -x=-4,\qquad x=4.
+\]
+Проверка: $4\cdot5-3\cdot8=20-24=-4$.
+
+\section{Площадь параллелограмма по векторам}
+Если строки матрицы задают координаты $\vec a=(a_x;a_y)$ и $\vec b=(b_x;b_y)$, площадь построенного на них параллелограмма равна
+\[
+ S=\left|\begin{vmatrix}a_x&a_y\\b_x&b_y\end{vmatrix}\right|=|a_xb_y-a_yb_x|.
+\]
+Модуль необходим, поскольку площадь неотрицательна. При нулевом определителе векторы коллинеарны, площадь равна нулю.
+\clearpage
+\example{Пример 4. Построение и вычисление площади}
+\[
+ A=\begin{pmatrix}4&5\\-1&3\end{pmatrix},\quad
+ \vec a=(4;5),\quad \vec b=(-1;3).
+\]
+Из начала координат $O=(0;0)$ строим векторы к точкам $P=(4;5)$ и $Q=(-1;3)$. Четвёртая вершина $R=P+Q=(3;8)$ получается сложением соответствующих координат.
+\begin{center}
+\begin{tikzpicture}[scale=.70,>=Stealth]
+\draw[step=1,black!13,very thin] (-2,-1) grid (6,9);
+\draw[->,black!75] (-2.2,0)--(6.4,0) node[right] {$x$};
+\draw[->,black!75] (0,-1.2)--(0,9.4) node[above] {$y$};
+\foreach \x in {-2,-1,1,2,3,4,5,6} \node[below,font=\scriptsize] at (\x,0) {\x};
+\foreach \y in {1,2,3,4,5,6,7,8,9} \node[left,font=\scriptsize] at (0,\y) {\y};
+\tkzDefPoint(0,0){O}\tkzDefPoint(4,5){P}\tkzDefPoint(-1,3){Q}\tkzDefPoint(3,8){R}
+\tkzFillPolygon[color=accent,opacity=.08](O,P,R,Q)
+\tkzDrawSegments[color=accent,dashed,line width=.7pt](P,R Q,R)
+\draw[->,accent,line width=1.6pt] (O)--(P) node[midway,below right] {$\vec a$};
+\draw[->,darkaccent,line width=1.6pt] (O)--(Q) node[midway,left] {$\vec b$};
+\tkzDrawPoints[color=darkaccent,size=3](O,P,Q,R)
+\tkzLabelPoints[below left](O)\tkzLabelPoints[right](P)\tkzLabelPoints[left](Q)\tkzLabelPoints[above right](R)
+\end{tikzpicture}
+\end{center}
+\[
+ \det A=4\cdot3-5\cdot(-1)=12+5=17,\qquad S=|17|=17.
+\]
+Если поменять векторы местами, определитель станет $-17$, но площадь сохранится: $|-17|=17$.
+
+\key{Проверьте оформление:} подпишите оба вектора, оси, вершины и итоговую площадь. При построении используйте одинаковый масштаб по обеим осям.
+\clearpage
+\section{Определитель третьего порядка}
+\key{Минор} $M_{ij}$ элемента $a_{ij}$ --- определитель матрицы, оставшейся после удаления $i$-й строки и $j$-го столбца. Алгебраическое дополнение равно $(-1)^{i+j}M_{ij}$.
+
+Знаки алгебраических дополнений располагаются в шахматном порядке:
+\[
+ \begin{pmatrix}+&-&+\\-&+&-\\+&-&+\end{pmatrix}.
+\]
+Разложение по первой строке (метод миноров):
+\[
+ \begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}
+ =a\begin{vmatrix}e&f\\h&i\end{vmatrix}
+ -b\begin{vmatrix}d&f\\g&i\end{vmatrix}
+ +c\begin{vmatrix}d&e\\g&h\end{vmatrix}.
+\]
+В каждом слагаемом сохраняйте исходный порядок оставшихся строк и столбцов. Можно выбирать любую строку или столбец; удобнее тот, где больше нулей. Слагаемое с нулевым коэффициентом сразу равно нулю.
+\example{Пример 5. Уравнение с определителем третьего порядка}
+\[
+ \begin{vmatrix}x^2&3&2\\x&-1&1\\0&1&4\end{vmatrix}=0.
+\]
+\begin{align*}
+ \Delta&=x^2\begin{vmatrix}-1&1\\1&4\end{vmatrix}
+ -3\begin{vmatrix}x&1\\0&4\end{vmatrix}
+ +2\begin{vmatrix}x&-1\\0&1\end{vmatrix}\\
+ &=x^2(-4-1)-3(4x-0)+2(x-0)\\
+ &=-5x^2-12x+2x=-5x^2-10x.
+\end{align*}
+Следовательно, $-5x(x+2)=0$, откуда $x=0$ или $x=-2$.
+
+\key{Контроль другим разложением:} по третьей строке первый коэффициент равен нулю. При удалении третьей строки и второго столбца остаётся матрица $\begin{pmatrix}x^2&2\\x&1\end{pmatrix}$, поэтому
+\[
+ \Delta=-(x^2-2x)+4(-x^2-3x)=-5x^2-10x.
+\]
+Оба способа дают один и тот же многочлен.
+\clearpage
+\section{Неравенства с определителями}
+Сначала раскройте определитель, затем решите полученное алгебраическое неравенство. При поиске нулей используйте соответствующее уравнение. При нестрогом знаке включайте корни в ответ, если выражение в них определено.
+\example{Пример 6. Разложение по первой строке}
+\[
+ \begin{vmatrix}3&x&-x\\2&-1&3\\x+10&1&1\end{vmatrix}\ge0.
+\]
+\begin{align*}
+ \Delta&=3\begin{vmatrix}-1&3\\1&1\end{vmatrix}
+ -x\begin{vmatrix}2&3\\x+10&1\end{vmatrix}
+ +(-x)\begin{vmatrix}2&-1\\x+10&1\end{vmatrix}\\
+ &=3(-1-3)-x\bigl(2-3(x+10)\bigr)\\
+ &\quad-x\bigl(2-(-1)(x+10)\bigr)\\
+ &=-12-x(-3x-28)-x(x+12)\\
+ &=2x^2+16x-12.
+\end{align*}
+\key{Следите за двойным минусом:} последний минор равен $2+(x+10)=x+12$.
+
+Делим неравенство на положительное число $2$: $x^2+8x-6\ge0$. Находим нули:
+\[
+ D=8^2-4\cdot1\cdot(-6)=88,\quad
+ x_1=-4-\sqrt{22},\quad x_2=-4+\sqrt{22}.
+\]
+Коэффициент при $x^2$ положителен; знаки многочлена на трёх интервалах: $+,\,-,\,+$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\draw[->] (-6,0)--(6,0) node[right] {$x$};
+\draw[accent,line width=1.6pt] (-5.8,0)--(-2,0) (2,0)--(5.8,0);
+\fill[accent] (-2,0) circle (2.6pt) (2,0) circle (2.6pt);
+\node[above] at (-4,0) {$+$};\node[above] at (0,0) {$-$};\node[above] at (4,0) {$+$};
+\node[below] at (-2,-.12) {$-4-\sqrt{22}$};\node[below] at (2,-.12) {$-4+\sqrt{22}$};
+\end{tikzpicture}
+\end{center}
+\[
+ \boxed{x\in(-\infty;-4-\sqrt{22}]\cup[-4+\sqrt{22};+\infty)}.
+\]
+Проверка знака: при $x=0$ определитель равен $-12$, поэтому нуль лежит в исключённом промежутке.
+\clearpage
+\section*{Алгоритм решения задач с определителями}
+\vspace{9mm}
+\begin{center}
+\begin{tikzpicture}[
+ >=Stealth,node distance=8mm and 12mm,
+ action/.style={draw=accent,rounded corners=2pt,align=center,text width=65mm,minimum height=11mm,inner sep=5pt,font=\small},
+ terminal/.style={ellipse,draw=accent,align=center,minimum width=35mm,minimum height=9mm,font=\small},
+ decision/.style={diamond,aspect=2.4,draw=accent,align=center,inner sep=2pt,font=\small},
+ arr/.style={->,line width=.7pt,black!65}]
+\node[terminal] (start) {Начало};
+\node[decision,below=of start] (size) {Порядок $2$?};
+\node[action,below left=12mm and -8mm of size,text width=48mm] (two) {Вычислить $ad-bc$};
+\node[action,below right=12mm and -8mm of size,text width=48mm] (three) {Выбрать строку или столбец, раскрыть по минорам};
+\node[action,below=40mm of size] (simp) {Раскрыть скобки, привести подобные, проверить знаки};
+\node[decision,below=of simp] (type) {Уравнение?};
+\node[action,below left=12mm and -8mm of type,text width=48mm] (eq) {Найти все корни уравнения};
+\node[action,below right=12mm and -8mm of type,text width=48mm] (ineq) {Найти нули и знаки на интервалах; учесть строгость};
+\node[action,below=42mm of type] (check) {Проверить исходное условие и записать ответ};
+\node[terminal,below=of check] (end) {Конец};
+\draw[arr] (start)--(size);
+\draw[arr] (size.west)-| node[pos=.2,above,font=\small]{да} (two.north);
+\draw[arr] (size.east)-| node[pos=.2,above,font=\small]{нет: $3$} (three.north);
+\draw[arr] (two.south)--++(0,-5mm)-| ([xshift=-12mm]simp.north);
+\draw[arr] (three.south)--++(0,-5mm)-| ([xshift=12mm]simp.north);
+\draw[arr] (simp)--(type);
+\draw[arr] (type.west)-| node[pos=.2,above,font=\small]{да} (eq.north);
+\draw[arr] (type.east)-| node[pos=.2,above,font=\small]{нет} (ineq.north);
+\draw[arr] (eq.south)--++(0,-5mm)-|([xshift=-12mm]check.north);
+\draw[arr] (ineq.south)--++(0,-5mm)-|([xshift=12mm]check.north);
+\draw[arr] (check)--(end);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section*{Тренировочный блок}
+\begingroup\setstretch{1.0}\setlength{\parskip}{3pt}\setlist[enumerate]{itemsep=3pt,topsep=2pt}
+Выполните 10 заданий. Для определителей третьего порядка обязательно запишите разложение по минорам отдельной строкой. В задаче 5 постройте векторы и параллелограмм.
+\example{Базовый уровень}
+\begin{enumerate}
+\item Запишите $A^T$, если $A=\begin{pmatrix}2&-3\\5&1\end{pmatrix}$.
+\item Запишите $B^T$ и укажите его размер, если $B=\begin{pmatrix}1&4&-2\\0&3&7\end{pmatrix}$.
+\item Вычислите $\begin{vmatrix}4&-2\\3&5\end{vmatrix}$.
+\item Решите уравнение $\begin{vmatrix}x&2\\3x&4\end{vmatrix}=-8$.
+\end{enumerate}
+\example{Средний уровень}
+\begin{enumerate}[resume]
+\item Строки матрицы $\begin{pmatrix}2&4\\3&-1\end{pmatrix}$ задают векторы $\vec a$ и $\vec b$. Найдите их координаты, постройте параллелограмм и вычислите его площадь.
+\item Вычислите $\begin{vmatrix}2&-1&3\\1&4&0\\3&2&-2\end{vmatrix}$.
+\item Вычислите $\begin{vmatrix}2&0&1\\3&0&-2\\4&5&0\end{vmatrix}$, выбрав удобную строку или столбец.
+\end{enumerate}
+\example{Повышенный уровень}
+\begin{enumerate}[resume]
+\item Решите уравнение $\begin{vmatrix}x^2&2&1\\x&-1&2\\0&1&3\end{vmatrix}=0$.
+\item Решите неравенство $\begin{vmatrix}x&1&0\\0&x-3&2\\0&0&1\end{vmatrix}\le0$.
+\item Решите неравенство $\begin{vmatrix}2&x&-x\\1&-1&2\\x+4&1&1\end{vmatrix}\ge0$.
+\end{enumerate}
+\endgroup
+\clearpage
+\section*{Ответы}
+\begingroup\setstretch{1.0}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+№ & Ответ\\\midrule
+1 & $A^T=\begin{pmatrix}2&5\\-3&1\end{pmatrix}$\\
+2 & $B^T=\begin{pmatrix}1&0\\4&3\\-2&7\end{pmatrix}$; размер $3\times2$.\\
+3 & $26$\\
+4 & $x=4$\\
+5 & $\vec a=(2;4)$, $\vec b=(3;-1)$; четвёртая вершина $(5;3)$ при общем начале в $O$; $S=14$.\\
+6 & $-48$\\
+7 & $35$\\
+8 & $x\in\{-1;0\}$\\
+9 & $x\in[0;3]$\\
+10 & $x\in(-\infty;-1-\sqrt7]\cup[-1+\sqrt7;+\infty)$\\
+\bottomrule
+\end{tabularx}
+\vspace{3mm}
+\section*{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{.36\linewidth}X@{}}
+\toprule
+Сигнал в задаче & Действие\\\midrule
+$A^T$ & Строки записать столбцами, проверить размер.\\
+Определитель $2\times2$ & Главная диагональ минус побочная.\\
+Определитель $3\times3$ & Выбрать строку/столбец, соблюдать шахматный порядок знаков.\\
+Отрицательный элемент & Заключить в скобки перед вычислением.\\
+Площадь параллелограмма & Взять модуль определителя.\\
+Неравенство & Найти нули, расставить знаки, проверить границы.\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{document}

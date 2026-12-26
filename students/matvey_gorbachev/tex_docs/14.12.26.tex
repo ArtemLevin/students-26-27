@@ -1,0 +1,312 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{geometry,microtype,parskip,setspace,fancyhdr,xcolor}
+\usepackage{tikz,tkz-euclide}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{booktabs,tabularx,enumitem}
+\geometry{margin=22mm,headheight=16pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist{itemsep=3pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Отбор корней}
+\fancyhead[R]{\small Матвей Горбачев}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\topic}[1]{\section{\textcolor{darkaccent}{#1}}}
+\newcommand{\example}[1]{\par\medskip\textbf{\textcolor{darkaccent}{#1}}\par\smallskip}
+\tikzset{flowstep/.style={draw=accent,rounded corners=3pt,text width=10cm,align=center,inner sep=8pt},term/.style={ellipse,draw=accent,align=center,inner sep=7pt},arr/.style={-{Stealth[length=2.5mm]},draw=darkaccent,thick}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{19mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{13mm}
+{\LARGE Чек-лист\par}
+\vspace{9mm}
+{\LARGE\color{accent} Отбор корней\\[2mm] Тригонометрические серии\\[2mm] и логарифмические выражения\par}
+\vspace{14mm}
+{Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\large Матвей Горбачев\par}
+\vspace{9mm}
+14 декабря 2026 г.\par
+\vspace{16mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Матвея Горбачева\par}
+\vspace{17mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,.85) and (4,-.85) .. (6,0) .. controls (8,.85) and (10,-.85) .. (12,0);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\topic{Отбор корней: что требуется найти}
+После решения уравнения часто получается несколько отдельных корней или бесконечная серия. Требуется оставить все корни, принадлежащие заданному числовому промежутку.
+\[
+ x=\alpha+Tn,\qquad n\in\mathbb Z,\quad T>0.
+\]
+Здесь $\alpha$ --- исходный угол, $T$ --- шаг серии, $n$ --- целое число. Разные значения $n$ дают разные числа.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule Промежуток & Условие принадлежности \\
+\midrule
+$[a;b]$ & $a\le x\le b$ \\
+$(a;b)$ & $a<x<b$ \\
+$[a;b)$ & $a\le x<b$ \\
+$(a;b]$ & $a<x\le b$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\topic{Метод двойного неравенства}
+Подставьте формулу серии вместо $x$ и выразите целочисленный параметр:
+\[
+ a\le \alpha+Tn\le b
+ \quad\Longleftrightarrow\quad
+ \frac{a-\alpha}{T}\le n\le\frac{b-\alpha}{T}.
+\]
+Для открытых границ сохраняйте строгие знаки. Деление на $T$ здесь сохраняет знаки, поскольку $T>0$.
+\example{Пример 1. Один корень}
+Отберите корни серии $x=\dfrac{\pi}{3}+\pi n$, $n\in\mathbb Z$, на $[-\dfrac{\pi}{2};\pi]$.
+\[
+-\frac{\pi}{2}\le\frac{\pi}{3}+\pi n\le\pi
+\quad\Longleftrightarrow\quad
+-\frac56\le n\le\frac23.
+\]
+Единственное целое число на этом отрезке --- $0$.
+\begin{center}
+\begin{tikzpicture}[x=2.3cm,y=1cm]
+\draw[-{Stealth}] (-1.6,0)--(1.6,0) node[right]{$n$};
+\draw[accent,line width=2pt] (-.8333,0)--(.6667,0);
+\foreach \x/\lab in {-1/-1,0/0,1/1}{\draw (\x,.07)--(\x,-.07) node[below]{$\lab$};}
+\fill[accent] (-.8333,0) circle(1.8pt) node[above left]{$-\frac56$};
+\fill[accent] (.6667,0) circle(1.8pt) node[above right]{$\frac23$};
+\fill[darkaccent] (0,0) circle(2.5pt);
+\end{tikzpicture}
+\end{center}
+Подстановка $n=0$ даёт $x=\dfrac{\pi}{3}$.
+\clearpage
+\example{Пример 2. Несколько корней}
+Отберите корни $x=\dfrac{\pi}{6}+\dfrac{2\pi n}{3}$, $n\in\mathbb Z$, на отрезке $[-\dfrac{3\pi}{4};\dfrac{4\pi}{3}]$.
+\[
+\begin{aligned}
+-\frac{3\pi}{4}&\le\frac{\pi}{6}+\frac{2\pi n}{3}\le\frac{4\pi}{3},\\
+-9&\le 2+8n\le16,\\
+-11&\le 8n\le14,\\
+-\frac{11}{8}&\le n\le\frac74.
+\end{aligned}
+\]
+Во второй строке все части умножены на $12/\pi$. Это положительный множитель, который сразу убирает дроби и $\pi$.
+
+Подходящие значения: $n=-1,0,1$. Подставим их в исходную серию:
+\[
+\begin{array}{cccc}
+ n & -1&0&1\\ \hline
+ x & -\dfrac{\pi}{2}&\dfrac{\pi}{6}&\dfrac{5\pi}{6}
+\end{array}
+\]
+\textbf{Ответ:} $-\dfrac{\pi}{2};\ \dfrac{\pi}{6};\ \dfrac{5\pi}{6}$.
+\topic{Как учитывать границы}
+Если $-2<n\le1$, то $n\in\{-1,0,1\}$. Число $-2$ исключается, поскольку левое неравенство строгое.
+
+Если $\frac13\le n\le\frac34$, подходящих целых чисел нет. Серия не даёт корней на данном отрезке.
+
+\textbf{Проверяйте:}
+\begin{itemize}
+\item общий знаменатель и знаки неравенств;
+\item целочисленность каждого значения параметра;
+\item подстановку именно в исходную формулу корней;
+\item принадлежность каждого результата заданному промежутку.
+\end{itemize}
+Если серий несколько, выполните отбор для каждой и объедините результаты без повторений.
+\clearpage
+\section*{Алгоритм: отбор двойным неравенством}
+\vfill
+\begin{center}
+\begin{tikzpicture}[node distance=9mm]
+\node[term] (start) {Начало: серия и промежуток};
+\node[flowstep,below=of start] (a) {Подставьте $x=\alpha+Tn$ в условие принадлежности промежутку};
+\node[flowstep,below=of a] (b) {Выразите $n$; сохраните строгие границы и учтите знак множителя};
+\node[diamond,draw=accent,aspect=2.5,align=center,inner sep=3pt,below=of b] (c) {Есть целые\\значения $n$?};
+\node[flowstep,below=of c,text width=6.7cm] (d) {Выпишите все целые $n$ и подставьте в исходную серию};
+\node[flowstep,below=of d,text width=6.7cm] (e) {Проверьте границы и запишите отобранные корни};
+\node[term,below=of e] (f) {Конец};
+\node[draw=accent,rounded corners=3pt,align=center,text width=2.6cm,right=13mm of c] (none) {Корней этой серии нет};
+\draw[arr] (start)--(a);\draw[arr] (a)--(b);\draw[arr] (b)--(c);
+\draw[arr] (c)--node[left]{да}(d);\draw[arr] (d)--(e);\draw[arr] (e)--(f);
+\draw[arr] (c)--node[above]{нет}(none);\draw[arr] (none.south)|-(f.east);
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\topic{Метод числовой окружности}
+На единичной окружности точке угла $x$ соответствуют координаты $(\cos x;\sin x)$. Положительный поворот идёт против часовой стрелки, отрицательный --- по часовой.
+
+При шаге $2\pi$ все углы серии соответствуют одной точке; при шаге $\pi$ --- двум диаметрально противоположным точкам.
+\example{Пример 3. Отбор отрицательных углов}
+Отберите корни $x=\dfrac{5\pi}{6}+\pi n$, $n\in\mathbb Z$, на $[-\dfrac{3\pi}{2};0]$.
+\begin{center}
+\begin{tikzpicture}[scale=2.1,>=Stealth]
+\tkzDefPoint(0,0){O}\tkzDefPoint(1,0){A}
+\tkzDefPoint(-0.8660254,0.5){P}\tkzDefPoint(0.8660254,-0.5){Q}
+\tkzDrawCircle[color=black!45](O,A)
+\draw[->] (-1.48,0)--(1.48,0) node[right]{$\cos x$};
+\draw[->] (0,-1.35)--(0,1.35) node[above]{$\sin x$};
+\draw[accent,line width=1.6pt,-{Stealth}] (1,0) arc(0:-270:1);
+\tkzDrawSegments[color=darkaccent,dashed](O,P O,Q)
+\tkzDrawPoints[color=darkaccent,size=5](P,Q)
+\tkzLabelPoints[above left](P)\tkzLabelPoints[below right](Q)
+\node[above right] at (1,0) {$0$};
+\node[left] at (-1.02,-.08) {$-\pi$};
+\node[below left] at (0,-1) {$-\frac\pi2$};
+\node[above left] at (0,1) {$-\frac{3\pi}2$};
+\end{tikzpicture}
+\end{center}
+Бирюзовая дуга показывает допустимый поворот. Для точки $P$ угол равен $-\pi-\dfrac{\pi}{6}=-\dfrac{7\pi}{6}$. Для точки $Q$ он равен $0-\dfrac{\pi}{6}=-\dfrac{\pi}{6}$.
+
+\textbf{Ответ:} $-\dfrac{7\pi}{6};\ -\dfrac{\pi}{6}$.
+
+Одна точка окружности может соответствовать нескольким числам. Например, $0$ и $-2\pi$ совпадают геометрически, но различаются как значения угла. При промежутке длиной $2\pi$ или больше учитывайте все обороты и обе границы.
+\clearpage
+\topic{Корни с арксинусом, арккосинусом и арктангенсом}
+Для нетабличных углов используйте точные значения и их диапазоны:
+\[
+\begin{aligned}
+-\frac{\pi}{2}&\le\arcsin t\le\frac{\pi}{2}, & |t|&\le1,\\
+0&\le\arccos t\le\pi, & |t|&\le1,\\
+-\frac{\pi}{2}&<\arctg t<\frac{\pi}{2}, & t&\in\mathbb R.
+\end{aligned}
+\]
+Арксинус и арктангенс могут быть отрицательными, а арккосинус может быть тупым углом. Острый вспомогательный угол удобно отсчитывать от ближайшей горизонтальной полуоси, учитывая направление поворота.
+\example{Пример 4. Арксинус и отбор}
+Пусть $\beta=\arcsin\dfrac13$, тогда $0<\beta<\dfrac\pi2$. Для серии $x=\beta+\pi n$ на $[-\dfrac\pi2;0]$ корней нет: $n=0$ даёт положительный угол, а $n=-1$ даёт $-\pi+\beta<-\dfrac\pi2$.
+
+Если промежуток изменить на $[-\pi;0]$, то подходит ровно один корень $-\pi+\beta$.
+\example{Пример 5. Отрицательный арктангенс}
+Отберите корни $x=-\arctg\dfrac12+\pi k$, $k\in\mathbb Z$, на $[-\dfrac{5\pi}{2};0]$.
+
+Обозначим $\gamma=\arctg\dfrac12$, $0<\gamma<\dfrac\pi2$. Тогда $k=-2,-1,0$ дают соответственно
+\[
+-2\pi-\gamma;\qquad-\pi-\gamma;\qquad-\gamma.
+\]
+При $k\le-3$ углы меньше левой границы, при $k\ge1$ --- больше правой.
+
+\textbf{Важно.} Даже для нетабличного угла двойное неравенство применимо: его можно исследовать с помощью точного диапазона обратной функции. Окружность служит наглядной альтернативой, особенно при сложном расположении углов.
+\clearpage
+\topic{Отбор логарифмических корней}
+Логарифм $\log_a b$ определён при $a>0$, $a\ne1$, $b>0$. При $a>1$ функция возрастает, при $0<a<1$ убывает.
+\[
+\log_a b\le c\ \Longleftrightarrow\ b\le a^c\quad(a>1).
+\]
+При $0<a<1$ знак сравнения аргументов меняется на противоположный. Используйте также $\log_a(a^c)=c$.
+\example{Пример 6. Проверка принадлежности отрезку}
+Из чисел $-\dfrac{\log_2 5}{6}$ и $-\dfrac23$ отберите те, которые принадлежат $[-1;-0,5]$.
+
+Для первого числа запишем предполагаемое условие:
+\[
+-1\le-\frac{\log_2 5}{6}\le-\frac12.
+\]
+Умножение всех частей на $-6$ меняет оба знака. После записи границ в возрастающем порядке:
+\[
+3\le\log_2 5\le6
+\quad\Longleftrightarrow\quad
+8\le5\le64.
+\]
+Левое неравенство ложно. Первое число исключается.
+\[
+-1=-\frac66<-\frac46=-\frac23<-\frac36=-\frac12.
+\]
+\textbf{Ответ:} $-\dfrac23$.
+\topic{Оценка логарифма сравнением степеней}
+Сначала найдите целые степени основания, между которыми находится аргумент. Например, $5<10<25$ даёт $1<\log_5 10<2$.
+
+Для уточнения оценки сравнивайте $b^m$ и $a^p$, где $m$ --- положительное целое число. При $a>1$:
+\[
+ b^m<a^p\ \Longleftrightarrow\ m\log_a b<p
+ \ \Longleftrightarrow\ \log_a b<\frac pm.
+\]
+Аналогично для знака $>$. При $0<a<1$ направление сравнения логарифмов меняется. Выбирайте степени, которые дают нужную границу; равные показатели обычно не уточняют сравнение с единицей.
+\clearpage
+\topic{Квадрат логарифма: точная оценка}
+Запись $\log_a^2 b$ означает $(\log_a b)^2$. Если $0\le u<v$, то $u^2<v^2$. Для отрицательных чисел порядок квадратов обратный. При промежутке, содержащем ноль, оцените минимум и оба конца отдельно.
+\example{Пример 7. Два квадрата логарифма}
+Отберите числа $(\log_5 10)^2$ и $(\log_5 34)^2$ на отрезке $[3;7]$.
+
+Первое число: $5<10$, а $10^2=100<125=5^3$. Поэтому
+\[
+1<\log_5 10<\frac32
+\quad\Longrightarrow\quad
+1<(\log_5 10)^2<\frac94<3.
+\]
+Оно не подходит.
+
+Второе число: $25<34$, а $34^2=1156<3125=5^5$. Следовательно,
+\[
+2<\log_5 34<\frac52
+\quad\Longrightarrow\quad
+4<(\log_5 34)^2<\frac{25}{4}<7.
+\]
+Оно принадлежит заданному отрезку.
+
+\textbf{Ответ:} $(\log_5 34)^2$.
+\example{Пример 8. Когда достаточно одной границы}
+Требуется проверить, принадлежит ли $(\log_3 15)^2$ отрезку $[0;2]$.
+\[
+15>9=3^2\quad\Longrightarrow\quad
+\log_3 15>2\quad\Longrightarrow\quad(\log_3 15)^2>4.
+\]
+Одной нижней границы достаточно, чтобы исключить число. Для проверки включения нужны обе границы, если одна из них ещё не установлена.
+
+\textbf{Правило достаточности.} Если доказанная оценка целиком находится внутри заданного промежутка, число подходит. Если оценка целиком вне него, число исключается. При частичном пересечении уточните оценку или сравните непосредственно с границей.
+\clearpage
+\section*{Тренировочный блок}
+В заданиях 1--6 отберите все корни указанных серий на заданных промежутках. Параметры $n,k\in\mathbb Z$. В заданиях 7--10 обоснуйте ответ точными сравнениями, без десятичных приближений логарифмов.
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=6pt]
+\item $x=\dfrac\pi4+\pi n$, \quad $[-\dfrac\pi2;\pi]$.
+\item $x=\dfrac\pi8+\dfrac{3\pi n}{4}$, \quad $[-\pi;2\pi]$.
+\item $x=\dfrac{2\pi}{3}+\pi n$, \quad $(-\dfrac{4\pi}{3};\dfrac{2\pi}{3}]$.
+\item С помощью окружности: $x=\dfrac{7\pi}{6}+\pi n$, \quad $[-2\pi;-\dfrac\pi2]$.
+\item $x=\arcsin\dfrac25+\pi n$, \quad $[-2\pi;-\dfrac\pi2]$.
+\item $x=-\arctg 2+\pi k$, \quad $[-\dfrac{5\pi}{2};-\dfrac\pi2]$.
+\item Из чисел $-\dfrac{\log_2 3}{4}$, $-\dfrac{\log_2 12}{4}$ и $-\dfrac23$ отберите принадлежащие $[-1;-\dfrac12]$.
+\item Докажите, что $2<\log_3 15<\dfrac52$. Установите, принадлежит ли $(\log_3 15)^2$ отрезку $[4;7]$.
+\item Из чисел $(\log_5 11)^2$ и $(\log_5 32)^2$ отберите принадлежащие $[3;7]$.
+\item Из чисел $(\log_3 12)^2$ и $(\log_3 20)^2$ отберите принадлежащие $[4;6]$.
+\end{enumerate}
+\clearpage
+\section*{Ответы}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}rX@{}}
+\toprule № & Ответ \\
+\midrule
+1 & $\dfrac\pi4$ \\
+2 & $-\dfrac{5\pi}{8};\ \dfrac\pi8;\ \dfrac{7\pi}{8};\ \dfrac{13\pi}{8}$ \\
+3 & $-\dfrac\pi3;\ \dfrac{2\pi}{3}$ \\
+4 & $-\dfrac{11\pi}{6};\ -\dfrac{5\pi}{6}$ \\
+5 & $-2\pi+\arcsin\dfrac25;\ -\pi+\arcsin\dfrac25$ \\
+6 & $-2\pi-\arctg 2;\ -\pi-\arctg 2$ \\
+7 & $-\dfrac{\log_2 12}{4};\ -\dfrac23$ \\
+8 & Принадлежит; $4<(\log_3 15)^2<\dfrac{25}{4}$ \\
+9 & $(\log_5 32)^2$ \\
+10 & $(\log_3 12)^2$ \\
+\bottomrule
+\end{tabularx}
+\medskip
+\section*{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}X@{}}
+\toprule Сигнал в задаче & Полезное действие \\
+\midrule
+Серия корней & Выразите целочисленный параметр. \\
+Отрицательный угол & Учитывайте направление и число оборотов. \\
+Нетабличный угол & Используйте диапазон обратной функции. \\
+Логарифм & Сравните степени основания и аргумента. \\
+Квадрат логарифма & Сначала определите знак логарифма. \\
+Граница промежутка & Проверьте строгость знака. \\
+\bottomrule
+\end{tabularx}
+\end{document}

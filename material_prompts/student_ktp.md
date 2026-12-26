@@ -2,7 +2,50 @@
 
 
 
-Ваша задача — на основе данных об ученике разработать содержательно обоснованное индивидуальное календарно-тематическое планирование и оформить его как полноценное интерактивное web-КТП.
+Ваша задача — на основе данных об ученике разработать содержательно обоснованное индивидуальное календарно-тематическое планирование и оформить его в рамках текущего Student Platform v2.
+
+
+
+============================================================
+
+0. STUDENT PLATFORM v2 CONTRACT
+
+============================================================
+
+
+
+Перед содержательной работой установите фактическое состояние репозитория.
+
+Если ученика ещё нет, первоначальный кабинет создаётся только через repository-native scaffolder:
+
+```bash
+node scripts/create-student.mjs STUDENT --name "ФИО" --grade "класс" --profile PROFILE --program "программа"
+```
+
+Не создавайте вручную первоначальные `index.html`, `design.json`, `student-contract.json`, `ktp.html`, KTP sidecars или roster entry в обход scaffolder.
+
+Канонические источники состояния КТП:
+
+- `students/STUDENT/site/data/ktp-plan.json` — утверждённый семантический план;
+- `students/STUDENT/site/data/ktp-state.json` — фактическое прохождение плана;
+- `students/STUDENT/site/data/lessons/*.lesson.json` — canonical metadata реально опубликованных уроков;
+- `students/STUDENT/site/lesson-registry.js` — projection опубликованных lesson metadata.
+
+`ktp.html` является представлением этих данных. Browser `localStorage` не является source of truth для PLAN/FACT/CORRECTION.
+
+Для semantic plan используйте контракт `ktp-plan-v1`: стабильные ID `ktp-001`, `ktp-002`, ...; `programVersion`; planning mode `fixed` или `rolling`; target competencies должны существовать в каталоге компетенций.
+
+Для фактического состояния используйте контракт `ktp-state-v1`: `planned | in_progress | done | moved | skipped`, а также только предусмотренные схемой поля `scheduledDate`, `actualDate`, `coverage`, `actualSummary`, `lessonRefs`.
+
+Не сохраняйте private teacher/parent/health notes в публичном `ktp-state.json`.
+
+После изменения плана/состояния обязательна проверка:
+
+```bash
+node scripts/student.mjs validate STUDENT
+node scripts/student.mjs audit
+```
+
 
 
 
@@ -18,11 +61,11 @@
 
 
 
-ФИО = Григорий Архипов
+ФИО = {ФИО из текущего проекта}
 
 
 
-STUDENT = grisha_arkhipov
+STUDENT = {STUDENT из текущего проекта}
 
 
 
@@ -672,17 +715,11 @@ Web-КТП должно содержать три основных режима:
 
 
 
-Данные сохранять локально через localStorage.
+FACT/CORRECTION не должны становиться отдельным browser-local источником истины. Каноническое состояние хранится в `site/data/ktp-state.json` и обновляется repository pipeline.
 
+Web-КТП может иметь локальные UI-настройки (например, раскрытые секции, фильтры, тему), однако изменения учебного состояния обязаны происходить через canonical v2 data contract.
 
-
-Также предусмотреть:
-
-
-
-— экспорт состояния в JSON;
-
-— импорт состояния из JSON.
+Если предусмотрены export/import-функции, они должны использовать валидируемый `ktp-state-v1`, явно показывать пользователю, что импорт требует repository apply/review, и не выполнять скрытый overwrite canonical state.
 
 
 
@@ -732,7 +769,7 @@ design-system/student-sites.css
 
 
 
-students/grisha_arkhipov/site/ktp.html
+students/jaroslav_gavrilov/site/ktp.html
 
 
 
@@ -1558,11 +1595,13 @@ WEB QA
 
 [ ] Корректировка сохраняется.
 
-[ ] localStorage работает.
+[ ] `ktp.html` читает canonical `ktp-plan.json` и `ktp-state.json`.
 
-[ ] Export JSON работает.
+[ ] PLAN/FACT/CORRECTION не расходятся с repository state.
 
-[ ] Import JSON работает.
+[ ] Локальные UI-настройки не подменяют canonical KTP state.
+
+[ ] Если реализованы Export/Import JSON, они совместимы с `ktp-state-v1` и проходят validation.
 
 [ ] Текущая дата определяется корректно.
 
@@ -1620,19 +1659,21 @@ DESIGN QA
 
 
 
-1. создайте полный web-КТП;
+1. если ученик новый — создайте v2 scaffold только через `scripts/create-student.mjs`;
 
-2. сохраните:
+2. сформируйте/обновите semantic plan в `students/<STUDENT>/site/data/ktp-plan.json`;
 
-students/<STUDENT>/site/ktp.html
+3. приведите `students/<STUDENT>/site/data/ktp-state.json` к тому же `programVersion` без выдуманной фактической истории;
 
-3. создайте или обновите:
+4. используйте существующий `ktp.html` как presentation layer; меняйте его только если действительно требуется функциональное/UX-улучшение;
 
-students/<STUDENT>/site/design.json
+5. не создавайте отдельный localStorage-source для фактического учебного состояния;
 
-4. не изменяйте посторонние файлы;
+6. выполните `node scripts/student.mjs validate <STUDENT>` и `node scripts/student.mjs audit`;
 
-5. сообщите:
+7. не изменяйте посторонние файлы;
+
+8. сообщите:
 
 — сколько занятий создано;
 
@@ -1642,9 +1683,13 @@ students/<STUDENT>/site/design.json
 
 — какие нормативные источники использовались, если план составлялся с нуля;
 
+— путь к `ktp-plan.json`;
+
+— путь к `ktp-state.json`;
+
 — путь к `ktp.html`;
 
-— путь к `design.json`.
+— результат v2 validation/audit.
 
 
 

@@ -1,0 +1,271 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=20mm,headheight=25pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{microtype,booktabs,tabularx,enumitem,fancyhdr,setspace,xcolor,tikz,titlesec}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{force}{HTML}{B05240}
+\newcommand{\fr}{F_{\text{тр}}}
+\newcommand{\ac}{a_{\text{ц}}}
+\newcommand{\mps}{\text{м/с}}
+\newcommand{\acc}{\text{м/с}^2}
+\newcommand{\N}{\text{Н}}
+\newcommand{\kg}{\text{кг}}
+\newcommand{\example}[1]{\par\medskip\noindent\textcolor{darkaccent}{\textbf{#1}}\par\smallskip}
+\newcommand{\point}{\item[$\square$]}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=5pt,topsep=3pt}
+\titleformat{\section}{\Large\color{darkaccent}}{\thesection.}{0.5em}{}[\vspace{2pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{9pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Динамика связанных тел и вращения}
+\fancyhead[R]{\small София Лузянина}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height\headrulewidth\hfill}}
+\tikzset{body/.style={draw=darkaccent,fill=accent!7,line width=.8pt},rope/.style={darkaccent,line width=.8pt},vec/.style={-{Stealth[length=2.4mm]},force,thick},accel/.style={-{Stealth[length=2.4mm]},accent,thick,dashed},axis/.style={-{Stealth[length=2mm]},gray},action/.style={draw=accent,rounded corners=3pt,text width=10.4cm,align=center,inner sep=9pt},terminal/.style={ellipse,draw=accent,text width=5.5cm,align=center,inner sep=8pt},arr/.style={-{Stealth[length=2.6mm]},darkaccent,thick}}
+\begin{document}
+\color{textgray}
+\begin{titlepage}
+\centering
+\vspace*{29mm}
+{\Large\color{darkaccent} ФИЗИКА\par}
+\vspace{17mm}
+{\Huge Чек-лист\par}
+\vspace{11mm}
+{\LARGE\color{accent} Динамика связанных тел\par и движение по окружности\par}
+\vspace{17mm}
+{\large Второй закон Ньютона. Неподвижный блок.\par Вращающийся диск. Конический маятник.\par}
+\vfill
+{\large София Лузянина\par}
+\vspace{10mm}
+8 декабря 2026 г.\par
+\vspace{17mm}
+{\small Лёвин Артём Александрович\par эксклюзивно для Софии Лузяниной\par}
+\vspace{19mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2.1,.85) and (4.0,-.8) .. (6,0) .. controls (8,.8) and (10,-.8) .. (12,0);
+\fill[darkaccent] (6,0) circle (1.1pt);
+\end{tikzpicture}
+\vspace{8mm}
+\end{titlepage}
+\setcounter{page}{1}
+\onehalfspacing
+\section{Связанные тела: неподвижный блок}
+В основе всех моделей занятия лежит второй закон Ньютона: сумма сил, действующих на выбранное тело, определяет его ускорение.
+\[\sum\vec F=m\vec a.\]
+В проекциях на ось: $\sum F_x=ma_x$. Проекция ускорения имеет знак, зависящий от выбранного направления оси. На рисунках силы показаны сплошными красными стрелками, ускорения --- штриховыми бирюзовыми.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gray] (-1.6,2.4)--(1.6,2.4);\draw[gray] (0,2.4)--(0,1.8);
+\draw[body] (0,1.8) circle (.65);\fill[darkaccent] (0,1.8) circle (1.5pt);
+\draw[rope] (-.65,-.3)--(-.65,1.8) arc (180:0:.65)--(.65,-.9);
+\draw[body] (-1,-.95) rectangle (-.3,-.3);\node at (-.65,-.63) {$m_1$};
+\draw[body] (.25,-1.65) rectangle (1.05,-.9);\node at (.65,-1.27) {$m_2$};
+\draw[vec] (-.65,-.3)--(-.65,.65) node[left] {$T_1$};
+\draw[vec] (-.65,-.95)--(-.65,-1.95) node[left] {$m_1g$};
+\draw[vec] (.65,-.9)--(.65,.12) node[right] {$T_2$};
+\draw[vec] (.65,-1.65)--(.65,-2.7) node[right] {$m_2g$};
+\draw[accel] (-1.65,-.9)--(-1.65,.15) node[left] {$a_1$};
+\draw[accel] (1.75,-.9)--(1.75,-2) node[right] {$a_2$};
+\draw[axis] (-3,-1.2)--(-3,.5) node[above] {$y$};
+\end{tikzpicture}
+\end{center}
+\textbf{Идеализация.} Блок неподвижный и идеальный (его инерцией и трением пренебрегаем). Нить натянута, невесома и нерастяжима. Тогда $T_1=T_2=T$, $a_1=a_2=a$ по модулю. Направления ускорений противоположны.
+
+Выберем вертикальную ось вверх для обоих грузов; предположим, что $m_2>m_1$. Запишем два уравнения:
+\[T-m_1g=m_1a,\qquad T-m_2g=-m_2a.\]
+Исключив $T$, получим
+\[\boxed{a=\frac{(m_2-m_1)g}{m_1+m_2}},\qquad T=m_1(g+a)=\frac{2m_1m_2g}{m_1+m_2}.\]
+\example{Пример.} При $m_1=2\,\kg$, $m_2=3\,\kg$, $g=10\,\acc$: $a=2\,\acc$, $T=2(10+2)=24\,\N$. Второй груз ускоряется вниз.
+\clearpage
+\section{Наклонная плоскость и подвешенный груз}
+Пусть тело массы $M$ движется вверх по наклонной плоскости, а подвешенный груз массы $m$ опускается. Для наклонной плоскости ось $x$ направим вверх вдоль поверхности, ось $y$ --- по внешней нормали; для груза ось $z$ направим вниз.
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\draw[gray,thick] (0,0)--(5.2,0)--(5.2,3)--cycle;
+\draw[gray] (.85,0) arc(0:30:.85);\node at (1.13,.26) {$\alpha$};
+\begin{scope}[shift={(2.55,1.471)},rotate=30]
+\draw[body] (-.42,0) rectangle (.42,.67);\node at (0,.34) {$M$};
+\draw[rope] (.42,.33)--(3.06,.33);
+\draw[vec] (0,.67)--(0,1.72) node[above] {$N$};
+\draw[vec] (.42,.33)--(1.55,.33) node[above] {$T_1$};
+\draw[vec] (-.42,.33)--(-1.45,.33) node[above] {$\fr$};
+\draw[accel] (.1,-.25)--(1.2,-.25) node[below] {$a_1$};
+\draw[axis] (-2.05,.05)--(-1.25,.05) node[below] {$x$};
+\draw[axis] (-2.05,.05)--(-2.05,1.05) node[above] {$y$};
+\end{scope}
+\draw[vec] (2.38,1.77)--(2.38,.46) node[left] {$Mg$};
+\coordinate (P) at (5.2,3);\draw[body] (P) circle (.33);
+\draw[rope] (5.035,3.286) arc(120:0:.33)--(5.53,1.45);
+\draw[body] (5.17,.78) rectangle (5.89,1.45);\node at (5.53,1.11) {$m$};
+\draw[vec] (5.53,1.45)--(5.53,2.18) node[right] {$T_2$};
+\draw[vec] (5.53,.78)--(5.53,-.17) node[right] {$mg$};
+\draw[accel] (6.2,1.45)--(6.2,.35) node[right] {$a_2$};
+\draw[axis] (7,2.0)--(7,.9) node[below] {$z$};
+\end{tikzpicture}
+\end{center}
+При скольжении вверх сила трения направлена вниз по плоскости. Запишите баланс для каждого тела, затем используйте условия идеальности нити и блока:
+\[\begin{aligned}T-\fr-Mg\sin\alpha&=Ma,\\ N-Mg\cos\alpha&=0,\\ mg-T&=ma.\end{aligned}\]
+Для трения скольжения $\fr=\mu N=\mu Mg\cos\alpha$; на гладкой плоскости $\mu=0$. Складывая уравнения вдоль движения, получаем
+\[a=\frac{mg-Mg(\sin\alpha+\mu\cos\alpha)}{M+m},\qquad T=m(g-a).\]
+\example{Пример.} $M=m=4\,\kg$, $\sin\alpha=0{,}6$, $\cos\alpha=0{,}8$, $\mu=0{,}25$, $g=10\,\acc$. Тогда $N=32\,\N$, $\fr=8\,\N$; $a=(40-24-8)/8=1\,\acc$, $T=36\,\N$.
+
+\textbf{Важно.} Если система стартует из покоя, сначала проверьте возможность удержания трением покоя: $|mg-Mg\sin\alpha|\le\mu_{\text{п}}Mg\cos\alpha$. Если тело скользит вниз, направление трения меняется; уравнения нужно записать с соответствующими знаками. Отрицательное $a$ при уже заданном движении означает ускорение против выбранных положительных осей.
+\clearpage
+\section{Автомобиль на повороте и вращающийся диск}
+При равномерном движении по окружности модуль скорости постоянен, её направление меняется. Центростремительное ускорение направлено к центру окружности:
+\[\ac=\frac{v^2}{R}=\omega^2R,\qquad v=\omega R.\]
+Здесь $R$ --- радиус траектории, $v$ --- линейная скорость, $\omega$ --- угловая скорость в рад/с.
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}
+\draw[gray] (0,0) circle (1.55);\fill[darkaccent] (0,0) circle (1.5pt) node[below left] {$O$};
+\draw[gray,dotted] (0,0)--(1.55,0) node[pos=.25,above] {$R$};
+\fill[darkaccent] (1.55,0) circle (3pt);
+\draw[vec] (1.55,0)--(.44,0) node[midway,above] {$\fr$};
+\draw[accel] (1.55,-.16)--(.65,-.16) node[midway,below=4pt] {$\ac$};
+\draw[-{Stealth},thick,darkaccent] (1.55,0)--(1.55,1.15) node[right] {$v$};
+\node[darkaccent] at (0,-2.4) {Вид сверху};
+\end{scope}
+\begin{scope}[shift={(6.9,0)}]
+\draw[gray,thick] (-1.65,-.35)--(1.65,-.35);\draw[body] (-.45,-.35) rectangle (.45,.35);\node at (0,0) {$m$};
+\draw[vec] (0,.35)--(0,1.55) node[above] {$N$};
+\draw[vec] (0,-.35)--(0,-1.5) node[below] {$mg$};
+\draw[vec] (-.45,0)--(-1.65,0) node[above] {$\fr$};
+\draw[accel] (-.45,-.62)--(-1.6,-.62) node[below] {$\ac$};
+\draw[axis] (1.45,.25)--(.65,.25) node[above] {$x$};\draw[axis] (1.45,.25)--(1.45,1.15) node[above] {$y$};
+\node[darkaccent] at (0,-2.4) {Вид сбоку: центр слева};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+На горизонтальном повороте при отсутствии проскальзывания и на диске при постоянной $\omega$ и отсутствии скольжения радиальную силу обеспечивает трение покоя. Вертикальное ускорение равно нулю:
+\[\fr=m\ac,\qquad N-mg=0,\qquad 0\le \fr\le\mu_{\text{п}}N.\]
+\textbf{Условие удержания:} $\ac\le\mu_{\text{п}}g$. Равенство соответствует предельному состоянию. Отсюда
+\[\boxed{v_{\max}=\sqrt{\mu_{\text{п}}gR}},\qquad
+\boxed{\omega_{\max}=\sqrt{\frac{\mu_{\text{п}}g}{R}}}.\]
+\example{Пример.} Автомобиль проходит горизонтальный поворот $R=25\,\text{м}$, $\mu_{\text{п}}=0{,}4$, $g=10\,\acc$. Тогда $v_{\max}=\sqrt{0{,}4\cdot10\cdot25}=10\,\mps$.
+
+\textbf{Проверяйте:} $\mu_{\text{п}}N$ --- максимальное трение покоя. Фактическое трение при меньшей скорости равно требуемой радиальной силе $mv^2/R$. При потере сцепления тело перестаёт следовать прежней окружности; скорость в момент срыва направлена по касательной.
+\clearpage
+\section{Конический маятник}
+Груз массы $m$ на нити длины $l$ равномерно движется по горизонтальной окружности. Нить образует угол $\alpha$ с вертикалью ($0<\alpha<90^\circ$). Радиус траектории $R=l\sin\alpha$.
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\coordinate (S) at (0,3.15);\coordinate (B) at (2.15,0);\draw[gray] (-.7,3.15)--(.7,3.15);\fill[darkaccent] (S) circle (1.8pt);
+\draw[gray,dashed] (S)--(0,-.6);\draw[gray] (0,0) ellipse (2.15 and .42);
+\draw[rope] (S)--(B) node[pos=.25,right=5pt] {$l$};
+\draw[gray] (0,2.45) arc(-90:-55.7:.7);\node at (.26,2.19) {$\alpha$};
+\draw[gray,dotted] (0,0)--(B) node[midway,below=6pt] {$R$};\fill[darkaccent] (B) circle (3.4pt);
+\draw[vec] (B)--++(-.92,1.35) node[left=3pt] {$T$};
+\draw[vec] (B)--++(0,-1.15) node[below] {$mg$};
+\draw[accel] (B)--++(-1.15,0) node[midway,above] {$\ac$};
+\draw[gray,densely dotted] (B)--++(0,1.35)--++(-.92,0);\node[right,gray] at (2.15,.85) {$T\cos\alpha$};
+\draw[gray,densely dotted] (1.23,1.35)--(1.23,0);\node[gray] at (1.75,1.77) {$T\sin\alpha$};
+\draw[axis] (3.8,0)--(2.95,0) node[below] {$x$};\draw[axis] (3.8,0)--(3.8,1) node[above] {$y$};
+\end{tikzpicture}
+\end{center}
+Ускорение направлено горизонтально к оси вращения. Силы: тяжесть $mg$ вниз и натяжение $T$ вдоль нити к подвесу. Проекции второго закона Ньютона:
+\[T\sin\alpha=m\ac,\qquad T\cos\alpha=mg.\]
+\textbf{Приём 1.} Разделите первое уравнение на второе, чтобы исключить $T$ и $m$:
+\[\boxed{\tg\alpha=\frac{\ac}{g}=\frac{v^2}{gR}}.\]
+\textbf{Приём 2.} Возведите оба уравнения в квадрат и сложите. Используйте $\sin^2\alpha+\cos^2\alpha=1$:
+\[T^2=m^2(\ac^2+g^2),\qquad \boxed{T=m\sqrt{\ac^2+g^2}}.\]
+Также $T=mg/\cos\alpha$. Из $\ac=\omega^2l\sin\alpha$ и уравнений баланса следует $\omega^2=g/(l\cos\alpha)$ (при ненулевом угле).
+\example{Пример.} Если $m=0{,}6\,\kg$, $\ac=g=10\,\acc$, то $\tg\alpha=1$, $\alpha=45^\circ$, $T=6\sqrt2\,\N$.
+\clearpage
+\section{Алгоритм: решение задач динамики}
+\vspace{8mm}
+\begin{center}
+\begin{tikzpicture}[node distance=8mm]
+\node[terminal] (s) {Прочитайте условие};
+\node[action,below=of s] (d) {Запишите дано в СИ. Выделите каждое тело и определите модель движения.};
+\node[action,below=of d] (f) {Постройте рисунок. Отдельно покажите действующие силы и предполагаемые ускорения.};
+\node[action,below=of f] (x) {Выберите оси: вдоль движения / наклонной плоскости или к центру окружности; добавьте перпендикулярную ось.};
+\node[action,below=of x] (n) {Запишите второй закон Ньютона в проекциях для каждого тела. Учтите знаки и нулевые проекции ускорения.};
+\node[action,below=of n] (c) {Добавьте связи модели: равенство натяжений и модулей ускорений для идеальной нити и блока; закон трения; $a_{\text{ц}}=v^2/R=\omega^2R$ при круговом движении.};
+\node[action,below=of c] (r) {Решите систему. Проверьте направление ускорения, режим трения, натяжение и единицы измерения.};
+\node[terminal,below=of r] (e) {Запишите ответ};
+\foreach \a/\b in {s/d,d/f,f/x,x/n,n/c,c/r,r/e}{\draw[arr] (\a)--(\b);}
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section{Самопроверка перед тренировкой}
+\begin{itemize}
+\point Я могу изобразить все реальные силы на каждом теле и отдельно обозначить ускорение.
+\point Я различаю невесомую и нерастяжимую нить; понимаю, при каких условиях натяжения равны.
+\point Я выбираю оси и учитываю знаки проекций в уравнениях Ньютона.
+\point Я могу найти проекции тяжести на наклонной плоскости.
+\point Я отличаю фактическое трение покоя от его максимального значения и от трения скольжения.
+\point Я связываю линейную и угловую скорости с центростремительным ускорением.
+\point Я могу найти угол отклонения и натяжение нити конического маятника, исключая неизвестную из системы.
+\end{itemize}
+\example{Типичные ошибки}
+\begin{tabularx}{\linewidth}{@{}p{.37\linewidth}X@{}}
+\toprule
+Ошибка & Как проверить себя \\
+\midrule
+Одинаковые направления ускорений двух вертикальных грузов & Натянутая нерастяжимая нить заставляет грузы перемещаться на одинаковые расстояния вдоль её ветвей. \\
+$N=Mg$ на наклонной плоскости & При отсутствии других нормальных сил $N=Mg\cos\alpha$. \\
+Трение всегда равно $\mu N$ & При отсутствии проскальзывания $\fr\le\mu_{\text{п}}N$; при скольжении используйте коэффициент скольжения. \\
+Дополнительная «центростремительная сила» & В инерциальной системе радиальная равнодействующая уже состоит из реальных сил. $m\ac$ находится в правой части закона Ньютона. \\
+Угол маятника отсчитан от горизонтали & В формулах раздела 4 угол отсчитывается от вертикали. \\
+Радиус равен длине нити & Для маятника $R=l\sin\alpha$. \\
+\bottomrule
+\end{tabularx}
+\clearpage
+\section*{Тренировочный блок}
+\textcolor{darkaccent}{Путь А \enspace | \enspace 10 задач}
+\par Во всех задачах $g=10\,\acc$. Блоки идеальные, нити натянутые, невесомые и нерастяжимые. Сопротивлением воздуха пренебрегайте. Для каждого расчёта выполните рисунок с силами, выберите оси и запишите уравнения в проекциях.
+\begin{enumerate}[itemsep=5pt]
+\item Два груза по $5\,\kg$ висят на неподвижном блоке и находятся в покое. Найдите ускорение и силу натяжения нити.
+\item Автомобиль массой $600\,\kg$ проходит горизонтальный поворот радиусом $50\,\text{м}$ со скоростью $10\,\mps$ без проскальзывания. Найдите центростремительное ускорение и силу трения.
+\item Тело вращается вместе с горизонтальным диском на расстоянии $0{,}5\,\text{м}$ от оси. Угловая скорость $2\,\text{рад/с}$. Найдите ускорение и минимальный коэффициент трения покоя.
+\item Через неподвижный блок перекинута нить с грузами $3\,\kg$ и $7\,\kg$. Найдите ускорение, его направление для тяжёлого груза и натяжение нити.
+\item На гладкой наклонной плоскости с углом $30^\circ$ лежит тело массой $6\,\kg$, соединённое через блок с подвешенным грузом $4\,\kg$. Найдите ускорение и натяжение нити.
+\item Радиус горизонтального поворота $40\,\text{м}$, коэффициент трения покоя $0{,}4$. Найдите максимальную скорость автомобиля без заноса в модели материальной точки.
+\item Горизонтальный диск вращается с постоянной угловой скоростью $3\,\text{рад/с}$. Коэффициент трения покоя $0{,}45$. На каком максимальном расстоянии от оси (если размер диска позволяет) может удерживаться тело?
+\item Тело массой $5\,\kg$ скользит вверх по наклонной плоскости ($\sin\alpha=0{,}6$, $\cos\alpha=0{,}8$). Коэффициент трения скольжения $0{,}25$. Через блок оно соединено с подвешенным грузом $6\,\kg$. Найдите ускорение и натяжение нити.
+\item Груз конического маятника массой $0{,}5\,\kg$ движется по окружности радиусом $0{,}9\,\text{м}$ со скоростью $3\,\mps$. Найдите угол нити с вертикалью и её натяжение.
+\item Конический маятник: масса груза $0{,}8\,\kg$, длина нити $1{,}25\,\text{м}$, $\cos\alpha=0{,}8$. Найдите радиус траектории, натяжение нити и угловую скорость.
+\end{enumerate}
+\clearpage
+\section*{Ответы}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}r X@{}}
+\toprule
+№ & Ответ \\
+\midrule
+1 & $a=0$, $T=50\,\N$. \\
+2 & $\ac=2\,\acc$, $\fr=1200\,\N$ (к центру). \\
+3 & $\ac=2\,\acc$, $\mu_{\text{п,min}}=0{,}2$. \\
+4 & $a=4\,\acc$ (тяжёлый груз вниз), $T=42\,\N$. \\
+5 & $a=1\,\acc$ (подвешенный груз вниз), $T=36\,\N$. \\
+6 & $v_{\max}=4\sqrt{10}\,\mps\approx12{,}65\,\mps$. \\
+7 & $R_{\max}=0{,}5\,\text{м}$. \\
+8 & $a=\dfrac{20}{11}\,\acc$, $T=\dfrac{540}{11}\,\N$. \\
+9 & $\alpha=45^\circ$, $T=5\sqrt2\,\N$. \\
+10 & $R=0{,}75\,\text{м}$, $T=10\,\N$, $\omega=\sqrt{10}\,\text{рад/с}$. \\
+\bottomrule
+\end{tabularx}
+\vspace{12mm}
+\example{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{.39\linewidth}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+Идеальная нить и блок & Установите равенство натяжений и модулей ускорений. \\
+Наклонная плоскость & Разложите тяжесть на $Mg\sin\alpha$ и $Mg\cos\alpha$. \\
+Поворот или диск & Направьте радиальную ось к центру, проверьте предел трения покоя. \\
+Конический маятник & Запишите проекции натяжения, разделите уравнения или сложите их квадраты. \\
+\bottomrule
+\end{tabularx}
+\end{document}

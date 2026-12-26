@@ -291,6 +291,214 @@ for (const [id,cfg] of Object.entries(LESSON_221026)) {
   item.material={href:'22.10.26.html#'+cfg.section,label:'Открыть раздел занятия от 22.10 →'};
 }
 
+
+// 26.10.2026: lesson evidence only; existing mastery levels and repeat flags are unchanged.
+const LESSON_261026 = {
+  "ege08_08": { section: "meaning", relation: "practiced", evidence: "Разобрано определение логарифма и перевод записи log_a b=x в a^x=b." },
+  "ege08_09": { section: "identity", relation: "practiced", evidence: "Основное логарифмическое тождество использовано в вычислениях со степенями." },
+  "ege08_10": { section: "combine", relation: "practiced", evidence: "Отработаны свойства аргумента и основания, сумма и разность логарифмов." },
+  "ege08_11": { section: "change", relation: "practiced", evidence: "Разобраны переход к новому основанию и формула взаимно обратных логарифмов." },
+  "ege08_02": { section: "route", relation: "touched", evidence: "Повторены отрицательные степени у дробей при приведении оснований." },
+  "ege08_03": { section: "powers", relation: "practiced", evidence: "Корни переведены в рациональные показатели для вычисления логарифмов." },
+  "ege08_06": { section: "powers", relation: "touched", evidence: "Корни пятой и третьей степени использованы в преобразованиях." }
+};
+for(const [id,cfg] of Object.entries(LESSON_261026)){
+  const item=G.flatMap(group=>group.items).find(topic=>topic.id===id);
+  if(!item)continue;
+  item.evidence=Array.isArray(item.evidence)?item.evidence:[];
+  item.evidence.push({text:cfg.evidence+' Материал: занятие 26.10.2026 «Свойства логарифмов». Формат: '+(cfg.relation==='practiced'?'разбор и практика.':'обсуждение.')});
+  item.material={href:'26.10.26.html#'+cfg.section,label:'Открыть соответствующий раздел занятия →'};
+}
+
+// 29.10.2026: learning evidence only. Confirmed mastery levels remain unchanged.
+const LESSON_291026 = {
+  "ege07_08": {
+    "section": "equations",
+    "relation": "practiced",
+    "evidence": "Решались логарифмические уравнения переходом к степени и приравниванием аргументов с проверкой ОДЗ."
+  },
+  "ege08_08": {
+    "section": "equations",
+    "relation": "practiced",
+    "evidence": "Определение логарифма применено к уравнению log_3(x+1)=2."
+  },
+  "ege08_10": {
+    "section": "transform",
+    "relation": "practiced",
+    "evidence": "Использованы сумма логарифмов, свойства степени и вынесение коэффициента."
+  },
+  "ege08_11": {
+    "section": "transform",
+    "relation": "practiced",
+    "evidence": "Показано приведение оснований 8=2^3 и 0,5=2^(-1)."
+  },
+  "ege07_02": {
+    "section": "transform",
+    "relation": "touched",
+    "evidence": "Получено квадратное уравнение x²+x−6=0 с отбором корней по ОДЗ."
+  },
+  "ege10_09": {
+    "section": "models",
+    "relation": "practiced",
+    "evidence": "Проверена положительность логарифмического аргумента в прикладной формуле."
+  },
+  "ege10_12": {
+    "section": "models",
+    "relation": "touched",
+    "evidence": "Проверен допустимый результат T=30 в модели."
+  },
+  "ege12_13": {
+    "section": "graph",
+    "relation": "practiced",
+    "evidence": "Функция f(x)=log_a x+b восстановлена по точкам A(1;−3) и B(4;−1)."
+  },
+  "ege12_15": {
+    "section": "graph",
+    "relation": "practiced",
+    "evidence": "Вертикальный сдвиг b=−3 получен из опорной точки x=1."
+  }
+};
+for (const [id,cfg] of Object.entries(LESSON_291026)) {
+  const item=G.flatMap(group=>group.items).find(topic=>topic.id===id);
+  if(!item)continue;
+  item.evidence=Array.isArray(item.evidence)?item.evidence:[];
+  item.evidence.push({text:cfg.evidence+' Материал: занятие 29.10.2026 «Логарифмические уравнения, прикладные задачи и графики». Формат: '+(cfg.relation==='practiced'?'разбор и практика.':'обсуждение.')});
+  item.material={href:'29.10.26.html#'+cfg.section,label:'Открыть раздел занятия от 29.10 →'};
+}
+
+
+// 05.11.2026: evidence of supervised practice in quadratic application models.
+// Do not infer independent mastery from a lesson or from assigned exercises.
+const LESSON_051126 = {
+  "ege07_02": {section:"ball",evidence:"Квадратное уравнение для высоты мяча решалось с дискриминантом и отбором моментов.",relation:"practiced"},
+  "ege10_01": {section:"strategy",evidence:"Подстановка известных данных в готовые формулы прикладных задач.",relation:"practiced"},
+  "ege10_02": {section:"bucket",evidence:"Неизвестная скорость выражена из формулы силы давления при ненулевой массе.",relation:"practiced"},
+  "ege10_03": {section:"bucket",evidence:"Радиус 40 сантиметров переведён в 0,4 метра.",relation:"practiced"},
+  "ege10_05": {section:"temperature",evidence:"Модель температуры использована для нахождения продолжительности при условии «не менее 70 градусов».",relation:"practiced"},
+  "ege10_06": {section:"ball",evidence:"Моменты пересечения высоты 3 метра найдены из квадратной модели движения.",relation:"practiced"},
+  "ege10_07": {section:"bucket",evidence:"При P=0 и m>0 найден квадрат скорости, выбран неотрицательный результат.",relation:"practiced"},
+  "ege10_09": {section:"tank",evidence:"Для модели опустошения бака выделен физически допустимый промежуток времени.",relation:"practiced"},
+  "ege10_12": {section:"tank",evidence:"Из математических корней 50 и 150 секунд выбран допустимый корень 50 секунд.",relation:"practiced"},
+  "ege08_06": {section:"roots",evidence:"Из большого точного квадрата извлечён корень с проверкой кандидатов.",relation:"practiced"},
+  "ege10_11": {section:"bucket",evidence:"Обсуждалась согласованность единиц в формуле скорости движения ведёрка.",relation:"touched"}
+};
+for(const [id,cfg] of Object.entries(LESSON_051126)){
+  const item=G.flatMap(group=>group.items).find(topic=>topic.id===id);
+  if(!item)continue;
+  item.evidence=Array.isArray(item.evidence)?item.evidence:[];
+  item.evidence.push({text:cfg.evidence+" Материал: занятие 05.11.2026 «Задачи прикладного характера». Формат: "+(cfg.relation==="practiced"?"разбор и практика с преподавателем.":"обсуждение.")});
+  item.relatedMaterials=Array.isArray(item.relatedMaterials)?item.relatedMaterials:[];
+  if(!item.relatedMaterials.some(material=>material.href==="05.11.26.html#"+cfg.section)) item.relatedMaterials.push({href:"05.11.26.html#"+cfg.section,label:"Занятие 05.11: "+cfg.evidence});
+  if(!item.material || !item.material.href) item.material={href:"05.11.26.html#"+cfg.section,label:"Открыть раздел занятия 05.11 →"};
+}
+
+// 09.11.2026: source-grounded topic evidence from the lesson board and checklist.
+// No independent diagnostic evidence; retain all existing mastery levels and storage keys.
+const LESSON_091126 = {
+  "ege11_01": {section:"model",relation:"touched",evidence:"Разобраны формулы пути, скорости и времени, таблица S–v–t и соответствующие единицы измерения."},
+  "ege11_02": {section:"together",relation:"touched",evidence:"Показаны встречное движение и скорость сближения при одновременном выезде с проверкой суммы путей."},
+  "ege11_17": {section:"delay",relation:"touched",evidence:"Составлено уравнение для встречи после задержки второго выезда: разные времена движения."},
+  "ege11_19": {section:"pitfalls",relation:"touched",evidence:"Обсуждены ограничения времени, проверка исходных данных и суммы пройденных расстояний."},
+  "ege11_20": {section:"speed",relation:"touched",evidence:"Показано нахождение неизвестной скорости и контроль единиц измерения ответа."}
+};
+for(const [id,cfg] of Object.entries(LESSON_091126)){
+  const item=G.flatMap(group=>group.items).find(topic=>topic.id===id);
+  if(!item)continue;
+  item.evidence=Array.isArray(item.evidence)?item.evidence:[];
+  item.evidence.push({text:cfg.evidence+" Материал: занятие 09.11.2026 «Встречное движение». Формат: разбор теории, подтверждения самостоятельного освоения нет."});
+  item.relatedMaterials=Array.isArray(item.relatedMaterials)?item.relatedMaterials:[];
+  const href="09.11.26.html#"+cfg.section;
+  if(!item.relatedMaterials.some(material=>material.href===href)){
+    item.relatedMaterials.push({href,label:"Занятие 09.11: "+cfg.evidence});
+  }
+  if(!item.material || !item.material.href){
+    item.material={href,label:"Открыть раздел занятия 09.11 →"};
+  }
+}
+
+
+// 12.11.2026: lesson evidence for pursuit, delayed starts and two-stage motion.
+// Keep existing mastery levels, repeat flags and local storage unchanged.
+const LESSON_121126 = {
+  "ege11_01": {section:"model",relation:"touched",evidence:"Повторены формулы пути, времени и скорости, схема и таблица S–v–t."},
+  "ege11_03": {section:"chase",relation:"practiced",evidence:"Разобрана догонка: начальный отрыв 125 км сокращается за счёт разницы скоростей 25 км/ч."},
+  "ege11_17": {section:"delay",relation:"practiced",evidence:"Составлено уравнение для общего финиша при старте грузовика на шесть минут раньше."},
+  "ege11_18": {section:"stages",relation:"touched",evidence:"Для сюжета с мотоциклистом и разворотом построены две таблицы и система без решения."},
+  "ege11_19": {section:"pitfalls",relation:"touched",evidence:"Рассмотрены проверка ограничений, полный путь после разворота и выбор разности времён."},
+  "ege11_20": {section:"units",relation:"touched",evidence:"Переведены 300 метров в 0,3 километра и 20 минут в треть часа."}
+};
+for(const [id,cfg] of Object.entries(LESSON_121126)){
+  const item=G.flatMap(group=>group.items).find(topic=>topic.id===id);
+  if(!item)continue;
+  item.evidence=Array.isArray(item.evidence)?item.evidence:[];
+  item.evidence.push({text:cfg.evidence+" Материал: занятие 12.11.2026 «Догонка. Два этапа движения». Разбор теории и практика с преподавателем, самостоятельное mastery не оценивалось."});
+  const href="12.11.26.html#"+cfg.section;
+  item.relatedMaterials=Array.isArray(item.relatedMaterials)?item.relatedMaterials:[];
+  if(!item.relatedMaterials.some(material=>material.href===href)){
+    item.relatedMaterials.push({href,label:"Занятие 12.11: "+cfg.evidence});
+  }
+  item.material={href,label:"Открыть раздел занятия 12.11 →"};
+}
+
+
+ 
+// 23.11.2026: concept evidence only. The lesson does not certify independent mastery.
+// Keep meta.updated and baseline levels unchanged to preserve existing learner state.
+const LESSON_231126 = {
+  "ege11_01": {
+    "section": "model",
+    "relation": "touched",
+    "evidence": "Повторены формулы S–v–t и построение таблицы путей, скоростей и времени."
+  },
+  "ege11_05": {
+    "section": "river",
+    "relation": "practiced",
+    "evidence": "Разобрано движение катера по течению и против течения, составлено уравнение для разности времени."
+  },
+  "ege11_06": {
+    "section": "average",
+    "relation": "practiced",
+    "evidence": "Отработано различие между равными промежутками времени и равными половинами расстояния при расчёте средней скорости."
+  },
+  "ege11_02": {
+    "section": "extended",
+    "relation": "practiced",
+    "evidence": "Рассмотрено прохождение поезда мимо встречного пешехода с суммой скоростей."
+  },
+  "ege11_03": {
+    "section": "extended",
+    "relation": "practiced",
+    "evidence": "Разобраны обгон поезда и баржи с относительной скоростью и дополнительными промежутками."
+  },
+  "ege11_17": {
+    "section": "river",
+    "relation": "practiced",
+    "evidence": "Составлено и решено уравнение для разности времени катера по течению и против него."
+  },
+  "ege11_19": {
+    "section": "river",
+    "relation": "touched",
+    "evidence": "В решении задачи о катере обсуждались ограничение скорости и исключение физически невозможного корня."
+  },
+  "ege11_20": {
+    "section": "units",
+    "relation": "practiced",
+    "evidence": "Повторены секунды, минуты, метры и километры; исправлена ошибка перевода величин."
+  }
+};
+for(const [id,cfg] of Object.entries(LESSON_231126)){
+  const item=G.flatMap(group=>group.items).find(topic=>topic.id===id);
+  if(!item)continue;
+  item.evidence=Array.isArray(item.evidence)?item.evidence:[];
+  item.evidence.push({text:cfg.evidence+" Материал: занятие 23.11.2026 «Задачи на движение». "+(cfg.relation==="practiced"?"Практика с преподавателем;":"Разбор с преподавателем;")+" самостоятельное освоение не оценивалось."});
+  const href="23.11.26.html#"+cfg.section;
+  item.relatedMaterials=Array.isArray(item.relatedMaterials)?item.relatedMaterials:[];
+  if(!item.relatedMaterials.some(material=>material.href===href)){
+    item.relatedMaterials.push({href,label:"Занятие 23.11: "+cfg.evidence});
+  }
+  item.material={href,label:"Открыть раздел занятия 23.11 →"};
+}
+
 window.COMPETENCY_MAP_DATA={
   meta:{
     student:'jaroslav_gavrilov',
@@ -300,7 +508,7 @@ window.COMPETENCY_MAP_DATA={
     programKey:'ege-profile-math',
     examModel:'Проект КИМ ЕГЭ-2027, профильный уровень',
     sourceNote:'Структура сверена 19.09.2026 с опубликованными ФИПИ проектами КИМ ЕГЭ-2027 по профильной математике.',
-    updated:'19.10.2026'
+    updated:'12.11.2026'
   },
   groups:G
 };

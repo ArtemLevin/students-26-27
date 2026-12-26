@@ -10,19 +10,515 @@
 </head>
 <body>
 <noscript><div style="max-width:800px;margin:3rem auto;padding:1rem;font:16px system-ui">Для интерактивной версии требуется JavaScript. PDF и TeX доступны из кабинета ученика.</div></noscript>
-<div id="pageMount" aria-busy="true"></div>
+
+<a class="skip" href="#content">К содержанию</a>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Интерактивное пособие · ОГЭ по математике</div>
+  <h1>Комплексное повторение<br>алгебры ОГЭ</h1>
+  <p>Урок на распознавание структуры: быстро выбрать метод для уравнения, системы или неравенства, построить математическую модель текстовой задачи и не потерять ограничения после сокращения дроби.</p>
+  <div class="meta">
+    <span>София Кальней</span><span>Лёвин Артём Александрович</span><span>26 августа 2026</span><span>ОГЭ · повторение</span><span>уровень: уверенный</span>
+  </div>
+  <div class="hero-route" aria-label="Маршрут занятия">
+    <span>1 · структура выражения</span><span>2 · уравнения и системы</span><span>3 · интервалы</span><span>4 · текстовые модели</span><span>5 · график + ОДЗ</span>
+  </div>
+  <p><a class="primary" href="#theory">Начать повторение →</a></p>
+</header>
+
+<nav class="toolbar" aria-label="Панель управления">
+  <button type="button" id="backBtn" aria-label="Вернуться к материалам">← К материалам</button>
+  <select id="detail" aria-label="Уровень подробности">
+    <option value="brief">Кратко</option>
+    <option value="standard">Стандартно</option>
+    <option value="full" selected>Очень подробно</option>
+  </select>
+  <a class="btn" href="../pdf_docs/26.08.26.pdf" aria-label="Открыть PDF">↓ PDF</a>
+  <a class="btn" href="../tex_docs/26.08.26.tex" aria-label="Открыть TeX">↓ TeX</a>
+  <span class="grow"></span>
+  <span class="muted" id="sectionIndicator" aria-live="polite">Стратегия</span>
+  <button type="button" id="themeBtn" aria-label="Переключить тему">☀ Светлая</button>
+  <button type="button" id="printBtn" aria-label="Печать страницы">⎙ Печать</button>
+</nav>
+
+<nav class="tabs" role="tablist" aria-label="Разделы урока">
+  <button class="tab on" role="tab" aria-selected="true" aria-controls="strategy" data-tab="strategy">Стратегия</button>
+  <button class="tab" role="tab" aria-selected="false" aria-controls="equations" data-tab="equations">Уравнения</button>
+  <button class="tab" role="tab" aria-selected="false" aria-controls="inequalities" data-tab="inequalities">Неравенства</button>
+  <button class="tab" role="tab" aria-selected="false" aria-controls="word" data-tab="word">Текстовые задачи</button>
+  <button class="tab" role="tab" aria-selected="false" aria-controls="graphs" data-tab="graphs">Графики</button>
+  <button class="tab" role="tab" aria-selected="false" aria-controls="practice" data-tab="practice">Тренировка</button>
+</nav>
+
+<details class="poster-card">
+  <summary><span>Наглядная памятка к занятию</span><span class="muted">7 ключевых ветвей</span></summary>
+  <div class="poster-content">
+    <p class="muted">Используйте ментальную карту для быстрого повторения методов и ловушек перед самостоятельной практикой.</p>
+    <img class="poster-image" id="posterImage" src="../images/26.08.26.png" alt="Ментальная карта: комплексное повторение алгебры ОГЭ — факторизация, квадрат скобки, замена переменной, системы, неравенства, текстовые задачи и графики после сокращения" loading="lazy">
+  </div>
+</details>
+
+<div class="layout" id="content">
+<main>
+<section id="strategy" class="panel on" role="tabpanel" data-title="Стратегия" tabindex="0">
+  <article class="card" id="theory">
+    <div class="kicker">Главная идея</div>
+    <h2>Сначала узнайте конструкцию</h2>
+    <p class="lead">Сильное решение начинается с распознавания формы. Это сокращает вычисления и уменьшает риск знаковой или арифметической ошибки.</p>
+    <div class="grid">
+      <div class="tile"><strong>4 слагаемых</strong><br>Проверьте группировку и двойное вынесение.</div>
+      <div class="tile"><strong>Квадрат скобки</strong><br>Изолируйте квадрат до раскрытия скобок.</div>
+      <div class="tile"><strong>Повторяющийся фрагмент</strong><br>Проверьте замену переменной.</div>
+      <div class="tile"><strong>Дробь</strong><br>Сначала ограничения, затем сокращение.</div>
+    </div>
+    <div class="callout"><b>Контрольная мысль:</b> на экзамене важно увидеть математическую конструкцию раньше, чем начинать длинные вычисления.</div>
+  </article>
+
+  <article class="card">
+    <h2>Группировка и двойное вынесение <span class="hint"><button type="button" aria-label="Подсказка о группировке">?</button><span class="tip" role="tooltip"><strong>Маркер метода.</strong><br>Четыре слагаемых часто удобно сгруппировать попарно. Минус перед второй группой относится ко всей скобке.</span></span></h2>
+    <p>Типовая цепочка:</p>
+    <div class="formula math">
+      <math display="block"><mrow><mi>a</mi><mi>b</mi><mo>+</mo><mi>a</mi><mi>c</mi><mo>−</mo><mi>d</mi><mi>b</mi><mo>−</mo><mi>d</mi><mi>c</mi>
+      <mo>=</mo><mi>a</mi><mo>(</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo>)</mo><mo>−</mo><mi>d</mi><mo>(</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo>)</mo>
+      <mo>=</mo><mo>(</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo>)</mo><mo>(</mo><mi>a</mi><mo>−</mo><mi>d</mi><mo>)</mo></mrow></math>
+    </div>
+    <div class="algorithm">
+      <div class="step"><b>Поставьте скобки.</b><div class="detail full">Захватите минус перед второй группой: знак должен действовать на каждый её член.</div></div>
+      <div class="step"><b>Вынесите множитель в каждой группе.</b></div>
+      <div class="step"><b>Найдите одинаковую скобку.</b><div class="detail standard">Она становится общим множителем для всего выражения.</div></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2>Быстрый выбор метода</h2>
+    <table>
+      <thead><tr><th>Что видите</th><th>Что проверить первым</th></tr></thead>
+      <tbody>
+      <tr><td>Четыре слагаемых</td><td>Группировка → вынесение → общий множитель</td></tr>
+      <tr><td>Выражение вида «скобка в квадрате минус число»</td><td>Перенести число и решить как квадрат равен константе</td></tr>
+      <tr><td>Один сложный фрагмент повторяется</td><td>Замена переменной</td></tr>
+      <tr><td>Произведение равно нулю в системе</td><td>Разбить на случаи и подставить</td></tr>
+      <tr><td>Неравенство</td><td>Ноль справа → факторизация → критические точки → знаки</td></tr>
+      <tr><td>Рациональная функция</td><td>ОДЗ → сокращение → выколотые точки</td></tr>
+      </tbody>
+    </table>
+  </article>
+</section>
+
+<section id="equations" class="panel" role="tabpanel" data-title="Уравнения" tabindex="0">
+  <article class="card">
+    <div class="kicker">Квадрат скобки</div>
+    <h2>Не раскрывайте скобки автоматически</h2>
+    <div class="formula math">
+      <math display="block"><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>9</mn><mo>=</mo><mn>0</mn></mrow></math>
+    </div>
+    <p>Быстрый путь:</p>
+    <div class="formula math">
+      <math display="block"><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>9</mn>
+      <mo>⇒</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>=</mo><mo>±</mo><mn>3</mn><mo>⇒</mo><mi>x</mi><mo>=</mo><mn>7</mn><mo>;</mo><mn>1</mn></mrow></math>
+    </div>
+    <div class="grid">
+      <div class="tile"><strong>Если c &gt; 0</strong><br>Два случая: <span class="math"><math><mrow><mi>A</mi><mo>=</mo><mo>±</mo><msqrt><mi>c</mi></msqrt></mrow></math></span>.</div>
+      <div class="tile"><strong>Если c = 0</strong><br>Один случай: <span class="math"><math><mrow><mi>A</mi><mo>=</mo><mn>0</mn></mrow></math></span>.</div>
+      <div class="tile"><strong>Если c &lt; 0</strong><br>Действительных решений нет.</div>
+      <div class="tile"><strong>Почему?</strong><br>Квадрат действительного числа неотрицателен.</div>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2>Замена переменной</h2>
+    <p>В выражении ниже повторяется один и тот же элемент:</p>
+    <div class="formula math">
+      <math display="block"><mrow>
+      <mfrac><mn>1</mn><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup></mfrac>
+      <mo>−</mo><mfrac><mn>5</mn><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mn>6</mn><mo>=</mo><mn>0</mn>
+      </mrow></math>
+    </div>
+    <p><b>ОДЗ:</b> <span class="math"><math><mrow><mi>x</mi><mo>≠</mo><mn>1</mn></mrow></math></span>. Введите <span class="math"><math><mrow><mi>t</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math></span>.</p>
+    <div class="formula math">
+      <math display="block"><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>t</mi><mo>+</mo><mn>6</mn><mo>=</mo><mn>0</mn>
+      <mo>⇒</mo><mi>t</mi><mo>=</mo><mn>2</mn><mo>;</mo><mn>3</mn></mrow></math>
+    </div>
+    <div class="callout"><b>Если</b> <span class="math"><math><mrow><mi>t</mi><mo>=</mo><msup><mrow><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></span>, обязательно учитывайте <span class="math"><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math></span>.</div>
+  </article>
+
+  <article class="card">
+    <h2>Система: произведение даёт ветви</h2>
+    <p>Исходная система:</p>
+    <div class="formula math">
+      <math display="block"><mrow><mo>{</mo><mtable columnalign="left">
+        <mtr><mtd><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo><mi>y</mi><mo>=</mo><mn>0</mn></mrow></mtd></mtr>
+        <mtr><mtd><mrow><mfrac><mrow><mi>y</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>−</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mn>2</mn></mrow></mtd></mtr>
+      </mtable></mrow></math>
+    </div>
+    <div class="stepper" data-stepper>
+      <div class="step revealed"><b>Шаг 1.</b> Ограничение: знаменатель не равен нулю.</div>
+      <div class="step"><b>Шаг 2.</b> Из первого уравнения: <span class="math"><math><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math></span> или <span class="math"><math><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math></span>.</div>
+      <div class="step"><b>Шаг 3.</b> В ветви <span class="math"><math><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow></math></span> получаем <span class="math"><math><mrow><mi>y</mi><mo>=</mo><mn>3</mn></mrow></math></span>.</div>
+      <div class="step"><b>Шаг 4.</b> В ветви <span class="math"><math><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math></span> получаем <span class="math"><math><mrow><mi>x</mi><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac></mrow></math></span>.</div>
+      <div class="step"><b>Шаг 5.</b> Ответ — упорядоченные пары: <span class="math"><math><mrow><mo>(</mo><mn>3</mn><mo>;</mo><mn>3</mn><mo>)</mo><mo>,</mo><mo>(</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>;</mo><mn>0</mn><mo>)</mo></mrow></math></span>.</div>
+      <div class="step-controls">
+        <button type="button" data-prev>← Предыдущий шаг</button>
+        <button class="primary-step" type="button" data-next>Следующий шаг →</button>
+        <button type="button" data-all>Показать всё</button>
+        <button type="button" data-reset>К началу</button>
+      </div>
+      <div class="step-status" aria-live="polite"></div>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2>Типичные ошибки</h2>
+    <div class="grid">
+      <div class="error"><strong>Раскрыть квадрат сразу</strong><br><span class="detail">Допустимо, но часто длиннее и рискованнее.</span></div>
+      <div class="error"><strong>Забыть обратную замену</strong><br><span class="detail">Ответ в переменной <i>t</i> ещё не является ответом задачи.</span></div>
+      <div class="error"><strong>Потерять ОДЗ</strong><br><span class="detail">Знаменатель исходного выражения контролируется до конца.</span></div>
+      <div class="error"><strong>Записать систему не парами</strong><br><span class="detail">Нужно сохранить соответствие между <i>x</i> и <i>y</i>.</span></div>
+    </div>
+  </article>
+</section>
+
+<section id="inequalities" class="panel" role="tabpanel" data-title="Неравенства" tabindex="0">
+  <article class="card">
+    <div class="kicker">Метод интервалов</div>
+    <h2>Ноль справа, множители слева <span class="hint"><button type="button" aria-label="Подсказка о методе интервалов">!</button><span class="tip" role="tooltip"><strong>Перед осью.</strong><br>Сначала доведите левую часть до окончательно факторизованного вида. Знаки калибруйте уже по этому выражению.</span></span></h2>
+    <div class="formula math">
+      <math display="block"><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>≤</mo><mn>0</mn></mrow></math>
+    </div>
+    <div class="algorithm">
+      <div class="step"><b>Найдите критические точки.</b><div class="detail">Здесь: −3, 2, 3.</div></div>
+      <div class="step"><b>Отметьте их на оси.</b><div class="detail full">При нестрогом знаке нули числителя включаются.</div></div>
+      <div class="step"><b>Определите знак на одном интервале.</b><div class="detail standard">Удобно взять ноль, если он не является критической точкой.</div></div>
+      <div class="step"><b>Расставьте остальные знаки.</b><div class="detail">При нечётной кратности знак меняется, при чётной сохраняется.</div></div>
+      <div class="step"><b>Выберите нужные интервалы.</b></div>
+    </div>
+    <div class="callout good"><b>Ответ примера:</b> <span class="math"><math><mrow><mo>(</mo><mo>−∞</mo><mo>;</mo><mo>−</mo><mn>3</mn><mo>]</mo><mo>∪</mo><mo>[</mo><mn>2</mn><mo>;</mo><mn>3</mn><mo>]</mo></mrow></math></span>.</div>
+  </article>
+
+  <article class="card">
+    <h2>Дробно-рациональное неравенство</h2>
+    <div class="formula math">
+      <math display="block"><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>&lt;</mo><mn>0</mn></mrow></math>
+    </div>
+    <p>Факторизация числителя даёт точки −3 и 3. Знаменатель даёт точку 1.</p>
+    <div class="callout warning"><b>Точка знаменателя всегда выколота.</b> Значение <span class="math"><math><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math></span> не принадлежит области определения независимо от знака неравенства.</div>
+    <p>Ответ:</p>
+    <div class="formula math"><math display="block"><mrow><mo>(</mo><mo>−∞</mo><mo>;</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>∪</mo><mo>(</mo><mn>1</mn><mo>;</mo><mn>3</mn><mo>)</mo></mrow></math></div>
+  </article>
+
+  <article class="card">
+    <h2>Проверьте перед записью ответа</h2>
+    <div class="grid">
+      <div class="tile"><strong>Границы</strong><br>Строгое или нестрогое неравенство?</div>
+      <div class="tile"><strong>Знаменатель</strong><br>Все его нули исключены?</div>
+      <div class="tile"><strong>Кратность</strong><br>Должен ли знак поменяться?</div>
+      <div class="tile"><strong>Ось</strong><br>Подписаны точки и переменная?</div>
+    </div>
+  </article>
+</section>
+
+<section id="word" class="panel" role="tabpanel" data-title="Текстовые задачи" tabindex="0">
+  <article class="card">
+    <div class="kicker">Универсальная модель</div>
+    <h2>Таблица — рабочий каркас</h2>
+    <p>Обозначьте искомое через <i>x</i>, занесите известные данные и только затем заполните формульный столбец. Связь, которая осталась в тексте, обычно превращается в уравнение.</p>
+    <table>
+      <thead><tr><th>Тип</th><th>Три величины</th><th>Ключевая формула</th></tr></thead>
+      <tbody>
+      <tr><td>Движение</td><td>скорость · время · путь</td><td><span class="math"><math><mrow><mi>S</mi><mo>=</mo><mi>v</mi><mi>t</mi></mrow></math></span></td></tr>
+      <tr><td>Работа</td><td>производительность · время · объём работы</td><td><span class="math"><math><mrow><mi>A</mi><mo>=</mo><mi>p</mi><mi>t</mi></mrow></math></span></td></tr>
+      <tr><td>Растворы</td><td>масса раствора · концентрация · масса вещества</td><td><span class="math"><math><mrow><msub><mi>m</mi><mtext>вещества</mtext></msub><mo>=</mo><msub><mi>m</mi><mtext>раствора</mtext></msub><mi>c</mi></mrow></math></span></td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <article class="card">
+    <h2>Велосипедист: туда и обратно</h2>
+    <div class="grid">
+      <div class="mini"><b>Что дано</b><br>Путь в каждую сторону — 180 км. Обратно скорость больше на 6 км/ч, время меньше на 1 час.</div>
+      <div class="mini"><b>Что найти</b><br>Скорость на пути из A в B.</div>
+    </div>
+    <p>Пусть скорость туда — <i>x</i> км/ч. Тогда обратно — <i>x + 6</i>.</p>
+    <table>
+      <thead><tr><th>Направление</th><th>Скорость</th><th>Время</th><th>Путь</th></tr></thead>
+      <tbody>
+        <tr><td>A → B</td><td><i>x</i></td><td><span class="math"><math><mfrac><mn>180</mn><mi>x</mi></mfrac></math></span></td><td>180</td></tr>
+        <tr><td>B → A</td><td><i>x + 6</i></td><td><span class="math"><math><mfrac><mn>180</mn><mrow><mi>x</mi><mo>+</mo><mn>6</mn></mrow></mfrac></math></span></td><td>180</td></tr>
+      </tbody>
+    </table>
+    <div class="formula math">
+      <math display="block"><mrow><mfrac><mn>180</mn><mi>x</mi></mfrac><mo>−</mo><mfrac><mn>180</mn><mrow><mi>x</mi><mo>+</mo><mn>6</mn></mrow></mfrac><mo>=</mo><mn>1</mn></mrow></math>
+    </div>
+    <div class="callout"><b>Смысл условия:</b> из большего времени вычитаем меньшее и получаем разницу 1 час.</div>
+  </article>
+
+  <article class="card">
+    <h2>Поезд и относительная скорость</h2>
+    <p>Поезд 72 км/ч проходит мимо пешехода 4,5 км/ч за 32 с. Объекты движутся в одном направлении, поэтому используем разность скоростей.</p>
+    <div class="formula math">
+      <math display="block"><mrow><mn>72</mn><mtext> км/ч</mtext><mo>=</mo><mn>20</mn><mtext> м/с</mtext><mo>;</mo>
+      <mn>4.5</mn><mtext> км/ч</mtext><mo>=</mo><mn>1.25</mn><mtext> м/с</mtext></mrow></math>
+    </div>
+    <div class="formula math">
+      <math display="block"><mrow><mi>L</mi><mo>=</mo><mo>(</mo><mn>20</mn><mo>−</mo><mn>1.25</mn><mo>)</mo><mo>·</mo><mn>32</mn><mo>=</mo><mn>600</mn><mtext> м</mtext></mrow></math>
+    </div>
+    <div class="callout good"><b>Ответ:</b> 600 м.</div>
+  </article>
+
+  <article class="card">
+    <h2>Растворы и высушивание</h2>
+    <p>Концентрации в формулах записываются долями единицы: 44% → 0,44. Складывать можно массы растворов и массы растворённого вещества, концентрации напрямую не складывают.</p>
+    <div class="callout"><b>Высушивание:</b> ищите сохраняющуюся массу. В свежих фруктах при 84% воды сухого вещества 16%, в высушенных при 36% воды — 64%.</div>
+    <div class="formula math">
+      <math display="block"><mrow><mn>0.16</mn><mi>x</mi><mo>=</mo><mn>0.64</mn><mo>·</mo><mn>40</mn><mo>⇒</mo><mi>x</mi><mo>=</mo><mn>160</mn><mtext> кг</mtext></mrow></math>
+    </div>
+  </article>
+</section>
+
+<section id="graphs" class="panel" role="tabpanel" data-title="Графики" tabindex="0">
+  <article class="card">
+    <div class="kicker">ОДЗ сохраняется</div>
+    <h2>Сокращение меняет формулу, но не исходную область определения</h2>
+    <div class="formula math">
+      <math display="block"><mrow><mi>y</mi><mo>=</mo>
+      <mfrac><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow>
+      <mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mfrac></mrow></math>
+    </div>
+    <p>Исходные ограничения:</p>
+    <div class="formula math"><math display="block"><mrow><mi>x</mi><mo>≠</mo><mn>1</mn><mo>;</mo><mi>x</mi><mo>≠</mo><mo>−</mo><mn>2</mn></mrow></math></div>
+    <p>После сокращения остаётся прямая <span class="math"><math><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>−</mo><mn>4</mn></mrow></math></span>, но две точки удалены:</p>
+    <div class="formula math"><math display="block"><mrow><mi>A</mi><mo>(</mo><mn>1</mn><mo>;</mo><mo>−</mo><mn>3</mn><mo>)</mo><mo>,</mo><mi>B</mi><mo>(</mo><mo>−</mo><mn>2</mn><mo>;</mo><mo>−</mo><mn>6</mn><mo>)</mo></mrow></math></div>
+  </article>
+
+  <article class="card">
+    <h2>Параметр <i>m</i>: горизонтальная прямая</h2>
+    <p><span class="math"><math><mrow><mi>y</mi><mo>=</mo><mi>m</mi></mrow></math></span> — горизонталь. Для рассматриваемого графика она не имеет общих точек только на уровнях выколотых точек:</p>
+    <div class="formula math"><math display="block"><mrow><mi>m</mi><mo>=</mo><mo>−</mo><mn>6</mn><mo>;</mo><mo>−</mo><mn>3</mn></mrow></math></div>
+    <div class="callout warning"><b>Не путайте:</b> <span class="math"><math><mrow><mi>y</mi><mo>=</mo><mi>k</mi><mi>x</mi></mrow></math></span> проходит через начало координат, а <span class="math"><math><mrow><mi>y</mi><mo>=</mo><mi>m</mi></mrow></math></span> является горизонталью.</div>
+  </article>
+</section>
+
+<section id="practice" class="panel" role="tabpanel" data-title="Тренировка" tabindex="0">
+  <article class="card">
+    <div class="kicker">Путь А</div>
+    <h2>10 упражнений из чек-листа</h2>
+    <p class="lead">Решите самостоятельно. Ответ можно раскрыть после попытки.</p>
+
+    <div class="exercise"><h3>1. Разложите на множители</h3>
+      <div class="formula math"><math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>12</mn></mrow></math></div>
+      <button class="answer-toggle" type="button">Показать ответ</button><div class="solution"><span class="math"><math><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo></mrow></math></span></div>
+    </div>
+    <div class="exercise"><h3>2. Решите уравнение</h3>
+      <div class="formula math"><math><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>7</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>13</mn><mo>=</mo><mn>0</mn></mrow></math></div>
+      <button class="answer-toggle" type="button">Показать ответ</button><div class="solution"><span class="math"><math><mrow><mi>x</mi><mo>=</mo><mn>7</mn><mo>−</mo><msqrt><mn>13</mn></msqrt><mo>;</mo><mi>x</mi><mo>=</mo><mn>7</mn><mo>+</mo><msqrt><mn>13</mn></msqrt></mrow></math></span></div>
+    </div>
+    <div class="exercise"><h3>3. Решите неравенство</h3>
+      <div class="formula math"><math><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>4</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo><mo>≤</mo><mn>0</mn></mrow></math></div>
+      <button class="answer-toggle" type="button">Показать ответ</button><div class="solution"><span class="math"><math><mrow><mo>(</mo><mo>−∞</mo><mo>;</mo><mo>−</mo><mn>4</mn><mo>]</mo><mo>∪</mo><mo>[</mo><mn>1</mn><mo>;</mo><mn>5</mn><mo>]</mo></mrow></math></span></div>
+    </div>
+    <div class="exercise"><h3>4. Решите уравнение заменой</h3>
+      <div class="formula math"><math><mrow><mfrac><mn>1</mn><msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup></mfrac><mo>−</mo><mfrac><mn>7</mn><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mo>+</mo><mn>10</mn><mo>=</mo><mn>0</mn></mrow></math></div>
+      <button class="answer-toggle" type="button">Показать ответ</button><div class="solution"><span class="math"><math><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>;</mo><mi>x</mi><mo>=</mo><mo>−</mo><mfrac><mn>9</mn><mn>5</mn></mfrac></mrow></math></span></div>
+    </div>
+    <div class="exercise"><h3>5. Решите систему</h3>
+      <div class="formula math"><math display="block"><mrow><mo>{</mo><mtable columnalign="left">
+        <mtr><mtd><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>(</mo><mi>y</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></mtd></mtr>
+        <mtr><mtd><mrow><mfrac><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>2</mn></mrow></mtd></mtr>
+      </mtable></mrow></math></div>
+      <button class="answer-toggle" type="button">Показать ответ</button><div class="solution"><span class="math"><math><mrow><mo>(</mo><mn>2</mn><mo>;</mo><mn>0</mn><mo>)</mo><mo>,</mo><mo>(</mo><mn>3</mn><mo>;</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math></span></div>
+    </div>
+    <div class="exercise"><h3>6. Решите дробно-рациональное неравенство</h3>
+      <div class="formula math"><math><mrow><mfrac><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>≥</mo><mn>0</mn></mrow></math></div>
+      <button class="answer-toggle" type="button">Показать ответ</button><div class="solution"><span class="math"><math><mrow><mo>[</mo><mo>−</mo><mn>2</mn><mo>;</mo><mn>1</mn><mo>)</mo><mo>∪</mo><mo>[</mo><mn>4</mn><mo>;</mo><mo>+∞</mo><mo>)</mo></mrow></math></span></div>
+    </div>
+    <div class="exercise"><h3>7. Автомобиль туда и обратно</h3>
+      <p>Путь в каждую сторону 240 км. Обратно скорость на 20 км/ч больше, поэтому путь занял на 1 час меньше. Найдите скорость туда.</p>
+      <button class="answer-toggle" type="button">Показать ответ</button><div class="solution">60 км/ч.</div>
+    </div>
+    <div class="exercise"><h3>8. Две трубы</h3>
+      <p>Первая труба пропускает на 6 л/мин меньше второй. Резервуар 360 л первая заполняет на 5 минут дольше. Найдите производительность первой трубы.</p>
+      <button class="answer-toggle" type="button">Показать ответ</button><div class="solution">18 л/мин.</div>
+    </div>
+    <div class="exercise"><h3>9. Высушивание ягод</h3>
+      <p>Свежие ягоды содержат 88% воды, высушенные — 40%. Сколько килограммов свежих ягод требуется для получения 18 кг высушенных?</p>
+      <button class="answer-toggle" type="button">Показать ответ</button><div class="solution">90 кг.</div>
+    </div>
+    <div class="exercise"><h3>10. Рациональная функция после сокращения</h3>
+      <div class="formula math"><math display="block"><mrow><mi>y</mi><mo>=</mo><mfrac>
+      <mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow>
+      <mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow>
+      </mfrac></mrow></math></div>
+      <p>Найдите формулу после сокращения, выколотые точки и значения <i>m</i>, при которых горизонталь <span class="math"><math><mrow><mi>y</mi><mo>=</mo><mi>m</mi></mrow></math></span> не пересекает график.</p>
+      <button class="answer-toggle" type="button">Показать ответ</button><div class="solution">
+        <p><span class="math"><math><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>−</mo><mn>5</mn></mrow></math></span>, <span class="math"><math><mrow><mi>x</mi><mo>≠</mo><mn>2</mn><mo>,</mo><mo>−</mo><mn>3</mn></mrow></math></span>.</p>
+        <p>Выколотые точки: (2; −3), (−3; −8). Значения <i>m</i>: −8 и −3.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="kicker">Мини-квиз</div>
+    <h2>Проверьте распознавание метода</h2>
+    <div class="quiz-item" data-quiz data-answer="b">
+      <p><b>1.</b> Что первым делом проверить у выражения из четырёх слагаемых?</p>
+      <div class="quiz-options">
+        <button type="button" data-value="a">Сразу привести к общему знаменателю</button>
+        <button type="button" data-value="b">Возможность группировки</button>
+        <button type="button" data-value="c">Построить график</button>
+      </div><div class="feedback" aria-live="polite"></div>
+    </div>
+    <div class="quiz-item" data-quiz data-answer="c">
+      <p><b>2.</b> Что происходит со знаком при прохождении корня чётной кратности?</p>
+      <div class="quiz-options">
+        <button type="button" data-value="a">Всегда меняется</button>
+        <button type="button" data-value="b">Не определяется</button>
+        <button type="button" data-value="c">Сохраняется</button>
+      </div><div class="feedback" aria-live="polite"></div>
+    </div>
+    <div class="quiz-item" data-quiz data-answer="a">
+      <p><b>3.</b> Как поступить с нулём знаменателя в методе интервалов?</p>
+      <div class="quiz-options">
+        <button type="button" data-value="a">Обязательно исключить</button>
+        <button type="button" data-value="b">Включить при знаке ≥</button>
+        <button type="button" data-value="c">Зависит только от числителя</button>
+      </div><div class="feedback" aria-live="polite"></div>
+    </div>
+    <div class="quiz-item" data-quiz data-answer="b">
+      <p><b>4.</b> Какую величину сохраняют при высушивании фруктов?</p>
+      <div class="quiz-options">
+        <button type="button" data-value="a">Массу воды</button>
+        <button type="button" data-value="b">Массу сухого вещества</button>
+        <button type="button" data-value="c">Общую массу продукта</button>
+      </div><div class="feedback" aria-live="polite"></div>
+    </div>
+    <div class="quiz-actions"><button class="ghost" type="button" id="resetQuiz">Сбросить квиз</button><span class="muted" id="quizScore" aria-live="polite">0 / 4</span></div>
+  </article>
+
+  <article class="card">
+    <div class="kicker">Самопроверка</div>
+    <h2>Что уже должно работать почти автоматически</h2>
+    <label class="check"><input type="checkbox" data-skill><span>Я распознаю группировку и двойное вынесение.</span></label>
+    <label class="check"><input type="checkbox" data-skill><span>Я вижу, когда квадрат скобки можно изолировать без раскрытия.</span></label>
+    <label class="check"><input type="checkbox" data-skill><span>Я умею выполнить замену и вернуться к исходной переменной.</span></label>
+    <label class="check"><input type="checkbox" data-skill><span>Я решаю произведение в системе через разбиение на случаи и подстановку.</span></label>
+    <label class="check"><input type="checkbox" data-skill><span>Я применяю метод интервалов и различаю нули числителя и знаменателя.</span></label>
+    <label class="check"><input type="checkbox" data-skill><span>Я строю таблицу для движения, работы и растворов.</span></label>
+    <label class="check"><input type="checkbox" data-skill><span>Я сохраняю ОДЗ после сокращения рациональной функции.</span></label>
+    <div class="progress" aria-label="Готовность"><span id="skillProgress"></span></div>
+    <p class="muted" id="skillText" aria-live="polite">Отметьте навыки, которые можете объяснить без подсказки.</p>
+  </article>
+</section>
+</main>
+
+<aside class="sticky">
+  <section class="lab" id="lab" aria-labelledby="labTitle">
+    <div class="lab-head">
+      <div class="lab-head-copy">
+        <div class="kicker">Исследовательская лаборатория</div>
+        <h2 id="labTitle">Алгебра: изменяйте → наблюдайте → объясняйте</h2>
+        <p id="labExplain">Меняйте параметры и следите, как одновременно перестраиваются рисунок, числа, формула и вывод.</p>
+      </div>
+      <span class="lab-badge" id="labReadyBadge">модель связана</span>
+    </div>
+
+    <div class="lab-mode-tabs" role="tablist" aria-label="Эксперименты лаборатории">
+      <button type="button" role="tab" aria-selected="true" data-lab-mode="factor">Факторизация</button>
+      <button type="button" role="tab" aria-selected="false" data-lab-mode="interval">Интервалы</button>
+      <button type="button" role="tab" aria-selected="false" data-lab-mode="holes">ОДЗ и график</button>
+      <button type="button" role="tab" aria-selected="false" data-lab-mode="motion">Движение</button>
+    </div>
+
+    <div class="lab-scenario-row" id="labScenarios" aria-label="Готовые сценарии"></div>
+
+    <div class="lab-stage" id="labStage">
+      <svg class="lab-svg" id="labSvg" viewBox="0 0 640 480" role="img" tabindex="0" aria-labelledby="labSvgTitle labSvgDesc">
+        <title id="labSvgTitle">Интерактивная алгебраическая модель</title>
+        <desc id="labSvgDesc">Параметры модели можно изменять элементами управления и перетаскиванием выделенных маркеров.</desc>
+      </svg>
+      <div class="lab-discovery" id="labDiscovery" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="lab-state-grid" id="labStateGrid" aria-label="Текущее состояние модели"></div>
+    <div class="lab-formula-live" id="labFormula" aria-live="polite"></div>
+    <div class="lab-cause" id="labCause" aria-live="polite"></div>
+    <div class="lab-primary-controls" id="labPrimaryControls"></div>
+
+    <details class="lab-advanced" id="labAdvanced">
+      <summary>Подробнее: параметры, история и сравнение</summary>
+      <div class="lab-advanced-inner">
+        <div id="labAdvancedControls"></div>
+        <div class="lab-toolbar-row" aria-label="История эксперимента">
+          <button type="button" class="lab-action" id="labUndo">← Шаг назад</button>
+          <button type="button" class="lab-action" id="labRedo">Шаг вперёд →</button>
+          <button type="button" class="lab-action" id="labReset">Сброс</button>
+        </div>
+        <div class="lab-toolbar-row" aria-label="Сравнение состояний">
+          <button type="button" class="lab-action" id="snapshotA">Снимок A</button>
+          <button type="button" class="lab-action" id="snapshotB">Снимок B</button>
+          <button type="button" class="lab-action" id="toggleCompare" aria-pressed="false">Сравнить</button>
+        </div>
+        <div class="compare-panel" id="comparePanel">Сохраните два состояния, чтобы увидеть различия.</div>
+      </div>
+    </details>
+
+    <div class="predict-card" id="predictCard"></div>
+    <div class="challenge-card" id="challengeCard"></div>
+
+    <div class="lab-legend" aria-label="Интерактивная легенда">
+      <button type="button" class="legend-btn" data-highlight="object">изменяемое</button>
+      <button type="button" class="legend-btn" data-highlight="result">результат</button>
+      <button type="button" class="legend-btn" data-highlight="constraint">ограничение</button>
+    </div>
+
+    <div class="lab-footer-actions">
+      <button type="button" class="lab-action" id="openLab">Увеличить модель</button>
+      <button type="button" class="lab-action primary-action" id="freeExplore">Исследовать самому</button>
+    </div>
+    <div class="lab-statusline" id="labStatus" aria-live="polite">Готово к эксперименту.</div>
+  </section>
+</aside>
+</div>
+
+<footer class="footer">Артём Александрович Лёвин · учебные материалы для Софии Кальней · 26.08.2026</footer>
+</div>
+
+<div class="modal" id="labModal" role="dialog" aria-modal="true" aria-labelledby="labModalTitle">
+  <div class="modalin">
+    <button class="close" id="closeLab" type="button" aria-label="Закрыть">×</button>
+    <div class="kicker">Увеличенный исследовательский режим</div>
+    <h2 id="labModalTitle">Алгебраическая лаборатория</h2>
+    <div class="modal-lab-meta" id="modalLabState"></div>
+    <svg class="lab-svg" id="modalSvg" viewBox="0 0 640 480" role="img" tabindex="0" aria-label="Увеличенная интерактивная алгебраическая модель"></svg>
+    <p class="muted">Перетаскивайте выделенные маркеры прямо в увеличенной модели. Состояние синхронизировано с основной версией.</p>
+  </div>
+</div>
+<div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-labelledby="imageModalTitle">
+  <div class="modalin">
+    <button class="close" id="closeImage" type="button" aria-label="Закрыть изображение">×</button>
+    <h2 id="imageModalTitle">Наглядная памятка</h2>
+    <img src="../images/26.08.26.png" alt="Увеличенная ментальная карта занятия">
+  </div>
+</div>
+
+<script src="26.08.26-lab-1.js"></script>
+<script src="26.08.26-lab-2.js"></script>
+<script src="26.08.26-lab-3.js"></script>
+<script src="26.08.26-lab-4.js"></script>
 <script>
-(async()=>{
-  const mount=document.getElementById('pageMount');
-  try{
-    const files=['26.08.26-body-1.html','26.08.26-body-2.html','26.08.26-body-3.html','26.08.26-body-4.html'];
-    const responses=await Promise.all(files.map(f=>fetch(f)));
-    if(responses.some(r=>!r.ok))throw new Error('Не удалось загрузить фрагмент страницы');
-    mount.outerHTML=(await Promise.all(responses.map(r=>r.text()))).join('');
-    for(const src of ['26.08.26-lab-1.js','26.08.26-lab-2.js','26.08.26-lab-3.js','26.08.26-lab-4.js']){
-      await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.body.appendChild(s)});
-    }
-  }catch(err){mount.innerHTML='<div style="max-width:800px;margin:3rem auto;padding:1rem;font:16px system-ui">Не удалось загрузить интерактивное пособие. Обновите страницу.</div>';console.error(err)}
+/* Activate the existing lesson tab when an evidence deep link targets a hidden panel. */
+(()=>{
+  function openEvidence(){
+    let id;try{id=decodeURIComponent(location.hash.slice(1));}catch(_){return;}
+    if(!id)return;
+    const target=document.getElementById(id),panel=target?.closest('.panel');
+    if(!panel)return;
+    const tab=[...document.querySelectorAll('.tab')].find(t=>t.dataset.tab===panel.id);
+    if(!tab)return;
+    if(!panel.classList.contains('on'))tab.click();
+    requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  }
+  addEventListener('hashchange',openEvidence);
+  openEvidence();
 })();
 </script>
 </body>

@@ -82,6 +82,10 @@ try{
     await sleep(140);
     await run("document.documentElement.dataset.theme='"+(dark?'dark':'light')+"'");
     const m=await run('({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth})');
+    if(m.scroll>m.client+2){
+      const overflow=await run("(()=>[...document.querySelectorAll('body *')].map(e=>({tag:e.tagName,cls:String(e.className||'').slice(0,60),right:Math.round(e.getBoundingClientRect().right),left:Math.round(e.getBoundingClientRect().left),width:Math.round(e.getBoundingClientRect().width)})).filter(x=>x.right>innerWidth+2).sort((a,b)=>b.right-a.right).slice(0,10))()");
+      console.error('Mobile overflow offenders:',JSON.stringify(overflow));
+    }
     assert.ok(m.scroll<=m.client+2,name+' '+width+' '+(dark?'dark':'light')+
       ' horizontal overflow '+JSON.stringify(m));
   }
@@ -133,13 +137,83 @@ try{
   assert.equal(await run("getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()"),'#fff','print background from dark theme');
   await call('Emulation.setEmulatedMedia',{media:'screen'});
   await navigate('index.html',390,844,false);
-  assert.equal(await run("document.querySelector('#lessonTitle').textContent.includes('Логарифмические функции и уравнения')"),true,'latest lesson on home');
-  assert.equal(await run("document.querySelector('#lessonJournal a[href=\"18.10.26.html\"]')!==null"),true,'previous lesson remains in journal');
-  assert.equal(await run("document.querySelector('#lessonJournal a[href=\"21.10.26.html\"]')!==null"),true,'latest lesson appears in journal');
-  assert.equal(await run("document.querySelector('.lesson-actions a[href=\"21.10.26-lab.html\"]')!==null"),true,'home links directly to log laboratory');
+  const latest=await run("(async()=>{const {LESSONS}=await import('./lesson-registry.js');return LESSONS[0]})()");
+  assert.ok(latest?.date >= '2026-12-03','latest publication is present in registry');
+  assert.equal(await run("document.querySelector('#lessonTitle').textContent.trim()"),latest.title,'home reflects latest canonical title');
+  const actionLinks=await run("[...document.querySelectorAll('.lesson-actions a')].map(a=>a.getAttribute('href'))");
+  assert.ok(actionLinks.includes(latest.href),'home links to latest canonical lesson');
+  if(latest.materials?.pdf)assert.ok(actionLinks.includes(latest.materials.pdf),'home links to latest canonical PDF');
+  if(latest.materials?.lab)assert.ok(actionLinks.includes(latest.materials.lab),'home links to latest canonical lab');
+  const journalLinks=await run("[...document.querySelectorAll('#lessonJournal a')].map(a=>a.getAttribute('href'))");
+  for(const href of ['18.10.26.html','21.10.26.html','29.11.26.html','29.11.26-lab.html','03.12.26.html'])assert.ok(journalLinks.includes(href),'retained journal link '+href);
   assert.equal(await run("document.querySelector('#lessonJournal').textContent.includes('04.10.2026')"),true,'history retained');
   assert.equal(await run("document.querySelector('#lessonJournal').textContent.includes('09.10.2026')"),true,'previous lesson retained');
+  assert.equal(await run("document.querySelector('#lessonJournal a[href=\"13.11.26-lab.html\"]')!==null"),true,"13 Nov lab in journal");
+  assert.equal(await run("document.querySelector('#lessonJournal a[href=\"22.11.26.html\"]')!==null"),true,"22 Nov canonical lesson in journal");
+  assert.equal(await run("document.querySelector('#lessonJournal a[href=\"22.11.26-lab.html\"]')!==null"),true,"22 Nov canonical lab in journal");
   await snapshot('home-mobile-light');
+  // November 22: dated lesson and live probability laboratory.
+  for(const [w,h] of [[375,812],[1440,900]]){
+    await navigate('22.11.26.html',w,h,false);
+    await navigate('22.11.26.html',w,h,true);
+    await navigate('22.11.26-lab.html#lamps',w,h,false);
+    await navigate('22.11.26-lab.html#lamps',w,h,true);
+  }
+  await navigate('22.11.26.html',390,844,false);
+  assert.equal(await run("document.querySelectorAll('#training .task').length"),10,'22 Nov ten training tasks');
+  assert.equal(await run("[...document.querySelectorAll('main math')].every(m=>m.namespaceURI==='http://www.w3.org/1998/Math/MathML')"),true,'22 Nov uses native MathML');
+  assert.equal(await run("document.querySelectorAll('#training .answer').length"),10,'22 Nov separate answer toggles');
+  await navigate('22.11.26-lab.html#lamps',390,844,false);
+  assert.equal(await run("document.getElementById('total').textContent"),'0,9740','lamp total probability');
+  assert.equal(await run("(()=>{document.querySelector('[data-mode=battery]').click();return document.getElementById('total').textContent})()"),'0,0296','battery control probability');
+  assert.equal(await run("(()=>{const e=document.getElementById('share');e.value='50';e.dispatchEvent(new Event('input',{bubbles:true}));return document.getElementById('total').textContent})()"),'0,5000','live share recomputes both branches');
+  assert.equal(await run("(()=>{document.querySelector('[data-mode=inverse]').click();return document.getElementById('total').textContent})()"),'0,0240','inverse supplier scenario');
+  assert.equal(await run("document.querySelectorAll('svg#treeSvg .drawing line').length"),6,'probability tree has complete branches');
+  await snapshot('22-nov-lab-mobile-light');
+  // November 13: lesson and counting lab.
+  await navigate('13.11.26.html',390,844,false);
+  assert.equal(await run("document.querySelector('h1').textContent.includes('Комбинаторика')"),true,"13 Nov lesson title");
+  assert.equal(await run("document.querySelectorAll('#practice .task').length"),10,"13 Nov 10 tasks");
+  assert.equal(await run("[...document.querySelectorAll('main math')].every(m=>m.namespaceURI==='http://www.w3.org/1998/Math/MathML')"),true,"13 Nov valid MathML");
+  assert.equal(await run("document.querySelector('#poster img[src=\"../images/13.11.26.png\"]')!==null"),true,"13 Nov poster");
+  await navigate('13.11.26-lab.html',390,844,false);
+  assert.equal(await run("document.querySelector('#digit-total').textContent.trim()"),"12","lab initial 3 x 4");
+  assert.equal(await run("(()=>{document.querySelector('#length').value='3';document.querySelector('input[name=repeat][value=no]').click();return document.querySelector('#digit-total').textContent.trim()})()"),"18","lab no repeat");
+  assert.equal(await run("document.querySelector('#order-total').textContent.trim()"),"90","lab ordered");
+  assert.equal(await run("(()=>{document.querySelector('input[name=ordered][value=no]').click();return document.querySelector('#order-total').textContent.trim()})()"),"45","lab unordered");
+  assert.equal(await run("(()=>{const e=document.querySelector('#case');e.value='four';e.dispatchEvent(new Event('change',{bubbles:true}));return Number(document.querySelector('#case-total').textContent.replace(/\\s/g,''))})()"),192,"lab divisibility four");
+  assert.equal(await run("(()=>{const e=document.querySelector('#case');e.value='books';e.dispatchEvent(new Event('change',{bubbles:true}));return Number(document.querySelector('#case-total').textContent.replace(/\\s/g,''))})()"),10080,"lab adjacent books");
+  // November 6: five graph exercises and five calculation-only exercises.
+  await navigate('06.11.26.html',390,844,false);
+  assert.equal(await run("document.querySelectorAll('#practice .exercise').length"),10,'6 Nov ten training exercises');
+  assert.equal(await run("document.querySelectorAll('#practice svg[id^=chart]').length"),5,'6 Nov exactly five graphs');
+  assert.equal(await run("document.querySelector('#chart1 path.chart-curve')!==null"),true,'6 Nov first graph rendered');
+  assert.equal(await run("document.querySelector('#task-6 svg')===null && document.querySelector('#task-10 svg')===null"),true,'6 Nov calculation tasks have no graphs');
+  await navigate('06.11.26-lab.html',390,844,false);
+  assert.equal(await run("document.querySelectorAll('[data-f]').length"),3,'6 Nov three modes');
+  assert.equal(await run("(()=>{document.querySelector('[data-f=tan]').click();return document.getElementById('pt2').textContent.includes('1,5')})()"),true,'6 Nov tangent support point');
+  assert.equal(await run("(()=>{const slider=document.getElementById('a');slider.value='3';slider.dispatchEvent(new Event('input',{bubbles:true}));return document.getElementById('pt2').textContent.includes('2,5')})()"),true,'6 Nov slider recomputes support point');
+  // 28 October: current lesson and independent training block.
+  await navigate('28.10.26.html',390,844,false);
+  assert.equal(await run("document.querySelectorAll('#practice .exercise').length"),10,'28 Oct original training exercises');
+  const trigMath=await run("(()=>{const m=[...document.querySelectorAll('main math')];return {count:m.length,allNative:m.every(x=>x.namespaceURI==='http://www.w3.org/1998/Math/MathML'),annotated:m.every(x=>!!x.querySelector('semantics > annotation[encoding=\"application/x-tex\"]')),fractions:document.querySelectorAll('main mfrac').length,squares:document.querySelectorAll('main msup').length,worked:document.querySelectorAll('#methods .worked-examples h3').length}})()");
+  assert.ok(trigMath.count>=40,'28 Oct semantic math coverage: '+JSON.stringify(trigMath));
+  assert.equal(trigMath.allNative,true,'28 Oct all mathematics in native MathML namespace');
+  assert.equal(trigMath.annotated,true,'28 Oct every MathML expression has editable LaTeX annotation');
+  assert.ok(trigMath.fractions>=12&&trigMath.squares>=6,'28 Oct fractions and powers are structural');
+  assert.equal(trigMath.worked,2,'28 Oct sign examples restored from source');
+  const controls=await run("(()=>{const b=[...document.querySelectorAll('[data-choice]')];return b.every(x=>document.getElementById(x.getAttribute('aria-controls'))!==null)})()");
+  assert.equal(controls,true,'formula choice buttons link to results for assistive technology');
+
+  assert.equal(await run("document.querySelectorAll('[data-choice]').length"),3,'28 Oct formula selection modes');
+  assert.equal(await run("document.querySelectorAll('[data-result]:not([hidden])').length"),1,'28 Oct one selected formula');
+  assert.equal(await run("(()=>{document.querySelector('[data-choice=cos]').click();return document.querySelector('[data-result=cos]').hidden})()"),false,'28 Oct cosine formula switches');
+  assert.equal(await run("(()=>{document.getElementById('theme').click();return document.documentElement.dataset.theme})()"),'dark','28 Oct theme switch');
+  assert.equal(await run("document.querySelector('a[href=\"../pdf_docs/28.10.26.pdf\"]')!==null"),true,'28 Oct PDF reference');
+  await navigate('28.10.26.html',375,812,true);
+  await navigate('28.10.26.html',768,1024,false);
+  await navigate('28.10.26.html',1440,900,true);
+
   await navigate('11.10.26.html',390,844,false);
   assert.equal(await run("document.querySelectorAll('#taskList input[type=checkbox]').length"),10,'new lesson training count');
   assert.equal(await run("document.querySelectorAll('[data-case]').length"),2,'new lesson graph presets');
@@ -244,6 +318,49 @@ try{
   await call('Emulation.setEmulatedMedia',{media:'screen'});
   await navigate('21.10.26-lab.html',390,844,true);
   await snapshot('lesson-21-lab-mobile-dark');
+  // 25 October: lesson and unit-circle laboratory regression.
+  await navigate('25.10.26.html',390,844,false);
+  assert.equal(await run("document.querySelector('h1').textContent.includes('Основы тригонометрии')"),true,'25 Oct lesson title');
+  assert.equal(await run("document.querySelectorAll('.exercise').length"),10,'25 Oct training count');
+  assert.equal(await run("document.querySelector('#values table tbody tr:nth-child(2) math mfrac msqrt')!==null"),true,'25 Oct sine/cosine table');
+  assert.equal(await run("document.querySelector('#equations table math mfrac')!==null"),true,'25 Oct equation solutions');
+  await snapshot('lesson-25-mobile-light');
+  await navigate('25.10.26-lab.html#equations',390,844,false);
+  assert.equal(await run("document.getElementById('dOut').textContent"),'0°','equation deep link selects zero');
+  assert.equal(await run("document.getElementById('cosOut').textContent"),'1','lab cos(0)');
+  await run("(()=>{const s=document.getElementById('deg');s.value='60';s.dispatchEvent(new Event('input',{bubbles:true}))})()");
+  assert.equal(await run("document.getElementById('cosOut').textContent"),'1/2','lab exact cos 60°');
+  assert.equal(await run("document.getElementById('sinOut').textContent"),'√3/2 ≈ 0,866','lab exact sin 60° and approximation');
+  await run("document.getElementById('minus').click()");
+  assert.equal(await run("document.getElementById('dOut').textContent"),'45°','lab minus 15°');
+  await run("document.getElementById('reset').click()");
+  assert.equal(await run("document.getElementById('dOut').textContent"),'60°','lab reset restores 60°');
+  await snapshot('lesson-25-lab-mobile-light');
+  assert.equal(await run("document.querySelector('#eqControls').hidden"),true,'angle mode hides equation selector after reset');
+  await navigate('25.10.26-lab.html#equations',390,844,true);
+  assert.equal(await run("document.querySelector('#eqControls').hidden"),false,'equation selector visible');
+  const cases2510=await run("(()=>{const s=document.getElementById('eqChoice');return ['sin0','cos0','sin1','sin-1','cos1','cos-1'].map(v=>{s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));return {type:v,count:document.querySelectorAll('#solutions circle').length,answer:document.getElementById('eqAnswer').textContent}})})()");
+  assert.deepEqual(cases2510.map(x=>x.count),[2,2,1,1,1,1],'six axis equation solution sets');
+  assert.equal(cases2510[0].answer.includes('πn'),true,'all rotations are included');
+  assert.equal(await run("document.getElementById('modeEq').getAttribute('aria-current')"),'page','equation mode aria-current');
+  await run("(()=>{const s=document.getElementById('deg');s.value='-360';s.dispatchEvent(new Event('input',{bubbles:true}))})()");
+  assert.equal(await run("document.getElementById('cosOut').textContent"),'1','lab lower bound');
+  await run("(()=>{const s=document.getElementById('deg');s.value='360';s.dispatchEvent(new Event('input',{bubbles:true}))})()");
+  assert.equal(await run("document.getElementById('sinOut').textContent"),'0','lab upper bound');
+  await run("document.getElementById('point').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}))");
+  assert.equal(await run("document.getElementById('dOut').textContent"),'359°','unit circle keyboard');
+  await snapshot('lesson-25-lab-mobile-dark');
+  await navigate('25.10.26-lab.html',1440,900,false);
+  assert.equal(await run("document.documentElement.scrollWidth <= document.documentElement.clientWidth"),true,'lab desktop overflow');
+  await snapshot('lesson-25-lab-desktop-light');
+  await navigate('25.10.26.html',1440,900,true);
+  assert.equal(await run("document.querySelectorAll('math').length>=40"),true,'lesson MathML');
+  assert.equal(await run("document.documentElement.scrollWidth <= document.documentElement.clientWidth"),true,'lesson desktop overflow');
+  await snapshot('lesson-25-desktop-dark');
+  await navigate('25.10.26.html',390,844,true);
+  assert.equal(await run("document.documentElement.scrollWidth <= document.documentElement.clientWidth"),true,'lesson mobile overflow');
+  await snapshot('lesson-25-mobile-dark');
+
   assert.deepEqual(jsErrors,[],'Browser JavaScript exceptions');
   assert.deepEqual(badRequests,[],'Browser network failures');
   console.log('Mark review browser PASS: seven viewports x two pages x two themes, stepper, keyboard, persistence, print, links, anchors');

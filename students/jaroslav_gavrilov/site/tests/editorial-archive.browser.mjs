@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawn,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {LESSONS as EXPECTED_LESSONS} from '../lesson-registry.js';
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../../');
 const chrome=['google-chrome','google-chrome-stable','chromium','chromium-browser']
@@ -94,6 +95,45 @@ try{
     assert.ok(r.scroll<=r.client+2,page+' width='+width+' dark='+dark+' overflow '+JSON.stringify(r));
   }
   async function screenshot(name){const s=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(artifact,name+'.png'),Buffer.from(s.data,'base64'));}
+  // 26.11.26: responsive lesson, interactive models and registry-driven map evidence.
+  for(const width of [320,390,768,1024,1440]){
+    for(const page of ['26.11.26.html','26.11.26-lab.html']){
+      for(const dark of [false,true]){
+        await visit(page,width,dark);
+        if(width===390||width===1440)await screenshot(page+'-'+width+(dark?'-dark':'-light'));
+      }
+    }
+  }
+  await visit('26.11.26.html',1440,false);
+  const workLesson=await evalJS(`(()=>{
+    const form=document.querySelector('#quickCheck');
+    for(const [name,value] of [['q1','b'],['q2','c'],['q3','a']])form.querySelector('input[name="'+name+'"][value="'+value+'"]').checked=true;
+    form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+    const feedback=document.querySelector('#quizFeedback').textContent;
+    form.reset();const reset=document.querySelector('#quizFeedback').textContent;
+    const answer=document.querySelector('.task details');answer.querySelector('summary').click();
+    return {tasks:document.querySelectorAll('.task').length,math:document.querySelectorAll('math').length,feedback,reset,open:answer.open,anchors:['units','model','joint','sequence','plan','pairs'].every(id=>document.getElementById(id)),poster:document.querySelector('.poster')?.getAttribute('src')};
+  })()`);
+  assert.equal(workLesson.tasks,10);assert.ok(workLesson.math>=10);assert.ok(workLesson.feedback.includes('3 из 3'));assert.equal(workLesson.reset,'');assert.equal(workLesson.open,true);assert.equal(workLesson.anchors,true);assert.equal(workLesson.poster,'../images/26.11.26.png');
+  await visit('26.11.26-lab.html#joint',1440,false);
+  const workLab=await evalJS(`(()=>{
+    const el=id=>document.getElementById(id),set=(id,value)=>{el(id).value=value;el(id).dispatchEvent(new Event('input',{bubbles:true}))};
+    const initial=el('jointResult').textContent;
+    set('a',6);const changed=el('jointResult').textContent;el('jointReset').click();const reset=el('jointResult').textContent;
+    const sequence=el('seqResult').textContent;set('x',6);const wrong=el('seqResult').textContent;el('seqReset').click();const seqReset=el('seqResult').textContent;
+    const pairs=el('pairsResult').textContent;set('ab',1);set('bc',12);set('ca',12);const invalid=el('pairsResult').textContent;el('pairsReset').click();const pairReset=el('pairsResult').textContent;
+    return {initial,changed,reset,sequence,wrong,seqReset,pairs,invalid,pairReset};
+  })()`);
+  assert.ok(workLab.initial.includes('2 ч'));assert.ok(workLab.changed.includes('3 ч'));assert.equal(workLab.reset,workLab.initial);assert.ok(workLab.sequence.includes('Условие выполнено'));assert.ok(workLab.wrong.includes('пока не выполнено'));assert.equal(workLab.seqReset,workLab.sequence);assert.ok(workLab.pairs.includes('160 мин'));assert.ok(workLab.invalid.includes('невозможен'));assert.equal(workLab.pairReset,workLab.pairs);
+  await visit('index.html',1440,false);
+  const newWorkEvidence=await evalJS(`(()=>{const ids=['ege11_01','ege11_02','ege11_03','ege11_07','ege11_08','ege11_09','ege11_17','ege11_18','ege11_19','ege11_20'];const all=window.COMPETENCY_MAP_DATA.groups.flatMap(g=>g.items);const linked=ids.every(id=>all.find(x=>x.id===id)?.relatedMaterials?.some(m=>m.href.startsWith('26.11.26.html#')));return {linked,latest:document.getElementById('latestLessonCta').getAttribute('href'),studied:document.querySelectorAll('[data-status="studied"]').length}})()`);
+  assert.equal(newWorkEvidence.linked,true);assert.equal(newWorkEvidence.latest,[...EXPECTED_LESSONS].sort((a,b)=>b.date.localeCompare(a.date))[0].href);assert.ok(newWorkEvidence.studied>0);
+  // 30.11.26: preserve historical evidence and confirm all new evidence anchors are projected.
+  const mixtureLesson=EXPECTED_LESSONS.find(x=>x.date==='2026-11-30');
+  assert.ok(mixtureLesson,'November 30 lesson is registered');
+  assert.equal(EXPECTED_LESSONS.filter(x=>x.date==='2026-11-30').length,1);
+  const mixtureEvidence=await evalJS(`(()=>{const outcomes=${JSON.stringify(mixtureLesson.outcomes)};const all=window.COMPETENCY_MAP_DATA.groups.flatMap(g=>g.items);return outcomes.every(o=>all.find(x=>x.id===o.competencyId)?.relatedMaterials?.some(m=>m.href==='30.11.26.html#'+o.evidenceAnchor))})()`);
+  assert.equal(mixtureEvidence,true,'all November 30 evidence links are present on the map');
   for(const width of [375,390,768,1024,1440]){
     for(const page of ['15.10.26.html','15.10.26-lab.html']){
       for(const dark of [false,true]){
@@ -174,12 +214,101 @@ try{
   assert.equal(await evalJS('document.querySelector("details.task").open'),true,'focused native disclosure remains interactive');
   await evalJS('document.getElementById("themeToggle").click()');
   assert.equal(await evalJS('document.documentElement.dataset.theme'),'dark','lesson toggle activates dark mode');
+  // 26 October: verify the newly published logarithm lesson on mobile and desktop.
+  for (const width of [390,768,1440]) {
+    for (const dark of [false,true]) {
+      await visit('26.10.26.html',width,dark);
+      const logMetrics=await evalJS('(()=>({chapters:document.querySelectorAll("main .chapter").length,tasks:document.querySelectorAll(".tasks li").length,ids:(()=>{const x=[...document.querySelectorAll("[id]")].map(el=>el.id);return x.length-new Set(x).size})(),poster:[...document.querySelectorAll("img")].some(img=>img.getAttribute("src")==="../images/26.10.26.png"),answersHidden:document.getElementById("answers").hidden,links:[...document.querySelectorAll("a[href]")].filter(el=>/(26\.10\.26\.(pdf|tex|png))/.test(el.getAttribute("href"))).length}))()');
+      assert.equal(logMetrics.chapters,8,'eight grounded sections');
+      assert.equal(logMetrics.tasks,10,'ten tasks from the checklist');
+      assert.equal(logMetrics.ids,0,'new lesson has unique IDs');
+      assert.equal(logMetrics.poster,true,'poster exists');
+      assert.equal(logMetrics.answersHidden,true,'answers start concealed');
+      assert.equal(logMetrics.links,3,'published PDF, TeX and poster');
+      if((width===390||width===1440)&&!dark)await screenshot('lesson-261026-'+width+'-light');
+    }
+  }
+  await visit('26.10.26.html',1440,false);
+  const logInteraction=await evalJS('(()=>{const count=document.getElementById("stepCount");const before=count.textContent;document.getElementById("nextStep").click();const after=count.textContent;document.getElementById("toggleAnswers").click();const answersVisible=!document.getElementById("answers").hidden;document.getElementById("themeToggle").click();return {before,after,answersVisible,dark:document.documentElement.dataset.theme==="dark"}})()');
+  assert.deepEqual(logInteraction,{before:'1 / 4',after:'2 / 4',answersVisible:true,dark:true},'stepper, answer disclosure and theme are functional');
   await visit('index.html',1440,false);
-  const lesson22Linked=await evalJS('(()=>{const latest=document.getElementById("latestLessonCta").getAttribute("href");const ids=["ege08_04","ege08_02","ege08_03","ege08_06","ege07_07","ege10_01","ege10_02","ege10_09","ege10_05","ege10_12","ege12_12","ege12_15"];const items=window.COMPETENCY_MAP_DATA.groups.flatMap(g=>g.items);return {latest,allEvidence:ids.every(id=>{const item=items.find(x=>x.id===id);return item?.evidence?.some(e=>e.text?.includes("22.10.2026"))&&item.material?.href.startsWith("22.10.26.html#");}),graphLink:items.find(x=>x.id==="ege12_12")?.material?.href}})()');
-  assert.equal(lesson22Linked.latest,'22.10.26.html','the cabinet shows 22 October as the latest lesson');
+  const lesson22Linked=await evalJS('(()=>{const latest=document.getElementById("latestLessonCta").getAttribute("href");const ids=["ege08_04","ege08_02","ege08_03","ege08_06","ege07_07","ege10_01","ege10_02","ege10_09","ege10_05","ege10_12","ege12_12","ege12_15"];const items=window.COMPETENCY_MAP_DATA.groups.flatMap(g=>g.items);return {latest,allEvidence:ids.every(id=>{const item=items.find(x=>x.id===id);return item?.evidence?.some(e=>e.text?.includes("22.10.2026"));}),graphLink:items.find(x=>x.id==="ege12_12")?.material?.href}})()');
+  const expectedLatest=[...EXPECTED_LESSONS].sort((a,b)=>b.date.localeCompare(a.date))[0].href;
+  assert.equal(lesson22Linked.latest,expectedLatest,'the cabinet shows the latest registered lesson');
   assert.equal(lesson22Linked.allEvidence,true,'all 12 linked competencies reference this lesson');
   assert.equal(lesson22Linked.graphLink,'22.10.26.html#graph');
+  const logEvidence=await evalJS('(()=>{const ids=["ege08_08","ege08_09","ege08_10","ege08_11","ege08_02","ege08_03","ege08_06"];const items=window.COMPETENCY_MAP_DATA.groups.flatMap(g=>g.items);return ids.every(id=>{const item=items.find(x=>x.id===id);return item?.evidence?.some(e=>e.text?.includes("26.10.2026"))})})()');
+  assert.equal(logEvidence,true,'all seven logarithm lesson outcomes have evidence and deep links');
+  const newEvidence=await evalJS('(()=>{const ids=["ege07_08","ege08_08","ege08_10","ege08_11","ege07_02","ege10_09","ege10_12","ege12_13","ege12_15"];const all=window.COMPETENCY_MAP_DATA.groups.flatMap(g=>g.items);return ids.every(id=>{const x=all.find(t=>t.id===id);return x?.evidence?.some(e=>e.text?.includes("29.10.2026"))&&x?.material?.href.startsWith("29.10.26.html#")})})()');
+  assert.equal(newEvidence,true,'all nine 29 October competencies have evidence and deep links');
   console.log('JAROSLAV_221026_RELEASE_GATE_PASS',JSON.stringify({printTest,lesson22Linked}));
+
+
+  // 29 October: new lesson, poster, linked laboratory and graphical state.
+  for (const width of [390,768,1440]) {
+    for (const dark of [false,true]) {
+      await visit('29.10.26.html',width,dark);
+      const lesson29=await evalJS('(()=>{const ids=[...document.querySelectorAll("[id]")].map(x=>x.id);return {tasks:document.querySelectorAll(".tasks li").length,sections:document.querySelectorAll("main .section").length,poster:document.querySelector(".poster")?.getAttribute("src"),lab:!!document.querySelector("a[href=\\"29.10.26-lab.html\\"]"),duplicates:ids.length-new Set(ids).size,answersHidden:document.getElementById("answers").hidden,overflow:document.documentElement.scrollWidth>innerWidth+2}})()');
+      assert.equal(lesson29.tasks,10,'29 October checklist has 10 tasks');
+      assert.equal(lesson29.sections,6,'six lesson chapters including poster');
+      assert.equal(lesson29.poster,'../images/29.10.26.png','watercolor poster available');
+      assert.equal(lesson29.lab,true,'laboratory link available');
+      assert.equal(lesson29.duplicates,0,'unique lesson IDs');
+      assert.equal(lesson29.answersHidden,true,'answers concealed initially');
+      assert.equal(lesson29.overflow,false,'lesson viewport safe '+width);
+      if((width===390||width===1440)&&!dark)await screenshot('lesson-291026-'+width+'-light');
+    }
+  }
+  await visit('29.10.26.html',1440,false);
+  const taskInteraction=await evalJS('(()=>{document.getElementById("toggle").click();return {shown:!document.getElementById("answers").hidden,expanded:document.getElementById("toggle").getAttribute("aria-expanded")}})()');
+  assert.deepEqual(taskInteraction,{shown:true,expanded:'true'},'29 October answer disclosure');
+  for (const width of [390,1440]) {
+    for (const dark of [false,true]) {
+      await visit('29.10.26-lab.html',width,dark);
+      const labMetrics=await evalJS('(()=>({path:document.getElementById("curve").getAttribute("d").length,dots:document.querySelectorAll("#markers circle").length,a:document.getElementById("base").value,b:document.getElementById("shift").value,overflow:document.documentElement.scrollWidth>innerWidth+2}))()');
+      assert.ok(labMetrics.path>100,'lab graph path rendered');
+      assert.equal(labMetrics.dots,2,'both node points shown');
+      assert.equal(labMetrics.a,'2','initial logarithm base');
+      assert.equal(labMetrics.b,'-3','initial vertical shift');
+      assert.equal(labMetrics.overflow,false,'lab viewport safe '+width);
+    }
+  }
+  await visit('29.10.26-lab.html',1440,false);
+  const labChange=await evalJS('(()=>{const base=document.getElementById("base");document.getElementById("snapshot").click();base.value="0.5";base.dispatchEvent(new Event("change",{bubbles:true}));const direction=document.getElementById("direction").textContent;const visible=!document.getElementById("comparison").hidden;document.getElementById("reset").click();return {direction,visible,reset:document.getElementById("base").value}})()');
+  assert.deepEqual(labChange,{direction:'Убывает',visible:true,reset:'2'},'graph recalculation, comparison and reset');
+
+  // 2 November: newest page, native MathML, answer disclosure and both research modes.
+  for(const width of [390,768,1440]){
+    for(const dark of [false,true]){
+      await visit('02.11.26.html',width,dark);
+      const lesson02=await evalJS('(()=>{const ids=[...document.querySelectorAll("[id]")].map(x=>x.id);return {tasks:document.querySelectorAll(".tasks li").length,sections:document.querySelectorAll("main .section").length,math:document.querySelectorAll("math").length,duplicates:ids.length-new Set(ids).size,answersHidden:document.getElementById("answers").hidden,overflow:document.documentElement.scrollWidth>innerWidth+2}})()');
+      assert.equal(lesson02.tasks,10,'2 November training: 10 exercises');
+      assert.equal(lesson02.sections,7,'2 November: seven thematic sections');
+      assert.ok(lesson02.math>=5,'2 November renders mathematical expressions in MathML');
+      assert.equal(lesson02.duplicates,0,'2 November: unique section and control IDs');
+      assert.equal(lesson02.answersHidden,true,'2 November answers initially hidden');
+      assert.equal(lesson02.overflow,false,'2 November lesson responsive viewport '+width);
+      await visit('02.11.26-lab.html',width,dark);
+      const graph02=await evalJS('(()=>({path:document.getElementById("logPath").getAttribute("d").length,points:document.querySelectorAll("#logMarkers circle").length,f3:document.getElementById("f3").textContent,f9:document.getElementById("f9").textContent,f27:document.getElementById("f27").textContent,overflow:document.documentElement.scrollWidth>innerWidth+2}))()');
+      assert.ok(graph02.path>100,'logarithmic function graph renders');
+      assert.equal(graph02.points,4,'logarithmic anchor points shown');
+      assert.deepEqual([graph02.f3,graph02.f9,graph02.f27],['2','4','6'],'node points agree with lesson');
+      assert.equal(graph02.overflow,false,'2 November laboratory responsive viewport '+width);
+    }
+  }
+  await visit('02.11.26.html',1440,false);
+  const novemberAnswers=await evalJS('(()=>{const t=document.getElementById("toggle");t.click();return {expanded:t.getAttribute("aria-expanded"),shown:!document.getElementById("answers").hidden}})()');
+  assert.deepEqual(novemberAnswers,{expanded:'true',shown:true},'2 November answers disclosure works');
+  await visit('02.11.26-lab.html',1440,false);
+  const graphChanged=await evalJS('(()=>{document.getElementById("a").value="2";document.getElementById("a").dispatchEvent(new Event("input",{bubbles:true}));const result=document.getElementById("f27").textContent;document.getElementById("resetGraph").click();return {result,reset:document.getElementById("a").value}})()');
+  assert.equal(graphChanged.reset,'3','log graph reset works');
+  assert.notEqual(graphChanged.result,'6','log parameter changes results');
+  await evalJS('location.hash="#time"');
+  await wait(120);
+  const timeInitial=await evalJS('(()=>({visible:!document.getElementById("timePanel").hidden,ratio:document.getElementById("ratio").textContent,good:document.getElementById("good").textContent}))()');
+  assert.deepEqual(timeInitial,{visible:true,ratio:'0,43',good:'1,5 с'},'observed time at 3.5 seconds');
+  const timeExtended=await evalJS('(()=>{document.querySelectorAll("[data-duration]")[1].click();return {ratio:document.getElementById("ratio").textContent,good:document.getElementById("good").textContent}})()');
+  assert.deepEqual(timeExtended,{ratio:'0,4',good:'2 с'},'longer observation includes second suitable interval');
 
   // Independent QA of the redesigned student cabinet and monthly archive.
   const archiveMeasures=[];
@@ -228,6 +357,40 @@ try{
   assert.deepEqual(darkState,{html:'dark',body:'dark'},'theme sync');
   await visit('archive.html',1440,true);
   assert.equal(await evalJS('document.body.dataset.theme'),'dark','archive theme');
+
+  // 05 November: verify the new application lesson and the physical-root laboratory.
+  for (const width of [390,768,1440]) {
+    for (const dark of [false,true]) {
+      await visit('05.11.26.html',width,dark);
+      const page05=await evalJS('(()=>{const ids=[...document.querySelectorAll("[id]")].map(x=>x.id);return {tasks:document.querySelectorAll("ol.training > li").length,chapters:document.querySelectorAll("main .chapter").length,duplicateIds:ids.length-new Set(ids).size,labLink:[...document.querySelectorAll("a[href]")].some(x=>x.getAttribute("href")==="05.11.26-lab.html"),pdf:[...document.querySelectorAll("a[href]")].some(x=>x.getAttribute("href")==="../pdf_docs/05.11.26.pdf"),step:document.querySelector("#stepCounter").textContent.trim()}})()');
+      assert.equal(page05.tasks,10,'05 November: full-length training has ten exercises');
+      assert.ok(page05.chapters>=8,'05 November: theory and examples are present');
+      assert.equal(page05.duplicateIds,0,'05 November: all anchors unique');
+      assert.equal(page05.labLink,true,'05 November: lab is reachable');
+      assert.equal(page05.pdf,true,'05 November: linked PDF exists');
+      assert.equal(page05.step,'1 / 5','05 November: worked solution starts at first step');
+      if((width===390||width===1440)&&!dark)await screenshot('lesson-051126-'+width+'-light');
+      await visit('05.11.26-lab.html?mode=tank',width,dark);
+      const tank05=await evalJS('(()=>({mode:document.getElementById("modeTitle").textContent,secondDisabled:document.getElementById("secondBoundary").disabled,limit:document.getElementById("timeSlider").max,graph:document.querySelector("#plotObjects path.curve")?.getAttribute("d").length,note:document.getElementById("criticalNote").textContent,back:document.getElementById("backSection").getAttribute("href")}))()');
+      assert.equal(tank05.mode,'Высота воды в баке','tank mode selected via deep link');
+      assert.equal(tank05.secondDisabled,true,'the nonphysical root cannot be selected');
+      assert.equal(tank05.limit,'100','tank ends when physically empty');
+      assert.ok(tank05.graph>500,'tank graph is rendered');
+      assert.ok(tank05.note.includes('150 с'),'nonphysical root is explained');
+      assert.equal(tank05.back,'05.11.26.html#tank','context link returns to correct lesson section');
+      if((width===390||width===1440)&&!dark)await screenshot('lab-051126-'+width+'-light');
+    }
+  }
+  await visit('05.11.26.html',1440,false);
+  const pageInteraction05=await evalJS('(()=>{const counter=document.getElementById("stepCounter");const before=counter.textContent.trim();document.getElementById("stepNext").click();const after=counter.textContent.trim();document.getElementById("stepAll").click();const all=counter.textContent.trim();document.getElementById("stepReset").click();const reset=counter.textContent.trim();document.getElementById("themeToggle").click();return {before,after,all,reset,theme:document.documentElement.dataset.theme}})()');
+  assert.deepEqual(pageInteraction05,{before:'1 / 5',after:'2 / 5',all:'Все 5 шагов',reset:'1 / 5',theme:'dark'},'05 November stepper and theme');
+  await visit('05.11.26-lab.html?mode=ball',1440,false);
+  const ballChange05=await evalJS('(()=>{const s=document.getElementById("timeSlider");const initial=document.getElementById("currentValue").textContent;s.value="0.5";s.dispatchEvent(new Event("input",{bubbles:true}));const changed=document.getElementById("currentValue").textContent;document.getElementById("firstBoundary").click();const first=s.value;document.getElementById("reset").click();return {initial,changed,first,reset:s.value}})()');
+  assert.equal(ballChange05.initial,'1,6 м','initial ball height');
+  assert.equal(ballChange05.changed,'4,35 м','graph and reading recalculate when time changes');
+  assert.deepEqual({first:ballChange05.first,reset:ballChange05.reset},{first:'0.2',reset:'0'},'lab boundary and reset');
+  console.log('JAROSLAV_051126_BROWSER_PASS',JSON.stringify({pageInteraction05,ballChange05}));
+
   console.log('JAROSLAV_EDITORIAL_QA_PASS',JSON.stringify({mobile,names,found,archiveMeasures}));
 
   assert.deepEqual(errors,[],'JavaScript errors');assert.deepEqual(bad,[],'HTTP failures');

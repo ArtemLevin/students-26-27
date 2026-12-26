@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {assertLessonMathmlCss} from './mathml-css-guard.mjs';
 
 function validDate(year,month,day){
   const value=new Date(Date.UTC(year,month-1,day));
@@ -35,29 +36,33 @@ function pageMeta(source){
   return {title,summary};
 }
 
-export function discoverLessonArtifact({root=process.cwd(),studentId,lessonDate}={}){
+export function discoverLessonArtifact({root=process.cwd(),studentId,lessonDate,pdfPage=null}={}){
   if(!studentId)throw new Error('lesson artifact: studentId is required');
   const {iso,base}=normalizeLessonDate(lessonDate);
   const studentRoot=path.join(root,'students',studentId);
   const siteRoot=path.join(studentRoot,'site');
   const htmlPath=path.join(siteRoot,base+'.html');
-  if(!fs.existsSync(htmlPath))throw new Error('lesson artifact: missing HTML '+path.relative(root,htmlPath));
-  const htmlSource=fs.readFileSync(htmlPath,'utf8');
+  if(!pdfPage&&!fs.existsSync(htmlPath))throw new Error('lesson artifact: missing HTML '+path.relative(root,htmlPath));
+  const htmlSource=pdfPage?.html??fs.readFileSync(htmlPath,'utf8');
+  if(!pdfPage)assertLessonMathmlCss(root,htmlPath);
   const meta=pageMeta(htmlSource);
 
   const materials={html:base+'.html'};
   const pdfPath=path.join(studentRoot,'pdf_docs',base+'.pdf');
   const texPath=path.join(studentRoot,'tex_docs',base+'.tex');
   const labPath=path.join(siteRoot,base+'-lab.html');
-  if(fs.existsSync(pdfPath))materials.pdf='../pdf_docs/'+base+'.pdf';
+  if(pdfPage||fs.existsSync(pdfPath))materials.pdf='../pdf_docs/'+base+'.pdf';
   if(fs.existsSync(texPath))materials.tex='../tex_docs/'+base+'.tex';
-  if(fs.existsSync(labPath))materials.lab=base+'-lab.html';
+  if(fs.existsSync(labPath)){
+    assertLessonMathmlCss(root,labPath);
+    materials.lab=base+'-lab.html';
+  }
 
   return {
     studentId,
     date:iso,
     base,
-    title:meta.title||'Занятие '+base,
+    title:pdfPage?.title||meta.title||'Занятие '+base,
     summary:meta.summary,
     htmlPath,
     htmlSource,

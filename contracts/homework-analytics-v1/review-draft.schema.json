@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "batchId",
+    "studentKey",
+    "groups",
+    "unmatchedEvidenceRefs"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "batchId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "studentKey": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "assignmentId",
+          "revision",
+          "observations"
+        ],
+        "properties": {
+          "assignmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "observations": {
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "itemId",
+                "status",
+                "evidenceRef",
+                "locator"
+              ],
+              "properties": {
+                "itemId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "attemptId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "status": {
+                  "enum": [
+                    "CORRECT",
+                    "CORRECT_WITH_MINOR_NOTATION",
+                    "PARTIALLY_CORRECT",
+                    "INCORRECT",
+                    "CORRECT_ANSWER_WRONG_REASONING",
+                    "INCOMPLETE",
+                    "MISSING_REQUIRED_ELEMENT",
+                    "NOT_PRESENTED",
+                    "UNREADABLE"
+                  ]
+                },
+                "evidenceRef": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "locator": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "maxLength": 2048
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "unmatchedEvidenceRefs": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      }
+    }
+  }
+}

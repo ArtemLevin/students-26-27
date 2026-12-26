@@ -286,5 +286,9 @@
   const checks=$$('#checklist input'),key='sofya-140826-checks';let saved=[];try{saved=JSON.parse(safeStore.get(key,'[]'))}catch(e){}checks.forEach(c=>{c.checked=saved.includes(c.value);c.addEventListener('change',()=>{safeStore.set(key,JSON.stringify(checks.filter(x=>x.checked).map(x=>x.value)));updateReady()})});function updateReady(){const n=checks.filter(x=>x.checked).length,p=Math.round(n/checks.length*100);$('#readyBar').style.width=p+'%';$('#readyText').textContent=p===100?'Готовность 100%: основные идеи урока можете восстановить самостоятельно.':`Готовность ${p}%. ${n<3?'Повторите базовый алгоритм и связанные графики.':'Закрепите пункты, которые ещё не отмечены.'}`}updateReady();
 })();
 </script>
+
+<script id="historical-evidence-navigation">
+(()=>{function openEvidence(){const id=location.hash.slice(1);if(!id)return;const panel=document.getElementById(id);if(!panel||!(panel.classList.contains('panel')||panel.classList.contains('section')))return;const tab=[...document.querySelectorAll('button.tab[data-tab]')].find(t=>t.dataset.tab===id);if(tab&&tab.getAttribute('aria-selected')!=='true')tab.click();}window.addEventListener('hashchange',openEvidence);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openEvidence,{once:true});else openEvidence();})();
+</script>
 </body>
 </html>

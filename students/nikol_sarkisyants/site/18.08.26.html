@@ -112,5 +112,22 @@ function getChecks(){const o={};$$('[data-check]').forEach(c=>o[c.dataset.check]
 setMode(state.mode);renderSteps();drawAll();
 })();
 </script>
+<script>
+/* Heatmap evidence links: use the existing tab handler, without altering teaching content. */
+(() => {
+  const reviewed = new Set(["strategy","factor","intervals"]);
+  function openEvidence() {
+    const id = location.hash.slice(1);
+    if (!reviewed.has(id)) return;
+    const target = document.getElementById(id);
+    const tab = [...document.querySelectorAll('button[data-tab]')].find(b => b.dataset.tab === id || b.getAttribute('aria-controls') === id);
+    if (!target || !tab) return;
+    if (!target.getClientRects().length || target.hidden) tab.click();
+    requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
+  }
+  window.addEventListener('hashchange', openEvidence);
+  openEvidence();
+})();
+</script>
 </body>
 </html>

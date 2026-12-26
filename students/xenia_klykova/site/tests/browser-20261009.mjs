@@ -32,7 +32,7 @@ const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let ws;const pending=new Map();let serial=0;const jsErrors=[],badRequests=[];
 try{
   let port=0;
-  for(let i=0;i<150;i++){
+  for(let i=0;i<600;i++){
     const active=path.join(profile,'DevToolsActivePort');
     if(fs.existsSync(active)){port=Number(fs.readFileSync(active,'utf8').split('\n')[0]);break;}
     if(chromeProcess.exitCode!==null)throw Error('Chrome terminated');
@@ -234,7 +234,48 @@ try{
   assert.equal(await run("getComputedStyle(document.querySelector('.top')).display"),'none');
   await call('Emulation.setEmulatedMedia',{media:'screen'});
 
-  await navigate('index.html',1440,900);
+  // Release-gate browser QA for the 28 October 2026 lesson and exponent laboratory.
+  for(const [width,height] of [[1440,900],[390,844]]){
+    for(const dark of [false,true]){
+      await navigate('28.10.26.html',width,height,dark);
+      await snapshot('28-10-lesson-'+width+(dark?'-dark':'-light'));
+      assert.equal(await run("document.querySelectorAll('#practice .task-list > li').length"),10);
+      assert.ok(await run("[...document.querySelectorAll('#check a')].some(a=>a.getAttribute('href')==='28.10.26-lab.html#model')"));
+      await navigate('28.10.26-lab.html',width,height,dark);
+      await snapshot('28-10-lab-'+width+(dark?'-dark':'-light'));
+      assert.equal(await run("document.querySelector('#expression math')?.namespaceURI"),'http://www.w3.org/1998/Math/MathML');
+    }
+  }
+  await navigate('28.10.26.html',1440,900,false);
+  assert.deepEqual(await run("[...document.querySelectorAll('#answers .answer')].map(e=>Number(e.textContent.split('·')[1].trim()))"),[12,24,12,6,16,8,6,8,32,9]);
+  assert.equal(await run("document.querySelector('#answers').open"),false);
+  assert.equal(await run("(()=>{document.querySelector('#answers summary').click();return document.querySelector('#answers').open})()"),true);
+  assert.equal(await run("[...document.querySelectorAll('a')].some(a=>a.getAttribute('href')==='../tex_docs/28.10.26.tex')"),true);
+  await navigate('28.10.26-lab.html',1440,900,false);
+  assert.equal(await run("document.querySelector('#count').textContent"),'8','360 multiples of 12');
+  assert.equal(await run("(()=>{const el=document.querySelector('#scenario');el.value='72';el.dispatchEvent(new Event('change',{bubbles:true}));return document.querySelector('#count').textContent})()"),'6');
+  assert.equal(await run("(()=>{const el=document.querySelector('#scenario');el.value='square';el.dispatchEvent(new Event('change',{bubbles:true}));return document.querySelector('#count').textContent})()"),'3');
+  assert.deepEqual(await run("[...document.querySelectorAll('#all li')].map(el=>Number(el.textContent))"),[225,900,3600]);
+  assert.ok(await run("document.querySelector('#rule').textContent.includes('каждый показатель должен быть чётным')"));
+  assert.equal(await run("(()=>{const cb=document.querySelector('#squareOnly');cb.click();return document.querySelector('#count').textContent})()"),'20');
+  assert.ok(await run("document.querySelector('#rule').textContent.includes('Условие квадрата выключено')"),'rule must agree with live checkbox');
+  assert.equal(await run("(()=>{const els=[...document.querySelectorAll('#params select')];[2,2,2].forEach((v,i)=>{els[i].value=v;els[i].dispatchEvent(new Event('change',{bubbles:true}))});return document.querySelector('#current').textContent.replaceAll(' ','')})()"),'900');
+  assert.ok(await run("document.querySelector('#status').classList.contains('ok')"));
+  assert.equal(await run("document.querySelector('#expression math msup mn:last-child')?.textContent"),'2');
+  assert.equal(await run("(()=>{document.querySelector('#reset').click();return document.querySelector('#current').textContent})()"),'1');
+  assert.ok(await run("!document.querySelector('#status').classList.contains('ok')"));
+  assert.ok(await run("(()=>{const el=document.querySelector('#scenario');el.focus();return document.activeElement===el&&el.labels?.length===1})()"));
+  assert.equal(await run("(()=>{document.querySelector('#theme').click();return document.documentElement.dataset.theme})()"),'dark');
+  await call('Emulation.setEmulatedMedia',{media:'print'});
+  assert.equal(await run("getComputedStyle(document.querySelector('.top')).display"),'none');
+  await call('Emulation.setEmulatedMedia',{media:'screen'});
+
+  await navigate('index.html',390,844);
+  for(let i=0;i<100&&!await run("!!document.body.dataset.atlasHome");i++)await sleep(50);
+  assert.ok(await run("!!document.querySelector('atlas-student-home').shadowRoot.querySelector('a[href*=chemistry]')"));
+  assert.ok(await run("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"));
+  // The original sidebar and mobile menu are available on the classic route.
+  await navigate('index.html?classic=1',1440,900);
   await sleep(400);
   assert.equal(await run("document.querySelector('#lesson-title').textContent"),LESSONS[0].title);
   assert.equal(await run("document.querySelector('#latestLessonCta').getAttribute('href')"),LESSONS[0].href);
@@ -258,7 +299,7 @@ try{
   assert.ok(await run("document.querySelector('.atlas-catalog').contains(document.querySelector('#topicIndex'))"));
   assert.equal(await run("getComputedStyle(document.querySelector('#atlasTitle')).fontFamily.includes('Georgia')"),true);
   assert.ok(await run("document.querySelectorAll('#radialMap .radial-cell').length>200"),'circular skills must load');
-  await navigate('index.html',390,844,false);
+  await navigate('index.html?classic=1',390,844,false);
   await sleep(300);
   assert.equal(await run("getComputedStyle(document.querySelector('.mobile-bar')).display"),'flex');
   assert.equal(await run("getComputedStyle(document.querySelector('#sidebar')).position"),'fixed');
@@ -267,12 +308,14 @@ try{
   assert.equal(await run("(()=>{document.querySelector('#menuButton').click();return document.querySelector('#menuButton').getAttribute('aria-expanded')})()"),'true');
   assert.equal(await run("(()=>{document.querySelector('#sidebarClose').click();return document.querySelector('#menuButton').getAttribute('aria-expanded')})()"),'false');
 
-  // Standalone tile archive: 30 lessons grouped into 4 chronological months.
+  // Standalone tile archive: month count and labels derive from published lessons.
   await navigate('archive.html',1440,900,false);
   assert.equal(await run("document.querySelector('#archiveRoot').getAttribute('aria-busy')"),'false');
-  assert.equal(await run("document.querySelectorAll('.archive-month').length"),4);
+  const expectedMonths=[...new Set(LESSONS.map(item=>item.date.slice(0,7)))].sort().reverse();
+  const monthNames=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+  assert.equal(await run("document.querySelectorAll('.archive-month').length"),expectedMonths.length);
   assert.equal(await run("document.querySelectorAll('.archive-tile').length"),LESSONS.length);
-  assert.deepEqual(await run("[...document.querySelectorAll('.archive-month h2')].map(x=>x.textContent)"),['октябрь 2026','сентябрь 2026','август 2026','июль 2026']);
+  assert.deepEqual(await run("[...document.querySelectorAll('.archive-month h2')].map(x=>x.textContent)"),expectedMonths.map(value=>monthNames[Number(value.slice(5,7))-1]+' '+value.slice(0,4)));
   assert.equal(await run("document.querySelectorAll('.archive-tile').length"),LESSONS.length);
   assert.equal(await run("document.querySelector('.archive-tile-main').getAttribute('href')"),LESSONS[0].href);
   assert.equal(await run("getComputedStyle(document.querySelector('.archive-month-grid')).gridTemplateColumns.split(' ').length"),3);

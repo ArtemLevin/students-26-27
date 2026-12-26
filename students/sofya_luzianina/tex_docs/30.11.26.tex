@@ -1,0 +1,254 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=22mm,headheight=15pt]{geometry}
+\usepackage{microtype,xcolor,tikz,booktabs,tabularx,enumitem,parskip,fancyhdr,setspace}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{ink}{HTML}{333333}
+\definecolor{gravity}{HTML}{364E76}
+\definecolor{accel}{HTML}{A14E40}
+\color{ink}
+\setstretch{1.25}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=12pt,topsep=5pt,label=\textbf{\arabic*.}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Динамика}\fancyhead[R]{\small София Лузянина}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\sect}[1]{\section*{\color{darkaccent}#1}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\color{darkaccent}#1}\par}
+\newcommand{\unit}[1]{\,\text{#1}}
+\newcommand{\fr}{F_{\text{тр}}}
+\newcommand{\ac}{a_{\text{ц}}}
+\newcommand{\checkitem}[1]{\item[$\square$] #1}
+\tikzset{force/.style={-{Stealth[length=2.6mm]},very thick,gravity},support/.style={-{Stealth[length=2.6mm]},very thick,accent},radial/.style={-{Stealth[length=2.6mm]},dashed,thick,accel},object/.style={draw=ink,fill=white,rounded corners=1pt,thick},arr/.style={-{Stealth[length=2.5mm]},thick,accent},actionnode/.style={draw=accent,rounded corners=2pt,align=center,text width=9.6cm,minimum height=11mm,inner sep=5pt,font=\small},terminal/.style={ellipse,draw=accent,minimum width=3.5cm,minimum height=9mm,font=\small}}
+\begin{document}
+\begin{titlepage}
+\centering\vspace*{25mm}
+{\Large\color{darkaccent} ФИЗИКА\par}
+\vspace{17mm}{\Huge Чек-лист\par}
+\vspace{10mm}{\LARGE\color{accent} Динамика:\par движение по окружности\par и связанные тела\par}
+\vspace{13mm}{\large Второй закон Ньютона и силы связи\par}
+\vfill{\large София Лузянина\par}\vspace{8mm}30 ноября 2026 г.\par
+\vspace{15mm}{\small Лёвин Артём Александрович\par эксклюзивно для Софии Лузяниной\par}
+\vspace{17mm}
+\begin{tikzpicture}\draw[accent,thick] (0,0) .. controls (2,0.8) and (4,-0.8) .. (6,0) .. controls (8,0.8) and (10,-0.8) .. (12,0);\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\sect{1. Главная идея: баланс сил}
+В инерциальной системе отсчёта ускорение определяется равнодействующей всех сил, приложенных к выбранному телу:
+\[\sum\vec F=m\vec a,\qquad \sum F_x=ma_x,\qquad \sum F_y=ma_y.\]
+При движении по окружности радиуса $R$ центростремительное ускорение направлено к центру. Его модуль $\ac=v^2/R$. Даже при постоянном модуле скорости направление скорости меняется. При неравномерном движении может дополнительно присутствовать касательное ускорение.
+\[\sum F_{\text{рад}}=m\frac{v^2}{R}\quad\text{(ось направлена к центру).}\]
+Центростремительное ускорение показывайте отдельной пунктирной стрелкой. Оно характеризует движение и не входит в перечень сил.
+\sect{2. Движение по выпуклому и вогнутому мосту}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[shift={(0,0)}]
+\draw[thick] (-2,-1) arc[start angle=143.13,end angle=36.87,radius=2.5];
+\node[object,minimum width=12mm,minimum height=5mm] at (0,.25) {};
+\draw[support] (0,.25)--(0,1.3) node[above]{$\vec N$};
+\draw[force] (0,.25)--(0,-1.3) node[below]{$m\vec g$};
+\draw[radial] (.8,.25)--(.8,-.9) node[right]{$\vec a_{\text{ц}}$};
+\node[below] at (0,-1.85){Вершина выпуклого моста};
+\end{scope}
+\begin{scope}[shift={(7.6,0)}]
+\draw[thick] (-2,1) arc[start angle=216.87,end angle=323.13,radius=2.5];
+\node[object,minimum width=12mm,minimum height=5mm] at (0,.25) {};
+\draw[support] (0,.25)--(0,1.8) node[above]{$\vec N$};
+\draw[force] (0,.25)--(0,-.8) node[below]{$m\vec g$};
+\draw[radial] (.8,.25)--(.8,1.4) node[right]{$\vec a_{\text{ц}}$};
+\node[below] at (0,-1.85){Низ вогнутого моста};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+При вертикальной оси $Oy$, направленной вверх, получаем:
+\begin{align*}
+\text{Вершина:}\quad N-mg&=-m\ac,& N&=m\left(g-\frac{v^2}{R}\right);\\
+\text{Низ:}\quad N-mg&=m\ac,& N&=m\left(g+\frac{v^2}{R}\right).
+\end{align*}
+Здесь $N$ --- сила реакции опоры; модуль силы давления автомобиля на мост равен $N$ по третьему закону Ньютона. В вершине контакт возможен при $N\ge0$, критическая скорость $v_{\text{кр}}=\sqrt{gR}$. При $v>v_{\text{кр}}$ движение по заданной поверхности в вершине невозможно без дополнительной удерживающей силы. Внизу $N\ge mg$. При $N=0$ вес тела (сила его действия на опору) равен нулю, хотя сила тяжести продолжает действовать.
+\clearpage
+\sect{3. Тело на нити в вертикальной плоскости}
+Нить действует на тело вдоль нити к точке крепления. Обозначим силу натяжения $T$, период обращения $\tau$, длину нити $L=R$.
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}
+\draw[ink,thin] (0,0) circle (1.3);
+\fill (0,0) circle (1.4pt) node[below right]{$O$};\draw[gray] (0,0)--(0,1.3);
+\fill[ink] (0,1.3) circle (3pt);
+\draw[support] (0,1.3)--(0,.35) node[right]{$\vec T$};
+\draw[force] (-.13,1.3)--(-.13,.05) node[midway,left]{$m\vec g$};
+\draw[radial] (.55,1.3)--(.55,.35) node[right]{$\vec a_{\text{ц}}$};
+\node[below] at (0,-1.55){Верхняя точка};
+\end{scope}
+\begin{scope}[shift={(7,0)}]
+\draw[ink,thin] (0,0) circle (1.3);
+\fill (0,0) circle (1.4pt) node[left]{$O$};\draw[gray] (0,0)--(0,-1.3);
+\fill[ink] (0,-1.3) circle (3pt);
+\draw[support] (0,-1.3)--(0,.05) node[right]{$\vec T$};
+\draw[force] (0,-1.3)--(0,-2.15) node[left]{$m\vec g$};
+\draw[radial] (.55,-1.3)--(.55,-.35) node[right]{$\vec a_{\text{ц}}$};
+\node[below] at (0,-2.45){Нижняя точка};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Направим радиальную ось к центру в каждой точке:
+\begin{align*}
+\text{Верх:}\quad T+mg&=m\ac,&T_{\text{в}}&=m\left(\frac{v_{\text{в}}^2}{L}-g\right);\\
+\text{Низ:}\quad T-mg&=m\ac,&T_{\text{н}}&=m\left(g+\frac{v_{\text{н}}^2}{L}\right).
+\end{align*}
+В верхней точке условие натянутости $T_{\text{в}}\ge0$, то есть $v_{\text{в}}\ge\sqrt{gL}$. Если $T=0$, это граница провисания. При равномерном вращении $T_{\text{н}}-T_{\text{в}}=2mg$. Для угла $\theta$, отсчитанного от нижней вертикали, $T=m(v^2/L+g\cos\theta)$; отсюда следуют минимум вверху и максимум внизу. Ограничение прочности $T\le T_{\max}$ нужно проверять в наиболее нагруженной точке; при постоянной скорости и только касательном внешнем приводе это низ окружности.
+\sub{Пример с занятия. Критический период}
+Камень массой 2 кг равномерно вращается на нити длиной $L=2,5$ м. При каком периоде натяжение вверху обращается в нуль? Примем $g=10\unit{м/с$^2$}$.
+\[ T_{\text{в}}=0\ \Rightarrow\ \frac{v^2}{L}=g,\qquad v=\frac{2\pi L}{\tau}=2\pi L\nu.\]
+\[ g=\frac{4\pi^2L}{\tau^2}\quad\Rightarrow\quad \tau=2\pi\sqrt{\frac Lg}=\pi\unit{с}\approx3,14\unit{с}.\]
+Здесь $\nu=1/\tau$ --- частота обращения. Формула получена из динамики кругового движения. Её совпадение с формулой периода малых колебаний математического маятника не означает совпадения физических моделей.
+\clearpage
+\sect{4. Два связанных тела на горизонтальной поверхности}
+Два бруска скользят вправо; тяга $F$ приложена к переднему бруску $m_1$. Нить невесома, нерастяжима и натянута. Трение скольжения направлено против скорости.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thick] (-1.6,0)--(12.1,0);
+\draw[gray,thick] (2,.4)--(7,.4);
+\node[object,minimum width=2cm,minimum height=.8cm] at (1,.4) {$m_2$};
+\node[object,minimum width=2cm,minimum height=.8cm] at (8,.4) {$m_1$};
+\draw[support] (1,.4)--(1,1.85) node[above]{$N_2$};
+\draw[force] (1,.4)--(1,-1.2) node[below]{$m_2g$};
+\draw[support] (8,.4)--(8,1.85) node[above]{$N_1$};
+\draw[force] (8,.4)--(8,-1.2) node[below]{$m_1g$};
+\draw[force] (0,.4)--(-1.5,.4) node[above]{$F_{\text{тр}2}$};
+\draw[support] (2,.4)--(3.65,.4) node[above]{$T_2$};
+\draw[support] (7,.4)--(5.35,.4) node[above]{$T_1$};
+\draw[force] (7,0.1)--(5.5,.1) node[below]{$F_{\text{тр}1}$};
+\draw[force] (9,.4)--(11.3,.4) node[above]{$F$};
+\draw[radial] (2,2.4)--(3.7,2.4) node[right]{$\vec a_2$};
+\draw[radial] (8,2.4)--(9.7,2.4) node[right]{$\vec a_1$};
+\draw[->] (-.9,1.5)--(-.9,2.6) node[above]{$y$};
+\draw[->] (-.9,1.5)--(.1,1.5) node[right]{$x$};
+\end{tikzpicture}
+\end{center}
+\begin{align*}
+\text{Тело 1:}\quad F-F_{\text{тр}1}-T_1&=m_1a_1,& N_1-m_1g&=0;\\
+\text{Тело 2:}\quad T_2-F_{\text{тр}2}&=m_2a_2,& N_2-m_2g&=0.
+\end{align*}
+Невесомость нити (при отсутствии иных сил вдоль неё) даёт $T_1=T_2=T$. Нерастяжимость натянутой прямой нити даёт $a_1=a_2=a$ для этой геометрии. Если этих условий нет, равенства автоматически записывать нельзя.
+\[ F_{\text{тр}i}=\mu_iN_i=\mu_i m_i g.\]
+Сложим горизонтальные уравнения: внутренние силы натяжения сократятся.
+\[ a=\frac{F-\mu_1m_1g-\mu_2m_2g}{m_1+m_2},\qquad T=m_2a+\mu_2m_2g.\]
+\sub{Пример с занятия. Тяга и прочность нити}
+$m_1=3$ кг, $m_2=2$ кг, $\mu_1=0,2$, $\mu_2=0,1$, $F=18$ Н, $g=10\unit{м/с$^2$}$. Тогда $F_{\text{тр}1}=6$ Н, $F_{\text{тр}2}=2$ Н.
+\[ a=\frac{18-6-2}{5}=2\unit{м/с$^2$},\qquad T=2\cdot2+2=6\unit{Н}.\]
+Если нить выдерживает 12 Н, то $2a+2\le12$, откуда $a\le5\unit{м/с$^2$}$. Следовательно, $F_{\max}=5\cdot5+8=33\unit{Н}$.
+\clearpage
+\sect{5. Если тяга приложена под углом}
+Сила $F$ направлена под углом $\alpha$ вверх к горизонту и приложена только к переднему телу. Горизонтальная составляющая разгоняет систему, вертикальная уменьшает реакцию опоры переднего бруска.
+\begin{center}
+\begin{tikzpicture}
+\draw[thick] (-2,0)--(10,0);
+\node[object,minimum width=2cm,minimum height=.8cm] at (0,.4) {$m_2$};
+\node[object,minimum width=2cm,minimum height=.8cm] at (5,.4) {$m_1$};
+\draw[thick,gray] (1,.4)--(4,.4);
+\draw[force] (6,.4)--(9,2.65) node[above]{$\vec F$};
+\draw[->,dashed,accent] (6,.4)--(9,.4) node[below]{$F\cos\alpha$};
+\draw[->,dashed,accent] (9,.4)--(9,2.65) node[midway,right]{$F\sin\alpha$};
+\draw[thin] (7,.4) arc[start angle=0,end angle=36.87,radius=1];\node at (7.4,.85){$\alpha$};
+\draw[support] (5,.4)--(5,1.9) node[above]{$N_1$};\draw[force] (5,.4)--(5,-1) node[below]{$m_1g$};
+\end{tikzpicture}
+\end{center}
+\begin{align*}
+N_1&=m_1g-F\sin\alpha,& N_2&=m_2g,\\
+F_{\text{тр}1}&=\mu_1(m_1g-F\sin\alpha),&F_{\text{тр}2}&=\mu_2m_2g,\\
+F\cos\alpha-F_{\text{тр}1}-T&=m_1a,&T-F_{\text{тр}2}&=m_2a.
+\end{align*}
+Отсюда
+\[ a=\frac{F(\cos\alpha+\mu_1\sin\alpha)-g(\mu_1m_1+\mu_2m_2)}{m_1+m_2}.\]
+Проверяйте $N_1\ge0$ и $T\ge0$. Если сила направлена вниз под углом к горизонту, $N_1=m_1g+F\sin\alpha$; трение увеличивается. Формулы применимы во время скольжения вправо при сохранении контакта.
+\sub{Пример. Сила тяги под углом}
+$m_1=4$ кг, $m_2=2$ кг, $\mu_1=0,25$, $\mu_2=0,2$, $F=40$ Н, $\sin\alpha=0,6$, $\cos\alpha=0,8$, $g=10\unit{м/с$^2$}$.
+\[ N_1=40-24=16\unit{Н},\quad F_{\text{тр}1}=4\unit{Н},\quad F_{\text{тр}2}=4\unit{Н}.\]
+\[ a=\frac{32-4-4}{6}=4\unit{м/с$^2$},\qquad T=2\cdot4+4=12\unit{Н}.\]
+Проверка по переднему телу: $32-4-12=16\unit{Н}=m_1a$. Обе реакции и натяжение положительны.
+\sub{Самопроверка перед ответом}
+\begin{itemize}
+\checkitem{У каждой силы указаны тело, направление и обозначение.}
+\checkitem{Проекция ускорения имеет знак согласно выбранной оси.}
+\checkitem{Натяжение и реакция опоры физически допустимы; предел прочности соблюдён.}
+\checkitem{Ответы содержат единицы СИ; период и натяжение различены.}
+\end{itemize}
+\clearpage
+\sect{Алгоритм: решение задачи по динамике}
+\vfill
+\begin{center}
+\begin{tikzpicture}
+\node[terminal] (start) at (0,0) {Начало};
+\node[actionnode] (model) at (0,-1.7) {Выделите тело или систему тел. Уточните модель: опора, нить, трение.};
+\node[diamond,draw=accent,aspect=3,align=center,inner sep=2pt,font=\small] (choice) at (0,-3.6) {Движение по окружности?};
+\node[actionnode,text width=5.5cm] (circle) at (-3.7,-5.7) {Выберите радиальную ось к центру. $\sum F_{\text{рад}}=mv^2/R$.};
+\node[actionnode,text width=5.5cm] (system) at (3.7,-5.7) {Для связанных тел выберите оси. Запишите уравнения каждого тела.};
+\node[actionnode,text width=5.5cm] (circle2) at (-3.7,-7.7) {Выразите $N$ или $T$. При необходимости свяжите $v$ и период.};
+\node[actionnode,text width=5.5cm] (system2) at (3.7,-7.7) {Учтите свойства нити, проекции тяги и трение. Найдите $a$ и $T$.};
+\node[actionnode] (verify) at (0,-10.0) {Проверьте знаки, единицы, условия $N\ge0$, $T\ge0$ и предел прочности, если он задан.};
+\node[diamond,draw=accent,aspect=3,align=center,font=\small,inner sep=2pt] (valid) at (0,-12.1) {Модель и результат согласованы?};
+\node[terminal] (end) at (0,-14.1) {Запишите ответ};
+\draw[arr] (start)--(model);\draw[arr] (model)--(choice);
+\draw[arr] (choice.west) -| node[pos=.25,above]{\small да} (circle.north);
+\draw[arr] (choice.east) -| node[pos=.25,above]{\small нет} (system.north);
+\draw[arr] (circle)--(circle2);\draw[arr] (system)--(system2);
+\draw[arr] (circle2.south) |- (0,-8.9) -- (verify.north);
+\draw[arr] (system2.south) |- (0,-8.9) -- (verify.north);
+\draw[arr] (verify)--(valid);\draw[arr] (valid)--node[right]{\small да}(end);
+\draw[arr] (valid.west) -- (-7.1,-12.1) node[midway,above]{\small нет} |- (model.west);
+\end{tikzpicture}
+\end{center}
+\vfill
+\clearpage
+\sect{Тренировочный блок}
+\textbf{Высокий уровень · 10 задач}
+
+Во всех задачах примите $g=10\unit{м/с$^2$}$. Сопротивлением воздуха пренебрегайте. В задачах о мостах рассматривайте указанные крайние точки дуг; в задачах о вращении скорость поддерживается постоянной касательным приводом, не влияющим на радиальную проекцию сил. В задачах о брусках нити невесомы, нерастяжимы и натянуты, бруски уже скользят в направлении тяги. Считайте коэффициенты трения коэффициентами трения скольжения. В каждом решении изобразите силы и запишите проекции второго закона Ньютона.
+\begin{enumerate}
+\item \textbf{Восстановление скорости по разности нагрузок.} Автомобиль массой 1200 кг с одинаковой скоростью проходит вершину выпуклого моста радиусом 80 м и нижнюю точку вогнутого участка радиусом 50 м. Во втором случае сила давления на дорогу на 15\,600 Н больше, чем в первом. Найдите скорость автомобиля, силы давления в обеих точках и критическую скорость на выпуклом мосту.
+\item \textbf{Сравнение двух участков.} Автомобиль массой 900 кг проходит вершину выпуклого и низ вогнутого моста, радиусы кривизны обоих равны 60 м. В нижней точке скорость вдвое больше, чем в верхней, а сила давления на мост вдвое больше. Определите обе скорости и обе силы давления. Проверьте сохранение контакта в верхней точке.
+\item \textbf{Два ограничения на скорость.} Испытательный автомобиль массой 1000 кг должен проходить с одинаковой скоростью вершину дуги радиусом 45 м и низ дуги радиусом 20 м. В вершине реакция опоры должна быть не меньше 4000 Н, а внизу нагрузка на дорогу не должна превышать 20\,000 Н. Найдите наибольшую допустимую скорость и реакцию опоры в вершине при этой скорости. Укажите, какое ограничение определяет результат.
+\end{enumerate}
+\clearpage
+\sect{Тренировочный блок · продолжение}
+\begin{enumerate}[start=4]
+\item \textbf{Пара измерений натяжения.} В лабораторной установке груз равномерно вращается в вертикальной плоскости на нити длиной 2,25 м. Датчик показывает 12 Н в верхней точке и 52 Н в нижней. Определите массу груза, скорость, период вращения и предельный период, при котором нить ещё может оставаться натянутой в верхней точке.
+\item \textbf{Допустимый диапазон вращения.} Груз массой 2 кг равномерно вращается на нити длиной 2 м. Для устойчивой работы установки натяжение в верхней точке должно составлять не менее 5 Н, а предельная нагрузка на нить равна 70 Н. Найдите полный диапазон допустимых скоростей и соответствующий диапазон периодов вращения. Объясните, какая точка определяет каждую границу.
+\item \textbf{Синхронное вращение.} Две независимые установки вращают грузы в вертикальных плоскостях с одинаковым постоянным периодом. Масса первого груза 2 кг, длина его нити 1 м; масса второго 3 кг, длина его нити 2 м. В верхней точке первой окружности датчик фиксирует натяжение 10 Н. Найдите частоту вращения установок, скорость второго груза, его натяжение в верхней и нижней точках. Определите минимальную требуемую прочность второй нити.
+\item \textbf{Обратная задача для связанных тел.} Передний брусок массой 4 кг тянет задний брусок массой 6 кг по горизонтальному шероховатому столу. Коэффициенты трения равны 0,25 и 0,1 соответственно. Горизонтальная тяга приложена к переднему бруску, а датчик в нити показывает 24 Н. Определите ускорение системы и силу тяги. Затем найдите наибольшую тягу, если нить выдерживает не более 30 Н.
+\end{enumerate}
+\clearpage
+\sect{Тренировочный блок · продолжение}
+\begin{enumerate}[start=8]
+\item \textbf{Наклонная тяга и прочность.} Передний брусок массой 5 кг соединён с задним бруском массой 3 кг. Коэффициенты трения скольжения равны 0,2 и 0,4 соответственно. К переднему бруску приложена сила 40 Н под углом $\alpha$ вверх к горизонту, причём $\sin\alpha=0,6$, $\cos\alpha=0,8$. Найдите реакции опоры обоих брусков, ускорение и натяжение нити. При неизменном угле определите максимальную тягу, если натяжение не должно превышать 21 Н; проверьте контакт с поверхностью.
+\item \textbf{Выбор ведущего бруска.} Бруски $A$ и $B$ массами 2 и 6 кг имеют коэффициенты трения 0,4 и 0,1. В первом опыте передним является $A$, во втором --- $B$ (порядок брусков меняют). Каждый раз горизонтальная сила 50 Н приложена к переднему бруску. Найдите ускорение и натяжение в обоих опытах. Какой брусок следует поставить впереди, если нить выдерживает только 25 Н? Определите предельную тягу для каждого расположения.
+\item \textbf{Восстановление параметров установки.} Передний брусок массой 4 кг и задний массой 6 кг скользят по столу. Коэффициент трения заднего бруска равен 0,1; коэффициент переднего неизвестен. Сила тяги приложена к переднему бруску под углом $\alpha$ вверх, где $\sin\alpha=0,6$, $\cos\alpha=0,8$. При движении ускорение системы равно $2\unit{м/с$^2$}$, а реакция опоры переднего бруска --- 16 Н. Определите силу тяги, натяжение и неизвестный коэффициент трения. Затем, сохраняя угол, найдите максимальную тягу, при которой натяжение не превышает 24 Н и передний брусок сохраняет контакт с поверхностью.
+\end{enumerate}
+\clearpage
+\sect{Ответы}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\linewidth}{@{}r X@{}}
+\toprule
+\textbf{№}&\textbf{Ответ}\\\midrule
+1 & $v=20\unit{м/с}$; $N_{\text{в}}=6000\unit{Н}$; $N_{\text{н}}=21600\unit{Н}$; $v_{\text{кр}}=20\sqrt2\unit{м/с}$.\\
+2 & $v_{\text{в}}=10\unit{м/с}$; $v_{\text{н}}=20\unit{м/с}$; $N_{\text{в}}=7500\unit{Н}$; $N_{\text{н}}=15000\unit{Н}$; контакт сохраняется.\\
+3 & $v_{\max}=10\sqrt2\unit{м/с}$; $N_{\text{в}}=50000/9\unit{Н}\approx5556\unit{Н}$; определяет нагрузка внизу.\\
+4 & $m=2\unit{кг}$; $v=6\unit{м/с}$; $\tau=3\pi/4\unit{с}$; $\tau_{\max}=3\pi/\sqrt{10}\unit{с}$.\\
+5 & $5\le v\le5\sqrt2$ м/с; $\dfrac{4\pi}{5\sqrt2}\le\tau\le\dfrac{4\pi}{5}$ с; нижняя граница скорости --- верхняя точка, верхняя --- нижняя.\\
+6 & $\nu=\sqrt{15}/(2\pi)\unit{Гц}$; $v_2=2\sqrt{15}\unit{м/с}$; $T_{\text{в}2}=60\unit{Н}$; $T_{\text{н}2}=120\unit{Н}$; прочность не менее 120 Н.\\
+7 & $a=3\unit{м/с$^2$}$; $F=46\unit{Н}$; $F_{\max}=56\unit{Н}$.\\
+8 & $N_1=26\unit{Н}$; $N_2=30\unit{Н}$; $a=1,85\unit{м/с$^2$}$; $T=17,55\unit{Н}$; $F_{\max}=50\unit{Н}$, $N_1=20\unit{Н}$.\\
+9 & $a=4,5\unit{м/с$^2$}$ в обоих опытах; $T_A=33\unit{Н}$, $T_B=17\unit{Н}$ (индекс обозначает ведущий брусок); впереди $B$; $F_{\max,A}=118/3\unit{Н}$, $F_{\max,B}=82\unit{Н}$.\\
+10 & $F=40\unit{Н}$; $T=18\unit{Н}$; $\mu_1=0,375$; $F_{\max}=2040/41\unit{Н}\approx49,76\unit{Н}$; $N_1\approx10,15\unit{Н}$.\\
+\bottomrule
+\end{tabularx}
+\vspace{5mm}
+\textbf{Критерий готовности.} Вы можете восстановить уравнения сил без подсказки, объяснить физический смысл каждого слагаемого и определить допустимый диапазон параметров по ограничениям модели.
+\end{document}

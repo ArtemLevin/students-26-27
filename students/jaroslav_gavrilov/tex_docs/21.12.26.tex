@@ -1,0 +1,260 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,helvet,geometry,microtype,tikz,tkz-euclide,booktabs,tabularx,enumitem,parskip,fancyhdr,setspace,xcolor}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\renewcommand{\familydefault}{\sfdefault}
+\geometry{margin=23mm,headheight=16pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Векторы в планиметрии}\fancyhead[R]{\small Ярослав Гаврилов}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\vct}[1]{\overrightarrow{#1}}
+\newcommand{\heading}[1]{\section*{\color{darkaccent}#1}}
+\onehalfspacing
+\begin{document}
+\begin{titlepage}\centering
+{\large МАТЕМАТИКА\par}\vspace{32mm}
+{\Huge\bfseries Чек-лист\par}\vspace{8mm}
+{\LARGE\color{darkaccent} Векторы в планиметрии:\\ сложение, вычитание, длина\\ и скалярное произведение\par}\vspace{12mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}\vfill
+{\Large Ярослав Гаврилов\par}\vspace{5mm}
+21 декабря 2026 г.\par\vfill
+Лёвин Артём Александрович\\ эксклюзивно для Ярослава Гаврилова\par\vspace{10mm}
+\begin{tikzpicture}\draw[accent!65,line width=.8pt] (0,0) .. controls (4,1.1) and (8,-1) .. (14,0.4);\end{tikzpicture}
+\end{titlepage}
+\heading{1. Сложение и вычитание векторов}
+Ненулевой вектор имеет длину и направление. Нулевой вектор имеет длину 0. При параллельном переносе вектора эти характеристики сохраняются. Противоположный вектор имеет ту же длину, но обратное направление:
+\[ -\vct{AB}=\vct{BA},\qquad |-\vec a|=|\vec a|. \]
+\textbf{Правило треугольника.} К концу первого вектора приложите начало второго. Соедините начало первого с концом второго, сохраняя направление стрелки.
+\[\vct{AB}+\vct{BC}=\vct{AC}.\]
+\begin{center}\begin{tikzpicture}[>=Stealth,scale=.85]
+\tkzDefPoint(0,0){A}\tkzDefPoint(2,2){B}\tkzDefPoint(5,2){C}
+\draw[->,thick] (A)--(B) node[midway,left]{$\vec a$};\draw[->,thick] (B)--(C) node[midway,above]{$\vec b$};\draw[->,very thick,accent] (A)--(C) node[midway,below]{$\vec a+\vec b$};\tkzLabelPoints[below left](A)\tkzLabelPoints[above left](B)\tkzLabelPoints[right](C)
+\end{tikzpicture}\end{center}
+\textbf{Правило параллелограмма.} Если начала двух векторов совмещены, их сумма направлена из общего начала к противоположной вершине построенного параллелограмма. Порядок сложения не влияет на результат: $\vec a+\vec b=\vec b+\vec a$.
+\textbf{Вычитание.} Сначала замените вычитаемый вектор противоположным, затем примените правило треугольника:
+\[\vec a-\vec b=\vec a+(-\vec b).\]
+\begin{center}\begin{tikzpicture}[>=Stealth,scale=.8]
+\tkzDefPoint(0,0){A}\tkzDefPoint(3,0){B}\tkzDefPoint(1,2){C}
+\draw[->,thick] (A)--(B) node[midway,below]{$\vec a$};\draw[->,thick] (A)--(C) node[midway,left]{$\vec b$};\draw[->,very thick,accent] (C)--(B) node[midway,above right]{$\vec a-\vec b$};
+\end{tikzpicture}\end{center}
+При общем начале разность направлена от конца вычитаемого вектора к концу первого. В координатах разность находится покомпонентно: $(x_1-x_2;y_1-y_2)$. В отличие от суммы, $\vec b-\vec a=-(\vec a-\vec b)$.
+\clearpage
+\heading{2. Длина вектора и геометрические теоремы}
+Длина вектора $\vct{AB}$ равна длине отрезка $AB$. После сложения или вычитания часто достаточно найти сторону треугольника.
+\textbf{Теорема Пифагора.} В прямоугольном треугольнике с катетами $a,b$ и гипотенузой $c$ имеем $c^2=a^2+b^2$.
+\textbf{Теорема синусов.} Если $a,b,c$ лежат напротив углов $\alpha,\beta,\gamma$ соответственно, то
+\[\frac a{\sin\alpha}=\frac b{\sin\beta}=\frac c{\sin\gamma}.\]
+\textbf{Теорема косинусов.} Для тех же обозначений
+\[a^2=b^2+c^2-2bc\cos\alpha.\]
+Угол в формуле косинусов лежит между двумя известными сторонами.
+\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{ccccc}\toprule
+Угол&$30^\circ$&$60^\circ$&$90^\circ$&$120^\circ$\\\midrule
+$\sin$&$1/2$&$\sqrt3/2$&$1$&$\sqrt3/2$\\
+$\cos$&$\sqrt3/2$&$1/2$&$0$&$-1/2$\\\bottomrule\end{tabular}\end{center}
+Формулы приведения: $\sin(180^\circ-\alpha)=\sin\alpha$, $\cos(180^\circ-\alpha)=-\cos\alpha$.
+\textbf{Пример.} Стороны прямоугольника $ABCD$ равны 16 и 30. Найдём длину $\vct{AC}$. Диагональ является гипотенузой:
+\[|\vct{AC}|=\sqrt{16^2+30^2}=34.\]
+\begin{center}\begin{tikzpicture}[>=Stealth,scale=.8]
+\tkzDefPoint(0,0){A}\tkzDefPoint(4.5,0){B}\tkzDefPoint(4.5,2.4){C}\tkzDefPoint(0,2.4){D}
+\tkzDrawPolygon(A,B,C,D)\tkzMarkRightAngle[size=.25](A,B,C)\tkzLabelPoints[below left](A)\tkzLabelPoints[below right](B)\tkzLabelPoints[above right](C)\tkzLabelPoints[above left](D)
+\draw[->,accent,very thick] (A)--(C);\node[below] at (2.25,0){30};\node[right] at (4.5,1.2){16};
+\end{tikzpicture}\end{center}
+\clearpage
+\heading{3. Сумма векторов в правильном треугольнике}
+\textbf{Пример.} Сторона правильного треугольника $ABC$ равна $41\sqrt3$. Найдём $|\vct{AB}+\vct{AC}|$.
+Перенесём $\vct{AC}$ к концу $\vct{AB}$ и обозначим конец перенесённого вектора через $F$. Тогда $\vct{BF}=\vct{AC}$, а искомая сумма равна $\vct{AF}$.
+\begin{center}\begin{tikzpicture}[>=Stealth,scale=.95]
+\tkzDefPoint(0,0){A}\tkzDefPoint(4,0){B}\tkzDefPoint(2,3.4641){C}\tkzDefPoint(6,3.4641){F}
+\tkzDrawSegments[dashed,gray](B,C C,F)\draw[->,thick] (A)--(B);\draw[->,thick] (A)--(C);\draw[->,thick] (B)--(F);\draw[->,very thick,accent] (A)--(F);
+\tkzLabelPoints[below left](A)\tkzLabelPoints[below right](B)\tkzLabelPoints[above left](C)\tkzLabelPoints[above right](F)
+\tkzMarkAngle[size=.65](F,B,A)\tkzLabelAngle[pos=1.1](F,B,A){$120^\circ$}
+\end{tikzpicture}\end{center}
+В треугольнике $ABF$ стороны $AB=BF=41\sqrt3$, а угол $ABF$ равен $120^\circ$. Поэтому углы при основании равны $(180^\circ-120^\circ)/2=30^\circ$.
+По теореме синусов:
+\[\frac{AF}{\sin120^\circ}=\frac{41\sqrt3}{\sin30^\circ},\]
+\[AF=41\sqrt3\cdot\frac{\sqrt3/2}{1/2}=123.\]
+\textbf{Ответ:} 123.
+
+Обратите внимание: угол между исходными векторами равен $60^\circ$, а внутренний угол при вершине $B$ построенного треугольника равен $120^\circ$. Не подменяйте один угол другим. При делении дробей сокращайте общие множители до вычислений.
+\clearpage
+\heading{4. Скалярное произведение}
+Для ненулевых векторов с углом $\varphi$ между ними
+\[\vec a\cdot\vec b=|\vec a|\,|\vec b|\cos\varphi.\]
+Если известны координаты $\vec a=(x_1;y_1)$ и $\vec b=(x_2;y_2)$, то
+\[\vec a\cdot\vec b=x_1x_2+y_1y_2.\]
+Если один из векторов нулевой, произведение равно нулю, а угол не определён. Для ненулевых перпендикулярных векторов произведение равно нулю; при тупом угле оно отрицательно.
+\textbf{Квадрат длины суммы и разности:}
+\[|\vec a\pm\vec b|^2=|\vec a|^2\pm2\vec a\cdot\vec b+|\vec b|^2.\]
+Это альтернативный способ решения предыдущей задачи. При $s=41\sqrt3$ и угле $60^\circ$:
+\[|\vct{AB}+\vct{AC}|^2=s^2+2s^2\cdot\tfrac12+s^2=3s^2.\]
+Следовательно, длина равна $s\sqrt3=123$. Не забывайте коэффициент 2 и извлечение корня в конце.
+\heading{5. Векторы в ромбе}
+Диагонали ромба перпендикулярны и точкой пересечения делятся пополам.
+\begin{center}\begin{tikzpicture}[>=Stealth,scale=.75]
+\tkzDefPoint(-3,0){A}\tkzDefPoint(0,1.6){B}\tkzDefPoint(3,0){C}\tkzDefPoint(0,-1.6){D}\tkzDefPoint(0,0){O}
+\tkzDrawPolygon(A,B,C,D)\tkzDrawSegments[gray](A,C B,D)\tkzMarkRightAngle[size=.25](B,O,C)
+\draw[->,thick] (A)--(O);\draw[->,thick] (O)--(B);\draw[->,very thick,accent] (A)--(B);
+\tkzLabelPoints[left](A)\tkzLabelPoints[above](B)\tkzLabelPoints[right](C)\tkzLabelPoints[below](D)\tkzLabelPoints[below right](O)
+\end{tikzpicture}\end{center}
+Если $AC=60$, $BD=32$, то $AO=30$, $BO=16$.
+\[\vct{AO}-\vct{BO}=\vct{AO}+\vct{OB}=\vct{AB},\]
+\[|\vct{AB}|=\sqrt{30^2+16^2}=34.\]
+При этом $\vct{AO}\cdot\vct{BO}=30\cdot16\cdot\cos90^\circ=0$.
+\clearpage
+\heading{Алгоритм: найти длину суммы или разности}
+\begin{center}\begin{tikzpicture}[node distance=10mm, every node/.style={align=center}, act/.style={draw=accent,rounded corners=3pt,text width=10cm,minimum height=12mm}, term/.style={ellipse,draw=accent,minimum height=10mm}, arr/.style={-{Stealth},thick}]
+\node[term](start){Начало};
+\node[act,below=of start](a){Изобразите исходные векторы};
+\node[diamond,draw=accent,aspect=3,below=of a](b){Нужно вычесть?};
+\node[act,below=of b](c){Замените вычитаемый вектор\\ противоположным};
+\node[act,below=of c](d){Приложите начало второго вектора\\ к концу первого};
+\node[act,below=of d](e){Соедините начало первого\\ с концом второго};
+\node[act,below=of e](f){Найдите длину полученного отрезка:\\ теорема Пифагора, синусов или косинусов};
+\node[term,below=of f](g){Запишите ответ};
+\draw[arr](start)--(a);\draw[arr](a)--(b);\draw[arr](b)--node[right]{да}(c);\draw[arr](c)--(d);\draw[arr](b.east)--++(1.7,0) node[above]{нет}|-(d.east);\draw[arr](d)--(e);\draw[arr](e)--(f);\draw[arr](f)--(g);
+\end{tikzpicture}\end{center}
+\clearpage
+\heading{Тренировочный блок}
+Выполняйте построения со стрелками. В вычислительных задачах записывайте формулу, подстановку и ответ.
+\begin{enumerate}[label=\arabic*.,itemsep=8pt]
+\item Упростите векторное выражение $\vct{AB}+\vct{BC}$, где $A,B,C$ — вершины треугольника.
+\item Упростите выражение $\vct{AO}-\vct{BO}$, где $A,B,O$ — различные точки.
+\item На координатной плоскости даны векторы $\vec a=(3;2)$ и $\vec b=(1;4)$. Постройте вектор $\vec a-\vec b$ по правилу треугольника и запишите его координаты.
+\item Стороны прямоугольника $ABCD$ равны 9 и 12. Найдите длину вектора $\vct{AC}$.
+\item Найдите скалярное произведение векторов $\vec a=(4;-3)$ и $\vec b=(2;5)$.
+\item Диагонали ромба $ABCD$ пересекаются в точке $O$. Найдите $\vct{AO}\cdot\vct{BO}$, если $AC=24$, $BD=10$.
+\item Диагонали ромба $ABCD$ пересекаются в точке $O$. Известно, что $AC=48$, $BD=14$. Найдите $|\vct{AO}-\vct{BO}|$.
+\item Сторона правильного треугольника $ABC$ равна $17\sqrt3$. Найдите длину вектора $\vct{AB}+\vct{AC}$.
+\item Длины векторов $\vec a$ и $\vec b$ равны 6 и 8, а угол между ними равен $120^\circ$. Найдите $|\vec a-\vec b|$.
+\item Сторона правильного треугольника $ABC$ равна $19\sqrt3$. Найдите длину вектора $\vct{AB}+\vct{AC}$ двумя способами: геометрическим и через скалярное произведение.
+\end{enumerate}
+\clearpage
+\heading{Ответы}
+\begin{center}\renewcommand{\arraystretch}{1.4}\begin{tabularx}{.9\linewidth}{lX}\toprule №&Ответ\\\midrule
+1&$\vct{AC}$\\2&$\vct{AB}$\\3&$(2;-2)$\\4&15\\5&$-7$\\6&0\\7&25\\8&51\\9&$2\sqrt{37}$\\10&57 (оба способа)\\\bottomrule\end{tabularx}\end{center}
+\heading{Итоговая самопроверка}
+\begin{itemize}[label=$\square$]
+\item Я сохраняю длину и направление при переносе вектора.
+\item При вычитании разворачиваю именно вычитаемый вектор.
+\item Я различаю угол между векторами и внутренний угол построенного треугольника.
+\item Я выбираю формулу скалярного произведения по известным данным.
+\item В ромбе использую половины диагоналей и их перпендикулярность.
+\item При вычислении длины из её квадрата извлекаю неотрицательный корень.
+\end{itemize}
+\end{document}
+
+% HAOS-BEGIN
+% {
+%   "format": "haos-material-1",
+%   "type": "checklist",
+%   "assignmentId": "jaroslav_gavrilov/2026-12-21",
+%   "input": {
+%     "teacherKey": null,
+%     "timezone": null,
+%     "hasFigures": false,
+%     "plan": {
+%       "version": 1,
+%       "studentKey": null,
+%       "checklistId": null,
+%       "subject": "math",
+%       "mode": "A",
+%       "days": [
+%         {
+%           "exercises": 10,
+%           "formulas": 0,
+%           "parts": []
+%         }
+%       ]
+%     },
+%     "blocks": [
+%       {
+%         "tasks": [
+%           {
+%             "stream": "exercise",
+%             "number": 1,
+%             "part": 0,
+%             "statement": "Упростите векторное выражение $\\vct{AB}+\\vct{BC}$, где $A,B,C$ — вершины треугольника.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 2,
+%             "part": 0,
+%             "statement": "Упростите выражение $\\vct{AO}-\\vct{BO}$, где $A,B,O$ — различные точки.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 3,
+%             "part": 0,
+%             "statement": "На координатной плоскости даны векторы $\\vec a=(3;2)$ и $\\vec b=(1;4)$. Постройте вектор $\\vec a-\\vec b$ по правилу треугольника и запишите его координаты.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 4,
+%             "part": 0,
+%             "statement": "Стороны прямоугольника $ABCD$ равны 9 и 12. Найдите длину вектора $\\vct{AC}$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 5,
+%             "part": 0,
+%             "statement": "Найдите скалярное произведение векторов $\\vec a=(4;-3)$ и $\\vec b=(2;5)$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 6,
+%             "part": 0,
+%             "statement": "Диагонали ромба $ABCD$ пересекаются в точке $O$. Найдите $\\vct{AO}\\cdot\\vct{BO}$, если $AC=24$, $BD=10$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 7,
+%             "part": 0,
+%             "statement": "Диагонали ромба $ABCD$ пересекаются в точке $O$. Известно, что $AC=48$, $BD=14$. Найдите $|\\vct{AO}-\\vct{BO}|$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 8,
+%             "part": 0,
+%             "statement": "Сторона правильного треугольника $ABC$ равна $17\\sqrt3$. Найдите длину вектора $\\vct{AB}+\\vct{AC}$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 9,
+%             "part": 0,
+%             "statement": "Длины векторов $\\vec a$ и $\\vec b$ равны 6 и 8, а угол между ними равен $120^\\circ$. Найдите $|\\vec a-\\vec b|$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 10,
+%             "part": 0,
+%             "statement": "Сторона правильного треугольника $ABC$ равна $19\\sqrt3$. Найдите длину вектора $\\vct{AB}+\\vct{AC}$ двумя способами: геометрическим и через скалярное произведение.",
+%             "obligation": null
+%           }
+%         ]
+%       }
+%     ]
+%   }
+% }
+% HAOS-END
+
+% LESSON_METADATA_BEGIN
+% {
+%   "version": 1,
+%   "studentId": "jaroslav_gavrilov",
+%   "lessonDate": "2026-12-21",
+%   "title": "Векторы в планиметрии: сложение, вычитание, длина и скалярное произведение",
+%   "skills": []
+% }
+% LESSON_METADATA_END

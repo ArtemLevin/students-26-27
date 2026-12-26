@@ -110,7 +110,7 @@ test('09.10.26 lesson and laboratory retain exact source exercise coverage and l
   const dates=[...registry.matchAll(/"date": "(\d{4}-\d{2}-\d{2})"/g)].map(x=>x[1]);
   const canonicalDates=fs.readdirSync(path.join(site,'data','lessons')).filter(name=>name.endsWith('.lesson.json')).map(name=>name.slice(0,10)).sort().reverse();
   assert.deepEqual(dates,canonicalDates);
-  assert.equal(dates[0],'2026-10-23');
+  assert.ok(dates[0]>='2026-10-25','new lessons must not roll back the latest date');
   assert.match(lesson,/aria-controls="training"/);
   assert.match(lesson,/<mroot>/,'indexed radicals use mroot');
   assert.match(lesson,/<msqrt>/,'square roots use msqrt');
@@ -218,7 +218,8 @@ test('11.10.26 lesson and laboratory integrate with canonical publication and or
   assert.equal(metadata.date,'2026-10-11');
   assert.equal(intent.lessonDate,metadata.date);
   assert.equal(intent.ktpMatches.filter(x=>x.decision==='apply').length,3);
-  assert.equal(metadata.outcomes.length,5);
+  assert.deepEqual(metadata.outcomes.map(x=>[x.competencyId,x.evidenceAnchor,x.relation,x.masteryClaim]),intent.outcomes.filter(x=>x.decision==='apply').map(x=>[x.competencyId,x.evidenceAnchor,x.relation,x.masteryClaim]));
+  assert.deepEqual(metadata.outcomes.slice(0,5).map(x=>x.competencyId),["func_13","func_17","eq_09","calc_09","expr_15"],'original published evidence is preserved');
   for(const outcome of metadata.outcomes){
     assert.match(lesson,new RegExp('\\bid="'+outcome.evidenceAnchor+'"'),'evidence anchor');
     assert.equal(outcome.masteryClaim,null,'no ungrounded mastery promotion');
@@ -299,7 +300,8 @@ test('16.10.26 lesson has the reviewed source exercises and publication anchors'
   const intent=readJson('data/lessons/2026-10-16.intent.json');
   assert.equal([...html.matchAll(/class="task"/g)].length,10);
   assert.equal([...html.matchAll(/class="answer"/g)].length,10);
-  assert.deepEqual(metadata.outcomes.map(x=>x.competencyId),intent.outcomes.filter(x=>x.decision==='apply').map(x=>x.competencyId));
+  assert.deepEqual(metadata.outcomes.map(x=>[x.competencyId,x.evidenceAnchor,x.relation,x.masteryClaim]),intent.outcomes.filter(x=>x.decision==='apply').map(x=>[x.competencyId,x.evidenceAnchor,x.relation,x.masteryClaim]));
+  assert.deepEqual(metadata.outcomes.slice(0,6).map(x=>x.competencyId),["calc_09","calc_10","expr_12","expr_13","eq_09","ineq_11"],'original published evidence is preserved');
   for(const outcome of metadata.outcomes){
     assert.ok(html.includes('id="'+outcome.evidenceAnchor+'"'),outcome.evidenceAnchor);
     assert.equal(outcome.masteryClaim,null);
@@ -420,3 +422,87 @@ test('23.10.26 method of anchor points: two tasks, materials and evidence anchor
   assert.match(script,/r\.hidden=i>current/,'Stepper reveals only completed steps');
   assert.match(script,/aria-current/,'Stepper declares the current step to assistive technology');
 });
+
+
+test('25.10.26 reviewed graph models and accessible readouts preserve canonical evidence',()=>{
+  const lesson=read('25.10.26.html');
+  const metadata=readJson('data/lessons/2026-10-25.lesson.json');
+  const intent=readJson('data/lessons/2026-10-25.publication-intent.json');
+  assert.equal(metadata.date,'2026-10-25');
+  assert.equal(intent.lessonDate,metadata.date);
+  assert.deepEqual(metadata.ktpRefs,['ktp-004','ktp-005']);
+  assert.deepEqual(metadata.outcomes.map(x=>[x.competencyId,x.evidenceAnchor,x.relation,x.masteryClaim]),intent.outcomes.filter(x=>x.decision==='apply').map(x=>[x.competencyId,x.evidenceAnchor,x.relation,x.masteryClaim]));
+  assert.deepEqual(metadata.outcomes.slice(0,5).map(x=>x.competencyId),["func_08","func_09","func_10","func_01","expr_02"],'original published evidence is preserved');
+  assert.ok(metadata.outcomes.every(x=>x.masteryClaim===null),'no mastery inferred from guided exercises');
+  for(const o of metadata.outcomes)assert.ok(lesson.includes('id="'+o.evidenceAnchor+'"'),'missing anchor '+o.evidenceAnchor);
+  for(const model of ['line','parabola','hyperbola']){
+    assert.match(lesson,new RegExp('button data-model="'+model+'"'),'model selector '+model);
+  }
+  assert.match(lesson,/const mathViews=/,'trusted pre-defined MathML for model readouts');
+  assert.match(lesson,/xmlns=\\"http:\/\/www\.w3\.org\/1998\/Math\/MathML\\"/,'MathML is namespaced');
+  assert.match(lesson,/model-system'\)\.innerHTML=mathViews\[key\]\.system/);
+  assert.match(lesson,/model-result'\)\.innerHTML=mathViews\[key\]\.result/);
+  assert.match(lesson,/html\[data-theme\],:root\{--paper:#fff/,'print theme is light even when dark mode is active');
+  assert.doesNotMatch(lesson,/id="theme" aria-label="Переключить тему"/,'theme button uses its visible action name');
+  for(const href of ['../pdf_docs/25.10.26.pdf','../tex_docs/25.10.26.tex','../images/25.10.26.png']){
+    assert.ok(lesson.includes('href="'+href+'"'),'missing resource '+href);
+    assert.ok(fs.existsSync(path.resolve(site,href)),'broken resource '+href);
+  }
+  const script=lesson.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(script);
+  assert.doesNotThrow(()=>new vm.Script(script,{filename:'25.10.26.html'}));
+});
+
+
+test('Anna monthly lesson archive links, groups, search and theme use the live registry',async()=>{
+  const html=read('lessons.html'),dashboard=read('index.html');
+  assert.equal([...dashboard.matchAll(/href="lessons\.html"/g)].length,2);
+  assert.match(html,/href="index\.html#map"/);
+  assert.match(html,/grid-template-columns:repeat\(auto-fit/);
+  const registry=read('lesson-registry.js');
+  const lessons=JSON.parse(registry.slice(registry.indexOf('['),registry.indexOf('];')+1));
+  assert.ok(lessons.length>0);
+  for(const l of lessons){
+    assert.ok(fs.existsSync(path.resolve(site,l.href)),l.href);
+    for(const href of Object.values(l.materials||{}))assert.ok(fs.existsSync(path.resolve(site,href)),href);
+  }
+  function node(tag='div'){
+    return {tag,children:[],dataset:{},attrs:{},events:{},value:'',textContent:'',hidden:false,
+      append(...children){this.children.push(...children)},
+      replaceChildren(...children){this.children=children},
+      setAttribute(k,v){this.attrs[k]=v},
+      addEventListener(k,v){this.events[k]=v},
+      get childElementCount(){return this.children.length}
+    };
+  }
+  const ids=new Map(['theme','query','months','archive','count','notice'].map(id=>[id,node()]));
+  const document={documentElement:{dataset:{theme:'light'}},getElementById:id=>ids.get(id),createElement:tag=>node(tag)};
+  const storage=new Map();
+  const localStorage={getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)};
+  const script=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1].replace("const {LESSONS}=await import('./lesson-registry.js');","const LESSONS=fixture;");
+  await new vm.Script('(async()=>{'+script+'})()').runInNewContext({document,localStorage,fixture:lessons,Intl,Date,Map},{timeout:2000});
+  const archive=ids.get('archive'),query=ids.get('query');
+  const monthKeys=[...new Set(lessons.map(l=>l.date.slice(0,7)))].sort().reverse();
+  assert.deepEqual(archive.children.map(s=>s.id),monthKeys.map(m=>'month-'+m));
+  assert.equal(archive.children.flatMap(s=>s.children[1].children).length,lessons.length);
+  for(const section of archive.children){
+    const dates=section.children[1].children.map(tile=>tile.children[0].children[0].dateTime);
+    assert.deepEqual(dates,[...dates].sort().reverse());
+  }
+  query.value=lessons[0].date.split('-').reverse().join('.').replace(/\.\d{2}(\d{2})$/,'.$1');
+  query.events.input();
+  assert.equal(archive.children.flatMap(s=>s.children[1].children).length,1);
+  query.value='__no_matching_lesson__';query.events.input();
+  assert.equal(archive.children.length,0);
+  assert.equal(ids.get('notice').hidden,false);
+  query.value='';query.events.input();
+  assert.equal(archive.children.flatMap(s=>s.children[1].children).length,lessons.length);
+  ids.get('theme').events.click();
+  assert.equal(document.documentElement.dataset.theme,'dark');
+  assert.equal(storage.get('anna_bannova-atlas-theme'),'dark');
+});
+
+// Cabinet-wide mathematical notation regression is part of the existing CI entrypoint.
+import './math-notation.test.mjs';
+
+import './heatmap-coverage.test.mjs';
