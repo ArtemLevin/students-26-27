@@ -437,9 +437,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /pipeline/
+            /shared/
+            /students/*/student-contract.json
+            /students/*/site/
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify the complete tracked student inventory
+        run: node shared/practice/verify-checkout.mjs
       - name: Validate structural practice contracts
         run: node shared/practice/validate-configs.mjs
       - name: Run lesson coverage ratchet
