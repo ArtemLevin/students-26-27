@@ -3,6 +3,39 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-26",
+  "ktpRefs": [],
+  "href": "26.12.26.html",
+  "title": "Квадрат суммы и квадрат разности. Углубление",
+  "navTitle": "Квадрат суммы и квадрат разности. Углубление",
+  "navSubtitle": "Квадрат суммы и квадрат разности. Углубление",
+  "summary": "Квадрат суммы и квадрат разности. Углубление",
+  "topics": [
+    "Квадрат суммы и квадрат разности. Углубление"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "polynomials_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Применять квадрат суммы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_12",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Применять квадрат разности",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "26.12.26.html",
+    "pdf": "../pdf_docs/26.12.26.pdf",
+    "tex": "../tex_docs/26.12.26.tex"
+  }
+},
+{
   "date": "2026-12-23",
   "ktpRefs": [],
   "href": "23.12.26.html",
