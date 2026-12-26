@@ -190,24 +190,48 @@ async function checkScenarios(page, url, cases = []) {
   }
 }
 
-async function checkCabinetLink(page, lessonUrl) {
+export async function checkCabinetLink(page, lessonUrl) {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(new URL('index.html', lessonUrl).href, { waitUntil: 'load' });
+  const cabinetUrl = new URL('index.html', lessonUrl);
   const expected = new URL(lessonUrl).pathname;
   const hasLessonLink = () => page.locator('a[href]').evaluateAll(
-    (links, pathname) => links.some(link => new URL(link.href).pathname === pathname), expected
+    (links, pathname) => links.some(link => new URL(link.href).pathname === pathname &&
+      new URL(link.href).origin === location.origin), expected
   );
-  if (await hasLessonLink()) return;
-  const archive = page.locator('#archiveToggle');
-  if (await archive.isVisible() && await archive.getAttribute('aria-expanded') === 'false') await archive.click();
-  const next = page.locator('#archiveNext');
-  while (await next.isVisible() && await next.isEnabled()) {
-    if (await hasLessonLink()) return;
-    const before = await page.locator('#archivePageInfo').textContent();
-    await next.click();
-    assert.notEqual(await page.locator('#archivePageInfo').textContent(), before, 'Archive pagination did not advance');
+  async function checkCurrentPage() {
+    if (await hasLessonLink()) return true;
+    const archive = page.locator('#archiveToggle');
+    if (await archive.isVisible() && await archive.getAttribute('aria-expanded') === 'false') await archive.click();
+    const next = page.locator('#archiveNext');
+    while (await next.isVisible() && await next.isEnabled()) {
+      if (await hasLessonLink()) return true;
+      const before = await page.locator('#archivePageInfo').textContent();
+      await next.click();
+      assert.notEqual(await page.locator('#archivePageInfo').textContent(), before, 'Archive pagination did not advance');
+    }
+    return hasLessonLink();
   }
-  assert.ok(await hasLessonLink(), 'Cabinet does not link to the published lesson');
+  await page.goto(cabinetUrl.href, { waitUntil: 'load' });
+  if (await checkCurrentPage()) return;
+  // Editorial cabinets expose the actual archive as a separate page.
+  // Follow only links present in this cabinet, on its own origin and directory.
+  const allowed = ['archive.html', 'lessons.html'].map(name => new URL(name, cabinetUrl).pathname);
+  const links = await page.locator('a[href]').evaluateAll((anchors, paths) =>
+    [...new Set(anchors.map(a => new URL(a.href)).filter(url =>
+      url.origin === location.origin && paths.includes(url.pathname)).map(url => url.href))], allowed);
+  for (const href of links) {
+    await page.goto(href, { waitUntil: 'load' });
+    if (await checkCurrentPage()) return;
+    try {
+      await page.waitForFunction(pathname => [...document.querySelectorAll('a[href]')].some(a =>
+        new URL(a.href).origin === location.origin && new URL(a.href).pathname === pathname), expected,
+        { timeout: 2500 });
+      return;
+    } catch (error) {
+      if (error.name !== 'TimeoutError') throw error;
+    }
+  }
+  assert.fail('Cabinet does not link to the published lesson');
 }
 
 export async function runLessonBrowserQa({ root = process.cwd(), chromium, executablePath, checkCabinet = false, ...options }) {

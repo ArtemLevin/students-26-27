@@ -3,6 +3,405 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-19",
+  "ktpRefs": [],
+  "href": "19.12.26.html",
+  "title": "Механическая энергия",
+  "navTitle": "Механическая энергия",
+  "navSubtitle": "Кинетическая и потенциальная энергия, энергия упругой деформации, сравнение состояний, связь энергии с импульсом и превращения энергии. 13 разобранных примеров и 10 тренировочных задач.",
+  "summary": "Кинетическая и потенциальная энергия, энергия упругой деформации, сравнение состояний, связь энергии с импульсом и превращения энергии. 13 разобранных примеров и 10 тренировочных задач.",
+  "topics": [
+    "механическая энергия",
+    "кинетическая энергия",
+    "потенциальная энергия в поле тяжести",
+    "потенциальная энергия упругой деформации",
+    "связь энергии и импульса",
+    "превращения и сохранение механической энергии"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "measure_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Физические величины и единицы СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Перевод единиц в СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_19",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Механическая энергия",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_20",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Кинетическая энергия E_k = mv²/2",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_21",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Потенциальная энергия тела в поле тяжести E_p = mgh",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_22",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Потенциальная энергия упругой деформации",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_23",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Закон сохранения механической энергии",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_24",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Превращения механической энергии",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_29",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Импульс тела p = mv",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_18",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Закон Гука F = kΔl",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_28",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Ускорение свободного падения и выбор знаков",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_26",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Свободное падение тела",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "19.12.26.html",
+    "pdf": "../pdf_docs/19.12.26.pdf",
+    "tex": "../tex_docs/19.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-16",
+  "ktpRefs": [],
+  "href": "16.12.26.html",
+  "title": "Механическая работа. Работа силы под углом",
+  "navTitle": "Механическая работа. Работа силы под углом",
+  "navSubtitle": "Работа силы, знак работы, сила тяжести и натяжение, равномерное движение по прямой и по дуге. Пять примеров, лаборатория и 10 задач.",
+  "summary": "Работа силы, знак работы, сила тяжести и натяжение, равномерное движение по прямой и по дуге. Пять примеров, лаборатория и 10 задач.",
+  "topics": [
+    "механическая работа",
+    "работа силы под углом",
+    "знак работы",
+    "работа силы тяжести и натяжения",
+    "равномерное прямолинейное движение",
+    "работа тяги и трения на дуге окружности"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "mech_16",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Работа постоянной силы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_17",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Знак работы и угол",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_12",
+      "evidenceAnchor": "gravity",
+      "relation": "touched",
+      "label": "Работа силы тяжести",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_08",
+      "evidenceAnchor": "gravity",
+      "relation": "touched",
+      "label": "Условие равномерного прямолинейного движения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_04",
+      "evidenceAnchor": "arc",
+      "relation": "touched",
+      "label": "Длина дуги и путь",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_29",
+      "evidenceAnchor": "arc",
+      "relation": "touched",
+      "label": "Равномерное движение по окружности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_05",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Скалярный характер работы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_02",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Единицы работы и силы",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "16.12.26.html",
+    "pdf": "../pdf_docs/16.12.26.pdf",
+    "tex": "../tex_docs/16.12.26.tex",
+    "lab": "16.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-12",
+  "ktpRefs": [],
+  "href": "12.12.26.html",
+  "title": "Закон сохранения импульса. Соударения и разлёт тел",
+  "navTitle": "Закон сохранения импульса. Соударения и разлёт тел",
+  "navSubtitle": "Проекции импульса, разлёт тележек, сцепление, раздельное движение, вертикальное падение груза и прыжок на сани. Семь примеров, лаборатория и 10 задач.",
+  "summary": "Проекции импульса, разлёт тележек, сцепление, раздельное движение, вертикальное падение груза и прыжок на сани. Семь примеров, лаборатория и 10 задач.",
+  "topics": [
+    "импульс тела",
+    "закон сохранения импульса",
+    "проекции скоростей",
+    "разлёт тел",
+    "абсолютно неупругое соударение",
+    "раздельное движение",
+    "падение груза и прыжок на сани"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "dyn_29",
+      "evidenceAnchor": "momentum",
+      "relation": "practiced",
+      "label": "Импульс тела",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_05",
+      "evidenceAnchor": "momentum",
+      "relation": "practiced",
+      "label": "Знаки проекций",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_31",
+      "evidenceAnchor": "conservation",
+      "relation": "practiced",
+      "label": "Закон сохранения импульса",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_33",
+      "evidenceAnchor": "collision",
+      "relation": "practiced",
+      "label": "Соударения тел",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "12.12.26.html",
+    "pdf": "../pdf_docs/12.12.26.pdf",
+    "tex": "../tex_docs/12.12.26.tex",
+    "lab": "12.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-05",
+  "ktpRefs": [],
+  "href": "05.12.26.html",
+  "title": "Импульс тела и силы. Упругий удар. Реактивное движение",
+  "navTitle": "Импульс тела и силы. Упругий удар. Реактивное движение",
+  "navSubtitle": "Векторы импульса, отражение от гладкой поверхности, импульсный вид второго закона Ньютона, реактивная тяга и кинематика аппарата. Семь примеров, лаборатория и 10 задач.",
+  "summary": "Векторы импульса, отражение от гладкой поверхности, импульсный вид второго закона Ньютона, реактивная тяга и кинематика аппарата. Семь примеров, лаборатория и 10 задач.",
+  "topics": [
+    "импульс тела",
+    "изменение вектора импульса",
+    "абсолютно упругий удар",
+    "теоремы синусов и косинусов",
+    "импульс силы",
+    "реактивная тяга",
+    "равноускоренный разгон"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "dyn_29",
+      "evidenceAnchor": "momentum",
+      "relation": "practiced",
+      "label": "Импульс тела",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_05",
+      "evidenceAnchor": "momentum",
+      "relation": "practiced",
+      "label": "Векторное изменение импульса",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_33",
+      "evidenceAnchor": "collision",
+      "relation": "touched",
+      "label": "Упругое отражение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_30",
+      "evidenceAnchor": "force",
+      "relation": "practiced",
+      "label": "Импульс силы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_08",
+      "evidenceAnchor": "force",
+      "relation": "touched",
+      "label": "Второй закон Ньютона",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_32",
+      "evidenceAnchor": "rocket",
+      "relation": "practiced",
+      "label": "Реактивное движение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_19",
+      "evidenceAnchor": "rocket",
+      "relation": "touched",
+      "label": "Закон скорости",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_20",
+      "evidenceAnchor": "rocket",
+      "relation": "practiced",
+      "label": "Перемещение при разгоне",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_03",
+      "evidenceAnchor": "collision",
+      "relation": "touched",
+      "label": "Перевод единиц в СИ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_13",
+      "evidenceAnchor": "rocket",
+      "relation": "practiced",
+      "label": "Многоэтапная расчётная задача",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "05.12.26.html",
+    "pdf": "../pdf_docs/05.12.26.pdf",
+    "tex": "../tex_docs/05.12.26.tex",
+    "lab": "05.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-11-28",
+  "ktpRefs": [],
+  "href": "28.11.26.html",
+  "title": "Момент силы и равновесие",
+  "navTitle": "Момент силы и равновесие",
+  "navSubtitle": "Плечо силы, момент, равновесие рычага и балки: теория, разобранные примеры, лаборатория и 10 задач. Володя Хачатурян, 28 ноября 2026 года.",
+  "summary": "Плечо силы, момент, равновесие рычага и балки: теория, разобранные примеры, лаборатория и 10 задач. Володя Хачатурян, 28 ноября 2026 года.",
+  "topics": [
+    "плечо силы",
+    "момент силы и его знак",
+    "равновесие рычага",
+    "центр тяжести",
+    "балка на двух тросах",
+    "условия равновесия твёрдого тела"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "mech_27",
+      "evidenceAnchor": "torque",
+      "relation": "touched",
+      "label": "Момент силы и плечо",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_26",
+      "evidenceAnchor": "lever",
+      "relation": "touched",
+      "label": "Равновесие рычага",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_33",
+      "evidenceAnchor": "beam",
+      "relation": "touched",
+      "label": "Центр тяжести балки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_34",
+      "evidenceAnchor": "beam",
+      "relation": "touched",
+      "label": "Равновесие твёрдого тела",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "measure_03",
+      "evidenceAnchor": "torque",
+      "relation": "touched",
+      "label": "Перевод единиц в СИ",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "28.11.26.html",
+    "pdf": "../pdf_docs/28.11.26.pdf",
+    "tex": "../tex_docs/28.11.26.tex",
+    "lab": "28.11.26-lab.html"
+  }
+},
+{
   "date": "2026-11-25",
   "ktpRefs": [],
   "href": "25.11.26.html",
