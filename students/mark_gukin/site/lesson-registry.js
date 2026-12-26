@@ -5,6 +5,45 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-26",
+  "ktpRefs": [],
+  "href": "26.12.26.html",
+  "title": "Исследование функций (экспонента и тригонометрия)",
+  "navTitle": "Исследование функций (экспонента и тригонометрия)",
+  "navSubtitle": "Исследование функций (экспонента и тригонометрия)",
+  "summary": "Исследование функций (экспонента и тригонометрия)",
+  "topics": [
+    "Исследование функций (экспонента и тригонометрия)"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege09_10",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege09_14",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "26.12.26.html",
+    "pdf": "../pdf_docs/26.12.26.pdf",
+    "tex": "../tex_docs/26.12.26.tex"
+  }
+},
+{
   "date": "2026-12-14",
   "ktpRefs": [],
   "href": "14.12.26.html",

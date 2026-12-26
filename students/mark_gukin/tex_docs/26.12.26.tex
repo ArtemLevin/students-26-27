@@ -1,0 +1,793 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\DeclareFontFamily{T2A}{phv}{}
+\DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+\DeclareFontShape{T2A}{phv}{m}{sl}{<->ssub*cmss/m/sl}{}
+\DeclareFontShape{T2A}{phv}{bx}{n}{<->ssub*cmss/bx/n}{}
+\DeclareFontShape{T2A}{phv}{bx}{sl}{<->ssub*cmss/bx/sl}{}
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tkz-euclide}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{softgray}{HTML}{F1F4F4}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkaccent,
+    urlcolor=darkaccent
+}
+
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=5pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.35}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Производная: тригонометрия и экспонента}
+\fancyhead[R]{\small Марк Гукин}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+    \par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+
+\newcommand{\important}[1]{%
+    \par\smallskip
+    {\color{darkaccent}\bfseries #1}
+    \par\smallskip
+}
+
+\tikzset{
+    flowstart/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=40mm,
+        minimum height=10mm,
+        align=center,
+        inner sep=4pt
+    },
+    flowproc/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=88mm,
+        minimum height=12mm,
+        align=center,
+        inner sep=5pt
+    },
+    flowcond/.style={
+        diamond,
+        aspect=2.7,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=48mm,
+        minimum height=15mm,
+        align=center,
+        inner sep=2pt
+    },
+    flowarrow/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    flowlabel/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small,
+        text=darkaccent
+    }
+}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульный лист
+%-----------------------------------------------------------------------
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+\vspace*{22mm}
+
+{\color{darkaccent}\Large\bfseries МАТЕМАТИКА}
+
+\vspace{17mm}
+
+{\Huge\bfseries Чек-лист}
+
+\vspace{7mm}
+
+{\LARGE\color{accent}
+Исследование функций с помощью производной:\\[2mm]
+тригонометрия и экспонента}
+
+\vspace{16mm}
+
+{\large Подготовка к ЕГЭ по профильной математике}
+
+\vfill
+
+{\large Марк Гукин}
+
+\vspace{9mm}
+
+{\large 26.12.2026}
+
+\vspace{16mm}
+
+{\small
+Лёвин Артём Александрович\\
+эксклюзивно для Марка Гукина}
+
+\vspace{16mm}
+
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt]
+    (-6,0)
+    .. controls (-3.8,0.8) and (-2.1,-0.7) .. (0,0)
+    .. controls (2.2,0.7) and (4.0,-0.8) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.6pt);
+\end{tikzpicture}
+
+\end{center}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% Основной чек-лист
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}1. Общий маршрут исследования}
+\sectionline
+
+На занятии мы довели исследование функций до завершённого вида и разобрали
+задачи двух оставшихся больших групп: с тригонометрическими функциями и
+с экспонентой. Обе решаются одним и тем же маршрутом.
+
+\important{Базовый маршрут}
+
+\[
+\boxed{\text{производная}}
+\quad\longrightarrow\quad
+\boxed{y'=0}
+\quad\longrightarrow\quad
+\boxed{\text{корни и знаки}}
+\quad\longrightarrow\quad
+\boxed{\text{ответ на вопрос задачи}}.
+\]
+
+В задании ЕГЭ встречаются три формулировки, и от них зависит, что записывать
+в ответ:
+
+\begin{itemize}
+    \item \textbf{точка минимума / точка максимума} --- ответом является само
+    значение \(x\), подставлять его в функцию не нужно;
+    \item \textbf{наименьшее / наибольшее значение функции} --- найденную
+    точку обязательно подставляем в исходную функцию и вычисляем \(y\).
+\end{itemize}
+
+\important{Проверка правильности}
+
+Если просят \emph{значение} функции, то все «странные» числа — \(\sqrt3\,\pi\),
+\(\dfrac{36}{\pi}\), экспоненты — должны к моменту ответа исчезнуть. Осталось
+целое число — вы на верном пути. Если просят \emph{точку}, экспонента может
+остаться в производной: это не мешает, ведь её знак и так всегда положителен
+(см. раздел 7).
+
+\section*{\color{darkaccent}2. Производные и константы}
+\sectionline
+
+Базовый набор производных:
+
+\[
+(\sin x)'=\cos x,
+\qquad
+(\cos x)'=-\sin x,
+\qquad
+(\operatorname{tg}x)'=\frac{1}{\cos^2 x},
+\]
+\[
+\left(e^{u}\right)'=u'\cdot e^{u},
+\qquad
+\left(x^{n}\right)'=n\,x^{n-1}.
+\]
+
+\important{Главное правило про числа}
+
+Любое число, как бы странно оно ни выглядело, — константа, и её производная
+равна нулю:
+\[
+\left(\sqrt3\,\pi\right)'=0,
+\qquad
+\left(\frac{36}{\pi}\right)'=0,
+\qquad
+\left(\sqrt3\right)'=0.
+\]
+Число \(\pi\) — это \(\pi\approx 3{,}14\), а не переменная. Если бы в выражении
+стояло \(\sqrt3\,x\), производная была бы \(\sqrt3\); но если стоит
+\(\sqrt3\,\pi\), то производная равна нулю.
+
+В производной произведения \((x^2-5x+5)e^{x-5}\) экспонента выступает общим
+множителем — её выгодно вынести за скобку как можно раньше (раздел 7).
+
+\section*{\color{darkaccent}3. Отбор корней на отрезке}
+\sectionline
+
+Уравнение \(\sin x=a\) при \(-1\le a\le 1\) имеет на окружности две серии
+решений. Например:
+\[
+\sin x=\frac{\sqrt3}{2}
+\quad\Longrightarrow\quad
+x=\frac{\pi}{3}
+\ \ \text{или}\ \
+x=\pi-\frac{\pi}{3}=\frac{2\pi}{3}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=2.6]
+\draw[gray!60,dashed] (-1.05,0.866) -- (1.05,0.866);
+\draw[darkaccent,-{Stealth[length=2.5mm]}] (-1.35,0) -- (1.45,0) node[right] {\small $x$};
+\draw[darkaccent,-{Stealth[length=2.5mm]}] (0,-1.35) -- (0,1.35) node[above] {\small $y$};
+\draw[accent,line width=1pt] (0,0) circle (1);
+\fill[accent] (1,0) circle (1.4pt);
+\fill[accent] (0.5,0.866) circle (1.4pt);
+\fill[accent] (-0.5,0.866) circle (1.4pt);
+\draw[accent] (0,0) -- (0.5,0.866);
+\draw[accent] (0,0) -- (-0.5,0.866);
+\node[right] at (1.02,-0.06) {\small $0$};
+\node[above right] at (0.5,0.866) {\small $\dfrac{\pi}{3}$};
+\node[above left] at (-0.5,0.866) {\small $\dfrac{2\pi}{3}$};
+\node[right] at (1.05,0.866) {\small $\sin x=\dfrac{\sqrt3}{2}$};
+\end{tikzpicture}
+\end{center}
+
+Из двух точек на отрезке может остаться только одна: например, на
+\(\left[0;\dfrac{\pi}{2}\right]\) подходит только \(\dfrac{\pi}{3}\),
+а на \(\left[\dfrac{\pi}{2};\pi\right]\) — только \(\dfrac{2\pi}{3}\).
+Корни, попавшие вне отрезка, отбрасываем.
+
+\important{Пример 1. Тригонометрия с отбором корней}
+
+Найдите наименьшее значение функции
+\(y=9+\sqrt3\,\pi-3\sqrt3\,x-6\cos x\) на отрезке \(\left[0;\dfrac{\pi}{2}\right]\).
+
+Производная: слагаемые \(9\) и \(\sqrt3\,\pi\) — константы, поэтому
+\[
+y'=-3\sqrt3+6\sin x.
+\]
+Приравниваем к нулю и выражаем синус:
+\[
+6\sin x=3\sqrt3
+\quad\Longrightarrow\quad
+\sin x=\frac{\sqrt3}{2}
+\quad\Longrightarrow\quad
+x=\frac{\pi}{3}\ \ \text{или}\ \ x=\frac{2\pi}{3}.
+\]
+Работаем только на отрезке \(\left[0;\dfrac{\pi}{2}\right]\), поэтому остаётся
+единственный корень \(x=\dfrac{\pi}{3}\). Знаки производной: при \(x=0\)
+\(y'=-3\sqrt3<0\), при \(x=\dfrac{\pi}{2}\) \(y'=6-3\sqrt3>0\), то есть функция
+убывает до \(\dfrac{\pi}{3}\) и растёт после — это точка минимума.
+
+Подставляем корень в исходную функцию:
+\[
+y=9+\underbrace{\sqrt3\,\pi}_{\text{константа}}-\underbrace{3\sqrt3\cdot\frac{\pi}{3}}_{=\sqrt3\,\pi}
+-6\cdot\underbrace{\cos\frac{\pi}{3}}_{=1/2}
+=9+\sqrt3\,\pi-\sqrt3\,\pi-3=6.
+\]
+Пи-слагаемые сократились — задача решена верно. \(\textbf{Ответ: }6\).
+
+\section*{\color{darkaccent}4. Если уравнение \(y'=0\) не имеет корней}
+\sectionline
+
+\important{Ключевая мысль}
+
+Отсутствие корней у производной — это не приговор. Задачу решить можно и нужно.
+Если корней нет, то знак производной никогда не меняется (знак меняется только
+при переходе через корень), значит, функция монотонна на всём отрезке, а
+наибольшее и наименьшее значения достигаются на его концах.
+
+\important{Пример 2. Корней нет}
+
+Найдите наибольшее значение функции
+\(y=6\sin x-\dfrac{36}{\pi}x+7\) на отрезке
+\(\left[-\dfrac{5\pi}{6};0\right]\).
+
+Производная. Важно учесть, что \(\dfrac{36}{\pi}\) — просто число:
+\[
+y'=6\cos x-\frac{36}{\pi}.
+\]
+Приравниваем к нулю:
+\[
+\cos x=\frac{36}{6\pi}=\frac{6}{\pi}\approx 1{,}9.
+\]
+Но косинус по модулю не превосходит единицы: он зажат в интервале от \(-1\) до
+\(1\). Уравнение корней не имеет, значит, производная нигде не обнуляется.
+Проверяем знак — подставляем любое удобное \(x\), например \(\dfrac{\pi}{2}\):
+\[
+y'=6\cdot\cos\frac{\pi}{2}-\frac{36}{\pi}=0-\frac{36}{\pi}<0.
+\]
+Минус ставим над всей осью: он останется навсегда. Функция убывает, поэтому
+наибольшее значение достигается в левом конце отрезка, при \(x=-\dfrac{5\pi}{6}\).
+
+Подставляем. Минус перед синусом выносим в начало (синус — нечётная функция,
+\(\sin(-t)=-\sin t\)), пи-слагаемые сокращаются:
+\[
+y\left(-\frac{5\pi}{6}\right)
+=
+-6\sin\frac{5\pi}{6}
+-\frac{36}{\pi}\cdot\left(-\frac{5\pi}{6}\right)
++7
+=
+-6\cdot\frac{1}{2}+30+7=34.
+\]
+Здесь использовано
+\(\sin\dfrac{5\pi}{6}=\sin\left(\pi-\dfrac{\pi}{6}\right)
+=\sin\pi\cos\dfrac{\pi}{6}-\cos\pi\sin\dfrac{\pi}{6}
+=0\cdot\dfrac{\sqrt3}{2}-(-1)\cdot\dfrac12=\dfrac12\).
+Формула синуса разности — надёжный способ, и её полезно держать в памяти.
+\(\textbf{Ответ: }34\).
+
+\important{Полезное напоминание}
+
+Косинус — чётная функция: \(\cos(-t)=\cos t\). Поэтому
+\(\cos\left(-\dfrac{2\pi}{3}\right)=\cos\dfrac{2\pi}{3}
+=\cos\left(\pi-\dfrac{\pi}{3}\right)
+=-\cos\dfrac{\pi}{3}=-\dfrac12\).
+
+\section*{\color{darkaccent}5. Оценка области значений}
+\sectionline
+
+В задачах повышенной сложности полезен другой путь: оценить знак числителя,
+не решая уравнение. Метод стоит освоить — он будет встречаться и в более
+сложных задачах, в том числе с параметрами.
+
+\important{Пример 3. Тангенс}
+
+Найдите наибольшее значение функции
+\(y=9\operatorname{tg}x-8x+7\) на отрезке \(\left[-\dfrac{\pi}{4};0\right]\).
+
+Производная:
+\[
+y'=\frac{9}{\cos^2 x}-8.
+\]
+Дроби удобнее собрать в одну:
+\[
+y'=\frac{9-8\cos^2 x}{\cos^2 x}.
+\]
+Знаменатель \(\cos^2x\) — число положительное. Оценим числитель. Так как
+\(0\le\cos^2x\le 1\), умножаем все части на \(-8\) (при умножении на
+отрицательное число границы меняются местами):
+\[
+-8\le -8\cos^2 x\le 0.
+\]
+Прибавляем \(9\) к левой, средней и правой части:
+\[
+1\le 9-8\cos^2 x\le 9.
+\]
+Числитель всегда положителен, знаменатель всегда положителен, значит,
+\[
+y'=\frac{+}{+}>0
+\]
+вне зависимости от \(x\). Корни искать не нужно. Функция монотонно растёт,
+и на отрезке \(\left[-\dfrac{\pi}{4};0\right]\) наибольшее значение
+достигается в точке \(x=0\):
+\[
+y(0)=9\operatorname{tg}0-8\cdot 0+7=7.
+\]
+\(\textbf{Ответ: }7\).
+
+\important{Альтернативный путь}
+
+Можно пойти через уравнение: дробь равна нулю, когда числитель равен нулю:
+\(9-8\cos^2x=0\), то есть \(\cos^2x=\dfrac98=1{,}125>1\) — невозможная
+ситуация, корней нет, и снова получаем монотонность. Этот путь проще, но
+умение вовремя оценить область значений — важный навык, используйте тот
+способ, который у вас лучше получается.
+
+\section*{\color{darkaccent}6. Оценка \(a\cos x+b\sin x\)}
+\sectionline
+
+Если в производной стоит комбинация синуса и косинуса с числовыми
+коэффициентами, а приравнивать её к нулю долго, поможет оценка из теории:
+\[
+\boxed{\ -\sqrt{a^2+b^2}\ \le\ \pm a\cos x\pm b\sin x\ \le\ \sqrt{a^2+b^2}\ }
+\]
+при любых коэффициентах \(a\) и \(b\).
+
+\important{Пример 4. Скрытая монотонность}
+
+Найдите наименьшее значение функции
+\(y=7\sin x+8\cos x-17x-18\) на отрезке \(\left[-\dfrac{\pi}{2};0\right]\).
+
+Производная:
+\[
+y'=7\cos x-8\sin x-17.
+\]
+Решать уравнение \(7\cos x-8\sin x=17\) долго — ищем альтернативу. Роль
+\(a\) играет \(7\), роль \(b\) играет \(8\), поэтому
+\[
+-\sqrt{49+64}\le 7\cos x-8\sin x\le\sqrt{49+64},
+\qquad
+-\sqrt{113}\le 7\cos x-8\sin x\le\sqrt{113}.
+\]
+Нас интересует вся производная, поэтому вычитаем \(17\) из всех трёх частей:
+\[
+-\sqrt{113}-17\le y'\le\sqrt{113}-17.
+\]
+Так как \(\sqrt{113}\approx 10{,}6\), получаем
+\(-27{,}6\lesssim y'\lesssim -6{,}4\): производная всегда отрицательна.
+Функция монотонно убывает, и на отрезке
+\(\left[-\dfrac{\pi}{2};0\right]\) наименьшее значение достигается в точке
+\(x=0\):
+\[
+y(0)=7\cdot 0+8\cdot 1-17\cdot 0-18=-10.
+\]
+\(\textbf{Ответ: }-10\).
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема: общий алгоритм
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Схема 1. Общий алгоритм исследования}
+\sectionline
+
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 12mm]
+\node[flowstart] (start) {Задача: точка\\ или значение};
+\node[flowproc, below=of start] (der) {Найти производную:\\ константы дают нуль,\\ \(e^{u}\), \(\sin\), \(\cos\), \(\operatorname{tg}\) — по правилам};
+\node[flowproc, below=of der] (eq) {Решить уравнение \(y'=0\)};
+\node[flowcond, below=of eq] (roots) {Корни\\ есть?};
+\node[flowproc, below left=14mm and 38mm of roots] (noroot) {Подставить удобное \(x\) (например, \(0\))\\ в \(y'\) и определить знак};
+\node[flowproc, below=of noroot] (mono) {Знак постоянный — функция\\ монотонна на всём отрезке};
+\node[flowproc, below=of mono] (edge) {Экстремум — на границе отрезка};
+\node[flowproc, below=of roots] (axis) {Отметить корни на оси;\\ корни вне отрезка — отбросить};
+\node[flowproc, below=of axis] (sign) {Определить знаки на интервалах\\ подстановкой калибровочного числа};
+\node[flowcond, below=of sign] (what) {Просят\\ точку?};
+\node[flowproc, below left=12mm and 30mm of what] (point) {Записать \(x\) экстремума:\\ смена \(+\!\to\!-\) — максимум,\\ \(-\!\to\!+\) — минимум};
+\node[flowproc, below right=12mm and 30mm of what] (value) {Подставить найденный \(x\)\\ в исходную функцию};
+\node[flowproc, below=24mm of value] (check) {Проверить: \(\pi\), \(e\), \(\ln\) исчезли?};
+\node[flowstart, below=of check] (end) {Записать ответ};
+
+\draw[flowarrow] (start) -- (der);
+\draw[flowarrow] (der) -- (eq);
+\draw[flowarrow] (eq) -- (roots);
+\draw[flowarrow] (roots) -| node[flowlabel, above, pos=0.25] {нет} (noroot);
+\draw[flowarrow] (roots) -- node[flowlabel, right] {да} (axis);
+\draw[flowarrow] (noroot) -- (mono);
+\draw[flowarrow] (mono) -- (edge);
+\draw[flowarrow] (edge) |- (check);
+\draw[flowarrow] (axis) -- (sign);
+\draw[flowarrow] (sign) -- (what);
+\draw[flowarrow] (what) -| node[flowlabel, above, pos=0.25] {да} (point);
+\draw[flowarrow] (what) -| node[flowlabel, above, pos=0.25] {нет} (value);
+\draw[flowarrow] (point) |- (check);
+\draw[flowarrow] (value) -- (check);
+\draw[flowarrow] (check) -- (end);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема: корней нет
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Схема 2. Если производная не обнуляется}
+\sectionline
+
+\begin{center}
+\begin{tikzpicture}[node distance=9mm]
+\node[flowstart] (start) {Уравнение \(y'=0\)\\ не имеет корней};
+\node[flowproc, below=of start] (check) {Убедиться, что корни не потеряны:\\ оцените область значений\\ (например, \(|\cos x|\le 1\))};
+\node[flowproc, below=of check] (probe) {Подставить любое удобное \(x\)\\ в \(y'\) и записать знак};
+\node[flowproc, below=of probe] (const) {Знак один и тот же на всей оси:\\ смены знака не будет};
+\node[flowproc, below=of const] (mono) {Функция монотонна:\\ \(y'>0\) — растёт, \(y'<0\) — убывает};
+\node[flowcond, below=of mono] (grow) {Функция\\ растёт?};
+\node[flowproc, below left=12mm and 34mm of grow] (yes) {Наибольшее — правый конец,\\ наименьшее — левый конец};
+\node[flowproc, below right=12mm and 34mm of grow] (no) {Наибольшее — левый конец,\\ наименьшее — правый конец};
+\node[flowproc, below=20mm of no] (sub) {Подставить выбранный конец\\ в исходную функцию};
+\node[flowproc, below=of sub] (vanish) {Проверить: \(\pi\) и \(e\) исчезли?};
+\node[flowstart, below=of vanish] (end) {Записать ответ};
+
+\draw[flowarrow] (start) -- (check);
+\draw[flowarrow] (check) -- (probe);
+\draw[flowarrow] (probe) -- (const);
+\draw[flowarrow] (const) -- (mono);
+\draw[flowarrow] (mono) -- (grow);
+\draw[flowarrow] (grow) -| node[flowlabel, above, pos=0.25] {да} (yes);
+\draw[flowarrow] (grow) -| node[flowlabel, above, pos=0.25] {нет} (no);
+\draw[flowarrow] (yes) |- (sub);
+\draw[flowarrow] (no) -- (sub);
+\draw[flowarrow] (sub) -- (vanish);
+\draw[flowarrow] (vanish) -- (end);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Экспонента
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}7. Экспонента: \(e^{u}\) всегда положительна}
+\sectionline
+
+\important{Пример 5. Точка минимума}
+
+Найдите точку минимума функции \(y=(x^2-5x+5)e^{x-5}\).
+
+Производную считаем по правилу произведения \(u\cdot v\): роль \(u\) играет
+\(x^2-5x+5\), роль \(v\) играет \(e^{x-5}\):
+\[
+y'=(2x-5)e^{x-5}+(x^2-5x+5)e^{x-5}.
+\]
+Экспонента — общий множитель, выносим её за скобку сразу:
+\[
+y'=e^{x-5}\left(2x-5+x^2-5x+5\right)=e^{x-5}\left(x^2-3x\right).
+\]
+Приравниваем к нулю. Важный нюанс: экспонента, как любая показательная
+функция, всегда положительна — она не обращается в ноль ни при каком \(x\)
+и вообще не влияет на знак производной. Интересуется только скобкой:
+\[
+x^2-3x=0
+\quad\Longrightarrow\quad
+x(x-3)=0
+\quad\Longrightarrow\quad
+x=0\ \ \text{или}\ \ x=3.
+\]
+Отмечаем корни на оси и определяем знак подстановкой калибровочного числа,
+например \(x=1\): в скобку подставляем \(1\cdot(1-3)=-2<0\). Получаем
+\(+,-,+\): функция растёт до \(0\), убывает от \(0\) до \(3\), растёт после.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.8\linewidth,
+    height=6.2cm,
+    axis lines=middle,
+    xlabel={$x$},
+    ylabel={$y$},
+    xmin=-1.2,
+    xmax=5.3,
+    ymin=-0.45,
+    ymax=0.65,
+    unit vector ratio=1 1,
+    samples=300,
+    clip=false,
+    tick label style={font=\small},
+    label style={font=\small}
+]
+\addplot[accent, very thick, domain=-1.2:5.05] {(x^2-5*x+5)*exp(x-5)};
+\addplot[only marks, mark=*, darkaccent] coordinates {(0, 0.0337) (3, -0.1353)};
+\node[above, font=\small, text=darkaccent] at (axis cs:0, 0.06) {$(0;\,5e^{-5})$ — максимум};
+\node[below right, font=\small, text=darkaccent] at (axis cs:3, -0.135) {$(3;\,-e^{-2})$ — минимум};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Точка \(x=3\), где производная меняет знак с минуса на плюс, — точка
+минимума. В чём подвох задачи? Экспонента сама по себе всегда положительна
+и на дальнейший расчёт не влияет — знак зависит только от скобки.
+\(\textbf{Ответ: }3\).
+
+\important{Пример 6. Наименьшее значение и лайфхак}
+
+Найдите наименьшее значение функции \(y=8+(x-7)e^{x-6}\) на отрезке
+\([3;9]\).
+
+Производную считаем по тому же правилу \(u\cdot v\):
+\[
+y'=e^{x-6}+(x-7)e^{x-6}=e^{x-6}(1+x-7)=e^{x-6}(x-6).
+\]
+Экспоненту снова не трогаем. Скобка обнуляется при \(x=6\); знаки: минус до
+\(6\), плюс после — функция убывает, затем растёт, то есть \(x=6\) — точка
+минимума, она лежит внутри отрезка \([3;9]\).
+
+Подставляем в самое начало:
+\[
+y(6)=8+(6-7)e^{6-6}=8+(-1)\cdot e^{0}=8-1=7.
+\]
+\(\textbf{Ответ: }7\).
+
+\important{Лайфхак «исчезающая экспонента»}
+
+Если просят \emph{значение} функции, то подходит не любой \(x\), а только
+тот, который обнуляет степень экспоненты: тогда \(e^{0}=1\) и вся экспонента
+исчезает. Это же работает как проверка: ответ обязан получиться без \(e\).
+В Примере~6 такой \(x\) — шестёрка.
+
+Но хак \emph{не работает}, когда просят найти \emph{точку} экстремума:
+там нужен сам \(x\), а осталась ли экспонента — неважно (Пример~5).
+
+\important{Вперёдсмотрящая заметка}
+
+Тот же приём скоро встретится с логарифмами: там «исчезает» логарифм, когда
+его аргумент становится равен единице.
+
+\section*{\color{darkaccent}8. Типичные ошибки}
+\sectionline
+
+\begin{itemize}
+    \item Считать \(\sqrt3\,\pi\) переменной и писать производную \(\sqrt3\).
+    Если стоит \(\pi\) — это число, производная равна нулю.
+    \item Останавливаться, когда уравнение \(y'=0\) не имеет корней.
+    Корней нет — знак производной постоянен, функция монотонна, экстремум
+    на границе отрезка.
+    \item При умножении неравенства на \(-8\) забыть поменять границы местами:
+    \(-8\le -8\cos^2x\le 0\), а не \(0\le\ldots\le 8\).
+    \item Искать корни там, где их быть не может: \(\cos x=\dfrac{6}{\pi}\)
+    при \(\dfrac{6}{\pi}\approx 1{,}9>1\) — решений нет.
+    \item Забыть подставить найденную точку в исходную функцию, когда просят
+    значение.
+    \item Подставлять число в экспоненту при определении знака: в \(e\)
+    подставлять ничего не нужно, знак производной зависит только от скобки.
+    \item Применять лайфхак «исчезающая экспонента», когда просят точку
+    экстремума: там ответ — сам \(x\).
+    \item Потерять минус при дифференцировании косинуса: \((\cos x)'=-\sin x\).
+\end{itemize}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Тренировочный блок}
+\sectionline
+
+Во всех заданиях работайте по маршруту из раздела 1: производная, уравнение
+\(y'=0\) (или обоснование его неразрешимости), знаки на отрезке, ответ
+на вопрос задачи. Если просят значение функции — не забудьте подстановку
+и проверку, что \(\pi\) и \(e\) исчезли.
+
+\subsection*{\color{darkaccent}Базовый уровень}
+
+\begin{enumerate}
+    \item Найдите наименьшее значение функции
+    \(y=10+2\sqrt3\,\pi-6\sqrt3\,x-12\cos x\)
+    на отрезке \(\left[0;\dfrac{\pi}{2}\right]\).
+
+    \item Найдите наименьшее значение функции
+    \(y=9+(x-8)e^{x-7}\) на отрезке \([6;8]\).
+
+    \item Найдите наибольшее значение функции
+    \(y=6\operatorname{tg}x-5x+4\) на отрезке \(\left[-\dfrac{\pi}{4};0\right]\).
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Средний уровень}
+
+\begin{enumerate}[resume]
+    \item Найдите наибольшее значение функции
+    \(y=6\sin x-\dfrac{30}{\pi}x+5\) на отрезке \(\left[-\dfrac{\pi}{6};0\right]\).
+
+    \item Найдите точку минимума функции \(y=(x^2-7x+7)e^{x-4}\).
+
+    \item Найдите наибольшее значение функции
+    \(y=4\cos x+3\sin x+6x+5\) на отрезке \(\left[-\dfrac{\pi}{2};0\right]\).
+
+    \item Найдите наименьшее значение функции
+    \(y=7\cos x-\dfrac{42}{\pi}x+3\) на отрезке \(\left[0;\dfrac{\pi}{2}\right]\).
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Повышенный уровень}
+
+\begin{enumerate}[resume]
+    \item Найдите наименьшее значение функции
+    \(y=6\sin x-\dfrac{24}{\pi}x+3\) на отрезке
+    \(\left[-\dfrac{\pi}{6};\dfrac{\pi}{6}\right]\).
+
+    \item Найдите точку максимума функции \(y=(x^2-10x+22)e^{x-4}\).
+
+    \item Найдите наименьшее значение функции
+    \(y=13-2\sqrt3\,\pi+3\sqrt3\,x+6\cos x\)
+    на отрезке \(\left[\dfrac{\pi}{2};\pi\right]\).
+\end{enumerate}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Ответы}
+\sectionline
+
+\begin{table}[ht]
+\centering
+\caption{Ответы к тренировочному блоку}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+1 & \(4\) \\
+
+2 & \(8\) \\
+
+3 & \(4\) \\
+
+4 & \(7\) \\
+
+5 & \(5\) \\
+
+6 & \(9\) \\
+
+7 & \(-18\) \\
+
+8 & \(2\) \\
+
+9 & \(2\) \\
+
+10 & \(10\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vfill
+
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+
+\vspace{3mm}
+
+\begin{tabularx}{0.94\linewidth}{@{}>{\bfseries}p{52mm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+\(\sqrt3\,\pi\), \(\dfrac{36}{\pi}\), \(9\) слагаемым &
+Это константы: их производные равны нулю. \\
+
+\(\sin x=a\) или \(\cos x=a\) &
+Табличный угол плюс вторая точка по окружности; лишние корни отбросить по отрезку. \\
+
+\(y'=0\) не имеет корней &
+Знак производной постоянен, функция монотонна, экстремум на конце отрезка. \\
+
+Дробь с \(\cos^2x\) в знаменателе &
+Оцените числитель через \(0\le\cos^2x\le 1\); помните про смену границ при умножении на минус. \\
+
+\(a\cos x+b\sin x\) &
+Оценка через \(\pm\sqrt{a^2+b^2}\); знак производной выясняется без решения уравнения. \\
+
+Экспонента \(e^{u}\) &
+Она всегда положительна: выносите за скобку и не учитывайте в знаках. \\
+
+Просят значение функции &
+Подставьте найденный \(x\) в исходную функцию; \(\pi\) и \(e\) должны исчезнуть. \\
+
+Просят точку экстремума &
+Ответ — само \(x\); подстановка не нужна, лайфхак не работает. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}
