@@ -1,3 +1,4 @@
+import {isPdfViewer,checkPdfLesson} from './ci/pdf-lesson.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -78,11 +79,25 @@ async function verify(root,student,{registry=null,dashboard=null}={}){
 function verifyV2Production(root,student,plan){
   const packageVerification=verifyPublishedPlan({root,plan});
   const checks=[
-    runNode(root,['design-system/test-contract.mjs']),
-    runNode(root,['shared/student-dashboard/test-index-inventory.mjs'])
+    runNode(root,['design-system/test-contract.mjs',student]),
+    runNode(root,['shared/student-dashboard/test-index-inventory.mjs',student])
   ];
   const testDir=path.join(root,'students',student,'site','tests');
+  // Some legacy regression runners launch Chrome for unrelated historical lessons.
+  const page=path.join(testDir,'..',normalizeLessonDate(plan.lessonDate).base+'.html');
+  const pdf=fs.existsSync(page)&&isPdfViewer(fs.readFileSync(page,'utf8'));
+  if(pdf){
+    checkPdfLesson({student,date:plan.lessonDate,read:file=>fs.readFileSync(path.join(root,file))});
+    checks.push('Static PDF and archive verification');
+    if(plan.generatedPdf){
+      const index=fs.readFileSync(path.join(testDir,'..','index.html'),'utf8');
+      if(/data-heatmap-version=["']2["']/.test(index)){
+        checks.push(runNode(root,['scripts/ci/pdf-map-check.mjs',student]));
+      }else checks.push('Map checks require separate verification for this layout');
+    }
+  }
   for(const name of ['student-platform-v2.test.mjs','dashboard-regression.mjs']){
+    if(pdf&&name==='dashboard-regression.mjs')continue;
     const file=path.join(testDir,name);
     if(fs.existsSync(file))checks.push(runNode(root,[path.relative(root,file)]));
   }
@@ -133,6 +148,7 @@ export async function publishV2Lesson({
   intent=null,
   dryRun=false,
   verifyChanges=true,
+  pdfTitle=null,
   postflight=null
 }={}){
   if(verifyChanges===false)throw new Error('Student Platform v2 publication verification cannot be disabled.');
@@ -147,6 +163,7 @@ export async function publishV2Lesson({
   const plan=buildV2PublicationPlan({
     root,
     studentId:student,
+    pdfTitle,
     intent:loaded.value
   });
   const summary={
@@ -188,14 +205,16 @@ export async function publishLesson({
   intent=null,
   dryRun=false,
   verifyChanges=true,
+  pdfTitle=null,
   v2Postflight=null,
   legacyRecovery=false
 }={}){
   if(!student||!date)throw new Error('Student and lesson date are required.');
+  if(pdfTitle!==null&&legacyRecovery)throw Error("PDF generation requires v2");
   requireScaffold(root,student);
   const contractPath=path.join(root,'students',student,'student-contract.json');
   if(fs.existsSync(contractPath)){
-    return publishV2Lesson({root,student,date,intentPath,intent,dryRun,verifyChanges,postflight:v2Postflight});
+    return publishV2Lesson({root,student,date,intentPath,intent,dryRun,verifyChanges,pdfTitle,postflight:v2Postflight});
   }
   if(!legacyRecovery){
     throw new Error(
@@ -212,7 +231,11 @@ export function parseArgs(argv){
     if(token==='--dry-run')out.dryRun=true;
     else if(token==='--legacy-recovery')out.legacyRecovery=true;
     else if(token==='--help'||token==='-h')out.help=true;
-    else if(token==='--intent'){
+    else if(token==='--pdf-title'){
+      const value=argv[++index];
+      if(!value?.trim()||value.startsWith('--')||out.pdfTitle!==undefined)throw Error('Expected one PDF title');
+      out.pdfTitle=value;
+    }else if(token==='--intent'){
       const value=argv[index+1];
       if(!value||value.startsWith('--'))throw new Error('--intent requires a file path');
       out.intentPath=value;index+=1;
@@ -227,6 +250,6 @@ export function parseArgs(argv){
   }
   return out;
 }
-export function helpText(){return 'Usage: node scripts/publish-lesson.mjs <student> <DD.MM.YY|YYYY-MM-DD> [--intent <file>] [--dry-run] [--legacy-recovery]\nSteady-state publication requires Student Platform v2 and --intent <file>. --legacy-recovery is reserved for explicitly reviewed historical recovery. Production verification cannot be disabled from the CLI.\n';}
+export function helpText(){return 'Usage: node scripts/publish-lesson.mjs <student> <DD.MM.YY|YYYY-MM-DD> [--pdf-title "Topic"] [--intent <file>] [--dry-run] [--legacy-recovery]\nSteady-state publication requires Student Platform v2 and --intent <file>. --legacy-recovery is reserved for explicitly reviewed historical recovery. Production verification cannot be disabled from the CLI.\n';}
 const main=process.argv[1]&&path.resolve(process.argv[1])===path.resolve(fileURLToPath(import.meta.url));
 if(main){try{const options=parseArgs(process.argv.slice(2));if(options.help)process.stdout.write(helpText());else process.stdout.write(`${JSON.stringify(await publishLesson(options),null,2)}\n`);}catch(error){process.stderr.write(`publish-lesson: ${error.message}\n`);process.exitCode=1;}}

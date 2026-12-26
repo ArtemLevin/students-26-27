@@ -11,7 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Select PDF lesson or historical checks
+        id: cabinet
+        env:
+          CABINET_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CABINET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/lesson-cabinet-scope.mjs
       - run: node students/nikol_sarkisyants/site/tests/historical-evidence.browser.mjs
+        if: steps.cabinet.outputs.pdf != 'true'

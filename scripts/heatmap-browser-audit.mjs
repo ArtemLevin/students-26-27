@@ -2,13 +2,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
-import {chromium} from 'playwright';
 import {pathToFileURL} from 'node:url';
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const ids=['anna_bannova','anna_trapeznikova','daniil_khriastov','denis_ermolaev','ekaterina','ekaterina_gnedkova','filipp_luzianin','jaroslav_gavrilov','jaroslav_vereschagin','kirill_zinoviev','mark_gukin','matvey_gorbachev','nadya_klimenko','nastya_pavlova','nikol_sarkisyants','sofya_kalney','sofya_khomenko','sofya_luzianina','timofey','volodia_khachaturian','volodia_khachaturian_math','xenia_klykova','xenia_vasilchenko'];
 const rank={historical:1,touched:2,practiced:3,assessed:4};
 const valid=o=>o&&typeof o.competencyId==='string'&&['touched','practiced','assessed'].includes(o.relation)&&typeof o.evidenceAnchor==='string'&&/^[A-Za-z][A-Za-z0-9_-]*$/.test(o.evidenceAnchor);
 const canonical=lessons=>[...new Set(lessons.flatMap(l=>(l.outcomes||[]).filter(valid).map(o=>JSON.stringify([l.date,o.competencyId,o.relation,o.evidenceAnchor]))))].sort();
 const root=process.cwd();
+const studentFilter=process.env.HEATMAP_STUDENT||'';
+if(studentFilter)assert.match(studentFilter,/^[a-z0-9]+(?:_[a-z0-9]+)*$/,'Expected a cabinet ID');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{try{
  const file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
@@ -21,7 +23,9 @@ const shard=Number(process.env.HEATMAP_SHARD||0),shards=Number(process.env.HEATM
 const reports=[];const out='heatmap-browser-report';await fs.mkdir(out,{recursive:true});
 const browser=await chromium.launch({headless:true});
 try{
- for(const student of ids.filter((_,i)=>i%shards===shard)){
+ const selected=studentFilter?[studentFilter]:ids.filter((_,i)=>i%shards===shard);
+ assert.ok(selected.length,'Expected at least one heatmap cabinet');
+ for(const student of selected){
   const report={student,status:'failed',errors:[],pageErrors:[]};reports.push(report);
   const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   const page=await context.newPage();page.on('pageerror',e=>report.pageErrors.push(String(e)));page.on('console',m=>{if(m.type()==='error'&&m.text().includes('Atlas learning coverage:'))report.errors.push(m.text());});

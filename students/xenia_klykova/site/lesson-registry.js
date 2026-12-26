@@ -5,6 +5,426 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-24",
+  "ktpRefs": [],
+  "href": "24.12.26.html",
+  "title": "Логарифмы",
+  "navTitle": "Логарифмы",
+  "navSubtitle": "Логарифмы",
+  "summary": "Логарифмы",
+  "topics": [
+    "Логарифмы"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t7_log_num",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Числовые логарифмические выражения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_definition",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Определение и свойства логарифма",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "24.12.26.html",
+    "pdf": "../pdf_docs/24.12.26.pdf",
+    "tex": "../tex_docs/24.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-19",
+  "ktpRefs": [],
+  "href": "19.12.26.html",
+  "title": "Показательные уравнения: разные основания и замены",
+  "navTitle": "Показательные уравнения: разные основания и замены",
+  "navSubtitle": "Приведение показательных уравнений к общему основанию или общему показателю; вынесение множителя, замена переменной, обратные основания и дробные показатели; сведение к линейным, квадратным и иррациональным уравнениям с проверкой корней. Тренировочный блок: 10 заданий.",
+  "summary": "Приведение показательных уравнений к общему основанию или общему показателю; вынесение множителя, замена переменной, обратные основания и дробные показатели; сведение к линейным, квадратным и иррациональным уравнениям с проверкой корней. Тренировочный блок: 10 заданий.",
+  "topics": [
+    "Показательные уравнения",
+    "Свойства степеней и дробные показатели",
+    "Общее основание и общий показатель",
+    "Вынесение общего множителя и замена переменной",
+    "Уравнения с квадратным корнем и отбор корней"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t6_exponential",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Показательные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Действия со степенями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_integer_power",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Степень с целым показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_nth_root",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Корень степени n",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_rational_power",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Степень с рациональным показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Линейные и квадратные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_irrational",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Иррациональные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_exp",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Показательные уравнения с развёрнутым решением",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_selection",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Отбор корней по ограничениям",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_equivalence",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Равносильность преобразований",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "19.12.26.html",
+    "pdf": "../pdf_docs/19.12.26.pdf",
+    "tex": "../tex_docs/19.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-17",
+  "ktpRefs": [],
+  "href": "17.12.26.html",
+  "title": "Показательные уравнения",
+  "navTitle": "Показательные уравнения",
+  "navSubtitle": "Приведение показательных уравнений к общему основанию, преобразование степеней, работа с суммами и разностями, замена t=a^x, квадратные уравнения относительно t, одинаковые показатели и дробные степени. Путь А: 10 упражнений.",
+  "summary": "Приведение показательных уравнений к общему основанию, преобразование степеней, работа с суммами и разностями, замена t=a^x, квадратные уравнения относительно t, одинаковые показатели и дробные степени. Путь А: 10 упражнений.",
+  "topics": [
+    "Показательные уравнения",
+    "Свойства степеней",
+    "Приведение к общему основанию",
+    "Замена переменной",
+    "Дробные показатели и корни"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t6_exponential",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Показательные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_power_actions",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Действия со степенями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_integer_power",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Степень с целым показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_nth_root",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Корень степени n",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_rational_power",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Степень с рациональным показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_exp",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Показательные уравнения с развёрнутым решением",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_selection",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Отбор корней при замене",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "17.12.26.html",
+    "pdf": "../pdf_docs/17.12.26.pdf",
+    "tex": "../tex_docs/17.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-14",
+  "ktpRefs": [],
+  "href": "14.12.26.html",
+  "title": "Правильная треугольная пирамида",
+  "navTitle": "Правильная треугольная пирамида",
+  "navSubtitle": "Ксения Клыкова · 14 декабря 2026: высота, апофема, боковое ребро, площадь поверхности и объём; повторение уравнений с несколькими модулями.",
+  "summary": "Ксения Клыкова · 14 декабря 2026: высота, апофема, боковое ребро, площадь поверхности и объём; повторение уравнений с несколькими модулями.",
+  "topics": [
+    "Правильная треугольная пирамида",
+    "Высота и апофема",
+    "Площадь поверхности и объём",
+    "Прямые и обратные задачи",
+    "Уравнения с несколькими модулями"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t3_pyramid",
+      "evidenceAnchor": "lengths",
+      "relation": "practiced",
+      "label": "Высота, апофема и боковое ребро пирамиды",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_surface",
+      "evidenceAnchor": "area",
+      "relation": "touched",
+      "label": "Боковая и полная поверхность пирамиды",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_selection",
+      "evidenceAnchor": "modules",
+      "relation": "practiced",
+      "label": "Отбор корней и граничных точек",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "14.12.26.html",
+    "pdf": "../pdf_docs/14.12.26.pdf",
+    "tex": "../tex_docs/14.12.26.tex",
+    "lab": "14.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-12",
+  "ktpRefs": [],
+  "href": "12.12.26.html",
+  "title": "Китайская теорема об остатках",
+  "navTitle": "Китайская теорема об остатках",
+  "navSubtitle": "Ксения Клыкова · 12 декабря 2026: стандартные остатки, системы сравнений, последовательная подстановка, периодические события и восстановление суммы по остаткам.",
+  "summary": "Ксения Клыкова · 12 декабря 2026: стандартные остатки, системы сравнений, последовательная подстановка, периодические события и восстановление суммы по остаткам.",
+  "topics": [
+    "Остатки и сравнения по модулю",
+    "Китайская теорема об остатках",
+    "Последовательная подстановка",
+    "Периодические события и интервалы",
+    "Арифметика закодированных остатков"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t19_remainders",
+      "evidenceAnchor": "remainders",
+      "relation": "practiced",
+      "label": "Стандартные остатки и сравнения по модулю",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_divisibility",
+      "evidenceAnchor": "theorem",
+      "relation": "touched",
+      "label": "Взаимная простота и общий период",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_integer_eq",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced",
+      "label": "Системы сравнений с целочисленным параметром",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "12.12.26.html",
+    "pdf": "../pdf_docs/12.12.26.pdf",
+    "tex": "../tex_docs/12.12.26.tex",
+    "lab": "12.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-10",
+  "ktpRefs": [],
+  "href": "10.12.26.html",
+  "title": "Рациональные уравнения, модули, графики функций и задачи на производительность",
+  "navTitle": "Рациональные уравнения, модули, графики функций и задачи на производительность",
+  "navSubtitle": "Ксения Клыкова · 10 декабря 2026: ОДЗ и отбор корней, раскрытие нескольких модулей, асимптоты гиперболы, вершина параболы и табличный метод.",
+  "summary": "Ксения Клыкова · 10 декабря 2026: ОДЗ и отбор корней, раскрытие нескольких модулей, асимптоты гиперболы, вершина параболы и табличный метод.",
+  "topics": [
+    "Рациональные уравнения и ОДЗ",
+    "Уравнения с несколькими модулями",
+    "Гипербола и асимптоты",
+    "Парабола и вершина",
+    "Задачи на производительность"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t13_rational",
+      "evidenceAnchor": "rational",
+      "relation": "touched",
+      "label": "Рациональные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_equivalence",
+      "evidenceAnchor": "rational",
+      "relation": "touched",
+      "label": "Равносильные преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_selection",
+      "evidenceAnchor": "modules",
+      "relation": "touched",
+      "label": "Отбор корней и интервалов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_piecewise",
+      "evidenceAnchor": "modules",
+      "relation": "touched",
+      "label": "Кусочно заданные функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_hyperbola",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched",
+      "label": "Гиперболы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_parabola",
+      "evidenceAnchor": "parabola",
+      "relation": "touched",
+      "label": "Параболы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_work",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Задачи на производительность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_validation",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Проверка ответа",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "10.12.26.html",
+    "pdf": "../pdf_docs/10.12.26.pdf",
+    "tex": "../tex_docs/10.12.26.tex",
+    "lab": "10.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-09",
+  "ktpRefs": [],
+  "href": "09.12.26.html",
+  "title": "Остатки и признаки делимости. Олимпиадные методы",
+  "navTitle": "Остатки и признаки делимости. Олимпиадные методы",
+  "navSubtitle": "Ксения Клыкова · 9 декабря 2026: разрядная запись, арифметика остатков, признаки делимости, трёхзначные блоки и доказательство составности.",
+  "summary": "Ксения Клыкова · 9 декабря 2026: разрядная запись, арифметика остатков, признаки делимости, трёхзначные блоки и доказательство составности.",
+  "topics": [
+    "Десятичная запись и арифметика остатков",
+    "Признаки делимости на 3, 4, 8, 9 и 11",
+    "Трёхзначные блоки и делимость на 7",
+    "Вывод признаков делимости на 13, 17 и 19",
+    "Повторяющиеся блоки и составные числа"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t19_remainders",
+      "evidenceAnchor": "remainders",
+      "relation": "touched",
+      "label": "Остатки и сравнения по модулю",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_digits",
+      "evidenceAnchor": "digits",
+      "relation": "touched",
+      "label": "Разрядная запись и последние цифры",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_divisibility",
+      "evidenceAnchor": "rules",
+      "relation": "touched",
+      "label": "Признаки делимости и трёхзначные блоки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_primes",
+      "evidenceAnchor": "repeat",
+      "relation": "touched",
+      "label": "Разложение повторяющихся блоков",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "09.12.26.html",
+    "pdf": "../pdf_docs/09.12.26.pdf",
+    "tex": "../tex_docs/09.12.26.tex",
+    "lab": "09.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-07",
   "ktpRefs": [],
   "href": "07.12.26.html",

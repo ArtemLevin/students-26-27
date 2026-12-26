@@ -1,0 +1,160 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\else
+\usepackage{fontspec}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\fi
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,geometry,microtype,xcolor,booktabs,tabularx,tikz,fancyhdr,hyperref}
+\geometry{left=20mm,right=20mm,top=23mm,bottom=22mm,headheight=15pt}
+\definecolor{accent}{HTML}{006D70}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{err}{HTML}{A33C36}
+\definecolor{idea}{HTML}{263D60}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.35}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Ревью домашней работы}
+\fancyhead[R]{\small Николь Саркисьянц}
+\fancyfoot[C]{\thepage}
+\hypersetup{colorlinks=true,linkcolor=accent}
+\newcommand{\task}[2]{\clearpage\phantomsection\label{task:#1}{\Large\color{accent}\bfseries Задание № #1. #2}\par\smallskip\hrule\smallskip}
+\newcommand{\head}[1]{\par\textbf{#1.}\ }
+\newcommand{\error}[1]{\par\textcolor{err}{\textbf{Ошибка.}} #1}
+\newcommand{\key}[1]{\par\textcolor{idea}{\textbf{Ключевая идея.}} #1}
+\newcommand{\result}[1]{\par\textcolor{darkaccent}{\textbf{Ответ:}} \(#1\).}
+\newcommand{\practice}[1]{\par\medskip\hrule\smallskip\textcolor{accent}{\textbf{Задача на закрепление}}\par Решите неравенство:\[#1\]}
+\begin{document}
+\begin{titlepage}
+\centering\vspace*{25mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}\vspace{17mm}
+{\LARGE Ревью домашней работы\par}\vspace{12mm}
+{\Large\color{accent} Иррациональные и показательные\\неравенства\par}\vspace{14mm}
+Подготовка к ЕГЭ по профильной математике\par
+\vfill
+{\large Николь Саркисьянц\par}\vspace{10mm}
+15 декабря 2026 г.\par\vspace{14mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Николь Саркисьянц\par}\vspace{16mm}
+\begin{tikzpicture}\draw[accent,line width=.6pt] (0,0) .. controls (2,.85) and (4,-.8) .. (6,0) .. controls (8,.8) and (10,-.8) .. (12,0);\end{tikzpicture}
+\end{titlepage}
+{\Large\bfseries\color{accent} Сводная таблица}\par\medskip
+\small
+\begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}p{27mm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{35mm} >{\raggedright\arraybackslash}p{43mm}@{}}
+\toprule № & Тема & Суть ошибки & Ваш ответ & Правильный ответ\\\midrule
+\hyperref[task:1]{1} & Дробь с корнем & Включён нуль знаменателя & $(-\infty;2]\cup\{6\}$ & $(-\infty;2)\cup\{6\}$\\
+\hyperref[task:5]{5} & Замена & Неверный выбор промежутков & $(-\infty;-2)$\newline $\cup(2;+\infty)$ & $(-2;0)\cup(0;2)$\\
+\hyperref[task:7]{7} & Дробь с корнем & Неверные промежутки и ОДЗ в итоге & $(-\infty;-\sqrt5)$\newline $\cup(-1;1)$\newline $\cup(\sqrt5;+\infty)$ & $(-\sqrt5;-1)$\newline $\cup(1;\sqrt5)$\newline $\cup\{5\}$\\
+\hyperref[task:8]{8} & Замена, ОДЗ & Перепутаны области для квадрата & Запись не завершена & $(-3;-\sqrt8]$\newline $\cup[-2;2]$\newline $\cup[\sqrt8;+\infty)$\\
+\hyperref[task:9]{9} & Произведение & Перепутаны области для квадрата & Итог обрезан на фото & $[-\sqrt8;-2]$\newline $\cup[2;\sqrt8]\cup\{3\}$\\
+\hyperref[task:10]{10} & Обратная дробь & Перепутаны области для квадрата & Не виден итог & $(-4;-3)\cup(-1;1)$\newline $\cup(3;+\infty)$\\
+\bottomrule
+\end{tabularx}
+\normalsize
+\medskip
+При решении неравенств с квадратом полезно отдельно отмечать нули, проверять знак в каждом промежутке и только затем объединять или пересекать множества.
+\clearpage\thispagestyle{empty}\vspace*{\fill}\begin{center}{\Huge\color{accent} Разбор ошибок}\end{center}\vspace*{\fill}\clearpage
+\task{1}{Нуль знаменателя}
+\head{Условие} Решите неравенство $\displaystyle\frac{\sqrt{6-x}}{x-2}\le0$.
+\head{Ваше решение} Вы верно нашли $x\le6$ и случай $\sqrt{6-x}=0$, то есть $x=6$. Затем записали $x-2\le0$, откуда $x\le2$.
+\head{Ваш ответ} $(-\infty;2]\cup\{6\}$.
+\error{Точка $x=2$ включена в ответ, хотя в ней знаменатель равен нулю. Последний верный шаг --- выделение случая $x=6$; при выборе отрицательного знаменателя требуется строгое неравенство $x-2<0$.}
+\key{Дробь равна нулю, когда её числитель равен нулю, а знаменатель отличен от нуля. При положительном числителе знак дроби определяется знаком знаменателя.}
+\head{Исправление и полное решение} ОДЗ: $x\le6$, $x\ne2$.
+Если $x=6$, числитель равен нулю, знаменатель равен $4$, поэтому точка подходит. Если $x<6$, числитель строго положителен. Тогда
+\[\frac{\sqrt{6-x}}{x-2}\le0\iff x-2<0\iff x<2.\]
+Объединяем допустимые решения.
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[->] (-4,0)--(4,0) node[right]{$x$};
+\draw[accent,line width=1.5pt,<-] (-3.8,0)--(-.6,0);\draw[accent,fill=white,thick] (-.6,0) circle(2.3pt);\fill[accent] (2.5,0) circle(2.5pt);\node[below] at (-.6,0){$2$};\node[below] at (2.5,0){$6$};
+\end{tikzpicture}\end{center}
+\head{Проверка} При $x=0$ дробь отрицательна; при $x=3$ положительна; при $x=6$ равна нулю. При $x=2$ выражение не определено.
+\result{x\in(-\infty;2)\cup\{6\}}
+\practice{\frac{\sqrt{8-x}}{x-3}\le0.}
+\task{5}{Переход от квадрата к промежуткам}
+\head{Условие} Решите неравенство $2^{x^2}-5\cdot2^{x^2/2}+4<0$.
+\head{Ваше решение} Замена $t=2^{x^2/2}$, квадратное неравенство $t^2-5t+4<0$ и корни $1,4$ найдены верно. Вы получили систему $x^2<4$, $x^2>0$.
+\head{Ваш ответ} $(-\infty;-2)\cup(2;+\infty)$.
+\error{При переходе к промежуткам выбраны внешние области относительно $-2$ и $2$. Они соответствуют $x^2>4$. Кроме того, условие $x^2>0$ исключает точку $0$.}
+\key{Для $a>0$ неравенство $x^2<a^2$ означает $-a<x<a$, а $x^2>a^2$ означает $x<-a$ или $x>a$.}
+\head{Исправление и полное решение}
+\[t^2-5t+4=(t-1)(t-4)<0\iff 1<t<4.\]
+Поскольку основание $2>1$, при сравнении показателей знак сохраняется:
+\[2^0<2^{x^2/2}<2^2\iff 0<\frac{x^2}{2}<2\iff 0<x^2<4.\]
+Из $x^2<4$ получаем $-2<x<2$. Условие $x^2>0$ означает $x\ne0$.
+\begin{center}\begin{tikzpicture}[x=1.1cm]
+\draw[->](-3,0)--(3,0) node[right]{$x$};\draw[accent,line width=1.5pt](-2,0)--(2,0);\foreach \a in {-2,0,2}{\draw[accent,fill=white,thick](\a,0)circle(2.3pt);\node[below]at(\a,0){$\a$};}
+\end{tikzpicture}\end{center}
+\head{Проверка} При $x=\sqrt2$ имеем $t=2$ и $(t-1)(t-4)=-2<0$. При $x=0$ и $x=\pm2$ левая часть равна нулю, поэтому эти точки исключаются.
+\result{x\in(-2;0)\cup(0;2)}
+\practice{2^{x^2}-9\cdot2^{x^2/2}+8<0.}
+\task{7}{Дробь и отдельная точка}
+\head{Условие} Решите неравенство
+\[\frac{\sqrt{5-x}}{2^{x^2-3}-5\cdot2^{(x^2-5)/2}+1}\le0.\]
+\head{Ваше решение} Вы выделили $x\le5$ и $x=5$, нашли замену $t=2^{(x^2-5)/2}$, корни $\tfrac14,1$ и систему $x^2>1$, $x^2<5$.
+\head{Ваш ответ} $(-\infty;-\sqrt5)\cup(-1;1)\cup(\sqrt5;+\infty)$.
+\error{Правильные ограничения на квадрат были переведены в противоположные промежутки. Итог также содержит числа больше $5$, при которых корень не определён. В записи квадратного трёхчлена важно сохранять степень $t^2$.}
+\key{Для дроби с неотрицательным числителем выделяйте две ветви: нуль числителя при ненулевом знаменателе и отрицательный знаменатель при допустимом корне.}
+\head{Исправление и полное решение} Пусть $t=2^{(x^2-5)/2}>0$. Тогда знаменатель
+\[2^{x^2-3}-5t+1=4t^2-5t+1=(4t-1)(t-1).\]
+ОДЗ: $x\le5$, $t\ne\tfrac14$, $t\ne1$, то есть $x\ne\pm1,\ \pm\sqrt5$.
+При $x=5$ имеем $t=2^{10}>1$, знаменатель положителен, числитель равен нулю. Точка подходит.
+При $x<5$ числитель положителен. Требуем
+\[\tfrac14<t<1\iff -2<\frac{x^2-5}{2}<0\iff 1<x^2<5.\]
+Следовательно, $1<|x|<\sqrt5$. Оба промежутка лежат в ОДЗ.
+\head{Проверка} При $x=\sqrt3$ имеем $t=\tfrac12$ и знаменатель $-\tfrac12$. При $x=0$ имеем $t<\tfrac14$, знаменатель положителен. Точки $\pm1,\pm\sqrt5$ исключены.
+\result{x\in(-\sqrt5;-1)\cup(1;\sqrt5)\cup\{5\}}
+\practice{\frac{\sqrt{4-x}}{2^{x^2-2}-5\cdot2^{(x^2-4)/2}+1}\le0.}
+\task{8}{Объединение и пересечение с ОДЗ}
+\head{Условие} Решите неравенство
+\[\frac{2^{x^2-4}-5\cdot2^{(x^2-4)/2}+4}{\sqrt{x+3}}\ge0.\]
+\head{Ваше решение} Верно найдено $x>-3$. После замены $t=2^{(x^2-4)/2}$ получены $t\le1$ или $t\ge4$, затем $x^2\le4$ или $x^2\ge8$.
+\head{Ваш ответ} На фото запись начинается с $(-3;-\sqrt8]\cup[-\ldots$ и не завершена.
+\error{На двух числовых прямых для $x^2\le4$ и $x^2\ge8$ отмечены противоположные области. Полученные алгебраические ограничения верны; исправить нужно выбор промежутков и итоговую запись.}
+\key{Совокупность условий означает объединение множеств. ОДЗ затем пересекается со всем объединением.}
+\head{Исправление и полное решение} При $x>-3$ знаменатель строго положителен, поэтому требуется неотрицательный числитель. После указанной замены:
+\[(t-1)(t-4)\ge0\iff t\le1\ \text{или}\ t\ge4.\]
+Отсюда $x^2\le4$ или $x^2\ge8$. Первое даёт $[-2;2]$, второе --- $(-\infty;-\sqrt8]\cup[\sqrt8;+\infty)$. Пересекаем их объединение с $(-3;+\infty)$; так как $\sqrt8<3$, остаётся и левый короткий промежуток.
+\head{Проверка} При $x=0$ имеем $t=\tfrac14$, числитель положителен. При $x=\sqrt6$ имеем $t=2$, числитель отрицателен. При $x=-3$ знаменатель равен нулю; при $x=\pm2,\pm\sqrt8$ числитель равен нулю.
+\result{x\in(-3;-\sqrt8]\cup[-2;2]\cup[\sqrt8;+\infty)}
+\practice{\frac{2^{x^2-1}-5\cdot2^{(x^2-1)/2}+4}{\sqrt{x+4}}\ge0.}
+\task{9}{Пересечение двух ограничений}
+\head{Условие} Решите неравенство
+\[\bigl(2^{x^2-6}-5\cdot2^{(x^2-8)/2}+1\bigr)\sqrt{3-x}\le0.\]
+\head{Ваше решение} Верно выделены $x\le3$, отдельная точка $3$, замена $t=2^{(x^2-8)/2}$ и система $x^2\ge4$, $x^2\le8$.
+\head{Ваш ответ} Последняя строка обрезана на фотографии.
+\error{На числовых прямых для $x^2\ge4$ выбрана середина, а для $x^2\le8$ --- внешние области. Это противоположные множества. Ошибка подтверждается рисунком, даже без полной записи ответа.}
+\key{Условие $a^2\le x^2\le b^2$ при $0<a<b$ равносильно $a\le|x|\le b$. Оно задаёт два промежутка.}
+\head{Исправление и полное решение} ОДЗ: $x\le3$. Точка $x=3$ подходит, поскольку корень обращается в нуль, а второй множитель определён.
+При $x<3$ корень строго положителен. С заменой $t=2^{(x^2-8)/2}>0$:
+\[4t^2-5t+1=(4t-1)(t-1)\le0\iff\tfrac14\le t\le1.\]
+Отсюда $-2\le(x^2-8)/2\le0$, то есть $4\le x^2\le8$. Следовательно, $2\le|x|\le\sqrt8$. Все точки двух промежутков меньше $3$.
+\head{Проверка} При $x=\sqrt6$ имеем $t=\tfrac12$, трёхчлен отрицателен. При $x=0$ имеем $t=\tfrac1{16}$, трёхчлен положителен. При $x=\pm2,\pm\sqrt8,3$ произведение равно нулю.
+\result{x\in[-\sqrt8;-2]\cup[2;\sqrt8]\cup\{3\}}
+\practice{\bigl(2^{x^2-7}-5\cdot2^{(x^2-9)/2}+1\bigr)\sqrt{4-x}\le0.}
+\task{10}{Строгие границы в знаменателе}
+\head{Условие} Решите неравенство
+\[\frac{1}{\bigl(2^{x^2-5}-17\cdot2^{(x^2-9)/2}+1\bigr)\sqrt{x+4}}>0.\]
+\head{Ваше решение} Верно получены $x>-4$, замена $t=2^{(x^2-9)/2}$, трёхчлен $16t^2-17t+1$ и совокупность $x^2<1$ или $x^2>9$.
+\head{Ваш ответ} Итоговая запись на предоставленной фотографии отсутствует.
+\error{Внешние промежутки относительно $\pm1$ отмечены для условия $x^2<1$, а середина относительно $\pm3$ --- для $x^2>9$. Требуется поменять выбор областей и учесть $x>-4$.}
+\key{Числитель $1$ строго положителен. Вся дробь положительна ровно при положительном знаменателе. Нули любого множителя знаменателя исключаются.}
+\head{Исправление и полное решение} При $x>-4$ корень строго положителен. Поэтому для второго множителя требуется
+\[(16t-1)(t-1)>0\iff 0<t<\tfrac1{16}\ \text{или}\ t>1.\]
+Так как $\tfrac1{16}=2^{-4}$, получаем
+\[\frac{x^2-9}{2}<-4\ \text{или}\ \frac{x^2-9}{2}>0.\]
+Значит, $x^2<1$ или $x^2>9$, откуда $(-1;1)\cup(-\infty;-3)\cup(3;+\infty)$. Пересечение с $x>-4$ даёт итог.
+\head{Проверка} При $x=0$ имеем $t<1/16$, знаменатель положителен; при $x=2$ имеем $1/16<t<1$, знаменатель отрицателен; при $x=4$ имеем $t>1$, знаменатель положителен. Точки $-4,\pm1,\pm3$ исключаются.
+\result{x\in(-4;-3)\cup(-1;1)\cup(3;+\infty)}
+\practice{\frac{1}{\bigl(2^{x^2-8}-17\cdot2^{(x^2-12)/2}+1\bigr)\sqrt{x+4}}>0.}
+\vfill\begin{center}\small Лёвин Артём Александрович эксклюзивно для Николь Саркисьянц\end{center}
+\end{document}
+% HAOS-BEGIN
+% {"format":"haos-material-2","type":"review","assignmentId":"nikol_sarkisyants/2026-12-11","subject":"math","attempt":1,"input":{"format":"haos-unbound-1","rows":[{"practiceDate":null,"stream":"exercise","number":1,"part":0,"statement":"$\\displaystyle \\frac{\\sqrt{6-x}}{x-2}\\le0$.","status":"PARTIALLY_CORRECT","answerVerdict":"incorrect","solutionVerdict":"partial"},{"practiceDate":null,"stream":"exercise","number":2,"part":0,"statement":"$\\displaystyle \\frac{x-2}{\\sqrt{x+4}}\\ge0$.","status":"CORRECT","answerVerdict":"correct","solutionVerdict":"correct"},{"practiceDate":null,"stream":"exercise","number":3,"part":0,"statement":"$\\displaystyle (x-3)\\sqrt{x+2}\\ge0$.","status":"CORRECT","answerVerdict":"correct","solutionVerdict":"correct"},{"practiceDate":null,"stream":"exercise","number":4,"part":0,"statement":"$\\displaystyle \\frac{1}{(x+1)\\sqrt{5-x}}>0$.","status":"CORRECT","answerVerdict":"correct","solutionVerdict":"correct"},{"practiceDate":null,"stream":"exercise","number":5,"part":0,"statement":"$\\displaystyle 2^{x^2}-5\\cdot2^{x^2/2}+4<0$.","status":"PARTIALLY_CORRECT","answerVerdict":"incorrect","solutionVerdict":"partial"},{"practiceDate":null,"stream":"exercise","number":6,"part":0,"statement":"$\\displaystyle 2^{x^2-4}-5\\cdot2^{(x^2-4)/2}+4\\ge0$.","status":"CORRECT_WITH_MINOR_NOTATION","answerVerdict":"correct","solutionVerdict":"correct"},{"practiceDate":null,"stream":"exercise","number":7,"part":0,"statement":"$\\displaystyle \\frac{\\sqrt{5-x}}{2^{x^2-3}-5\\cdot2^{(x^2-5)/2}+1}\\le0$.","status":"PARTIALLY_CORRECT","answerVerdict":"incorrect","solutionVerdict":"partial"},{"practiceDate":null,"stream":"exercise","number":8,"part":0,"statement":"$\\displaystyle \\frac{2^{x^2-4}-5\\cdot2^{(x^2-4)/2}+4}{\\sqrt{x+3}}\\ge0$.","status":"PARTIALLY_CORRECT","answerVerdict":"missing","solutionVerdict":"partial"},{"practiceDate":null,"stream":"exercise","number":9,"part":0,"statement":"$\\displaystyle \\bigl(2^{x^2-6}-5\\cdot2^{(x^2-8)/2}+1\\bigr)\\sqrt{3-x}\\le0$.","status":"PARTIALLY_CORRECT","answerVerdict":"unknown","solutionVerdict":"partial"},{"practiceDate":null,"stream":"exercise","number":10,"part":0,"statement":"$\\displaystyle \\frac{1}{\\bigl(2^{x^2-5}-17\\cdot2^{(x^2-9)/2}+1\\bigr)\\sqrt{x+4}}>0$.","status":"PARTIALLY_CORRECT","answerVerdict":"missing","solutionVerdict":"partial"}]}}
+% HAOS-END

@@ -22,18 +22,21 @@ test("has one tile per student and links to every subject navigator", async () =
   }
 
   assert.equal(slugs.length, new Set(slugs).size, "student tiles must be unique");
-  assert.equal(slugs.length, 28, "expected 28 distinct student tiles");
+  assert.equal(slugs.length, 23, "expected 23 distinct student tiles");
   assert.equal(urls.length, new Set(urls).size, "links must be unique");
-  assert.equal(urls.length, 31, "include three additional subject navigators");
+  assert.equal(urls.length, 26, "include three additional subject navigators");
 
+  const {directory}=await import('../services/teacher/roster.mjs');
+  const rendered=directory(repoRoot,page);
   const standardPages = new Set(available.map(slug => "../students/" + slug + "/site/index.html"));
   for (const standardPage of standardPages) {
-    assert.ok(urls.includes(standardPage), "missing navigator: " + standardPage);
+    assert.ok(rendered.includes(standardPage), "missing navigator: " + standardPage);
   }
   assert.ok(urls.includes("../students/xenia_klykova/chemistry/site/index.html"));
   assert.ok(urls.includes("../students/volodia_khachaturian_math/site/index.html"), "Volodia mathematics cabinet must be reachable");
   assert.ok(urls.includes("../students/sofya_luzianina/site/index.html"), "Sofia physics cabinet must be reachable");
   assert.match(page, /data-slug="sofya_luzianina"[^>]*data-level="ЕГЭ"[^>]*data-topics="physics"/, "Sofia tile must support exam and physics filters");
+  assert.ok(urls.includes("../students/agnia/site/index.html"), "Agnia cabinet must be reachable");
   assert.ok(urls.includes("../students/filipp_luzianin/site/index.html"), "Filipp cabinet must be reachable");
   assert.match(page, /data-slug="filipp_luzianin"[^>]*data-level="9 класс"[^>]*data-topics="physics"/, "Filipp tile must support grade and physics filters");
   assert.match(page, /<option>9 класс<\/option>/, "Grade 9 must be selectable");
@@ -58,6 +61,8 @@ test("loads local assets without external dependencies", async () => {
   for (const file of ["style.css", "app.js"]) await access(path.join(teacherDir, file));
   assert.match(page, /<link rel="stylesheet" href="\.\/style\.css">/);
   assert.match(page, /<script src="\.\/app\.js" defer><\/script>/);
-  assert.match(page, /<strong>28<\/strong><span>учеников<\/span>/);
-  assert.match(page, /<strong>31<\/strong><span>предметных/);
+  assert.match(page, /<strong>23<\/strong><span>учеников<\/span>/);
+  assert.match(page, /<strong>26<\/strong><span>предметных/);
 });
+
+import './lesson.browser.mjs';

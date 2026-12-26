@@ -1,0 +1,626 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkaccent,
+    urlcolor=darkaccent
+}
+
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=5pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.35}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Решение уравнений: четыре действия и два шага}
+\fancyhead[R]{\small Агния Амбарцумова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+    \par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+
+\newcommand{\important}[1]{%
+    \par\smallskip
+    {\color{darkaccent}\bfseries #1}
+    \par\smallskip
+}
+
+\tikzset{
+    flowstart/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=40mm,
+        minimum height=10mm,
+        align=center,
+        inner sep=4pt
+    },
+    flowproc/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=62mm,
+        minimum height=12mm,
+        align=center,
+        inner sep=5pt
+    },
+    flowcond/.style={
+        diamond,
+        aspect=2.4,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=44mm,
+        minimum height=15mm,
+        align=center,
+        inner sep=2pt
+    },
+    flowarrow/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    flowlabel/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small,
+        text=darkaccent
+    }
+}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульный лист
+%-----------------------------------------------------------------------
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+\vspace*{22mm}
+
+{\color{darkaccent}\Large\bfseries МАТЕМАТИКА \(\cdot\) 6 КЛАСС}
+
+\vspace{17mm}
+
+{\Huge\bfseries Чек-лист}
+
+\vspace{7mm}
+
+{\LARGE\color{accent}
+Решение уравнений:\\[2mm]
+сложение, вычитание,\\[1mm]
+умножение и деление}
+
+\vspace{16mm}
+
+{\large Путь А \(\cdot\) занятие от 24.12.2026}
+
+\vfill
+
+{\large Агния Амбарцумова}
+
+\vspace{9mm}
+
+{\large 24 декабря 2026 г.}
+
+\vspace{16mm}
+
+{\small
+Лёвин Артём Александрович\\
+эксклюзивно для Агнии Амбарцумовой}
+
+\vspace{16mm}
+
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt]
+    (-6,0)
+    .. controls (-3.8,0.8) and (-2.1,-0.7) .. (0,0)
+    .. controls (2.2,0.7) and (4.0,-0.8) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.6pt);
+\end{tikzpicture}
+
+\end{center}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% Основной чек-лист
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}1. Главная идея: сверяем уравнение с шаблоном}
+\sectionline
+
+Любое простое уравнение выглядит как шаблон
+\[
+a \;\triangle\; b = c,
+\]
+где вместо треугольника стоит знак действия: плюс, минус, умножение или деление.
+Каждому действию отвечают две формулы: одна находит \(a\), другая --- \(b\).
+
+Уравнение решается в три шага:
+\begin{enumerate}
+    \item определить действие между частями уравнения;
+    \item увидеть, какую позицию занимает неизвестное: позицию \(a\) или позицию \(b\);
+    \item применить нужную формулу и вычислить.
+\end{enumerate}
+
+Важно: если \(x\) стоит на позиции \(a\) --- применяем формулу для \(a\);
+если на позиции \(b\) --- формулу для \(b\). Сам знак действия при этом
+менять нельзя.
+
+\begin{table}[h]
+\centering
+\caption{Формулы для четырёх действий}
+\begin{tabularx}{\linewidth}{@{}lccc@{}}
+\toprule
+\textbf{Действие} & \textbf{Вид уравнения} & \textbf{Найти \(a\)} & \textbf{Найти \(b\)} \\
+\midrule
+Сложение & \(a+b=c\) & \(a=c-b\) & \(b=c-a\) \\
+
+Вычитание & \(a-b=c\) & \(a=c+b\) & \(b=a-c\) \\
+
+Умножение & \(a\cdot b=c\) & \(a=c:b\) & \(b=c:a\) \\
+
+Деление & \(a:b=c\) & \(a=c\cdot b\) & \(b=a:c\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{\color{darkaccent}2. Сумма: \(a+b=c\)}
+\sectionline
+
+Чтобы найти слагаемое, из суммы вычитают другое слагаемое.
+
+\important{Пример 1. Неизвестное в позиции \(a\)}
+
+\[
+x+2=5.
+\]
+Здесь \(x\) занимает позицию \(a\), поэтому применяем формулу \(a=c-b\):
+\[
+x=5-2=3.
+\]
+
+\important{Пример 2. Неизвестное в позиции \(b\)}
+
+\[
+12+x=20.
+\]
+Теперь \(x\) стоит на позиции \(b\), применяем формулу \(b=c-a\):
+\[
+x=20-12=8.
+\]
+
+Механизм один и тот же: сверяем уравнение с шаблоном \emph{позиционно}.
+Позиция неизвестного определяет, какую формулу брать.
+
+\section*{\color{darkaccent}3. Разность: \(a-b=c\)}
+\sectionline
+
+Если из числа вычитают неизвестное, нужна особая внимательность.
+
+\important{Пример 3. Неизвестное --- уменьшаемое}
+
+\[
+x-2=5.
+\]
+\(x\) занимает позицию \(a\), поэтому \(a=c+b\):
+\[
+x=5+2=7.
+\]
+
+\important{Пример 4. Неизвестное --- вычитаемое}
+
+\[
+15-x=10.
+\]
+Здесь \(x\) занимает позицию \(b\), а для \(b\) действует формула \(b=a-c\):
+\[
+x=15-10=5.
+\]
+
+\important{Обратите внимание}
+
+Блок «из числа вычитают неизвестное» --- один из самых хитрых. Здесь
+вычитаемое находят вычитанием: из уменьшаемого вычитают разность. Формула
+\(b=a-c\) --- не опечатка, а именно так устроено вычитание.
+
+\section*{\color{darkaccent}4. Произведение: \(a\cdot b=c\)}
+\sectionline
+
+Чтобы найти множитель, произведение делят на другой множитель.
+
+\important{Пример 5}
+
+\[
+2x=10.
+\]
+\(x\) занимает позицию \(b\), поэтому \(b=c:a\):
+\[
+x=10:2=5.
+\]
+
+\important{Пример 6}
+
+\[
+x\cdot 2=10.
+\]
+Теперь \(x\) на позиции \(a\), применяем \(a=c:b\):
+\[
+x=10:2=5.
+\]
+Ответ получился одинаковым: от перестановки множителей произведение
+не меняется, а формула по сути одна --- разделить произведение на
+известный множитель.
+
+\section*{\color{darkaccent}5. Частное: \(a:b=c\)}
+\sectionline
+
+В делении формулы разные для делимого и делителя.
+
+\important{Пример 7. Неизвестное --- делимое}
+
+\[
+\frac{x}{2}=10.
+\]
+\(x\) занимает позицию \(a\), поэтому \(a=c\cdot b\):
+\[
+x=10\cdot 2=20.
+\]
+
+\important{Пример 8. Неизвестное --- делитель}
+
+\[
+\frac{2}{x}=10.
+\]
+Теперь \(x\) занимает позицию \(b\), а для \(b\) действует формула \(b=a:c\):
+\[
+x=2:10=\frac{2}{10}=\frac15.
+\]
+Записывайте такое деление через дробную черту и сокращайте: \(\frac{2}{10}=\frac15\).
+
+\important{Обратите внимание}
+
+Это второй «хитрый» блок. Здесь делимое находят умножением, а делитель ---
+делением. Эти два случая стоит запомнить отдельно: чаще всего именно здесь
+возникают ошибки.
+
+\section*{\color{darkaccent}6. Двухступенчатые уравнения}
+\sectionline
+
+Бывают уравнения, где неизвестное связано с числами сразу двумя действиями.
+Например:
+\[
+2x+5=11.
+\]
+Здесь \(2x\) и \(5\) соединены сложением, а внутри \(2x\) прячется ещё одно
+действие --- умножение. Получается «матрёшка»: большое выражение \(2x+5\),
+а в нём маленькое \(2x\). Решаем постепенно, снаружи внутрь.
+
+\important{Пример 9}
+
+\[
+2x+5=11.
+\]
+Внешний уровень --- сумма \(2x+5\), значит, это шаблон \(a+b=c\), где
+позицию \(a\) занимает \(2x\). Применяем \(a=c-b\):
+\[
+2x=11-5=6.
+\]
+Остался внутренний уровень --- умножение. Это шаблон \(a\cdot b=c\), где
+\(x\) занимает позицию \(b\). Применяем \(b=c:a\):
+\[
+x=6:2=3.
+\]
+
+\important{Пример 10}
+
+\[
+4x-10=20.
+\]
+Внешний уровень --- разность \(4x-10\), это шаблон \(a-b=c\), где
+позицию \(a\) занимает \(4x\). Применяем \(a=c+b\):
+\[
+4x=20+10=30.
+\]
+Внутренний уровень --- умножение:
+\[
+x=30:4=7{,}5.
+\]
+Десятичный ответ --- это полноценный ответ, ничего страшного в нём нет.
+
+\important{Пример 11}
+
+\[
+\frac{x}{3}+5=8.
+\]
+Сначала записывается деление, потом прибавляется пятёрка. Внешний уровень ---
+сумма, это шаблон \(a+b=c\), где позицию \(a\) занимает \(\frac{x}{3}\):
+\[
+\frac{x}{3}=8-5=3.
+\]
+Внутренний уровень --- деление, это шаблон \(a:b=c\), где \(x\) занимает
+позицию \(a\). Применяем \(a=c\cdot b\):
+\[
+x=3\cdot 3=9.
+\]
+
+\important{Пример 12}
+
+\[
+5x-10=5.
+\]
+Внешний уровень --- разность \(5x-10\), это шаблон \(a-b=c\), где позицию
+\(a\) занимает \(5x\). Применяем \(a=c+b\):
+\[
+5x=5+10=15.
+\]
+Внутренний уровень --- умножение, \(x\) занимает позицию \(b\):
+\[
+x=15:5=3.
+\]
+
+Главная сложность двухступенчатых уравнений --- понять, что делать первым
+действием, а что вторым. Правило простое: снаружи внутрь. Сначала разбираемся
+с внешним уровнем (сумма или разность), потом с внутренним
+(умножение или деление).
+
+\section*{\color{darkaccent}7. Проверка}
+\sectionline
+
+После решения обязательно выполните подстановку: вместо \(x\) подставьте
+найденное значение и посчитайте левую часть. Если она совпала с правой ---
+корень найден верно.
+
+\important{Пример проверки для \(2x+5=11\) при \(x=3\)}
+
+\[
+2\cdot 3+5=6+5=11.
+\]
+Левая и правая части совпали, значит, \(x=3\) --- действительно корень
+уравнения. Проверка --- важный финальный навык: она занимает полминуты,
+а от ошибок спасает надёжно.
+
+\section*{\color{darkaccent}8. Типичные ошибки}
+\sectionline
+
+\begin{itemize}
+    \item Перепутать формулу в «хитром» блоке вычитания. При \(15-x=10\)
+    нельзя писать \(x=10+15\): вычитаемое равно уменьшаемому минус разность.
+    \item Перепутать формулы в делении: делимое находят умножением
+    (\(a=c\cdot b\)), а делитель --- делением (\(b=a:c\)).
+    \item Не сократить дробь: \(\frac{2}{10}=\frac15\).
+    \item В двухступенчатом уравнении начать с внутреннего уровня. Правильный
+    порядок --- снаружи внутрь.
+    \item Забыть проверку подстановкой.
+    \item Считать десятичный или дробный ответ «неправильным».
+    Ответы вида \(7{,}5\) и \(\frac15\) --- нормальные корни уравнения.
+\end{itemize}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема решения уравнения
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Как решать уравнение: блок-схема}
+\sectionline
+
+\begin{tikzpicture}[node distance=9mm and 12mm]
+
+\node[flowstart] (start) {Прочитайте уравнение};
+
+\node[flowproc, below=of start] (act)
+    {Определите действие между частями:
+     \(+\), \(-\), \(\cdot\) или \(:\)};
+
+\node[flowproc, below=of act] (form)
+    {Выберите формулу из таблицы для этого действия};
+
+\node[flowcond, below=of form] (pos)
+    {На какой позиции стоит неизвестное?};
+
+\node[flowproc, below=of pos] (calc)
+    {Примените формулу для \(a\) или для \(b\) и вычислите};
+
+\node[flowproc, below=of calc] (check)
+    {Проверка: подставьте корень и сравните части};
+
+\node[flowcond, below=of check] (eq)
+    {Левая и правая части совпали?};
+
+\node[flowstart, right=20mm of eq] (done) {Корень найден};
+
+\node[flowproc, left=20mm of eq, text width=34mm] (fix)
+    {Найдите ошибку и вернитесь к формулам};
+
+\draw[flowarrow] (start) -- (act);
+\draw[flowarrow] (act) -- (form);
+\draw[flowarrow] (form) -- (pos);
+
+\draw[flowarrow] (pos) -- node[flowlabel, right] {формула для \(a\) или для \(b\)} (calc);
+\draw[flowarrow] (calc) -- (check);
+\draw[flowarrow] (check) -- (eq);
+
+\draw[flowarrow] (eq.east) -- node[flowlabel, above] {да} (done.west);
+\draw[flowarrow, dashed] (eq.west) -- node[flowlabel, above] {нет} (fix.east);
+\draw[flowarrow, dashed] (fix.north) |- (calc.west);
+
+\end{tikzpicture}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Тренировочный блок}
+\sectionline
+
+Во всех заданиях определите действие между частями уравнения, найдите,
+какую позицию занимает неизвестное, и примените нужную формулу из таблицы.
+Ответом может быть целое число, десятичная дробь или обыкновенная дробь.
+В каждом задании выполняйте проверку подстановкой.
+
+\subsection*{\color{darkaccent}Базовый уровень}
+
+\begin{enumerate}
+    \item Решите уравнение:
+    \[
+    x+23=41.
+    \]
+
+    \item Решите уравнение:
+    \[
+    16-x=9.
+    \]
+
+    \item Решите уравнение:
+    \[
+    7t=56.
+    \]
+
+    \item Решите уравнение:
+    \[
+    \frac{t}{8}=13.
+    \]
+
+    \item Решите уравнение:
+    \[
+    \frac{54}{t}=6.
+    \]
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Средний уровень}
+
+\begin{enumerate}[resume]
+    \item Решите уравнение:
+    \[
+    3x+8=20.
+    \]
+
+    \item Решите уравнение:
+    \[
+    \frac{x}{5}-2=6.
+    \]
+
+    \item Решите уравнение:
+    \[
+    6x-9=27.
+    \]
+
+    \item Решите уравнение:
+    \[
+    \frac{45}{t}+1=10.
+    \]
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Сложный уровень}
+
+\begin{enumerate}[resume]
+    \item Решите уравнение:
+    \[
+    12-3x=0.
+    \]
+\end{enumerate}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Ответы}
+\sectionline
+
+\begin{table}[h]
+\centering
+\caption{Ответы к тренировочному блоку}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+1 & \(x=18\) \\
+
+2 & \(x=7\) \\
+
+3 & \(t=8\) \\
+
+4 & \(t=104\) \\
+
+5 & \(t=9\) \\
+
+6 & \(x=4\) \\
+
+7 & \(x=40\) \\
+
+8 & \(x=6\) \\
+
+9 & \(t=5\) \\
+
+10 & \(x=4\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vfill
+
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+
+\vspace{3mm}
+
+\begin{tabularx}{0.92\linewidth}{@{}>{\bfseries}p{52mm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+Сумма \(a+b=c\) & Из суммы вычтите известное слагаемое: \(a=c-b\) или \(b=c-a\). \\
+
+Разность, ищем \(a\) & Прибавьте вычитаемое к разности: \(a=c+b\). \\
+
+Разность, ищем \(b\) & Вычтите разность из уменьшаемого: \(b=a-c\). \\
+
+Произведение \(a\cdot b=c\) & Разделите произведение на известный множитель. \\
+
+Частное, ищем \(a\) & Умножьте частное на делитель: \(a=c\cdot b\). \\
+
+Частное, ищем \(b\) & Разделите делимое на частное: \(b=a:c\). \\
+
+Двухступенчатое уравнение & Раскручивайте снаружи внутрь: сначала сумма или разность, затем умножение или деление. \\
+
+Любое уравнение & Выполните проверку подстановкой. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

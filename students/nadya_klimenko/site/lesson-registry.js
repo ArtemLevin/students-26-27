@@ -4,6 +4,266 @@ export const ARCHIVE_PAGE_SIZE=10;
 const MONTHS_GENITIVE=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 
 export const LESSONS=[
+{
+  "date": "2026-12-19",
+  "ktpRefs": [],
+  "href": "19.12.26.html",
+  "title": "Делимость, остатки и последовательные проценты",
+  "navTitle": "Делимость, остатки и последовательные проценты",
+  "navSubtitle": "Деление с остатком и НОК, одновременные условия на остатки и делимость, последовательные изменения цены в процентах. Пособие содержит объяснения, примеры и тренировочный блок «Путь А» из 10 заданий.",
+  "summary": "Деление с остатком и НОК, одновременные условия на остатки и делимость, последовательные изменения цены в процентах. Пособие содержит объяснения, примеры и тренировочный блок «Путь А» из 10 заданий.",
+  "topics": [
+    "деление с остатком",
+    "НОК и задачи на одновременные остатки",
+    "дополнительное условие делимости",
+    "последовательные изменения цены в процентах"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "div_14",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "div_09",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "div_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ratio_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ratio_12",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ratio_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ratio_14",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "19.12.26.html",
+    "pdf": "../pdf_docs/19.12.26.pdf",
+    "tex": "../tex_docs/19.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-15",
+  "ktpRefs": [],
+  "href": "15.12.26.html",
+  "title": "Задачи на движение: математическая модель и составление уравнений",
+  "navTitle": "Задачи на движение: математическая модель и составление уравнений",
+  "navSubtitle": "Скорость, время и путь; встречное движение и движение в разных направлениях; догонка с задержкой выезда, таблица и уравнение.",
+  "summary": "Скорость, время и путь; встречное движение и движение в разных направлениях; догонка с задержкой выезда, таблица и уравнение.",
+  "topics": [
+    "Скорость, время, путь и единицы измерения",
+    "Скорость сближения и удаления",
+    "Движение в противоположных направлениях и проценты",
+    "Неодновременный выезд: догонка двумя способами",
+    "Табличная модель, преобразования уравнений и проверка"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "model_06",
+      "evidenceAnchor": "motion",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "dec_12",
+      "evidenceAnchor": "motion",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_07",
+      "evidenceAnchor": "directions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ratio_11",
+      "evidenceAnchor": "opposite",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "model_08",
+      "evidenceAnchor": "catchup",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "model_01",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "model_02",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "model_03",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_12",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "alg_13",
+      "evidenceAnchor": "equations",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_07",
+      "evidenceAnchor": "fractions",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "dec_08",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "model_16",
+      "evidenceAnchor": "catchup",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_14",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "strategy_02",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "strategy_10",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "15.12.26.html",
+    "pdf": "../pdf_docs/15.12.26.pdf",
+    "tex": "../tex_docs/15.12.26.tex",
+    "lab": "15.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-12",
+  "ktpRefs": [],
+  "href": "12.12.26.html",
+  "title": "Текстовые задачи. Табличный метод составления уравнений",
+  "navTitle": "Текстовые задачи. Табличный метод составления уравнений",
+  "navSubtitle": "Выбор неизвестной, таблицы покупок, движения и работы, доли целого и остатка, перекладывание. Пять задач повышенной сложности.",
+  "summary": "Выбор неизвестной, таблицы покупок, движения и работы, доли целого и остатка, перекладывание. Пять задач повышенной сложности.",
+  "topics": [
+    "От текста к уравнению",
+    "Покупки, движение и сравнение величин",
+    "Доли целого и остатка, уравнения с дробями",
+    "Производительность и совместная работа",
+    "Перекладывание и проверка"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "model_01",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_02",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_03",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_04",
+      "evidenceAnchor": "comparison",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_05",
+      "evidenceAnchor": "purchase",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_06",
+      "evidenceAnchor": "motion",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_10",
+      "evidenceAnchor": "work",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_11",
+      "evidenceAnchor": "work",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "model_12",
+      "evidenceAnchor": "fractions",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "frac_15",
+      "evidenceAnchor": "remainder",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_12",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_13",
+      "evidenceAnchor": "fractions",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "alg_14",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "strategy_02",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "strategy_10",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "12.12.26.html",
+    "pdf": "../pdf_docs/12.12.26.pdf",
+    "tex": "../tex_docs/12.12.26.tex",
+    "lab": "12.12.26-lab.html"
+  }
+},
   {
   "date": "2026-12-08",
   "ktpRefs": [],

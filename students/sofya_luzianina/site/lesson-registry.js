@@ -1,5 +1,247 @@
 export const LESSONS=[
 {
+  "date": "2026-12-25",
+  "ktpRefs": [],
+  "href": "25.12.26.html",
+  "title": "Мощность, КПД, закон сохранения энергии",
+  "navTitle": "Мощность, КПД, закон сохранения энергии",
+  "navSubtitle": "Мощность, КПД, закон сохранения энергии",
+  "summary": "Мощность, КПД, закон сохранения энергии",
+  "topics": [
+    "Мощность, КПД, закон сохранения энергии"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "energy_06",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "energy_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "energy_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "25.12.26.html",
+    "pdf": "../pdf_docs/25.12.26.pdf",
+    "tex": "../tex_docs/25.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-22",
+  "ktpRefs": [],
+  "href": "22.12.26.html",
+  "title": "Импульс. Реактивное движение",
+  "navTitle": "Импульс. Реактивное движение",
+  "navSubtitle": "Импульс. Реактивное движение",
+  "summary": "Импульс. Реактивное движение",
+  "topics": [
+    "Импульс. Реактивное движение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "energy_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "22.12.26.html",
+    "pdf": "../pdf_docs/22.12.26.pdf",
+    "tex": "../tex_docs/22.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-18",
+  "ktpRefs": [
+    "ktp-003",
+    "ktp-005",
+    "ktp-010",
+    "ktp-012"
+  ],
+  "href": "18.12.26.html",
+  "title": "Статика и закон сохранения импульса",
+  "navTitle": "Статика и закон сохранения импульса",
+  "navSubtitle": "Разобраны равновесие составного блока и бруска с предельным отношением масс, закон сохранения импульса в проекциях, абсолютно неупругий удар, перемещение человека по тележке, падение груза на тележку, бросок камня конькобежцем и гибридная задача на столкновение и горизонтальный бросок. В ходе занятия отработана гибридная задача. Подготовлено пособие с десятью домашними упражнениями; независимая оценка освоения не установлена.",
+  "summary": "Разобраны равновесие составного блока и бруска с предельным отношением масс, закон сохранения импульса в проекциях, абсолютно неупругий удар, перемещение человека по тележке, падение груза на тележку, бросок камня конькобежцем и гибридная задача на столкновение и горизонтальный бросок. В ходе занятия отработана гибридная задача. Подготовлено пособие с десятью домашними упражнениями; независимая оценка освоения не установлена.",
+  "topics": [
+    "Равновесие твёрдого тела и правило моментов",
+    "Составной блок и предельное равновесие бруска",
+    "Импульс тела и закон сохранения импульса",
+    "Абсолютно неупругое столкновение",
+    "Перемещение человека по тележке",
+    "Импульс в проекциях и горизонтальный бросок"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "statics_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "statics_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "statics_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "statics_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "dynamics_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "energy_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "energy_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "energy_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "kinematics_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "kinematics_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "kinematics_12",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "kinematics_14",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "exam_06",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "18.12.26.html",
+    "pdf": "../pdf_docs/18.12.26.pdf",
+    "tex": "../tex_docs/18.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-15",
+  "ktpRefs": [
+    "ktp-012"
+  ],
+  "href": "15.12.26.html",
+  "title": "Статика. Равновесие лестницы",
+  "navTitle": "Статика. Равновесие лестницы",
+  "navSubtitle": "Равновесие лестницы у гладкой стены, реакции опор, моменты сил, трение покоя и предел подъёма; расширенные модели с тягой, трением стены и роликом; 10 задач и цифровая лаборатория.",
+  "summary": "Равновесие лестницы у гладкой стены, реакции опор, моменты сил, трение покоя и предел подъёма; расширенные модели с тягой, трением стены и роликом; 10 задач и цифровая лаборатория.",
+  "topics": [
+    "Условия равновесия твёрдого тела",
+    "Моменты сил и плечи",
+    "Реакции опор и трение покоя",
+    "Предельное положение человека на лестнице",
+    "10 тренировочных задач"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "statics_01",
+      "evidenceAnchor": "equilibrium",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "statics_02",
+      "evidenceAnchor": "moment",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "statics_03",
+      "evidenceAnchor": "moment",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "statics_04",
+      "evidenceAnchor": "moment",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "dynamics_08",
+      "evidenceAnchor": "forces",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "dynamics_11",
+      "evidenceAnchor": "friction",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "15.12.26.html",
+    "pdf": "../pdf_docs/15.12.26.pdf",
+    "tex": "../tex_docs/15.12.26.tex",
+    "lab": "15.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-11",
+  "ktpRefs": [
+    "ktp-012"
+  ],
+  "href": "11.12.26.html",
+  "title": "Статика: момент силы и равновесие",
+  "navTitle": "Статика: момент силы и равновесие",
+  "navSubtitle": "Плечо и знак момента силы, равновесие рычага, выбор оси, наклонная доска, лестница, карандаш в стакане и колесо у ступеньки; 10 задач и цифровая лаборатория.",
+  "summary": "Плечо и знак момента силы, равновесие рычага, выбор оси, наклонная доска, лестница, карандаш в стакане и колесо у ступеньки; 10 задач и цифровая лаборатория.",
+  "topics": [
+    "Момент силы и плечо",
+    "Правило моментов и равновесие",
+    "Выбор оси и геометрия плеч"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "statics_02",
+      "evidenceAnchor": "moment",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "statics_03",
+      "evidenceAnchor": "balance",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "11.12.26.html",
+    "pdf": "../pdf_docs/11.12.26.pdf",
+    "tex": "../tex_docs/11.12.26.tex",
+    "lab": "11.12.26-lab.html"
+  }
+},
+{
   "date": "2026-11-30",
   "ktpRefs": [
     "ktp-006",

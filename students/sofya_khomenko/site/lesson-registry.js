@@ -5,6 +5,136 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
   {
+    "date": "2026-12-15",
+    "ktpRefs": [],
+    "href": "15.12.26.html",
+    "title": "Движение по воде: текстовые задачи",
+    "navTitle": "Движение по воде: текстовые задачи",
+    "navSubtitle": "Табличный метод: движение по течению и против, стоянки, разность и сумма времён, плот и задержка выхода. Дробно-рациональные уравнения, проверка корней и 10 тренировочных задач.",
+    "summary": "Табличный метод: движение по течению и против, стоянки, разность и сумма времён, плот и задержка выхода. Дробно-рациональные уравнения, проверка корней и 10 тренировочных задач.",
+    "topics": [
+      "Скорость относительно берега",
+      "Таблица скорость–время–путь",
+      "Сумма и разность времени",
+      "Стоянка и время рейса",
+      "Плот и неодновременный выход",
+      "Дробно-рациональное уравнение и отбор корней"
+    ],
+    "outcomes": [
+      {
+        "competencyId": "oge_12_03",
+        "evidenceAnchor": "foundation",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_01",
+        "evidenceAnchor": "algorithm",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_04",
+        "evidenceAnchor": "difference",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_12",
+        "evidenceAnchor": "restriction",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_13",
+        "evidenceAnchor": "sum-time",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_20_02",
+        "evidenceAnchor": "rational",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_09_07",
+        "evidenceAnchor": "discriminant",
+        "relation": "touched"
+      },
+      {
+        "competencyId": "oge_21_14",
+        "evidenceAnchor": "restriction",
+        "relation": "touched"
+      }
+    ],
+    "materials": {
+      "html": "15.12.26.html",
+      "pdf": "../pdf_docs/15.12.26.pdf",
+      "tex": "../tex_docs/15.12.26.tex",
+      "lab": "15.12.26-lab.html"
+    }
+  },
+  {
+    "date": "2026-12-08",
+    "ktpRefs": [],
+    "href": "08.12.26.html",
+    "title": "Текстовые задачи на движение: догонка и сравнение времени",
+    "navTitle": "Текстовые задачи на движение: догонка и сравнение времени",
+    "navSubtitle": "Табличный метод: движение вдогонку, удаление, разворот, одинаковый путь и неодновременный выезд. Согласование единиц, дробно-рациональные уравнения, 10 тренировочных задач.",
+    "summary": "Табличный метод: движение вдогонку, удаление, разворот, одинаковый путь и неодновременный выезд. Согласование единиц, дробно-рациональные уравнения, 10 тренировочных задач.",
+    "topics": [
+      "Таблица скорость–время–путь",
+      "Перевод единиц измерения",
+      "Движение вдогонку",
+      "Встреча после разворота",
+      "Разность времени на одинаковом пути",
+      "Неодновременный выезд"
+    ],
+    "outcomes": [
+      {
+        "competencyId": "oge_12_03",
+        "evidenceAnchor": "foundation",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_12_11",
+        "evidenceAnchor": "units",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_01",
+        "evidenceAnchor": "algorithm",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_03",
+        "evidenceAnchor": "catchup",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_02",
+        "evidenceAnchor": "turn",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_12",
+        "evidenceAnchor": "delay",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_13",
+        "evidenceAnchor": "same-route",
+        "relation": "practiced"
+      },
+      {
+        "competencyId": "oge_21_14",
+        "evidenceAnchor": "errors",
+        "relation": "touched"
+      }
+    ],
+    "materials": {
+      "html": "08.12.26.html",
+      "pdf": "../pdf_docs/08.12.26.pdf",
+      "tex": "../tex_docs/08.12.26.tex",
+      "lab": "08.12.26-lab.html"
+    }
+  },
+  {
     "date": "2026-12-06",
     "ktpRefs": [],
     "href": "06.12.26.html",

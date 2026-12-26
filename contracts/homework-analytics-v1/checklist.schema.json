@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "checklistId",
+    "assignmentId",
+    "revision",
+    "mode",
+    "leaves"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "checklistId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "assignmentId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "mode": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "practiceDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "leaves": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "itemId",
+          "stream",
+          "number",
+          "part",
+          "statement"
+        ],
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "stream": {
+            "enum": [
+              "exercise",
+              "formula"
+            ]
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "part": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "statement": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 2048
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Лаборатория по условной вероятности. Перебор последовательностей для накопленных сумм 4 и 5.">
+<title>Когда кубик наберёт нужную сумму · Николь Саркисьянц · 09.12.2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23783849'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --ground: #f5f1ed;
+    --paper: #fffcf8;
+    --ink: #252227;
+    --muted: #625a62;
+    --rule: #cfc4c9;
+    --accent: #783849;
+    --accent-soft: #efe3e7;
+    --accent-ink: #fffafc;
+    --signal: #176466;
+    --focus: #8d521b;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #19181c;
+    --paper: #26242b;
+    --ink: #f7eef2;
+    --muted: #cdc0c7;
+    --rule: #655963;
+    --accent: #f2b4c6;
+    --accent-soft: #433139;
+    --accent-ink: #301222;
+    --signal: #94dad4;
+    --focus: #ffd38b;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+  .frame { width: min(65rem, calc(100% - 2rem)); margin-inline: auto; }
+  a { color: var(--signal); text-underline-offset: .2em; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid var(--focus); outline-offset: 3px;
+  }
+  .skip { position: absolute; z-index: 1; inset: .5rem auto auto .5rem; transform: translateY(-160%); background: var(--paper); padding: .6rem; }
+  .skip:focus { transform: none; }
+  .topbar, .actions, .route, .lab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+  .topbar { justify-content: space-between; padding: .8rem 0; border-bottom: 1px solid var(--rule); }
+  .topbar a, .actions a, .route a { display: inline-flex; align-items: center; min-height: 44px; }
+  .action, button, select {
+    font: inherit; color: var(--ink); background: var(--paper);
+    border: 1px solid var(--rule); border-radius: .2rem; min-height: 44px; padding: .4rem .65rem;
+  }
+  button { cursor: pointer; }
+  button:hover, summary:hover { background: var(--accent-soft); }
+  .primary { padding: .45rem .8rem; background: var(--accent); color: var(--accent-ink); border-radius: .2rem; font-weight: 650; }
+  .masthead { padding: clamp(2rem, 6vw, 4.25rem) 0 1.7rem; }
+  .kicker { font: .85rem/1.5 ui-monospace, monospace; color: var(--accent); }
+  h1, h2, h3 { line-height: 1.16; }
+  h1 { max-width: 24ch; margin: .55rem 0 1rem; font-size: clamp(2rem, 5vw, 3.75rem); letter-spacing: -.025em; }
+  h2 { margin: 0 0 .85rem; font-size: clamp(1.46rem, 3vw, 2.15rem); color: var(--accent); }
+  h3 { margin: 1.15rem 0 .45rem; font-size: 1.14rem; }
+  p { margin: .45rem 0 .85rem; }
+  .lead { max-width: 54ch; color: var(--muted); font-size: 1.13rem; }
+  .route { border-block: 1px solid var(--rule); padding: .35rem 0; font-size: .92rem; }
+  section { padding: clamp(1.5rem, 4vw, 2.5rem) 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
+  .formula { min-width: 0; overflow-x: auto; background: var(--paper); border-inline-start: 3px solid var(--signal); margin: .7rem 0; padding: .5rem .85rem; }
+  .examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1.5rem; align-items: start; }
+  .examples > * { min-width: 0; }
+  figure { margin: .7rem 0; border: 1px solid var(--rule); background: var(--paper); padding: .75rem; }
+  figure svg, figure img { display: block; width: 100%; height: auto; }
+  figure svg { max-height: 14rem; }
+  figcaption, .note { color: var(--muted); }
+  .diagram, .highlight, .cut { stroke-width: 2; stroke-linejoin: round; }
+  .diagram { fill: none; stroke: var(--ink); }
+  .highlight { fill: none; stroke: var(--accent); stroke-width: 3; }
+  .cut { fill: var(--accent-soft); stroke: var(--accent); }
+  .hidden-edge { stroke-dasharray: 6 5; }
+  svg text { fill: var(--ink); font: 15px system-ui, sans-serif; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th, td { padding: .45rem .65rem; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+  .table-wrap { min-width: 0; overflow-x: auto; margin: .8rem 0; }
+  details { margin: .55rem 0; padding: 0 .45rem; border-left: 2px solid var(--rule); }
+  summary { min-height: 44px; padding: .5rem; color: var(--signal); cursor: pointer; }
+  .practice, .checklist { padding-inline-start: 1.5rem; }
+  .practice > li { padding: .65rem .15rem; border-bottom: 1px solid var(--rule); }
+  .practice > li:last-child { border-bottom: 0; }
+  .checklist label { display: flex; align-items: flex-start; gap: .7rem; min-height: 44px; padding: .35rem 0; }
+  input[type="checkbox"] { margin-top: .3rem; width: 1.1rem; height: 1.1rem; accent-color: var(--accent); flex: none; }
+  .quick-check { margin-top: 1.1rem; }
+  .quick-check label { display: block; font-weight: 650; margin-bottom: .35rem; }
+  select { max-width: 100%; }
+  .quick-check p { min-height: 1.6em; }
+  output { color: var(--signal); font-weight: 700; }
+  .lab-controls { align-items: end; padding: .7rem 0; }
+  .lab-controls label { display: block; font-weight: 650; }
+  .lab-controls select { display: block; margin-top: .3rem; }
+  .readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin-block: 1rem; }
+  .readout div { border-block-start: 2px solid var(--rule); padding: .55rem 0; }
+  .readout dd { margin: .15rem 0 0; font: 700 clamp(1rem, 3.25vw, 1.5rem)/1.4 ui-monospace, monospace; }
+  .lab-table tr[data-selected] { background: var(--accent-soft); }
+  .lab-table .weight { width: 31%; }
+  .lab-table meter { display: block; width: min(100%, 12rem); height: .85rem; accent-color: var(--signal); }
+  footer { padding: 1.5rem 0; color: var(--muted); font-size: .9rem; }
+  @media (max-width: 650px) {
+    .frame { width: calc(100% - 1.4rem); }
+    .examples { grid-template-columns: minmax(0, 1fr); }
+    .route { gap: .1rem .7rem; }
+    th, td { padding-inline: .35rem; }
+    .lab-table .weight { width: auto; }
+  }
+  @media print {
+    :root, :root[data-theme="dark"] { color-scheme: light; --ground: #fff; --paper: #fff; --ink: #111; --muted: #333; --rule: #aaa; --accent: #222; --signal: #222; --accent-soft: #eee; }
+    .frame { width: 100%; }
+    .topbar, .actions, .route, .skip, .lab-controls, .quick-check { display: none; }
+    section { padding-block: 1rem; }
+    .masthead { padding-top: 0; }
+    figure, .formula, tr { break-inside: avoid; }
+    details::details-content { content-visibility: visible; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">К содержанию</a>
+<div class="frame">
+<header class="topbar">
+  <a href="09.12.26.html">← Вернуться к занятию</a>
+  <button id="theme" type="button" aria-pressed="false">Тёмная тема</button>
+</header>
+<main id="content" tabindex="-1">
+<header class="masthead">
+  <p class="kicker"><time datetime="2026-12-09">9 декабря 2026</time> · Цифровая лаборатория</p>
+  <h1>Когда кубик наберёт нужную сумму</h1>
+  <p class="lead">Выберите сумму из урока и число бросков. Сравните вклад выбранной строки в вероятность достижения суммы.</p>
+  <div class="actions">
+    <a href="#sum-four">Сумма 4 · пример</a>
+    <a href="#sum-five">Сумма 5 · задача 10</a>
+    <a href="09.12.26.html#probability">К разбору формулы</a>
+  </div>
+</header>
+<section id="experiment" aria-labelledby="experiment-title">
+  <h2 id="experiment-title">Перебор исходов</h2>
+  <p id="sum-four">Бросков всего десять. Сумма очков растёт с каждым броском, поэтому заданное значение может встретиться только один раз.</p>
+  <div class="lab-controls" id="sum-five">
+    <label for="target">Заданная сумма
+      <select id="target"><option value="4">4</option><option value="5">5</option></select>
+    </label>
+    <label for="rolls">Бросков до достижения
+      <select id="rolls"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+    </label>
+    <button id="reset" type="button">Сбросить</button>
+  </div>
+  <noscript><p>Для смены параметров включите JavaScript. Исходный пример приведён на <a href="09.12.26.html#probability">странице занятия</a>.</p></noscript>
+  <dl class="readout" aria-live="polite">
+    <div><dt>Вероятность по строке</dt><dd><output id="selected-weight">1/12</output></dd></div>
+    <div><dt>Вероятность достижения</dt><dd><output id="total-weight">343/1296</output></dd></div>
+    <div><dt>Условная вероятность</dt><dd><output id="conditional">108/343</output></dd></div>
+  </dl>
+  <div class="table-wrap">
+    <table class="lab-table">
+      <thead><tr><th scope="col">Броски</th><th scope="col">Вариантов</th><th scope="col" class="weight">Вероятность</th></tr></thead>
+      <tbody id="lab-rows">
+        <tr><th scope="row">1</th><td>1</td><td>1/6</td></tr>
+        <tr data-selected><th scope="row">2</th><td>3</td><td>3/36</td></tr>
+        <tr><th scope="row">3</th><td>3</td><td>3/216</td></tr>
+        <tr><th scope="row">4</th><td>1</td><td>1/1296</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong id="sequence-title">Последовательности за два броска</strong></p>
+  <p id="sequences">(1, 3), (2, 2), (3, 1)</p>
+  <p class="note">Упорядоченные последовательности одной длины имеют одинаковую вероятность <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup></math>. Для условной вероятности делим вклад выделенной строки на сумму вкладов всех строк.</p>
+</section>
+</main>
+<footer>09.12.2026 · Лёвин Артём Александрович эксклюзивно для Николь Саркисьянц</footer>
+</div>
+<script>
+(() => {
+  const themeToggle = document.getElementById('theme');
+  const themeKey = 'nikol-dashboard-theme-v1';
+
+  function applyTheme(theme) {
+    const dark = theme === 'dark';
+    document.documentElement.dataset.theme = theme;
+    themeToggle.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+    themeToggle.setAttribute('aria-pressed', String(dark));
+  }
+
+  try {
+    applyTheme(localStorage.getItem(themeKey) === 'dark' ? 'dark' : 'light');
+  } catch {
+    applyTheme('light');
+  }
+  themeToggle.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+    try { localStorage.setItem(themeKey, theme); } catch {}
+  });
+
+  const target = document.getElementById('target');
+  const rolls = document.getElementById('rolls');
+  const labRows = document.getElementById('lab-rows');
+
+  function sequences(sum, length) {
+    if (length === 0) return sum === 0 ? [[]] : [];
+    if (sum < length || sum > 6 * length) return [];
+    return [1, 2, 3, 4, 5, 6].flatMap(face =>
+      sequences(sum - face, length - 1).map(rest => [face, ...rest])
+    );
+  }
+
+  function fraction(numerator, denominator) {
+    let a = numerator;
+    let b = denominator;
+    while (b) [a, b] = [b, a % b];
+    return denominator === a ? String(numerator / a) : (numerator / a) + '/' + (denominator / a);
+  }
+
+  function updateOptions(preferredLength) {
+    const maxLength = Number(target.value);
+    rolls.replaceChildren(...Array.from({ length: maxLength }, (_, i) => new Option(String(i + 1))));
+    rolls.value = String(Math.min(preferredLength, maxLength));
+  }
+
+  function render() {
+    const sum = Number(target.value);
+    const selectedLength = Number(rolls.value);
+    const commonDenominator = 6 ** sum;
+    const rows = Array.from({ length: sum }, (_, i) => {
+      const length = i + 1;
+      const values = sequences(sum, length);
+      return { length, values, weight: values.length * 6 ** (sum - length) };
+    });
+    const total = rows.reduce((accumulator, row) => accumulator + row.weight, 0);
+    const selected = rows[selectedLength - 1];
+    document.getElementById('selected-weight').textContent = fraction(selected.weight, commonDenominator);
+    document.getElementById('total-weight').textContent = fraction(total, commonDenominator);
+    document.getElementById('conditional').textContent = fraction(selected.weight, total);
+    document.getElementById('sequence-title').textContent = 'Последовательности при числе бросков ' + selectedLength;
+    document.getElementById('sequences').textContent = selected.values.map(values => '(' + values.join(', ') + ')').join(', ');
+
+    labRows.replaceChildren(...rows.map(data => {
+      const row = document.createElement('tr');
+      if (data.length === selectedLength) row.setAttribute('data-selected', '');
+      const heading = document.createElement('th');
+      heading.scope = 'row';
+      heading.textContent = data.length;
+      const count = document.createElement('td');
+      count.textContent = data.values.length;
+      const probability = document.createElement('td');
+      probability.textContent = data.values.length + '/' + 6 ** data.length;
+      const bar = document.createElement('meter');
+      bar.max = total;
+      bar.value = data.weight;
+      bar.setAttribute('aria-label', 'Доля вероятности для числа бросков ' + data.length);
+      probability.append(bar);
+      row.append(heading, count, probability);
+      return row;
+    }));
+  }
+
+  function setExample(sum) {
+    target.value = String(sum);
+    updateOptions(sum === 5 ? 3 : 2);
+    render();
+  }
+
+  function openLinkedExample() { setExample(location.hash === '#sum-five' ? 5 : 4); }
+  target.addEventListener('change', () => { updateOptions(Number(rolls.value)); render(); });
+  rolls.addEventListener('change', render);
+  for (const link of document.querySelectorAll('a[href="#sum-four"], a[href="#sum-five"]')) {
+    link.addEventListener('click', () => { if (location.hash === link.hash) openLinkedExample(); });
+  }
+  document.getElementById('reset').addEventListener('click', () => {
+    if (location.hash) history.replaceState(null, '', location.href.split('#')[0]);
+    setExample(4);
+  });
+  window.addEventListener('hashchange', openLinkedExample);
+  openLinkedExample();
+})();
+</script>
+</body>
+</html>

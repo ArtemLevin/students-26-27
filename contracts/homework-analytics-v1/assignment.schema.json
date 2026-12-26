@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "studentKey",
+    "subject",
+    "issuedAt",
+    "timezone",
+    "state",
+    "revision",
+    "createdBy",
+    "sourceRef",
+    "items"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "studentKey": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "subject": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 2048
+    },
+    "issuedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "dueAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timezone": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 2048
+    },
+    "state": {
+      "enum": [
+        "draft",
+        "active",
+        "closed",
+        "cancelled"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "createdBy": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "sourceRef": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "lessonRef": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 2048
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 2048
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "ordinal",
+          "title",
+          "obligation",
+          "competencyIds",
+          "rubricVersion"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ordinal": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 2048
+          },
+          "obligation": {
+            "enum": [
+              "required",
+              "optional",
+              "excused",
+              "cancelled"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 2048
+          },
+          "competencyIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 2048
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "rubricVersion": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 2048
+          }
+        }
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  }
+}

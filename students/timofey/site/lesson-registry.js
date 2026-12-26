@@ -3,6 +3,471 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-25",
+  "ktpRefs": [],
+  "href": "25.12.26.html",
+  "title": "Неравенства повышенной сложности. Повторение",
+  "navTitle": "Неравенства повышенной сложности. Повторение",
+  "navSubtitle": "Неравенства повышенной сложности. Повторение",
+  "summary": "Неравенства повышенной сложности. Повторение",
+  "topics": [
+    "Неравенства повышенной сложности. Повторение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t6_log_properties",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Логарифмические преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_radical",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Неравенства с радикалами",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_exp",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Показательные неравенства",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "25.12.26.html",
+    "pdf": "../pdf_docs/25.12.26.pdf",
+    "tex": "../tex_docs/25.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-19",
+  "ktpRefs": [],
+  "href": "19.12.26.html",
+  "title": "Задачи тестовой части ЕГЭ: движение, растворы, графики, производная, тригонометрия",
+  "navTitle": "Задачи тестовой части ЕГЭ: движение, растворы, графики, производная, тригонометрия",
+  "navSubtitle": "Пособие по задачам тестовой части профильного ЕГЭ: разобраны схемы движения, смешивание растворов, восстановление линейной функции по точкам, поиск минимума показательной функции и решение тригонометрических уравнений. На страницах 9–10 приведены десять тренировочных задач. Результаты самостоятельного выполнения не представлены.",
+  "summary": "Пособие по задачам тестовой части профильного ЕГЭ: разобраны схемы движения, смешивание растворов, восстановление линейной функции по точкам, поиск минимума показательной функции и решение тригонометрических уравнений. На страницах 9–10 приведены десять тренировочных задач. Результаты самостоятельного выполнения не представлены.",
+  "topics": [
+    "Движение по прямой: встреча и догонка",
+    "Растворы и массовая доля вещества",
+    "Линейная функция: коэффициенты и пересечение графиков",
+    "Минимум показательной функции и производная",
+    "Тригонометрические уравнения и формула двойного угла"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t10_line",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Движение по прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_percent",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Проценты, сплавы и смеси",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_linear",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Линейные функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_intersections",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Число точек пересечения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_extrema",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Точки экстремума",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t12_exp_log",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Показательные и логарифмические функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_trigonometric",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Тригонометрические уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_double_angle",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Формулы двойного угла",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "19.12.26.html",
+    "pdf": "../pdf_docs/19.12.26.pdf",
+    "tex": "../tex_docs/19.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-18",
+  "ktpRefs": [],
+  "href": "18.12.26.html",
+  "title": "Повторение методов профильного ЕГЭ",
+  "navTitle": "Повторение методов профильного ЕГЭ",
+  "navSubtitle": "Комплексное повторение методов профильного ЕГЭ: планиметрия, векторы, стереометрия, вероятность, логарифмы, тригонометрия, производная, вычислительные преобразования, задачи на совместную работу и графики. Разобраны классные примеры; особое внимание уделено знаку производной, угловому коэффициенту касательной, ОДЗ и вычислениям без калькулятора. Подготовлены 10 тренировочных заданий. Итоговая независимая диагностика устойчивого освоения отсутствует.",
+  "summary": "Комплексное повторение методов профильного ЕГЭ: планиметрия, векторы, стереометрия, вероятность, логарифмы, тригонометрия, производная, вычислительные преобразования, задачи на совместную работу и графики. Разобраны классные примеры; особое внимание уделено знаку производной, угловому коэффициенту касательной, ОДЗ и вычислениям без калькулятора. Подготовлены 10 тренировочных заданий. Итоговая независимая диагностика устойчивого освоения отсутствует.",
+  "topics": [
+    "Касательная к окружности, центральные и вписанные углы",
+    "Координаты, линейные комбинации и длина векторов",
+    "Объёмы пирамид и параллелепипеда: метод вычитания",
+    "Независимые события: вероятность срабатывания ровно одного датчика",
+    "Логарифмические уравнения и ОДЗ",
+    "Тригонометрические преобразования: приведение и двойной угол",
+    "Производная: монотонность, график и касательная",
+    "Сокращение выражений и вычисление дискриминанта",
+    "Совместная работа: трубы и бассейн",
+    "Чтение графиков: метод узловых точек"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t1_right",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Прямоугольный треугольник",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_tangent",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Касательная, хорда и секущая",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_circle_angles",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Центральные и вписанные углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_coordinates",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Координаты вектора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_operations",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Сложение и умножение векторов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_linear_combo",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Линейные комбинации",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t2_length",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Длина вектора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_box",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Прямоугольный параллелепипед",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_pyramid",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Пирамида",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_composite_volume",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Объём составного многогранника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_sum",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Сложение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_product",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Умножение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_complement",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Противоположное событие",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_reliability",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Надёжность систем и приборов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_logarithmic",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Логарифмические уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_log_properties",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Логарифмические преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_definition",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Определение и свойства логарифма",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_trig_values",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Значения тригонометрических выражений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_trig_num",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Числовые тригонометрические преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_reduction",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Формулы приведения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_double_angle",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Формулы двойного угла",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_derivative_graph",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "График производной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_monotonicity",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Возрастание и убывание",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_interpret",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Графики f и f′",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_geometric",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Геометрический смысл производной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_tangent",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Касательная к графику",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_linear_quad",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Линейные, квадратные и кубические",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_algebra",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Алгебраические выражения и дроби",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_work",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Совместная работа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_pipes",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Трубы и бассейны",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_hyperbola",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Гиперболы",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "18.12.26.html",
+    "pdf": "../pdf_docs/18.12.26.pdf",
+    "tex": "../tex_docs/18.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-12",
+  "ktpRefs": [],
+  "href": "12.12.26.html",
+  "title": "Трапеция: ключевые методы решения задач",
+  "navTitle": "Трапеция: ключевые методы решения задач",
+  "navSubtitle": "Проекции в равнобедренной трапеции, середины диагоналей, вписанная окружность, равенство площадей и 10 тренировочных задач.",
+  "summary": "Проекции в равнобедренной трапеции, середины диагоналей, вписанная окружность, равенство площадей и 10 тренировочных задач.",
+  "topics": [
+    "Проекции в равнобедренной трапеции",
+    "Диагональ, высота и площадь",
+    "Середины диагоналей",
+    "Трапеция, описанная около окружности",
+    "Отношение площадей"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t1_trapezoid",
+      "evidenceAnchor": "projections",
+      "relation": "practiced",
+      "label": "Проекции и средняя линия трапеции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_right",
+      "evidenceAnchor": "diagonal",
+      "relation": "practiced",
+      "label": "Прямоугольный треугольник, проекции и тригонометрия",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_isosceles",
+      "evidenceAnchor": "diagonal",
+      "relation": "touched",
+      "label": "Прямоугольный равнобедренный треугольник",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_medians",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Биссектрисы углов и высота к гипотенузе",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_incircle",
+      "evidenceAnchor": "circle",
+      "relation": "practiced",
+      "label": "Вписанная окружность и биссектрисы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_tangent",
+      "evidenceAnchor": "circle",
+      "relation": "touched",
+      "label": "Радиус к касательной и равенство отрезков касательных",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t1_parallelogram",
+      "evidenceAnchor": "equal-areas",
+      "relation": "practiced",
+      "label": "Параллелограмм ABNM и общая высота",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t17_quads",
+      "evidenceAnchor": "midpoints",
+      "relation": "touched",
+      "label": "Средние линии и дополнительные построения в трапеции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t17_in_quads",
+      "evidenceAnchor": "circle-area",
+      "relation": "practiced",
+      "label": "Описанная около окружности равнобедренная трапеция",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t17_circle_quad_mix",
+      "evidenceAnchor": "circle",
+      "relation": "practiced",
+      "label": "Перпендикулярные биссектрисы и вписанная окружность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t17_area_ratios",
+      "evidenceAnchor": "equal-areas",
+      "relation": "practiced",
+      "label": "Сведение равенства площадей к уравнению",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "12.12.26.html",
+    "pdf": "../pdf_docs/12.12.26.pdf",
+    "tex": "../tex_docs/12.12.26.tex",
+    "lab": "12.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-05",
   "ktpRefs": [],
   "href": "05.12.26.html",

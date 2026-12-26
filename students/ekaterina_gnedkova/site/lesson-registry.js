@@ -5,6 +5,269 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-25",
+  "ktpRefs": [],
+  "href": "25.12.26.html",
+  "title": "Цилиндр, конус",
+  "navTitle": "Цилиндр, конус",
+  "navSubtitle": "Цилиндр, конус",
+  "summary": "Цилиндр, конус",
+  "topics": [
+    "Цилиндр, конус"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_03_013",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_014",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "25.12.26.html",
+    "pdf": "../pdf_docs/25.12.26.pdf",
+    "tex": "../tex_docs/25.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-22",
+  "ktpRefs": [],
+  "href": "22.12.26.html",
+  "title": "Объем и площадь составных фигур",
+  "navTitle": "Объем и площадь составных фигур",
+  "navSubtitle": "Объем и площадь составных фигур",
+  "summary": "Объем и площадь составных фигур",
+  "topics": [
+    "Объем и площадь составных фигур"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_15_014",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_15_015",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "22.12.26.html",
+    "pdf": "../pdf_docs/22.12.26.pdf",
+    "tex": "../tex_docs/22.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-18",
+  "ktpRefs": [],
+  "href": "18.12.26.html",
+  "title": "Правильные пирамиды. Площади и объёмы",
+  "navTitle": "Правильные пирамиды. Площади и объёмы",
+  "navSubtitle": "Продолжение стереометрии: правильные пирамиды, геометрия основания, площадь поверхности, объём, подобие и отношения объёмов. Чек-лист с 10 упражнениями для закрепления.",
+  "summary": "Продолжение стереометрии: правильные пирамиды, геометрия основания, площадь поверхности, объём, подобие и отношения объёмов. Чек-лист с 10 упражнениями для закрепления.",
+  "topics": [
+    "Правильные пирамиды: высота, апофема и боковое ребро",
+    "Площади и объёмы треугольной, четырёхугольной и шестиугольной пирамид",
+    "Правильный тетраэдр и масштабирование",
+    "Сравнение объёмов части и целой пирамиды"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_03_004",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_005",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_006",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_03_010",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_03_012",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_016",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_01_002",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_006",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_01_009",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_01_020",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_022",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "18.12.26.html",
+    "pdf": "../pdf_docs/18.12.26.pdf",
+    "tex": "../tex_docs/18.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-15",
+  "ktpRefs": [],
+  "href": "15.12.26.html",
+  "title": "Правильная треугольная пирамида. Объём и площадь поверхности",
+  "navTitle": "Правильная треугольная пирамида. Объём и площадь поверхности",
+  "navSubtitle": "Высота, апофема и боковое ребро правильной треугольной пирамиды; три прямоугольных треугольника, объём, площадь поверхности и выбор основания тетраэдра. 10 задач и цифровая лаборатория.",
+  "summary": "Высота, апофема и боковое ребро правильной треугольной пирамиды; три прямоугольных треугольника, объём, площадь поверхности и выбор основания тетраэдра. 10 задач и цифровая лаборатория.",
+  "topics": [
+    "Объём призмы и отношение объёмов",
+    "Правильная треугольная пирамида: высота и апофема",
+    "Теорема Пифагора в стереометрии",
+    "Объём и площадь поверхности пирамиды",
+    "Тетраэдр: выбор удобной грани-основания"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_03_011",
+      "evidenceAnchor": "prism",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_004",
+      "evidenceAnchor": "geometry",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_005",
+      "evidenceAnchor": "geometry",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_010",
+      "evidenceAnchor": "surface",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "ege27_03_012",
+      "evidenceAnchor": "volume",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_006",
+      "evidenceAnchor": "tetrahedron",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "15.12.26.html",
+    "pdf": "../pdf_docs/15.12.26.pdf",
+    "tex": "../tex_docs/15.12.26.tex",
+    "lab": "15.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-11",
+  "ktpRefs": [],
+  "href": "11.12.26.html",
+  "title": "Куб и прямые призмы",
+  "navTitle": "Куб и прямые призмы",
+  "navSubtitle": "Площади, объёмы и сечения: куб, основания прямых призм, средняя линия треугольника, большая диагональ шестиугольника. 10 задач и цифровая лаборатория.",
+  "summary": "Площади, объёмы и сечения: куб, основания прямых призм, средняя линия треугольника, большая диагональ шестиугольника. 10 задач и цифровая лаборатория.",
+  "topics": [
+    "Куб: площади, объём и диагонали",
+    "Прямая призма: площадь основания, периметр и высота",
+    "Ромб: сторона и площадь по диагоналям",
+    "Правильный шестиугольник: диагонали и площадь",
+    "Сечения призм и отношения одноимённых величин"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_03_001",
+      "evidenceAnchor": "cube",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_003",
+      "evidenceAnchor": "sections",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_010",
+      "evidenceAnchor": "rhombus",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_03_011",
+      "evidenceAnchor": "prism",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_002",
+      "evidenceAnchor": "rhombus",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_006",
+      "evidenceAnchor": "prism",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_011",
+      "evidenceAnchor": "sections",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_020",
+      "evidenceAnchor": "rhombus",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_022",
+      "evidenceAnchor": "rhombus",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_01_010",
+      "evidenceAnchor": "sections",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "11.12.26.html",
+    "pdf": "../pdf_docs/11.12.26.pdf",
+    "tex": "../tex_docs/11.12.26.tex",
+    "lab": "11.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-05",
   "ktpRefs": [],
   "href": "05.12.26.html",
@@ -96,6 +359,96 @@ export const LESSONS=[
     "pdf": "../pdf_docs/05.12.26.pdf",
     "tex": "../tex_docs/05.12.26.tex",
     "lab": "05.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-11-17",
+  "ktpRefs": [],
+  "href": "17.11.26.html",
+  "title": "Деревья вероятностей",
+  "navTitle": "Деревья вероятностей",
+  "navSubtitle": "Екатерина Гнедкова. Деревья вероятностей, полная вероятность, медицинские тесты, игры, последовательные испытания и десять тренировочных задач. 17 ноября 2026 года.",
+  "summary": "Екатерина Гнедкова. Деревья вероятностей, полная вероятность, медицинские тесты, игры, последовательные испытания и десять тренировочных задач. 17 ноября 2026 года.",
+  "topics": [
+    "дерево вероятностей и последовательные испытания",
+    "формула полной вероятности и диагностические тесты",
+    "обратные задачи с неизвестной долей группы",
+    "таблица исходов двух игр",
+    "повторные попытки и противоположное событие",
+    "извлечение без возвращения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "ege27_04_003",
+      "evidenceAnchor": "rules",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_04_004",
+      "evidenceAnchor": "rules",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_04_007",
+      "evidenceAnchor": "rules",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_04_008",
+      "evidenceAnchor": "draw",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_04_009",
+      "evidenceAnchor": "tree",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_04_010",
+      "evidenceAnchor": "trials",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_04_011",
+      "evidenceAnchor": "draw",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_04_013",
+      "evidenceAnchor": "trials",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_05_001",
+      "evidenceAnchor": "diagnostics",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_05_005",
+      "evidenceAnchor": "tree",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_05_011",
+      "evidenceAnchor": "trials",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_05_015",
+      "evidenceAnchor": "draw",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ege27_05_016",
+      "evidenceAnchor": "tree",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "17.11.26.html",
+    "pdf": "../pdf_docs/17.11.26.pdf",
+    "tex": "../tex_docs/17.11.26.tex",
+    "lab": "17.11.26-lab.html"
   }
 },
 {

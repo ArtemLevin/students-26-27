@@ -5,6 +5,700 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-24",
+  "ktpRefs": [],
+  "href": "24.12.26.html",
+  "title": "Планиметрия",
+  "navTitle": "Планиметрия",
+  "navSubtitle": "Планиметрия",
+  "summary": "Планиметрия",
+  "topics": [
+    "Планиметрия"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "pl_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Вертикальные и смежные углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "pl_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Равнобедренный треугольник",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "pladv_09",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Теорема синусов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "pladv_10",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Теорема косинусов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "pl_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Площадь треугольника по двум сторонам и углу",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "24.12.26.html",
+    "pdf": "../pdf_docs/24.12.26.pdf",
+    "tex": "../tex_docs/24.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-21",
+  "ktpRefs": [],
+  "href": "21.12.26.html",
+  "title": "Векторы, вероятности и математические модели",
+  "navTitle": "Векторы, вероятности и математические модели",
+  "navSubtitle": "Векторы, вероятности и математические модели",
+  "summary": "Векторы, вероятности и математические модели",
+  "topics": [
+    "Векторы, вероятности и математические модели"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "vec_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Координаты вектора",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Длина вектора",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Сложение векторов",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Вычитание векторов",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Умножение вектора на число",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "vec_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Скалярное произведение",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "prob_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Классическая вероятность",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "prob_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Интерпретация вероятности по условию",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "prob_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Противоположное событие",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "cprob_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Правило сложения несовместных событий",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "cprob_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Правило умножения независимых событий",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "cprob_09",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Дерево вероятностей",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "cprob_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Событие «хотя бы одно» через дополнение",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Умножение степеней с одинаковым основанием",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Степень степени",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Иррациональное уравнение с одним радикалом",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "app_12",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Физическая формула и ограничения",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "app_15",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Проверка допустимости полученного значения",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Равномерное движение: S = vt",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Смеси и сплавы",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "text_15",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Разбавление раствора",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "func_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Обратная пропорциональность",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "21.12.26.html",
+    "pdf": "../pdf_docs/21.12.26.pdf",
+    "tex": "../tex_docs/21.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-16",
+  "ktpRefs": [],
+  "href": "16.12.26.html",
+  "title": "Комплексное повторение ЕГЭ",
+  "navTitle": "Комплексное повторение ЕГЭ",
+  "navSubtitle": "Степенные преобразования, координаты и длины векторов, иррациональные уравнения, метод позиций, формула Бернулли и задачи на производительность.",
+  "summary": "Степенные преобразования, координаты и длины векторов, иррациональные уравнения, метод позиций, формула Бернулли и задачи на производительность.",
+  "topics": [
+    "Степенные преобразования",
+    "Координаты и длины векторов",
+    "Иррациональные уравнения",
+    "Метод позиций",
+    "Формула Бернулли",
+    "Производительность"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "calc_03",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Умножение степеней с одинаковым основанием",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_04",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Деление степеней с одинаковым основанием",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_05",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Произведение степеней с одинаковым показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_08",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Отрицательный показатель степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_12",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Разложение числа и приведение к общему основанию",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_24",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Комбинированные преобразования выражений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "vec_01",
+      "evidenceAnchor": "vectors",
+      "relation": "practiced",
+      "label": "Координаты вектора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "vec_02",
+      "evidenceAnchor": "vectors",
+      "relation": "practiced",
+      "label": "Длина вектора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "vec_04",
+      "evidenceAnchor": "vectors",
+      "relation": "practiced",
+      "label": "Вычитание векторов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "vec_05",
+      "evidenceAnchor": "vectors",
+      "relation": "practiced",
+      "label": "Умножение вектора на число",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "equations",
+      "relation": "practiced",
+      "label": "Квадратное уравнение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_07",
+      "evidenceAnchor": "equations",
+      "relation": "practiced",
+      "label": "Иррациональное уравнение с одним радикалом",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_21",
+      "evidenceAnchor": "equations",
+      "relation": "practiced",
+      "label": "Отбор корней по ОДЗ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_22",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Проверка полученных корней",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "prob_01",
+      "evidenceAnchor": "positions",
+      "relation": "practiced",
+      "label": "Классическая вероятность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "prob_02",
+      "evidenceAnchor": "positions",
+      "relation": "practiced",
+      "label": "Равновозможные исходы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "prob_03",
+      "evidenceAnchor": "positions",
+      "relation": "practiced",
+      "label": "Подсчёт благоприятных исходов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_07",
+      "evidenceAnchor": "bernoulli",
+      "relation": "practiced",
+      "label": "Три и более независимых испытания",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "cprob_08",
+      "evidenceAnchor": "bernoulli",
+      "relation": "practiced",
+      "label": "Схема Бернулли для малого числа испытаний",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "text_10",
+      "evidenceAnchor": "work",
+      "relation": "practiced",
+      "label": "Производительность и время работы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "text_20",
+      "evidenceAnchor": "work",
+      "relation": "practiced",
+      "label": "Составление уравнения по условию",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_06",
+      "evidenceAnchor": "work",
+      "relation": "touched",
+      "label": "Дробно-рациональное уравнение и ОДЗ",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "16.12.26.html",
+    "pdf": "../pdf_docs/16.12.26.pdf",
+    "tex": "../tex_docs/16.12.26.tex",
+    "lab": "16.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-14",
+  "ktpRefs": [],
+  "href": "14.12.26.html",
+  "title": "Векторы, иррациональные уравнения и степенные преобразования",
+  "navTitle": "Векторы, иррациональные уравнения и степенные преобразования",
+  "navSubtitle": "Скалярное произведение и косинус угла, отбор корней, дробные показатели степеней, подстановка в формулы и самопроверка. Десять задач для закрепления.",
+  "summary": "Скалярное произведение и косинус угла, отбор корней, дробные показатели степеней, подстановка в формулы и самопроверка. Десять задач для закрепления.",
+  "topics": [
+    "Скалярное произведение векторов",
+    "Косинус угла между векторами",
+    "Иррациональные уравнения",
+    "Степени и корни",
+    "Задачи с готовыми формулами",
+    "Самопроверка"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "vec_02",
+      "evidenceAnchor": "vectors",
+      "relation": "practiced",
+      "label": "Длина вектора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "vec_07",
+      "evidenceAnchor": "vectors",
+      "relation": "practiced",
+      "label": "Скалярное произведение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "vec_08",
+      "evidenceAnchor": "vectors",
+      "relation": "practiced",
+      "label": "Косинус угла между векторами",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "equations",
+      "relation": "practiced",
+      "label": "Квадратное уравнение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_07",
+      "evidenceAnchor": "equations",
+      "relation": "practiced",
+      "label": "Иррациональное уравнение с одним радикалом",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_21",
+      "evidenceAnchor": "equations",
+      "relation": "practiced",
+      "label": "Отбор корней по ОДЗ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "eq_22",
+      "evidenceAnchor": "equations",
+      "relation": "touched",
+      "label": "Проверка полученных корней",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_03",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Умножение степеней с одинаковым основанием",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_04",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Деление степеней с одинаковым основанием",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_10",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Корень как степень с дробным показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_11",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Дробный показатель степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_12",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Разложение числа и приведение к общему основанию",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_24",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Комбинированные преобразования выражений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "app_01",
+      "evidenceAnchor": "applied",
+      "relation": "touched",
+      "label": "Подстановка в готовую формулу",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "app_02",
+      "evidenceAnchor": "applied",
+      "relation": "touched",
+      "label": "Выражение неизвестной величины из формулы",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "app_15",
+      "evidenceAnchor": "applied",
+      "relation": "touched",
+      "label": "Проверка допустимости полученного значения",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "14.12.26.html",
+    "pdf": "../pdf_docs/14.12.26.pdf",
+    "tex": "../tex_docs/14.12.26.tex",
+    "lab": "14.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-10",
+  "ktpRefs": [],
+  "href": "10.12.26.html",
+  "title": "Повторение ключевых методов: вычисления, текстовые задачи и графики функций",
+  "navTitle": "Повторение ключевых методов: вычисления, текстовые задачи и графики функций",
+  "navSubtitle": "Почленное деление, квадрат суммы, степени десяти, прикладные формулы, движение и восстановление формулы функции по узловым точкам.",
+  "summary": "Почленное деление, квадрат суммы, степени десяти, прикладные формулы, движение и восстановление формулы функции по узловым точкам.",
+  "topics": [
+    "Почленное деление и квадратные корни",
+    "Квадрат суммы и общий множитель",
+    "Десятичные дроби и степени десяти",
+    "Прикладные задачи с формулами",
+    "Равномерное движение",
+    "Восстановление формулы по узловым точкам"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "calc_15",
+      "evidenceAnchor": "roots",
+      "relation": "practiced",
+      "label": "Упрощение выражений с корнями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_24",
+      "evidenceAnchor": "roots",
+      "relation": "practiced",
+      "label": "Комбинированные преобразования выражений",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_14",
+      "evidenceAnchor": "roots",
+      "relation": "touched",
+      "label": "Область определения степенных преобразований и скобки",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "calc_03",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Умножение степеней с одинаковым основанием",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_04",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Деление степеней с одинаковым основанием",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "calc_08",
+      "evidenceAnchor": "powers",
+      "relation": "practiced",
+      "label": "Отрицательный показатель степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "app_01",
+      "evidenceAnchor": "applied",
+      "relation": "practiced",
+      "label": "Подстановка в готовую формулу",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "app_02",
+      "evidenceAnchor": "applied",
+      "relation": "practiced",
+      "label": "Выражение неизвестной величины из формулы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "app_15",
+      "evidenceAnchor": "applied",
+      "relation": "touched",
+      "label": "Проверка допустимости полученного значения",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "applied",
+      "relation": "practiced",
+      "label": "Квадратное уравнение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "text_01",
+      "evidenceAnchor": "motion",
+      "relation": "practiced",
+      "label": "Равномерное движение: S = vt",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "text_20",
+      "evidenceAnchor": "motion",
+      "relation": "practiced",
+      "label": "Составление уравнения по условию",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "text_22",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Проверка ответа по смыслу задачи",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_06",
+      "evidenceAnchor": "motion",
+      "relation": "touched",
+      "label": "Дробно-рациональное уравнение и ОДЗ",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "eq_20",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Система двух уравнений",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "func_04",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Обратная пропорциональность",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "func_11",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Область определения функции",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "func_18",
+      "evidenceAnchor": "graph",
+      "relation": "touched",
+      "label": "Восстановление формулы по характерным точкам",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "10.12.26.html",
+    "pdf": "../pdf_docs/10.12.26.pdf",
+    "tex": "../tex_docs/10.12.26.tex",
+    "lab": "10.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-07",
   "ktpRefs": [],
   "href": "07.12.26.html",

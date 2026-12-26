@@ -1,0 +1,567 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tkz-euclide}
+\usepackage{tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\hypersetup{colorlinks=true,linkcolor=darkaccent,urlcolor=darkaccent}
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=4pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.35}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Касающиеся окружности}
+\fancyhead[R]{\small София Кальней}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+\par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+\newcommand{\important}[1]{%
+\par\smallskip{\color{darkaccent}\bfseries #1}\par\smallskip
+}
+
+\tikzset{
+flowstart/.style={ellipse,draw=darkaccent,line width=0.9pt,minimum width=32mm,
+minimum height=10mm,align=center,inner sep=4pt},
+flowproc/.style={rectangle,rounded corners=2mm,draw=accent,line width=0.9pt,
+text width=66mm,minimum height=12mm,align=center,inner sep=5pt},
+flowcond/.style={diamond,aspect=3.2,draw=darkaccent,line width=0.9pt,
+text width=44mm,minimum height=12mm,align=center,inner sep=2pt},
+flowside/.style={rectangle,rounded corners=2mm,draw=accent,line width=0.9pt,
+text width=36mm,align=center,inner sep=5pt},
+flowarrow/.style={-{Stealth[length=3mm,width=2mm]},line width=0.9pt,color=darkaccent},
+flowline/.style={line width=0.9pt,color=darkaccent},
+flowlabel/.style={fill=white,inner sep=1.5pt,font=\small,text=darkaccent}
+}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульный лист
+%-----------------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{22mm}
+{\color{darkaccent}\Large\bfseries МАТЕМАТИКА}
+\vspace{17mm}
+{\Huge\bfseries Чек-лист}
+\vspace{7mm}
+{\LARGE\color{accent}
+Касающиеся окружности\\[2mm]
+стандартные дополнительные построения}
+\vfill
+{\large София Кальней}
+\vspace{9mm}
+{\large 18 декабря 2026 года}
+\vspace{16mm}
+{\small
+Лёвин Артём Александрович\\
+эксклюзивно для Софии Кальней}
+\vspace{16mm}
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt]
+(-6,0)
+.. controls (-3.8,0.8) and (-2.1,-0.7) .. (0,0)
+.. controls (2.2,0.7) and (4.0,-0.8) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.6pt);
+\end{tikzpicture}
+\end{center}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% 1. Линия центров
+%-----------------------------------------------------------------------
+\section*{\color{darkaccent}1. Касание окружностей: линия центров}
+\sectionline
+Когда окружности касаются, обязательно проводим \textbf{линию центров} —
+прямую, соединяющую центры. Точка касания всегда лежит на этой прямой.
+Это не вдохновение, а стандартное дополнительное построение, которое делают
+автоматически.
+
+\begin{center}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\tkzSetUpLine[line width=1pt, color=accent]
+\tkzSetUpPoint[color=accent, fill=accent, size=3]
+\tkzSetUpLabel[color=black, font=\small]
+\tkzDefPoints{0/0/O1, 3/0/O2, 2/0/C}
+\tkzDrawCircle(O1,C)
+\tkzDrawCircle(O2,C)
+\tkzDrawSegment[color=darkaccent](O1,O2)
+\tkzDrawPoints(O1,O2,C)
+\tkzLabelPoint[below left](O1){$O_1$}
+\tkzLabelPoint[below right](O2){$O_2$}
+\tkzLabelPoint[above right](C){$C$}
+\node[font=\small] at (1,-2.7) {внешнее: $O_1O_2=R+r$};
+\end{tikzpicture}
+\hspace{10mm}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\tkzSetUpLine[line width=1pt, color=accent]
+\tkzSetUpPoint[color=accent, fill=accent, size=3]
+\tkzSetUpLabel[color=black, font=\small]
+\tkzDefPoints{0/0/P1, 1/0/P2, 3/0/D}
+\tkzDrawCircle(P1,D)
+\tkzDrawCircle(P2,D)
+\tkzDrawSegment[color=darkaccent](P1,D)
+\tkzDrawPoints(P1,P2,D)
+\tkzLabelPoint[below left](P1){$O_1$}
+\tkzLabelPoint[below](P2){$O_2$}
+\tkzLabelPoint[above right](D){$C$}
+\node[font=\small] at (0,-3.7) {внутреннее: $O_1O_2=R-r$};
+\end{tikzpicture}
+\end{center}
+
+\important{Две формулы, которые нужно знать наизусть}
+\begin{itemize}
+\item внешнее касание: \(O_1O_2=R+r\), точка касания лежит между центрами;
+\item внутреннее касание: \(O_1O_2=R-r\), центры по одну сторону от точки касания.
+\end{itemize}
+
+\important{Если тип касания не указан}
+В условии может быть просто «окружности касаются». Тогда рассматриваем
+\textbf{оба} случая — внешнее и внутреннее касание, и в ответе могут быть
+два значения.
+
+%-----------------------------------------------------------------------
+% 2. Три построения
+%-----------------------------------------------------------------------
+\section*{\color{darkaccent}2. Три стандартных дополнительных построения}
+\sectionline
+\begin{enumerate}
+\item \textbf{Линия центров} и точка касания на ней. Если окружности вписаны
+в угол, эта линия проходит через вершину угла и является его биссектрисой:
+центр окружности, вписанной в угол, равноудалён от сторон.
+\item \textbf{Радиусы в точки касания} с касательной. Радиус, проведённый
+в точку касания, перпендикулярен касательной — появляется прямой угол
+и прямоугольный треугольник.
+\item \textbf{Проекция одного центра на радиус другой окружности}. Появляется
+прямоугольный треугольник, в котором гипотенуза — расстояние между центрами,
+а катет — разность радиусов.
+\end{enumerate}
+
+\important{Зачем всё это}
+Цель построений — выйти на \textbf{треугольники}. Дальше работает один из
+трёх инструментов: подобие, теорема Пифагора (или угол \(30^\circ\)),
+периметр как сумма сторон. Даже если задачу пока не видно как решать,
+построения делаем сразу: они показывают, что искать.
+
+%-----------------------------------------------------------------------
+% 3. Пример 1
+%-----------------------------------------------------------------------
+\section*{\color{darkaccent}3. Пример 1: периметр треугольника центров}
+\sectionline
+Две равные окружности касаются друг друга внешним образом и касаются
+внутренним образом большей окружности. Периметр треугольника \(O_1O_2O_3\)
+равен \(18\). Найдите радиус большей окружности.
+
+\begin{center}
+\begin{tikzpicture}
+\tkzSetUpLine[line width=1pt, color=accent]
+\tkzSetUpPoint[color=accent, fill=accent, size=3]
+\tkzSetUpLabel[color=black, font=\small]
+\tkzDefPoints{0/0/O1, -1/-1.732/O2, 1/-1.732/O3, 0/-1.732/B,
+-1.5/-2.598/A2, 1.5/-2.598/A3}
+\tkzDrawCircle(O1,A2)
+\tkzDrawCircle(O2,B)
+\tkzDrawCircle(O3,B)
+\tkzDrawPolygon[color=darkaccent](O1,O2,O3)
+\tkzDrawSegments[dashed, color=darkaccent](O2,A2 O3,A3)
+\tkzDrawPoints(O1,O2,O3,B,A2,A3)
+\tkzLabelPoint[above](O1){$O_1$}
+\tkzLabelPoint[left](O2){$O_2$}
+\tkzLabelPoint[right](O3){$O_3$}
+\tkzLabelPoint[above](B){$B$}
+\tkzLabelPoint[below left](A2){$A_2$}
+\tkzLabelPoint[below right](A3){$A_3$}
+\end{tikzpicture}
+\end{center}
+
+Провели линии центров: точки \(O_1,O_2,A_2\) лежат на одной прямой,
+точки \(O_1,O_3,A_3\) — на одной прямой, точки \(O_2,B,O_3\) — на одной прямой.
+
+Периметр — величина формульная, расшифровываем её сразу:
+\[
+P=O_1O_2+O_2O_3+O_1O_3=18,\qquad O_2O_3=O_2B+BO_3.
+\]
+Дальше играем на равенстве радиусов одной окружности: \(O_2B=O_2A_2\),
+поэтому
+\[
+O_1O_2+O_2B=O_1O_2+O_2A_2=O_1A_2=R.
+\]
+Точно так же \(BO_3+O_3O_1=O_3A_3=R\). Складываем:
+\[
+R+R=18\quad\Longrightarrow\quad R=9.
+\]
+
+\important{Что заметить}
+Малые радиусы в ответ не вошли: они сократились. Поэтому равенство малых
+окружностей здесь даже не требуется — периметр треугольника центров всегда
+равен \(2R\).
+
+%-----------------------------------------------------------------------
+% 4. Пример 2
+%-----------------------------------------------------------------------
+\section*{\color{darkaccent}4. Пример 2: касательная из центра большей окружности}
+\sectionline
+Окружности радиусов \(8\) и \(3\) касаются внутренним образом. Из центра
+\(O_1\) большей окружности проведена касательная к меньшей, \(A\) — точка
+касания. Найдите \(O_1A\).
+
+\begin{center}
+\begin{tikzpicture}
+\tkzSetUpLine[line width=1pt, color=accent]
+\tkzSetUpPoint[color=accent, fill=accent, size=3]
+\tkzSetUpLabel[color=black, font=\small]
+\tkzDefPoints{0/0/O1, 2.5/0/O2, 4/0/C, 1.6/1.2/A, 3.2/2.4/B}
+\tkzDrawCircle(O1,C)
+\tkzDrawCircle(O2,C)
+\tkzDrawSegment[dashed, color=darkaccent](O1,C)
+\tkzDrawSegment[color=accent](O1,B)
+\tkzDrawSegment[color=darkaccent](O2,A)
+\tkzMarkRightAngle[size=0.3](O1,A,O2)
+\tkzDrawPoints(O1,O2,A,B,C)
+\tkzLabelPoint[below left](O1){$O_1$}
+\tkzLabelPoint[below](O2){$O_2$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\tkzLabelPoint[right](C){$C$}
+\end{tikzpicture}
+\end{center}
+
+Делаем оба построения: линию центров \(O_1O_2\) (точка касания \(C\) лежит
+на ней) и радиус \(O_2A\) к касательной. Радиус перпендикулярен касательной,
+значит треугольник \(O_1AO_2\) — прямоугольный.
+
+В нём \(O_2A=3\) — катет, \(O_1O_2=8-3=5\) — гипотенуза. По теореме Пифагора
+\[
+O_1A=\sqrt{5^2-3^2}=\sqrt{16}=4.
+\]
+
+\important{Что заметить}
+Вся проведённая прямая \(O_1B\) — радиус большей окружности, он равен \(8\).
+Но найти просят только её часть \(O_1A\): читайте, какой именно отрезок нужен.
+
+%-----------------------------------------------------------------------
+% 5. Пример 3
+%-----------------------------------------------------------------------
+\section*{\color{darkaccent}5. Пример 3: два треугольника и подобие}
+\sectionline
+Две равные окружности касаются друг друга внешним образом и касаются
+внутренним образом окружности радиуса \(8\) в точках \(A\) и \(B\).
+Отрезок \(AB=12\). Найдите радиус малой окружности.
+
+\begin{center}
+\begin{tikzpicture}
+\tkzSetUpLine[line width=1pt, color=accent]
+\tkzSetUpPoint[color=accent, fill=accent, size=3]
+\tkzSetUpLabel[color=black, font=\small]
+\tkzDefPoints{0/0/O1, -3/2.6458/A, 3/2.6458/B,
+-1.7143/1.5119/O2, 1.7143/1.5119/O3}
+\tkzDrawCircle(O1,A)
+\tkzDrawCircle(O2,A)
+\tkzDrawCircle(O3,B)
+\tkzDrawSegments[color=darkaccent](O1,A O1,B)
+\tkzDrawSegments[color=darkaccent](A,B O2,O3)
+\tkzMarkAngle[size=0.7](B,O1,A)
+\tkzDrawPoints(O1,O2,O3,A,B)
+\tkzLabelPoint[below](O1){$O_1$}
+\tkzLabelPoint[left](O2){$O_2$}
+\tkzLabelPoint[right](O3){$O_3$}
+\tkzLabelPoint[above left](A){$A$}
+\tkzLabelPoint[above right](B){$B$}
+\end{tikzpicture}
+\end{center}
+
+Обозначим искомый радиус \(r\). Точки касания \(A\) и \(B\) лежат на линиях
+центров, поэтому \(O_1O_2=O_1O_3=8-r\), а \(O_1A=O_1B=8\). Кроме того,
+\(O_2O_3=r+r=2r\).
+
+Видны два треугольника: \(O_2O_1O_3\) и \(AO_1B\). Проверяем подобие:
+\[
+\frac{O_1O_2}{O_1A}=\frac{O_1O_3}{O_1B}=\frac{8-r}{8},
+\qquad \angle O_1 \text{ — общий}.
+\]
+Значит, треугольники подобны по двум сторонам и углу между ними. Пишем
+отношение сходственных сторон:
+\[
+\frac{O_1O_2}{O_1A}=\frac{O_2O_3}{AB}
+\quad\Longrightarrow\quad
+\frac{8-r}{8}=\frac{2r}{12}.
+\]
+Отсюда \(12(8-r)=16r\), то есть \(96=28r\) и
+\[
+r=\frac{96}{28}=\frac{24}{7}.
+\]
+
+\important{Что заметить}
+Если на чертеже есть два треугольника, ищем связь между ними: подобие
+или леммы о площадях. Здесь про площади речи нет, а подобие даёт готовое
+уравнение.
+
+%-----------------------------------------------------------------------
+% 6. Пример 4
+%-----------------------------------------------------------------------
+\section*{\color{darkaccent}6. Пример 4: две окружности в угле}
+\sectionline
+В угол \(60^\circ\) вписаны две окружности, касающиеся друг друга внешним
+образом. Радиус меньшей равен \(r\). Найдите радиус большей окружности \(R\).
+
+\important{Способ 1: через вершину угла}
+\begin{center}
+\begin{tikzpicture}
+\tkzSetUpLine[line width=1pt, color=accent]
+\tkzSetUpPoint[color=accent, fill=accent, size=3]
+\tkzSetUpLabel[color=black, font=\small]
+\tkzDefPoints{0/0/A, 5.196/3/U, 5.196/-3/L, 1.4/0/O1, 4.2/0/O2,
+1.05/0.6062/B, 3.15/1.8187/C, 2.1/0/T}
+\tkzDrawSegments(A,U A,L)
+\tkzDrawCircle(O1,B)
+\tkzDrawCircle(O2,C)
+\tkzDrawSegment[dashed, color=darkaccent](A,O2)
+\tkzDrawSegments[color=darkaccent](O1,B O2,C)
+\tkzMarkRightAngle[size=0.25](A,B,O1)
+\tkzMarkRightAngle[size=0.25](A,C,O2)
+\tkzMarkAngle[size=0.9](U,A,L)
+\tkzLabelAngle[pos=1.35](U,A,L){$60^\circ$}
+\tkzDrawPoints(A,O1,O2,B,C,T)
+\tkzLabelPoint[left](A){$A$}
+\tkzLabelPoint[below](O1){$O_1$}
+\tkzLabelPoint[below](O2){$O_2$}
+\tkzLabelPoint[above left](B){$B$}
+\tkzLabelPoint[above left](C){$C$}
+\tkzLabelPoint[below right](T){$T$}
+\end{tikzpicture}
+\end{center}
+
+Линия центров проходит через вершину угла и является биссектрисой, значит
+\(\angle O_1AB=30^\circ\). Проводим радиусы \(O_1B\) и \(O_2C\) к касательным
+сторонам — получаем прямоугольные треугольники. Катет, лежащий против угла
+\(30^\circ\), равен половине гипотенузы, поэтому
+\[
+AO_1=2r,\qquad AO_2=2R.
+\]
+Точка \(O_1\) лежит между \(A\) и \(O_2\), а \(O_1O_2=r+R\) (внешнее касание):
+\[
+AO_2=AO_1+O_1O_2
+\quad\Longrightarrow\quad
+2R=2r+(r+R)
+\quad\Longrightarrow\quad
+R=3r.
+\]
+
+\important{Способ 2: проекция центра на радиус}
+\begin{center}
+\begin{tikzpicture}
+\tkzSetUpLine[line width=1pt, color=accent]
+\tkzSetUpPoint[color=accent, fill=accent, size=3]
+\tkzSetUpLabel[color=black, font=\small]
+\tkzDefPoints{0/0/A, 5.196/3/U, 1.4/0/O1, 4.2/0/O2,
+1.05/0.6062/B, 3.15/1.8187/C, 3.5/1.2124/H}
+\tkzDrawSegment(A,U)
+\tkzDrawCircle(O1,B)
+\tkzDrawCircle(O2,C)
+\tkzDrawSegment[dashed, color=darkaccent](A,O2)
+\tkzDrawSegments[color=darkaccent](O1,B O2,C)
+\tkzDrawSegment[dashed, color=darkaccent](O1,H)
+\tkzMarkRightAngle[size=0.25](O1,H,O2)
+\tkzMarkAngle[size=0.6](O2,O1,H)
+\tkzLabelAngle[pos=1.0](O2,O1,H){$30^\circ$}
+\tkzDrawPoints(O1,O2,H)
+\tkzLabelPoint[below](O1){$O_1$}
+\tkzLabelPoint[below](O2){$O_2$}
+\tkzLabelPoint[above right](H){$H$}
+\end{tikzpicture}
+\end{center}
+
+Проецируем \(O_1\) на радиус \(O_2C\): получаем точку \(H\) и прямоугольный
+треугольник \(O_1HO_2\). В нём \(O_2H=R-r\), гипотенуза \(O_1O_2=R+r\),
+а \(\angle HO_1O_2=30^\circ\). Снова катет против \(30^\circ\) — половина
+гипотенузы:
+\[
+R+r=2(R-r)
+\quad\Longrightarrow\quad
+R=3r.
+\]
+
+\important{Что заметить}
+Подобие здесь наталкивает на мысль, но не обязательно: отношение
+\(\frac{r}{R}=\frac{2r}{2R}\) сокращается и ничего не даёт. Проще выразить
+отрезок \(AO_2\) суммой или выйти на прямоугольный треугольник с углом
+\(30^\circ\).
+
+%-----------------------------------------------------------------------
+% 7. Ошибки
+%-----------------------------------------------------------------------
+\section*{\color{darkaccent}7. Типичные ошибки}
+\sectionline
+\begin{itemize}
+\item Не проведена линия центров, и точка касания «висит» сама по себе.
+\item Перепутаны формулы: при внутреннем касании написано \(R+r\), при
+внешнем — \(R-r\).
+\item Не проведён радиус в точку касания с касательной — потерян прямой угол
+и прямоугольный треугольник.
+\item В задаче с углом забыли, что линия центров — биссектриса, и что при
+угле \(60^\circ\) half-угол равен \(30^\circ\), а \(AO=2r\).
+\item Рассмотрен только один случай касания, хотя в условии тип не указан.
+\item Периметр не расшифрован в сумму сторон — формульная величина осталась
+буквой.
+\item В подобии неверно сопоставлены сходственные стороны.
+\item Ищут подобие там, где достаточно записать отрезок как сумму двух других.
+\end{itemize}
+
+%-----------------------------------------------------------------------
+% Блок-схема
+%-----------------------------------------------------------------------
+\clearpage
+\section*{\color{darkaccent}Алгоритм: касающиеся окружности}
+\sectionline
+\begin{center}
+\begin{tikzpicture}[font=\small\linespread{1}\selectfont]
+\node[flowstart] (start) at (0,0) {Окружности касаются};
+\node[flowproc] (base) at (0,-2.1) {Проведите линию центров и отметьте точку касания на ней};
+\node[flowcond] (type) at (0,-5.3) {Тип касания указан?};
+\node[flowside] (two) at (7.2,-5.3) {Разберите два случая: \(O_1O_2=R+r\) и \(O_1O_2=R-r\)};
+\node[flowproc] (dist) at (0,-8.5) {Запишите расстояние между центрами: \(R+r\) или \(R-r\)};
+\node[flowcond] (tang) at (0,-11.8) {Есть касательная или угол?};
+\node[flowside] (rad) at (7.2,-11.8) {Радиусы в точки касания дают прямой угол; в угле линия центров — биссектриса};
+\node[flowproc] (tri) at (0,-15.0) {Выделите треугольники: подобие, Пифагор, угол \(30^\circ\). При нужде — проекция центра на радиус};
+\node[flowcond] (eq) at (0,-18.2) {Уравнение связывает известные и искомое?};
+\node[flowstart] (finish) at (0,-20.8) {Решите уравнение — ответ};
+
+\draw[flowarrow] (start) -- (base);
+\draw[flowarrow] (base) -- (type);
+\draw[flowarrow] (type) -- node[flowlabel,above]{нет} (two);
+\draw[flowline] (two.south) -- (7.2,-7.2) -- (0,-7.2);
+\draw[flowarrow] (type) -- node[flowlabel,right,pos=0.2]{да} (dist);
+\draw[flowarrow] (dist) -- (tang);
+\draw[flowarrow] (tang) -- node[flowlabel,above]{да} (rad);
+\draw[flowline] (rad.south) -- (7.2,-13.6) -- (0,-13.6);
+\draw[flowarrow] (tang) -- node[flowlabel,right,pos=0.2]{нет} (tri);
+\draw[flowarrow] (tri) -- (eq);
+\draw[flowarrow] (eq.west) -- node[flowlabel,above,pos=0.5]{нет} (-5.9,-18.2) -- (-5.9,-2.1) -- (base.west);
+\draw[flowarrow] (eq) -- node[flowlabel,right,pos=0.4]{да} (finish);
+\fill[darkaccent] (0,-7.2) circle (1.6pt);
+\fill[darkaccent] (0,-13.6) circle (1.6pt);
+\end{tikzpicture}
+\end{center}
+\clearpage
+
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+\section*{\color{darkaccent}Тренировочный блок}
+\sectionline
+Задания идут от простых к сложным. Каждую задачу начинайте со стандартных
+построений и чертежа: линия центров, радиусы к касательным, при необходимости
+проекция центра на радиус.
+
+\begin{enumerate}
+\item Две окружности радиусов 7 и 4 касаются внешним образом. Найдите
+расстояние между их центрами.
+
+\item Две окружности радиусов 11 и 4 касаются внутренним образом. Найдите
+расстояние между их центрами.
+
+\item Окружности радиусов 8 и 3 касаются. Найдите расстояние между их центрами.
+
+\item Две окружности касаются друг друга внешним образом и касаются
+внутренним образом большей окружности. Периметр треугольника с вершинами
+в центрах этих трёх окружностей равен 26. Найдите радиус большей окружности.
+
+\item Окружности с центрами \(O_1\) и \(O_2\) радиусов 9 и 4 касаются
+внутренним образом. Из точки \(O_1\) проведена касательная к меньшей
+окружности, \(A\) — точка касания. Найдите \(O_1A\).
+
+\item Две равные окружности радиуса 3 касаются друг друга внешним образом
+и касаются внутренним образом окружности радиуса 9 в точках \(A\) и \(B\).
+Найдите \(AB\).
+
+\item Две равные окружности касаются друг друга внешним образом и касаются
+внутренним образом окружности радиуса 6 в точках \(A\) и \(B\). Известно,
+что \(AB=6\). Найдите радиус малой окружности.
+
+\item В угол \(60^\circ\) вписаны две окружности, касающиеся друг друга
+внешним образом. Радиус меньшей окружности равен 4. Найдите радиус большей.
+
+\item В угол \(60^\circ\) вписаны две окружности, касающиеся друг друга
+внешним образом. Радиус меньшей окружности равен 5. Найдите расстояние
+от вершины угла до центра большей окружности.
+
+\item В угол вписаны две окружности радиусов 3 и 9, касающиеся друг друга
+внешним образом. Найдите величину этого угла.
+\end{enumerate}
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+\section*{\color{darkaccent}Ответы}
+\sectionline
+\begin{table}[ht]
+\centering
+\caption{Ответы к тренировочному блоку}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+1 & \(11\) \\
+2 & \(7\) \\
+3 & \(11\) или \(5\) \\
+4 & \(13\) \\
+5 & \(3\) \\
+6 & \(9\) \\
+7 & \(2\) \\
+8 & \(12\) \\
+9 & \(30\) \\
+10 & \(60^\circ\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vfill
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+\vspace{3mm}
+
+{\small
+\begin{tabularx}{0.95\linewidth}{@{}>{\bfseries}p{44mm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+Окружности касаются & Линия центров, точка касания лежит на ней. \\
+Тип касания не указан & Два случая: \(R+r\) и \(R-r\). \\
+Есть касательная & Радиус в точку касания, прямой угол, теорема Пифагора. \\
+Окружности вписаны в угол & Линия центров — биссектриса; при \(60^\circ\) половину угла даёт \(30^\circ\) и \(AO=2r\). \\
+Дан периметр треугольника центров & Расшифровать в сумму сторон и собрать из неё радиус. \\
+Два треугольника с общим углом & Проверить подобие по двум сторонам и углу между ними. \\
+Нужен прямоугольный треугольник & Проекция одного центра на радиус другой окружности. \\
+\bottomrule
+\end{tabularx}
+}
+\end{center}
+
+\end{document}

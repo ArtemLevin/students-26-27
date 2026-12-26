@@ -5,6 +5,430 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-24",
+  "ktpRefs": [],
+  "href": "24.12.26.html",
+  "title": "Метод интервалов. Неравенства с модулем",
+  "navTitle": "Метод интервалов. Неравенства с модулем",
+  "navSubtitle": "Метод интервалов. Неравенства с модулем",
+  "summary": "Метод интервалов. Неравенства с модулем",
+  "topics": [
+    "Метод интервалов. Неравенства с модулем"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "inequalities_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_06",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_10",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_09",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_17",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_18",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "24.12.26.html",
+    "pdf": "../pdf_docs/24.12.26.pdf",
+    "tex": "../tex_docs/24.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-17",
+  "ktpRefs": [],
+  "href": "17.12.26.html",
+  "title": "Повторение тригонометрии и метод интервалов",
+  "navTitle": "Повторение тригонометрии и метод интервалов",
+  "navSubtitle": "Тригонометрические преобразования, отбор корней, рациональные неравенства, ОДЗ и кратность корней.",
+  "summary": "Тригонометрические преобразования, отбор корней, рациональные неравенства, ОДЗ и кратность корней.",
+  "topics": [
+    "Тригонометрические преобразования",
+    "Тригонометрические уравнения и отбор корней",
+    "Рациональные неравенства и ОДЗ",
+    "Метод интервалов и кратность корней"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "trig_06",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_14",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_16",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_18",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "equations_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "equations_17",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "equations_20",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "trig_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "functions_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_14",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_16",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "algebra_17",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_06",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_16",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_17",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_18",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_19",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "17.12.26.html",
+    "pdf": "../pdf_docs/17.12.26.pdf",
+    "tex": "../tex_docs/17.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-14",
+  "ktpRefs": [],
+  "href": "14.12.26.html",
+  "title": "Отбор корней: тригонометрические серии и логарифмические выражения",
+  "navTitle": "Отбор корней: тригонометрические серии и логарифмические выражения",
+  "navSubtitle": "Двойные неравенства, числовая окружность, обратные тригонометрические функции и точные оценки логарифмов. Восемь примеров, лаборатория и десять заданий с ответами.",
+  "summary": "Двойные неравенства, числовая окружность, обратные тригонометрические функции и точные оценки логарифмов. Восемь примеров, лаборатория и десять заданий с ответами.",
+  "topics": [
+    "Отбор двойным неравенством",
+    "Числовая окружность и обороты",
+    "Корни с обратными тригонометрическими функциями",
+    "Сравнение логарифмов и степеней",
+    "Оценка квадратов логарифмов"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "trig_16",
+      "evidenceAnchor": "inequality",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_20",
+      "evidenceAnchor": "inequality",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_01",
+      "evidenceAnchor": "inequality",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "inequalities_17",
+      "evidenceAnchor": "inequality",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "numbers_11",
+      "evidenceAnchor": "inequality",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_02",
+      "evidenceAnchor": "circle",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "trig_01",
+      "evidenceAnchor": "circle",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "powers_18",
+      "evidenceAnchor": "logarithms",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_20",
+      "evidenceAnchor": "logarithms",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "functions_14",
+      "evidenceAnchor": "logarithms",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "inequalities_13",
+      "evidenceAnchor": "logarithms",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "numbers_10",
+      "evidenceAnchor": "squares",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "14.12.26.html",
+    "pdf": "../pdf_docs/14.12.26.pdf",
+    "tex": "../tex_docs/14.12.26.tex",
+    "lab": "14.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-10",
+  "ktpRefs": [],
+  "href": "10.12.26.html",
+  "title": "Логарифмические и показательные уравнения повышенной сложности",
+  "navTitle": "Логарифмические и показательные уравнения повышенной сложности",
+  "navSubtitle": "Переход к общему основанию, замена переменной, логарифмирование, модуль и точный отбор корней по ОДЗ. Четыре разобранных примера и десять заданий с ответами.",
+  "summary": "Переход к общему основанию, замена переменной, логарифмирование, модуль и точный отбор корней по ОДЗ. Четыре разобранных примера и десять заданий с ответами.",
+  "topics": [
+    "Переход к новому основанию логарифма",
+    "Логарифмические уравнения методом замены",
+    "Показательные уравнения методом замены",
+    "Чётная степень и модуль",
+    "Комбинированные уравнения и отбор корней"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "powers_19",
+      "evidenceAnchor": "base",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_18",
+      "evidenceAnchor": "base",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_20",
+      "evidenceAnchor": "log-equation",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_16",
+      "evidenceAnchor": "log-equation",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_17",
+      "evidenceAnchor": "log-equation",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "powers_03",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_07",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_14",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_14",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_15",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_08",
+      "evidenceAnchor": "exponential",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_07",
+      "evidenceAnchor": "modulus",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_18",
+      "evidenceAnchor": "modulus",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_10",
+      "evidenceAnchor": "selection",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_05",
+      "evidenceAnchor": "selection",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_20",
+      "evidenceAnchor": "selection",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "equations_19",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "10.12.26.html",
+    "pdf": "../pdf_docs/10.12.26.pdf",
+    "tex": "../tex_docs/10.12.26.tex",
+    "lab": "10.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-06",
   "ktpRefs": [],
   "href": "06.12.26.html",

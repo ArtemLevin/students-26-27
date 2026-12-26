@@ -87,6 +87,13 @@ const evidenceOnly=[
 {date:'06.12.26',href:'06.12.26.html#algorithm',ids:["fractions_2","equations_2"]},
 {date:'06.12.26',href:'06.12.26.html#brackets',ids:["expr_7","expr_8","expr_2","equations_8"]},
 {date:'06.12.26',href:'06.12.26.html#components',ids:["expr_12","equations_5","equations_6","equations_11"]},
+{date:'12.12.26',href:'12.12.26.html#meaning',ids:["powers_1"]},
+{date:'12.12.26',href:'12.12.26.html#sign',ids:["powers_3","powers_4"]},
+{date:'12.12.26',href:'12.12.26.html#rules',ids:["powers_5","powers_7"]},
+{date:'12.12.26',href:'12.12.26.html#power',ids:["powers_8","monomials_6"]},
+{date:'12.12.26',href:'12.12.26.html#algorithm',ids:["powers_11"]},
+{date:'12.12.26',href:'12.12.26.html#standard',ids:["monomials_1","monomials_3"]},
+{date:'12.12.26',href:'12.12.26.html#multiply',ids:["monomials_2","monomials_5"]},
 ];
 const teacherSeed={},evidence={};
 for(const lesson of lessons)for(const id of lesson.ids){teacherSeed[id]=Math.max(teacherSeed[id]||0,2);evidence[id]={text:`Тема подтверждена материалом занятия ${lesson.date}.`,href:lesson.href};}

@@ -5,6 +5,237 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-22",
+  "ktpRefs": [],
+  "href": "22.12.26.html",
+  "title": "Работа над ошибками",
+  "navTitle": "Работа над ошибками",
+  "navSubtitle": "Работа над ошибками",
+  "summary": "Работа над ошибками",
+  "topics": [
+    "Работа над ошибками"
+  ],
+  "outcomes": [],
+  "materials": {
+    "html": "22.12.26.html",
+    "pdf": "../pdf_docs/22.12.26.pdf",
+    "tex": "../tex_docs/22.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-15",
+  "ktpRefs": [],
+  "href": "15.12.26.html",
+  "title": "Текстовые задачи: уравнения, дроби и проценты",
+  "navTitle": "Текстовые задачи: уравнения, дроби и проценты",
+  "navSubtitle": "15 декабря: перевод условия в уравнение, смешанные числа, устранение знаменателей, таблицы «до/после» при переливании и проценты через пропорцию. Путь А: 10 заданий.",
+  "summary": "15 декабря: перевод условия в уравнение, смешанные числа, устранение знаменателей, таблицы «до/после» при переливании и проценты через пропорцию. Путь А: 10 заданий.",
+  "topics": [
+    "От текста к уравнению",
+    "Десятичные и смешанные числа",
+    "Устранение дробных знаменателей",
+    "Сумма нескольких величин и скобки",
+    "Переливание: таблица до и после",
+    "Проценты и пропорции"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "eq_01",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_11",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_02",
+      "evidenceAnchor": "model",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_04",
+      "evidenceAnchor": "transfer",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_06",
+      "evidenceAnchor": "decimal",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "dec_14",
+      "evidenceAnchor": "decimal",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_base_06",
+      "evidenceAnchor": "denominators",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_12",
+      "evidenceAnchor": "denominators",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_08",
+      "evidenceAnchor": "denominators",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "brackets",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "frac_ops_14",
+      "evidenceAnchor": "transfer",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_16",
+      "evidenceAnchor": "transfer",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_18",
+      "evidenceAnchor": "percent",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_15",
+      "evidenceAnchor": "percent",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_09",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_16",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "15.12.26.html",
+    "pdf": "../pdf_docs/15.12.26.pdf",
+    "tex": "../tex_docs/15.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-10",
+  "ktpRefs": [],
+  "href": "10.12.26.html",
+  "title": "Текстовые задачи и линейные уравнения",
+  "navTitle": "Текстовые задачи и линейные уравнения",
+  "navSubtitle": "10 декабря: перевод условия в уравнение, доли и проценты, покупки, движение и связанные величины. Путь А: 10 заданий.",
+  "summary": "10 декабря: перевод условия в уравнение, доли и проценты, покупки, движение и связанные величины. Путь А: 10 заданий.",
+  "topics": [
+    "От слов к буквенным выражениям",
+    "Линейные уравнения и подобные слагаемые",
+    "Доля и целое",
+    "Цена, количество и стоимость",
+    "Скорость, время и путь",
+    "Проверка текстовой модели"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "eq_01",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_11",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_02",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_04",
+      "evidenceAnchor": "model",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_03",
+      "evidenceAnchor": "linear",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_06",
+      "evidenceAnchor": "linear",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_09",
+      "evidenceAnchor": "linear",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "frac_ops_14",
+      "evidenceAnchor": "fraction",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "frac_ops_15",
+      "evidenceAnchor": "fraction",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_18",
+      "evidenceAnchor": "fraction",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_14",
+      "evidenceAnchor": "shopping",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_10",
+      "evidenceAnchor": "shopping",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_13",
+      "evidenceAnchor": "shopping",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_13",
+      "evidenceAnchor": "motion",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_06",
+      "evidenceAnchor": "motion",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_09",
+      "evidenceAnchor": "motion",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_16",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "10.12.26.html",
+    "pdf": "../pdf_docs/10.12.26.pdf",
+    "tex": "../tex_docs/10.12.26.tex"
+  }
+},
+{
   "date": "2026-12-08",
   "ktpRefs": [],
   "href": "08.12.26.html",
@@ -113,6 +344,79 @@ export const LESSONS=[
   }
 },
 {
+  "date": "2026-12-03",
+  "ktpRefs": [],
+  "href": "03.12.26.html",
+  "title": "Осевая симметрия и буквенные выражения",
+  "navTitle": "Осевая симметрия и буквенные выражения",
+  "navSubtitle": "3 декабря: построение образа треугольника, запись и подстановка буквенных выражений, числовые коэффициенты, подобные слагаемые и раскрытие скобок. Путь А: 10 задач.",
+  "summary": "3 декабря: построение образа треугольника, запись и подстановка буквенных выражений, числовые коэффициенты, подобные слагаемые и раскрытие скобок. Путь А: 10 задач.",
+  "topics": [
+    "Осевая симметрия и образ треугольника",
+    "Буквенные выражения и подстановка",
+    "Числовой коэффициент и подобные слагаемые",
+    "Раскрытие скобок и распределительное свойство"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "angles_02",
+      "evidenceAnchor": "axis",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "angles_09",
+      "evidenceAnchor": "axis",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "geom_07",
+      "evidenceAnchor": "axis",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "geom_16",
+      "evidenceAnchor": "axis",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_11",
+      "evidenceAnchor": "expressions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_12",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "arith_13",
+      "evidenceAnchor": "coefficient",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "arith_15",
+      "evidenceAnchor": "brackets",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "arith_16",
+      "evidenceAnchor": "like",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "brackets",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "03.12.26.html",
+    "pdf": "../pdf_docs/03.12.26.pdf",
+    "tex": "../tex_docs/03.12.26.tex",
+    "lab": "03.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-01",
   "ktpRefs": [],
   "href": "01.12.26.html",
@@ -168,6 +472,74 @@ export const LESSONS=[
     "pdf": "../pdf_docs/01.12.26.pdf",
     "tex": "../tex_docs/01.12.26.tex",
     "lab": "01.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-11-24",
+  "ktpRefs": [],
+  "href": "24.11.26.html",
+  "title": "Отношения и пропорции",
+  "navTitle": "Отношения и пропорции",
+  "navSubtitle": "24 ноября: основное свойство пропорции, десятичные и смешанные дроби, прямая и обратная пропорциональность, 10 тренировочных задач.",
+  "summary": "24 ноября: основное свойство пропорции, десятичные и смешанные дроби, прямая и обратная пропорциональность, 10 тренировочных задач.",
+  "topics": [
+    "Основное свойство пропорции",
+    "Действия с десятичными и смешанными дробями",
+    "Нахождение неизвестного члена пропорции",
+    "Прямая и обратная пропорциональность"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "dec_12",
+      "evidenceAnchor": "decimal",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "dec_14",
+      "evidenceAnchor": "decimal",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_base_06",
+      "evidenceAnchor": "unknown",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_09",
+      "evidenceAnchor": "unknown",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_06",
+      "evidenceAnchor": "unknown",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_02",
+      "evidenceAnchor": "algorithm",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_04",
+      "evidenceAnchor": "direct",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_09",
+      "evidenceAnchor": "inverse",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "word_16",
+      "evidenceAnchor": "algorithm",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "24.11.26.html",
+    "pdf": "../pdf_docs/24.11.26.pdf",
+    "tex": "../tex_docs/24.11.26.tex",
+    "lab": "24.11.26-lab.html"
   }
 },
 {
@@ -790,6 +1162,88 @@ export const LESSONS=[
     "html": "22.10.26.html",
     "pdf": "../pdf_docs/22.10.26.pdf",
     "tex": "../tex_docs/22.10.26.tex"
+  }
+},
+{
+  "date": "2026-10-20",
+  "ktpRefs": [],
+  "href": "20.10.26.html",
+  "title": "Умножение дробей и смешанных чисел",
+  "navTitle": "Умножение дробей и смешанных чисел",
+  "navSubtitle": "Умножение и сокращение обыкновенных дробей, перевод смешанных чисел, действия со скобками, задачи на движение и 10 упражнений.",
+  "summary": "Умножение и сокращение обыкновенных дробей, перевод смешанных чисел, действия со скобками, задачи на движение и 10 упражнений.",
+  "topics": [
+    "Умножение обыкновенных дробей",
+    "Сокращение перед умножением",
+    "Умножение смешанных чисел",
+    "Порядок действий со скобками",
+    "Текстовые задачи на движение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "frac_ops_08",
+      "evidenceAnchor": "basic",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_09",
+      "evidenceAnchor": "multi",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_base_06",
+      "evidenceAnchor": "mixed",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_base_07",
+      "evidenceAnchor": "mixed",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "frac_ops_12",
+      "evidenceAnchor": "mixed",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_13",
+      "evidenceAnchor": "brackets",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "frac_ops_14",
+      "evidenceAnchor": "word",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_02",
+      "evidenceAnchor": "word",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_06",
+      "evidenceAnchor": "motion",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_07",
+      "evidenceAnchor": "motion",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "word_16",
+      "evidenceAnchor": "jumps",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "units_06",
+      "evidenceAnchor": "word",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "20.10.26.html",
+    "pdf": "../pdf_docs/20.10.26.pdf"
   }
 },
 {

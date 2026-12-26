@@ -5,6 +5,467 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-23",
+  "ktpRefs": [],
+  "href": "23.12.26.html",
+  "title": "Повторение",
+  "navTitle": "Повторение",
+  "navSubtitle": "Повторение",
+  "summary": "Повторение",
+  "topics": [
+    "Повторение"
+  ],
+  "outcomes": [],
+  "materials": {
+    "html": "23.12.26.html",
+    "pdf": "../pdf_docs/23.12.26.pdf",
+    "tex": "../tex_docs/23.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-18",
+  "ktpRefs": [],
+  "href": "18.12.26.html",
+  "title": "Сложные логарифмические и показательные неравенства",
+  "navTitle": "Сложные логарифмические и показательные неравенства",
+  "navSubtitle": "Разбор логарифмических и показательных неравенств: метод интервалов, применение свойств логарифмов, положительный квадрат знаменателя, сравнение границ, замена переменной и сохранение ОДЗ. Пособие включает два комплексных примера и 10 тренировочных задач.",
+  "summary": "Разбор логарифмических и показательных неравенств: метод интервалов, применение свойств логарифмов, положительный квадрат знаменателя, сравнение границ, замена переменной и сохранение ОДЗ. Пособие включает два комплексных примера и 10 тренировочных задач.",
+  "topics": [
+    "сложные логарифмические и показательные неравенства",
+    "область допустимых значений",
+    "свойства логарифмов и единое основание",
+    "метод интервалов",
+    "квадратный знаменатель и разложение на множители",
+    "замена переменной и сохранение исключённых точек"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t15_intervals",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Метод интервалов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_rational",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Рациональные неравенства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_exp",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Показательные неравенства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_log_rational",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Рациональные относительно логарифма",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_log_exp",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Логарифмы и экспоненты",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_var",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Буквенные логарифмические выражения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_definition",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Определение и свойства логарифма",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "18.12.26.html",
+    "pdf": "../pdf_docs/18.12.26.pdf",
+    "tex": "../tex_docs/18.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-16",
+  "ktpRefs": [],
+  "href": "16.12.26.html",
+  "title": "Повторение первой части ЕГЭ",
+  "navTitle": "Повторение первой части ЕГЭ",
+  "navSubtitle": "Повторение первой части ЕГЭ: производная, вычисления и математические модели. Пособие от 16.12.2026.",
+  "summary": "Повторение первой части ЕГЭ: производная, вычисления и математические модели. Пособие от 16.12.2026.",
+  "topics": [
+    "Производная и экстремумы",
+    "Касательная к графику",
+    "Обратная пропорциональность",
+    "Логарифмические уравнения",
+    "Тригонометрические преобразования",
+    "Условные вероятности",
+    "Совместная работа",
+    "Диагональ куба",
+    "Прикладные квадратные уравнения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t8_derivative_rules",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Правила дифференцирования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_monotonicity",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Возрастание и убывание",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_extrema",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Точки экстремума",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t12_quotient",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Частные функций",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t12_domain",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "ОДЗ при исследовании функции",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_geometric",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Геометрический смысл производной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_tangent",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Касательная к графику",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t11_hyperbola",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Гиперболы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_logarithmic",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Логарифмические уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t6_log_properties",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Логарифмические преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_definition",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Определение и свойства логарифма",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_trig_num",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Числовые тригонометрические преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_reduction",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Формулы приведения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_double_angle",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Формулы двойного угла",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_sum",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Сложение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_product",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Умножение вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_conditional",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Условная вероятность",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_tree",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Дерево вероятностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_repeated",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Повторные испытания",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_work",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Совместная работа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t10_pipes",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Трубы и бассейны",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_cube",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Куб",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t9_power",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Квадратные и степенные модели",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t9_formula_transform",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Выражение величины из формулы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_radical_num",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Числовые иррациональные выражения",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "16.12.26.html",
+    "pdf": "../pdf_docs/16.12.26.pdf",
+    "tex": "../tex_docs/16.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-11",
+  "ktpRefs": [],
+  "href": "11.12.26.html",
+  "title": "Показательные неравенства с квадратным корнем",
+  "navTitle": "Показательные неравенства с квадратным корнем",
+  "navSubtitle": "ОДЗ, четыре формы неравенств, показательная замена, метод интервалов и обратная подстановка. Десять задач с ответами.",
+  "summary": "ОДЗ, четыре формы неравенств, показательная замена, метод интервалов и обратная подстановка. Десять задач с ответами.",
+  "topics": [
+    "ОДЗ и квадратный корень",
+    "Системы и совокупности",
+    "Показательная замена",
+    "Метод интервалов",
+    "Обратная подстановка",
+    "Комбинированные неравенства"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t15_radical",
+      "evidenceAnchor": "domain",
+      "relation": "touched",
+      "label": "ОДЗ и расположение корня",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_systems_mixed",
+      "evidenceAnchor": "logic",
+      "relation": "practiced",
+      "label": "Пересечение и объединение условий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_exp",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced",
+      "label": "Показательная замена",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_exp_rational",
+      "evidenceAnchor": "substitution",
+      "relation": "practiced",
+      "label": "Квадратный трёхчлен относительно экспоненты",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_intervals",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced",
+      "label": "Знаки трёхчлена на интервалах",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_equivalence",
+      "evidenceAnchor": "back-substitution",
+      "relation": "practiced",
+      "label": "Полная обратная подстановка",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_exp_radical",
+      "evidenceAnchor": "example-two",
+      "relation": "practiced",
+      "label": "Показательное неравенство с корнем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t15_answer",
+      "evidenceAnchor": "example-one",
+      "relation": "touched",
+      "label": "Границы и отдельные точки ответа",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "11.12.26.html",
+    "pdf": "../pdf_docs/11.12.26.pdf",
+    "tex": "../tex_docs/11.12.26.tex",
+    "lab": "11.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-09",
+  "ktpRefs": [],
+  "href": "09.12.26.html",
+  "title": "Условная вероятность, производная, логарифмы и стереометрия",
+  "navTitle": "Условная вероятность, производная, логарифмы и стереометрия",
+  "navSubtitle": "Условная вероятность, физический смысл производной, степени логарифмов, площади и объёмы тел. Десять задач с ответами.",
+  "summary": "Условная вероятность, физический смысл производной, степени логарифмов, площади и объёмы тел. Десять задач с ответами.",
+  "topics": [
+    "Условная вероятность",
+    "Производная в задачах на движение",
+    "Степени логарифмов",
+    "Площадь поверхности прямой призмы",
+    "Отношения объёмов и сечения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t5_conditional",
+      "evidenceAnchor": "probability",
+      "relation": "touched",
+      "label": "Условная вероятность при достижении суммы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t5_product",
+      "evidenceAnchor": "probability-paths",
+      "relation": "touched",
+      "label": "Вероятность последовательности бросков",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_physical",
+      "evidenceAnchor": "derivative",
+      "relation": "touched",
+      "label": "Проекция скорости по координате",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_second_derivative",
+      "evidenceAnchor": "acceleration-example",
+      "relation": "touched",
+      "label": "Проекция ускорения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_var",
+      "evidenceAnchor": "logarithms",
+      "relation": "touched",
+      "label": "Степень логарифма с переменной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_surface",
+      "evidenceAnchor": "prism",
+      "relation": "touched",
+      "label": "Полная поверхность прямой призмы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t3_combo",
+      "evidenceAnchor": "volumes",
+      "relation": "touched",
+      "label": "Отношения объёмов шара, цилиндра и конуса",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t14_prism_section",
+      "evidenceAnchor": "section",
+      "relation": "touched",
+      "label": "Треугольное сечение призмы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t14_volume",
+      "evidenceAnchor": "section-volume",
+      "relation": "touched",
+      "label": "Объём части призмы",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "09.12.26.html",
+    "pdf": "../pdf_docs/09.12.26.pdf",
+    "tex": "../tex_docs/09.12.26.tex",
+    "lab": "09.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-03",
   "ktpRefs": [],
   "href": "03.12.26.html",
@@ -3170,4 +3631,4 @@ export function paginateArchive(lessons=LESSONS,pageIndex=0,pageSize=ARCHIVE_PAG
 function parseIsoDate(isoDate){const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate));if(!match)throw new Error('Invalid lesson date: '+isoDate);const year=Number(match[1]),month=Number(match[2]),day=Number(match[3]);if(month<1||month>12||day<1||day>31)throw new Error('Invalid lesson date: '+isoDate);return {year,month,day};}
 export function formatShortDate(isoDate){const {month,day}=parseIsoDate(isoDate);return String(day).padStart(2,'0')+'.'+String(month).padStart(2,'0');}
 export function formatLongDateRu(isoDate){const {year,month,day}=parseIsoDate(isoDate);return day+' '+MONTHS_GENITIVE[month-1]+' '+year;}
-export function validateLessonRegistry(lessons=LESSONS){if(!Array.isArray(lessons)||lessons.length===0)throw new Error('Lesson registry is empty');const dates=new Set(),hrefs=new Set();let previousDate=null;lessons.forEach((lesson,index)=>{parseIsoDate(lesson.date);if(!lesson.href||!lesson.title||!lesson.navTitle)throw new Error('Lesson '+index+' is incomplete');if(dates.has(lesson.date))throw new Error('Duplicate lesson date: '+lesson.date);if(hrefs.has(lesson.href))throw new Error('Duplicate lesson href: '+lesson.href);if(previousDate!==null&&lesson.date>previousDate)throw new Error('Lesson registry must be sorted newest-first');dates.add(lesson.date);hrefs.add(lesson.href);previousDate=lesson.date;});const latest=lessons[0];if(!latest.summary||!Array.isArray(latest.topics)||latest.topics.length===0)throw new Error('Latest lesson requires summary and topics');if(!Array.isArray(latest.outcomes)||latest.outcomes.length===0)throw new Error('Latest lesson requires outcomes');if(!latest.materials||typeof latest.materials!=='object')throw new Error('Latest lesson requires materials metadata');return {count:lessons.length,latest:latest.href};}
+export function validateLessonRegistry(lessons=LESSONS){if(!Array.isArray(lessons)||lessons.length===0)throw new Error('Lesson registry is empty');const dates=new Set(),hrefs=new Set();let previousDate=null;lessons.forEach((lesson,index)=>{parseIsoDate(lesson.date);if(!lesson.href||!lesson.title||!lesson.navTitle)throw new Error('Lesson '+index+' is incomplete');if(dates.has(lesson.date))throw new Error('Duplicate lesson date: '+lesson.date);if(hrefs.has(lesson.href))throw new Error('Duplicate lesson href: '+lesson.href);if(previousDate!==null&&lesson.date>previousDate)throw new Error('Lesson registry must be sorted newest-first');dates.add(lesson.date);hrefs.add(lesson.href);previousDate=lesson.date;});const latest=lessons[0];if(!latest.summary||!Array.isArray(latest.topics)||latest.topics.length===0)throw new Error('Latest lesson requires summary and topics');if(!Array.isArray(latest.outcomes))throw new Error('Latest lesson requires outcomes array');if(!latest.materials||typeof latest.materials!=='object')throw new Error('Latest lesson requires materials metadata');return {count:lessons.length,latest:latest.href};}

@@ -379,3 +379,25 @@ test('v2 dispatcher rolls back when production postflight fails',async()=>{
   assert.deepEqual(fs.readFileSync(x.statePath),beforeState);
   assert.deepEqual(fs.readFileSync(x.registryPath),beforeRegistry);
 });
+
+test('PDF postflight checks archive and file without launching historical browser tests',async()=>{
+  const x=v2Repo();
+  try{
+    const pdf='../pdf_docs/29.09.26.pdf';
+    fs.mkdirSync(path.join(x.site,'../pdf_docs'));
+    fs.writeFileSync(path.join(x.site,pdf),'%PDF-1.6\n%%EOF');
+    fs.writeFileSync(path.join(x.site,'29.09.26.html'),
+      `<meta name="description" content="Графики"><h1>Графики</h1><time datetime="2026-09-29"></time>
+       <iframe id="graph-model" title="PDF" src="${pdf}"></iframe><a href="${pdf}">PDF</a>`);
+    for(const file of ['design-system/test-contract.mjs','shared/student-dashboard/test-index-inventory.mjs']){
+      fs.mkdirSync(path.dirname(path.join(x.root,file)),{recursive:true});
+      fs.writeFileSync(path.join(x.root,file),'');
+    }
+    fs.mkdirSync(path.join(x.site,'tests'));
+    fs.writeFileSync(path.join(x.site,'tests/dashboard-regression.mjs'),"throw Error('unexpected browser invocation')");
+    const result=await publishLesson({root:x.root,student:x.student,date:'29.09.26',intent:x.intent});
+    assert.ok(result.verification.checks.includes('Static PDF and archive verification'));
+    fs.writeFileSync(path.join(x.site,pdf),'broken');
+    await assert.rejects(publishLesson({root:x.root,student:x.student,date:'29.09.26',intent:x.intent}),/Invalid PDF envelope/);
+  }finally{fs.rmSync(x.root,{recursive:true,force:true});}
+});

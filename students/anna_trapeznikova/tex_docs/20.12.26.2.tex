@@ -1,0 +1,563 @@
+
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\DeclareFontFamily{T2A}{phv}{}
+\DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+\DeclareFontShape{T2A}{phv}{bx}{n}{<->ssub*cmss/bx/n}{}
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tkz-euclide}
+\usepackage{tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{softgray}{HTML}{F1F4F4}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkaccent,
+    urlcolor=darkaccent
+}
+
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=5pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.35}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Перпендикулярность прямых и плоскостей}
+\fancyhead[R]{\small Анна Трапезникова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+    \par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+
+\newcommand{\important}[1]{%
+    \par\smallskip
+    {\color{darkaccent}\bfseries #1}
+    \par\smallskip
+}
+
+\tikzset{
+    flowstart/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=52mm,
+        minimum height=11mm,
+        align=center,
+        inner sep=4pt
+    },
+    flowproc/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=96mm,
+        minimum height=12mm,
+        align=center,
+        inner sep=5pt
+    },
+    flowcond/.style={
+        diamond,
+        aspect=2.4,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=58mm,
+        minimum height=15mm,
+        align=center,
+        inner sep=2pt
+    },
+    flowarrow/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    flowlabel/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small,
+        text=darkaccent
+    }
+}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульный лист
+%-----------------------------------------------------------------------
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+\vspace*{22mm}
+
+{\color{darkaccent}\Large\bfseries ГЕОМЕТРИЯ}
+
+\vspace{17mm}
+
+{\Huge\bfseries Чек-лист}
+
+\vspace{7mm}
+
+{\LARGE\color{accent}
+Параллельные прямые, перпендикулярные\\[2mm]
+к плоскости. Проекция отрезка}
+
+\vspace{16mm}
+
+{\large Стереометрия. Задача о проекции отрезка}
+
+\vfill
+
+{\large Анна Трапезникова}
+
+\vspace{9mm}
+
+{\large 20.12.2026}
+
+\vspace{16mm}
+
+{\small
+Лёвин Артём Александрович\\
+эксклюзивно для Анны Трапезниковой}
+
+\vspace{16mm}
+
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt]
+    (-6,0)
+    .. controls (-3.8,0.8) and (-2.1,-0.7) .. (0,0)
+    .. controls (2.2,0.7) and (4.0,-0.8) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.6pt);
+\end{tikzpicture}
+
+\end{center}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% Основной чек-лист
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}1. Перпендикуляр к плоскости}
+\sectionline
+
+Прямая называется перпендикулярной к плоскости, если она перпендикулярна
+к любой прямой, лежащей в этой плоскости.
+
+Точка \(A\) соединяется с плоскостью \(\alpha\) отрезком \(AA_1\),
+перпендикулярным к плоскости; тогда
+\begin{itemize}
+    \item \(A_1\) --- основание перпендикуляра (проекция точки \(A\));
+    \item длина \(AA_1\) --- расстояние от точки \(A\) до плоскости \(\alpha\).
+\end{itemize}
+
+Если концы отрезка \(PQ\) спроецировать на плоскость \(\alpha\)
+перпендикулярами \(PP_1\) и \(QQ_1\), то отрезок \(P_1Q_1\) --- это
+проекция отрезка \(PQ\) на плоскость \(\alpha\). Именно её находят
+в задачах типа разобранной на занятии.
+
+\important{Ключевая связка}
+
+\[
+PP_1\perp\alpha,\qquad QQ_1\perp\alpha
+\quad\Longrightarrow\quad
+PP_1\parallel QQ_1
+\quad\text{--- они параллельны друг другу}.
+\]
+
+\section*{\color{darkaccent}2. Лемма о параллельных прямых}
+\sectionline
+
+\important{Формулировка}
+
+Если две прямые параллельны третьей прямой, то они параллельны между собой.
+
+\important{Доказательство (по печатному фрагменту с доски)}
+
+Пусть дано: \(a\parallel c\), \(b\parallel c\). Требуется доказать: \(a\parallel b\).
+
+Предположим противное: прямые \(a\) и \(b\) не параллельны, то есть
+пересекаются в некоторой точке \(M\). Тогда через точку \(M\) проходят
+две прямые (\(a\) и \(b\)), параллельные прямой \(c\). Но это противоречит
+аксиоме параллельных прямых. Следовательно, \(a\parallel b\).
+
+\important{Зачем эта лемма в теме}
+
+Она переставляет параллельность с «третьей прямой» на нужную нам пару:
+зная, что обе прямые параллельны одному и тому же объекту, делаем вывод
+об их взаимной параллельности без построений.
+
+\section*{\color{darkaccent}3. Теорема о параллельных перпендикулярах}
+\sectionline
+
+\important{Формулировка (п. 16)}
+
+Если одна из двух параллельных прямых перпендикулярна к плоскости,
+то и другая прямая перпендикулярна к этой плоскости.
+
+\[
+\boxed{a\parallel b,\quad a\perp\alpha\quad\Longrightarrow\quad b\perp\alpha}
+\]
+
+Справедливо и обратное утверждение: если \(b\perp\alpha\) и \(a\parallel b\),
+то и \(a\perp\alpha\). Поэтому связку можно читать в обе стороны:
+
+\[
+a\parallel b,\qquad a\perp\alpha\qquad\Longleftrightarrow\qquad b\perp\alpha.
+\]
+
+\important{Следствие для задач}
+
+Два перпендикуляра к одной плоскости параллельны друг другу
+(обе прямые перпендикулярны плоскости \(\alpha\), значит, параллельны):
+\[
+PP_1\perp\alpha,\qquad QQ_1\perp\alpha\quad\Longrightarrow\quad PP_1\parallel QQ_1.
+\]
+
+\important{Важно помнить}
+
+\begin{itemize}
+    \item Перпендикуляры \(PP_1\) и \(QQ_1\) к одной плоскости параллельны
+          всегда, но их длины не обязаны совпадать: \(PP_1\) может быть
+          больше, меньше или равен \(QQ_1\).
+    \item Четырёхугольник с этими двумя сторонами может быть трапецией,
+          а не параллелограммом.
+\end{itemize}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Вспомогательный блок: параллелограмм
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}4. Вспомогательный блок: параллелограмм}
+\sectionline
+
+В решении задачи о проекции отрезка строится параллелограмм, поэтому
+полезно держать под рукой его свойства и признак (по записям с доски).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(5,0){B}
+\tkzDefPoint(6.4,2.4){C}
+\tkzDefPoint(1.4,2.4){D}
+\tkzInterLL(A,C)(B,D)\tkzGetPoint{O}
+\tkzDrawPolygon[accent, line width=1pt](A,B,C,D)
+\tkzDrawSegments[darkaccent, line width=0.8pt](A,C B,D)
+\tkzDrawPoints[color=accent, fill=accent, size=3](A,B,C,D,O)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[below right](B)
+\tkzLabelPoints[above right](C)
+\tkzLabelPoints[above left](D)
+\tkzLabelPoints[above=2pt](O)
+\tkzMarkSegments[mark=|, color=darkaccent, size=5pt](A,O O,C)
+\tkzMarkSegments[mark=||, color=darkaccent, size=5pt](B,O O,D)
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\arabic*.]
+    \item Противоположные стороны параллельны: \(AB\parallel DC\), \(AD\parallel BC\).
+    \item Противоположные стороны равны: \(AB=DC\), \(AD=BC\).
+    \item Диагонали точкой пересечения делятся пополам:
+          \(AO=OC\), \(BO=OD\).
+    \item Противолежащие углы равны: \(\angle A=\angle C\), \(\angle D=\angle B\).
+    \item Углы, прилежащие к одной стороне, в сумме дают \(180^\circ\):
+          \(\angle A+\angle B=\angle B+\angle C=180^\circ\).
+\end{enumerate}
+
+\important{Признак, который используется в решении}
+
+Если в четырёхугольнике две противоположные стороны параллельны и равны,
+то он является параллелограммом. Именно так доказывается параллелограмм
+в задаче о проекции отрезка: \(P_1P\parallel Q_1K\) и \(P_1P=Q_1K\).
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Разобранный пример: задача 125
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}5. Разобранный пример: задача о проекции отрезка}
+\sectionline
+
+\important{Условие}
+
+Через точки \(P\) и \(Q\) прямой \(PQ\) проведены прямые,
+перпендикулярные к плоскости \(\alpha\), пересекающие её в точках
+\(P_1\) и \(Q_1\). Найдите \(P_1Q_1\), если
+\(PQ=15\) см, \(PP_1=21{,}5\) см, \(QQ_1=33{,}5\) см.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+% плоскость альфа
+\coordinate (A0) at (0.6,-1.1);
+\coordinate (B0) at (8.4,-1.1);
+\coordinate (C0) at (9.6,0.7);
+\coordinate (D0) at (1.8,0.7);
+\draw[accent, line width=1pt, fill=softgray, fill opacity=0.65]
+    (A0) -- (B0) -- (C0) -- (D0) -- cycle;
+\node[accent, font=\large] at (9.35,0.28) {$\alpha$};
+% проекции
+\coordinate (P1) at (3.2,-0.2);
+\coordinate (Q1) at (7.0,-0.2);
+\coordinate (P)  at (3.2,2.0);
+\coordinate (Q)  at (7.0,4.15);
+% K: Q1K = PP1
+\coordinate (K)  at (7.0,2.0);
+% линии
+\draw[darkaccent, line width=1pt] (P) -- (Q);
+\draw[accent, line width=1pt] (P) -- (P1);
+\draw[accent, line width=1pt] (Q) -- (Q1);
+\draw[darkaccent, dashed, line width=0.9pt] (P1) -- (Q1);
+\draw[darkaccent, line width=0.9pt] (P) -- (K);
+\tkzDrawPoints[color=accent, fill=accent, size=3](P,Q,P1,Q1,K)
+\tkzLabelPoints[above=3pt, font=\small](P,Q)
+\tkzLabelPoints[font=\small](P1,Q1,K)
+% прямые углы
+\tkzMarkRightAngle[size=0.28, color=darkaccent, line width=0.7pt](P,P1,Q1)
+\tkzMarkRightAngle[size=0.28, color=darkaccent, line width=0.7pt](P,K,Q1)
+\tkzMarkRightAngle[size=0.28, color=darkaccent, line width=0.7pt](P,Q,Q1)
+% подписи длин
+\node[font=\small, text=darkaccent] at (2.75,1.0) {$21{,}5$};
+\node[font=\small, text=darkaccent] at (7.42,3.1) {$33{,}5$};
+\node[font=\small, text=darkaccent] at (7.42,0.9) {$21{,}5$};
+\node[font=\small, text=darkaccent] at (5.1,3.3) {$15$};
+\node[font=\small, text=darkaccent] at (5.1,-0.62) {$x$};
+\end{tikzpicture}
+\end{center}
+
+\important{Решение (по записям с доски)}
+
+\begin{enumerate}[label=\arabic*.]
+    \item \(PP_1\perp\alpha\) и \(QQ_1\perp\alpha\), значит, по теореме п. 16
+          \(PP_1\parallel QQ_1\).
+    \item Через перпендикуляры \(PP_1\) и \(QQ_1\) проходит плоскость;
+          в ней лежат и отрезок \(PQ\), и его проекция \(P_1Q_1\).
+    \item На прямой \(QQ_1\) возьмём точку \(K\) так, чтобы
+          \(Q_1K=PP_1\). Тогда \(P_1P\parallel Q_1K\) и \(P_1P=Q_1K\),
+          значит, по признаку \(P_1PKQ_1\) --- параллелограмм, поэтому
+          \(P_1Q_1=PK\) и \(PK\parallel P_1Q_1\).
+    \item \(QQ_1\perp P_1Q_1\), а так как \(PK\parallel P_1Q_1\), то и
+          \(QQ_1\perp PK\): треугольник \(PKQ\) прямоугольный с прямым
+          углом при вершине \(K\).
+    \item По теореме Пифагора:
+    \[
+    PK=\sqrt{PQ^2-KQ^2},\qquad KQ=QQ_1-PP_1.
+    \]
+\end{enumerate}
+
+\[
+KQ=33{,}5-21{,}5=12\ \text{см},
+\qquad
+PK=\sqrt{15^2-12^2}=\sqrt{225-144}=\sqrt{81}=9\ \text{см}.
+\]
+
+\important{Ответ: \(P_1Q_1=9\) см.}
+
+\important{Замечание о построении \(K\)}
+
+Точка \(K\) взята на прямой \(QQ_1\) так, что \(Q_1K=PP_1\): мы «срезаем»
+разность высот. Если бы точки \(P\) и \(Q\) лежали по разные стороны от
+плоскости, точку \(K\) пришлось бы взять на продолжении прямой \(QQ_1\)
+за плоскость, и тогда \(KQ=QQ_1+PP_1\). Схема решения не меняется.
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема алгоритма
+%-----------------------------------------------------------------------
+
+\begin{center}
+{\color{darkaccent}\Large\bfseries Алгоритм: проекция отрезка на плоскость}
+\end{center}
+
+\vspace{4mm}
+
+\begin{center}
+\begin{tikzpicture}[node distance=9mm and 14mm, every node/.style={font=\small}]
+\node[flowstart] (start) {Дано: \(PQ\), \(PP_1\perp\alpha\), \(QQ_1\perp\alpha\)};
+\node[flowproc, below=of start] (par) {Теорема п. 16: \(PP_1\parallel QQ_1\).\\
+    Через \(PP_1\) и \(QQ_1\) проходит плоскость,\\
+    в ней лежат \(PQ\) и \(P_1Q_1\)};
+\node[flowcond, below=of par] (side) {P и Q по одну сторону\\ от плоскости \(\alpha\)?};
+\node[flowproc, below left=14mm and 22mm of side] (minus)
+    {Точка \(K\in QQ_1\), \(Q_1K=PP_1\):\\
+     \(KQ=QQ_1-PP_1\)};
+\node[flowproc, below right=14mm and 22mm of side] (plus)
+    {Точка \(K\) на продолжении \(QQ_1\)\\
+     за плоскость: \(KQ=QQ_1+PP_1\)};
+\node[flowproc, below=32mm of side] (pyth)
+    {Треугольник \(PKQ\) прямоугольный (\(PK\parallel P_1Q_1\)):\\
+     \(P_1Q_1=PK=\sqrt{PQ^2-KQ^2}\)};
+\node[flowstart, below=of pyth] (fin) {Ответ};
+
+\draw[flowarrow] (start) -- (par);
+\draw[flowarrow] (par) -- (side);
+\draw[flowarrow] (side) -- node[flowlabel, left=1mm] {да} (minus);
+\draw[flowarrow] (side) -- node[flowlabel, right=1mm] {нет} (plus);
+\draw[flowarrow] (minus) |- (pyth);
+\draw[flowarrow] (plus) |- (pyth);
+\draw[flowarrow] (pyth) -- (fin);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Типичные ошибки
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}6. Типичные ошибки}
+\sectionline
+
+\begin{itemize}
+    \item Считать \(PP_1=QQ_1\) без обоснования: длины перпендикуляров
+          равны только если точки на одном уровне, в задаче 125 это не так.
+    \item Забыть доказать параллельность \(PP_1\parallel QQ_1\) по теореме
+          п. 16 --- это первый шаг решения.
+    \item Вычитать высоты, когда точки по разные стороны от плоскости:
+          тогда разности \(QQ_1-PP_1\) не существует, нужно \(QQ_1+PP_1\).
+    \item В прямоугольном треугольнике перепутать гипотенузу: гипотенуза ---
+          отрезок \(PQ\), а не \(PK\).
+    \item Не указать единицы измерения или не пояснить, почему
+          четырёхугольник --- параллелограмм.
+\end{itemize}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Тренировочный блок}
+\sectionline
+
+Во всех заданиях прямые, проведённые через точки, перпендикулярны
+плоскости \(\alpha\). Перед вычислением объясняйте, почему перпендикуляры
+параллельны, и проверяйте, по одну ли сторону от плоскости лежат точки.
+
+\subsection*{\color{darkaccent}Разминка}
+
+\begin{enumerate}
+    \item Через точки \(A\) и \(B\) прямой \(AB\) проведены прямые,
+          перпендикулярные к плоскости \(\alpha\); они пересекают
+          плоскость в точках \(A_1\) и \(B_1\). Известно, что
+          \(AA_1=BB_1=8\) см и \(A_1B_1=6\) см. Найдите \(AB\),
+          объяснив форму четырёхугольника \(ABB_1A_1\).
+
+    \item Через точки \(P\) и \(Q\) прямой \(PQ\) проведены прямые,
+          перпендикулярные к плоскости \(\alpha\); они пересекают её
+          в точках \(P_1\) и \(Q_1\). Точки \(P\) и \(Q\) лежат по одну
+          сторону от плоскости. Найдите \(P_1Q_1\), если
+          \(PQ=13\) см, \(PP_1=3\) см, \(QQ_1=8\) см.
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Уровень выше среднего}
+
+\begin{enumerate}[resume]
+    \item Прямые \(PP_1\) и \(QQ_1\) перпендикулярны к плоскости
+          \(\alpha\); точки \(P\) и \(Q\) лежат по одну сторону от
+          плоскости. Найдите \(PQ\), если \(PP_1=5\) см,
+          \(QQ_1=12\) см, \(P_1Q_1=24\) см.
+
+    \item Прямые \(PP_1\) и \(QQ_1\) перпендикулярны к плоскости
+          \(\alpha\); точки \(P\) и \(Q\) лежат по разные стороны от
+          плоскости, причём \(PP_1=7\) см, \(QQ_1=17\) см и \(PQ=26\) см.
+          Найдите \(P_1Q_1\).
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Сложный уровень}
+
+\begin{enumerate}[resume]
+    \item Концы отрезка \(PQ\) длиной \(17\) см отстоят от плоскости
+          \(\alpha\) на \(6\) см и \(14\) см; точки \(P\) и \(Q\) лежат
+          по одну сторону от плоскости. Найдите:
+          \begin{enumerate}[label=\arabic*)]
+              \item проекцию \(P_1Q_1\) отрезка на плоскость \(\alpha\);
+              \item расстояние от середины \(M\) отрезка \(PQ\) до плоскости \(\alpha\).
+          \end{enumerate}
+\end{enumerate}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Ответы}
+\sectionline
+
+\begin{table}[ht]
+\centering
+\caption{Ответы к тренировочному блоку}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+1 & \(6\) см \\
+
+2 & \(12\) см \\
+
+3 & \(25\) см \\
+
+4 & \(10\) см \\
+
+5 & 1) \(15\) см;\quad 2) \(10\) см \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vfill
+
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+
+\vspace{3mm}
+
+\begin{tabularx}{0.92\linewidth}{@{}>{\bfseries}p{48mm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+Даны два перпендикуляра к плоскости & По теореме п. 16 они параллельны. \\
+
+Разные длины перпендикуляров & Постройте \(K\): \(Q_1K=PP_1\), получите параллелограмм. \\
+
+Нужна проекция отрезка & Она равна \(PK\) в параллелограмме \(P_1PKQ_1\). \\
+
+Точки по одну сторону от плоскости & В треугольнике \(KQ=QQ_1-PP_1\). \\
+
+Точки по разные стороны & \(K\) на продолжении \(QQ_1\): \(KQ=QQ_1+PP_1\). \\
+
+Прямоугольный треугольник & Теорема Пифагора: \(PK=\sqrt{PQ^2-KQ^2}\). \\
+
+Середина отрезка & Отрезок между высотами --- трапеция, середина на средней линии. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

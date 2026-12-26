@@ -15,9 +15,14 @@ const report=syncCoverage({root});assert.equal(report.missing.length,0);
 const chrome=['google-chrome','google-chrome-stable','chromium','chromium-browser'].map(name=>spawnSync('which',[name],{encoding:'utf8'})).find(r=>r.status===0)?.stdout.trim();
 assert.ok(chrome,'Chromium is required for coverage release QA');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2'};
+let reviewFixture=null;
 const server=http.createServer((req,res)=>{
  try{
   const url=new URL(req.url,'http://localhost'),file=path.resolve(root,'.'+decodeURIComponent(url.pathname));
+  if(reviewFixture&&url.pathname===reviewFixture.path){
+    res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});
+    res.end(JSON.stringify(reviewFixture.data));return;
+  }
   if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
   res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});
   fs.createReadStream(file).on('error',()=>res.destroy()).pipe(res);
@@ -66,6 +71,12 @@ try{
    const mobile=page.includes('filipp_luzianin/site/heatmap.html')||page.includes('anna_bannova/');
    await call('Emulation.setDeviceMetricsOverride',{width:mobile?390:1366,height:900,deviceScaleFactor:1,mobile});
    const url=origin+'/'+page;
+   reviewFixture=null;
+   if(page==='students/filipp_luzianin/site/index.html'){
+     const date=[...lessons].map(l=>l.date).sort().at(-1);
+     reviewFixture={path:'/students/filipp_luzianin/site/data/homework-reviews.json',
+       data:{studentId:contract.studentId,version:1,reviews:[{date,attempt:1},{date,attempt:2}]}};
+   }
    await call('Page.navigate',{url});
    await until('location.href==='+JSON.stringify(url)+' && document.readyState!=="loading"');
    if(native){
@@ -78,6 +89,21 @@ try{
    }else{
     const status=await until("(()=>{const h=document.querySelector('atlas-learning-coverage');return h&&['ready','error'].includes(h.dataset.status)?h.dataset.status:null})()");
     assert.equal(status,'ready');
+    if(page.endsWith('/site/index.html')){
+      await until("!!document.body.dataset.atlasHome");
+      const home=await run(`(()=>{const r=document.querySelector('atlas-student-home').shadowRoot;
+        r.querySelector('.actions button').click();
+        return {name:r.querySelector('.brand strong').textContent,open:r.querySelector('details').open,
+          count:r.querySelectorAll('article').length,latest:r.querySelector('.latest a')?.href||null};})()`);
+      const latest=[...lessons].sort((a,b)=>b.date.localeCompare(a.date))[0];
+      if(reviewFixture){
+        await until("document.querySelector('atlas-student-home').shadowRoot.querySelectorAll('a.review').length===4");
+        const links=await run("[...document.querySelector('atlas-student-home').shadowRoot.querySelectorAll('a.review')].map(a=>a.href)");
+        const base=new URL('../review_docs/'+latest.date.slice(2).split('-').reverse().join('.')+'-review',url).href;
+        assert.deepEqual(links,[base+'.pdf',base+'-attempt-2.pdf',base+'.pdf',base+'-attempt-2.pdf']);
+      }
+      assert.deepEqual(home,{name:contract.studentName,open:true,count:lessons.length,latest:latest?new URL(latest.href,url).href:null});
+    }
     const unified=await run("document.querySelector('atlas-learning-coverage').dataset.heatmapVersion==='2'");
     if(unified)await run("document.querySelector('atlas-learning-coverage').shadowRoot.querySelector('[data-heatmap-view=matrix]').click()");
     const actual=await run("(()=>{const h=document.querySelector('atlas-learning-coverage');return {total:+h.dataset.total,covered:+h.dataset.covered,fresh:+h.dataset.newCount,cells:h.shadowRoot.querySelectorAll('button[data-skill]').length}})()");
@@ -165,6 +191,16 @@ try{
    console.log('PASS',page,model.byId.size+'/'+catalog.ids.size);
   }catch(error){failures.push(page+': '+error.message);console.error('FAIL',failures.at(-1));}
  }
+ const chemistry=origin+'/students/xenia_klykova/chemistry/site/index.html';
+ await call('Page.navigate',{url:chemistry});
+ await until("document.body?.dataset.atlasHome==='chemistry'");
+ const chemistryLinks=await run(`(()=>{
+   const root=document.querySelector('atlas-student-home').shadowRoot;
+   return [...root.querySelectorAll('article .primary')].map(a=>a.href);
+ })()`);
+ assert.deepEqual(chemistryLinks,await run("[...document.querySelectorAll('article.card a.primary')].map(a=>a.href)"));
+ assert.ok(chemistryLinks.length>0);
+ console.log('PASS chemistry archive',chemistryLinks.length);
  assert.deepEqual(failures,[],'Coverage browser failures');
  console.log('PASS: all '+report.pages+' coverage pages / '+report.students+' canonical cabinets');
 }finally{

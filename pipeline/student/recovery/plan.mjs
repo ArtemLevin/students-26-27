@@ -15,12 +15,13 @@ export function validateManifest(m){
   const {iso,base}=normalizeLessonDate(m.lessonDate);
   assert.equal(m.lessonDate,iso);
   const prefix='students/'+m.studentId+'/';
-  const intents=['publication-intents/'+iso+'.json','site/data/publication-intents/'+iso+'.json','site/data/lesson-publication-intents/'+iso+'.json'];
+  const intents=['publication-intents/'+iso+'.json','site/data/publication-intents/'+iso+'.json','site/data/lesson-publication-intents/'+iso+'.json'].map(p=>prefix+p);
+  intents.push('pipeline/publication-intents/'+m.studentId+'/'+iso+'.json');
   const allowed=new Set([
-    'site/'+base+'.html','site/'+base+'-lab.html',
+    ...['site/'+base+'.html','site/'+base+'-lab.html',
     'pdf_docs/'+base+'.pdf','tex_docs/'+base+'.tex','images/'+base+'.png',
-    'site/data/practice-publications/'+iso+'.json',...intents
-  ].map(p=>prefix+p));
+    'site/data/practice-publications/'+iso+'.json'].map(p=>prefix+p),...intents
+  ]);
   assert.ok(Array.isArray(m.files)&&m.files.length>0);
   const seen=new Set();
   for(const f of m.files){
@@ -30,8 +31,8 @@ export function validateManifest(m){
     seen.add(f.path);
   }
   assert.ok(seen.has(prefix+'site/'+base+'.html'),'Missing lesson HTML');
-  assert.ok(intents.map(p=>prefix+p).includes(m.intentPath)&&seen.has(m.intentPath),'Missing reviewed intent');
-  assert.equal(intents.filter(p=>seen.has(prefix+p)).length,1,'Multiple intents');
+  assert.ok(intents.includes(m.intentPath)&&seen.has(m.intentPath),'Missing reviewed intent');
+  assert.equal(intents.filter(p=>seen.has(p)).length,1,'Multiple intents');
   assert.ok(Array.isArray(m.reviewedWarnings)&&m.reviewedWarnings.every(x=>typeof x==='string'));
   return {prefix,iso,base};
 }

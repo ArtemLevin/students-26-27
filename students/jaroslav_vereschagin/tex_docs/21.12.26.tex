@@ -1,0 +1,138 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,geometry,helvet,parskip,fancyhdr,booktabs,tabularx,enumitem,pgfplots,setspace}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\pgfplotsset{compat=1.18}
+\renewcommand{\familydefault}{\sfdefault}
+\geometry{margin=20mm,headheight=16pt}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Кусочно заданные функции}\fancyhead[R]{\small Ярослав Верещагин}\fancyfoot[C]{\thepage}
+\newcommand{\topic}[1]{\section*{\textcolor{darkaccent}{#1}}}
+\newcommand{\pc}[2]{\begin{cases}#1\\#2\end{cases}}
+\pgfplotsset{school/.style={axis lines=middle,axis equal image,grid=major,xtick distance=1,ytick distance=1,xlabel=$x$,ylabel=$y$,samples=201,width=12cm,height=7cm}}
+\begin{document}
+\begin{titlepage}\centering
+{\Large\textcolor{accent}{МАТЕМАТИКА}}\par\vspace{35mm}
+{\Huge\bfseries Чек-лист}\par\vspace{8mm}
+{\LARGE Кусочно заданные функции\\[3mm] Графические задачи с параметром}\par\vspace{10mm}
+{\large Подготовка к ОГЭ по математике}\par\vfill
+{\Large Ярослав Верещагин}\par\vspace{8mm}
+21 декабря 2026 г.\par\vfill
+Лёвин Артём Александрович\\эксклюзивно для Ярослава Верещагина\par\vspace{8mm}
+\begin{tikzpicture}\draw[accent,line width=.9pt] (0,0) .. controls (4,1.3) and (7,-1) .. (14,.4);\end{tikzpicture}
+\end{titlepage}
+\onehalfspacing
+\topic{1. Одна функция — несколько формул}
+Кусочно заданная функция описывается разными формулами на разных множествах значений аргумента. Для каждого допустимого $x$ должно существовать ровно одно значение $y$. Каждую часть графика строят только на указанном промежутке.
+\[ f(x)=\pc{x+1, & x\le -1,}{x+3, & x>-1.} \]
+Для первой прямой выбираем точки $(-2;-1)$ и $(-1;0)$, для второй — $(-1;2)$ и $(0;3)$. Граничное значение подставляем в формулу даже при строгом неравенстве: так находим положение конца ветви, но не включаем его в неё.
+\begin{center}\begin{tikzpicture}\begin{axis}[school,xmin=-5,xmax=3,ymin=-4,ymax=5]
+\addplot[accent,thick,domain=-5:-1]{x+1};
+\addplot[accent,thick,domain=-1:2]{x+3};
+\addplot[only marks,mark=*,accent] coordinates {(-1,0)};
+\addplot[only marks,mark=*,mark options={fill=white},accent] coordinates {(-1,2)};
+\end{axis}\end{tikzpicture}\end{center}
+\textbf{Границы.} Закрашенная точка означает включение, выколотая — исключение. Если две ветви сходятся в одной точке и хотя бы одна включает её, на итоговом графике точка закрашена. Если обе исключают её, точка выколота.
+\clearpage
+\topic{2. Три части и горизонтальная прямая}
+\[f(x)=\begin{cases}2x+1,&x<0,\\-1{,}5x+1,&0\le x<2,\\x-4,&x\ge2.\end{cases}\]
+У средней части достаточно вычислить значения на двух границах: $f(0)=1$, а по её формуле при $x=2$ получаем $-2$. Соседние ветви соединяются в точках $(0;1)$ и $(2;-2)$.
+\begin{center}\begin{tikzpicture}\begin{axis}[school,xmin=-4,xmax=8,ymin=-4,ymax=4]
+\addplot[accent,thick,domain=-2.5:0]{2*x+1};
+\addplot[accent,thick,domain=0:2]{-1.5*x+1};
+\addplot[accent,thick,domain=2:8]{x-4};
+\addplot[black,dashed,domain=-4:8]{1};
+\addplot[black,dashed,domain=-4:8]{-2};
+\addplot[only marks,accent] coordinates {(0,1)(2,-2)(5,1)(-1.5,-2)};
+\end{axis}\end{tikzpicture}\end{center}
+Прямая $y=m$ горизонтальна. Число её общих точек с графиком равно числу различных решений уравнения $f(x)=m$.
+\begin{center}\begin{tabular}{lc}\toprule Условие & Число точек\\\midrule $m<-2$ &1\\ $m=-2$ &2\\ $-2<m<1$ &3\\ $m=1$ &2\\ $m>1$ &1\\\bottomrule\end{tabular}\end{center}
+Ровно две общие точки получаются при $m=-2$ и $m=1$. На экзамене проведите соответствующие горизонтали и запишите ответ.
+\clearpage
+\topic{3. Парабола и гипербола}
+\[f(x)=\pc{-16/x,&x<-4,}{(x+2)^2,&x\ge-4.}\]
+График $y=(x+2)^2$ получается сдвигом параболы $y=x^2$ на две единицы влево. Вершина $(-2;0)$, ось симметрии $x=-2$. Оставляем только часть при $x\ge-4$.
+Для гиперболы $y=k/x$ при $k<0$ ветви находятся во II и IV четвертях. Здесь нужна только часть левой ветви при $x<-4$. Опорные точки: $(-8;2)$ и граничная $(-4;4)$. Гипербола не пересекает оси координат.
+\begin{center}\begin{tikzpicture}\begin{axis}[school,xmin=-10,xmax=2,ymin=-1,ymax=6]
+\addplot[accent,thick,domain=-10:-4]{-16/x};
+\addplot[accent,thick,domain=-4:.44]{(x+2)^2};
+\addplot[only marks,accent] coordinates {(-4,4)(-2,0)};
+\addplot[black,dashed,domain=-10:2]{4};
+\end{axis}\end{tikzpicture}\end{center}
+При $m<0$ пересечений нет; при $m=0$ — одно; при $0<m<4$ — три; при $m=4$ — два; при $m>4$ — одно. Граничная точка $(-4;4)$ учитывается один раз.
+
+\textbf{Ответ:} одна или две общие точки при $m\in\{0\}\cup[4;+\infty)$.
+\clearpage
+\topic{4. Квадратичная функция общего вида}
+\[f(x)=\pc{x+9,&x<-3,}{x^2+2x+3,&x\ge-3.}\]
+Для параболы $y=ax^2+bx+c$ ($a\ne0$) абсцисса вершины равна $x_0=-b/(2a)$, ордината — $f(x_0)$. Дополнительно найдите точки по обе стороны от вершины и на границе промежутка.
+В данном примере $x^2+2x+3=(x+1)^2+2$. Вершина $(-1;2)$, точки $(-2;3)$, $(0;3)$ и $(-3;6)$. Нулей у параболы нет. Прямая проходит через $(-9;0)$ и граничную точку $(-3;6)$. Обе части соединяются без разрыва.
+\begin{center}\begin{tikzpicture}\begin{axis}[school,xmin=-10,xmax=3,ymin=-2,ymax=8]
+\addplot[accent,thick,domain=-10:-3]{x+9};
+\addplot[accent,thick,domain=-3:1.44]{x^2+2*x+3};
+\addplot[only marks,accent] coordinates {(-3,6)(-1,2)};
+\end{axis}\end{tikzpicture}\end{center}
+\topic{Проверьте себя}
+\begin{itemize}[nosep]
+\item Подписаны оси, единичные отрезки и формулы ветвей.
+\item Ни одна ветвь не выходит за свой промежуток.
+\item Все граничные точки обозначены правильно.
+\item При подсчёте пересечений не учитываются выколотые точки и не дублируются общие концы ветвей.
+\end{itemize}
+\clearpage
+\topic{Алгоритм построения и анализа графика}
+\begin{center}\begin{tikzpicture}[node distance=8mm, every node/.style={font=\small}, action/.style={draw=accent,rounded corners=3pt,text width=10cm,align=center,minimum height=13mm}, arr/.style={-{Stealth},thick,accent}]
+\node[action] (a) {Разделите область определения на заданные промежутки};
+\node[action,below=of a] (b) {Для каждой формулы определите тип графика и опорные точки};
+\node[action,below=of b] (c) {Вычислите координаты концов и отметьте включение границ};
+\node[action,below=of c] (d) {Постройте только допустимые фрагменты на общих осях};
+\node[action,below=of d] (e) {Найдите критические уровни: высоты концов, вершин и горизонтальных асимптот};
+\node[action,below=of e] (f) {Подсчитайте пересечения с $y=m$ на каждом промежутке уровней и на самих границах};
+\node[action,below=of f] (g) {Запишите все подходящие значения $m$; проведите характерные горизонтали};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,f/g}{\draw[arr] (\u)--(\v);}
+\end{tikzpicture}\end{center}
+\clearpage
+\topic{Тренировочный блок}
+Постройте график каждой функции. В заданиях 1--3 дополнительно укажите координаты граничных точек и отметьте, какие из них принадлежат графику. В заданиях 4--10 найдите все значения $m$, при которых прямая $y=m$ имеет указанное число общих точек с графиком.
+\begin{enumerate}[itemsep=9pt]
+\item $f(x)=\pc{2x-1,&x\le0,}{x+2,&x>0.}$
+\item $f(x)=\pc{x+4,&x<-2,}{-x,&x\ge-2.}$
+\item $f(x)=\begin{cases}x+2,&x<0,\\-x+2,&0\le x<3,\\2x-5,&x\ge3.\end{cases}$
+\item Ровно одна общая точка: $f(x)=\pc{x-2,&x\le1,}{x+2,&x>1.}$
+\item Ровно две общие точки: $f(x)=\pc{x+2,&x<0,}{-x+2,&x\ge0.}$
+\end{enumerate}
+\clearpage
+\topic{Тренировочный блок. Продолжение}
+\begin{enumerate}[start=6,itemsep=12pt]
+\item Ровно две общие точки:
+\[f(x)=\begin{cases}x+3,&x<0,\\-2x+3,&0\le x<2,\\x-3,&x\ge2.\end{cases}\]
+\item Ровно две общие точки:
+\[f(x)=\pc{x+5,&x<-2,}{(x+1)^2+2,&x\ge-2.}\]
+\item Ровно три общие точки:
+\[f(x)=\pc{-9/x,&x<-3,}{(x+2)^2,&x\ge-3.}\]
+\item Ровно одна общая точка:
+\[f(x)=\pc{x+10,&x<-4,}{x^2+4x+6,&x\ge-4.}\]
+\item Ровно одна или две общие точки:
+\[f(x)=\pc{-36/x,&x<-6,}{(x+3)^2-3,&x\ge-6.}\]
+\end{enumerate}
+\clearpage
+\topic{Ответы}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{cX}\toprule № & Ответ / контрольные точки\\\midrule
+1 & $(0;-1)$ включена; $(0;2)$ исключена.\\
+2 & $(-2;2)$ включена; ветви соединяются.\\
+3 & $(0;2)$ включена; $(3;-1)$ исключена; $(3;1)$ включена.\\
+4 & $(-\infty;-1]\cup(3;+\infty)$.\\
+5 & $(-\infty;2)$.\\
+6 & $\{-1;3\}$.\\
+7 & $\{2;3\}$.\\
+8 & $(0;1]$.\\
+9 & $(-\infty;2)\cup(6;+\infty)$.\\
+10 & $[-3;0]\cup[6;+\infty)$.\\\bottomrule
+\end{tabularx}
+\vspace{8mm}
+В заданиях 1--3 контрольные координаты не заменяют полного графика. В остальных заданиях ответ проверяйте по всем ветвям, включая граничные уровни.
+\end{document}

@@ -1,0 +1,713 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+% Замена T2A/phv -> cmss: в стандартном TeX Live нет t2aphv.fd,
+% без этих строк кириллица с helvet падает в CM serif.
+\DeclareFontFamily{T2A}{phv}{}
+\DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+\DeclareFontShape{T2A}{phv}{bx}{n}{<->ssub*cmss/bx/n}{}
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkaccent,
+    urlcolor=darkaccent
+}
+
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=9mm,itemsep=5pt,topsep=4pt,label=\arabic*)}
+\renewcommand{\arraystretch}{1.35}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Логарифмы}
+\fancyhead[R]{\small Ксения Клыкова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+    \par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+
+\newcommand{\important}[1]{%
+    \par\smallskip
+    {\color{darkaccent}\bfseries #1}
+    \par\smallskip
+}
+
+\tikzset{
+    flowstart/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=35mm,
+        minimum height=10mm,
+        align=center,
+        inner sep=4pt
+    },
+    flowproc/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=64mm,
+        minimum height=12mm,
+        align=center,
+        inner sep=5pt
+    },
+    flowside/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=46mm,
+        minimum height=12mm,
+        align=center,
+        inner sep=5pt
+    },
+    flowcond/.style={
+        diamond,
+        aspect=2.7,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=42mm,
+        minimum height=15mm,
+        align=center,
+        inner sep=2pt
+    },
+    flowarrow/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    flowlabel/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small,
+        text=darkaccent
+    }
+}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульный лист
+%-----------------------------------------------------------------------
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+\vspace*{22mm}
+
+{\color{darkaccent}\Large\bfseries МАТЕМАТИКА}
+
+\vspace{17mm}
+
+{\Huge\bfseries Чек-лист}
+
+\vspace{7mm}
+
+{\LARGE\color{accent} Логарифмы}
+
+\vspace{16mm}
+
+{\large Подготовка к ЕГЭ по профильной математике}
+
+\vfill
+
+{\large Ксения Клыкова}
+
+\vspace{9mm}
+
+{\large 24.12.26}
+
+\vspace{16mm}
+
+{\small
+Лёвин Артём Александрович\\
+эксклюзивно для Ксении Клыковой}
+
+\vspace{16mm}
+
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt]
+    (-6,0)
+    .. controls (-3.8,0.8) and (-2.1,-0.7) .. (0,0)
+    .. controls (2.2,0.7) and (4.0,-0.8) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.6pt);
+\end{tikzpicture}
+
+\end{center}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% Основной чек-лист
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}1. Что такое логарифм}
+\sectionline
+
+Логарифм по основанию \(a\) от числа \(b\) отвечает на вопрос: в какую
+степень нужно возвести \(a\), чтобы получить \(b\)?
+\[
+\log_a b=c
+\quad\Longleftrightarrow\quad
+a^c=b
+\qquad
+(a>0,\quad a\ne1,\quad b>0).
+\]
+
+\important{Термины}
+
+\begin{itemize}
+    \item \(a\) --- основание логарифма; пишется внизу, под логарифмом.
+    \item \(b\) --- тело логарифма (подлогарифмическое выражение); пишется
+    на уровне букв.
+    \item \(c\) --- значение логарифма; пишется после знака равенства.
+\end{itemize}
+
+Читается запись \(\log_2 8=3\) так: <<логарифм восьми по основанию два
+равен трём>>.
+
+\important{Примеры}
+
+\[
+2^3=8
+\quad\Longrightarrow\quad
+\log_2 8=3,
+\qquad
+5^2=25
+\quad\Longrightarrow\quad
+\log_5 25=2,
+\qquad
+3^4=81
+\quad\Longrightarrow\quad
+\log_3 81=4.
+\]
+
+\important{Запомните}
+
+Логарифмы --- обязательная тема ЕГЭ, эти задания встречаются на экзамене
+гарантированно.
+
+\section*{\color{darkaccent}2. Мгновенные значения}
+\sectionline
+
+Два случая вычисляются сразу, без всяких формул.
+
+\important{Тело и основание совпадают --- ответ \(1\)}
+
+\[
+\log_2 2=1,
+\qquad
+\log_5 5=1,
+\qquad
+\log_a a=1.
+\]
+
+\important{Тело равно \(1\) --- ответ \(0\), основание любое}
+
+\[
+\log_2 1=0,
+\qquad
+\log_5 1=0,
+\qquad
+\log_a 1=0.
+\]
+
+Обратите внимание: независимо от основания, если тело равно единице,
+логарифм равен нулю.
+
+\section*{\color{darkaccent}3. Степень у тела: вынесение множителем}
+\sectionline
+
+Первая и самая ходовая формула: степень тела можно <<спустить вниз>>
+и написать множителем перед логарифмом.
+\[
+\log_a b^n=n\log_a b.
+\]
+
+\important{Пример 1. Простое вынесение}
+
+\[
+\log_2 2^{100}=100\cdot\log_2 2=100\cdot 1=100.
+\]
+
+\important{Пример 2. Дробь}
+
+\[
+\log_2\frac12=\log_2 2^{-1}=-1\cdot\log_2 2=-1.
+\]
+
+\important{Пример 3. Корень}
+
+\[
+\log_2\sqrt[3]{2}=\log_2 2^{1/3}=\frac13\cdot\log_2 2=\frac13.
+\]
+
+\important{Пример 4. Комбинация дроби и корня}
+
+\[
+\log_2\frac{16}{\sqrt[4]{2}}
+=
+\log_2\frac{2^4}{2^{1/4}}
+=
+\log_2 2^{4-1/4}
+=
+\frac{15}{4}\cdot\log_2 2
+=
+\frac{15}{4}.
+\]
+
+Главная сложность здесь не в самой формуле, а в магии степеней:
+корни, дроби и составные числа нужно сначала привести к степенному виду,
+и лишь потом выносить показатель.
+
+\important{Если красивого ответа не получается}
+
+Логарифм, который по степеням известного основания не считается, спокойно
+остаётся множителем:
+\[
+\log_2 5^3=3\log_2 5.
+\]
+Такой ответ считается верным: вынести мы вынесли, а \(\log_2 5\) в уме
+не вычисляется.
+
+\important{Чётная степень и модуль}
+
+\[
+\log_2 (x+1)^{100}=100\,\log_2|x+1|,
+\qquad
+\log_2 (x+1)^{103}=103\,\log_2(x+1).
+\]
+Если выносится чётная степень --- всё тело обязательно берётся в модуль.
+Если степень нечётная --- модуль не нужен. То же правило работает и для
+степени у основания.
+
+\important{Степень должна относиться ко всему телу}
+
+Выносить можно только степень, которая стоит над всем телом целиком.
+Если степень относится лишь к фрагменту --- выносить запрещено:
+\[
+\log_2\left(3^5\cdot 4^{12}\right)\ne 5\cdot 12\cdot\log_2(3\cdot 4).
+\]
+Сначала раскройте произведение, и только потом решайте, что можно вынести.
+
+\section*{\color{darkaccent}4. Степень у основания}
+\sectionline
+
+Степень основания тоже выносится, но в перевёрнутом виде:
+\[
+\log_{a^{n/k}} b=\frac{k}{n}\log_a b.
+\]
+
+\important{Пример 1. Дробная степень основания}
+
+\[
+\log_{2^{3/5}} 2
+=
+\frac53\cdot\log_2 2
+=
+\frac53.
+\]
+
+\important{Пример 2. Целая степень основания (фантомная единица)}
+
+Целую степень записываем как дробь \(3/1\) и переворачиваем:
+\[
+\log_{2^3} 2=\frac13\cdot\log_2 2=\frac13.
+\]
+
+\important{Пример 3. Корень в основании}
+
+\[
+\log_{2^{1/3}} 2=3,
+\qquad
+\log_{\sqrt[5]{2}} 2=5.
+\]
+
+\important{Пример 4. Составное основание}
+
+Основание \(8\) --- это \(2^3\):
+\[
+\log_8 2=\frac13\cdot\log_2 2=\frac13.
+\]
+
+\important{Пример 5. Отрицательные степени у тела и основания}
+
+\[
+\log_{1/8}\frac1{32}:
+\qquad
+\frac18=2^{-3},
+\qquad
+\frac1{32}=2^{-5}.
+\]
+Выносим \(-3\) в перевёрнутом виде \(\left(-\dfrac13\right)\), затем
+выносим \(-5\):
+\[
+\log_{2^{-3}}2^{-5}
+=
+\left(-\frac13\right)\cdot(-5)\cdot\log_2 2
+=
+\frac53.
+\]
+
+\important{Сводный приём: перенос степени с основания на тело}
+
+\[
+\log_{2^3} 5=\log_2 5^{1/3}.
+\]
+Основание становится маленьким и красивым, а степени при этом
+возводятся в степень:
+\[
+\left(5^2\right)^{1/3}=5^{2/3}.
+\]
+
+\important{Ключевая мысль}
+
+Корни, составные числа и дроби --- у тела и у основания --- приводите
+к степенному виду, а затем просто выносите показатели наружу.
+
+\section*{\color{darkaccent}5. Число в виде логарифма}
+\sectionline
+
+Иногда нужно превратить обычное число в логарифм. Для этого умножаем его
+на единицу, а единицу записываем как логарифм:
+\[
+x=x\cdot 1=x\cdot\log_a a=\log_a a^{x}.
+\]
+Вместо \(a\) можно взять любое удобное число --- какое требует задача.
+
+\important{Примеры}
+
+\[
+7=7\log_5 5=\log_5 5^{7},
+\qquad
+\pi=\pi\log_2 2=\log_2 2^{\pi},
+\qquad
+x=\log_p p^{x}.
+\]
+Это работает и с числами, и с константами, и с переменной~\(x\):
+переменная спокойно оказывается в показателе.
+
+\section*{\color{darkaccent}6. Степень с показателем-логарифмом}
+\sectionline
+
+\[
+a^{\log_a b}=b.
+\]
+Логарифм в показателе степени гасит основание --- но только при двух
+условиях:
+\begin{itemize}
+    \item основание степени совпадает с основанием логарифма;
+    \item перед логарифмом ничего не стоит: никаких слагаемых,
+    вычитаемых, множителей.
+\end{itemize}
+
+\important{Пример 1. Прямое применение}
+
+\[
+5^{\log_5 3}=3.
+\]
+
+\important{Пример 2. Множитель перед логарифмом}
+
+Множитель сначала уводим в тело по формуле вынесения:
+\[
+5^{2\log_5 3}=5^{\log_5 3^2}=5^{\log_5 9}=9.
+\]
+
+\important{Пример 3. Сумма в показателе}
+
+\[
+5^{2+\log_5 3}=5^2\cdot 5^{\log_5 3}=25\cdot 3=75.
+\]
+
+\important{Пример 4. Разность в показателе}
+
+\[
+5^{2-\log_5 3}=\frac{5^2}{5^{\log_5 3}}=\frac{25}{3}.
+\]
+
+Логарифмы и степени идут рука об руку: важно чётко понимать, когда
+использовать свойства степеней, а когда --- свойства логарифмов.
+
+\section*{\color{darkaccent}7. Типичные ошибки}
+\sectionline
+
+\begin{itemize}
+    \item Выносить степень, которая относится только к фрагменту тела:
+    \[
+    \log_2\left(3^5\cdot 4^{12}\right)\ne 60\log_2 12.
+    \]
+    \item Забыть модуль при чётной степени:
+    \[
+    \log_2(x+1)^{100}=100\log_2(x+1)
+    \quad\text{--- неверно, нужно }100\log_2|x+1|.
+    \]
+    \item Не перевернуть степень основания:
+    \[
+    \log_{2^3}2\ne 3\log_2 2=3
+    \quad\text{--- верно } \frac13.
+    \]
+    \item Перепутать мгновенные значения: \(\log_a 1=0\), а
+    \(\log_a a=1\).
+    \item Оставить корень или десятичную дробь как есть вместо степенного
+    вида: \(\sqrt[3]{2}=2^{1/3}\), \(\dfrac18=2^{-3}\).
+    \item В \(a^{\log_a b}=b\) убрать логарифм, когда перед ним стоит
+    множитель или основания не совпадают.
+\end{itemize}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Блок-схема: как вычислять логарифм}
+\sectionline
+
+\begin{center}
+\begin{tikzpicture}[xshift=-8mm]
+
+\node[flowstart] (start) {Дан логарифм \(\log_a b\)};
+
+\node[flowproc, below=4mm of start] (step1)
+    {Шаг 1. Приведи основание и тело к степенному виду одного числа:
+    корни, дроби, составные числа};
+
+\node[flowcond, below=4mm of step1] (q1) {Степень относится ко всему телу?};
+
+\node[flowcond, below=4mm of q1] (q2) {Показатель тела чётный?};
+
+\node[flowproc, below=4mm of q2] (step2)
+    {Шаг 2. Вынеси степень тела множителем:
+    \(\log_a b^{n}=n\log_a b\)};
+
+\node[flowcond, below=4mm of step2] (q3) {Есть степень у основания?};
+
+\node[flowcond, below=4mm of q3] (q4) {Тело совпало с основанием?};
+
+\node[flowproc, below=4mm of q4] (unit)
+    {Замени логарифм единицей};
+
+\node[flowstart, below=4mm of unit] (endn) {Конец};
+
+\node[flowside, right=6mm of q1] (frag)
+    {Так выносить нельзя: степень принадлежит только фрагменту.
+    Раскрой фрагмент и вернись к шагу 1};
+
+\node[flowside, right=6mm of q2] (mod)
+    {Возьми тело в модуль};
+
+\node[flowside, right=6mm of q3] (bexp)
+    {Вынеси её в перевёрнутом виде:
+    \(\log_{a^{n/k}} b=\dfrac{k}{n}\log_a b\)};
+
+\node[flowside, right=6mm of q4] (keep)
+    {Подбери показатель по таблице степеней или оставь логарифм};
+
+\draw[flowarrow] (start) -- (step1);
+\draw[flowarrow] (step1) -- (q1);
+\draw[flowarrow] (q1) -- node[flowlabel, right=1mm]{да} (q2);
+\draw[flowarrow] (q1) -- node[flowlabel, above]{нет} (frag);
+\draw[flowarrow] (frag.north) to[out=90,in=0] (step1.east);
+\draw[flowarrow] (q2) -- node[flowlabel, right=1mm]{да} (mod);
+\draw[flowarrow] (mod.south) to[out=270,in=0] (step2.east);
+\draw[flowarrow] (q2) -- node[flowlabel, right=1mm]{нет} (step2);
+\draw[flowarrow] (step2) -- (q3);
+\draw[flowarrow] (q3) -- node[flowlabel, right=1mm]{да} (bexp);
+\draw[flowarrow] (bexp.south) to[out=270,in=0] (q4.east);
+\draw[flowarrow] (q3) -- node[flowlabel, right=1mm]{нет} (q4);
+\draw[flowarrow] (q4) -- node[flowlabel, left=1mm]{да} (unit);
+\draw[flowarrow] (q4) -- node[flowlabel, above]{нет} (keep);
+\draw[flowarrow] (keep.south) to[out=270,in=0] (endn.east);
+\draw[flowarrow] (unit) -- (endn);
+
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Тренировочный блок}
+\sectionline
+
+Выполняйте задания по порядку: от простых к сложным. Сверяйте каждый шаг
+с блок-схемой: сначала степенной вид, потом вынесение степеней,
+потом сравнение тела и основания. Если показатель тела чётный ---
+не забывайте про модуль.
+
+\subsection*{\color{darkaccent}Базовый уровень}
+
+\begin{enumerate}
+    \item Вычислите:
+    \[
+    \log_3 27.
+    \]
+
+    \item Вычислите:
+    \[
+    \log_2 64.
+    \]
+
+    \item Вычислите:
+    \[
+    \log_9 1+\log_7 7.
+    \]
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Средний уровень}
+
+\begin{enumerate}[resume]
+    \item Вынесите степень и упростите:
+    \[
+    \log_3 (x-4)^{12}.
+    \]
+
+    \item Вычислите:
+    \[
+    \log_7\sqrt[3]{7}.
+    \]
+
+    \item Вычислите:
+    \[
+    \log_3\frac1{81}.
+    \]
+
+    \item Вычислите:
+    \[
+    \log_2\frac{16}{\sqrt[3]{2}}.
+    \]
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Повышенный уровень}
+
+\begin{enumerate}[resume]
+    \item Вычислите:
+    \[
+    \log_{3^2} 27.
+    \]
+
+    \item Вычислите:
+    \[
+    \log_{1/8} 4.
+    \]
+
+    \item Вычислите:
+    \[
+    2^{\,3+\log_2 5}.
+    \]
+\end{enumerate}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Ответы}
+\sectionline
+
+\begin{table}[ht]
+\centering
+\caption{Ответы к тренировочному блоку}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+1 & \(3\) \\
+
+2 & \(6\) \\
+
+3 & \(1\) \\
+
+4 & \(12\log_3|x-4|\), при \(x\ne4\) \\
+
+5 & \(\dfrac13\) \\
+
+6 & \(-4\) \\
+
+7 & \(\dfrac{11}{3}\) \\
+
+8 & \(\dfrac32\) \\
+
+9 & \(-\dfrac23\) \\
+
+10 & \(40\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vfill
+
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+
+\vspace{3mm}
+
+\begin{tabularx}{0.92\linewidth}{@{}>{\bfseries}p{52mm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+Вопрос <<в какую степень возвести \(a\), чтобы получить \(b\)?>> &
+Это и есть \(\log_a b\). \\
+
+Тело равно основанию & Логарифм равен \(1\). \\
+
+Тело равно \(1\) & Логарифм равен \(0\) при любом основании. \\
+
+Корень, дробь, составное число &
+Приведите к степенному виду. \\
+
+Степень над всем телом &
+Вынесите множителем: \(\log_a b^n=n\log_a b\). \\
+
+Чётная степень тела &
+Выносите и берите тело в модуль. \\
+
+Степень только у фрагмента тела &
+Сначала раскройте фрагмент: выносить нельзя. \\
+
+Степень у основания &
+Вынесите в перевёрнутом виде:
+\(\log_{a^{n/k}}b=\dfrac{k}{n}\log_a b\). \\
+
+Нужно число записать логарифмом &
+Умножьте на \(\log_a a\): \(x=\log_a a^{x}\). \\
+
+\(a\) в степени логарифма по основанию \(a\) &
+Ответ \(b\): основания совпадают, перед логарифмом ничего нет. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

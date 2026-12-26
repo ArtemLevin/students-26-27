@@ -3,6 +3,429 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-23",
+  "ktpRefs": [],
+  "href": "23.12.26.html",
+  "title": "Квадрат суммы и квадрат разности",
+  "navTitle": "Квадрат суммы и квадрат разности",
+  "navSubtitle": "Квадрат суммы и квадрат разности",
+  "summary": "Квадрат суммы и квадрат разности",
+  "topics": [
+    "Квадрат суммы и квадрат разности"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "polynomials_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Применять квадрат суммы",
+      "practiceDisposition": "none"
+    },
+    {
+      "competencyId": "polynomials_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Применять разность квадратов",
+      "practiceDisposition": "none"
+    }
+  ],
+  "materials": {
+    "html": "23.12.26.html",
+    "pdf": "../pdf_docs/23.12.26.pdf",
+    "tex": "../tex_docs/23.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-19",
+  "ktpRefs": [],
+  "href": "19.12.26.html",
+  "title": "Раскрытие скобок, подобные слагаемые и линейные уравнения",
+  "navTitle": "Раскрытие скобок, подобные слагаемые и линейные уравнения",
+  "navSubtitle": "Повторены правила раскрытия скобок и приведения подобных слагаемых, сложение и вычитание многочленов. Отработаны многошаговые преобразования и уравнения со скобками; разобрано уравнение с десятичными коэффициентами и переменной в обеих частях. Особое внимание уделено записи промежуточных шагов и вычислениям со знаками.",
+  "summary": "Повторены правила раскрытия скобок и приведения подобных слагаемых, сложение и вычитание многочленов. Отработаны многошаговые преобразования и уравнения со скобками; разобрано уравнение с десятичными коэффициентами и переменной в обеих частях. Особое внимание уделено записи промежуточных шагов и вычислениям со знаками.",
+  "topics": [
+    "Раскрытие скобок со знаком плюс и минус",
+    "Приведение подобных слагаемых",
+    "Сложение и вычитание многочленов",
+    "Стандартный вид многочлена",
+    "Линейные уравнения со скобками и переменной в обеих частях"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "expr_5",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Находить подобные слагаемые",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_6",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Приводить подобные слагаемые",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_7",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Раскрывать скобки по распределительному закону",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_8",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Раскрывать скобки со знаком минус",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "expr_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Упрощать выражение в несколько действий",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Приводить многочлен к стандартному виду",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_4",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Складывать многочлены",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_5",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Вычитать многочлены",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "polynomials_8",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Раскрывать скобки в цепочке преобразований",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Проверять число подстановкой в уравнение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Использовать равносильные преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_4",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Переносить слагаемые между частями уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_5",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Делить обе части уравнения на ненулевой коэффициент",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_6",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Решать уравнение вида ax+b=0",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_7",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Решать уравнения с переменной в обеих частях",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_8",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Решать уравнения со скобками",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "equations_9",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Решать уравнения с десятичными коэффициентами",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "19.12.26.html",
+    "pdf": "../pdf_docs/19.12.26.pdf",
+    "tex": "../tex_docs/19.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-16",
+  "ktpRefs": [],
+  "href": "16.12.26.html",
+  "title": "Сумма углов треугольника и внешний угол",
+  "navTitle": "Сумма углов треугольника и внешний угол",
+  "navSubtitle": "Сумма внутренних углов треугольника, внешний угол, смежные углы, равнобедренный треугольник и углы по заданному отношению.",
+  "summary": "Сумма внутренних углов треугольника, внешний угол, смежные углы, равнобедренный треугольник и углы по заданному отношению.",
+  "topics": [
+    "Сумма углов треугольника",
+    "Внешний угол треугольника",
+    "Смежные углы",
+    "Равнобедренный треугольник"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "geo_base_7",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Распознавать смежные углы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "geo_base_8",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Использовать сумму смежных углов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "triangles_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Классифицировать треугольники по углам",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "triangles_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Использовать свойства равнобедренного треугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "triangles_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Находить сумму углов треугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "triangles_14",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Работать с внешним углом треугольника",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "16.12.26.html",
+    "pdf": "../pdf_docs/16.12.26.pdf",
+    "tex": "../tex_docs/16.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-13",
+  "ktpRefs": [],
+  "href": "13.12.26.html",
+  "title": "Группировка данных и гистограммы",
+  "navTitle": "Группировка данных и гистограммы",
+  "navSubtitle": "Таблицы абсолютных и относительных частот, размах, равные интервалы, построение и чтение гистограмм. 10 заданий по пути А и цифровая лаборатория.",
+  "summary": "Таблицы абсолютных и относительных частот, размах, равные интервалы, построение и чтение гистограмм. 10 заданий по пути А и цифровая лаборатория.",
+  "topics": [
+    "абсолютные и относительные частоты",
+    "таблица частот",
+    "минимум, максимум и размах",
+    "равные интервалы и их границы",
+    "столбчатые диаграммы и гистограммы",
+    "10 заданий по пути А"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "stats_1",
+      "evidenceAnchor": "frequencies",
+      "relation": "touched",
+      "label": "Читать данные из таблицы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_2",
+      "evidenceAnchor": "table",
+      "relation": "touched",
+      "label": "Составлять таблицу по набору данных",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_3",
+      "evidenceAnchor": "frequencies",
+      "relation": "touched",
+      "label": "Находить абсолютную частоту",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_4",
+      "evidenceAnchor": "frequencies",
+      "relation": "touched",
+      "label": "Находить относительную частоту",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_8",
+      "evidenceAnchor": "range",
+      "relation": "touched",
+      "label": "Находить размах",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_9",
+      "evidenceAnchor": "charts",
+      "relation": "touched",
+      "label": "Читать столбчатую диаграмму",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "stats_11",
+      "evidenceAnchor": "charts",
+      "relation": "touched",
+      "label": "Строить простую диаграмму по данным",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "13.12.26.html",
+    "pdf": "../pdf_docs/13.12.26.pdf",
+    "tex": "../tex_docs/13.12.26.tex",
+    "lab": "13.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-12",
+  "ktpRefs": [],
+  "href": "12.12.26.html",
+  "title": "Степени и одночлены",
+  "navTitle": "Степени и одночлены",
+  "navSubtitle": "Свойства степеней с натуральным показателем, знак и скобки, умножение и возведение одночленов в степень. Пошаговые преобразования, 10 заданий по пути А и цифровая лаборатория.",
+  "summary": "Свойства степеней с натуральным показателем, знак и скобки, умножение и возведение одночленов в степень. Пошаговые преобразования, 10 заданий по пути А и цифровая лаборатория.",
+  "topics": [
+    "степень с натуральным показателем",
+    "чётность показателя и знак",
+    "умножение степеней с одинаковым основанием",
+    "степень степени и произведения",
+    "умножение одночленов",
+    "комбинированные преобразования",
+    "10 заданий по пути А"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "powers_1",
+      "evidenceAnchor": "meaning",
+      "relation": "touched",
+      "label": "Понимать основание и показатель степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_3",
+      "evidenceAnchor": "sign",
+      "relation": "practiced",
+      "label": "Вычислять степень отрицательного числа в скобках",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_4",
+      "evidenceAnchor": "sign",
+      "relation": "practiced",
+      "label": "Учитывать чётность показателя при определении знака",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_5",
+      "evidenceAnchor": "rules",
+      "relation": "practiced",
+      "label": "Умножать степени с одинаковыми основаниями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_7",
+      "evidenceAnchor": "rules",
+      "relation": "practiced",
+      "label": "Возводить степень в степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_8",
+      "evidenceAnchor": "power",
+      "relation": "practiced",
+      "label": "Возводить произведение в степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_11",
+      "evidenceAnchor": "algorithm",
+      "relation": "practiced",
+      "label": "Соблюдать порядок действий в выражениях со степенями",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "monomials_1",
+      "evidenceAnchor": "standard",
+      "relation": "touched",
+      "label": "Распознавать одночлен",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "monomials_2",
+      "evidenceAnchor": "multiply",
+      "relation": "practiced",
+      "label": "Приводить одночлен к стандартному виду",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "monomials_3",
+      "evidenceAnchor": "standard",
+      "relation": "touched",
+      "label": "Находить коэффициент одночлена",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "monomials_5",
+      "evidenceAnchor": "multiply",
+      "relation": "practiced",
+      "label": "Умножать одночлены",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "monomials_6",
+      "evidenceAnchor": "power",
+      "relation": "practiced",
+      "label": "Возводить одночлен в степень",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "12.12.26.html",
+    "pdf": "../pdf_docs/12.12.26.pdf",
+    "tex": "../tex_docs/12.12.26.tex",
+    "lab": "12.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-06",
   "ktpRefs": [],
   "href": "06.12.26.html",
@@ -534,6 +957,86 @@ export const LESSONS=[
     "html": "28.11.26.html",
     "pdf": "../pdf_docs/28.11.26.pdf",
     "tex": "../tex_docs/28.11.26.tex"
+  }
+},
+{
+  "date": "2026-11-25",
+  "ktpRefs": [],
+  "href": "25.11.26.html",
+  "title": "Степень с натуральным показателем. Квадраты и кубы чисел",
+  "navTitle": "Степень с натуральным показателем. Квадраты и кубы чисел",
+  "navSubtitle": "Алгебра, 7 класс: основание и показатель, знак степени, дроби, квадраты и кубы, степени десяти и разложение на простые множители. 10 заданий для самостоятельной работы.",
+  "summary": "Алгебра, 7 класс: основание и показатель, знак степени, дроби, квадраты и кубы, степени десяти и разложение на простые множители. 10 заданий для самостоятельной работы.",
+  "topics": [
+    "основание и показатель степени",
+    "знак степени и роль скобок",
+    "возведение дробей в степень",
+    "квадраты и кубы чисел",
+    "степени десяти",
+    "разложение на простые множители"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "powers_1",
+      "evidenceAnchor": "base",
+      "relation": "touched",
+      "label": "Понимать основание и показатель степени",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_2",
+      "evidenceAnchor": "base",
+      "relation": "practiced",
+      "label": "Вычислять степень натурального числа",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_3",
+      "evidenceAnchor": "sign",
+      "relation": "practiced",
+      "label": "Вычислять степень отрицательного числа в скобках",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_4",
+      "evidenceAnchor": "sign",
+      "relation": "practiced",
+      "label": "Учитывать чётность показателя при определении знака",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_8",
+      "evidenceAnchor": "factor",
+      "relation": "practiced",
+      "label": "Возводить произведение в степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_9",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced",
+      "label": "Возводить частное в степень",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_10",
+      "evidenceAnchor": "tens",
+      "relation": "practiced",
+      "label": "Вычислять степени десяти",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "powers_11",
+      "evidenceAnchor": "sign",
+      "relation": "practiced",
+      "label": "Соблюдать порядок действий в выражениях со степенями",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "25.11.26.html",
+    "pdf": "../pdf_docs/25.11.26.pdf",
+    "tex": "../tex_docs/25.11.26.tex"
   }
 },
 {

@@ -19,6 +19,13 @@ test('accepts dated source files; rejects missing, duplicate and protected paths
   assert.throws(()=>validateManifest({...manifest,files:[manifest.files[0]]}),/intent/);
   assert.throws(()=>validateManifest({...manifest,files:[...manifest.files,manifest.files[0]]}),/Duplicate/);
 });
+test('canonical intent is accepted only for the exact student/date and remains exclusive',()=>{
+  const canonical='pipeline/publication-intents/example/'+date+'.json';
+  const current={...manifest,intentPath:canonical,files:[manifest.files[0],{path:canonical,blobSha:'c'.repeat(40)}]};
+  assert.doesNotThrow(()=>validateManifest(current));
+  assert.throws(()=>validateManifest({...current,files:[...current.files,manifest.files[1]]}),/Multiple intents/);
+  for(const p of ['pipeline/publication-intents/other/'+date+'.json','pipeline/publication-intents/example/2026-12-03.json'])assert.throws(()=>validateManifest({...current,intentPath:p,files:[current.files[0],{path:p,blobSha:'c'.repeat(40)}]}),/allowlist/);
+});
 test('source creation and exact replay; conflicting existing bytes blocked',()=>{
   assert.equal(classifySource(null,Buffer.from('x'),html),'create');
   assert.equal(classifySource(Buffer.from('x'),Buffer.from('x'),html),'unchanged');

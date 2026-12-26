@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -40,6 +40,18 @@ jobs:
           set -euo pipefail
           git switch --detach
           if [[ "$EVENT" == pull_request ]]; then BASE=$(git rev-parse HEAD^1); else BASE=$(git rev-parse HEAD); fi
+          ARCHIVE_REF=$(node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {validateManifest,targetPath} from './pipeline/student/recovery/plan.mjs';
+          const manifestPath=process.env.MANIFEST;
+          assert.match(manifestPath,/^docs\/lesson-recovery\/[a-z0-9_-]+\.json$/);
+          const manifest=JSON.parse(fs.readFileSync(targetPath(process.cwd(),manifestPath),'utf8'));
+          validateManifest(manifest);
+          console.log(manifest.archiveRef);
+          JS
+          )
+          git fetch --no-tags --depth=1 origin "refs/heads/${ARCHIVE_REF}:refs/remotes/origin/${ARCHIVE_REF}"
           node scripts/recover-lesson.mjs "$MANIFEST" --disposable-checkout "$BASE" "$RUNNER_TEMP/lesson-recovery.json"
       - name: Validate recovered student and platform
         run: |

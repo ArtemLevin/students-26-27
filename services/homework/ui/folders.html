@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашняя работа · Учебный атлас</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:#f3f6f5;color:#173c37;font:15px/1.45 system-ui,sans-serif;--muted:#526c69;--line:#dae5e2;--teal:#086c5b;--gold:#ab581a;font-variant-numeric:tabular-nums}
+main,header{width:min(1200px,93%);margin:auto;overflow-wrap:anywhere}
+.top{background:#103f39;color:white}header,.row,nav,.tools,.legend,summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,summary{justify-content:space-between}header{padding:15px 0}.brand{font-weight:700;letter-spacing:-.3px;font-size:18px;display:flex;align-items:center;gap:10px}
+.brand svg{height:32px;width:32px}nav{gap:20px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.3px}h2{font-size:18px;letter-spacing:-.35px}
+small,p,.hint{color:var(--muted);font-size:13px}small{display:block}button,input,select{background:white;border:1px solid #cadad6;border-radius:9px;padding:9px 12px;color:inherit;font:inherit;max-width:100%;min-width:0}
+button,summary,select{cursor:pointer}button:hover,summary:hover{color:#047561;background:#edf8f3}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cb852f}
+header button{background:#24564e;color:white;border:1px solid #49736e;font-size:14px}
+main{padding:28px 0 64px}.tools{margin:18px 0;gap:9px}.tools>*{flex:1 1 155px}.tools button{flex:0 1 auto}#person{flex:1.55 1 215px}
+#cards,.split{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:16px}
+article,.panel,details{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+article{font-weight:550;color:var(--muted)}article b{display:block;color:#103f39;font-size:clamp(25px,3vw,34px);line-height:1.35;letter-spacing:-1px;margin:6px 0}
+article:first-child{background:#12574c;color:#e0f6ed}article:first-child b{color:white}article:first-child small{color:#c3e9db}
+article small{font-weight:400}.split{grid-template-columns:1.35fr 1fr}.legend{margin-top:16px;gap:16px;font-size:13px;color:var(--muted)}
+.legend span:before{content:'';display:inline-block;background:var(--swatch);width:10px;height:10px;border-radius:3px;margin-right:6px}
+#chart{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding:4px 1px}
+.column{display:grid;flex:1;min-width:49px;justify-items:center;gap:6px;padding:6px 1px;font-size:13px;border:0}
+.plot{height:116px;display:flex;align-items:end;width:72%;max-width:52px}
+.stack{display:flex;flex-direction:column-reverse;background:#e4eeec;border-radius:5px;width:100%;overflow:hidden}
+.stack i{background:var(--teal)}.stack i.missing{background:#e2a565}
+.meter{height:10px;display:flex;overflow:hidden;border-radius:9px;background:#e4eeec;margin:10px 0}
+.meter span{background:var(--teal)}.meter span:nth-child(2){background:#e4a462}.meter span:nth-child(3){background:#bb5960}
+#quality .row{margin-top:12px}.note{border-left:3px solid #e4a462;padding-left:10px;margin:12px 0 0}
+#follow{display:flex;gap:12px;margin:0 0 16px;flex-wrap:wrap}
+#follow button{flex:1 1 190px;text-align:left;border-color:var(--line);padding:14px 18px;font-size:14px}
+#follow b{display:block;font-size:20px}#follow button:disabled{opacity:1;color:var(--muted);cursor:default;background:#fafcfb}
+.box{max-height:364px;overflow:auto;margin-top:12px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;text-align:left;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 5px}
+.line strong{color:var(--teal);font-size:14px;text-align:right}.line small{margin-top:3px}
+#records{margin-top:24px}#query{flex:2 1 250px}#status{flex:1 1 175px}
+details{margin:8px 0;padding:12px 18px;border-radius:12px}summary:before{content:'＋';color:var(--teal)}details[open] summary:before{content:'−'}
+summary b{flex:1;min-width:160px}summary span{font-size:13px;background:#eaf4ef;padding:4px 10px;border-radius:7px}aside{color:var(--gold)}
+ul{padding:0;list-style:none}li{padding:14px 0;border-top:1px solid var(--line)}li p{font-size:15px;color:#294a45;white-space:pre-wrap;margin:7px 0}
+em{display:block;font-style:normal;color:var(--teal);font-weight:600}.attention{color:#974811}#more{margin-top:10px}#mode{color:#b4dbd1}
+@media(max-width:850px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}nav{order:3;flex-basis:100%}main{padding-top:18px}}
+@media(max-width:540px){article,.panel,details{padding:13px}#cards,.split{gap:9px}article{font-size:14px}article small{font-size:12px}.tools>*{flex:1 1 120px}.column{min-width:46px}nav{font-size:14px;gap:14px}.line{font-size:14px}summary{gap:6px}#follow{gap:8px}#follow button{flex:1 1 125px;padding:11px}}
+@media print{body{background:white}header,.tools,#more{display:none}.box{max-height:none;overflow:visible}.panel,article,details{break-inside:avoid}*{print-color-adjust:exact}}
+@media(max-width:540px){:is(#skills,#links,#suggestions) .line{grid-template-columns:1fr;gap:4px}:is(#skills,#links,#suggestions) strong{text-align:left}}
+#heatmap{margin-top:16px}#links,li small{overflow-wrap:anywhere}
+#planning{margin-bottom:16px;border-top:4px solid var(--teal)}
+#suggestions .evidence{grid-column:1/-1;color:var(--gold);margin:0}
+#suggestions .line{row-gap:5px}
+#audit{margin-bottom:16px}
+#reviewAudit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px;margin-top:12px}
+#reviewAudit button{text-align:left;font-size:14px;display:flex;flex-direction:column;justify-content:space-between}
+#reviewAudit b{display:block;font-size:22px;color:var(--teal)}
+#reviewAudit button:nth-child(-n+2) b{color:var(--gold)}
+@media(max-width:540px){#reviewAudit{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){#windowMode,#person{flex-basis:100%}}
+#windowMode{font-weight:650;color:white;background:#12574c}
+#external,#attention,#gettingStarted{margin-bottom:16px}
+#queueSize{color:var(--gold);font-size:22px}
+#incoming{border-top:1px solid var(--line);padding-top:10px}
+#incoming .row,#sourceProblems .row,#queue .row{font-size:13px;margin:9px 0}
+#control{margin-bottom:16px}
+#sourceStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:12px 0}
+#sourceStats div,.observation{background:#f1f7f5;border-radius:10px;padding:12px}
+#sourceStats b{font-size:26px;display:block;color:var(--teal)}
+#sourceStats div:last-child b,#sourceProblems b,#freshness{color:var(--gold)}
+.recovery{flex-basis:100%;display:grid;gap:4px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+#externalStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:14px 0}
+#externalStats>div{background:#edf5f3;border-radius:10px;padding:13px}
+#externalStats b{display:block;color:var(--teal);font-size:24px}
+#externalList details{padding:10px 12px;margin-top:8px}
+#externalList .row{font-size:14px;padding:6px 0;border-top:1px solid var(--line)}
+#control a{text-decoration:underline;text-underline-offset:3px}
+#showSources{margin-top:10px;font-size:13px}
+.observation{display:grid;gap:7px;margin:10px 0;font-size:14px}
+.observation select{width:100%;max-width:380px}
+#gettingStarted p{font-size:15px;margin:10px 0;max-width:76ch}
+
+@media(max-width:540px){#queue .line{grid-template-columns:1fr}#queue strong{text-align:left}}
+/* Keep the global context in view, with one active workspace at a time. */
+[hidden]{display:none!important}
+body{background:#f5f7f6;color:#163834}
+header{padding:10px 0}
+#mode{color:#d2ede6}
+#info{margin-top:3px}
+#filters{align-items:flex-end;display:grid;grid-template-columns:1fr 1.65fr 1.15fr 1fr 1fr auto;margin:18px 0 6px}
+#filters label{font-size:12px;font-weight:600;color:var(--muted);min-width:0}
+#filters select,#reset,#find{font-size:14px;font-weight:450;color:#173c37;height:41px;background:white;padding:7px 9px}
+#filters select{display:block;width:100%;margin-top:4px}
+#reset{color:var(--teal);background:transparent}
+nav{display:flex;gap:8px;margin-bottom:20px;position:sticky;top:0;z-index:5;background:#f5f7f6;border-bottom:1px solid #d6e0de;flex-wrap:nowrap}
+nav button{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;font-size:14px;font-weight:600;padding:14px 16px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--muted)}
+nav button[aria-current]{color:#056451;border-color:#08715e}
+nav svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#issues,#queueSize{font-size:13px;font-weight:650;border-radius:12px;background:#ffecd5;color:#904509;padding:2px 8px}
+#cards article{padding:15px 19px}
+#cards b{margin:2px 0}
+#workspace{grid-template-columns:1.1fr 1fr;align-items:start}
+#workspace .box{max-height:none;overflow:visible}
+#peopleHint,#notFound,#attention p,#external p{margin-top:8px}
+#find{width:48%;min-width:120px;height:36px}
+#roster .line{align-items:center;grid-template-columns:1fr minmax(65px,18%);padding:14px 4px}
+#roster strong{display:grid;gap:5px}
+#roster progress{width:100%;height:7px;accent-color:var(--teal);border:0;border-radius:6px;overflow:hidden}
+progress::-webkit-progress-bar{background:#e2ece9}
+progress::-webkit-progress-value{background:var(--teal)}
+#queue .line{align-items:center}
+#queue strong{font-size:13px}
+#records{margin-top:0}
+#activities{margin-top:16px}
+#list em{font-style:normal}
+#list .unknown{color:var(--muted)}
+#list .wrong{color:#9e323b}
+#list summary span.pending{background:#fff1df;color:#874404}
+#list summary b{overflow-wrap:anywhere}
+@media(max-width:950px){#filters{grid-template-columns:repeat(3,minmax(0,1fr))}#workspace{grid-template-columns:1fr}nav button{padding:12px 9px}}
+@media(max-width:700px){
+header{gap:4px}.brand{font-size:16px}.brand svg{width:25px;height:25px}header .row{width:100%;gap:6px}#mode{font-size:12px;flex:1}
+header button{padding:7px 10px;font-size:13px}
+#filters{grid-template-columns:1fr 1fr;gap:6px 9px;margin:12px 0 6px}
+#filters select,#reset{height:39px;font-size:13px;padding:5px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-bottom:12px}
+nav button{flex-direction:column;gap:4px;font-size:clamp(10px,2.85vw,13px);padding:10px 0}
+#issues{position:absolute;right:0;top:3px;font-size:10px;padding:0 4px}
+#cards article{padding:11px}#cards small{line-height:1.35}
+#people .row{gap:6px}#queue .line{grid-template-columns:1fr}
+#queue strong{text-align:left}
+}
+@media print{nav,#find,#everyone,#return{display:none}}
+#studentActions{margin:0 0 14px}
+#studentActions button,#profile button:not(.line,.day,.historyRow){font-size:14px;color:var(--teal)}
+#profileGrid{grid-template-columns:1fr 1.15fr}
+#profile .row+p,#progressNote{margin-top:7px}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0}
+#days>span,.day{display:flex;align-items:center;justify-content:center;min-height:37px;font-size:14px;padding:0;color:var(--muted)}
+#days .weekday{min-height:24px;font-size:12px;font-weight:650}
+#days .day{font-weight:650;color:#135244;border-color:#a8d7c6;background:#dbf4ea;gap:4px}
+#days .some{background:#fff1d7;color:#85450a;border-color:#f1cd93}
+#days .none{background:#edf1f6;color:#41536a;border-color:#cdd7e0}
+#days .day:hover{box-shadow:inset 0 0 0 2px currentColor}
+.dayKey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#086554}
+.dayKey span:nth-child(2){color:#85450a}.dayKey span:last-child{color:#41536a}
+.historyRow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;padding:12px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:14px}
+.historyRow .meter{margin:0}.historyRow strong{min-width:76px;text-align:right;font-size:13px}
+#progressDays{margin:10px 0}
+#focusPanel{margin-bottom:16px;border-left:4px solid var(--teal)}
+#priorities{margin-top:10px}#priorities strong{max-width:175px}
+@media(max-width:850px){#profileGrid{grid-template-columns:1fr}}
+@media(max-width:540px){#days .day{flex-direction:column;gap:0;line-height:1.2;font-size:13px;min-height:42px}
+#priorities .line{grid-template-columns:1fr}#priorities strong{text-align:left;max-width:none}
+.historyRow{font-size:13px;gap:6px}#calMonth{font-size:14px}}
+#records .tools{margin:14px 0 10px}
+#quick{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+#quick button,#removeScope,.expandWork{font-size:14px;padding:8px 12px}
+#quick button{border-radius:20px}
+#quick b{font-size:12px;margin-left:7px}
+#quick button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+#quick button:disabled{color:var(--muted);background:transparent;cursor:default}
+#removeScope,.expandWork{background:#e5f3ed;color:#085544;border-color:#bfdbcf}
+#removeScope{margin-bottom:10px;text-align:left;overflow-wrap:anywhere}
+#scope{margin-bottom:12px}
+#list .match{border-left:3px solid var(--teal);padding-left:12px}
+#list .match>small:first-child{color:var(--teal);font-weight:650}
+#list summary small{flex-shrink:0}
+#list details{scroll-margin-top:80px}
+@media(max-width:540px){
+ #quick{gap:5px}
+ #quick button{font-size:13px;padding:9px}
+ #records .tools{display:grid;grid-template-columns:1fr}
+ #list summary b{min-width:0;flex-basis:80%}
+}
+#workspace{display:block}
+#actionKind,#order,#queueMore,#find{font-size:14px;height:39px;padding:7px 10px;width:auto}
+#queue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+#queue .line{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;
+ border:1px solid #dfe9e6;border-radius:12px;background:#f7faf9;padding:12px 14px;font-weight:600;overflow-wrap:anywhere;min-width:0}
+#queue .line:hover{border-color:var(--teal);background:#eff8f4}
+#queue strong{color:var(--teal);text-align:left}
+#queue strong:after{content:' →'}
+#queue .line small{font-weight:400}
+#queue .urgent{background:#fff8eb;border-color:#efdbb3}
+#queue .urgent strong{color:#8e4908}
+#queueFooter{margin-top:10px}
+#queueFooter p{margin:0}
+#queue>p{grid-column:1/-1}
+#queueSize{vertical-align:middle}
+#compare{width:100%;margin-top:15px;border-spacing:0;font-size:14px}
+#compare th,#compare td{text-align:center;padding:11px 9px;border-bottom:1px solid var(--line)}
+#compare th:first-child,#compare td:first-child{text-align:left}
+#compare th{background:#edf4f2;color:#42615b;font-size:13px;font-weight:600}
+#roster button{display:block;text-align:left;padding:5px 0;border:0;background:transparent;font-weight:600;color:#095e50}
+#roster tr:hover{background:#f6faf8}
+#roster tr{cursor:pointer}
+#roster progress{display:block;max-width:90px;margin:4px auto 0}
+#roster .rise{color:#08634b;font-weight:650}
+#roster .fall{color:#9e323b;font-weight:650}
+#roster .flat{color:var(--muted)}
+#roster td small{font-size:12px}
+#changeHelp{margin-top:13px;max-width:100ch}
+@media(max-width:850px){
+ #queue{grid-template-columns:1fr}
+ #queue .line{flex-direction:row;align-items:center;font-size:14px}
+ #queue strong{min-width:90px;text-align:right}
+ #compare,#roster{display:block}
+ #compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #roster tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding:10px 0;align-items:start}
+ #compare td{border:0;padding:4px 2px;font-size:13px}
+ #compare td:first-child{grid-column:1/4}
+ #compare td:nth-child(2){text-align:right;color:var(--muted);padding-top:8px}
+ #compare td:nth-child(n+3):before{content:attr(data-label);font-size:12px;display:block;color:var(--muted);font-weight:400;margin-bottom:4px}
+ #roster progress{max-width:62px}
+}
+@media(max-width:560px){
+ #rosterTools,#find,#order,#actionKind{width:100%;min-width:0}
+ #queue .line{padding:10px}
+ #queue strong{font-size:12px}
+ #compare td:first-child{grid-column:1/3}
+ #compare td:nth-child(2){grid-column:3/5}
+ #roster td small{font-size:11px}
+}
+@media(max-width:385px){
+ #roster tr{grid-template-columns:1fr 1fr}
+ #compare td:first-child,#compare td:nth-child(2){grid-column:auto}
+ #compare td:first-child{grid-column:1/-1}
+ #compare td:nth-child(2){grid-column:1/-1;text-align:left;padding-top:0}
+ #queue .line{flex-direction:column;align-items:start}
+ #queue strong{text-align:left}
+}
+</style></head>
+<body><div class="top"><header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c6ef92"/><path d="M7 23 14 9h5l-7 14zm9 0 5-10 5 10h-4l-1-3-1 3z" fill="#16463d"/></svg>Учебный атлас</div>
+<div class="row"><small id="mode">Локальные данные</small><button id="refresh">Обновить</button></div></header></div>
+<main id="overview">
+<h1 id="title">Домашняя работа</h1><p id="info" role="status">Загрузка…</p>
+<div class="tools" id="filters">
+<label>Период учёта<select id="windowMode" aria-label="Режим учёта"><option value="current">С 13.12.26</option><option value="archive">Архив до 13.12.26</option><option value="all">Все даты</option></select></label>
+<label>Ученик<select id="person" aria-label="Ученик"></select></label>
+<label>Предмет<select id="subject" aria-label="Предмет"></select></label>
+<label>Месяц<select id="period" aria-label="Месяц занятия"></select></label>
+<label>Попытка<select id="attempt" aria-label="Попытка"><option value="first">Первая</option><option value="last">Последняя</option></select></label>
+<button id="reset">Сбросить</button></div>
+<nav aria-label="Разделы дашборда">
+<button type="button" data-page="home" aria-controls="home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Обзор</button>
+<button type="button" data-page="journal" aria-controls="journal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5z M9 8h6 M9 12h6 M9 16h4"/></svg>Работы</button>
+<button type="button" data-page="analysis" aria-controls="analysis"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V12 M12 20V4 M20 20V8"/></svg>Аналитика</button>
+<button type="button" data-page="outside" aria-controls="outside"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h8v14H4z M12 6l6-2 4 14-6 2z M8 6v14"/></svg>Внешние</button>
+<button type="button" data-page="files" aria-controls="files"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3z M8 14l3 3 5-5"/></svg>Файлы<b id="issues" hidden></b></button>
+</nav>
+<div id="home">
+<div id="studentActions" class="row" hidden><button id="everyone">← Все ученики</button><button id="studentExternal" hidden></button></div>
+<div id="cards"></div><div id="profile" hidden>
+<div class="split" id="profileGrid">
+<section class="panel">
+<div class="row"><h2>Календарь заданий</h2><select id="calMonth" aria-label="Месяц календаря"></select></div>
+<p>По дате чек-листа. Выберите день, чтобы открыть работы.</p>
+<div id="days"></div>
+<div class="dayKey"><span>✓ Все статусы</span><span>◐ Часть данных</span><span>○ Нет данных</span></div>
+</section>
+<section class="panel">
+<div class="row"><h2>Динамика решений</h2><button id="allStats">Вся аналитика</button></div>
+<p>Верно из проверенных · последние шесть дат с оценками</p>
+<div id="progressDays"></div><p id="progressNote"></p>
+</section>
+</div>
+<section class="panel" id="focusPanel">
+<div class="row"><h2>К следующему занятию</h2><button id="allPlans">Все рекомендации</button></div>
+<p id="focusHint"></p><div id="priorities"></div>
+</section>
+</div>
+<div class="split" id="workspace">
+<section class="panel" id="attention">
+<div class="row"><h2>Ближайшие действия <b id="queueSize"></b></h2>
+<select id="actionKind" aria-label="Тип действия"></select></div>
+<div id="queue"></div>
+<div class="row" id="queueFooter"><p>Отсутствие ревью само по себе не означает пропуск.</p>
+<button id="queueMore" hidden aria-controls="queue">Показать все</button></div>
+</section>
+<section class="panel" id="people">
+<div class="row"><h2 id="peopleTitle">Ученики</h2>
+<div class="row" id="rosterTools">
+<input id="find" type="search" aria-label="Поиск ученика" placeholder="Найти ученика">
+<select id="order" aria-label="Сортировка учеников">
+<option value="name">По имени</option><option value="missing">Больше работ без ревью</option>
+<option value="date">Сначала новые занятия</option><option value="errors">Больше неверных решений</option>
+</select></div></div>
+<p id="peopleHint"></p>
+<table id="compare" aria-labelledby="peopleTitle">
+<thead><tr><th id="who">Ученик</th><th>Последнее занятие</th><th>С ревью</th><th>Охват</th><th>Верно из проверенных</th><th>Динамика</th></tr></thead>
+<tbody id="roster"></tbody></table>
+<p id="notFound" hidden>Совпадений нет. Проверьте имя или измените фильтры.</p>
+<p id="changeHelp">Динамика — изменение доли верных решений в процентных пунктах за две последние полностью оценённые даты с 13.12.26 по одному предмету. Прочерк означает, что сравнение недоступно.</p>
+</section>
+</div><section class="panel" id="gettingStarted" hidden>
+<h2>Как зарегистрировать работу</h2>
+<p>После занятия загрузите TeX чек-листа с блоком HAOS. Для проверки в чате ученика приложите фотографии условий и решений в любом порядке и напишите «ревью». Дата необязательна.</p>
+<p>После публикации ревью откройте свежий снимок или обновите локальный дашборд. Чтобы увидеть старые занятия, выберите архив.</p>
+<button id="openArchive">Открыть архив</button></section>
+</div>
+<div id="journal" hidden><section id="records"><div class="row"><h2 id="recordTitle">Работы</h2><button id="return">К обзору</button></div>
+<div class="tools"><input type="search" id="query" placeholder="Дата, имя или условие" aria-label="Поиск по работам">
+<select id="status" aria-label="Отбор пунктов"></select><button id="clear">Сбросить отбор</button></div>
+<div id="quick" role="group" aria-label="Быстрый отбор пунктов">
+<button data-key="">Все статусы</button>
+<button data-key="wrongSolution">Неверно</button>
+<button data-key="partialSolution">Частично</button>
+<button data-key="UNKNOWN">Нет сведений</button>
+<button data-key="NOT_PRESENTED">Не предъявлено</button>
+</div>
+<button id="removeScope" hidden></button>
+<p id="scope" role="status"></p><div id="list"></div><button id="more" hidden>Показать ещё</button></section>
+</div>
+<div id="analysis" hidden><p id="emptyAnalysis" class="panel">Нет чек-листов для анализа. Измените период или выберите другого ученика.</p><div id="lessonData">
+<div class="split"><section class="panel"><div class="row"><h2>Динамика по занятиям</h2><select id="metric" aria-label="Показатель графика"><option value="volume">Объём</option><option value="quality">Решения</option></select></div>
+<div class="legend" id="legend"></div><div id="chart"></div><p id="chartHint"></p></section>
+<section class="panel"><h2>Качество решений по чек-листам</h2><div id="quality"></div><p class="note">В архивных ревью часто разобраны только ошибки. Доля верных решений среди них не отражает общую успеваемость.</p></section></div>
+<section class="panel" id="audit"><h2>Полнота ревью</h2>
+<p id="reviewHint"></p><div id="reviewAudit"></div></section>
+<div id="follow"></div>
+<section class="panel" id="planning">
+<div class="row"><h2>К следующему занятию</h2><select id="planKind" aria-label="Основание рекомендации"></select></div>
+<p id="planHint" role="status"></p>
+<p>Сначала показаны повторы по одному навыку в разные даты. Одна дата даёт повод для проверки. В выборочном ревью могут быть отмечены только ошибки.</p>
+<div id="suggestions" class="box"></div></section>
+<section class="panel"><h2>Повторяющиеся трудности</h2><p>Один тип затруднения в двух и более работах по предмету</p><div class="box" id="patterns"></div></section>
+<section class="panel" id="activities">
+<div class="row"><h2>Математика · темы и навыки</h2><select id="topic" aria-label="Тема по математике"></select></div>
+<p id="coverage"></p>
+<p>Тема определена по формулировке. В ревью могут быть разобраны только ошибки. Выберите навык, чтобы увидеть задания и статусы проверки.</p>
+<div class="box" id="skills"></div></section>
+<section class="panel" id="heatmap">
+<h2>Карта навыков ученика</h2>
+<p id="mapCount"></p>
+<p>Предполагаемые связи по условию задачи и карте занятия на ту же дату. Выберите строку для просмотра заданий. Эти данные не меняют оценки в карте.</p>
+<div class="box" id="links"></div></section>
+</div>
+</div>
+<div id="outside" hidden><section class="panel" id="external" hidden>
+<div class="row"><h2>Внешние работы</h2><b id="externalCount"></b></div>
+<p>Экзаменационные варианты, школьные задания и сборники по дате первой проверки. В объём и сроки выполнения чек-листов не входят.</p>
+<div id="externalStats"></div>
+<p id="externalHint"></p><div id="externalList"></div>
+</section>
+</div>
+<div id="files" hidden><section class="panel" id="control" hidden>
+<h2>Контроль данных</h2>
+<p id="freshness" role="status"></p>
+<div id="sourceStats"></div>
+<p>По дате файла с 13.12.2026 · одна пара TeX и PDF считается один раз. В долю входят совпадения с JSON и ручные связи по ведомости. При выборе предмета показаны только файлы с известным предметом.</p>
+<div id="sourceProblems"></div>
+<button id="showSources" aria-expanded="false" aria-controls="incoming">Показать сверенные файлы</button>
+<div class="box" id="incoming" hidden></div>
+</section>
+</div>
+</main><script type="module" src="folders.mjs"></script></body></html>

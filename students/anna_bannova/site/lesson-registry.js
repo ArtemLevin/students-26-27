@@ -1,5 +1,370 @@
 export const LESSONS=[
 {
+  "date": "2026-12-20",
+  "ktpRefs": [
+    "ktp-010",
+    "ktp-011"
+  ],
+  "href": "20.12.26.html",
+  "title": "Вероятность события и правила умножения",
+  "navTitle": "Вероятность события и правила умножения",
+  "navSubtitle": "18.12.2026: разобраны классическая вероятность, полный перебор перестановок, выбор неупорядоченных пар, таблицы двух бросков кубика и двух, трёх, четырёх бросков монеты. Анна участвовала в заполнении таблиц; при двух бросках кубика пропустила значения 5 и 6, при трёх бросках монеты верно построила таблицу, но потребовалось уточнить формулировку «более одного раза». Самостоятельная итоговая диагностика отсутствует. 20.12.2026: пособие посвящено классической вероятности, перестановкам, подсчёту исходов по позициям, противоположному событию, сложению несовместных и умножению независимых событий, последовательности выстрелов и случайному разбиению на группы. PDF содержит объяснения, примеры и тренировочные задания. Результатов самостоятельного выполнения Анной по этому пособию нет; освоение не оценивается.",
+  "summary": "18.12.2026: разобраны классическая вероятность, полный перебор перестановок, выбор неупорядоченных пар, таблицы двух бросков кубика и двух, трёх, четырёх бросков монеты. Анна участвовала в заполнении таблиц; при двух бросках кубика пропустила значения 5 и 6, при трёх бросках монеты верно построила таблицу, но потребовалось уточнить формулировку «более одного раза». Самостоятельная итоговая диагностика отсутствует. 20.12.2026: пособие посвящено классической вероятности, перестановкам, подсчёту исходов по позициям, противоположному событию, сложению несовместных и умножению независимых событий, последовательности выстрелов и случайному разбиению на группы. PDF содержит объяснения, примеры и тренировочные задания. Результатов самостоятельного выполнения Анной по этому пособию нет; освоение не оценивается.",
+  "topics": [
+    "классическая вероятность и равновозможные исходы",
+    "перестановки и подсчёт исходов",
+    "противоположное событие",
+    "сложение несовместных и умножение независимых событий",
+    "последовательные испытания и разбиение на группы"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "prob_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "prob_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "prob_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "prob_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "prob_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "prob_09",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "prob_12",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "20.12.26.html",
+    "pdf": "../pdf_docs/20.12.26.pdf",
+    "tex": "../tex_docs/20.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-18",
+  "ktpRefs": [
+    "ktp-010"
+  ],
+  "href": "18.12.26.html",
+  "title": "Теория вероятностей. Табличный метод перебора исходов",
+  "navTitle": "Теория вероятностей. Табличный метод перебора исходов",
+  "navSubtitle": "18.12.2026: разобраны классическая вероятность, полный перебор перестановок, выбор неупорядоченных пар, таблицы двух бросков кубика и двух, трех, четырех бросков монеты. Анна участвовала в заполнении таблиц; при двух бросках кубика пропустила значения 5 и 6, при трех бросках монеты верно построила таблицу, но потребовалось уточнить формулировку «более одного раза». Самостоятельная итоговая диагностика устойчивого освоения отсутствует.",
+  "summary": "18.12.2026: разобраны классическая вероятность, полный перебор перестановок, выбор неупорядоченных пар, таблицы двух бросков кубика и двух, трех, четырех бросков монеты. Анна участвовала в заполнении таблиц; при двух бросках кубика пропустила значения 5 и 6, при трех бросках монеты верно построила таблицу, но потребовалось уточнить формулировку «более одного раза». Самостоятельная итоговая диагностика устойчивого освоения отсутствует.",
+  "topics": [
+    "Классическая вероятность и равновозможные исходы",
+    "Полный перебор; порядок и повторения",
+    "Таблицы исходов двух бросков кубика",
+    "Таблицы двух, трех и четырех бросков монеты",
+    "Ровно, хотя бы, более и не менее"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "prob_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "prob_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "prob_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "prob_09",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "prob_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "prob_12",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "prob_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "prob_18",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "stat_03",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "stat_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "stat_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "18.12.26.html",
+    "pdf": "../pdf_docs/18.12.26.pdf",
+    "tex": "../tex_docs/18.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-13",
+  "ktpRefs": [
+    "ktp-003",
+    "ktp-020"
+  ],
+  "href": "13.12.26.html",
+  "title": "Задачи прикладного характера. Отбор корней",
+  "navTitle": "Задачи прикладного характера. Отбор корней",
+  "navSubtitle": "Изменение уровня воды в колодце, длительность полёта на заданной высоте, истечение воды из цилиндрического бака, дробные коэффициенты и физический отбор корней.",
+  "summary": "Изменение уровня воды в колодце, длительность полёта на заданной высоте, истечение воды из цилиндрического бака, дробные коэффициенты и физический отбор корней.",
+  "topics": [
+    "прикладные формулы и извлечение данных",
+    "разность квадратов и общий множитель",
+    "квадратные уравнения с дробными коэффициентами",
+    "два момента и продолжительность процесса",
+    "квадратные неравенства и границы промежутка",
+    "доля объёма цилиндрического бака",
+    "физический отбор корней после опорожнения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "expr_03",
+      "evidenceAnchor": "well",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "expr_05",
+      "evidenceAnchor": "well",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calc_05",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calc_03",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calc_11",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_18",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "ball",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_20",
+      "evidenceAnchor": "tank",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ineq_02",
+      "evidenceAnchor": "ball",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "ineq_03",
+      "evidenceAnchor": "ball",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "func_09",
+      "evidenceAnchor": "ball",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "text_15",
+      "evidenceAnchor": "well",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "text_12",
+      "evidenceAnchor": "tank",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_17",
+      "evidenceAnchor": "tank",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_21",
+      "evidenceAnchor": "tank",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "13.12.26.html",
+    "pdf": "../pdf_docs/13.12.26.pdf",
+    "tex": "../tex_docs/13.12.26.tex",
+    "lab": "13.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-11",
+  "ktpRefs": [
+    "ktp-003",
+    "ktp-006",
+    "ktp-016"
+  ],
+  "href": "11.12.26.html",
+  "title": "Средняя скорость, дроби и прикладные задачи",
+  "navTitle": "Средняя скорость, дроби и прикладные задачи",
+  "navSubtitle": "Средняя скорость на равных участках, НОК, многоуровневые дроби, пропорции, квадратные уравнения, траектория камня и формула Доплера.",
+  "summary": "Средняя скорость на равных участках, НОК, многоуровневые дроби, пропорции, квадратные уравнения, траектория камня и формула Доплера.",
+  "topics": [
+    "средняя скорость на равных участках пути",
+    "НОК и общий знаменатель",
+    "многоуровневые дроби и сокращение",
+    "пропорции и умножение уравнения на число",
+    "прикладные формулы и косвенные данные",
+    "квадратные уравнения и отбор ответа",
+    "эффект Доплера и проверка ограничений"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "text_09",
+      "evidenceAnchor": "average",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_19",
+      "evidenceAnchor": "average",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calc_02",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "calc_03",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_09",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_10",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_03",
+      "evidenceAnchor": "average",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "expr_08",
+      "evidenceAnchor": "algebra",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "expr_07",
+      "evidenceAnchor": "algebra",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "calc_07",
+      "evidenceAnchor": "algebra",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_01",
+      "evidenceAnchor": "algebra",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "expr_02",
+      "evidenceAnchor": "fractions",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_18",
+      "evidenceAnchor": "algebra",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_01",
+      "evidenceAnchor": "doppler",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "eq_02",
+      "evidenceAnchor": "trajectory",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "eq_06",
+      "evidenceAnchor": "doppler",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "text_17",
+      "evidenceAnchor": "average",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "text_21",
+      "evidenceAnchor": "check",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "11.12.26.html",
+    "pdf": "../pdf_docs/11.12.26.pdf",
+    "tex": "../tex_docs/11.12.26.tex",
+    "lab": "11.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-06",
   "ktpRefs": [
     "ktp-006"

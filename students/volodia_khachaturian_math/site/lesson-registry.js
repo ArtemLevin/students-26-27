@@ -1,5 +1,155 @@
 export const LESSONS=[
 {
+  "date": "2026-12-21",
+  "ktpRefs": [],
+  "href": "21.12.26.html",
+  "title": "Метод интервалов. Дробно-рациональные неравенства",
+  "navTitle": "Метод интервалов. Дробно-рациональные неравенства",
+  "navSubtitle": "Метод интервалов. Дробно-рациональные неравенства",
+  "summary": "Метод интервалов. Дробно-рациональные неравенства",
+  "topics": [
+    "Метод интервалов. Дробно-рациональные неравенства"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_20_2_1",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_2_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_2_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_20_2_4",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_2_5",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_2_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_2_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_1_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "21.12.26.html",
+    "pdf": "../pdf_docs/21.12.26.pdf",
+    "tex": "../tex_docs/21.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-14",
+  "ktpRefs": [],
+  "href": "14.12.26.html",
+  "title": "Метод интервалов. Полиномиальные неравенства",
+  "navTitle": "Метод интервалов. Полиномиальные неравенства",
+  "navSubtitle": "Нормализация неравенств, поиск нулей и расстановка знаков, чётная и нечётная кратность, изолированные решения. Пять разобранных примеров и 10 тренировочных заданий.",
+  "summary": "Нормализация неравенств, поиск нулей и расстановка знаков, чётная и нечётная кратность, изолированные решения. Пять разобранных примеров и 10 тренировочных заданий.",
+  "topics": [
+    "метод интервалов",
+    "нормализация неравенств",
+    "разложение на множители",
+    "дискриминант",
+    "кратность корней",
+    "изолированные решения",
+    "запись множества решений"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "prepare",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_1_3",
+      "evidenceAnchor": "common-factor",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_2_2",
+      "evidenceAnchor": "quadratic",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_9_2_3",
+      "evidenceAnchor": "quadratic",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_2_1",
+      "evidenceAnchor": "prepare",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_2_2",
+      "evidenceAnchor": "quadratic",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_2_3",
+      "evidenceAnchor": "quadratic",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_13_2_4",
+      "evidenceAnchor": "quadratic",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_2_1",
+      "evidenceAnchor": "algorithm",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_2_3",
+      "evidenceAnchor": "prepare",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_2_4",
+      "evidenceAnchor": "multiplicity",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_20_2_5",
+      "evidenceAnchor": "notation",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "14.12.26.html",
+    "pdf": "../pdf_docs/14.12.26.pdf",
+    "tex": "../tex_docs/14.12.26.tex",
+    "lab": "14.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-07",
   "ktpRefs": [],
   "href": "07.12.26.html",

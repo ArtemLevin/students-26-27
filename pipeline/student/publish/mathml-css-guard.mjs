@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
+import {mathmlBrowserPlan} from './mathml-browser-plan.mjs';
 
 const MATH_TAGS='math|mrow|mi|mn|mo|mtext|mspace|mfrac|msqrt|mroot|msup|msub|msubsup|mover|munder|munderover|mpadded|mphantom|mmultiscripts|semantics';
 const tag=new RegExp('(?:^|[\\s>+~|,(])(?:'+MATH_TAGS+')(?=$|[\\s.#:\\[>+~,)])','i');
@@ -113,26 +114,49 @@ export function walk(root,dir){
     return x.isFile()?[f.replaceAll('\\','/')]:[];
   });
 }
-export function audit(root=process.cwd()){
-  const files=['students','shared','design-system','pipeline/relevant_docs'].flatMap(dir=>walk(root,dir)).filter(x=>/\.(html|css)$/i.test(x)).sort();
+export function audit(root=process.cwd(),student=''){
+  const dirs=['students','shared','design-system','pipeline/relevant_docs'];
+  if(student){
+    if(!/^[a-z0-9]+(?:_[a-z0-9]+)*$/.test(student))throw new Error('Invalid MathML cabinet');
+    dirs.splice(0,dirs.length,'students/'+student);
+    if(!fs.existsSync(path.join(root,dirs[0],'site','index.html')))throw new Error('MathML cabinet is absent');
+  }
+  const files=dirs.flatMap(dir=>walk(root,dir)).filter(x=>/\.(html|css)$/i.test(x)).sort();
   const findings=[],pages=[];
   for(const f of files){
     const source=read(root,f);
-    findings.push(...(/\.css$/i.test(f)?scanCss(source,f):scanHtml(source,f)));
+    findings.push(...(/\.css$/i.test(f)?scanCss(source,f):student?scanLesson(root,f):scanHtml(source,f)));
     if(f.startsWith('students/')&&/\.html$/i.test(f)&&mathStart.test(source))pages.push(f);
   }
   return {files:files.length,students:[...new Set(files.filter(f=>f.startsWith('students/')).map(f=>f.split('/')[1]))].length,mathPages:pages,findings};
 }
-export function changedPaths(root,base){
-  if(!base||! /^[0-9a-f]{40}$/i.test(base))return null;
-  try{return new Set(execFileSync('git',['diff','--name-only','-z',base,'HEAD'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean));}catch{return null;}
+export function changedPaths(root,base,{head='HEAD',includeRenameSources=false}={}){
+  const sha=/^[0-9a-f]{40}$/i;
+  if(!sha.test(base??'')||(head!=='HEAD'&&!sha.test(head)))return null;
+  try{
+    const options=includeRenameSources?['--no-renames']:[];
+    return new Set(execFileSync('git',['diff','--name-only','-z',...options,base,head,'--'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean));
+  }catch{return null;}
 }
 function main(){
-  const root=process.cwd(),result=audit(root);
+  const root=process.cwd(),student=process.env.MATHML_STUDENT||'',result=audit(root,student);
   const blocking=result.findings;
+  const summary={files:result.files,students:result.students,student,mathPages:result.mathPages.length,findings:result.findings,blocking};
+  const report={...result,student,blocking};
+  if(process.argv.includes('--browser-plan')){
+    const plan=mathmlBrowserPlan({
+      root,changed:changedPaths(root,process.env.MATHML_BASE_SHA),mathPages:result.mathPages,forceFull:Boolean(student),
+      shardCount:Number(process.env.MATHML_SHARDS||6)
+    });
+    const browserPlan={
+      mode:'shadow',full:plan.full,shardFileCounts:plan.shards.map(files=>files.length),proposedShards:plan.proposedShards
+    };
+    report.browserPlan=browserPlan;
+    summary.browserPlan=browserPlan;
+  }
   fs.mkdirSync('mathml-audit',{recursive:true});
-  fs.writeFileSync('mathml-audit/static.json',JSON.stringify({...result,blocking},null,2)+'\n');
-  console.log(JSON.stringify({files:result.files,students:result.students,mathPages:result.mathPages.length,findings:result.findings,blocking},null,2));
+  fs.writeFileSync('mathml-audit/static.json',JSON.stringify(report,null,2)+'\n');
+  console.log(JSON.stringify(summary,null,2));
   if(process.argv.includes('--gate')&&blocking.length)process.exitCode=1;
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))main();

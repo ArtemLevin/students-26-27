@@ -5,6 +5,175 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-22",
+  "ktpRefs": [],
+  "href": "22.12.26.html",
+  "title": "Показательные уравнения. Повышенная сложность",
+  "navTitle": "Показательные уравнения. Повышенная сложность",
+  "navSubtitle": "Показательные уравнения. Повышенная сложность",
+  "summary": "Показательные уравнения. Повышенная сложность",
+  "topics": [
+    "Показательные уравнения. Повышенная сложность"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "exponential_eq_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "22.12.26.html",
+    "pdf": "../pdf_docs/22.12.26.pdf",
+    "tex": "../tex_docs/22.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-20",
+  "ktpRefs": [],
+  "href": "20.12.26.html",
+  "title": "Показательные уравнения и модуль",
+  "navTitle": "Показательные уравнения и модуль",
+  "navSubtitle": "Показательные уравнения и модуль",
+  "summary": "Показательные уравнения и модуль",
+  "topics": [
+    "Показательные уравнения и модуль"
+  ],
+  "outcomes": [],
+  "materials": {
+    "html": "20.12.26.html",
+    "pdf": "../pdf_docs/20.12.26.pdf",
+    "tex": "../tex_docs/20.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-15",
+  "ktpRefs": [],
+  "href": "15.12.26.html",
+  "title": "Показательная функция: графики, сравнение степеней и неравенства",
+  "navTitle": "Показательная функция: графики, сравнение степеней и неравенства",
+  "navSubtitle": "Построение показательной функции по опорным точкам, сравнение степеней с единицей, переносы графика и графический метод решения неравенств.",
+  "summary": "Построение показательной функции по опорным точкам, сравнение степеней с единицей, переносы графика и графический метод решения неравенств.",
+  "topics": [
+    "Свойства показательной функции",
+    "Сравнение степеней с единицей",
+    "Горизонтальный и вертикальный переносы",
+    "Графическое решение неравенств"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "exponential_02",
+      "evidenceAnchor": "compare",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "exponential_04",
+      "evidenceAnchor": "compare",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "exponential_05",
+      "evidenceAnchor": "compare",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "exponential_06",
+      "evidenceAnchor": "base",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "exponential_07",
+      "evidenceAnchor": "base",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "exponential_08",
+      "evidenceAnchor": "base",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "exponential_09",
+      "evidenceAnchor": "base",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "exponential_10",
+      "evidenceAnchor": "shift",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "exponential_eq_09",
+      "evidenceAnchor": "inequality",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "exponential_eq_10",
+      "evidenceAnchor": "compare",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "exponential_eq_11",
+      "evidenceAnchor": "inequality",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "15.12.26.html",
+    "pdf": "../pdf_docs/15.12.26.pdf",
+    "tex": "../tex_docs/15.12.26.tex",
+    "lab": "15.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-13",
+  "ktpRefs": [],
+  "href": "13.12.26.html",
+  "title": "Степени и формулы сокращённого умножения в алгебраических дробях",
+  "navTitle": "Степени и формулы сокращённого умножения в алгебраических дробях",
+  "navSubtitle": "Рациональные показатели, разность квадратов и кубов, полный квадрат, повторное разложение, общий знаменатель и 10 тренировочных упражнений.",
+  "summary": "Рациональные показатели, разность квадратов и кубов, полный квадрат, повторное разложение, общий знаменатель и 10 тренировочных упражнений.",
+  "topics": [
+    "Рациональные показатели степени",
+    "Разность квадратов и полный квадрат",
+    "Сумма и разность кубов",
+    "Многоступенчатое разложение",
+    "Общий знаменатель и ОДЗ"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "powers_roots_11",
+      "evidenceAnchor": "powers",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_roots_12",
+      "evidenceAnchor": "powers",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_roots_10",
+      "evidenceAnchor": "factor",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "polynomials_13",
+      "evidenceAnchor": "repeat",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "polynomials_14",
+      "evidenceAnchor": "common",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "13.12.26.html",
+    "pdf": "../pdf_docs/13.12.26.pdf",
+    "tex": "../tex_docs/13.12.26.tex",
+    "lab": "13.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-03",
   "ktpRefs": [],
   "href": "03.12.26.html",

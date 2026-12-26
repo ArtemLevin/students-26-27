@@ -35,5 +35,6 @@ Current migration roster for all `students/*/site/index.html` pages.
 | volodia_khachaturian_math — Володя Хачатурян | cartographer | plum | balanced | circular | editorial | calm |
 | sofya_luzianina — София Лузянина | cosmos | burgundy | balanced | circular | technical-editorial | calm |
 | filipp_luzianin — Филипп Лузянин | blueprint | forest | compact | orthogonal | technical | calm |
+| agnia — Агния Амбарцумова | cartographer | cobalt | balanced | circular | technical-editorial | calm |
 
 The roster is a deliberate diversity matrix. Change at least three axes when a newly created page is too close to a recent neighbor.

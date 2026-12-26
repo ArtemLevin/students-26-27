@@ -5,6 +5,178 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-24",
+  "ktpRefs": [],
+  "href": "24.12.26.html",
+  "title": "Графики. Модуль",
+  "navTitle": "Графики. Модуль",
+  "navSubtitle": "Графики. Модуль",
+  "summary": "Графики. Модуль",
+  "topics": [
+    "Графики. Модуль"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_11_4_1",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_11_4_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "24.12.26.html",
+    "pdf": "../pdf_docs/24.12.26.pdf",
+    "tex": "../tex_docs/24.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-21",
+  "ktpRefs": [],
+  "href": "21.12.26.html",
+  "title": "Кусочно-заданные фунции",
+  "navTitle": "Кусочно-заданные фунции",
+  "navSubtitle": "Кусочно-заданные фунции",
+  "summary": "Кусочно-заданные фунции",
+  "topics": [
+    "Кусочно-заданные фунции"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_22_3_1",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "21.12.26.html",
+    "pdf": "../pdf_docs/21.12.26.pdf",
+    "tex": "../tex_docs/21.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-17",
+  "ktpRefs": [],
+  "href": "17.12.26.html",
+  "title": "Гипербола и выколотые точки",
+  "navTitle": "Гипербола и выколотые точки",
+  "navSubtitle": "Гипербола, обратная пропорциональность, ОДЗ и выколотые точки, пересечения с прямой y=kx. Чек-лист и 10 задач Пути А.",
+  "summary": "Гипербола, обратная пропорциональность, ОДЗ и выколотые точки, пересечения с прямой y=kx. Чек-лист и 10 задач Пути А.",
+  "topics": [
+    "Обратная пропорциональность и график гиперболы",
+    "Асимптоты и координатные четверти",
+    "ОДЗ рациональной функции после сокращения",
+    "Выколотые точки графика",
+    "Пересечения гиперболы с прямой y=kx"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_11_3_1",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_22_2_1",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_22_2_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_22_2_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_22_2_5",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "17.12.26.html",
+    "pdf": "../pdf_docs/17.12.26.pdf",
+    "tex": "../tex_docs/17.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-14",
+  "ktpRefs": [],
+  "href": "14.12.26.html",
+  "title": "Графики функций и задачи с параметром",
+  "navTitle": "Графики функций и задачи с параметром",
+  "navSubtitle": "Прямая, парабола, ОДЗ и выколотые точки; пересечения с горизонтальной прямой и прямой через начало координат. 10 задач Пути А.",
+  "summary": "Прямая, парабола, ОДЗ и выколотые точки; пересечения с горизонтальной прямой и прямой через начало координат. 10 задач Пути А.",
+  "topics": [
+    "Линейная функция и коэффициенты",
+    "Построение параболы",
+    "ОДЗ и выколотые точки",
+    "Горизонтальная прямая с параметром",
+    "Прямая через начало координат",
+    "Подсчёт допустимых корней",
+    "10 задач Пути А"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_11_1_1",
+      "evidenceAnchor": "linear",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_11_2_1",
+      "evidenceAnchor": "parabola",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_22_1_1",
+      "evidenceAnchor": "parabola",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_22_1_2",
+      "evidenceAnchor": "domain",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_22_1_3",
+      "evidenceAnchor": "domain",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_22_1_4",
+      "evidenceAnchor": "parabola",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_22_1_5",
+      "evidenceAnchor": "slope",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_8_3_2",
+      "evidenceAnchor": "domain",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "14.12.26.html",
+    "pdf": "../pdf_docs/14.12.26.pdf",
+    "tex": "../tex_docs/14.12.26.tex",
+    "lab": "14.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-07",
   "ktpRefs": [],
   "href": "07.12.26.html",

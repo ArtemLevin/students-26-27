@@ -3,6 +3,467 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-25",
+  "ktpRefs": [],
+  "href": "25.12.26.html",
+  "title": "Касающиеся окружности",
+  "navTitle": "Касающиеся окружности",
+  "navSubtitle": "Касающиеся окружности",
+  "summary": "Касающиеся окружности",
+  "topics": [
+    "Касающиеся окружности"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_16_2_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Касательная, хорда, секущая и радиус: длины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_4_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Окружности: цепочка вычислений",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "25.12.26.html",
+    "pdf": "../pdf_docs/25.12.26.pdf",
+    "tex": "../tex_docs/25.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-20",
+  "ktpRefs": [],
+  "href": "20.12.26.html",
+  "title": "Задачи повышенной сложности ОГЭ: уравнения, текстовые задачи и графики с модулем",
+  "navTitle": "Задачи повышенной сложности ОГЭ: уравнения, текстовые задачи и графики с модулем",
+  "navSubtitle": "Пособие от 20 декабря 2026 года: разбор замены переменной, таблиц для текстовых задач и построения графиков с модулем; тренировочный блок из 10 задач.",
+  "summary": "Пособие от 20 декабря 2026 года: разбор замены переменной, таблиц для текстовых задач и построения графиков с модулем; тренировочный блок из 10 задач.",
+  "topics": [
+    "Уравнения высоких степеней: замена переменной",
+    "Текстовые задачи на движение, работу и смеси",
+    "Графики функций с модулем и пересечения с прямой"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_9_2_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Замена переменной в уравнениях высоких степеней",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_2_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Таблица для задачи на движение по прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_4_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Таблица для задачи на совместную работу",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_21_1_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Таблица для задачи на смеси и сплавы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_11_4_1",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Характерные точки графиков с модулем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_11_4_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Построение графиков функций с модулем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_22_1_5",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Пересечения графика с прямой y = m",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "20.12.26.html",
+    "pdf": "../pdf_docs/20.12.26.pdf",
+    "tex": "../tex_docs/20.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-18",
+  "ktpRefs": [],
+  "href": "18.12.26.html",
+  "title": "Касающиеся окружности: стандартные дополнительные построения",
+  "navTitle": "Касающиеся окружности: стандартные дополнительные построения",
+  "navSubtitle": "Касающиеся окружности: стандартные дополнительные построения. Пособие содержит теорию, четыре разобранных примера, алгоритм и 10 тренировочных задач.",
+  "summary": "Касающиеся окружности: стандартные дополнительные построения. Пособие содержит теорию, четыре разобранных примера, алгоритм и 10 тренировочных задач.",
+  "topics": [
+    "Внешнее и внутреннее касание окружностей",
+    "Дополнительные построения: линия центров, радиусы и проекция",
+    "Периметр треугольника центров",
+    "Касательная, теорема Пифагора и подобие",
+    "Окружности, вписанные в угол"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_16_2_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Расстояния центров и радиус к касательной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_2_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Длины при касании окружностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_4_1",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Анализ чертежа касающихся окружностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_4_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Выбор теоремы для задачи на окружности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_23_4_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Цепочка вычислений в задаче на окружности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_24_4_3",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Стандартные дополнительные построения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_3_1",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Структурный анализ системы окружностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_3_2",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Метрические соотношения касающихся окружностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_3_5",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Комбинированные решения задач на окружности",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "18.12.26.html",
+    "pdf": "../pdf_docs/18.12.26.pdf",
+    "tex": "../tex_docs/18.12.26.tex"
+  }
+},
+{
+  "date": "2026-12-13",
+  "ktpRefs": [],
+  "href": "13.12.26.html",
+  "title": "Комплексное повторение ОГЭ: прикладные задачи, графики, алгебра и подобие треугольников",
+  "navTitle": "Комплексное повторение ОГЭ: прикладные задачи, графики, алгебра и подобие треугольников",
+  "navSubtitle": "Печи и проценты, прямая и гипербола, метод интервалов, разность квадратов, ортоцентр и полуокружность. 10 задач и цифровая лаборатория. София Кальней · 13 декабря 2026.",
+  "summary": "Печи и проценты, прямая и гипербола, метод интервалов, разность квадратов, ортоцентр и полуокружность. 10 задач и цифровая лаборатория. София Кальней · 13 декабря 2026.",
+  "topics": [
+    "Практические задачи ОГЭ № 1–5",
+    "Линейная функция и обратная пропорциональность",
+    "Метод интервалов",
+    "Разность квадратов и модуль",
+    "Ортоцентр, полуокружность и подобие"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_1_3_1",
+      "evidenceAnchor": "applied",
+      "relation": "touched",
+      "label": "Чтение условия о печах и выделение данных",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_2_3_1",
+      "evidenceAnchor": "applied",
+      "relation": "practiced",
+      "label": "Расчёт площади и объёма парной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_4_3_1",
+      "evidenceAnchor": "cost",
+      "relation": "practiced",
+      "label": "Полная стоимость печи с монтажом",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_4_3_2",
+      "evidenceAnchor": "cost",
+      "relation": "practiced",
+      "label": "Сравнение полных стоимостей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_4_3_3",
+      "evidenceAnchor": "cost",
+      "relation": "touched",
+      "label": "Выбор печи по объёму",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_3_3_2",
+      "evidenceAnchor": "percent",
+      "relation": "practiced",
+      "label": "Восстановление цены до скидки",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_1",
+      "evidenceAnchor": "radius",
+      "relation": "touched",
+      "label": "Радиус через теорему Пифагора",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_11_1_1",
+      "evidenceAnchor": "linear",
+      "relation": "practiced",
+      "label": "Распознавание графика по k и b",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_11_3_1",
+      "evidenceAnchor": "hyperbola",
+      "relation": "practiced",
+      "label": "Распознавание гиперболы по знаку k",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_11_3_2",
+      "evidenceAnchor": "hyperbola",
+      "relation": "touched",
+      "label": "Влияние модуля коэффициента",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_2_1",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced",
+      "label": "Разложение квадратного неравенства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_2_2",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced",
+      "label": "Нули множителей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_2_3",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced",
+      "label": "Знаки на числовой прямой",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_13_2_4",
+      "evidenceAnchor": "intervals",
+      "relation": "practiced",
+      "label": "Запись строгого интервала",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_1_1",
+      "evidenceAnchor": "equations",
+      "relation": "practiced",
+      "label": "Выбор разности квадратов или модуля",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_20_1_3",
+      "evidenceAnchor": "equations",
+      "relation": "practiced",
+      "label": "Равносильное разложение разности квадратов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_1_1",
+      "evidenceAnchor": "orthocenter",
+      "relation": "touched",
+      "label": "Вписанный угол на диаметре",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_2",
+      "evidenceAnchor": "orthocenter",
+      "relation": "practiced",
+      "label": "Высота к гипотенузе",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_3",
+      "evidenceAnchor": "similarity",
+      "relation": "practiced",
+      "label": "Отношения сходственных сторон",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_4_1",
+      "evidenceAnchor": "orthocenter",
+      "relation": "practiced",
+      "label": "Структурный анализ высот и полуокружности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_4_2",
+      "evidenceAnchor": "metric",
+      "relation": "practiced",
+      "label": "Связь MD² = AD·HD",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_4_5",
+      "evidenceAnchor": "metric",
+      "relation": "practiced",
+      "label": "Комбинация метрических связей и подобия",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "13.12.26.html",
+    "pdf": "../pdf_docs/13.12.26.pdf",
+    "tex": "../tex_docs/13.12.26.tex",
+    "lab": "13.12.26-lab.html"
+  }
+},
+{
+  "date": "2026-12-11",
+  "ktpRefs": [],
+  "href": "11.12.26.html",
+  "title": "Окружность и касательные",
+  "navTitle": "Окружность и касательные",
+  "navSubtitle": "Дополнительные построения, углы между касательными, периметр и площадь, высота к гипотенузе и две окружности. 10 задач и цифровая лаборатория. София Кальней · 11 декабря 2026.",
+  "summary": "Дополнительные построения, углы между касательными, периметр и площадь, высота к гипотенузе и две окружности. 10 задач и цифровая лаборатория. София Кальней · 11 декабря 2026.",
+  "topics": [
+    "Радиус и касательная",
+    "Дуги и углы между касательными",
+    "Периметр и площадь треугольника",
+    "Хорда и высота к гипотенузе",
+    "Общие внешние и внутренние касательные"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_16_2_1",
+      "evidenceAnchor": "tangent",
+      "relation": "touched",
+      "label": "Радиус перпендикулярен касательной",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_2_3",
+      "evidenceAnchor": "perimeter",
+      "relation": "practiced",
+      "label": "Равные отрезки касательных",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_1_1",
+      "evidenceAnchor": "arcs",
+      "relation": "touched",
+      "label": "Центральные углы и дуги",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_3_4",
+      "evidenceAnchor": "arcs",
+      "relation": "touched",
+      "label": "Площадь треугольника с вписанной окружностью",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_2",
+      "evidenceAnchor": "chord",
+      "relation": "touched",
+      "label": "Высота к гипотенузе",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_15_4_3",
+      "evidenceAnchor": "chord",
+      "relation": "practiced",
+      "label": "Метрические соотношения прямоугольного треугольника",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_16_2_2",
+      "evidenceAnchor": "two-circles",
+      "relation": "practiced",
+      "label": "Сумма и разность радиусов",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_3_1",
+      "evidenceAnchor": "two-circles",
+      "relation": "practiced",
+      "label": "Дополнительные построения для двух окружностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_3_2",
+      "evidenceAnchor": "ratio",
+      "relation": "practiced",
+      "label": "Метрические соотношения двух окружностей",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "oge_25_4_5",
+      "evidenceAnchor": "chord",
+      "relation": "touched",
+      "label": "Комбинация хорды, касательных и прямоугольного треугольника",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "11.12.26.html",
+    "pdf": "../pdf_docs/11.12.26.pdf",
+    "tex": "../tex_docs/11.12.26.tex",
+    "lab": "11.12.26-lab.html"
+  }
+},
+{
   "date": "2026-12-06",
   "ktpRefs": [],
   "href": "06.12.26.html",

@@ -1,0 +1,336 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools,icomma}
+\usepackage[a4paper,margin=20mm,headheight=25pt,headsep=7mm]{geometry}
+\usepackage{microtype,parskip,setspace,booktabs,tabularx,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\usepackage[colorlinks=true,linkcolor=darkaccent]{hyperref}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\color{textgray}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Логарифмические и показательные уравнения}
+\fancyhead[R]{\small Матвей Горбачев}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .4pt\hfill}}
+\newcommand{\heading}[1]{\par\medskip{\Large\color{darkaccent}#1}\par\vspace{2pt}{\color{accent}\hrule height .4pt}\medskip}
+\newcommand{\example}[1]{\par\medskip{\color{darkaccent}\textbf{#1}}\par\smallskip}
+\newcommand{\lgx}{\log_2|x|}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=3pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{28mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{14mm}
+{\Huge Чек-лист\par}
+\vspace{10mm}
+{\LARGE\color{accent} Логарифмические и показательные\\[2mm] уравнения повышенной сложности\par}
+\vspace{14mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\large Матвей Горбачев\par}
+\vspace{9mm}
+10 декабря 2026 г.\par
+\vspace{15mm}
+{\small Лёвин Артём Александрович\\эксклюзивно для Матвея Горбачева\par}
+\vspace{18mm}
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,0.9) and (4,-.9) .. (6,0) .. controls (8,.9) and (10,-.9) .. (12,0);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+\heading{1. Логарифмические преобразования}
+\textbf{Главная идея.} Приведите выражения к общему основанию, выделите повторяющийся фрагмент и выполните замену. Обязательно учитывайте допустимость всех исходных выражений.
+
+\example{Область допустимых значений (ОДЗ)}
+\[
+ \log_a b\text{ определён, если }a>0,\quad a\ne1,\quad b>0.
+\]
+В уравнении с корнем чётной степени подкоренное выражение должно быть неотрицательным. Если корень входит в знаменатель, оно должно быть строго положительным.
+
+\example{Переход к новому основанию}
+При $a,c>0$, $a,c\ne1$ и $b>0$:
+\[
+ \log_a b=\frac{\log_c b}{\log_c a},\qquad
+ \log_{c^k}b=\frac{1}{k}\log_c b\quad(k\ne0).
+\]
+Например, $0,25=2^{-2}$, $0,5=2^{-1}$, $8=2^3$. Поэтому
+\[
+ \log_{0,25}b=-\tfrac12\log_2 b,\qquad
+ \log_{0,5}b=-\log_2 b,\qquad
+ \log_8 b=\tfrac13\log_2 b.
+\]
+\example{Степень логарифма}
+Запись $\log_a^2 b$ означает $(\log_a b)^2$. При смене основания коэффициент также возводится в квадрат:
+\[
+ \log_{0,25}^2 b
+ =\left(-\tfrac12\log_2 b\right)^2
+ =\tfrac14\log_2^2 b.
+\]
+\example{Чётные степени и модуль}
+Для $u\ne0$ и допустимого основания $a$:
+\[
+ \log_a(u^{2m})=2m\log_a|u|\quad(m\in\mathbb N).
+\]
+Например, $\log_8(x^4)=\frac43\log_2|x|$ при $x\ne0$. Модуль сохраняет отрицательные значения $x$, допустимые в исходном логарифме. Для положительного $u$ действует обычное правило $\log_a(u^r)=r\log_a u$.
+
+\clearpage
+\heading{2. Замена в логарифмическом уравнении}
+\example{Пример 1. Логарифм с вложенной степенью}
+Решите уравнение
+\[
+ \log_{0,25}^2(5^{\sqrt{x}}-2)-2\log_2(5^{\sqrt{x}}-2)+\tfrac{15}{4}=0.
+\]
+\textbf{Шаг 1. ОДЗ.} Требуется $x\ge0$ и $5^{\sqrt{x}}-2>0$. Эквивалентная запись: $x>(\log_5 2)^2$.
+
+\textbf{Шаг 2. Приведение к основанию 2.} Пусть $t=\log_2(5^{\sqrt{x}}-2)$. Тогда
+\[
+ \tfrac14t^2-2t+\tfrac{15}{4}=0
+ \quad\Longleftrightarrow\quad t^2-8t+15=0.
+\]
+\textbf{Шаг 3. Решение квадратного уравнения.}
+\[
+ (t-5)(t-3)=0,\qquad t_1=5,\quad t_2=3.
+\]
+\textbf{Шаг 4. Обратная замена и логарифмирование.}
+\begin{align*}
+ \log_2(5^{\sqrt{x}}-2)=5&\ \Longleftrightarrow\ 5^{\sqrt{x}}=34,\\
+ \log_2(5^{\sqrt{x}}-2)=3&\ \Longleftrightarrow\ 5^{\sqrt{x}}=10.
+\end{align*}
+В первом случае логарифмируем обе положительные части по основанию 5:
+\[
+ \sqrt{x}=\log_5 34\quad\Longrightarrow\quad x=\log_5^2 34.
+\]
+Аналогично во втором случае $x=\log_5^2 10$.
+
+\textbf{Шаг 5. Проверка.} Оба логарифма $\log_5 34$ и $\log_5 10$ положительны. При подстановке исходные аргументы равны соответственно $32$ и $8$, поэтому оба корня удовлетворяют ОДЗ.
+
+{\color{darkaccent}\textbf{Ответ:}} $\log_5^2 10;\ \log_5^2 34$.
+
+\example{Обратная замена: общий приём}
+\[
+ \log_a F(x)=t\iff F(x)=a^t,\qquad
+ a^{G(x)}=B\iff G(x)=\log_a B\quad(B>0).
+\]
+Если $G(x)=\sqrt{x}$, перед возведением в квадрат проверьте, что правая часть неотрицательна.
+\clearpage
+\heading{3. Замена в показательном уравнении}
+\example{Пример 2. Выделение повторяющейся степени}
+Решите уравнение
+\[
+ 8^{1-4x}-21\cdot4^{\frac32-3x}+640=0.
+\]
+\textbf{Шаг 1.} Приведём все степени к основанию 2:
+\begin{align*}
+ 8^{1-4x}&=2^{3-12x}=8\,(2^{-6x})^2,\\
+ 4^{\frac32-3x}&=2^{3-6x}=8\cdot2^{-6x}.
+\end{align*}
+\textbf{Шаг 2.} Выделим переменную часть. Пусть $t=2^{-6x}>0$. Тогда
+\[
+ 8t^2-168t+640=0\quad\Longleftrightarrow\quad t^2-21t+80=0.
+\]
+\textbf{Шаг 3.} Решим квадратное уравнение:
+\[
+ (t-5)(t-16)=0,\qquad t_1=5,\quad t_2=16.
+\]
+Оба значения положительны. Выполним обратную замену:
+\begin{align*}
+ 2^{-6x}=5&\ \Longleftrightarrow\ -6x=\log_2 5
+ \ \Longleftrightarrow\ x=-\tfrac16\log_2 5,\\
+ 2^{-6x}=16&\ \Longleftrightarrow\ 2^{-6x}=2^4
+ \ \Longleftrightarrow\ x=-\tfrac23.
+\end{align*}
+{\color{darkaccent}\textbf{Ответ:}} $-\frac23;\ -\frac16\log_2 5$.
+
+\example{Как выбрать замену}
+При наличии $a^{2kx}$ и $a^{kx}$ удобно обозначить $t=a^{kx}$, поскольку $a^{2kx}=t^2$. Числовые множители можно оставить снаружи.
+\[
+ a^{2kx+p}=a^p t^2,\qquad a^{kx+q}=a^q t.
+\]
+Для $a>0$, $a\ne1$, $k\ne0$ переменная $t$ принимает все положительные значения. Любой корень квадратного уравнения с $t\le0$ необходимо исключить.
+
+\textbf{Проверяйте:} знак показателя, коэффициент при $x$, числовой множитель и степень новой переменной.
+\clearpage
+\heading{4. Логарифм от чётной степени}
+\example{Пример 3. Сохранение модуля при обратной замене}
+Решите уравнение
+\[
+ \log_{0,5}^2(x^2)-4\log_8(x^4)=1.
+\]
+\textbf{ОДЗ:} $x\ne0$, поскольку $x^2>0$ и $x^4>0$.
+
+Сначала преобразуем каждый логарифм по отдельности:
+\begin{align*}
+ \log_{0,5}^2(x^2)&=(-2\log_2|x|)^2=4\log_2^2|x|,\\
+ \log_8(x^4)&=\tfrac43\log_2|x|.
+\end{align*}
+Пусть $t=\log_2|x|$. Значение $t$ может быть любым действительным числом. Подставим и умножим уравнение на 3:
+\[
+ 4t^2-\tfrac{16}{3}t=1
+ \quad\Longleftrightarrow\quad 12t^2-16t-3=0.
+\]
+\[
+ D=(-16)^2-4\cdot12\cdot(-3)=400,\qquad
+ t=\frac{16\pm20}{24}.
+\]
+Отсюда $t_1=\frac32$, $t_2=-\frac16$.
+
+\textbf{Обратная замена.} Для каждого значения $t$ получаем два значения $x$:
+\begin{align*}
+ \log_2|x|=\tfrac32&\iff |x|=2^{3/2}=2\sqrt2
+ \iff x=\pm2\sqrt2,\\
+ \log_2|x|=-\tfrac16&\iff |x|=2^{-1/6}=\frac1{\sqrt[6]{2}}
+ \iff x=\pm\frac1{\sqrt[6]{2}}.
+\end{align*}
+Все четыре числа отличны от нуля и удовлетворяют ОДЗ.
+
+{\color{darkaccent}\textbf{Ответ:}} $\displaystyle \pm2\sqrt2;\ \pm\frac1{\sqrt[6]{2}}$.
+
+\example{Контроль количества корней}
+Если $\log_a|x|=t$, то $|x|=a^t>0$, а значит, $x=\pm a^t$. Два различных значения $t$ дают четыре различных корня, если дополнительных ограничений на $x$ нет.
+\clearpage
+\heading{5. Комбинированные уравнения и ОДЗ}
+\example{Пример 4. Произведение корня и показательного выражения}
+\[
+ \sqrt{4x^2-1}\,(4\cdot2^{6x}-26\cdot2^{3x}+12)=0.
+\]
+Произведение равно нулю, если хотя бы один множитель равен нулю и оба определены. Запишем систему с совокупностью:
+\[
+ \begin{cases}
+ 4x^2-1\ge0,\\[2pt]
+ \left[\begin{aligned}
+ 4x^2-1&=0,\\
+ 4\cdot2^{6x}-26\cdot2^{3x}+12&=0.
+ \end{aligned}\right.
+ \end{cases}
+\]
+Первое уравнение даёт $x=\pm\frac12$. Оба значения допустимы.
+
+Во втором уравнении положим $t=2^{3x}>0$:
+\[
+ 4t^2-26t+12=0\iff 2t^2-13t+6=0
+ \iff (2t-1)(t-6)=0.
+\]
+Следовательно, $t=\frac12$ или $t=6$. Возвращаемся к $x$:
+\[
+ 2^{3x}=2^{-1}\iff x=-\tfrac13,\qquad
+ 2^{3x}=6\iff x=\tfrac13\log_2 6.
+\]
+\textbf{Проверка по ОДЗ.} Для $x=-\frac13$ получаем $4x^2-1=-\frac59<0$. Этот кандидат исключаем.
+
+Для $x=\frac13\log_2 6$ необходимо установить $x\ge\frac12$, поскольку $x>0$. Сравним точно, без округлений:
+\[
+ \tfrac13\log_2 6>\tfrac12
+ \iff \log_2 6>\tfrac32=\log_2(2\sqrt2).
+\]
+Логарифм по основанию 2 возрастает. Так как $6>2\sqrt2$ (ведь $36>8$), требуемое неравенство выполнено. Корень допустим.
+
+{\color{darkaccent}\textbf{Ответ:}} $-\frac12;\ \frac12;\ \frac13\log_2 6$.
+
+\textbf{Важно:} ОДЗ можно проверять подстановкой найденных кандидатов. При сравнении квадратов сначала установите знаки сравниваемых выражений.
+\clearpage
+\heading{Алгоритм: решение уравнения методом замены}
+\vspace{6mm}
+\begin{center}
+\begin{tikzpicture}[
+ node distance=8mm and 10mm,
+ action/.style={draw=accent!75!black,rounded corners=3pt,align=center,text width=9.6cm,minimum height=12mm,inner sep=5pt,font=\small},
+ terminal/.style={ellipse,draw=accent!75!black,align=center,minimum width=38mm,minimum height=11mm,font=\small},
+ choice/.style={diamond,aspect=3.1,draw=accent!75!black,align=center,text width=3.7cm,inner sep=1pt,font=\small},
+ arr/.style={-{Stealth[length=2.8mm]},draw=darkaccent,line width=.65pt}]
+\node[terminal] (start) {Начало};
+\node[action,below=of start] (domain) {Запишите ОДЗ исходного уравнения};
+\node[action,below=of domain] (base) {Приведите степени или логарифмы к общему основанию; выделите повторяющееся выражение};
+\node[action,below=of base] (sub) {Введите замену $t=F(x)$; установите допустимые значения $t$};
+\node[action,below=of sub] (solve) {Решите уравнение относительно $t$};
+\node[choice,below=of solve] (valid) {Есть допустимые значения $t$?};
+\node[terminal,right=12mm of valid,text width=27mm] (empty) {Нет корней};
+\node[action,below=of valid] (back) {Для каждого допустимого $t$ выполните обратную замену; сохраните все ветви модуля};
+\node[action,below=of back] (check) {Проверьте кандидатов по исходной ОДЗ и условиям выполненных преобразований};
+\node[terminal,below=of check] (end) {Запишите ответ};
+\draw[arr] (start)--(domain);\draw[arr](domain)--(base);\draw[arr](base)--(sub);\draw[arr](sub)--(solve);\draw[arr](solve)--(valid);
+\draw[arr](valid)--node[above,font=\small]{нет}(empty);\draw[arr](valid)--node[right,font=\small]{да}(back);\draw[arr](back)--(check);\draw[arr](check)--(end);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\heading{Тренировочный блок}
+Выполняйте преобразования последовательно. Указывайте ОДЗ, ограничения на новую переменную и проверяйте найденные корни.
+
+{\color{darkaccent}\textbf{Средний уровень}}
+\begin{enumerate}
+\item Упростите $\log_{0,25}^2(x^2)$, приведя к основанию 2.
+\item Упростите $\log_8(x^4)$, приведя к основанию 2.
+\item Решите $\log_{0,5}^2 x-5\log_2 x+6=0$.
+\item Решите $4^{x+1}=24$.
+\end{enumerate}
+{\color{darkaccent}\textbf{Уровень выше среднего}}
+\begin{enumerate}[resume]
+\item Решите $9^x-10\cdot3^x+9=0$.
+\item Решите $\log_{0,25}^2(x^2)-\log_2|x|-2=0$.
+\item Решите
+\[
+ \log_{0,25}^2(3^{\sqrt{x}}-1)-\tfrac32\log_2(3^{\sqrt{x}}-1)+2=0.
+\]
+\item Решите
+\[
+ 8^{1-4x}-10\cdot4^{\frac32-3x}+128=0.
+\]
+\end{enumerate}
+{\color{darkaccent}\textbf{Повышенный уровень}}
+\begin{enumerate}[resume]
+\item Решите
+\[
+ \sqrt{9x^2-1}\,(4^x-5\cdot2^x+4)=0.
+\]
+\item Решите, обосновав принадлежность корней ОДЗ без десятичных приближений:
+\[
+ \sqrt{4x^2-1}\,(2\cdot2^{6x}-11\cdot2^{3x}+5)=0.
+\]
+\end{enumerate}
+\clearpage
+\heading{Ответы}
+\renewcommand{\arraystretch}{1.4}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}r X@{}}
+\toprule
+№ & Ответ \\
+\midrule
+1 & $\log_2^2|x|$, при $x\ne0$ \\
+2 & $\frac43\log_2|x|$, при $x\ne0$ \\
+3 & $4;\ 8$ \\
+4 & $\frac12\log_2 6$ \\
+5 & $0;\ 2$ \\
+6 & $-4;\ -\frac12;\ \frac12;\ 4$ \\
+7 & $\log_3^2 5;\ \log_3^2 17$ \\
+8 & $-\frac12;\ -\frac16$ \\
+9 & $-\frac13;\ \frac13;\ 2$ \\
+10 & $-\frac12;\ \frac12;\ \frac13\log_2 5$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\medskip
+\heading{Итоговая памятка}
+\begin{tabularx}{\linewidth}{@{}p{.37\linewidth} X@{}}
+\toprule
+Сигнал в уравнении & Действие \\
+\midrule
+Дробное основание & Представьте его степенью удобного основания. \\
+Квадрат логарифма & Возведите в квадрат и коэффициент смены основания. \\
+Чётная степень аргумента & Сохраните модуль при вынесении степени. \\
+Повторяющийся фрагмент & Введите замену; для показательной замены $t>0$. \\
+Степень равна числу & Сравните показатели или логарифмируйте. \\
+Произведение равно нулю & Решите уравнения для множителей и проверьте общую ОДЗ. \\
+\bottomrule
+\end{tabularx}
+\end{document}

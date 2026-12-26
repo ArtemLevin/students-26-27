@@ -15,16 +15,19 @@ const intent=JSON.parse(read('data/publication-intents/2026-11-19.json'));
 const practice=JSON.parse(read('data/practice-publications/2026-11-19.json'));
 const ids=html=>[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
 
-test('19 November is newest and all publication/evidence contracts agree',()=>{
-  assert.equal(validateLessonRegistry().latest,'19.11.26.html');
-  assert.equal(LESSONS[0].date,'2026-11-19');
-  assert.equal(LESSONS[0].href,'19.11.26.html');
+test('19 November remains in the registry and all publication/evidence contracts agree',()=>{
+  assert.equal(validateLessonRegistry().latest,LESSONS[0].href);
+  const historical=LESSONS.find(x=>x.date==='2026-11-19');
+  assert.ok(historical,'19 November lesson must remain in the archive');
+  assert.equal(historical.href,'19.11.26.html');
   assert.equal(metadata.date,intent.lessonDate);
-  assert.deepEqual(LESSONS[0].topics,metadata.topics);
-  assert.deepEqual(LESSONS[0].materials,metadata.materials);
-  assert.equal(metadata.outcomes.length,4);
-  assert.equal(practice.outcomes.length,4);
-  assert.equal(intent.outcomes.length,4);
+  assert.deepEqual(historical.topics,metadata.topics);
+  assert.deepEqual(historical.materials,metadata.materials);
+  const expectedKeys=['t3_box#box#practiced','t3_surface#surface#practiced','t3_cube#cube#practiced','t3_similarity#change#touched','t1_right#diagonals#touched'].sort();
+  const evidenceKeys=outcomes=>outcomes.map(x=>[x.competencyId,x.evidenceAnchor,x.relation].join('#')).sort();
+  assert.deepEqual(evidenceKeys(metadata.outcomes),expectedKeys);
+  assert.deepEqual(evidenceKeys(practice.outcomes),expectedKeys);
+  assert.deepEqual(evidenceKeys(intent.outcomes),expectedKeys);
   for(const outcome of metadata.outcomes){
     assert.ok(ids(page).includes(outcome.evidenceAnchor),'Missing evidence anchor '+outcome.evidenceAnchor);
     assert.equal(outcome.masteryClaim,null,'Only instruction and guided practice were observed');
