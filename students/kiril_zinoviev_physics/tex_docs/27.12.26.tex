@@ -1,0 +1,616 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Замена T2A/phv -> cmss: без неё при компиляции кириллица падает в serif
+\DeclareFontFamily{T2A}{phv}{}
+\DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+\DeclareFontShape{T2A}{phv}{m}{sl}{<->ssub*cmss/m/sl}{}
+\DeclareFontShape{T2A}{phv}{m}{it}{<->ssub*cmss/m/it}{}
+\DeclareFontShape{T2A}{phv}{bx}{n}{<->ssub*cmss/bx/n}{}
+\DeclareFontShape{T2A}{phv}{bx}{sl}{<->ssub*cmss/bx/sl}{}
+
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{softgray}{HTML}{F1F4F4}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkaccent,
+    urlcolor=darkaccent
+}
+
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=5pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.35}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Сила Архимеда}
+\fancyhead[R]{\small Кирилл Зиновьев}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+    \par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+
+\newcommand{\important}[1]{%
+    \par\smallskip
+    {\color{darkaccent}\bfseries #1}
+    \par\smallskip
+}
+
+\tikzset{
+    flowstart/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=30mm,
+        minimum height=9mm,
+        align=center,
+        inner sep=4pt
+    },
+    flowproc/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=64mm,
+        minimum height=11mm,
+        align=center,
+        inner sep=5pt
+    },
+    flowcond/.style={
+        diamond,
+        aspect=2.4,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=38mm,
+        minimum height=9mm,
+        align=center,
+        inner sep=2pt
+    },
+    flowarrow/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    flowlabel/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small,
+        text=darkaccent
+    }
+}
+
+\newcommand{\rzh}{\rho_{\text{ж}}}
+\newcommand{\Vpcht}{V_{\text{пчт}}}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульный лист
+%-----------------------------------------------------------------------
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+\vspace*{22mm}
+
+{\color{darkaccent}\Large\bfseries ФИЗИКА \textbar\ 7 КЛАСС}
+
+\vspace{17mm}
+
+{\Huge\bfseries Чек-лист}
+
+\vspace{7mm}
+
+{\LARGE\color{accent} Сила Архимеда}
+
+\vspace{16mm}
+
+{\large Закрепление материала занятия от 27.12.2026}
+
+\vfill
+
+{\large 27.12.2026}
+
+\vspace{9mm}
+
+{\small
+Лёвин Артём Александрович\\
+эксклюзивно для Кирилла Зиновьева}
+
+\vspace{16mm}
+
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt]
+    (-6,0)
+    .. controls (-3.8,0.8) and (-2.1,-0.7) .. (0,0)
+    .. controls (2.2,0.7) and (4.0,-0.8) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.6pt);
+\end{tikzpicture}
+
+\end{center}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% Основной чек-лист
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}1. Почему тело выталкивает вода}
+\sectionline
+
+Возьмём сосуд с водой и поместим в него куб. На куб действуют две главные
+силы: сила тяжести тянет его вниз, а вода толкает вверх. Откуда берётся эта
+выталкивающая сила?
+
+Посмотрим на куб, погружённый в воду.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+    % вода
+    \fill[accent!18] (0,1) rectangle (10,4);
+    % стенки сосуда
+    \draw[textgray,line width=1.1pt] (0,0) -- (0,4.7);
+    \draw[textgray,line width=1.1pt] (0,0) -- (10,0);
+    \draw[textgray,line width=1.1pt] (10,0) -- (10,4.7);
+    % поверхность воды
+    \draw[darkaccent,line width=0.9pt,dashed] (0,4) -- (10,4);
+    \node[anchor=east,darkaccent,font=\small] at (-0.15,4) {поверхность воды};
+    % куб
+    \draw[accent,line width=1.2pt,fill=white] (3.5,1.5) rectangle (5.9,3.7);
+    % силы
+    \draw[flowarrow,line width=1pt] (4.2,4.35) -- (4.2,3.75)
+        node[pos=0.15,left=1pt] {$F_1$};
+    \draw[flowarrow,line width=1pt] (5.2,1.0) -- (5.2,1.45)
+        node[pos=0.2,right=1pt] {$F_2$};
+    \draw[-{Stealth[length=3mm,width=2mm]},line width=1pt] (4.7,2.6) -- (4.7,2.05)
+        node[pos=0.55,left=1pt] {$m\vec{g}$};
+    % высоты столбов
+    \draw[{Stealth[length=2mm,width=1.5mm]}-{Stealth[length=2mm,width=1.5mm]},textgray]
+        (6.5,4) -- (6.5,3.7);
+    \node[anchor=west,textgray,font=\small] at (6.65,3.8) {$h_1$};
+    \draw[{Stealth[length=2mm,width=1.5mm]}-{Stealth[length=2mm,width=1.5mm]},textgray]
+        (7.6,4) -- (7.6,1.5);
+    \node[anchor=west,textgray,font=\small] at (7.75,2.7) {$h_2$};
+    \draw[textgray,dotted] (5.9,3.7) -- (6.5,3.7);
+    \draw[textgray,dotted] (5.9,1.5) -- (7.6,1.5);
+\end{tikzpicture}
+\end{center}
+
+На верхнюю грань куба давит столб жидкости высотой \(h_1\), а на нижнюю
+грань давит столб жидкости высотой \(h_2\) — вся толща воды, которая
+находится над этим уровнем. Давление столба жидкости считается по формуле
+\[
+P=\rho gh,
+\]
+где \(\rho\) — плотность жидкости, \(g\) — ускорение свободного падения,
+\(h\) — высота столба. Поэтому
+\[
+P_1=\rho gh_1,
+\qquad
+P_2=\rho gh_2.
+\]
+
+Так как \(h_2>h_1\), заведомо
+\[
+P_2>P_1.
+\]
+
+Смысл: \(P_1\) — давление, которое действует сверху вниз на верхнюю грань,
+\(P_2\) — давление, которое действует снизу вверх на нижнюю грань. Вода как
+бы сдавливает тело двумя столбами жидкости.
+
+\important{От давления к силе}
+
+Давление и сила давления — разные величины. Если известно давление, то сила
+равна произведению давления на площадь:
+\[
+F_1=P_1S,
+\qquad
+F_2=P_2S.
+\]
+У куба площади верхней и нижней граней одинаковы — обозначим их \(S\). Так
+как \(P_2>P_1\), то и
+\[
+F_2>F_1.
+\]
+
+\important{Вывод формулы}
+
+Из большей силы вычтем меньшую и подставим обе формулы:
+\[
+F_2-F_1=P_2S-P_1S
+=\rho gh_2S-\rho gh_1S
+=\rho gS(h_2-h_1).
+\]
+Разность высот \(h_2-h_1\) — это не что иное, как высота куба, то есть
+высота погружённого тела. А произведение площади на высоту даёт объём:
+\[
+S(h_2-h_1)=V_{\text{пчт}}.
+\]
+Получаем:
+\[
+F_2-F_1=\rho gV_{\text{пчт}}.
+\]
+Именно эта разность сил и есть сила Архимеда — выталкивающая сила, которая
+действует на тело в жидкости. Она направлена вверх, потому что \(F_2\)
+всегда больше \(F_1\): нижняя грань всегда глубже верхней, и столб жидкости
+над ней выше.
+
+Вывод полезно понимать: он показывает, откуда берётся сила Архимеда и почему
+она направлена именно вверх. Но каждый раз выводить её заново не нужно —
+для расчёта есть готовая формула.
+
+\section*{\color{darkaccent}2. Формула закона Архимеда}
+\sectionline
+
+\[
+\boxed{\,F_A=\rzh\, g\, \Vpcht\,}
+\]
+
+Каждый множитель важен:
+
+\begin{itemize}
+    \item \(\rzh\) — плотность именно \textbf{жидкости}, а не тела. Если в
+    задаче названа жидкость (вода, керосин, масло и так далее), её плотность
+    можно взять из справочной таблицы — это намёк на то, что плотность
+    известна.
+    \item \(g\) — ускорение свободного падения. На Земле обычно берут
+    \(g=10\) Н/кг (допускается и \(g=9{,}8\) Н/кг). Если в задаче нет
+    специальных указаний — смело берите 10.
+    \item \(\Vpcht\) — объём \textbf{погружённой части тела}. Только та часть
+    тела, которая находится в жидкости, испытывает действие силы Архимеда.
+    Если тело погружено наполовину — берите половину объёма.
+\end{itemize}
+
+Сила Архимеда \textbf{всегда} направлена вертикально вверх, в какую бы
+жидкость ни было погружено тело: вода, керосин, масло, молоко — это
+выталкивающая сила. Тело всплывает, плавает или тонет в зависимости от
+соотношения величин, но сама сила направлена вверх всегда.
+
+\important{Плотности жидкостей (справочные значения)}
+
+\begin{center}
+\begin{tabularx}{0.9\linewidth}{@{}Xc@{}}
+\toprule
+Жидкость & \(\rho\), кг/м\(^3\) \\
+\midrule
+Вода & \(1000\) \\
+Керосин & \(800\) \\
+Спирт & \(800\) \\
+Машинное масло & \(900\) \\
+Ртуть & \(13\,600\) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{\color{darkaccent}3. Перевод единиц объёма}
+\sectionline
+
+В задачах объём часто дан в кубических дециметрах или кубических
+сантиметрах, а плотность — в килограммах на кубический метр. Чтобы
+подставить числа в формулу, единицы надо привести к одному виду:
+
+\[
+a\ \text{дм}^3=a\cdot 10^{-3}\ \text{м}^3
+\qquad\text{(или }a:1000\text{)},
+\]
+\[
+a\ \text{см}^3=a\cdot 10^{-6}\ \text{м}^3
+\qquad\text{(или }a:1\,000\,000\text{)}.
+\]
+
+Примеры:
+\[
+2\ \text{дм}^3=2\cdot 10^{-3}\ \text{м}^3=0{,}002\ \text{м}^3,
+\]
+\[
+250\ \text{см}^3=250\cdot 10^{-6}\ \text{м}^3=2{,}5\cdot 10^{-4}\ \text{м}^3,
+\]
+\[
+0{,}4\ \text{дм}^3=0{,}4\cdot 10^{-3}\ \text{м}^3=4\cdot 10^{-4}\ \text{м}^3.
+\]
+
+Именно на этом шаге чаще всего теряются баллы: формула верна, а числа
+подставлены в разных единицах. Если со степенями работать неудобно, просто
+делите на 1000 или на миллион — это одно и то же.
+
+\section*{\color{darkaccent}4. Разобранные примеры}
+\sectionline
+
+\important{Пример 1. Полностью погружённый блок}
+
+Строительный блок объёмом \(2\ \text{дм}^3\) полностью погружён в воду.
+Найдите силу Архимеда.
+
+\textbf{Дано:} \(\Vpcht=2\ \text{дм}^3\) (блок погружён полностью, поэтому
+погружённая часть — весь блок), вода: \(\rzh=1000\) кг/м\(^3\), \(g=10\)
+Н/кг. Найти \(F_A\).
+
+Сначала переводим объём в кубические метры:
+\[
+2\ \text{дм}^3=2\cdot 10^{-3}\ \text{м}^3.
+\]
+Подставляем в формулу:
+\[
+F_A=10^3\cdot 10\cdot 2\cdot 10^{-3}.
+\]
+Множители \(10^3\) и \(10^{-3}\) сокращаются: их произведение равно
+\(10^0=1\). Остаётся:
+\[
+F_A=20\ \text{Н}.
+\]
+
+\important{Пример 2. Куб, погружённый наполовину: два способа}
+
+Куб с ребром \(40\) см погружён в воду наполовину. Найдите силу Архимеда
+двумя способами: через разность сил давления на верхнюю и нижнюю грани и по
+формуле закона Архимеда.
+
+\textbf{Дано:} \(a=40\ \text{см}=0{,}4\) м (сантиметры переводим в метры
+делением на 100), куб погружён наполовину, вода: \(\rzh=1000\) кг/м\(^3\),
+\(g=10\) Н/кг.
+
+\textbf{Способ 1. Через давления.} Площадь грани куба — сторона в квадрате:
+\[
+S=a^2=0{,}4^2=0{,}16\ \text{м}^2.
+\]
+Куб погружён наполовину, значит верхняя грань находится над поверхностью
+воды: на неё столб жидкости не давит, поэтому \(h_1=0\). Нижняя грань
+находится на глубине половины ребра:
+\[
+h_2=\frac{a}{2}=0{,}2\ \text{м}.
+\]
+Давление на нижнюю грань:
+\[
+P_2=\rho gh_2=1000\cdot 10\cdot 0{,}2=2000\ \text{Па},
+\qquad
+P_1=0.
+\]
+Сила, действующая на нижнюю грань:
+\[
+F_2=(P_2-P_1)S=2000\cdot 0{,}16=320\ \text{Н}.
+\]
+
+\textbf{Способ 2. По формуле закона Архимеда.} Объём куба:
+\[
+V=a^3=0{,}4^3=0{,}064\ \text{м}^3.
+\]
+Погружена половина:
+\[
+\Vpcht=\frac{V}{2}=0{,}032\ \text{м}^3.
+\]
+Тогда
+\[
+F_A=\rzh\, g\,\Vpcht=1000\cdot 10\cdot 0{,}032=320\ \text{Н}.
+\]
+
+Оба способа дают одинаковый результат — 320 ньютонов. Но способ 2 заметно
+короче: каждый раз расписывать давления — это лишняя трата времени и сил,
+поэтому в первую очередь пользуйтесь готовой формулой.
+
+\section*{\color{darkaccent}5. Типичные ошибки}
+\sectionline
+
+\begin{itemize}
+    \item Подставлен весь объём тела вместо объёма погружённой части. Если
+    тело погружено наполовину, в формулу идёт ровно половина объёма.
+    \item Взята плотность тела вместо плотности жидкости. В формуле закона
+    Архимеда всегда плотность жидкости.
+    \item Не переведены единицы: объём в дм\(^3\) или см\(^3\) без перевода
+    в м\(^3\) даёт ответ в тысячу или в миллион раз меньше нужного.
+    \item Забыто, что при неполном погружении над верхней гранью воды нет:
+    \(h_1=0\), столб жидкости давит только на нижнюю грань.
+    \item Перепутаны давление и сила давления: давление — в паскалях,
+    сила — произведение давления на площадь, в ньютонах.
+    \item Забыто направление: сила Архимеда направлена вертикально вверх
+    всегда, при любой жидкости и любой глубине.
+\end{itemize}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема
+%-----------------------------------------------------------------------
+
+\begin{center}
+{\Large\bfseries\color{darkaccent} Алгоритм решения задач на силу Архимеда}
+\end{center}
+
+\vspace{4mm}
+
+\begin{center}
+\begin{tikzpicture}
+    \node[flowstart] (start) at (0,0) {Начало};
+    \node[flowproc] (A) at (0,-1.75) {Прочитайте условие и запишите дано: объём тела, жидкость, что нужно найти};
+    \node[flowcond] (C) at (0,-4.37) {Жидкость названа в условии?};
+    \node[flowproc, text width=36mm] (C1) at (5.6,-7.2) {Возьмите \(\rzh\) из таблицы плотностей};
+    \node[flowproc, text width=36mm] (C2) at (-5.6,-7.2) {Плотность дана в условии — используйте её};
+    \node[flowcond] (D) at (0,-9.2) {Объём дан в дм\(^3\) или см\(^3\)?};
+    \node[flowproc, text width=36mm] (D1) at (5.6,-11.8) {Переведите в м\(^3\): дм\(^3\) — на \(10^{-3}\), см\(^3\) — на \(10^{-6}\)};
+    \node[flowcond] (E) at (0,-14.0) {Тело погружено полностью?};
+    \node[flowproc, text width=36mm] (E1) at (5.6,-15.9) {\(\Vpcht=V\) тела};
+    \node[flowproc, text width=36mm] (E2) at (-5.6,-15.9) {Найдите объём погружённой части по геометрии};
+    \node[flowproc] (F) at (0,-17.2) {Запишите формулу: \(F_A=\rzh\, g\,\Vpcht\)};
+    \node[flowproc] (G) at (0,-18.9) {Подставьте числа и вычислите};
+    \node[flowproc] (H) at (0,-20.5) {Проверьте: единица — ньютон, смысл ответа на месте};
+    \node[flowstart] (endn) at (0,-22.2) {Конец};
+
+    \draw[flowarrow] (start) -- (A);
+    \draw[flowarrow] (A) -- (C);
+    \draw[flowarrow] (C.315) -| (C1.north) node[flowlabel, above, pos=0.2] {да};
+    \draw[flowarrow] (C.225) -| (C2.north) node[flowlabel, above, pos=0.2] {нет};
+    \draw[flowarrow] (C1.south) |- (D.east);
+    \draw[flowarrow] (C2.south) |- (D.west);
+    \draw[flowarrow] (D.315) -| (D1.north) node[flowlabel, above, pos=0.2] {да};
+    \draw[flowarrow] (D.south) -- (E.north) node[flowlabel, right=2pt, pos=0.4] {нет};
+    \draw[flowarrow] (D1.south) |- (E.east);
+    \draw[flowarrow] (E.315) -| (E1.north) node[flowlabel, above, pos=0.2] {да};
+    \draw[flowarrow] (E.225) -| (E2.north) node[flowlabel, above, pos=0.2] {нет};
+    \draw[flowarrow] (E1.south) |- (F.east);
+    \draw[flowarrow] (E2.south) |- (F.west);
+    \draw[flowarrow] (F) -- (G);
+    \draw[flowarrow] (G) -- (H);
+    \draw[flowarrow] (H) -- (endn);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Тренировочный блок}
+\sectionline
+
+Во всех заданиях, если не сказано иное, \(g=10\) Н/кг. Плотности жидкостей,
+которые не указаны в условии, берите из таблицы раздела 2. Записывайте
+дано, переводите единицы объёма и проверяйте итоговую единицу измерения.
+
+\subsection*{\color{darkaccent}Базовый уровень}
+
+\begin{enumerate}
+    \item Тело объёмом \(3\ \text{дм}^3\) полностью погружено в воду.
+    Найдите силу Архимеда.
+
+    \item Брусок объёмом \(250\ \text{см}^3\) полностью погружён в керосин.
+    Найдите силу Архимеда.
+
+    \item Сила Архимеда, действующая на тело в воде, равна \(50\) Н.
+    Найдите объём погружённой части тела. Ответ выразите в дм\(^3\).
+
+    \item Тело объёмом \(0{,}5\ \text{дм}^3\) полностью погружено в машинное
+    масло. Найдите силу Архимеда.
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Средний уровень}
+
+\begin{enumerate}[resume]
+    \item Куб с ребром \(20\) см полностью погружён в воду. Найдите силу
+    Архимеда.
+
+    \item Этот же куб погружён в воду наполовину. Найдите силу Архимеда и
+    сравните её с ответом предыдущего задания.
+
+    \item Куб с ребром \(10\) см погружён в воду так, что над поверхностью
+    воды выступает слой высотой \(2\) см. Найдите силу Архимеда.
+
+    \item Куб с ребром \(30\) см наполовину погружён в керосин. Найдите силу
+    Архимеда двумя способами: через разность сил давления на верхнюю и
+    нижнюю грани и по формуле закона Архимеда. Убедитесь, что ответы
+    совпадают.
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Повышенный уровень}
+
+\begin{enumerate}[resume]
+    \item Тело объёмом \(2\ \text{дм}^3\) полностью погружено в неизвестную
+    жидкость. Сила Архимеда равна \(18\) Н. Найдите плотность жидкости и
+    назовите её по таблице плотностей.
+
+    \item Куб с ребром \(10\) см полностью погружён:
+    \begin{enumerate}[label=\alph*)]
+        \item в воду;
+        \item в ртуть.
+    \end{enumerate}
+    Найдите силу Архимеда в каждом случае.
+\end{enumerate}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Ответы}
+\sectionline
+
+\begin{table}[ht]
+\centering
+\caption{Ответы к тренировочному блоку}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+1 & \(30\) Н \\
+
+2 & \(2\) Н \\
+
+3 & \(5\ \text{дм}^3\) \\
+
+4 & \(4{,}5\) Н \\
+
+5 & \(80\) Н \\
+
+6 & \(40\) Н — вдвое меньше, так как погружена половина объёма \\
+
+7 & \(8\) Н \\
+
+8 & \(108\) Н (обоими способами) \\
+
+9 & \(900\) кг/м\(^3\) — машинное масло \\
+
+10 & а) \(10\) Н; б) \(136\) Н \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vfill
+
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+
+\vspace{3mm}
+
+\begin{tabularx}{0.92\linewidth}{@{}>{\bfseries}p{45mm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+«Полностью погружено» & В формулу идёт весь объём тела. \\
+
+«Погружено наполовину» & В формулу идёт половина объёма: \(\Vpcht=V/2\). \\
+
+Объём в дм\(^3\) или см\(^3\) & Переведите в м\(^3\): умножьте на \(10^{-3}\) или \(10^{-6}\). \\
+
+Названа жидкость & Возьмите её плотность из таблицы, \(g=10\) Н/кг. \\
+
+Частичное погружение и способ через давления & Над верхней гранью воды нет: \(h_1=0\), высота столба \(h_2\) — глубина нижней грани. \\
+
+Найти объём по силе Архимеда & \(\Vpcht=\dfrac{F_A}{\rzh\, g}\). \\
+
+Найти плотность жидкости & \(\rzh=\dfrac{F_A}{g\,\Vpcht}\). \\
+
+Сомнение в направлении & Сила Архимеда всегда направлена вертикально вверх. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

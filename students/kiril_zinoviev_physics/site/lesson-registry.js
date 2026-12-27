@@ -5,6 +5,35 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
   {
+  "date": "2026-12-27",
+  "ktpRefs": [],
+  "href": "27.12.26.html",
+  "title": "Сила Архимеда",
+  "navTitle": "Сила Архимеда",
+  "navSubtitle": "Сила Архимеда",
+  "summary": "Сила Архимеда",
+  "topics": [
+    "Сила Архимеда"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "archimedes_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "archimedes_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "27.12.26.html",
+    "pdf": "../pdf_docs/27.12.26.pdf",
+    "tex": "../tex_docs/27.12.26.tex"
+  }
+},
+{
     "date": "2026-09-27",
     "ktpRefs": [],
     "href": "27.09.26.html",
