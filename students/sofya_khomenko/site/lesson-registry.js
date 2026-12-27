@@ -5,6 +5,35 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
   {
+  "date": "2026-12-27",
+  "ktpRefs": [],
+  "href": "27.12.26.html",
+  "title": "Текстовые задачи на производительность",
+  "navTitle": "Текстовые задачи на производительность",
+  "navSubtitle": "Текстовые задачи на производительность",
+  "summary": "Текстовые задачи на производительность",
+  "topics": [
+    "Текстовые задачи на производительность"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_21_06",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_21_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "27.12.26.html",
+    "pdf": "../pdf_docs/27.12.26.pdf",
+    "tex": "../tex_docs/27.12.26.tex"
+  }
+},
+{
     "date": "2026-12-15",
     "ktpRefs": [],
     "href": "15.12.26.html",
