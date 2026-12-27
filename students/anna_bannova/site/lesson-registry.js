@@ -1,5 +1,34 @@
 export const LESSONS=[
 {
+  "date": "2026-12-27",
+  "ktpRefs": [],
+  "href": "27.12.26.html",
+  "title": "Теория вероятностей. Хотя бы один. Дерево вероятностей",
+  "navTitle": "Теория вероятностей. Хотя бы один. Дерево вероятностей",
+  "navSubtitle": "Теория вероятностей. Хотя бы один. Дерево вероятностей",
+  "summary": "Теория вероятностей. Хотя бы один. Дерево вероятностей",
+  "topics": [
+    "Теория вероятностей. Хотя бы один. Дерево вероятностей"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "prob_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "prob_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "27.12.26.html",
+    "pdf": "../pdf_docs/27.12.26.pdf",
+    "tex": "../tex_docs/27.12.26.tex"
+  }
+},
+{
   "date": "2026-12-20",
   "ktpRefs": [
     "ktp-010",
