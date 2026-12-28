@@ -1,5 +1,29 @@
 export const LESSONS=[
 {
+  "date": "2026-12-28",
+  "ktpRefs": [],
+  "href": "28.12.26.html",
+  "title": "Неравенства повышенной сложности. Повторение",
+  "navTitle": "Неравенства повышенной сложности. Повторение",
+  "navSubtitle": "Неравенства повышенной сложности. Повторение",
+  "summary": "Неравенства повышенной сложности. Повторение",
+  "topics": [
+    "Неравенства повышенной сложности. Повторение"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_13_3_1",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "28.12.26.html",
+    "pdf": "../pdf_docs/28.12.26.pdf",
+    "tex": "../tex_docs/28.12.26.tex"
+  }
+},
+{
   "date": "2026-12-21",
   "ktpRefs": [],
   "href": "21.12.26.html",
