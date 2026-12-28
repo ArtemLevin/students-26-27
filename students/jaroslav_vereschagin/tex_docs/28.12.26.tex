@@ -1,0 +1,612 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{helvet}
+\DeclareFontFamily{T2A}{phv}{}
+\DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+\DeclareFontShape{T2A}{phv}{m}{sl}{<->ssub*cmss/m/sl}{}
+\DeclareFontShape{T2A}{phv}{m}{it}{<->ssub*cmss/m/it}{}
+\DeclareFontShape{T2A}{phv}{bx}{n}{<->ssub*cmss/bx/n}{}
+\DeclareFontShape{T2A}{phv}{bx}{sl}{<->ssub*cmss/bx/sl}{}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{softgray}{HTML}{F1F4F4}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkaccent,
+    urlcolor=darkaccent
+}
+
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=5pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.35}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Графики функций с модулем}
+\fancyhead[R]{\small Ярослав Верещагин}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+    \par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+
+\newcommand{\important}[1]{%
+    \par\smallskip
+    {\color{darkaccent}\bfseries #1}
+    \par\smallskip
+}
+
+\tikzset{
+    flowstart/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=35mm,
+        minimum height=10mm,
+        align=center,
+        inner sep=4pt
+    },
+    flowproc/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=74mm,
+        minimum height=12mm,
+        align=center,
+        inner sep=5pt
+    },
+    flowcond/.style={
+        diamond,
+        aspect=2.7,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=45mm,
+        minimum height=15mm,
+        align=center,
+        inner sep=2pt
+    },
+    flowarrow/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    flowlabel/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small,
+        text=darkaccent
+    }
+}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульный лист
+%-----------------------------------------------------------------------
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+\vspace*{22mm}
+
+{\color{darkaccent}\Large\bfseries МАТЕМАТИКА}
+
+\vspace{17mm}
+
+{\Huge\bfseries Чек-лист}
+
+\vspace{7mm}
+
+{\LARGE\color{accent}
+Графики функций\\[2mm]
+с модулем}
+
+\vspace{16mm}
+
+{\large Подготовка к ОГЭ по математике}
+
+\vfill
+
+{\large Ярослав Верещагин}
+
+\vspace{9mm}
+
+{\large 28.12.2026}
+
+\vspace{16mm}
+
+{\small
+Лёвин Артём Александрович\\
+эксклюзивно для Ярослава Верещагина}
+
+\vspace{16mm}
+
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt]
+    (-6,0)
+    .. controls (-3.8,0.8) and (-2.1,-0.7) .. (0,0)
+    .. controls (2.2,0.7) and (4.0,-0.8) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.6pt);
+\end{tikzpicture}
+
+\end{center}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% Основной чек-лист
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}1. Общая идея задачи}
+\sectionline
+
+Нужно построить график функции, в которой модуль обнимает не всю правую часть,
+а только её фрагмент, а затем найти значения \(m\), при которых горизонтальная
+прямая \(y=m\) имеет с графиком ровно одну общую точку.
+
+\important{Базовый маршрут}
+
+\[
+\boxed{\text{знак подмодульной дроби}}
+\quad\longrightarrow\quad
+\boxed{\text{две ветви с интервалами}}
+\quad\longrightarrow\quad
+\boxed{\text{сокращение}}
+\quad\longrightarrow\quad
+\boxed{\text{график по точкам}}
+\quad\longrightarrow\quad
+\boxed{\text{прямая } y=m}.
+\]
+
+Разобранная на занятии функция:
+
+\[
+y=\frac12\left(\left|\frac{x}{3{,}5}-\frac{3{,}5}{x}\right|
++\frac{x}{3{,}5}+\frac{3{,}5}{x}\right).
+\]
+
+Задача выглядит страшно, но решается ровно тем же способом, что и все
+задачи с модулем: сначала понять, как модуль раскрывается на каждом участке.
+
+\section*{\color{darkaccent}2. Как раскрывается модуль}
+\sectionline
+
+Модуль раскрывается двояко, в зависимости от знака подмодульного выражения:
+
+\begin{itemize}
+    \item если \(\dfrac{x}{3{,}5}-\dfrac{3{,}5}{x}\ge 0\), то модуль просто исчезает;
+    \item если \(\dfrac{x}{3{,}5}-\dfrac{3{,}5}{x}<0\), то модуль исчезает, но
+    оставляет минус и скобки: \(-\left(\dfrac{x}{3{,}5}-\dfrac{3{,}5}{x}\right)\).
+\end{itemize}
+
+\important{Пример с числом}
+
+\[
+\left|2-5\right|=5-2=3,\qquad
+\left|-2-5\right|=-(-2-5)=7.
+\]
+
+В задаче с графиком «оставить неравенство» нельзя — его нужно решить.
+
+\section*{\color{darkaccent}3. Метод интервалов для подмодульной дроби}
+\sectionline
+
+Приводим к общему знаменателю (правило «улыбочки»:
+\(\dfrac{a}{b}\pm\dfrac{c}{d}=\dfrac{ad\pm cb}{bd}\)):
+
+\[
+\frac{x}{3{,}5}-\frac{3{,}5}{x}
+=
+\frac{x^2-3{,}5^2}{3{,}5\cdot x}.
+\]
+
+Нас интересуют корни числителя и знаменателя:
+
+\[
+x^2-3{,}5^2=0
+\quad\Longrightarrow\quad
+x=\pm3{,}5;
+\qquad
+3{,}5\cdot x=0
+\quad\Longrightarrow\quad
+x=0.
+\]
+
+На оси отмечаем \(-3{,}5\), \(0\) и \(3{,}5\); ноль выколот (знаменатель).
+Знаки расставляем подстановкой контрольной точки. В интервал \((0;\,3{,}5)\)
+попадает единица:
+
+\[
+\frac{1^2-3{,}5^2}{3{,}5\cdot1}<0
+\quad\Longrightarrow\quad
+\text{в этом интервале минус},
+\]
+
+дальше знаки просто чередуются. Получается картина знаков:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[flowarrow] (-6.5,0) -- (6.5,0);
+\draw[darkaccent,line width=1pt] (-3.5,-0.22) -- (-3.5,0.22);
+\draw[darkaccent,line width=1pt] (0,-0.22) circle (2.6pt);
+\draw[darkaccent,line width=1pt] (3.5,-0.22) -- (3.5,0.22);
+\node[below=1pt] at (-3.5,-0.24) {\(-3{,}5\)};
+\node[below=4pt] at (0,-0.3) {\(0\)};
+\node[below=1pt] at (3.5,-0.24) {\(3{,}5\)};
+\node[above=3pt] at (-5.2,0.12) {\(-\)};
+\node[above=3pt] at (-1.75,0.12) {\(+\)};
+\node[above=3pt] at (1.75,0.12) {\(-\)};
+\node[above=3pt] at (5.2,0.12) {\(+\)};
+\end{tikzpicture}
+\end{center}
+
+Итог:
+
+\begin{center}
+\begin{tabularx}{0.9\linewidth}{@{}cX@{}}
+\toprule
+Интервал & Модуль \\
+\midrule
+\(\left(-\infty;\,-3{,}5\right)\) & раскрывается с минусом \\
+
+\(\left[-3{,}5;\,0\right)\) & раскрывается с плюсом \\
+
+\(\left(0;\,3{,}5\right]\) & раскрывается с минусом \\
+
+\(\left[3{,}5;\,+\infty\right)\) & раскрывается с плюсом \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{\color{darkaccent}4. Две ветви и сокращение}
+\sectionline
+
+В первой ветви (модуль открылся с плюсом) складываем
+\(\dfrac{x}{3{,}5}-\dfrac{3{,}5}{x}\) и \(\dfrac{x}{3{,}5}+\dfrac{3{,}5}{x}\):
+
+\[
+y=\frac12\left(\frac{x}{3{,}5}-\frac{3{,}5}{x}+\frac{x}{3{,}5}+\frac{3{,}5}{x}\right)
+=\frac12\cdot\frac{2x}{3{,}5}
+=\frac{x}{3{,}5}.
+\]
+
+Это обыкновенная прямая.
+
+Во второй ветви (модуль открылся с минусом):
+
+\[
+y=\frac12\left(-\frac{x}{3{,}5}+\frac{3{,}5}{x}+\frac{x}{3{,}5}+\frac{3{,}5}{x}\right)
+=\frac12\cdot\frac{7}{x}
+=\frac{3{,}5}{x}.
+\]
+
+Это гипербола.
+
+\important{Ответ этапа}
+
+\[
+y=
+\begin{cases}
+\dfrac{x}{3{,}5}, & x\in[-3{,}5;\,0)\cup[3{,}5;\,+\infty),\\[3mm]
+\dfrac{3{,}5}{x}, & x\in(-\infty;\,-3{,}5)\cup(0;\,3{,}5).
+\end{cases}
+\]
+
+В первой ветви сократилась пара дробей, во второй — своя пара. Ключевая мысль:
+указать нужные интервалы, раскрыть модуль соответствующим образом и сократить
+всё, что можно, чтобы получить красивые формулы.
+
+\section*{\color{darkaccent}5. Построение графика по точкам}
+\sectionline
+
+\important{Прямая}
+
+Обязательно берём рубежные точки из прописанных интервалов:
+
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+\(x\) & \(y\) \\
+\midrule
+\(-3{,}5\) & \(-1\) \\
+
+\(0\) & \(0\) \\
+
+\(3{,}5\) & \(1\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Точка \((0;\,0)\) на графике выколота: при \(x=0\) в исходной функции есть
+деление на \(x\), поэтому значение не существует.
+
+\important{Гипербола}
+
+Рубежные значения те же самые, точку \(x=0\) брать нельзя:
+
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+\(x\) & \(y\) \\
+\midrule
+\(-3{,}5\) & \(-1\) \\
+
+\(3{,}5\) & \(1\) \\
+
+\(0{,}5\) & \(7\) \\
+
+\(-0{,}5\) & \(-7\) \\
+
+\(7\) & \(0{,}5\) \\
+
+\(-7\) & \(-0{,}5\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Для гиперболы двух точек мало. Логично брать числа, которые либо делят \(3{,}5\)
+нацело, либо превращают \(3{,}5\) в целое число: \(0{,}5\), \(7\), \(-0{,}5\),
+\(-7\). Так в таблице появляются относительно симпатичные числа.
+
+Сначала строим каждый график целиком, как будто интервалов нет, а затем
+выделяем жирным только те куски, которые прописаны в ответе этапа. Лишние
+куски на экзамене стираем: то, что осталось тонким, должно исчезнуть.
+
+\section*{\color{darkaccent}6. Схема графика}
+\sectionline
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    xmin=-11.5,
+    xmax=11.5,
+    ymin=-9.5,
+    ymax=9.5,
+    xtick={-10,-9,...,10},
+    ytick={-9,-8,...,9},
+    ticklabel style={font=\scriptsize},
+    xlabel={$x$},
+    ylabel={$y$},
+    unit vector ratio=1 1,
+    width=150mm,
+    height=125mm,
+    grid=major,
+    grid style={gray!25},
+    clip=false
+]
+\addplot[domain=-10.5:-3.5,samples=200,color=darkaccent,line width=1.3pt] {3.5/x};
+\addplot[domain=-3.5:0,samples=200,color=darkaccent,line width=1.3pt] {x/3.5};
+\addplot[domain=0:3.5,samples=200,color=darkaccent,line width=1.3pt] {3.5/x};
+\addplot[domain=3.5:10.5,samples=200,color=darkaccent,line width=1.3pt] {x/3.5};
+\addplot[only marks,mark=*,mark size=1.6pt,black] coordinates {(-3.5,-1) (3.5,1)};
+\addplot[only marks,mark=o,mark size=1.6pt,black] coordinates {(0,0)};
+\node[anchor=south west,font=\scriptsize,darkaccent] at (axis cs:9.2,2.9) {\(y=\dfrac{x}{3{,}5}\)};
+\node[anchor=south west,font=\scriptsize,darkaccent] at (axis cs:-9.6,0.8) {\(y=\dfrac{3{,}5}{x}\)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Точки стыка \((-3{,}5;\,-1)\) и \((3{,}5;\,1)\) закрашены: в них модуль
+обнуляется, и обе формулы дают одно и то же значение. Точка \((0;\,0)\)
+выколота. Разрыва графика нет — ветки передаются эстафетой исправно.
+
+\important{Проверяйте}
+
+\begin{itemize}
+    \item интервалы записаны рядом с ветвями, а не в голове;
+    \item выколотые точки отмечены;
+    \item линейка используется обязательно: неаккуратный график порождает
+    ненужные артефакты;
+    \item гипербола не пересекает ось \(x\) — это её асимптота.
+\end{itemize}
+
+\section*{\color{darkaccent}7. Прямая \(y=m\) и общие точки}
+\sectionline
+
+Прямая \(y=m\) — это горизонтальная линия. Двигаем её снизу вверх и считаем
+общие точки с графиком.
+
+Для нашего графика:
+\begin{itemize}
+    \item при \(m<-1\) общих точек нет;
+    \item при \(m=-1\) одна общая точка: \((-3{,}5;\,-1)\);
+    \item при \(-1<m<0\) две общие точки: одна на гиперболе, одна на прямой;
+    \item при \(0\le m<1\) общих точек снова нет: гипербола к оси \(x\)
+    только приближается и не пересекает её, а прямые куски до нуля и от единицы
+    не дотягиваются;
+    \item при \(m=1\) одна общая точка: \((3{,}5;\,1)\);
+    \item при \(m>1\) две общие точки: одна на гиперболе, одна на прямой,
+    и так до бесконечности.
+\end{itemize}
+
+\important{Ответ}
+
+\[
+m=-1
+\quad\text{или}\quad
+m=1.
+\]
+
+В задаче с числом \(4{,}5\) рассуждение то же самое: прямая
+\(y=\dfrac{x}{4{,}5}\) и гипербола \(y=\dfrac{4{,}5}{x}\) встречаются в точках
+\(\left(-4{,}5;\,-1\right)\) и \(\left(4{,}5;\,1\right)\), поэтому ответ
+снова \(m=-1\) или \(m=1\).
+
+\important{Проверяйте}
+
+\begin{itemize}
+    \item каждая высота прямой проверяется по рисунку;
+    \item в точках стыка модуль обнуляется — там появляется ровно одна точка;
+    \item не забывайте, что выколотая точка не может быть общей точкой;
+    \item интервалы высот без общих точек — часть ответа к вопросу «сколько
+    общих точек», но не к вопросу «ровно одна».
+\end{itemize}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема
+%-----------------------------------------------------------------------
+
+\clearpage
+
+\begin{center}
+{\large\bfseries\color{darkaccent} Схема решения задачи с модулем}
+\end{center}
+
+\vspace{4mm}
+
+\begin{center}
+\begin{tikzpicture}[node distance=12mm]
+\node[flowstart] (start) {Начало};
+\node[flowproc, below=of start] (sub) {Выписать подмодульное выражение};
+\node[flowproc, below=of sub] (den) {Привести к общему знаменателю};
+\node[flowproc, below=of den] (roots) {Найти корни числителя и нули знаменателя};
+\node[flowproc, below=of roots] (chart) {Расставить знаки методом интервалов};
+\node[flowproc, below=of chart] (branches) {Записать две ветви с интервалами};
+\node[flowproc, below=of branches] (simpl) {Сократить каждую ветвь};
+\node[flowproc, below=of simpl] (points) {Составить таблицы точек};
+\node[flowproc, below=of points] (draw) {Построить график и стереть лишнее};
+\node[flowcond, below=of draw] (param) {Есть вопрос про прямую \(y=m\)?};
+\node[flowproc, below left=9mm and 16mm of param] (yes) {Двигать прямую и считать точки};
+\node[flowproc, below right=9mm and 16mm of param] (no) {Записать график как ответ};
+\node[flowstart, below=14mm of yes] (fin1) {Конец};
+\node[flowstart, below=14mm of no] (fin2) {Конец};
+
+\draw[flowarrow] (start) -- (sub);
+\draw[flowarrow] (sub) -- (den);
+\draw[flowarrow] (den) -- (roots);
+\draw[flowarrow] (roots) -- (chart);
+\draw[flowarrow] (chart) -- (branches);
+\draw[flowarrow] (branches) -- (simpl);
+\draw[flowarrow] (simpl) -- (points);
+\draw[flowarrow] (points) -- (draw);
+\draw[flowarrow] (draw) -- (param);
+\draw[flowarrow] (param.west) -| node[flowlabel, pos=0.28] {да} (yes.north);
+\draw[flowarrow] (param.east) -| node[flowlabel, pos=0.28] {нет} (no.north);
+\draw[flowarrow] (yes) -- (fin1);
+\draw[flowarrow] (no) -- (fin2);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Тренировочный блок}
+\sectionline
+
+Во всех заданиях работайте по схеме: знак подмодульной дроби, две ветви
+с интервалами, сокращение, график, вопрос про \(y=m\).
+
+\begin{enumerate}
+    \item Постройте график функции
+    \[
+    y=\frac12\left(\left|\frac{x}{6}-\frac{6}{x}\right|
+    +\frac{x}{6}+\frac{6}{x}\right)
+    \]
+    и определите, при каких значениях \(m\) прямая \(y=m\) имеет с графиком
+    ровно одну общую точку.
+
+    \item Постройте график функции
+    \[
+    y=\frac12\left(\left|\frac{x}{2{,}5}-\frac{2{,}5}{x}\right|
+    +\frac{x}{2{,}5}+\frac{2{,}5}{x}\right)
+    \]
+    и определите, при каких значениях \(m\) прямая \(y=m\) имеет с графиком
+    ровно две общие точки.
+
+    \item Постройте график функции
+    \[
+    y=\frac12\left(\left|\frac{x}{8}-\frac{8}{x}\right|
+    +\frac{x}{8}+\frac{8}{x}\right)
+    \]
+    и определите, при каких значениях \(m\) прямая \(y=m\) не имеет с графиком
+    ни одной общей точки.
+\end{enumerate}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Ответы}
+\sectionline
+
+\begin{table}[ht]
+\centering
+\caption{Ответы к тренировочному блоку}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+1 & \(m=-1\) или \(m=1\) \\
+
+2 & \(m\in(-1;\,0)\cup(1;\,+\infty)\) \\
+
+3 & \(m\in(-\infty;\,-1)\cup[0;\,1)\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vfill
+
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+
+\vspace{3mm}
+
+\begin{tabularx}{0.92\linewidth}{@{}>{\bfseries}p{39mm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+Модуль на фрагменте & Раскрывайте по знаку подмодульного выражения. \\
+
+Дробь под модулем & Приведите к общему знаменателю и решите методом интервалов. \\
+
+Ноль в знаменателе & Выкалывайте: значение функции там не существует. \\
+
+Две ветви & Пишите каждую со своим интервалом, затем сокращайте. \\
+
+Таблица точек & Начинайте с рубежных, для гиперболы добавляйте удобные делители. \\
+
+Построение & Только по линейке, лишние куски стирайте. \\
+
+Прямая \(y=m\) & Двигайте снизу вверх и отмечайте высоты стыков. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}
