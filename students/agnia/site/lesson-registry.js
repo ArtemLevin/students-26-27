@@ -1,5 +1,39 @@
 export const LESSONS=[
   {
+  "date": "2026-12-28",
+  "ktpRefs": [],
+  "href": "28.12.26.html",
+  "title": "Решение уравнений",
+  "navTitle": "Решение уравнений",
+  "navSubtitle": "Решение уравнений",
+  "summary": "Решение уравнений",
+  "topics": [
+    "Решение уравнений"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "m6_algebra_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "m6_algebra_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "m6_algebra_09",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "28.12.26.html",
+    "pdf": "../pdf_docs/28.12.26.pdf",
+    "tex": "../tex_docs/28.12.26.tex"
+  }
+},
+{
   "date": "2026-12-24",
   "ktpRefs": [],
   "href": "24.12.26.html",
