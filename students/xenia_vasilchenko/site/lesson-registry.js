@@ -5,6 +5,30 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-29",
+  "ktpRefs": [],
+  "href": "29.12.26.html",
+  "title": "Площадь круга",
+  "navTitle": "Площадь круга",
+  "navSubtitle": "Площадь круга",
+  "summary": "Площадь круга",
+  "topics": [
+    "Площадь круга"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "geom_12",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "29.12.26.html",
+    "pdf": "../pdf_docs/29.12.26.pdf",
+    "tex": "../tex_docs/29.12.26.tex"
+  }
+},
+{
   "date": "2026-12-22",
   "ktpRefs": [],
   "href": "22.12.26.html",
