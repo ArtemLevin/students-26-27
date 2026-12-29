@@ -1,0 +1,590 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{helvet}
+  \DeclareFontFamily{T2A}{phv}{}
+  \DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+  \DeclareFontShape{T2A}{phv}{m}{it}{<->ssub*cmss/m/sl}{}
+  \DeclareFontShape{T2A}{phv}{m}{sl}{<->ssub*cmss/m/sl}{}
+  \DeclareFontShape{T2A}{phv}{b}{n}{<->ssub*cmss/bx/n}{}
+  \DeclareFontShape{T2A}{phv}{bx}{n}{<->ssub*cmss/bx/n}{}
+\else
+  \usepackage{fontspec}
+  \setsansfont{Liberation Sans}
+  \setmainfont{Liberation Sans}
+\fi
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{icomma}
+\usepackage[a4paper,top=23mm,bottom=21mm,left=20mm,right=20mm,headheight=26pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tabularx,booktabs}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage{enumitem}
+\usepackage{parskip,fancyhdr,setspace}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Производная и исследование функций},pdfauthor={Лёвин Артём Александрович}}
+\onehalfspacing
+\color{textgray}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=*,itemsep=8pt,topsep=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Производная и исследование функций}
+\fancyhead[R]{\small Марк Гукин}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\topic}[1]{\par\medskip{\Large\bfseries\color{darkaccent}#1\par}\vspace{2pt}{\color{accent}\hrule height .5pt}\medskip}
+\newcommand{\example}[1]{\par\smallskip{\bfseries\color{darkaccent}#1}\par}
+\newcommand{\emphline}[1]{{\color{darkaccent}\bfseries #1}}
+\tikzset{flowstart/.style={ellipse,draw=accent,thick,minimum width=36mm,minimum height=9mm,align=center,font=\small},flowaction/.style={draw=accent,rounded corners=3pt,thick,text width=65mm,minimum height=11mm,align=center,font=\small,inner sep=4pt},flowchoice/.style={diamond,aspect=2.2,draw=accent,thick,text width=42mm,align=center,font=\small,inner sep=1pt},flowarrow/.style={-{Stealth[length=2.3mm]},thick,draw=darkaccent}}
+\pgfplotsset{lessonaxis/.style={axis lines=middle,axis line style={-{Stealth[length=2mm]},thick},tick label style={font=\small},label style={font=\small},grid=both,minor tick num=0,major grid style={black!12},samples=241,unit vector ratio=1 1,clip=false,axis background/.style={fill=white},xlabel={$x$},ylabel={$y$},width=14cm,height=8cm,xtick distance=1,ytick distance=1}}
+% Самодостаточный график: границы осей, область построения, выражение, метка.
+\newcommand{\lessonplot}[7]{\begin{center}\begin{tikzpicture}
+\begin{axis}[lessonaxis,xmin=#1,xmax=#2,ymin=#3,ymax=#4,domain=#5]
+\addplot[accent,very thick,no marks] {#6};
+\node[anchor=north east,fill=white,inner sep=2pt,font=\small] at (rel axis cs:0.98,0.98) {#7};
+\end{axis}\end{tikzpicture}\end{center}}
+\newcommand{\motionplot}{\begin{center}\begin{tikzpicture}
+\begin{axis}[lessonaxis,xmin=-.3,xmax=6.5,ymin=-.4,ymax=6.4,domain=0:6,xlabel={$t$},ylabel={$s$},width=12cm,height=8cm]
+\addplot[accent,very thick,no marks] {(x-3)^3/12-(x-3)+4};
+\node[anchor=north east,fill=white,font=\small] at (rel axis cs:.98,.98) {$s=s(t)$};
+\end{axis}\end{tikzpicture}\end{center}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{19mm}
+{\Large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{19mm}
+{\Huge Чек-лист\par}
+\vspace{14mm}
+{\LARGE\color{accent} Производная и исследование функций\par}
+\vspace{4mm}
+{\Large Геометрический и физический смысл производной\par}
+\vspace{17mm}
+{\large Подготовка к ЕГЭ по профильной математике\par}
+\vfill
+{\Large Марк Гукин\par}
+\vspace{8mm}
+{\large 29 декабря 2026 г.\par}
+\vspace{20mm}
+Лёвин Артём Александрович\\
+эксклюзивно для Марка Гукина
+\vfill
+\begin{tikzpicture}
+\draw[accent,line width=.9pt] (0,0) .. controls (2,1) and (4,-.9) .. (6,0) .. controls (8,.9) and (10,-.9) .. (12,0);
+\fill[darkaccent] (6,0) circle (1.3pt);
+\end{tikzpicture}
+\vspace{5mm}
+\end{titlepage}
+\setcounter{page}{1}
+\raggedright
+
+\topic{1. Производная логарифмической функции}
+Если функция $u(x)$ дифференцируема и $u(x)>0$, то
+\[
+ (\ln u(x))'=\frac{u'(x)}{u(x)},\qquad (\ln x)'=\frac1x\quad (x>0).
+\]
+Натуральный логарифм имеет основание $e$. При вычислении производной сложной функции сначала дифференцируйте внутреннее выражение и делите на это выражение целиком.
+
+\example{Пример 1. Производная многочлена под логарифмом}
+\[
+ y=\ln(x^2-x-6),\qquad
+ y'=\frac{2x-1}{x^2-x-6}.
+\]
+Область определения: $(x-3)(x+2)>0$, то есть $x\in(-\infty;-2)\cup(3;+\infty)$.
+
+\example{Пример 2. Знак внутренней производной}
+\[
+ y=\ln(5-x),\qquad y'=-\frac1{5-x},\qquad x<5.
+\]
+
+\example{Пример 3. Степень под логарифмом}
+Пусть $u=x^2-x-6$. Для чётной степени при $u\ne0$ справедливо
+\[
+ \ln(u^{10})=10\ln|u|,\qquad
+ (\ln(u^{10}))'=10\frac{2x-1}{x^2-x-6}.
+\]
+Здесь область определения: $x\ne-2$ и $x\ne3$. При $u>0$ допустима запись $10\ln u$. Для нечётной положительной целой степени условие $u^n>0$ равносильно $u>0$.
+
+\topic{2. Знак производной}
+Геометрический смысл производной: $f'(x_0)$ равна угловому коэффициенту касательной к графику функции в точке с абсциссой $x_0$. Горизонтальная касательная имеет коэффициент $0$.
+
+На промежутке, где $f'(x)>0$, функция строго возрастает; если $f'(x)<0$, строго убывает. В дифференцируемой внутренней точке локального экстремума $f'(x)=0$.
+
+\emphline{Важно.} Равенство $f'(x)=0$ само по себе ещё не доказывает экстремум: проверяйте изменение знака. Например, у $f(x)=x^3$ производная равна нулю при $x=0$, но возрастание продолжается.
+
+\clearpage
+\topic{3. Применение производной к поиску экстремумов}
+\example{Пример 4. Найдите точку максимума функции}
+\[
+ y=2\ln x-5x+7,\qquad x>0.
+\]
+\[
+ y'=\frac2x-5=\frac{2-5x}{x},\qquad
+ y'=0\ \Longleftrightarrow\ x=\frac25=0{,}4.
+\]
+Учитываем $x>0$. Знаменатель положителен во всей области определения.
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=1cm]
+\draw[-{Stealth},thick] (0,0)--(8,0) node[right]{$x$};
+\draw[accent,thick,fill=white] (0,0) circle (2.5pt) node[below=4pt]{$0$};
+\fill[accent] (3.5,0) circle (2pt) node[below=4pt]{$0{,}4$};
+\node[above] at (1.65,0) {$+$};\node[above] at (5.7,0) {$-$};
+\draw[accent,-{Stealth},thick] (.6,-1.15)--(3.1,-.60);
+\draw[accent,-{Stealth},thick] (3.9,-.60)--(7.4,-1.15);
+\end{tikzpicture}
+\end{center}
+Знак меняется с плюса на минус, поэтому $x=0{,}4$ --- точка максимума. \textbf{Ответ: $0{,}4$.}
+
+\example{Пример 5. Найдите наименьшее значение функции}
+\[
+ y=5x-\ln((x+5)^5),\qquad x\in[-4{,}5;1].
+\]
+Область определения $x>-5$, данный отрезок полностью в неё входит. Вычисляем:
+\[
+ y'=5-\frac5{x+5}=\frac{5(x+4)}{x+5}.
+\]
+На отрезке производная отрицательна слева от $-4$, положительна справа от $-4$. Следовательно, наименьшее значение достигается при $x=-4$.
+\[
+ y(-4)=5\cdot(-4)-\ln(1^5)=-20.
+\]
+\textbf{Ответ: $-20$.}
+
+\emphline{Точка или значение?} Точка максимума/минимума --- это абсцисса $x_0$. Наибольшее или наименьшее значение --- это число $f(x_0)$. Если требуется значение, выполните подстановку в исходную функцию. Совпадение $\ln 1=0$ удобно для проверки, но логарифм при экстремуме не обязан обращаться в нуль.
+
+\clearpage
+\topic{4. Исследование внутренней функции}
+Если $y=F(u(x))$ и внешняя функция $F$ строго возрастает на множестве допустимых значений $u$, то максимумы и минимумы $y$ достигаются при тех же аргументах, что и у $u$ (в пределах области определения $y$).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{l Y Y}
+\toprule
+Внешняя функция & Условие & Поведение\\
+\midrule
+$a^u$ & $a>1$, $u\in\mathbb R$ & возрастает\\
+$\sqrt{u}$ & $u\ge0$ & возрастает\\
+$\log_a u$ & $a>1$, $u>0$ & возрастает\\
+$a^u$, $\log_a u$ & $0<a<1$, для логарифма $u>0$ & убывает: максимум и минимум меняются ролями\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\example{Пример 6. Точка максимума корня}
+\[
+ y=\sqrt{4-4x-x^2},\qquad u=8-(x+2)^2.
+\]
+ОДЗ: $-2-2\sqrt2\le x\le-2+2\sqrt2$. Вершина $u$ находится при $x=-2$ и входит в ОДЗ. Точка максимума $y$: $-2$.
+
+\example{Пример 7. Точка минимума логарифма}
+\[
+ y=\log_5(x^2-6x+12)+2.
+\]
+Подлогарифмическое выражение $(x-3)^2+3>0$ при всех $x$. Минимум достигается при $x=3$. Добавление постоянного числа не меняет точку экстремума.
+
+\example{Пример 8. Наименьшее значение показательной функции}
+\[
+ y=7^{x^2-2x+3}=7^{(x-1)^2+2}.
+\]
+Минимум показателя равен $2$ при $x=1$. Подставляем: $y_{\min}=7^2=49$.
+
+\emphline{Ограничения метода.} Для $u=x^2-x-6$ вершина $x=0{,}5$ допустима у $2^u$, но не у $\sqrt u$ и $\log_5 u$. Проверяйте ОДЗ. При дополнительном слагаемом с $x$, например $\sqrt{u(x)}-5x$, исследуйте всю функцию целиком.
+
+\clearpage
+\topic{5. График функции и график производной}
+\textbf{График $y=f(x)$.} Смотрите, где сама функция возрастает, убывает и имеет горизонтальную касательную. Абсциссы стационарных точек переносятся на ось графика производной.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[lessonaxis,width=11cm,height=5.8cm,xmin=-3.4,xmax=3.4,ymin=-2.2,ymax=2.2,domain=-3.15:3.15,xtick={-3,-2,-1,1,2,3},ylabel={$y$}]
+\addplot[accent,very thick] {(x^3/3-4*x)/4};
+\addplot[gray,dashed,forget plot] coordinates {(-2,-2.1) (-2,2.1)};
+\addplot[gray,dashed,forget plot] coordinates {(2,-2.1) (2,2.1)};
+\addplot[only marks,mark=*,mark size=2pt,accent] coordinates {(-2,1.33333) (2,-1.33333)};
+\node[anchor=north east,fill=white] at (rel axis cs:.98,.98) {$y=f(x)$};
+\end{axis}
+\end{tikzpicture}
+\par\smallskip
+\begin{tikzpicture}
+\begin{axis}[lessonaxis,width=11cm,height=5.8cm,xmin=-3.4,xmax=3.4,ymin=-2.2,ymax=2.2,domain=-3.15:3.15,xtick={-3,-2,-1,1,2,3},ylabel={$y$}]
+\addplot[accent,very thick] {x^2/4-1};
+\addplot[gray,dashed] coordinates {(-2,-2.1) (-2,2.1)};
+\addplot[gray,dashed] coordinates {(2,-2.1) (2,2.1)};
+\addplot[only marks,mark=*,mark size=2pt,accent] coordinates {(-2,0) (2,0)};
+\node[anchor=north east,fill=white] at (rel axis cs:.98,.98) {$y=f'(x)$};
+\node[font=\small,fill=white] at (axis cs:-2.7,.45) {$+$};
+\node[font=\small,fill=white] at (axis cs:0,-1.65) {$-$};
+\node[font=\small,fill=white] at (axis cs:2.7,.45) {$+$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{График $y=f'(x)$.} Читайте знак ординаты относительно оси $Ox$. Над осью функция возрастает, под осью убывает. Вертикальные линии помогают сохранить одинаковые абсциссы $-2$ и $2$ на обоих графиках. Здесь $-2$ --- максимум, $2$ --- минимум. Высота пика $f'$ сама по себе не является экстремумом $f$.
+
+\clearpage
+\topic{6. Как читать задания с графиками}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{Y Y Y}
+\toprule
+Что требуется & Если дан $y=f(x)$ & Если дан $y=f'(x)$\\
+\midrule
+$f'(x)<0$ & функция убывает (при отрицательной касательной) & график ниже оси $Ox$\\
+$f'(x)>0$ & функция возрастает (при положительной касательной) & график выше оси $Ox$\\
+$f'(x)=0$ & горизонтальная касательная & нули графика $f'$\\
+Точки максимума $f$ & переход от возрастания к убыванию & знак $f'$ меняется с $+$ на $-$\\
+Точки минимума $f$ & переход от убывания к возрастанию & знак $f'$ меняется с $-$ на $+$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\example{Пример 9. Целые абсциссы}
+В задании на уроке было дано изображение $f(x)$ на интервале $(-8;5)$. Производная отрицательна на убывающих участках; целые абсциссы с нужным знаком: $-3,-2,-1,0$. Ответ: $4$.
+Нули производной не включаются при строгом неравенстве, выколотые крайние точки также исключаются. Целое значение ординаты не требуется.
+
+\example{Пример 10. Физический смысл}
+Если координата движущейся точки равна $s(t)$, то её мгновенная скорость
+\[
+ v(t)=s'(t).
+\]
+Точка останавливается в моменты, когда $v(t)=0$. На графике координаты это моменты горизонтальной касательной. В рассмотренном задании таких моментов было семь. Если дан график скорости, читайте его пересечения и касания оси времени.
+
+\emphline{Типичная ошибка.} При переходе от графика $f'$ к графику $f$ ориентируйтесь на знак $f'$, отделив нули вертикальными линиями. Возрастание или убывание самого графика производной здесь не определяет монотонность исходной функции.
+
+\clearpage
+\topic{7. Экстремумы на заданном отрезке}
+Если $f$ непрерывна на $[a;b]$ и строго монотонна, достаточно решить, какой из концов отрезка даёт нужный результат.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\draw[-{Stealth}] (0,0)--(5.2,0) node[right]{$x$};
+\draw[-{Stealth}] (.25,-.2)--(.25,3.2) node[above]{$y$};
+\draw[accent,very thick] (1,.6)--(4.5,2.7);
+\draw[dashed,gray] (1,0)--(1,.6) (4.5,0)--(4.5,2.7);
+\fill[accent] (1,.6) circle(2pt) node[above left,font=\small]{min};
+\fill[accent] (4.5,2.7) circle(2pt) node[above left,font=\small]{max};
+\node[below] at (1,0) {$a$};\node[below] at (4.5,0) {$b$};
+\node[font=\small] at (2.7,-.85) {$f'>0$: возрастает};
+\end{scope}
+\begin{scope}[xshift=7cm]
+\draw[-{Stealth}] (0,0)--(5.2,0) node[right]{$x$};
+\draw[-{Stealth}] (.25,-.2)--(.25,3.2) node[above]{$y$};
+\draw[accent,very thick] (1,2.7)--(4.5,.6);
+\draw[dashed,gray] (1,0)--(1,2.7) (4.5,0)--(4.5,.6);
+\fill[accent] (1,2.7) circle(2pt) node[above right,font=\small]{max};
+\fill[accent] (4.5,.6) circle(2pt) node[above right,font=\small]{min};
+\node[below] at (1,0) {$a$};\node[below] at (4.5,0) {$b$};
+\node[font=\small] at (2.7,-.85) {$f'<0$: убывает};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\example{Примеры с занятия}
+\begin{itemize}
+\item На $[3;8]$ график $f'$ выше оси $Ox$. Функция возрастает; наименьшее значение достигается при $x=3$.
+\item На $[-1;4]$ график $f'$ ниже оси $Ox$. Функция убывает; наименьшее значение достигается при $x=4$.
+\item На $[-7;-2]$ график $f'$ выше оси $Ox$. Функция возрастает; наибольшее значение достигается при $x=-2$.
+\end{itemize}
+
+Если знак меняется, определите интервалы монотонности и кандидатов на экстремум, включая концы отрезка и внутренние точки, где производная равна нулю или не существует. Сравните значения функции, когда требуется глобальный максимум или минимум. По одному знаку производной сравнить значения в нескольких локальных экстремумах в общем случае нельзя.
+
+\emphline{Проверяйте формулировку:} «в какой точке» --- требуется $x$, «какое значение» --- требуется $f(x)$.
+
+\clearpage
+\topic{Алгоритм исследования и выбора ответа}
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+\node[flowstart] (start) {Начало};
+\node[flowaction,below=of start] (read) {Прочитайте условие: что дано и что требуется?};
+\node[flowchoice,below=of read] (formula) {Дана формула функции?};
+\node[flowaction,below left=12mm and -7mm of formula,text width=54mm] (calc) {Найдите ОДЗ, производную и критические точки};
+\node[flowaction,below right=12mm and -7mm of formula,text width=54mm] (graph) {Определите, дан график $f$ или $f'$; выделите нужные абсциссы};
+\node[flowaction,below=36mm of formula] (sign) {Определите знаки $f'$ и промежутки монотонности};
+\node[flowaction,below=of sign] (choose) {Выберите подходящие точки по условию; учтите концы и границы};
+\node[flowchoice,below=of choose] (value) {Требуется значение функции?};
+\node[flowaction,below left=12mm and -7mm of value,text width=54mm] (sub) {Подставьте кандидатов в $f$ и сравните значения при необходимости};
+\node[flowaction,below right=12mm and -7mm of value,text width=54mm] (answer) {Укажите подходящую абсциссу, число точек или промежуток};
+\node[flowstart,below=38mm of value] (end) {Ответ};
+\draw[flowarrow] (start)--(read);
+\draw[flowarrow] (read)--(formula);
+\draw[flowarrow] (formula.west)-| node[pos=.22,above,font=\small]{да} (calc.north);
+\draw[flowarrow] (formula.east)-| node[pos=.22,above,font=\small]{нет} (graph.north);
+\draw[flowarrow] (calc.south)|-(sign.west);
+\draw[flowarrow] (graph.south)|-(sign.east);
+\draw[flowarrow] (sign)--(choose);
+\draw[flowarrow] (choose)--(value);
+\draw[flowarrow] (value.west)-|node[pos=.22,above,font=\small]{да}(sub.north);
+\draw[flowarrow] (value.east)-|node[pos=.22,above,font=\small]{нет}(answer.north);
+\draw[flowarrow] (sub.south)|-(end.west);
+\draw[flowarrow] (answer.south)|-(end.east);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\topic{Тренировочный блок}
+\textit{Путь А. Выполните 10 заданий. Для задач с формулами отмечайте область определения и знаки производной; в графических задачах внимательно различайте обозначения $f$ и $f'$.}
+
+\begin{enumerate}[label=\arabic*.]
+\item Найдите производную функции $y=\ln(3x^2+2x+5)$.
+\item Найдите точку максимума функции $y=6\ln x-3x+1$.
+\item Найдите наименьшее значение функции $y=5x-\ln((x+4)^5)$ на отрезке $[-3{,}5;2]$.
+\item Найдите точку максимума функции $y=\sqrt{12+4x-x^2}$.
+\item Найдите наименьшее значение функции $y=3^{x^2-4x+6}$.
+\item На рисунке изображён график функции $y=f(x)$, дифференцируемой на интервале $(-3;3)$. Найдите количество целых чисел $x$ из этого интервала, для которых $f'(x)<0$.
+\lessonplot{-3.4}{3.4}{-2.2}{2.2}{-3:3}{(x^3/3-4*x)/4}{$y=f(x)$}
+\end{enumerate}
+\clearpage
+\begin{enumerate}[label=\arabic*.,start=7]
+\item На рисунке изображён график производной функции $y=f'(x)$, определённой на интервале $(-3;3)$. Найдите количество точек минимума функции $f$ на этом интервале.
+\lessonplot{-3.4}{3.4}{-3}{3}{-3:3}{x*(x-2)*(x+2)/6}{$y=f'(x)$}
+\item На рисунке изображён график зависимости координаты $s$ движущейся по прямой точки от времени $t$. Сколько раз точка останавливалась за время $0<t<6$?
+\motionplot
+\end{enumerate}
+\clearpage
+\begin{enumerate}[label=\arabic*.,start=9]
+\item На рисунке изображён график производной $y=f'(x)$. В какой точке отрезка $[0;3]$ функция $f$ принимает наименьшее значение?
+\lessonplot{-1.4}{4.4}{-3.5}{1}{-1:4}{-(x-1)^2/4-0.5}{$y=f'(x)$}
+\item На рисунке изображён график производной $y=f'(x)$. В какой точке отрезка $[-1;3]$ функция $f$ принимает наибольшее значение?
+\lessonplot{-2.4}{4.4}{-2.5}{4.5}{-2:4}{2-x}{$y=f'(x)$}
+\end{enumerate}
+
+\clearpage
+\topic{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{c Y l}
+\toprule
+№ & Ответ & Что найдено\\
+\midrule
+1 & $\dfrac{6x+2}{3x^2+2x+5}$ & производная\\
+2 & $2$ & точка максимума\\
+3 & $-15$ & наименьшее значение\\
+4 & $2$ & точка максимума\\
+5 & $9$ & наименьшее значение\\
+6 & $3$ & количество целых абсцисс\\
+7 & $2$ & количество точек минимума\\
+8 & $2$ & количество остановок\\
+9 & $3$ & абсцисса\\
+10 & $2$ & абсцисса\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\topic{Итоговая памятка}
+Перед сдачей ответа проверьте себя:
+\begin{itemize}
+\item Вы определили область допустимых аргументов исходной функции?
+\item При дифференцировании сложного логарифма учли внутреннюю производную?
+\item Если требуется экстремум, проверили изменение знака производной и принадлежность точки заданному промежутку?
+\item При работе с графиком проверили, дан $f$ или $f'$?
+\item При подсчёте целых чисел учитывали только требуемые абсциссы и строгие границы?
+\item Если требуется значение функции, выполнили подстановку в исходную формулу?
+\end{itemize}
+\end{document}
+
+% HAOS-BEGIN
+% {
+%   "format": "haos-material-1",
+%   "type": "checklist",
+%   "assignmentId": "mark_gukin/2026-12-29",
+%   "input": {
+%     "teacherKey": null,
+%     "timezone": null,
+%     "hasFigures": true,
+%     "plan": {
+%       "version": 1,
+%       "studentKey": null,
+%       "checklistId": null,
+%       "subject": "math",
+%       "mode": "A",
+%       "days": [
+%         {
+%           "exercises": 10,
+%           "formulas": 0,
+%           "parts": []
+%         }
+%       ]
+%     },
+%     "blocks": [
+%       {
+%         "tasks": [
+%           {
+%             "stream": "exercise",
+%             "number": 1,
+%             "part": 0,
+%             "statement": "Найдите производную функции $y=\\ln(3x^2+2x+5)$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 2,
+%             "part": 0,
+%             "statement": "Найдите точку максимума функции $y=6\\ln x-3x+1$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 3,
+%             "part": 0,
+%             "statement": "Найдите наименьшее значение функции $y=5x-\\ln((x+4)^5)$ на отрезке $[-3{,}5;2]$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 4,
+%             "part": 0,
+%             "statement": "Найдите точку максимума функции $y=\\sqrt{12+4x-x^2}$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 5,
+%             "part": 0,
+%             "statement": "Найдите наименьшее значение функции $y=3^{x^2-4x+6}$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 6,
+%             "part": 0,
+%             "statement": "На рисунке изображён график функции $y=f(x)$, дифференцируемой на интервале $(-3;3)$. Найдите количество целых чисел $x$ из этого интервала, для которых $f'(x)<0$.\n\\lessonplot{-3.4}{3.4}{-2.2}{2.2}{-3:3}{(x^3/3-4*x)/4}{$y=f(x)$}",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 7,
+%             "part": 0,
+%             "statement": "На рисунке изображён график производной функции $y=f'(x)$, определённой на интервале $(-3;3)$. Найдите количество точек минимума функции $f$ на этом интервале.\n\\lessonplot{-3.4}{3.4}{-3}{3}{-3:3}{x*(x-2)*(x+2)/6}{$y=f'(x)$}",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 8,
+%             "part": 0,
+%             "statement": "На рисунке изображён график зависимости координаты $s$ движущейся по прямой точки от времени $t$. Сколько раз точка останавливалась за время $0<t<6$?\n\\motionplot",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 9,
+%             "part": 0,
+%             "statement": "На рисунке изображён график производной $y=f'(x)$. В какой точке отрезка $[0;3]$ функция $f$ принимает наименьшее значение?\n\\lessonplot{-1.4}{4.4}{-3.5}{1}{-1:4}{-(x-1)^2/4-0.5}{$y=f'(x)$}",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 10,
+%             "part": 0,
+%             "statement": "На рисунке изображён график производной $y=f'(x)$. В какой точке отрезка $[-1;3]$ функция $f$ принимает наибольшее значение?\n\\lessonplot{-2.4}{4.4}{-2.5}{4.5}{-2:4}{2-x}{$y=f'(x)$}",
+%             "obligation": null
+%           }
+%         ]
+%       }
+%     ]
+%   }
+% }
+% HAOS-END
+
+% LESSON_METADATA_BEGIN
+% {
+%   "version": 1,
+%   "studentId": "mark_gukin",
+%   "lessonDate": "2026-12-29",
+%   "title": "Производная и исследование функций. Геометрический и физический смысл производной",
+%   "skills": [
+%     {
+%       "competencyId": "ege09_01",
+%       "relation": "practiced",
+%       "basis": "Раздел 6, пример 10: определение моментов остановки по графику координаты"
+%     },
+%     {
+%       "competencyId": "ege09_02",
+%       "relation": "touched",
+%       "basis": "Разделы 2 и 5: угловой коэффициент касательной, горизонтальные касательные"
+%     },
+%     {
+%       "competencyId": "ege09_03",
+%       "relation": "practiced",
+%       "basis": "Разделы 5 и 6: поиск нулевой производной по горизонтальным касательным"
+%     },
+%     {
+%       "competencyId": "ege09_04",
+%       "relation": "practiced",
+%       "basis": "Раздел 6, пример 9: определение знака производной в целых абсциссах"
+%     },
+%     {
+%       "competencyId": "ege09_05",
+%       "relation": "practiced",
+%       "basis": "Раздел 7: определение возрастания по положительному знаку производной"
+%     },
+%     {
+%       "competencyId": "ege09_06",
+%       "relation": "practiced",
+%       "basis": "Раздел 7: определение убывания по отрицательному знаку производной"
+%     },
+%     {
+%       "competencyId": "ege09_07",
+%       "relation": "practiced",
+%       "basis": "Разделы 5 и 6: распознавание экстремумов по смене знака производной"
+%     },
+%     {
+%       "competencyId": "ege09_10",
+%       "relation": "practiced",
+%       "basis": "Раздел 7: поиск точки наибольшего значения на заданном отрезке"
+%     },
+%     {
+%       "competencyId": "ege09_11",
+%       "relation": "practiced",
+%       "basis": "Раздел 3, пример 5: вычисление наименьшего значения на отрезке"
+%     },
+%     {
+%       "competencyId": "ege09_12",
+%       "relation": "touched",
+%       "basis": "Раздел 1, примеры 1 и 3: дифференцирование квадратичного выражения"
+%     },
+%     {
+%       "competencyId": "ege09_13",
+%       "relation": "practiced",
+%       "basis": "Раздел 3, пример 5: дифференцирование разности линейного выражения и логарифма"
+%     },
+%     {
+%       "competencyId": "ege09_15",
+%       "relation": "practiced",
+%       "basis": "Раздел 1: вычисление производной сложного логарифма"
+%     },
+%     {
+%       "competencyId": "ege12_01",
+%       "relation": "practiced",
+%       "basis": "Разделы 1 и 4: проверка допустимости аргументов корня и логарифма"
+%     },
+%     {
+%       "competencyId": "ege12_04",
+%       "relation": "practiced",
+%       "basis": "Раздел 3: определение знаков производной на промежутках"
+%     },
+%     {
+%       "competencyId": "ege08_10",
+%       "relation": "touched",
+%       "basis": "Раздел 1, пример 3: преобразование логарифма степени с учётом ОДЗ"
+%     },
+%     {
+%       "competencyId": "ege08_08",
+%       "relation": "practiced",
+%       "basis": "Раздел 3, пример 5: вычисление логарифма единицы"
+%     }
+%   ]
+% }
+% LESSON_METADATA_END
