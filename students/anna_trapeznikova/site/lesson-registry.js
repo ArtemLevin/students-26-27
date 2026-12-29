@@ -5,6 +5,80 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-29",
+  "ktpRefs": [],
+  "href": "29.12.26.html",
+  "title": "Показательные уравнения с радикалами. Метод неопределённых коэффициентов",
+  "navTitle": "Показательные уравнения с радикалами. Метод неопределённых коэффициентов",
+  "navSubtitle": "Показательные уравнения с радикалами. Метод неопределённых коэффициентов",
+  "summary": "Показательные уравнения с радикалами. Метод неопределённых коэффициентов",
+  "topics": [
+    "Показательные уравнения с радикалами. Метод неопределённых коэффициентов"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "powers_roots_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_roots_06",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "powers_roots_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_roots_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "powers_roots_10",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "irrational_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "exponential_eq_01",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "exponential_eq_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "exponential_eq_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "exponential_eq_06",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "rational_equations_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "29.12.26.html",
+    "pdf": "../pdf_docs/29.12.26.pdf",
+    "tex": "../tex_docs/29.12.26.tex"
+  }
+},
+{
   "date": "2026-12-27",
   "ktpRefs": [],
   "href": "27.12.26.html",

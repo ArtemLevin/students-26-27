@@ -1,0 +1,511 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{helvet}
+  \DeclareFontFamily{T2A}{phv}{}
+  \DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+  \DeclareFontShape{T2A}{phv}{b}{n}{<->ssub*cmss/bx/n}{}
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage{fontspec}
+  \setmainfont{DejaVu Sans}
+  \usepackage{babel}
+  \babelprovide[import,main]{russian}
+\fi
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{geometry,booktabs,tabularx,enumitem,setspace,fancyhdr,xcolor,tikz}
+\setlist[enumerate]{label=\arabic*.,leftmargin=*}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\geometry{left=20mm,right=20mm,top=23mm,bottom=22mm,headheight=25pt}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Показательные уравнения}
+\fancyhead[R]{\small Анна Трапезникова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\makeatletter
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatother
+\newcommand{\sect}[1]{\par\noindent{\Large\color{darkaccent}#1}\par\vspace{3pt}{\color{accent}\hrule}\vspace{6pt}}
+\newcommand{\sub}[1]{\par\medskip{\color{darkaccent}\bfseries #1}\par}
+\tikzset{flowstart/.style={ellipse,draw=accent,thick,align=center,minimum height=8mm,font=\small},flowaction/.style={rectangle,rounded corners=3pt,draw=accent,thick,align=center,text width=80mm,minimum height=9mm,font=\small},flowdecision/.style={diamond,aspect=3,draw=accent,thick,align=center,inner sep=1pt,text width=42mm,font=\small},flowarrow/.style={-{Stealth[length=2.3mm]},thick,draw=darkaccent}}
+\begin{document}
+\color{textgray}
+\raggedright
+\begin{titlepage}
+\centering
+\vspace*{29mm}
+{\large\color{darkaccent} МАТЕМАТИКА\par}
+\vspace{15mm}
+{\Huge Чек-лист\par}
+\vspace{12mm}
+{\LARGE\color{accent} Показательные уравнения с радикалами\par}
+\vspace{4mm}
+{\Large Метод неопределённых коэффициентов\par}
+\vspace{15mm}
+{Подготовка к профильному ЕГЭ по математике\par}
+\vfill
+{\large Анна Трапезникова\par}
+\vspace{10mm}
+{29 декабря 2026 г.\par}
+\vspace{16mm}
+{\small Лёвин Артём Александрович\par
+эксклюзивно для Анны Трапезниковой\par}
+\vspace{18mm}
+\begin{tikzpicture}
+\draw[accent,line width=0.8pt] (0,0) .. controls (2,0.65) and (4,-0.65) .. (6,0)
+ .. controls (8,0.65) and (10,-0.65) .. (12,0);
+\end{tikzpicture}
+\end{titlepage}
+\sect{1. Сопряжённые выражения и степени}
+Сопряжёнными называют выражения вида $a+b\sqrt d$ и $a-b\sqrt d$.
+Их произведение не содержит радикала:
+\[
+(a+b\sqrt d)(a-b\sqrt d)=a^2-b^2d.
+\]
+Особенно полезен случай $a^2-b^2d=1$: тогда
+\[
+a-b\sqrt d=\frac{1}{a+b\sqrt d}=(a+b\sqrt d)^{-1}.
+\]
+При положительных основаниях можно возвести обе части в произвольную действительную степень $x$:
+\[
+\left(a-b\sqrt d\right)^x=\left(a+b\sqrt d\right)^{-x}.
+\]
+Приведение к одному основанию позволяет выполнить замену переменной.
+
+\sub{Пример 1. Уравнение с сопряжёнными основаниями}
+\[
+(5+2\sqrt6)^x+(5-2\sqrt6)^x=10.
+\]
+Проверим произведение: $25-4\cdot6=1$. Оба основания положительны, поэтому, обозначив $A=5+2\sqrt6$, получим
+\[
+A^x+A^{-x}=10.
+\]
+Пусть $t=A^x>0$. Тогда
+\[
+t+\frac1t=10\quad\Longleftrightarrow\quad t^2-10t+1=0.
+\]
+Домножение на $t$ допустимо, поскольку $t>0$. Вычислим дискриминант:
+\[
+D=100-4=96,\qquad \sqrt D=4\sqrt6.
+\]
+\[
+t_1=5+2\sqrt6=A,\qquad t_2=5-2\sqrt6=A^{-1}.
+\]
+Оба значения удовлетворяют $t>0$. При обратной замене:
+\[
+A^x=A\ \Longrightarrow\ x=1;\qquad
+A^x=A^{-1}\ \Longrightarrow\ x=-1.
+\]
+\textbf{Ответ:} $-1;\ 1$.
+\clearpage
+\sect{2. Алгоритм решения}
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+\node[flowstart](s){Начало};
+\node[flowaction,below=of s](a){Обозначьте первое основание $A$; вычислите произведение оснований};
+\node[flowdecision,below=of a](b){Произведение равно $1$, $A>0$, $A\ne1$?};
+\node[flowaction,below=of b](c){Запишите $A^x+A^{-x}=C$, где $A>0$, $A\ne1$};
+\node[flowaction,below=of c](d){Замените $t=A^x>0$; решите $t^2-Ct+1=0$};
+\node[flowaction,below=of d](e){Исключите недействительные и неположительные значения $t$};
+\node[flowdecision,below=of e](f){Есть допустимые $t$?};
+\node[flowaction,below=of f](g){Выполните обратную замену, найдите $x$};
+\node[flowstart,below=of g](h){Ответ};
+\node[flowstart,text width=29mm,right=10mm of b](n){Другой метод};
+\node[flowstart,right=11mm of f](o){Решений нет};
+\draw[flowarrow](s)--(a);\draw[flowarrow](a)--(b);
+\draw[flowarrow](b)--node[left,font=\small]{да}(c);
+\draw[flowarrow](b)--node[above,font=\small]{нет}(n);
+\draw[flowarrow](c)--(d);\draw[flowarrow](d)--(e);\draw[flowarrow](e)--(f);
+\draw[flowarrow](f)--node[left,font=\small]{да}(g);
+\draw[flowarrow](f)--node[above,font=\small]{нет}(o);
+\draw[flowarrow](g)--(h);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\sect{3. Как выделить полный квадрат}
+\sub{Быстрый способ}
+Рассмотрим выражение $M+N\sqrt d$ ($d>0$, $N\ne0$). По формуле
+\[
+\left(\frac N2+\sqrt d\right)^2
+=\frac{N^2}{4}+N\sqrt d+d.
+\]
+Если $M=\frac{N^2}{4}+d$, требуемый квадрат найден. Для отрицательного коэффициента удобно использовать квадрат разности.
+Если равенство не выполняется, переходите к общему методу.
+
+\sub{Пример 2. Представление $31+8\sqrt{15}$}
+Разделим коэффициент $8$ на $2$ и проверим сумму квадратов:
+\[
+4^2+(\sqrt{15})^2=16+15=31.
+\]
+Следовательно,
+\[
+31+8\sqrt{15}=(4+\sqrt{15})^2.
+\]
+\sub{Метод неопределённых коэффициентов}
+Ищем разложение $M+N\sqrt d=(a+b)^2$, подбирая $a,b$ с условиями
+\[
+\begin{cases}
+a^2+b^2=M,\\
+2ab=N\sqrt d.
+\end{cases}
+\]
+При $N\ne0$ обе переменные отличны от нуля. Выразим $a$:
+\[
+a=\frac{N\sqrt d}{2b},\qquad
+\frac{N^2d}{4b^2}+b^2=M.
+\]
+После умножения на $b^2>0$ и замены $u=b^2>0$:
+\[
+u^2-Mu+\frac{N^2d}{4}=0.
+\]
+Если найдётся положительный действительный корень, берём $b=\sqrt u$ и вычисляем $a=\frac{N\sqrt d}{2b}$. Проверьте равенство раскрытием скобок.
+Для извлечения квадратного корня помните: $\sqrt{(a+b)^2}=|a+b|$.
+Простое разложение с рациональными коэффициентами существует не всегда.
+\clearpage
+\sect{4. Применение общего метода}
+\sub{Пример 3. Второй способ для $31+8\sqrt{15}$}
+\[
+a^2+b^2=31,\quad 2ab=8\sqrt{15},
+\qquad a=\frac{4\sqrt{15}}b.
+\]
+\[
+\frac{240}{b^2}+b^2=31\quad\Longleftrightarrow\quad
+b^4-31b^2+240=0.
+\]
+Пусть $u=b^2>0$. Тогда $u^2-31u+240=0$.
+\[
+D=31^2-4\cdot240=1,
+\qquad u_1=16,\quad u_2=15.
+\]
+Для разложения достаточно одного подходящего значения: выберем $u=16$,
+тогда $b=4$, $a=\sqrt{15}$. Получаем $(4+\sqrt{15})^2$.
+
+\sub{Пример 4. Представление $7+4\sqrt3$ двумя способами}
+Быстрая проверка: $2^2+3=7$. Ответ: $(2+\sqrt3)^2$.
+Общий метод:
+\[
+a^2+b^2=7,\quad 2ab=4\sqrt3\quad\Longrightarrow\quad
+a=\frac{2\sqrt3}{b}.
+\]
+\[
+b^4-7b^2+12=0\quad\Longrightarrow\quad
+u^2-7u+12=0,\quad u=b^2>0.
+\]
+Получаем $u=3$ или $u=4$. При $u=4$ имеем $b=2$, $a=\sqrt3$.
+Проверка:
+\[
+(2+\sqrt3)^2=4+4\sqrt3+3=7+4\sqrt3.
+\]
+\sub{На что обратить внимание}
+При возведении $2\sqrt3$ в квадрат множитель $2$ тоже возводится в квадрат:
+$(2\sqrt3)^2=4\cdot3=12$. При сокращении $4\sqrt3/(2b)$ обязательно остаётся множитель $2$.
+\clearpage
+\sect{5. Выбор способа выделения квадрата}
+\begin{center}
+\begin{tikzpicture}[node distance=8mm]
+\node[flowstart](s){$M+N\sqrt d$, $N\ne0$, $d>0$};
+\node[flowdecision,below=of s](b){$M=N^2/4+d$?};
+\node[flowaction,text width=42mm,right=12mm of b](c){Запишите $(N/2+\sqrt d)^2$ и проверьте раскрытием скобок};
+\node[flowstart,below=7mm of c](k){Готово};
+\node[flowaction,below=of b](d){Составьте систему $a^2+b^2=M$, $2ab=N\sqrt d$};
+\node[flowaction,below=of d](e){Решите $u^2-Mu+N^2d/4=0$, где $u=b^2>0$};
+\node[flowdecision,below=of e](f){Есть положительное действительное $u$?};
+\node[flowaction,below=of f](g){Найдите $b=\sqrt u$ и $a=N\sqrt d/(2b)$};
+\node[flowaction,below=of g](i){Проверьте разложение раскрытием скобок};
+\node[flowstart,below=of i](j){Полный квадрат найден};
+\node[flowaction,text width=36mm,right=9mm of f](h){Такое разложение в действительных числах невозможно};
+\draw[flowarrow](s)--(b);
+\draw[flowarrow](b)--node[above,font=\small]{да}(c);
+\draw[flowarrow](b)--node[left,font=\small]{нет}(d);
+\draw[flowarrow](d)--(e);\draw[flowarrow](e)--(f);
+\draw[flowarrow](f)--node[left,font=\small]{да}(g);
+\draw[flowarrow](f)--node[above,font=\small]{нет}(h);
+\draw[flowarrow](g)--(i);\draw[flowarrow](i)--(j);
+\draw[flowarrow](c)--(k);
+\end{tikzpicture}
+\end{center}
+\clearpage
+\sect{6. Сравнение радикалов и обратная замена}
+Чтобы сравнить $p-q\sqrt d$ с нулём при $p,q>0$ и $d>0$, достаточно сравнить $p^2$ и $q^2d$: обе исходные величины положительны, возведение в квадрат сохраняет порядок.
+
+\sub{Пример 5. Сравните с нулём $13-2\sqrt7$}
+\[
+13^2=169>4\cdot7=28\quad\Longrightarrow\quad
+13-2\sqrt7>0.
+\]
+Аналогично, $31-8\sqrt{15}>0$, поскольку $961>960$.
+\sub{Пример 6. Обратная замена в показательном уравнении}
+Рассмотрим уравнение с основаниями $4\pm\sqrt{15}$:
+\[
+(4+\sqrt{15})^x+(4-\sqrt{15})^x=62.
+\]
+Так как $(4+\sqrt{15})(4-\sqrt{15})=1$, при замене
+$t=(4+\sqrt{15})^x>0$ получаем
+\[
+t^2-62t+1=0,\qquad t_{1,2}=31\pm8\sqrt{15}.
+\]
+Первый корень представим квадратом суммы:
+\[
+31+8\sqrt{15}=(4+\sqrt{15})^2.
+\]
+Для второго применим сопряжённое выражение:
+\[
+31-8\sqrt{15}
+=\frac{31^2-64\cdot15}{31+8\sqrt{15}}
+=(4+\sqrt{15})^{-2}.
+\]
+Оба корня положительны. Следовательно,
+\[
+(4+\sqrt{15})^x=(4+\sqrt{15})^{\pm2}
+\quad\Longrightarrow\quad x\in\{-2;2\}.
+\]
+\clearpage
+\sect{7. Применение к дискриминанту}
+Если при решении квадратного уравнения дискриминант имеет вид $M+N\sqrt d$, попробуйте представить его как полный квадрат.
+Например, для $D=7+4\sqrt3$ имеем $\sqrt D=2+\sqrt3$.
+
+\sub{Пример 7. Квадратное уравнение}
+\[
+x^2-(4+\sqrt5)x-7-\sqrt5=0.
+\]
+\[
+D=(4+\sqrt5)^2+4(7+\sqrt5)=49+12\sqrt5.
+\]
+Быстрая проверка даёт $6^2+5=41\ne49$, поэтому применим общий метод:
+\[
+a^2+b^2=49,\quad 2ab=12\sqrt5,
+\qquad a=\frac{6\sqrt5}{b}.
+\]
+\[
+u^2-49u+180=0,\quad u=b^2>0.
+\]
+Корни $u=4$ и $u=45$. При $b=2$ получим $a=3\sqrt5$.
+\[
+D=(2+3\sqrt5)^2,\qquad \sqrt D=2+3\sqrt5.
+\]
+\[
+x_{1,2}=\frac{4+\sqrt5\pm(2+3\sqrt5)}2.
+\]
+\textbf{Ответ:} $x_1=3+2\sqrt5$, $x_2=1-\sqrt5$.
+
+\sub{Важное ограничение}
+Не каждое выражение $M+N\sqrt d$ сворачивается в квадрат вида
+$(p+q\sqrt d)^2$ с рациональными $p,q$. Для $D=34+2\sqrt5$,
+например, уравнение для квадрата одного из слагаемых имеет дискриминант
+$34^2-4\cdot5=1136$, который не является квадратом целого числа.
+В этом случае обычный радикал можно оставить в точном виде.
+\clearpage
+\section*{Тренировочный блок}
+\begin{enumerate}[itemsep=8pt]
+\item Упростите выражение $\sqrt{108}$, вынеся возможный множитель из-под знака корня.
+\item Определите знак выражения $17-4\sqrt{19}$ без использования калькулятора.
+\item Освободитесь от иррациональности в знаменателе дроби $\frac{1}{3+2\sqrt2}$.
+\item Представьте выражение $14+6\sqrt5$ в виде квадрата суммы.
+\item Извлеките квадратный корень $\sqrt{29-12\sqrt5}$.
+\item Представьте $37+12\sqrt7$ в виде квадрата суммы методом неопределённых коэффициентов.
+\item Решите уравнение $(2+\sqrt3)^x+(2-\sqrt3)^x=4$.
+\item Решите уравнение $(5+2\sqrt6)^x+(5-2\sqrt6)^x=2$.
+\item Решите уравнение $(3+2\sqrt2)^x+(3-2\sqrt2)^x=34$.
+\item Решите квадратное уравнение $x^2-(4+\sqrt3)x-3-\sqrt3=0$.
+\end{enumerate}
+\clearpage
+\section*{Ответы}
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{0.9\textwidth}{r X}
+\toprule Номер & Ответ\\ \midrule
+1 & $6\sqrt3$\\
+2 & Отрицательное\\
+3 & $3-2\sqrt2$\\
+4 & $(3+\sqrt5)^2$\\
+5 & $2\sqrt5-3$\\
+6 & $(3+2\sqrt7)^2$\\
+7 & $-1;\ 1$\\
+8 & $0$\\
+9 & $-2;\ 2$\\
+10 & $1-\sqrt3;\ 3+2\sqrt3$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{document}
+
+% HAOS-BEGIN
+% {
+%   "format": "haos-material-1",
+%   "type": "checklist",
+%   "assignmentId": "anna_trapeznikova/2026-12-29",
+%   "input": {
+%     "teacherKey": null,
+%     "timezone": null,
+%     "hasFigures": false,
+%     "plan": {
+%       "version": 1,
+%       "studentKey": null,
+%       "checklistId": null,
+%       "subject": "math",
+%       "mode": "A",
+%       "days": [
+%         {
+%           "exercises": 10,
+%           "formulas": 0,
+%           "parts": []
+%         }
+%       ]
+%     },
+%     "blocks": [
+%       {
+%         "tasks": [
+%           {
+%             "stream": "exercise",
+%             "number": 1,
+%             "part": 0,
+%             "statement": "Упростите выражение $\\sqrt{108}$, вынеся возможный множитель из-под знака корня.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 2,
+%             "part": 0,
+%             "statement": "Определите знак выражения $17-4\\sqrt{19}$ без использования калькулятора.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 3,
+%             "part": 0,
+%             "statement": "Освободитесь от иррациональности в знаменателе дроби $\\frac{1}{3+2\\sqrt2}$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 4,
+%             "part": 0,
+%             "statement": "Представьте выражение $14+6\\sqrt5$ в виде квадрата суммы.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 5,
+%             "part": 0,
+%             "statement": "Извлеките квадратный корень $\\sqrt{29-12\\sqrt5}$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 6,
+%             "part": 0,
+%             "statement": "Представьте $37+12\\sqrt7$ в виде квадрата суммы методом неопределённых коэффициентов.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 7,
+%             "part": 0,
+%             "statement": "Решите уравнение $(2+\\sqrt3)^x+(2-\\sqrt3)^x=4$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 8,
+%             "part": 0,
+%             "statement": "Решите уравнение $(5+2\\sqrt6)^x+(5-2\\sqrt6)^x=2$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 9,
+%             "part": 0,
+%             "statement": "Решите уравнение $(3+2\\sqrt2)^x+(3-2\\sqrt2)^x=34$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 10,
+%             "part": 0,
+%             "statement": "Решите квадратное уравнение $x^2-(4+\\sqrt3)x-3-\\sqrt3=0$.",
+%             "obligation": null
+%           }
+%         ]
+%       }
+%     ]
+%   }
+% }
+% HAOS-END
+
+% LESSON_METADATA_BEGIN
+% {
+%   "version": 1,
+%   "studentId": "anna_trapeznikova",
+%   "lessonDate": "2026-12-29",
+%   "title": "Показательные уравнения с радикалами. Метод неопределённых коэффициентов",
+%   "skills": [
+%     {
+%       "competencyId": "powers_roots_02",
+%       "relation": "practiced",
+%       "basis": "Пример 1: представление сопряжённого основания как степени с показателем −1"
+%     },
+%     {
+%       "competencyId": "powers_roots_06",
+%       "relation": "touched",
+%       "basis": "Пример 1: извлечение множителя из корня дискриминанта 96"
+%     },
+%     {
+%       "competencyId": "powers_roots_07",
+%       "relation": "practiced",
+%       "basis": "Пример 5: внесение множителя под корень при сравнении"
+%     },
+%     {
+%       "competencyId": "powers_roots_08",
+%       "relation": "practiced",
+%       "basis": "Пример 5: сравнение положительных величин по их квадратам"
+%     },
+%     {
+%       "competencyId": "powers_roots_10",
+%       "relation": "practiced",
+%       "basis": "Примеры 2–4: выделение полного квадрата и проверка раскрытием скобок"
+%     },
+%     {
+%       "competencyId": "irrational_07",
+%       "relation": "practiced",
+%       "basis": "Примеры 1 и 6: преобразование сопряжённых выражений через разность квадратов"
+%     },
+%     {
+%       "competencyId": "exponential_eq_01",
+%       "relation": "practiced",
+%       "basis": "Пример 1: обратная замена и равенство степеней одного основания"
+%     },
+%     {
+%       "competencyId": "exponential_eq_02",
+%       "relation": "practiced",
+%       "basis": "Пример 1: приведение сопряжённых оснований к одной степенной записи"
+%     },
+%     {
+%       "competencyId": "exponential_eq_05",
+%       "relation": "practiced",
+%       "basis": "Пример 1: замена t с ограничением t>0 и переход к квадратному уравнению"
+%     },
+%     {
+%       "competencyId": "exponential_eq_06",
+%       "relation": "practiced",
+%       "basis": "Пример 6: квадратное уравнение для новой переменной и обратная замена"
+%     },
+%     {
+%       "competencyId": "rational_equations_07",
+%       "relation": "practiced",
+%       "basis": "Примеры 3–4: замена u=b² и решение квадратного уравнения"
+%     }
+%   ]
+% }
+% LESSON_METADATA_END
