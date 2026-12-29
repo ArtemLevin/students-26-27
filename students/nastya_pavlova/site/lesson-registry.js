@@ -5,6 +5,53 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-29",
+  "ktpRefs": [],
+  "href": "29.12.26.html",
+  "title": "Планиметрия",
+  "navTitle": "Планиметрия",
+  "navSubtitle": "Планиметрия",
+  "summary": "Планиметрия",
+  "topics": [
+    "Планиметрия"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "pl_06",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Синус, косинус и тангенс острого угла",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "pladv_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Биссектриса и её свойства",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "pladv_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Вписанный четырёхугольник",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "pl_04",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Равнобедренный треугольник",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "29.12.26.html",
+    "pdf": "../pdf_docs/29.12.26.pdf",
+    "tex": "../tex_docs/29.12.26.tex"
+  }
+},
+{
   "date": "2026-12-24",
   "ktpRefs": [],
   "href": "24.12.26.html",
