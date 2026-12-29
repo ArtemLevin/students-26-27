@@ -1,0 +1,470 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+% Кириллица в Helvetica заменяется доступным шрифтом без засечек.
+\DeclareFontFamily{T2A}{phv}{}
+\DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+\DeclareFontShape{T2A}{phv}{m}{it}{<->ssub*cmss/m/sl}{}
+\DeclareFontShape{T2A}{phv}{m}{sl}{<->ssub*cmss/m/sl}{}
+\DeclareFontShape{T2A}{phv}{b}{n}{<->ssub*cmss/bx/n}{}
+\DeclareFontShape{T2A}{phv}{bx}{n}{<->ssub*cmss/bx/n}{}
+\else
+% Альтернативная сборка XeLaTeX: системный шрифт с кириллицей.
+\usepackage{fontspec}
+\setsansfont{Liberation Sans}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{babel}
+\babelprovide[import,main]{russian}
+\usepackage{amsmath,amssymb,mathtools}
+\fi
+\usepackage{icomma}
+\usepackage[a4paper,top=23mm,bottom=22mm,left=22mm,right=22mm,headheight=26pt,headsep=5.5mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tkz-euclide}
+\usepackage{tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=3pt,label=\arabic*)}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{darkaccent}Тригонометрические уравнения}
+\fancyhead[R]{\small\color{darkaccent}Николь Саркисьянц}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\sect}[1]{\par\medskip{\Large\bfseries\color{darkaccent}#1}\par\smallskip}
+\newcommand{\subsect}[1]{\par\medskip{\large\bfseries\color{accent}#1}\par\smallskip}
+\newcommand{\key}[1]{\textcolor{darkaccent}{\textbf{#1}}}
+\newcommand{\Z}{\mathbb{Z}}
+\providecommand{\tg}{\operatorname{tg}}
+\tikzset{
+ startstop/.style={ellipse,draw=accent,fill=accent!7,very thick,minimum height=10mm,minimum width=36mm,align=center},
+ action/.style={rounded corners=3pt,draw=accent,thick,fill=white,text width=92mm,minimum height=12mm,align=center,inner sep=4pt},
+ decision/.style={diamond,draw=accent,thick,aspect=2.2,align=center,text width=35mm,inner sep=1pt},
+ arrow/.style={-{Stealth[length=2.7mm]},thick,draw=darkaccent}
+}
+\begin{document}
+\raggedright
+\begin{titlepage}
+\centering
+\vspace*{15mm}
+{\large\color{accent}\textbf{МАТЕМАТИКА}\par}
+\vspace{15mm}
+{\fontsize{35}{41}\selectfont\bfseries\color{darkaccent}Чек-лист\par}
+\vspace{8mm}
+{\LARGE\bfseries Комбинированные\par тригонометрические уравнения\par}
+\vspace{5mm}
+{\large Логарифмы, степени и радикалы\par}
+\vspace{13mm}
+{\large Подготовка к профильному ЕГЭ по математике\par}
+\vspace{12mm}
+{\Large\bfseries Николь Саркисьянц\par}
+\vspace{3mm}
+{\large 29 декабря 2026 г.\par}
+\vfill
+{\large Лёвин Артём Александрович\par}
+{\large эксклюзивно для Николь Саркисьянц\par}
+\vspace{15mm}
+\begin{tikzpicture}
+\draw[accent,line width=1.15pt] (0,0) .. controls (3.3,1.3) and (5.9,-1.15) .. (9.5,0.2) .. controls (11.4,1.05) and (13.1,0.9) .. (15,0);
+\draw[accent!45,line width=0.45pt] (0,-0.18) .. controls (3.1,0.6) and (6.2,-0.7) .. (9.5,0.05) .. controls (12,0.7) and (13.5,0.4) .. (15,-0.18);
+\end{tikzpicture}
+\end{titlepage}
+\setcounter{page}{1}
+
+\sect{1. Точность преобразований}
+В смешанных уравнениях вычислительные ошибки особенно опасны: неверный знак или пропущенные скобки меняют множество корней.
+
+\subsect{Рационализация знаменателя}
+\[
+\frac{2}{\sqrt{2}}=\frac{2\sqrt{2}}{2}=\sqrt{2},
+\qquad
+2^{-\frac12}=\frac{1}{\sqrt{2}}=\frac{\sqrt{2}}{2}.
+\]
+Сравните числители: первая дробь равна \(\sqrt{2}\), вторая — \(\dfrac{\sqrt{2}}{2}\).
+
+\subsect{Короткое повторение производной}
+При \(x>0\) справедливо
+\[
+y=5x-\ln x+3,
+\qquad y'=5-\frac1x.
+\]
+Если постоянное слагаемое входит в аргумент логарифма, результат меняется:
+\[
+y=5x-\ln(x+3),\quad x>-3,
+\qquad y'=5-\frac1{x+3}.
+\]
+Проверяйте границы аргумента, а также знак перед логарифмом. Производная отдельной константы равна нулю.
+
+\sect{2. Формулы занятия}
+\[
+\begin{aligned}
+\cos(\alpha-\beta)&=\cos\alpha\cos\beta+\sin\alpha\sin\beta,\\
+\sin(\alpha-\beta)&=\sin\alpha\cos\beta-\cos\alpha\sin\beta,\\
+\sin 2\alpha&=2\sin\alpha\cos\alpha,\\
+\cos 2\alpha&=\cos^2\alpha-\sin^2\alpha,\\
+\sin^2\alpha+\cos^2\alpha&=1.
+\end{aligned}
+\]
+\[
+\boxed{\sin^2\alpha=\frac{1-\cos 2\alpha}{2}}
+\qquad
+\boxed{\cos^2\alpha=\frac{1+\cos 2\alpha}{2}}
+\]
+При понижении степени аргумент удваивается. При переходе к формулам половинного угла используется \(\alpha=x/2\).
+
+\clearpage
+\sect{3. Тригонометрия и логарифмы}
+\key{Равносильный переход.} Для \(a>0,\ a\ne1\) и вещественного \(b\)
+\[
+\log_a F(x)=b\quad\Longleftrightarrow\quad F(x)=a^b.
+\]
+Положительность аргумента в правом уравнении обеспечена равенством \(F(x)=a^b>0\). Все дополнительные ограничения, связанные с самим выражением \(F(x)\), сохраняются.
+
+\subsect{Пример 1. Логарифм и разные аргументы}
+\[
+\log_2\!\left(\sqrt2\cos\left(x-\frac{\pi}{2}\right)
+-\cos\left(x-\frac{\pi}{4}\right)\right)=-\frac12.
+\]
+Переходим к равносильному уравнению и умножаем обе части на 2:
+\[
+2\sqrt2\cos\left(x-\frac\pi2\right)-2\cos\left(x-\frac\pi4\right)=\sqrt2.
+\]
+Раскроем косинусы разности по отдельности:
+\[
+\begin{aligned}
+\cos\left(x-\frac\pi2\right)&=\cos x\cdot0+\sin x\cdot1=\sin x,\\
+\cos\left(x-\frac\pi4\right)&=\frac{\sqrt2}{2}(\cos x+\sin x).
+\end{aligned}
+\]
+Подстановка даёт
+\[
+2\sqrt2\sin x-\sqrt2(\cos x+\sin x)=\sqrt2.
+\]
+Делим на ненулевую константу \(\sqrt2\) и приводим подобные:
+\[
+\boxed{\sin x-\cos x=1.}
+\]
+
+\subsect{Сведение к однородному уравнению}
+Обозначим \(u=x/2\). Тогда \(\sin x=2\sin u\cos u\), 
+\(\cos x=\cos^2u-\sin^2u\), \(1=\sin^2u+\cos^2u\).
+\[
+\begin{aligned}
+2\sin u\cos u-(\cos^2u-\sin^2u)&=\sin^2u+\cos^2u,\\
+2\sin u\cos u-2\cos^2u&=0,\\
+2\cos u(\sin u-\cos u)&=0.
+\end{aligned}
+\]
+Далее рассматриваем обе ветви уравнения.
+
+\clearpage
+\sect{4. Однородные уравнения и серии корней}
+Продолжение примера 1:
+\[
+2\cos u(\sin u-\cos u)=0,\qquad u=\frac{x}{2}.
+\]
+
+\key{Ветвь 1.} \(\cos u=0\).
+\[
+u=\frac\pi2+\pi n\quad\Longrightarrow\quad x=\pi+2\pi n,
+\qquad n\in\Z.
+\]
+
+\key{Ветвь 2.} \(\sin u-\cos u=0\).
+Если \(\cos u=0\), то \(\sin u=\pm1\), поэтому равенство во второй ветви невозможно. Следовательно, деление на \(\cos u\) допустимо:
+\[
+\tg u=1\quad\Longrightarrow\quad u=\frac\pi4+\pi n
+\quad\Longrightarrow\quad x=\frac\pi2+2\pi n.
+\]
+
+\key{Ответ:}
+\[
+\boxed{x=\pi+2\pi n\quad\text{или}\quad
+x=\frac\pi2+2\pi n,\qquad n\in\Z.}
+\]
+Обе серии дают \(\sin x-\cos x=1\); исходный аргумент логарифма равен \(1/\sqrt2>0\).
+
+\subsect{Общий приём}
+Уравнение вида \(A\sin x+B\cos x=C\) при подстановке \(u=x/2\) преобразуется в
+\[
+2A\sin u\cos u+(B-C)\cos^2u-(B+C)\sin^2u=0.
+\]
+Это однородное уравнение второй степени относительно \(\sin u\) и \(\cos u\).
+
+Перед делением на \(\cos^2u\) рассмотрите случай \(\cos u=0\) отдельно. При \(\cos u\ne0\) получаем
+\[
+-(B+C)\tg^2u+2A\tg u+(B-C)=0.
+\]
+Если коэффициент при квадрате равен нулю, решайте получившееся уравнение с учётом его фактической степени.
+
+\subsect{Контроль записи}
+\begin{itemize}
+\item Для \(\cos u=0\) период серии равен \(\pi\); для \(\tg u=1\) также \(\pi\).
+\item При восстановлении \(x=2u\) умножайте на 2 и начальный угол, и период.
+\item Параметр каждой серии — целое число.
+\end{itemize}
+
+\clearpage
+\sect{5. Маршрут решения смешанного уравнения}
+\begin{center}
+\begin{tikzpicture}[node distance=8mm]
+\node[startstop] (start) {Начало};
+\node[action,below=of start] (domain) {Установите ОДЗ и условия\newline равносильных переходов};
+\node[action,below=of domain] (transform) {Устраните внешний слой:\newline логарифм, степень или радикал};
+\node[action,below=of transform] (normalize) {Приведите аргументы к общему виду;\newline примените тождества и замену};
+\node[action,below=of normalize] (solve) {Разложите на множители или решите\newline уравнение относительно новой переменной};
+\node[decision,below=of solve] (done) {Все ветви\newline решены?};
+\node[action,below=of done] (restore) {Выполните обратную замену;\newline запишите серии корней};
+\node[action,below=of restore] (check) {Проверьте ограничения и допустимость;\newline при необходимости отберите корни};
+\node[startstop,below=of check] (end) {Ответ};
+\draw[arrow] (start)--(domain);
+\draw[arrow] (domain)--(transform);
+\draw[arrow] (transform)--(normalize);
+\draw[arrow] (normalize)--(solve);
+\draw[arrow] (solve)--(done);
+\draw[arrow] (done)--node[right,font=\small]{да}(restore);
+\draw[arrow] (done.east)-- ++(3.0,0) node[above,font=\small,pos=.65]{нет} |- (solve.east);
+\draw[arrow] (restore)--(check);
+\draw[arrow] (check)--(end);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\sect{6. Тригонометрия и показательные уравнения}
+\subsect{Пример 2. Замена показателя}
+\[
+3^{\sin^2 3x}+3^{2+\sin^2 3x}
+=5^{\sin^2 3x}+5^{1+\sin^2 3x}.
+\]
+Пусть \(t=\sin^2 3x\). Тогда \(0\le t\le1\). Используем свойства степеней:
+\[
+\begin{aligned}
+3^t+3^2\cdot3^t&=5^t+5\cdot5^t,\\
+10\cdot3^t&=6\cdot5^t,\\
+\frac{3^t}{5^t}&=\frac35,\\
+\left(\frac35\right)^t&=\left(\frac35\right)^1.
+\end{aligned}
+\]
+Обе степени положительны; деление на \(5^t\) допустимо. Основание \(3/5\) положительно и отлично от единицы, поэтому \(t=1\). Это значение допустимо.
+
+\subsect{Обратная замена и понижение степени}
+\[
+\sin^2 3x=1
+\quad\Longleftrightarrow\quad
+\frac{1-\cos 6x}{2}=1
+\quad\Longleftrightarrow\quad
+\cos6x=-1.
+\]
+\[
+6x=\pi+2\pi n\quad\Longrightarrow\quad
+\boxed{x=\frac\pi6+\frac{\pi n}{3},\quad n\in\Z.}
+\]
+При извлечении корня пришлось бы рассматривать \(\sin3x=1\) и \(\sin3x=-1\) отдельно. Понижение степени позволяет получить одну общую серию.
+
+\subsect{Почему полезно понижать степень}
+Например, для \(\sin^2 u=1/2\):
+\[
+\cos2u=0\quad\Longrightarrow\quad
+u=\frac\pi4+\frac{\pi n}{2},\qquad n\in\Z.
+\]
+Вместо четырёх отдельных углов за период записывается одна компактная серия. Это упрощает дальнейший отбор корней.
+
+\clearpage
+\sect{7. Тригонометрия и квадратные корни}
+\subsect{Два радикала}
+Для вещественных выражений \(F(x),G(x)\) верно
+\[
+\sqrt{F(x)}=\sqrt{G(x)}
+\quad\Longleftrightarrow\quad
+\begin{cases}
+F(x)=G(x),\\
+G(x)\ge0.
+\end{cases}
+\]
+Вместо \(G(x)\ge0\) можно использовать \(F(x)\ge0\). При равенстве подкоренных выражений эти условия эквивалентны; выбирайте более простое для проверки. Условия существования самих выражений сохраняются.
+
+\subsect{Один радикал}
+\[
+\sqrt{F(x)}=G(x)
+\quad\Longleftrightarrow\quad
+\begin{cases}
+F(x)=G^2(x),\\
+G(x)\ge0.
+\end{cases}
+\]
+Условие \(F(x)\ge0\) следует из равенства \(F(x)=G^2(x)\). Ноль разрешён. Возведение в квадрат без ограничения на знак правой части может добавить посторонние корни.
+
+\subsect{Иллюстрация знакового условия}
+\[
+\sqrt{1+\cos x}=\sin x
+\quad\Longleftrightarrow\quad
+\begin{cases}
+1+\cos x=\sin^2x,\\
+\sin x\ge0.
+\end{cases}
+\]
+Подставляем \(\sin^2x=1-\cos^2x\):
+\[
+\cos^2x+\cos x=0
+\quad\Longleftrightarrow\quad
+\cos x(\cos x+1)=0.
+\]
+При \(\cos x=0\) условие \(\sin x\ge0\) оставляет только \(x=\pi/2+2\pi n\). При \(\cos x=-1\) имеем \(\sin x=0\), поэтому сохраняется вся серия \(x=\pi+2\pi n\).
+\[
+\boxed{x=\frac\pi2+2\pi n\quad\text{или}\quad
+x=\pi+2\pi n,\qquad n\in\Z.}
+\]
+\key{Важно:} после преобразования смешанного уравнения проверяйте ограничения для каждой полученной серии.
+
+\clearpage
+\sect{8. Группировка и двойное вынесение}
+Рассмотрим алгебраический этап уравнения с радикалами, разобранный на занятии:
+\[
+2\cos^3x+\cos^2x-2\cos x-1=0.
+\]
+Для краткости положим \(t=\cos x\), \(t\in[-1;1]\).
+\[
+\begin{aligned}
+2t^3+t^2-2t-1
+&=(2t^3+t^2)+(-2t-1)\\
+&=t^2(2t+1)-(2t+1)\\
+&=(t^2-1)(2t+1).
+\end{aligned}
+\]
+Произведение равно нулю при
+\[
+t=-1,\quad t=1,\quad t=-\frac12.
+\]
+Возвращаемся к \(x\) и записываем серии для этого алгебраического этапа:
+\[
+\begin{aligned}
+\cos x=-1 &\quad\Longleftrightarrow\quad x=\pi+2\pi n,\\
+\cos x=1 &\quad\Longleftrightarrow\quad x=2\pi n,\\
+\cos x=-\frac12 &\quad\Longleftrightarrow\quad
+x=\frac{2\pi}{3}+2\pi n\ \text{или}\ x=\frac{4\pi}{3}+2\pi n,
+\end{aligned}
+\]
+где \(n\in\Z\).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.45]
+\tkzDefPoint(0,0){O}
+\tkzDefPoint(1,0){R}
+\tkzDefPoint(-1,0){L}
+\tkzDefPoint(-0.5,0.8660254038){A}
+\tkzDefPoint(-0.5,-0.8660254038){B}
+\tkzDefPoint(-0.5,0){H}
+\draw[-{Stealth},gray!75] (-1.35,0)--(1.38,0) node[right]{$\cos x$};
+\draw[-{Stealth},gray!75] (0,-1.25)--(0,1.27) node[above]{$\sin x$};
+\tkzDrawCircle[color=darkaccent,line width=0.9pt](O,R)
+\tkzDrawSegments[dashed,color=accent,line width=0.7pt](A,B)
+\tkzDrawSegments[color=accent,line width=0.8pt](O,A O,B)
+\tkzDrawPoints[color=accent,fill=accent,size=3](A,B,R,L)
+\node[above left,font=\small] at (A) {$2\pi/3$};
+\node[below left,font=\small] at (B) {$4\pi/3$};
+\node[above left,font=\small] at (L) {$\pi$};
+\node[above right,font=\small] at (R) {$0$};
+\node[below left,font=\small] at (H) {$-1/2$};
+\node[below right,font=\small] at (O) {$O$};
+\end{tikzpicture}
+\end{center}
+\key{Окончательный отбор:} серии для преобразованного уравнения ещё нужно пересечь с условием исходного радикального уравнения.
+
+\clearpage
+\sect{9. Группировка при трёх слагаемых}
+\subsect{Пример 3. Искусственное расщепление}
+На занятии после замены \(t=\cos x\) было получено
+\[
+2t^3-3t^2+1=0,\qquad -1\le t\le1.
+\]
+Для группировки удобно создать четыре слагаемых:
+\[
+\begin{aligned}
+2t^3-3t^2+1
+&=2t^3-2t^2+1-t^2\\
+&=2t^2(t-1)-(t-1)(t+1)\\
+&=(t-1)(2t^2-t-1)\\
+&=(t-1)^2(2t+1).
+\end{aligned}
+\]
+Следовательно,
+\[
+(t-1)^2(2t+1)=0
+\quad\Longleftrightarrow\quad
+t=1\ \text{или}\ t=-\frac12.
+\]
+Оба значения принадлежат \([-1;1]\). Для преобразованного тригонометрического уравнения:
+\[
+\boxed{\begin{aligned}
+x&=2\pi n,\\
+x&=\frac{2\pi}{3}+2\pi n,\\
+x&=\frac{4\pi}{3}+2\pi n,\quad n\in\Z.
+\end{aligned}}
+\]
+Если до замены выполнялось возведение в квадрат, проверьте отдельно знаковые ограничения исходного уравнения.
+
+\sect{10. Итоговая памятка}
+{\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Признак} & \textbf{Полезное действие}\\
+\midrule
+Логарифм равен числу & Перейдите к степенной форме.\\
+Синус и косинус с постоянной & Используйте половинный угол.\\
+Одинаковый показатель степеней & Вынесите общий множитель, затем сравните степени.\\
+Квадрат синуса или косинуса & Примените понижение степени.\\
+Радикал & Установите нужное знаковое условие.\\
+Несколько слагаемых & Проверьте группировку и общий множитель.\\
+Серия корней & Сократите запись, сохраните период и \(n\in\Z\).\\
+\bottomrule
+\end{tabularx}}
+\end{document}
+% LESSON_METADATA_BEGIN
+% {
+%   "version": 1,
+%   "studentId": "nikol_sarkisyants",
+%   "lessonDate": "2026-12-29",
+%   "title": "Комбинированные тригонометрические уравнения",
+%   "skills": [
+%     {"competencyId": "t7_radical_num", "relation": "touched", "basis": "Раздел 1: рационализация знаменателя и сокращение дроби"},
+%     {"competencyId": "t7_rational_power", "relation": "practiced", "basis": "Разделы 1 и 3: преобразование отрицательного дробного показателя"},
+%     {"competencyId": "t8_derivative_rules", "relation": "touched", "basis": "Раздел 1: производная суммы и постоянного слагаемого"},
+%     {"competencyId": "t8_elementary_derivatives", "relation": "touched", "basis": "Раздел 1: производная натурального логарифма"},
+%     {"competencyId": "t7_sum_difference", "relation": "practiced", "basis": "Раздел 3: разложение косинуса разности и упрощение выражений"},
+%     {"competencyId": "t7_double_angle", "relation": "practiced", "basis": "Разделы 3, 4 и 6: двойной угол и понижение степени"},
+%     {"competencyId": "t13_trig_domain", "relation": "practiced", "basis": "Разделы 3 и 6: положительность аргумента и диапазон замены"},
+%     {"competencyId": "t13_trig_log", "relation": "practiced", "basis": "Разделы 3 и 4: логарифмическое уравнение с тригонометрией"},
+%     {"competencyId": "t13_trig_homogeneous", "relation": "practiced", "basis": "Разделы 3 и 4: сведение к однородному уравнению"},
+%     {"competencyId": "t13_trig_exp", "relation": "practiced", "basis": "Раздел 6: замена тригонометрического показателя и обратная замена"},
+%     {"competencyId": "t13_trig_radical", "relation": "touched", "basis": "Раздел 7: уравнения с радикалами и знаковые условия"},
+%     {"competencyId": "t13_equivalence", "relation": "touched", "basis": "Разделы 3, 4 и 7: равносильные переходы и условие деления"},
+%     {"competencyId": "t13_trig_factor", "relation": "practiced", "basis": "Разделы 4, 8 и 9: вынесение общего множителя и группировка"}
+%   ]
+% }
+% LESSON_METADATA_END
