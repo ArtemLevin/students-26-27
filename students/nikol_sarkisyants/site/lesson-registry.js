@@ -5,6 +5,116 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-29",
+  "ktpRefs": [],
+  "href": "29.12.26.html",
+  "title": "Комбинированные тригонометрические уравнения",
+  "navTitle": "Комбинированные тригонометрические уравнения",
+  "navSubtitle": "Комбинированные тригонометрические уравнения",
+  "summary": "Комбинированные тригонометрические уравнения",
+  "topics": [
+    "Комбинированные тригонометрические уравнения"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t7_radical_num",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Числовые иррациональные выражения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_rational_power",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Степень с рациональным показателем",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_derivative_rules",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Правила дифференцирования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t8_elementary_derivatives",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Производные элементарных функций",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_sum_difference",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Формулы суммы и разности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_double_angle",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Формулы двойного угла",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_trig_domain",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Исследование ОДЗ",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_trig_log",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Тригонометрия и логарифмы",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_trig_homogeneous",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Однородные уравнения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_trig_exp",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Тригонометрия и показательные",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_trig_radical",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Тригонометрия и иррациональности",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_equivalence",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Равносильность преобразований",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t13_trig_factor",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Разложение на множители",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "29.12.26.html",
+    "pdf": "../pdf_docs/29.12.26.pdf",
+    "tex": "../tex_docs/29.12.26.tex"
+  }
+},
+{
   "date": "2026-12-26",
   "ktpRefs": [],
   "href": "26.12.26.html",
