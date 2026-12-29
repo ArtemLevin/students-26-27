@@ -1,5 +1,29 @@
 export const LESSONS=[
 {
+  "date": "2026-12-29",
+  "ktpRefs": [],
+  "href": "29.12.26.html",
+  "title": "Дерево вероятностей",
+  "navTitle": "Дерево вероятностей",
+  "navSubtitle": "Дерево вероятностей",
+  "summary": "Дерево вероятностей",
+  "topics": [
+    "Дерево вероятностей"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "prob_07",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    }
+  ],
+  "materials": {
+    "html": "29.12.26.html",
+    "pdf": "../pdf_docs/29.12.26.pdf",
+    "tex": "../tex_docs/29.12.26.tex"
+  }
+},
+{
   "date": "2026-12-27",
   "ktpRefs": [],
   "href": "27.12.26.html",
