@@ -5,6 +5,53 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-29",
+  "ktpRefs": [],
+  "href": "29.12.26.html",
+  "title": "Логарифмы. Вычисления",
+  "navTitle": "Логарифмы. Вычисления",
+  "navSubtitle": "Логарифмы. Вычисления",
+  "summary": "Логарифмы. Вычисления",
+  "topics": [
+    "Логарифмы. Вычисления"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t6_log_properties",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Логарифмические преобразования",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_num",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Числовые логарифмические выражения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_definition",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Определение и свойства логарифма",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t7_log_var",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Буквенные логарифмические выражения",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "29.12.26.html",
+    "pdf": "../pdf_docs/29.12.26.pdf",
+    "tex": "../tex_docs/29.12.26.tex"
+  }
+},
+{
   "date": "2026-12-24",
   "ktpRefs": [],
   "href": "24.12.26.html",
