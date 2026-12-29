@@ -1,0 +1,692 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{icomma}
+\usepackage[left=20mm,right=20mm,top=20mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tkz-euclide}
+\usepackage{tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\definecolor{softgray}{HTML}{F1F4F4}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkaccent,
+    urlcolor=darkaccent
+}
+
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=8mm,itemsep=5pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.35}
+
+\tkzSetUpLine[line width=1pt, color=accent]
+\tkzSetUpPoint[color=accent, fill=accent, size=3]
+\tkzSetUpLabel[color=black, font=\small]
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Планиметрия}
+\fancyhead[R]{\small Анастасия Павлова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\sectionline}{%
+    \par\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+}
+
+\newcommand{\important}[1]{%
+    \par\smallskip
+    {\color{darkaccent}\bfseries #1}
+    \par\smallskip
+}
+
+\tikzset{
+    flowstart/.style={
+        ellipse,
+        draw=darkaccent,
+        line width=0.9pt,
+        minimum width=35mm,
+        minimum height=10mm,
+        align=center,
+        inner sep=4pt
+    },
+    flowproc/.style={
+        rectangle,
+        rounded corners=2mm,
+        draw=accent,
+        line width=0.9pt,
+        text width=72mm,
+        minimum height=12mm,
+        align=center,
+        inner sep=5pt
+    },
+    flowcond/.style={
+        diamond,
+        aspect=2.4,
+        draw=darkaccent,
+        line width=0.9pt,
+        text width=52mm,
+        minimum height=15mm,
+        align=center,
+        inner sep=2pt
+    },
+    flowarrow/.style={
+        -{Stealth[length=3mm,width=2mm]},
+        line width=0.9pt,
+        color=darkaccent
+    },
+    flowlabel/.style={
+        fill=white,
+        inner sep=1.5pt,
+        font=\small,
+        text=darkaccent
+    }
+}
+
+\begin{document}
+
+%-----------------------------------------------------------------------
+% Титульный лист
+%-----------------------------------------------------------------------
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+\vspace*{22mm}
+
+{\color{darkaccent}\Large\bfseries МАТЕМАТИКА}
+
+\vspace{17mm}
+
+{\Huge\bfseries Чек-лист}
+
+\vspace{7mm}
+
+{\LARGE\color{accent}
+Планиметрия: треугольники,\\[2mm]
+параллелограмм и окружность}
+
+\vspace{16mm}
+
+{\large Подготовка к ЕГЭ по профильной математике}
+
+\vfill
+
+{\large Анастасия Павлова}
+
+\vspace{9mm}
+
+{\large 29.12.2026}
+
+\vspace{16mm}
+
+{\small
+Лёвин Артём Александрович\\
+эксклюзивно для Анастасии Павловой}
+
+\vspace{16mm}
+
+\begin{tikzpicture}
+\draw[accent,line width=1.2pt]
+    (-6,0)
+    .. controls (-3.8,0.8) and (-2.1,-0.7) .. (0,0)
+    .. controls (2.2,0.7) and (4.0,-0.8) .. (6,0);
+\fill[darkaccent] (0,0) circle (1.6pt);
+\end{tikzpicture}
+
+\end{center}
+\end{titlepage}
+
+%-----------------------------------------------------------------------
+% Основной чек-лист
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}1. Маршрут решения планиметрической задачи}
+\sectionline
+
+Первый шаг любой задачи — определить, с какой фигурой вы работаете. От этого
+зависит, какие свойства можно сразу выписать: равенство углов при основании
+равнобедренного треугольника, сумма углов, периметр параллелограмма,
+сумма противоположных углов вписанного четырёхугольника.
+
+\important{Три рабочих принципа}
+
+\begin{itemize}
+    \item \textbf{Смотрите на объект поиска.} Прежде чем считать, спросите:
+    что именно требуется найти и как оно связано с данными? В задаче про
+    параллелограмм искомая сторона оказалась суммой двух отрезков,
+    то есть свелась к одной неизвестной величине~\(x\).
+    \item \textbf{Формульную величину раскрывайте по формуле.} Если дан
+    периметр, площадь или другая величина с известной формулой — сразу
+    расшифруйте её. Часто в формуле «всплывает» искомый объект.
+    \item \textbf{Переводите отношения в части.} Запись «делит сторону
+    в отношении \(3:4\)» превращается в \(3x\) и \(4x\): неизвестная
+    величина \(x\) становится главным объектом уравнения.
+\end{itemize}
+
+Градусную меру угла всегда пишите со значком: \(52^\circ\). Это мелочь,
+которая страхует от путаницы между углом и числом.
+
+\section*{\color{darkaccent}2. Теорема косинусов и основное тождество}
+\sectionline
+
+Если в треугольнике известны две стороны и угол между ними, третья сторона
+находится по теореме косинусов:
+\[
+c^2=a^2+b^2-2ab\cos\gamma,
+\]
+где \(\gamma\) — угол между сторонами \(a\) и \(b\).
+
+Синус и косинус одного угла связаны основным тригонометрическим тождеством:
+\[
+\sin^2\alpha+\cos^2\alpha=1,
+\qquad
+\cos\alpha=\pm\sqrt{1-\sin^2\alpha}.
+\]
+Знак выбирается по величине угла: у острого угла косинус положителен.
+В школьных задачах, если не оговорено противное, угол между сторонами
+принимают острым.
+
+\important{Пример 1. Сторона по двум сторонам и синусу угла}
+
+В равнобедренном треугольнике боковые стороны равны~5, синус угла между
+ними равен \(0{,}8\). Найдите основание.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\tkzDefPoints{0/0/A, 4.5/0/B, 2.25/4.4/C}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawPoints(A,B,C)
+\tkzLabelPoints[below](A,B)
+\tkzLabelPoints[above](C)
+\tkzLabelSegment[left](A,C){$5$}
+\tkzLabelSegment[right](B,C){$5$}
+\tkzMarkAngle[size=0.7,mark=none](A,C,B)
+\tkzLabelAngle[pos=1.15](A,C,B){$\sin\alpha=0{,}8$}
+\end{tikzpicture}
+\end{center}
+
+Стороны \(AC\) и \(BC\) известны, не хватает косинуса. Находим его из
+тождества:
+\[
+\cos\angle ACB=\sqrt{1-0{,}8^2}
+=\sqrt{1-0{,}36}
+=\sqrt{0{,}36}
+=0{,}6.
+\]
+Теперь теорема косинусов:
+\[
+AB^2=5^2+5^2-2\cdot5\cdot5\cdot0{,}6
+=25+25-30
+=20,
+\]
+\[
+AB=\sqrt{20}=\sqrt{4\cdot5}=2\sqrt5.
+\]
+
+\section*{\color{darkaccent}3. Углы равнобедренного треугольника и биссектриса}
+\sectionline
+
+Биссектриса делит угол пополам. Если нужно найти угол, в который искомый
+угол входит «как часть», выпишите сумму углов треугольника и выразите
+недостающие углы через данные.
+
+\important{Пример 2. Угол с биссектрисой}
+
+В равнобедренном треугольнике \(ABC\) основание — \(AC\), то есть
+\(\angle BAC=\angle BCA\), а угол при вершине \(B\) равен \(76^\circ\).
+Биссектриса \(AF\) проведена из вершины \(A\) к стороне \(BC\). Найдите
+\(\angle AFC\).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\tkzDefPoints{0/0/B, -2.83/3.63/A, 2.83/3.63/C, 1.27/1.63/F}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment(A,F)
+\tkzDrawPoints(A,B,C,F)
+\tkzLabelPoints[above](A,C)
+\tkzLabelPoints[below](B)
+\tkzLabelPoints[right](F)
+\tkzMarkAngle[size=0.8,mark=none](A,B,C)
+\tkzLabelAngle[pos=1.3](A,B,C){$76^\circ$}
+\tkzMarkAngle[size=0.9,mark=none](B,A,F)
+\tkzMarkAngle[size=0.9,mark=none](F,A,C)
+\end{tikzpicture}
+\end{center}
+
+Рассматриваем треугольник \(AFC\) и сумму его углов:
+\[
+\angle FAC+\angle FCA+\angle AFC=180^\circ.
+\]
+Угла \(FAC\) в явном виде нет, угла \(FCA\) тоже. Оба выражаются через
+данные. Углы при основании равнобедренного треугольника равны:
+\[
+\angle BAC=\angle BCA=\frac{180^\circ-76^\circ}{2}=52^\circ.
+\]
+Биссектриса делит угол пополам:
+\[
+\angle FAC=\frac{52^\circ}{2}=26^\circ,
+\qquad
+\angle FCA=52^\circ.
+\]
+Возвращаемся к сумме углов:
+\[
+\angle AFC=180^\circ-26^\circ-52^\circ=102^\circ.
+\]
+
+\section*{\color{darkaccent}4. Биссектриса в параллелограмме}
+\sectionline
+
+Это свойство стоит знать как идею, как приём. Пусть в параллелограмме
+\(ABCD\) биссектриса угла \(D\) пересекает сторону \(AB\) в точке \(E\).
+
+\important{Ключевое свойство}
+
+\begin{itemize}
+    \item \(\angle CDE=\angle ADE\) — биссектриса делит угол пополам.
+    \item \(\angle CDE=\angle DEA\) — накрест лежащие углы при параллельных
+    прямых \(DC\parallel AB\) и секущей \(DE\).
+    \item Значит, \(\angle ADE=\angle DEA\), то есть треугольник \(ADE\)
+    равнобедренный, и
+    \[
+    \boxed{AD=AE.}
+    \]
+\end{itemize}
+
+Биссектриса параллелограмма отсекает от него равнобедренный треугольник —
+это стандартный ход, который нужно узнавать сразу.
+
+\important{Пример 3. Большая сторона параллелограмма}
+
+В параллелограмме \(ABCD\) биссектриса \(DE\) угла \(ADC\) пересекает
+сторону \(AB\) в точке \(E\) и делит её в отношении \(3:4\). Периметр
+параллелограмма равен 42. Найдите большую сторону.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\tkzDefPoints{0/0/A, 7/0/B, 9/2.24/C, 2/2.24/D, 3/0/E}
+\tkzDrawPolygon(A,B,C,D)
+\tkzDrawSegment(D,E)
+\tkzDrawPoints(A,B,C,D,E)
+\tkzLabelPoints[below](A,B)
+\tkzLabelPoints[above](C,D)
+\tkzLabelPoints[below](E)
+\tkzLabelSegment[below](A,E){$AE=3x$}
+\tkzLabelSegment[below](E,B){$EB=4x$}
+\tkzLabelSegment[left](A,D){$AD$}
+\tkzMarkAngle[size=0.7,mark=none](A,D,E)
+\tkzMarkAngle[size=0.7,mark=none](E,D,C)
+\end{tikzpicture}
+\end{center}
+
+Переводим отношение в части: \(AE=3x\), \(EB=4x\), значит
+\[
+AB=AE+EB=3x+4x=7x.
+\]
+Ключевая величина — \(x\), от неё зависит всё остальное.
+
+Раскрываем периметр по формуле. Противоположные стороны параллелограмма
+равны, поэтому
+\[
+P=2\,(AD+AB)=42.
+\]
+Используем свойство биссектрисы: \(AD=AE=3x\). Тогда
+\[
+2\,(3x+7x)=42
+\quad\Longrightarrow\quad
+20x=42
+\quad\Longrightarrow\quad
+x=2{,}1.
+\]
+Большая сторона:
+\[
+AB=7x=7\cdot2{,}1=14{,}7.
+\]
+Здесь сработали оба принципа: «объект поиска» (\(AB\) как сумма отрезков)
+и «формульная величина» (периметр раскрыт по формуле).
+
+\section*{\color{darkaccent}5. Высота и переход к прямоугольному треугольнику}
+\sectionline
+
+Синусы и косинусы «живут» в прямоугольных треугольниках: синус угла —
+отношение противолежащего катета к гипотенузе. Если нужный угол не входит
+ни в какой прямоугольный треугольник, замените его равным углом, который
+входит. Равные углы дают равные синусы и косинусы.
+
+Важно: высота может опускаться не на саму сторону, а на её продолжение.
+Это не опечатка и не ошибка условия — так бывает в тупоугольных
+треугольниках.
+
+\important{Пример 4. Синус «недоступного» угла}
+
+В треугольнике \(ABC\) стороны \(AB\) и \(BC\) равны. Высота \(AH\)
+опущена на продолжение стороны \(BC\), \(AH=13\), \(AC=20\). Найдите
+\(\sin\angle CAB\).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\tkzDefPoints{0/0/H, 0/13/A, 15.2/0/C, 2.04/0/B}
+\tkzDrawPolygon(A,B,C)
+\tkzDrawSegment[dashed](A,H)
+\tkzDrawPoints(A,B,C,H)
+\tkzLabelPoints[above left](A)
+\tkzLabelPoints[below](C)
+\tkzLabelPoints[below left](H)
+\tkzLabelPoints[below right](B)
+\tkzMarkRightAngle(A,H,C)
+\tkzLabelSegment[left](A,H){$13$}
+\tkzLabelSegment[above left](A,C){$20$}
+\end{tikzpicture}
+\end{center}
+
+Угол \(CAB\) не входит в прямоугольный треугольник. Зато угол \(ACB\)
+входит в прямоугольный треугольник \(AHC\): он равен углу \(ACH\).
+Треугольник равнобедренный (\(AB=BC\)), а в равнобедренном треугольнике
+углы при основании \(AC\) равны:
+\[
+\angle CAB=\angle ACB.
+\]
+Из прямоугольного треугольника \(AHC\):
+\[
+\sin\angle ACB=\frac{AH}{AC}=\frac{13}{20}=0{,}65.
+\]
+Следовательно,
+\[
+\sin\angle CAB=0{,}65.
+\]
+Вся задача — фактически одна строка. Вся сложность в том, чтобы увидеть
+замену угла и перейти к прямоугольному треугольнику. В качестве
+альтернативы в этой задаче годится и теорема синусов — тот же ответ
+получается другим путём.
+
+\section*{\color{darkaccent}6. Вписанный четырёхугольник}
+\sectionline
+
+Если все вершины четырёхугольника лежат на окружности, то суммы его
+противоположных углов равны \(180^\circ\):
+\[
+\angle A+\angle C=180^\circ,
+\qquad
+\angle B+\angle D=180^\circ.
+\]
+Свойство работает для любого вписанного четырёхугольника, поэтому его
+нужно вспоминать первым же, как только в условии появился такой
+четырёхугольник.
+
+\important{Пример 5. Больший из оставшихся углов}
+
+Два угла вписанного в окружность четырёхугольника \(ABCD\) — углы при
+вершинах \(D\) и \(C\) — равны
+\(48^\circ\) и \(74^\circ\). Найдите больший из оставшихся углов.
+
+Каждый из данных углов дополняет до \(180^\circ\) свой противоположный:
+\[
+\angle ABC=180^\circ-48^\circ=132^\circ,
+\qquad
+\angle DAB=180^\circ-74^\circ=106^\circ.
+\]
+Больший из оставшихся углов равен \(132^\circ\).
+
+\section*{\color{darkaccent}7. Вписанный угол и дуги}
+\sectionline
+
+Вписанный угол равен половине дуги, на которую он опирается. Полная
+окружность — это \(360^\circ\), поэтому дуги удобно считать в частях:
+если дуги относятся как \(4:2:3:6\), то это \(4x\), \(2x\), \(3x\), \(6x\),
+а сумма частей равна \(360^\circ\).
+
+\important{Пример 6. Угол через дуги}
+
+Точки \(A\), \(B\), \(C\), \(D\), расположенные на окружности, делят её
+на четыре дуги \(AB\), \(BC\), \(CD\), \(DA\), градусные величины которых
+относятся как \(4:2:3:6\). Найдите угол \(BAD\) четырёхугольника \(ABCD\).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\draw[accent,line width=1pt] (0,0) circle (2);
+\coordinate (A) at (-2,0);
+\coordinate (B) at (0.21,1.99);
+\coordinate (C) at (1.62,1.18);
+\coordinate (D) at (1.62,-1.18);
+\tkzDrawPoints(A,B,C,D)
+\tkzLabelPoints[left](A)
+\tkzLabelPoints[above](B,C)
+\tkzLabelPoints[right](D)
+\tkzDrawSegment(A,B)
+\tkzDrawSegment(B,C)
+\tkzDrawSegment(C,D)
+\tkzDrawSegment(D,A)
+\end{tikzpicture}
+\end{center}
+
+Угол \(BAD\) — вписанный, он опирается на дугу \(BD\), не содержащую
+точку \(A\). Эта дуга состоит из дуг \(BC\) и \(CD\). Записываем уравнение
+по полному кругу:
+\[
+4x+2x+3x+6x=360^\circ,
+\qquad
+15x=360^\circ,
+\qquad
+x=24^\circ.
+\]
+Тогда дуга \(BD\) равна
+\[
+BC+CD=2x+3x=5\cdot24^\circ=120^\circ,
+\]
+и вписанный угол:
+\[
+\angle BAD=\frac{120^\circ}{2}=60^\circ.
+\]
+
+\section*{\color{darkaccent}8. Типичные ошибки}
+\sectionline
+
+\begin{itemize}
+    \item Забыть знак косинуса: из \(\sin\alpha=0{,}8\) следует
+    \(\cos\alpha=\pm0{,}6\); в стандартных задачах угол острый, берём
+    \(0{,}6\), но условие нужно перечитать.
+    \item Применять теорему косинусов без указания, какой именно угол
+    подставляется, — подставлять нужно угол между известными сторонами.
+    \item Писать угол без значка градуса: \(52\) вместо \(52^\circ\).
+    \item Считать, что высота всегда падает на сторону: в тупоугольном
+    треугольнике она падает на продолжение.
+    \item Искать тригонометрию угла, который не входит в прямоугольный
+    треугольник, вместо того чтобы заменить угол равным.
+    \item Забыть свойство биссектрисы параллелограмма и не заметить
+    равнобедренный треугольник.
+    \item Складывать противоположные углы вписанного четырёхугольника
+    вместо того, чтобы вычитать один из другого из \(180^\circ\).
+    \item Опирать вписанный угол не на ту дугу: угол опирается на дугу,
+    не содержащую его вершину.
+    \item Не перевести отношение \(3:4\) в \(3x\) и \(4x\), а пытаться
+    считать «частями» без уравнения.
+\end{itemize}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Блок-схема
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Общий алгоритм решения планиметрической задачи}
+\sectionline
+
+\begin{center}
+\begin{tikzpicture}
+\node[flowstart] (start) at (0,0) {Прочитайте условие и определите фигуру};
+\node[flowproc] (data) at (0,-2.1) {Выпишите свойства фигуры и отметьте все данные на чертеже};
+\node[flowproc] (target) at (0,-4.1) {Выделите искомое и свяжите его с данными};
+\node[flowcond] (q1) at (0,-6.6) {Метод уже виден?};
+\node[flowproc] (method) at (0,-9.3)
+    {Примените подходящий метод: прямоугольный треугольник, теорема косинусов с тождеством, углы и биссектрисы, вписанные углы и дуги};
+\node[flowcond] (q2) at (0,-12.2) {Все данные использованы?};
+\node[flowproc] (calc) at (0,-14.3) {Вычислите поэтапно и запишите ответ};
+\node[flowstart] (fin) at (0,-16.1) {Готово};
+
+\draw[flowarrow] (start) -- (data);
+\draw[flowarrow] (data) -- (target);
+\draw[flowarrow] (target) -- (q1);
+\draw[flowarrow] (q1) -- node[flowlabel, right]{да} (method);
+\draw[flowarrow] (method) -- (q2);
+\draw[flowarrow] (q2) -- node[flowlabel, right]{да} (calc);
+\draw[flowarrow] (calc) -- (fin);
+\draw[flowarrow] (q1.east) -- ++(4.3,0)
+    node[flowlabel, pos=0.25, above]{нет} |- (data.east);
+\draw[flowarrow] (q2.west) -- ++(-4.3,0)
+    node[flowlabel, pos=0.25, above]{нет} |- (data.west);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Тренировочный блок
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Тренировочный блок}
+\sectionline
+
+Во всех заданиях сначала определите фигуру и выпишите её свойства.
+Градусы обозначайте значком \(^\circ\), отношения переводите в части~\(x\).
+
+\subsection*{\color{darkaccent}Средний уровень}
+
+\begin{enumerate}
+    \item В равнобедренном треугольнике угол при вершине равен \(84^\circ\).
+    Найдите угол при основании.
+
+    \item Два угла вписанного в окружность четырёхугольника равны
+    \(86^\circ\) и \(43^\circ\). Найдите меньший из оставшихся углов.
+
+    \item Две стороны треугольника равны 5 и 8, угол между ними равен
+    \(60^\circ\). Найдите третью сторону.
+
+    \item В равнобедренном треугольнике боковые стороны равны 5, синус
+    угла между ними равен \(0{,}6\). Найдите основание треугольника.
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Уровень выше среднего}
+
+\begin{enumerate}[resume]
+    \item В равнобедренном треугольнике \(ABC\) с основанием \(AC\) угол
+    при вершине \(B\) равен \(120^\circ\). Биссектриса \(AK\) угла \(BAC\)
+    пересекает сторону \(BC\) в точке \(K\). Найдите угол \(AKB\).
+
+    \item В параллелограмме \(ABCD\) биссектриса \(DE\) угла \(ADC\)
+    пересекает сторону \(AB\) в точке \(E\) и делит её в отношении
+    \(1:3\). Периметр параллелограмма равен 26. Найдите большую сторону
+    параллелограмма.
+
+    \item В треугольнике \(MNP\) стороны \(MP\) и \(NP\) равны. Высота
+    \(PH\) опущена на продолжение стороны \(MN\), \(PH=8\), \(PN=10\).
+    Найдите \(\sin\angle PMN\).
+
+    \item Два угла вписанного в окружность четырёхугольника равны
+    \(96^\circ\) и \(41^\circ\). Найдите больший из оставшихся углов.
+\end{enumerate}
+
+\subsection*{\color{darkaccent}Сложный уровень}
+
+\begin{enumerate}[resume]
+    \item Точки \(A\), \(B\), \(C\), \(D\), расположенные на окружности,
+    делят её на четыре дуги \(AB\), \(BC\), \(CD\), \(DA\), градусные
+    величины которых относятся как \(1:3:5:3\). Найдите угол \(ABC\)
+    четырёхугольника \(ABCD\).
+
+    \item В равнобедренном треугольнике боковые стороны равны 10, синус
+    угла между ними равен \(0{,}6\). Найдите основание треугольника.
+\end{enumerate}
+
+\clearpage
+
+%-----------------------------------------------------------------------
+% Ответы
+%-----------------------------------------------------------------------
+
+\section*{\color{darkaccent}Ответы}
+\sectionline
+
+\begin{table}[ht]
+\centering
+\caption{Ответы к тренировочному блоку}
+\begin{tabularx}{\linewidth}{@{}cX@{}}
+\toprule
+\textbf{№} & \textbf{Ответ} \\
+\midrule
+1 & \(48^\circ\) \\
+
+2 & \(94^\circ\) \\
+
+3 & \(7\) \\
+
+4 & \(\sqrt{10}\) \\
+
+5 & \(45^\circ\) \\
+
+6 & \(10{,}4\) \\
+
+7 & \(0{,}8\) \\
+
+8 & \(139^\circ\) \\
+
+9 & \(120^\circ\) \\
+
+10 & \(2\sqrt{10}\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vfill
+
+\begin{center}
+{\color{darkaccent}\bfseries Итоговая памятка}
+
+\vspace{3mm}
+
+\begin{tabularx}{0.92\linewidth}{@{}>{\bfseries}p{52mm}X@{}}
+\toprule
+Сигнал в задаче & Полезное действие \\
+\midrule
+Две стороны и угол между ними & Теорема косинусов: \(c^2=a^2+b^2-2ab\cos\gamma\). \\
+
+Известен синус угла & \(\cos\alpha=\pm\sqrt{1-\sin^2\alpha}\); знак — по величине угла. \\
+
+Равнобедренный треугольник & Углы при основании равны: \(\frac{180^\circ-\beta}{2}\). \\
+
+Нужен \(\sin\) или \(\cos\) угла & Перейдите к прямоугольному треугольнику, замените угол равным. \\
+
+Высота на продолжении & Это нормально; считайте по прямоугольному треугольнику. \\
+
+Биссектриса в параллелограмме & Отсекает равнобедренный треугольник: \(AD=AE\). \\
+
+Отношение или периметр & Части \(x\); периметр раскройте по формуле. \\
+
+Четырёхугольник вписан & Суммы противоположных углов равны \(180^\circ\). \\
+
+Вписанный угол & Равен половине дуги, на которую опирается; круг — \(360^\circ\). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}
