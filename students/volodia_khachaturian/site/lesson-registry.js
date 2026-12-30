@@ -3,6 +3,102 @@ export const ARCHIVE_PAGE_SIZE=10;
 
 export const LESSONS=[
 {
+  "date": "2026-12-30",
+  "ktpRefs": [],
+  "href": "30.12.26.html",
+  "title": "Закон сохранения механической энергии",
+  "navTitle": "Закон сохранения механической энергии",
+  "navSubtitle": "Закон сохранения механической энергии",
+  "summary": "Закон сохранения механической энергии",
+  "topics": [
+    "Закон сохранения механической энергии"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "mech_19",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Механическая энергия",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_20",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Кинетическая энергия E_k = mv²/2",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_21",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Потенциальная энергия тела в поле тяжести E_p = mgh",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_23",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Закон сохранения механической энергии",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "mech_24",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Превращения механической энергии",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "kin_27",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Движение тела, брошенного вертикально вверх",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "dyn_29",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Импульс тела p = mv",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_02",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Выбор формулы по условию задачи",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_11",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Применение закона сохранения энергии в составной задаче",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_25",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Преобразование формул и выражение неизвестной величины",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "exam_27",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched",
+      "label": "Округление результата и указание единицы измерения",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "30.12.26.html",
+    "pdf": "../pdf_docs/30.12.26.pdf",
+    "tex": "../tex_docs/30.12.26.tex"
+  }
+},
+{
   "date": "2026-12-23",
   "ktpRefs": [],
   "href": "23.12.26.html",
