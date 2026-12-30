@@ -5,6 +5,46 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
 {
+  "date": "2026-12-30",
+  "ktpRefs": [],
+  "href": "30.12.26.html",
+  "title": "Теория чисел: делимость, простые числа, НОД и НОК",
+  "navTitle": "Теория чисел: делимость, простые числа, НОД и НОК",
+  "navSubtitle": "Теория чисел: делимость, простые числа, НОД и НОК",
+  "summary": "Теория чисел: делимость, простые числа, НОД и НОК",
+  "topics": [
+    "Теория чисел: делимость, простые числа, НОД и НОК"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "t19_divisibility",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Делимость и разложения",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_primes",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Простые числа и разложение",
+      "practiceDisposition": "manual"
+    },
+    {
+      "competencyId": "t19_remainders",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced",
+      "label": "Остатки",
+      "practiceDisposition": "manual"
+    }
+  ],
+  "materials": {
+    "html": "30.12.26.html",
+    "pdf": "../pdf_docs/30.12.26.pdf",
+    "tex": "../tex_docs/30.12.26.tex"
+  }
+},
+{
   "date": "2026-12-29",
   "ktpRefs": [],
   "href": "29.12.26.html",

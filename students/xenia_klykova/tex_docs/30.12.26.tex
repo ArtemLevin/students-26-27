@@ -1,0 +1,592 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{helvet}
+  \DeclareFontFamily{T2A}{phv}{}
+  \DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+  \DeclareFontShape{T2A}{phv}{m}{it}{<->ssub*cmss/m/sl}{}
+  \DeclareFontShape{T2A}{phv}{m}{sl}{<->ssub*cmss/m/sl}{}
+  \DeclareFontShape{T2A}{phv}{b}{n}{<->ssub*cmss/bx/n}{}
+  \DeclareFontShape{T2A}{phv}{bx}{n}{<->ssub*cmss/bx/n}{}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Liberation Sans}
+  \setsansfont{Liberation Sans}
+  \usepackage{babel}
+  \babelprovide[import,main]{russian}
+\fi
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{geometry}
+\geometry{a4paper,left=20mm,right=20mm,top=23mm,bottom=22mm,headheight=16pt}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{booktabs,tabularx}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\onehalfspacing
+\raggedright
+\emergencystretch=2em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=*,itemsep=5pt,topsep=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{darkaccent}Теория чисел}
+\fancyhead[R]{\small Ксения Клыкова}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\DeclareMathOperator{\NOD}{\text{НОД}}
+\DeclareMathOperator{\NOK}{\text{НОК}}
+\newcommand{\heading}[1]{\section*{\color{darkaccent}#1}}
+\newcommand{\subheading}[1]{\par\medskip\noindent\textbf{\color{darkaccent}#1}\par}
+\newcommand{\example}[1]{\par\smallskip\noindent\textbf{Пример. #1}\par}
+\tikzset{
+  terminal/.style={ellipse,draw=darkaccent,fill=accent!7,minimum width=36mm,minimum height=10mm,align=center,font=\small},
+  flowstep/.style={rectangle,rounded corners=3pt,draw=darkaccent,fill=accent!5,text width=69mm,minimum height=13mm,align=center,font=\small,inner sep=5pt},
+  decision/.style={diamond,draw=darkaccent,fill=white,aspect=2.2,text width=33mm,align=center,font=\small,inner sep=1.5pt},
+  flow/.style={-{Stealth[length=2.5mm]},thick,draw=darkaccent},
+  note/.style={font=\small,align=center,inner sep=2pt}
+}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{20mm}
+{\large\color{accent}\bfseries МАТЕМАТИКА\par}
+\vspace{12mm}
+{\fontsize{37}{43}\selectfont\bfseries Чек-лист\par}
+\vspace{8mm}
+{\fontsize{24}{31}\selectfont\color{darkaccent}\bfseries Теория чисел:\\делимость, простые числа,\\НОД и НОК\par}
+\vspace{12mm}
+{\large Подготовка к профильному ЕГЭ\par}
+\vspace{15mm}
+{\Large Ксения Клыкова\par}
+\vspace{2mm}
+{\large 30 декабря 2026 г.\par}
+\vfill
+{\large Лёвин Артём Александрович\par}
+{\large эксклюзивно для Ксении Клыковой\par}
+\vspace{9mm}
+\begin{tikzpicture}
+\draw[accent,line width=1.1pt] (0,0) .. controls (3,1.3) and (5,-1.15) .. (8,0.1) .. controls (10,0.8) and (11.4,0.5) .. (13,0);
+\draw[accent!35,line width=.6pt] (0,-.12) .. controls (3,1.0) and (5,-1.05) .. (8,-.04) .. controls (10,.60) and (11.4,.36) .. (13,-.12);
+\end{tikzpicture}
+\vspace*{2mm}
+\end{titlepage}
+
+\heading{1. Делимость и линейные комбинации}
+Для целых чисел $a$ и $m\ne0$ запись $m\mid a$ означает, что существует $k\in\mathbb Z$, при котором $a=mk$. Читается: «$m$ делит $a$».
+
+\subheading{Свойства делимости}
+\begin{itemize}
+\item $m\mid a\Rightarrow m\mid ca$ при любом $c\in\mathbb Z$.
+\item $d\mid m$, $m\mid a\Rightarrow d\mid a$ (транзитивность).
+\item При $c\ne0$: $m\mid a\Longleftrightarrow cm\mid ca$ (масштабирование).
+\item $m\mid a$, $m\mid b\Rightarrow m\mid(ua+vb)$ для любых $u,v\in\mathbb Z$.
+\item $m\mid a$, $m\mid(a+b)\Rightarrow m\mid b$.
+\end{itemize}
+Линейная комбинация позволяет исключить одну из переменных. Подберите целые коэффициенты так, чтобы нужные слагаемые сократились.
+
+\example{Доказательство делимости.}
+Пусть $18\mid(5x+2y)$ и $18\mid(2x+2y)$, где $x,y\in\mathbb Z$. Докажем, что $6\mid x$:
+\[
+18\mid\bigl((5x+2y)-(2x+2y)\bigr)
+\quad\Longrightarrow\quad 18\mid3x.
+\]
+Сокращая общий ненулевой множитель $3$, получаем $6\mid x$.
+
+\example{Закрепление.}
+Пусть $12\mid(7a+5b)$ и $12\mid(3a+5b)$. Вычтем второе выражение из первого:
+\[
+12\mid4a\quad\Longrightarrow\quad 3\mid a.
+\]
+\subheading{Проверяйте}
+Из $m\mid ca$ нельзя автоматически заключать, что $m\mid a$. Например, $6\mid 3\cdot2$, но $6\nmid2$. Сокращайте общий множитель делителя и делимого.
+
+\clearpage
+\heading{2. Простые числа и каноническое разложение}
+Простое число --- натуральное число больше единицы, имеющее ровно два положительных делителя: $1$ и само число. Составное число больше единицы имеет также нетривиальный делитель. Число $1$ не относится ни к простым, ни к составным.
+
+\subheading{Проверка простоты}
+Если натуральное $N>1$ составное, то $N=uv$, где $2\le u\le v$. Значит, $u^2\le N$ и $u\le\sqrt N$. Достаточно проверить делимость на простые числа, не превосходящие $\lfloor\sqrt N\rfloor$ (можно проверять все целые числа от $2$ до этой границы).
+\begin{itemize}
+\item $\lfloor\sqrt{97}\rfloor=9$: числа $2,3,5,7$ не делят $97$, поэтому $97$ простое.
+\item $\lfloor\sqrt{221}\rfloor=14$: $221=13\cdot17$, поэтому число составное. Его квадрат также делится на $17$.
+\item $\lfloor\sqrt{210}\rfloor=14$, но проверка заканчивается уже при делении на $2$.
+\end{itemize}
+\subheading{Основная теорема арифметики}
+Каждое натуральное число $N>1$ единственным образом с точностью до порядка множителей представляется в виде
+\[
+N=p_1^{\alpha_1}p_2^{\alpha_2}\cdots p_s^{\alpha_s},
+\]
+где $p_i$ --- различные простые числа, а $\alpha_i$ --- положительные целые числа. Для сравнения удобно дополнять разложения нулевыми показателями.
+
+Если $A=\prod p_i^{\alpha_i}$ и $B=\prod p_i^{\beta_i}$, то
+\[
+B\mid A\quad\Longleftrightarrow\quad
+\beta_i\le\alpha_i\ \text{для каждого }i.
+\]
+Например, $144=2^4\cdot3^2$, $12=2^2\cdot3$, поэтому $12\mid144$. Число $60=2^2\cdot3\cdot5$ не делит $144$: множитель $5$ отсутствует в разложении $144$.
+
+\clearpage
+\heading{Схема 1. Проверка простоты числа}
+\vspace{8mm}
+\begin{center}
+\begin{tikzpicture}[node distance=8mm and 12mm]
+\node[terminal] (start) {Начало: $N\in\mathbb N$};
+\node[decision,below=of start] (one) {$N=1$?};
+\node[terminal,right=18mm of one] (neither) {Ни простое,\\ни составное};
+\node[flowstep,below=of one] (bound) {$L=\lfloor\sqrt N\rfloor$, $d=2$};
+\node[decision,below=of bound] (limit) {$d\le L$?};
+\node[terminal,right=20mm of limit] (prime) {Простое};
+\node[decision,below=of limit] (test) {$d\mid N$?};
+\node[terminal,right=20mm of test] (comp) {Составное};
+\node[flowstep,below=of test] (next) {$d\gets d+1$};
+\draw[flow] (start)--(one);
+\draw[flow] (one)--node[note,above]{да}(neither);
+\draw[flow] (one)--node[note,right]{нет}(bound);
+\draw[flow] (bound)--(limit);
+\draw[flow] (limit)--node[note,above]{нет}(prime);
+\draw[flow] (limit)--node[note,right]{да}(test);
+\draw[flow] (test)--node[note,above]{да}(comp);
+\draw[flow] (test)--node[note,right]{нет}(next);
+\draw[flow] (next.west)--++(-20mm,0)|-(limit.west);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\heading{3. НОД и НОК через простые множители}
+Для положительных целых $A,B$ наибольший общий делитель $\NOD(A,B)$ делит оба числа; наименьшее общее кратное $\NOK(A,B)$ делится на каждое из них.
+
+При разложениях $A=\prod p_i^{\alpha_i}$, $B=\prod p_i^{\beta_i}$:
+\[
+\NOD(A,B)=\prod p_i^{\min(\alpha_i,\beta_i)},\qquad
+\NOK(A,B)=\prod p_i^{\max(\alpha_i,\beta_i)}.
+\]
+Если множитель отсутствует в одном из разложений, его показатель в этом числе равен нулю.
+
+\example{Числа $72$ и $120$.}
+\[
+72=2^3\cdot3^2,\qquad 120=2^3\cdot3\cdot5.
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lrrrr}
+\toprule
+Простой множитель & $72$ & $120$ & Минимум & Максимум\\
+\midrule
+$2$ & 3 & 3 & 3 & 3\\
+$3$ & 2 & 1 & 1 & 2\\
+$5$ & 0 & 1 & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+\NOD(72,120)=2^3\cdot3=24,\quad
+\NOK(72,120)=2^3\cdot3^2\cdot5=360.
+\]
+\example{Числа $252$ и $105$.}
+\[
+252=2^2\cdot3^2\cdot7,\qquad105=3\cdot5\cdot7.
+\]
+\[
+\NOD(252,105)=3\cdot7=21,\qquad
+\NOK(252,105)=2^2\cdot3^2\cdot5\cdot7=1260.
+\]
+\subheading{Связь НОД и НОК}
+Для двух положительных целых чисел выполняется
+\[
+\boxed{\NOD(A,B)\cdot\NOK(A,B)=AB.}
+\]
+Например, $24\cdot360=72\cdot120=8640$. Формула позволяет найти НОК по известному НОД или наоборот. Для трёх чисел в таком виде она в общем случае неверна.
+
+\clearpage
+\heading{4. Алгоритм Евклида}
+Алгоритм основан на неизменности множества общих делителей при замене одного числа разностью этого числа и целого кратного другого:
+\[
+\NOD(A,B)=\NOD(B,A-kB),\qquad k\in\mathbb Z.
+\]
+Для целых аргументов НОД понимается как положительный общий делитель, а $\NOD(A,0)=|A|$ при $A\ne0$.
+
+Если $A=Bq+r$, где $0\le r<B$, то
+\[
+\NOD(A,B)=\NOD(B,r).
+\]
+\textbf{Почему это верно?} Каждый общий делитель $A$ и $B$ делит $A-qB=r$. Каждый общий делитель $B$ и $r$ делит $Bq+r=A$. Множества общих делителей совпадают.
+
+\example{НОД чисел $252$ и $105$.}
+\[
+\begin{aligned}
+252&=105\cdot2+42,\\
+105&=42\cdot2+21,\\
+42&=21\cdot2+0.
+\end{aligned}
+\]
+Последний ненулевой остаток равен $21$, следовательно, $\NOD(252,105)=21$.
+
+\example{НОД чисел $72$ и $120$.}
+Начинаем с большего числа:
+\[
+120=72\cdot1+48,\qquad
+72=48\cdot1+24,\qquad
+48=24\cdot2+0.
+\]
+Поэтому $\NOD(72,120)=24$.
+
+\subheading{На что обратить внимание}
+В каждом новом делении прежний делитель становится делимым, а остаток --- новым делителем. Остатки уменьшаются, поэтому процесс обязательно завершается. При нулевом остатке ответом служит текущий ненулевой делитель.
+
+\clearpage
+\heading{Схема 2. Алгоритм Евклида}
+\vspace{8mm}
+\begin{center}
+\begin{tikzpicture}[node distance=10mm and 16mm]
+\node[terminal] (start) {Начало: $A,B>0$};
+\node[flowstep,below=of start] (sort) {При необходимости поменять местами: $A\ge B$};
+\node[flowstep,below=of sort] (div) {Разделить с остатком:\\$A=Bq+r$, $0\le r<B$};
+\node[decision,below=of div] (zero) {$r=0$?};
+\node[flowstep,right=15mm of zero,text width=38mm] (shift) {$A\gets B$\\$B\gets r$};
+\node[terminal,below=of zero] (end) {$\NOD=B$};
+\draw[flow] (start)--(sort);
+\draw[flow] (sort)--(div);
+\draw[flow] (div)--(zero);
+\draw[flow] (zero)--node[note,right]{да}(end);
+\draw[flow] (zero)--node[note,above]{нет}(shift);
+\draw[flow] (shift.north)|-(div.east);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\heading{5. Взаимно простые числа}
+Числа $A$ и $B$ называются взаимно простыми, если $\NOD(A,B)=1$. Они могут по отдельности быть составными. Например, $8$ и $15$ взаимно просты.
+
+\subheading{Как доказать взаимную простоту выражений}
+Пусть $n\in\mathbb N$, $P=14n+9$, $Q=7n+4$. С помощью линейной комбинации исключим $n$:
+\[
+P-2Q=(14n+9)-2(7n+4)=1.
+\]
+Каждый общий положительный делитель $P$ и $Q$ делит $1$, поэтому
+\[
+\NOD(P,Q)=\NOD(Q,1)=1.
+\]
+Таким образом, числа взаимно просты при каждом натуральном $n$.
+
+\example{Выражения $11n+5$ и $22n+11$.}
+\[
+(22n+11)-2(11n+5)=1.
+\]
+Следовательно,
+\[
+\NOD(11n+5,22n+11)=1.
+\]
+В записи НОД всегда сохраняйте два аргумента. Сначала покажите переход к паре чисел, одно из которых равно единице, и затем запишите ответ.
+
+\subheading{Общий способ исключения неизвестной}
+Если $P=an+b$, $Q=cn+e$, то
+\[
+cP-aQ=c(an+b)-a(cn+e)=cb-ae.
+\]
+Поэтому для любого положительного общего делителя $d$ чисел $P,Q$:
+\[
+d\mid(cb-ae).
+\]
+Если $cb-ae=\pm1$, то $\NOD(P,Q)=1$. Если константа имеет больший модуль, она ограничивает возможные общие делители, но их ещё нужно проверить. При нулевой константе такой переход ограничения не даёт.
+
+\clearpage
+\heading{6. Общие делители выражений с параметром}
+\example{Найдём НОД чисел $P=3n+2$ и $Q=8n+3$.}
+Пусть $n\in\mathbb N$. Получаем
+\[
+8P-3Q=8(3n+2)-3(8n+3)=7.
+\]
+Значит, любой положительный общий делитель делит $7$. Возможны только значения $\NOD(P,Q)=1$ или $7$.
+
+\subheading{Шаг 1. Найти нужный остаток}
+Чтобы НОД был равен $7$, необходимо, чтобы $7\mid P$. Проверим остатки $n$ от деления на $7$:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Остаток $n$ & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Остаток $3n+2$ & 2 & 5 & 1 & 4 & \textbf{0} & 3 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Подходит $n=7t+4$, где $t\in\mathbb Z$ и $n\ge1$ (то есть $t\ge0$).
+\subheading{Шаг 2. Проверить оба числа}
+\[
+P=3(7t+4)+2=7(3t+2),
+\quad Q=8(7t+4)+3=7(8t+5).
+\]
+Оба числа делятся на $7$. При остальных остатках хотя бы $P$ не делится на $7$. Итак,
+\[
+\NOD(P,Q)=
+\begin{cases}
+7,&n=7t+4,\\
+1,&\text{при остальных натуральных }n.
+\end{cases}
+\]
+\subheading{Ключевое различие}
+Из $d\mid7$ следует лишь, что $d$ равен $1$ или $7$. Чтобы утверждать, что $7$ является общим делителем, нужно установить делимость обоих выражений на $7$. Так доказывается и необходимость, и достаточность найденного условия.
+
+\clearpage
+\heading{7. Восстановление чисел по НОД и НОК}
+Пусть $A,B$ --- натуральные числа, $D=\NOD(A,B)$, $M=\NOK(A,B)$. Тогда
+\[
+A=Dx,\qquad B=Dy,\qquad \NOD(x,y)=1.
+\]
+Из равенства $DM=AB$ получаем
+\[
+DM=D^2xy\quad\Longrightarrow\quad
+\boxed{xy=\frac MD},\qquad M=Dxy.
+\]
+Пара существует тогда и только тогда, когда $D\mid M$. Достаточность видна по паре $(A,B)=(D,M)$.
+\example{Найдём все неупорядоченные пары, если $D=12$, $M=360$.}
+Пишем $A=12x$, $B=12y$, где $\NOD(x,y)=1$. Тогда
+\[
+xy=\frac{360}{12}=30=2\cdot3\cdot5.
+\]
+Переберём все пары множителей с $x\le y$ и оставим взаимно простые:
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{rrrr}
+\toprule
+$x$ & $y$ & $A=12x$ & $B=12y$\\
+\midrule
+1 & 30 & 12 & 360\\
+2 & 15 & 24 & 180\\
+3 & 10 & 36 & 120\\
+5 & 6 & 60 & 72\\
+\bottomrule
+\end{tabular}
+\end{center}
+Все четыре пары подходят. Для полноты рассмотрены все делители $x\le\sqrt{30}$. Аналогичный результат можно получить распределением простых множителей $30$ между $x$ и $y$.
+
+\example{Закрепление: $D=8$, $M=240$.}
+Здесь также $xy=30$. После умножения пар $(1,30),(2,15),(3,10),(5,6)$ на $8$ получаем $(8,240),(16,120),(24,80),(40,48)$.
+\textbf{Важно:} $x$ и $y$ должны быть взаимно простыми; каждое из них может быть составным или равным $1$.
+
+\clearpage
+\heading{Схема 3. Все пары по НОД и НОК}
+\begin{center}
+\begin{tikzpicture}[node distance=7mm and 10mm]
+\node[terminal] (start) {Начало: $D,M>0$};
+\node[decision,below=of start] (check) {$D\mid M$?};
+\node[terminal,right=15mm of check] (no) {Пар нет};
+\node[flowstep,below=of check] (setup) {$K=M/D$; взять $x=1$;\\список пар пуст};
+\node[decision,below=of setup] (bound) {$x\le\lfloor\sqrt K\rfloor$?};
+\node[terminal,right=15mm of bound] (end) {Выдать\\список пар};
+\node[decision,below=of bound] (div) {$x\mid K$?};
+\node[flowstep,below=of div] (y) {$y=K/x$};
+\node[decision,below=of y] (gcd) {$\NOD(x,y)=1$?};
+\node[flowstep,below=of gcd] (add) {Добавить пару $(Dx,Dy)$};
+\node[flowstep,below=of add,text width=28mm] (inc) {$x\gets x+1$};
+\draw[flow] (start)--(check);
+\draw[flow] (check)--node[note,above]{нет}(no);
+\draw[flow] (check)--node[note,right]{да}(setup);
+\draw[flow] (setup)--(bound);
+\draw[flow] (bound)--node[note,above]{нет}(end);
+\draw[flow] (bound)--node[note,right]{да}(div);
+\draw[flow] (div)--node[note,right]{да}(y);
+\draw[flow] (y)--(gcd);
+\draw[flow] (gcd)--node[note,right]{да}(add);
+\draw[flow] (add)--(inc);
+\draw[flow] (div.west)--node[note,above]{нет} ++(-20mm,0)|-([yshift=1mm]inc.west);
+\draw[flow] (gcd.east)--node[note,above]{нет} ++(20mm,0)|-([yshift=1mm]inc.east);
+\draw[flow] (inc.south)--++(0,-5mm)-|([xshift=-40mm]bound.west)--(bound.west);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\section*{\textcolor{accent}{Тренировочный блок}}
+\begin{enumerate}
+\item Известно, что $20\mid(9a+3b)$ и $20\mid(5a+3b)$, где $a,b\in\mathbb Z$. Докажите, что $5\mid a$.
+\item Определите, является ли число $137$ простым. Обоснуйте достаточность проведённой проверки делителей.
+\item Разложите число $540$ на простые множители и определите, делится ли оно на $90$.
+\item Найдите НОД и НОК чисел $168$ и $210$, используя их канонические разложения.
+\item Найдите НОД чисел $391$ и $299$ с помощью алгоритма Евклида.
+\item Для двух натуральных чисел $A$ и $B$ известно, что их НОД равен $18$, НОК равен $630$, причём $A=90$. Найдите $B$.
+\item Докажите, что числа $8n+5$ и $16n+11$ взаимно просты при любом натуральном $n$.
+\item Найдите все натуральные $n$, при которых НОД чисел $4n+3$ и $9n+5$ равен $7$.
+\item Найдите все натуральные $n$, при которых НОД чисел $5n+1$ и $7n+3$ равен $4$.
+\item Найдите все неупорядоченные пары натуральных чисел $A,B$, для которых НОД равен $12$, а НОК равен $720$.
+\end{enumerate}
+
+\clearpage
+\section*{\textcolor{accent}{Ответы}}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{rX}
+\toprule
+№ & Ответ\\
+\midrule
+1 & $5\mid a$.\\
+2 & Простое.\\
+3 & $540=2^2\cdot3^3\cdot5$; да, $90\mid540$.\\
+4 & НОД $=42$, НОК $=840$.\\
+5 & $23$.\\
+6 & $B=126$.\\
+7 & $\NOD(8n+5,16n+11)=1$.\\
+8 & $n=7t+1$, $t\in\mathbb Z_{\ge0}$.\\
+9 & $n=8t+7$, $t\in\mathbb Z_{\ge0}$.\\
+10 & $(12,720)$; $(36,240)$; $(48,180)$; $(60,144)$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\subheading{Итоговая памятка}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Если требуется & Что делать\\
+\midrule
+Доказать делимость & Подберите линейную комбинацию.\\
+Проверить простоту & Проверьте делители до $\lfloor\sqrt N\rfloor$.\\
+Вычислить НОД и НОК & Используйте минимальные и максимальные степени простых множителей.\\
+Найти НОД больших чисел & Примените алгоритм Евклида.\\
+Найти общий делитель выражений & Исключите переменную и проверьте возможные делители по остаткам.\\
+Восстановить пару чисел & Разложите $M/D$ на взаимно простые множители.\\
+\bottomrule
+\end{tabularx}
+\end{document}
+
+% HAOS-BEGIN
+% {
+%   "format": "haos-material-1",
+%   "type": "checklist",
+%   "assignmentId": "xenia_klykova/2026-12-30",
+%   "input": {
+%     "teacherKey": null,
+%     "timezone": null,
+%     "hasFigures": false,
+%     "plan": {
+%       "version": 1,
+%       "studentKey": null,
+%       "checklistId": null,
+%       "subject": "math",
+%       "mode": "A",
+%       "days": [
+%         {
+%           "exercises": 10,
+%           "formulas": 0,
+%           "parts": []
+%         }
+%       ]
+%     },
+%     "blocks": [
+%       {
+%         "tasks": [
+%           {
+%             "stream": "exercise",
+%             "number": 1,
+%             "part": 0,
+%             "statement": "Известно, что $20\\mid(9a+3b)$ и $20\\mid(5a+3b)$, где $a,b\\in\\mathbb Z$. Докажите, что $5\\mid a$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 2,
+%             "part": 0,
+%             "statement": "Определите, является ли число $137$ простым. Обоснуйте достаточность проведённой проверки делителей.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 3,
+%             "part": 0,
+%             "statement": "Разложите число $540$ на простые множители и определите, делится ли оно на $90$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 4,
+%             "part": 0,
+%             "statement": "Найдите НОД и НОК чисел $168$ и $210$, используя их канонические разложения.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 5,
+%             "part": 0,
+%             "statement": "Найдите НОД чисел $391$ и $299$ с помощью алгоритма Евклида.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 6,
+%             "part": 0,
+%             "statement": "Для двух натуральных чисел $A$ и $B$ известно, что их НОД равен $18$, НОК равен $630$, причём $A=90$. Найдите $B$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 7,
+%             "part": 0,
+%             "statement": "Докажите, что числа $8n+5$ и $16n+11$ взаимно просты при любом натуральном $n$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 8,
+%             "part": 0,
+%             "statement": "Найдите все натуральные $n$, при которых НОД чисел $4n+3$ и $9n+5$ равен $7$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 9,
+%             "part": 0,
+%             "statement": "Найдите все натуральные $n$, при которых НОД чисел $5n+1$ и $7n+3$ равен $4$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 10,
+%             "part": 0,
+%             "statement": "Найдите все неупорядоченные пары натуральных чисел $A,B$, для которых НОД равен $12$, а НОК равен $720$.",
+%             "obligation": null
+%           }
+%         ]
+%       }
+%     ]
+%   }
+% }
+% HAOS-END
+
+% LESSON_METADATA_BEGIN
+% {
+%   "version": 1,
+%   "studentId": "xenia_klykova",
+%   "lessonDate": "2026-12-30",
+%   "title": "Теория чисел: делимость, простые числа, НОД и НОК",
+%   "skills": [
+%     {
+%       "competencyId": "t19_divisibility",
+%       "relation": "practiced",
+%       "basis": "Разделы 1, 3–7: линейные комбинации, вычисление НОД и НОК, доказательство взаимной простоты и поиск общих делителей."
+%     },
+%     {
+%       "competencyId": "t19_primes",
+%       "relation": "practiced",
+%       "basis": "Раздел 2: проверка простоты числа 221, разложение на простые множители."
+%     },
+%     {
+%       "competencyId": "t19_remainders",
+%       "relation": "practiced",
+%       "basis": "Разделы 4 и 6: деление с остатком в алгоритме Евклида и поиск класса остатков параметра."
+%     }
+%   ]
+% }
+% LESSON_METADATA_END
