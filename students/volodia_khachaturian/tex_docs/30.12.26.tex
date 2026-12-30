@@ -1,0 +1,541 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{helvet}
+  \DeclareFontFamily{T2A}{phv}{}
+  \DeclareFontShape{T2A}{phv}{m}{n}{<->ssub*cmss/m/n}{}
+  \DeclareFontShape{T2A}{phv}{bx}{n}{<->ssub*cmss/bx/n}{}
+  \DeclareFontShape{T2A}{phv}{m}{it}{<->ssub*cmss/m/sl}{}
+\else
+  \usepackage{fontspec}
+  \setsansfont{Liberation Sans}
+\fi
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{icomma}
+\usepackage[margin=23mm,headheight=25pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric}
+\usepackage{tkz-euclide}
+\usepackage{tabularx,booktabs,enumitem,fancyhdr,setspace,parskip}
+\definecolor{accent}{HTML}{008080}
+\definecolor{darkaccent}{HTML}{004D4D}
+\definecolor{textgray}{HTML}{333333}
+\color{textgray}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\raggedright
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{label=\textbf{\arabic*.},leftmargin=*,itemsep=6pt,topsep=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Закон сохранения энергии}
+\fancyhead[R]{\small Володя Хачатурян}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\theme}[1]{\par\vspace{2pt}{\Large\color{darkaccent}\textbf{#1}}\par\vspace{3pt}{\color{accent}\rule{\linewidth}{0.6pt}}\par\vspace{3pt}}
+\makeatletter
+\renewcommand{\section}{\@ifstar{\theme}{\theme}}
+\makeatother
+\newcommand{\example}[1]{\par\medskip{\large\color{darkaccent}\textbf{#1}}\par}
+\newcommand{\unit}[1]{\,\text{#1}}
+\newcommand{\gval}{g=10\unit{м/с}^{2}}
+\tkzSetUpLine[line width=1pt,color=accent]
+\tkzSetUpPoint[color=accent,fill=accent,size=3]
+\tkzSetUpLabel[color=black,font=\small]
+\tikzset{flowstart/.style={ellipse,draw=accent,thick,align=center,minimum width=38mm,minimum height=10mm,font=\small},flowaction/.style={rectangle,rounded corners=3pt,draw=accent,thick,align=center,text width=69mm,minimum height=12mm,inner sep=5pt,font=\small},flowdecision/.style={diamond,aspect=2.3,draw=accent,thick,align=center,text width=42mm,inner sep=2pt,font=\small},flowarrow/.style={-{Stealth[length=2.7mm]},thick,draw=darkaccent}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{29mm}
+{\large\color{darkaccent} ФИЗИКА\par}
+\vspace{15mm}
+{\LARGE Чек-лист\par}
+\vspace{12mm}
+{\Huge\color{accent} Закон сохранения\\[2mm] механической энергии\par}
+\vspace{10mm}
+{\large Подготовка к ОГЭ по физике\par}
+\vfill
+{\Large Володя Хачатурян\par}
+\vspace{6mm}
+{\large 30 декабря 2026 г.\par}
+\vspace{13mm}
+{\normalsize Лёвин Артём Александрович\\эксклюзивно для Володи Хачатуряна\par}
+\vspace{14mm}
+\begin{tikzpicture}
+\draw[accent,line width=0.8pt] (0,0) .. controls (2,0.65) and (4,-0.65) .. (6,0)
+ .. controls (8,0.65) and (10,-0.65) .. (12,0);
+\fill[darkaccent] (6,0) circle (1.4pt);
+\end{tikzpicture}
+\vspace{10mm}
+\end{titlepage}
+\setcounter{page}{1}
+
+\theme{1. Энергия и её превращения}
+Механическая энергия связана с движением тела и его положением. На занятии учитываем кинетическую энергию и потенциальную энергию взаимодействия тела с Землёй.
+
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Величина & Формула & Смысл \\
+\midrule
+Кинетическая & $E_k=\dfrac{mv^2}{2}$ & Энергия движения. При $v=0$ она равна нулю.\\
+Потенциальная & $E_p=mgh$ & Энергия, связанная с высотой $h$ относительно выбранного уровня.\\
+Механическая & $E=E_k+E_p$ & Сумма учитываемых механических энергий.\\
+Импульс (модуль) & $p=mv$ & Масса, умноженная на модуль скорости.\\
+\bottomrule
+\end{tabularx}
+
+В этих формулах $m$ --- масса в кг, $v$ --- скорость в м/с, $h$ --- высота в м, $g$ --- ускорение свободного падения. Энергия измеряется в джоулях (Дж), импульс --- в кг$\cdot$м/с. В расчётах пособия принимаем $\gval$.
+
+\example{Закон сохранения механической энергии}
+Если трением и сопротивлением воздуха можно пренебречь, упругих взаимодействий нет и внешнего разгона нет, то
+\[
+\boxed{\frac{mv_A^2}{2}+mgh_A=\frac{mv_B^2}{2}+mgh_B.}
+\]
+Уровень отсчёта высоты выбирайте один раз для всех состояний. При одинаковой массе можно сократить $m$ и умножить равенство на 2:
+\[
+v_A^2+2gh_A=v_B^2+2gh_B.
+\]
+Смысл закона: при подъёме без дополнительных источников энергии кинетическая энергия уменьшается, потенциальная возрастает; при спуске происходит обратное превращение.
+
+\example{Если есть сопротивление}
+При потерях механической энергии $E_{\text{потерь}}>0$ запишите
+\[
+E_A=E_B+E_{\text{потерь}},\qquad E_B<E_A.
+\]
+При этом полная энергия сохраняется: часть механической энергии переходит во внутреннюю энергию тела и окружающей среды.
+
+\clearpage
+\theme{2. Алгоритм решения}
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+\node[flowstart] (start) {Начало};
+\node[flowaction,below=of start] (choose) {Выберите состояния $A$ и $B$; задайте общий нулевой уровень высоты};
+\node[flowaction,below=of choose] (energy) {Отметьте $h_A,h_B,v_A,v_B$; определите энергии в каждой точке};
+\node[flowdecision,below=of energy] (loss) {Потерями можно пренебречь?};
+\node[flowaction,below left=12mm and -8mm of loss,text width=56mm] (ideal) {Запишите $E_A=E_B$};
+\node[flowaction,below right=12mm and -8mm of loss,text width=56mm] (real) {Учтите потери: \\$E_A=E_B+E_{\text{потерь}}$};
+\node[flowaction,below=35mm of loss] (solve) {Подставьте формулы; выразите искомую величину};
+\node[flowdecision,below=of solve] (check) {Данные и результат физически допустимы?};
+\node[flowaction,below=of check] (answer) {Укажите числовой ответ и единицу измерения};
+\node[flowstart,below=of answer] (end) {Конец};
+\draw[flowarrow] (start)--(choose);
+\draw[flowarrow] (choose)--(energy);
+\draw[flowarrow] (energy)--(loss);
+\draw[flowarrow] (loss.west)-| node[pos=.27,above,font=\small]{да} (ideal.north);
+\draw[flowarrow] (loss.east)-| node[pos=.27,above,font=\small]{нет} (real.north);
+\draw[flowarrow] (ideal.south) |- (solve.west);
+\draw[flowarrow] (real.south) |- (solve.east);
+\draw[flowarrow] (solve)--(check);
+\draw[flowarrow] (check)--node[right,font=\small]{да}(answer);
+\draw[flowarrow] (answer)--(end);
+\draw[flowarrow] (check.west) -- ++(-4.3,0) node[midway,above,font=\small]{нет} |- (choose.west);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\theme{3. Вертикальное движение}
+\example{Пример 1. Бросок с поверхности земли}
+Тело массой 1 кг бросили вертикально вверх. Оно вернулось на ту же высоту с кинетической энергией 200 Дж. Сопротивлением воздуха пренебрегаем. Найдём начальную скорость.
+
+При подъёме $E_k$ переходит в $E_p$, а при падении происходит обратное превращение. Начальная и конечная высоты одинаковы:
+\[
+E_{k0}=E_{k\text{кон}}=200\unit{Дж},\qquad
+v_0=\sqrt{\frac{2E_{k0}}{m}}=\sqrt{\frac{2\cdot200}{1}}=20\unit{м/с}.
+\]
+\textbf{Ответ:} 20 м/с. При сопротивлении воздуха скорость возвращения была бы меньше начальной.
+
+\example{Пример 2. Скорость на промежуточной высоте}
+Тело поднялось до максимальной высоты 20 м. Найдём его скорость на высоте 10 м без сопротивления воздуха.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.95cm,>=Stealth]
+\draw[gray!65] (-.25,0)--(7.7,0);
+\draw[accent,dashed] (-.25,1.55)--(7.7,1.55);
+\draw[accent,dashed] (-.25,3.1)--(7.7,3.1);
+\foreach \y/\n/\txt in {0/A/{$h_A=0$},1.55/B/{$h_B=10\unit{м}$},3.1/C/{$h_C=20\unit{м}$}} {
+\fill[darkaccent] (2.1,\y) circle (2.8pt);
+\node[left] at (1.95,\y+.15) {\n};
+\node[right,fill=white,inner sep=2pt] at (4.3,\y) {\txt};
+}
+\draw[->,thick,accent] (2.1,.12)--(2.1,1.24) node[midway,right] {$v_A$};
+\draw[->,thick,accent] (2.1,1.67)--(2.1,2.38) node[midway,right] {$v_B$};
+\node[above right] at (2.12,3.1) {$v_C=0$};
+\end{tikzpicture}
+\end{center}
+Удобнее сравнить $B$ и $C$: в верхней точке скорость равна нулю.
+\[
+\frac{mv_B^2}{2}+mg h_B=mg h_C
+\quad\Longrightarrow\quad
+v_B=\sqrt{2g(h_C-h_B)}.
+\]
+\[
+v_B=\sqrt{2\cdot10\cdot(20-10)}=\sqrt{200}\approx14{,}1\unit{м/с}.
+\]
+\textbf{Ответ:} 14,1 м/с (до десятых).
+
+\clearpage
+\theme{4. Движение по гладкой наклонной плоскости}
+\example{Пример 3. Спуск с ненулевой начальной скоростью}
+Санки начали движение с вершины горки со скоростью 2 м/с, а у подножия достигли скорости 8 м/с. Трения нет. Найдём высоту горки.
+
+\begin{center}
+\begin{tikzpicture}[scale=1,>=Stealth]
+\draw[thick,accent] (0,2.4)--(6,0)--(7,0);
+\draw[dashed,gray] (0,2.4)--(0,0)--(6,0);
+\draw[<->,darkaccent] (-.55,0)--node[left]{$h$}(-.55,2.4);
+\fill[darkaccent] (0,2.4) circle (2.6pt) node[above left]{$A$};
+\fill[darkaccent] (6,0) circle (2.6pt) node[below]{$B$};
+\draw[->,accent,thick] (.2,2.53)--(1.4,2.05) node[above right]{$v_A=2\unit{м/с}$};
+\draw[->,accent,thick] (6.1,.22)--(7.2,.22) node[above]{$v_B=8\unit{м/с}$};
+\end{tikzpicture}
+\end{center}
+У вершины есть обе энергии, у подножия $h_B=0$:
+\[
+mgh+\frac{mv_A^2}{2}=\frac{mv_B^2}{2}.
+\]
+Сократим массу, умножим на 2 и выразим высоту:
+\[
+h=\frac{v_B^2-v_A^2}{2g}
+=\frac{8^2-2^2}{2\cdot10}
+=3\unit{м}.
+\]
+\textbf{Ответ:} 3 м.
+
+\example{Пример 4. Подъём с ненулевой конечной скоростью}
+Шайба скользит вверх по гладкой ледяной горке. На высоте 10 м её скорость равна 5 м/с. Найдём начальную скорость у подножия.
+\[
+\frac{mv_0^2}{2}=\frac{mv^2}{2}+mgh
+\quad\Longrightarrow\quad
+v_0=\sqrt{v^2+2gh}.
+\]
+\[
+v_0=\sqrt{5^2+2\cdot10\cdot10}=15\unit{м/с}.
+\]
+\textbf{Ответ:} 15 м/с. При подъёме часть кинетической энергии превращается в потенциальную; скорость уменьшается.
+
+\clearpage
+\theme{5. Импульс и энергия}
+\example{Пример 5. Шайба спускается из состояния покоя}
+Масса шайбы равна $m$, высота гладкой горки --- $h$. Найдём кинетическую энергию и модуль импульса у подножия. Используем закон сохранения энергии:
+\[
+E_{kB}=mgh,\qquad
+mgh=\frac{mv_B^2}{2}.
+\]
+Второе равенство позволяет найти скорость:
+\[
+v_B=\sqrt{2gh},\qquad
+\boxed{p_B=m\sqrt{2gh}.}
+\]
+\textbf{Вывод:} для расчёта кинетической энергии у подножия достаточно массы и высоты; для импульса дополнительно выразите скорость из закона сохранения энергии.
+
+\example{Пример 6. Известны энергия и высота}
+Шайба движется вверх по гладкой наклонной плоскости, имея начальную кинетическую энергию $E_k$, и останавливается на высоте $H>0$. Выразим её массу и модуль начального импульса через $E_k$, $g$ и $H$.
+\[
+E_k=mgH\quad\Longrightarrow\quad m=\frac{E_k}{gH}.
+\]
+Из равенства $mv_0^2/2=mgH$ получаем $v_0=\sqrt{2gH}$.
+Тогда
+\[
+\begin{aligned}
+p_0&=mv_0=\frac{E_k}{gH}\sqrt{2gH}\\[2mm]
+&=E_k\sqrt{\frac{2gH}{g^2H^2}}
+=\boxed{E_k\sqrt{\frac{2}{gH}}}.
+\end{aligned}
+\]
+\textbf{Математический приём.} Если $a>0$, то $\sqrt b/a=\sqrt{b/a^2}$ при $b\geq0$. Внося положительный множитель под квадратный корень, возводите его в квадрат.
+
+\textbf{Важно:} формула $p=mv$ даёт модуль импульса для известной скорости. Вектор импульса направлен по скорости. Закон сохранения импульса для решения этих задач не требуется.
+
+\clearpage
+\theme{6. Когда важен угол наклона}
+\example{Пример 7. Максимальная высота подъёма}
+Автомобиль движется с выключенным двигателем со скоростью 20 м/с и поднимается по гладкому склону под углом $30^\circ$ к горизонту. Найдём высоту, на которой он остановится, пренебрегая также энергией вращения колёс.
+\[
+\frac{mv_0^2}{2}=mgh_{\max}
+\quad\Longrightarrow\quad
+h_{\max}=\frac{20^2}{2\cdot10}=20\unit{м}.
+\]
+Угол не влияет на высоту подъёма в данной модели.
+
+\example{Пример 8. Известна длина пути вдоль склона}
+Автомобиль с начальной скоростью 30 м/с движется без потерь вверх по склону под углом $30^\circ$. Найдём скорость после прохождения 50 м вдоль наклонной плоскости.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.02]
+\tkzDefPoint(0,0){A}
+\tkzDefPoint(6,0){C}
+\tkzDefPoint(6,{6/sqrt(3)}){B}
+\tkzDrawSegments(A,B A,C)
+\tkzDrawSegment[dashed,color=gray](B,C)
+\tkzMarkAngle[size=.9,color=accent](C,A,B)
+\tkzLabelAngle[pos=1.25](C,A,B){$30^\circ$}
+\tkzMarkRightAngle[size=.23](A,C,B)
+\tkzDrawPoints(A,B)
+\tkzLabelPoints[below left](A)
+\tkzLabelPoints[above](B)
+\node[above left] at ($(A)!.54!(B)$) {$s=50\unit{м}$};
+\node[right] at ($(B)!.5!(C)$) {$h=25\unit{м}$};
+\end{tikzpicture}
+\end{center}
+Найдём вертикальную высоту: $h=s\sin30^\circ=50\cdot\tfrac12=25\unit{м}$.
+\[
+v_0^2=v^2+2gh
+\quad\Longrightarrow\quad
+v=\sqrt{30^2-2\cdot10\cdot25}=20\unit{м/с}.
+\]
+\textbf{Ответ:} 20 м/с. При известных высотах идеальная модель не зависит от формы траектории; если задан путь вдоль склона, высоту находят геометрически.
+
+\clearpage
+\theme{7. Самопроверка перед тренировкой}
+Проверьте, можете ли Вы:
+\begin{itemize}
+\item объяснить, когда сохраняется механическая энергия;
+\item выбрать общий нулевой уровень потенциальной энергии;
+\item определить, какие энергии присутствуют в каждой точке;
+\item записать равенство энергий и выразить нужную величину;
+\item перейти от энергии к скорости, затем к модулю импульса;
+\item отличить высоту подъёма от длины наклонной плоскости.
+\end{itemize}
+\example{Типичные ошибки}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+На что обратить внимание & Как проверить себя \\
+\midrule
+Начальная скорость после толчка & Если тело уже движется, оставьте $mv_0^2/2$ в начальном состоянии.\\
+Высота и путь по склону & В формуле $mgh$ нужна вертикальная высота; при угле $\alpha$ она равна $s\sin\alpha$.\\
+Квадрат скорости & После выражения $v^2$ извлеките корень. Скорость как модуль неотрицательна.\\
+Импульс и энергия & $p=mv$, а $E_k=mv^2/2$; единицы измерения различны.\\
+Потери механической энергии & При сопротивлении равенство $E_A=E_B$ без поправки неприменимо.\\
+Округление & Округляйте в конце; например, $\sqrt{200}\approx14{,}1$.\\
+\bottomrule
+\end{tabularx}
+
+\example{Краткий справочник}
+\[
+\begin{aligned}
+v_{\text{спуск}}&=\sqrt{v_0^2+2gh},&
+v_{\text{подъём}}&=\sqrt{v_0^2-2gh},\\
+h_{\max}&=\frac{v_0^2}{2g},&
+p&=mv.
+\end{aligned}
+\]
+Для первых трёх формул используется модель без потерь и внешнего разгона. Если подкоренное выражение для подъёма отрицательно, заданная высота недостижима при данной начальной скорости.
+
+\clearpage
+\section*{Тренировочный блок}
+\begin{enumerate}
+\item Тело массой $2\,\text{кг}$ бросили вертикально вверх с поверхности земли. При возвращении на землю его кинетическая энергия составила $144\,\text{Дж}$. Сопротивлением воздуха пренебречь. Найдите начальную скорость тела.
+\item Мяч, брошенный вертикально вверх с земли, достиг максимальной высоты $25\,\text{м}$. Найдите модуль его скорости на высоте $5\,\text{м}$. Сопротивлением воздуха пренебречь, $g=10\,\text{м/с}^{2}$.
+\item Небольшая шайба начинает скользить из состояния покоя с вершины гладкой горки высотой $7{,}2\,\text{м}$. Найдите скорость шайбы у подножия. Примите $g=10\,\text{м/с}^{2}$.
+\item Санкам сообщили скорость $4\,\text{м/с}$ на вершине гладкой горки. У подножия скорость санок стала равна $14\,\text{м/с}$. Найдите высоту горки. Примите $g=10\,\text{м/с}^{2}$.
+\item Шайба движется вверх по гладкому склону и на высоте $8\,\text{м}$ имеет скорость $6\,\text{м/с}$. Найдите скорость шайбы у подножия склона. Примите $g=10\,\text{м/с}^{2}$.
+\item Тело влетает на гладкий склон под углом $30^\circ$ к горизонту со скоростью $18\,\text{м/с}$. На какую максимальную вертикальную высоту относительно подножия оно поднимется? Примите $g=10\,\text{м/с}^{2}$.
+\item Сани движутся вверх по гладкой наклонной плоскости, образующей угол $30^\circ$ с горизонтом. У подножия их скорость равна $25\,\text{м/с}$. Найдите скорость саней после прохождения $40\,\text{м}$ вдоль склона. Примите $g=10\,\text{м/с}^{2}$.
+\item Шайба массой $0{,}8\,\text{кг}$ соскальзывает из состояния покоя с гладкой горки высотой $5\,\text{м}$. Найдите модуль импульса шайбы у подножия. Примите $g=10\,\text{м/с}^{2}$.
+\item Шайба, обладающая начальной кинетической энергией $E_k$, скользит вверх по гладкой горке и останавливается на вертикальной высоте $H$ относительно точки старта. Выразите модуль начального импульса шайбы через $E_k$, $g$ и $H$.
+\item Тело массой $2\,\text{кг}$ бросили вертикально вверх с поверхности земли со скоростью $15\,\text{м/с}$. При возвращении на землю его кинетическая энергия составила $144\,\text{Дж}$. Какую механическую энергию тело потеряло за весь полёт из-за сопротивления воздуха?
+\end{enumerate}
+
+\clearpage
+\section*{Ответы}
+\begin{tabularx}{\linewidth}{@{}r X@{}}
+\toprule
+Номер & Ответ \\
+\midrule
+1 & $12\unit{м/с}$ \\
+2 & $20\unit{м/с}$ \\
+3 & $12\unit{м/с}$ \\
+4 & $9\unit{м}$ \\
+5 & $14\unit{м/с}$ \\
+6 & $16{,}2\unit{м}$ \\
+7 & $15\unit{м/с}$ \\
+8 & $8\unit{кг}\cdot\text{м/с}$ \\
+9 & $E_k\sqrt{\dfrac{2}{gH}}$ \\
+10 & $81\unit{Дж}$ \\
+\bottomrule
+\end{tabularx}
+
+\vspace{8mm}
+Перед сверкой с ответами запишите исходное равенство энергий, выразите искомую величину в общем виде, выполните подстановку и проверьте единицы измерения.
+\end{document}
+
+% HAOS-BEGIN
+% {
+%   "format": "haos-material-1",
+%   "type": "checklist",
+%   "assignmentId": "volodia_khachaturian/2026-12-30",
+%   "input": {
+%     "teacherKey": null,
+%     "timezone": null,
+%     "hasFigures": false,
+%     "plan": {
+%       "version": 1,
+%       "studentKey": null,
+%       "checklistId": null,
+%       "subject": "physics",
+%       "mode": "A",
+%       "days": [
+%         {
+%           "exercises": 10,
+%           "formulas": 0,
+%           "parts": []
+%         }
+%       ]
+%     },
+%     "blocks": [
+%       {
+%         "tasks": [
+%           {
+%             "stream": "exercise",
+%             "number": 1,
+%             "part": 0,
+%             "statement": "Тело массой $2\\,\\text{кг}$ бросили вертикально вверх с поверхности земли. При возвращении на землю его кинетическая энергия составила $144\\,\\text{Дж}$. Сопротивлением воздуха пренебречь. Найдите начальную скорость тела.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 2,
+%             "part": 0,
+%             "statement": "Мяч, брошенный вертикально вверх с земли, достиг максимальной высоты $25\\,\\text{м}$. Найдите модуль его скорости на высоте $5\\,\\text{м}$. Сопротивлением воздуха пренебречь, $g=10\\,\\text{м/с}^{2}$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 3,
+%             "part": 0,
+%             "statement": "Небольшая шайба начинает скользить из состояния покоя с вершины гладкой горки высотой $7{,}2\\,\\text{м}$. Найдите скорость шайбы у подножия. Примите $g=10\\,\\text{м/с}^{2}$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 4,
+%             "part": 0,
+%             "statement": "Санкам сообщили скорость $4\\,\\text{м/с}$ на вершине гладкой горки. У подножия скорость санок стала равна $14\\,\\text{м/с}$. Найдите высоту горки. Примите $g=10\\,\\text{м/с}^{2}$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 5,
+%             "part": 0,
+%             "statement": "Шайба движется вверх по гладкому склону и на высоте $8\\,\\text{м}$ имеет скорость $6\\,\\text{м/с}$. Найдите скорость шайбы у подножия склона. Примите $g=10\\,\\text{м/с}^{2}$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 6,
+%             "part": 0,
+%             "statement": "Тело влетает на гладкий склон под углом $30^\\circ$ к горизонту со скоростью $18\\,\\text{м/с}$. На какую максимальную вертикальную высоту относительно подножия оно поднимется? Примите $g=10\\,\\text{м/с}^{2}$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 7,
+%             "part": 0,
+%             "statement": "Сани движутся вверх по гладкой наклонной плоскости, образующей угол $30^\\circ$ с горизонтом. У подножия их скорость равна $25\\,\\text{м/с}$. Найдите скорость саней после прохождения $40\\,\\text{м}$ вдоль склона. Примите $g=10\\,\\text{м/с}^{2}$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 8,
+%             "part": 0,
+%             "statement": "Шайба массой $0{,}8\\,\\text{кг}$ соскальзывает из состояния покоя с гладкой горки высотой $5\\,\\text{м}$. Найдите модуль импульса шайбы у подножия. Примите $g=10\\,\\text{м/с}^{2}$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 9,
+%             "part": 0,
+%             "statement": "Шайба, обладающая начальной кинетической энергией $E_k$, скользит вверх по гладкой горке и останавливается на вертикальной высоте $H$ относительно точки старта. Выразите модуль начального импульса шайбы через $E_k$, $g$ и $H$.",
+%             "obligation": null
+%           },
+%           {
+%             "stream": "exercise",
+%             "number": 10,
+%             "part": 0,
+%             "statement": "Тело массой $2\\,\\text{кг}$ бросили вертикально вверх с поверхности земли со скоростью $15\\,\\text{м/с}$. При возвращении на землю его кинетическая энергия составила $144\\,\\text{Дж}$. Какую механическую энергию тело потеряло за весь полёт из-за сопротивления воздуха?",
+%             "obligation": null
+%           }
+%         ]
+%       }
+%     ]
+%   }
+% }
+% HAOS-END
+
+% LESSON_METADATA_BEGIN
+% {
+%   "version": 1,
+%   "studentId": "volodia_khachaturian",
+%   "lessonDate": "2026-12-30",
+%   "title": "Закон сохранения механической энергии",
+%   "skills": [
+%     {
+%       "competencyId": "mech_19",
+%       "relation": "practiced",
+%       "basis": "Раздел 1 и пример 3: составление суммы энергий в состояниях"
+%     },
+%     {
+%       "competencyId": "mech_20",
+%       "relation": "practiced",
+%       "basis": "Примеры 2–4: запись формулы кинетической энергии"
+%     },
+%     {
+%       "competencyId": "mech_21",
+%       "relation": "practiced",
+%       "basis": "Примеры 2–4: запись потенциальной энергии через высоту"
+%     },
+%     {
+%       "competencyId": "mech_23",
+%       "relation": "practiced",
+%       "basis": "Примеры 3 и 4: уравнение сохранения механической энергии"
+%     },
+%     {
+%       "competencyId": "mech_24",
+%       "relation": "practiced",
+%       "basis": "Примеры 2 и 3: определение видов энергии в каждом состоянии"
+%     },
+%     {
+%       "competencyId": "kin_27",
+%       "relation": "touched",
+%       "basis": "Примеры 1 и 2: бросок вверх и скорость в верхней точке"
+%     },
+%     {
+%       "competencyId": "dyn_29",
+%       "relation": "practiced",
+%       "basis": "Пример 6: вычисление модуля импульса через массу и скорость"
+%     },
+%     {
+%       "competencyId": "exam_02",
+%       "relation": "practiced",
+%       "basis": "Пример 3: выбор уравнения по известным скоростям и высоте"
+%     },
+%     {
+%       "competencyId": "exam_11",
+%       "relation": "practiced",
+%       "basis": "Пример 6: связь энергии, скорости и импульса"
+%     },
+%     {
+%       "competencyId": "exam_25",
+%       "relation": "practiced",
+%       "basis": "Пример 3: сокращение массы и выражение высоты"
+%     },
+%     {
+%       "competencyId": "exam_27",
+%       "relation": "touched",
+%       "basis": "Пример 2: округление скорости до десятых"
+%     }
+%   ]
+% }
+% LESSON_METADATA_END
