@@ -5,6 +5,55 @@ const MONTHS_GENITIVE=['января','февраля','марта','апрел�
 
 export const LESSONS=[
   {
+  "date": "2026-12-30",
+  "ktpRefs": [],
+  "href": "30.12.26.html",
+  "title": "Задачи на растворы, смеси и сплавы",
+  "navTitle": "Задачи на растворы, смеси и сплавы",
+  "navSubtitle": "Задачи на растворы, смеси и сплавы",
+  "summary": "Задачи на растворы, смеси и сплавы",
+  "topics": [
+    "Задачи на растворы, смеси и сплавы"
+  ],
+  "outcomes": [
+    {
+      "competencyId": "oge_21_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_21_12",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "practiced"
+    },
+    {
+      "competencyId": "oge_21_13",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_20_08",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_12_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    },
+    {
+      "competencyId": "oge_06_05",
+      "evidenceAnchor": "lesson-pdf",
+      "relation": "touched"
+    }
+  ],
+  "materials": {
+    "html": "30.12.26.html",
+    "pdf": "../pdf_docs/30.12.26.pdf",
+    "tex": "../tex_docs/30.12.26.tex"
+  }
+},
+{
   "date": "2026-12-27",
   "ktpRefs": [],
   "href": "27.12.26.html",
